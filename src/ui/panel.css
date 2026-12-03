@@ -139,7 +139,21 @@ details.card { margin-top: 0; }
 .card-body:has(.list, .findings, table, .verdict) { padding: 0; }
 .loading { color: var(--muted); }
 .empty { color: var(--muted); text-align: center; padding: 24px 12px; }
-.error { color: var(--err); white-space: pre-wrap; word-break: break-word; }
+.error { color: var(--err); white-space: pre-wrap; word-break: break-word; } /* a short error beside the field or the button it is about */
+/* Alert (docs/UI.md → Components): what happened or what is wrong, where it happened: a mark, the text, an action or
+   two. Tinted by its kind, and never by colour alone (the mark). errBox() is the .err one, with Odoo's traceback folded. */
+.alert { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 12px; border-radius: var(--r); background: var(--hover); white-space: pre-wrap; overflow-wrap: anywhere; }
+.alert::before { flex: none; font-weight: 600; }
+.alert > :is(span, strong):first-child { flex: 1 1 0; min-width: 0; }
+.alert > details { flex-basis: 100%; }
+.alert.ok { background: var(--ok-soft); }
+.alert.ok::before { content: '✓'; color: var(--ok); }
+.alert.err { background: var(--err-soft); }
+.alert.err::before { content: '✗'; color: var(--err); }
+.alert:is(.warn, .med) { background: var(--warn-soft); }
+.alert:is(.warn, .med)::before { content: '⚠'; color: var(--warn); }
+.alert.info { background: var(--info-soft); }
+.alert.info::before { content: 'ℹ'; color: var(--info); }
 .muted { color: var(--muted); }
 .note { color: var(--muted); font-size: var(--fs-xs); margin: 8px 0 0; }
 /* spacing inside a padding-less .card-body (lists, tables…) */
@@ -216,9 +230,8 @@ select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; ba
 .groups > li.addable > .row > .grow { color: var(--muted); } /* a group the user doesn't have */
 .groups > li > .row { align-items: center; }
 .groups .chip { padding: 0 8px; font-size: var(--fs-xs); line-height: var(--lh); } /* as tall as the implied pill: even rows */
-.trybar { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--accent-soft); font-size: var(--fs-xs); } /* Security › Groups: tried groups, not written yet */
 .groups > li.trying .pill { margin-inline-start: 6px; }
-.trybar .chip, .fix .chip { padding: 0 8px; font-size: var(--fs-xs); line-height: var(--lh); }
+.fix .chip { padding: 0 8px; font-size: var(--fs-xs); line-height: var(--lh); }
 .verdict .fix { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; font-size: var(--fs-xs); color: var(--muted); } /* the groups that would allow a blocked mode */
 /* Rows wrap instead of overflowing: long names, labels and pills move to the next line, nothing is cut. */
 .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
@@ -285,7 +298,6 @@ tr.mine td { background: var(--ok-soft); }
 .findings li.med { border-inline-start-color: var(--warn); }
 .findings li.low { border-inline-start-color: var(--muted); }
 .findings li.info { border-inline-start-color: var(--info); }
-.okline { color: var(--ok); padding: 8px 12px; }
 
 /* verdict */
 .verdict { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px 12px; }
@@ -507,7 +519,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .pad-x { padding: 0 16px; }
   .card .toolbar:has(input[type=search]) { padding: 8px 16px; }
   .list > li, .findings li { padding: 8px 16px; }
-  .okline { padding: 12px 16px; }
   .list > li:first-child { border-top: 0; }
   .list-head { padding: 8px 16px; background: color-mix(in srgb, var(--fg) 3%, var(--surface)); color: var(--muted); font-size: var(--fs-xs); font-weight: 600;
     text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--line); }
@@ -635,8 +646,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .sec-bar .who > .muted { order: 9; flex-basis: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); } /* login · id · groups: its own line, cut when long */
 .who .strong { font-weight: 600; }
 label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; cursor: pointer; }
-.sec-bar .trybar { border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; font-size: var(--fs-sm); }
-.trybar.applied { background: var(--ok-soft); }
 .subview { margin-top: 12px; }
 .subview-head { margin-bottom: 12px; }
 /* Sub-nav (parts.ts → subnav): the views of a tab, a line of names under the tabs. The open one has two cues, its weight
@@ -781,7 +790,6 @@ button[data-tip] { cursor: pointer; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
 .pick-box { margin: 0; margin-inline-end: 6px; vertical-align: middle; cursor: pointer; }
-.trybar.warn { border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; font-size: var(--fs-sm); background: var(--warn-soft); }
 .drift { color: var(--warn); font-weight: 600; }
 .btn.danger { color: var(--err); }
 .btn.danger:hover { border-color: color-mix(in srgb, var(--err) 40%, var(--line)); }
@@ -836,12 +844,7 @@ button[data-tip] { cursor: pointer; }
 .perf-cleanup { align-items: center; gap: 6px; margin-top: 8px; }
 .perf-steps { margin: 0; padding-inline-start: 16px; color: var(--muted); font-size: var(--fs-xs); line-height: var(--lh-code); }
 /* a request's diagnosis: what to look at first, then its time split SQL / Python */
-.perf-diag { padding: 8px 12px; border-radius: 8px; font-size: var(--fs-sm); line-height: var(--lh); }
-.perf-diag > div { color: var(--fg); margin-top: 2px; gap: 4px; align-items: baseline; }
-.perf-diag.ok { background: var(--ok-soft); color: var(--ok); }
-.perf-diag.med { background: var(--warn-soft); color: var(--warn); }
-.perf-diag.err { background: var(--err-soft); color: var(--err); }
-.perf-diag.info { background: var(--info-soft); color: var(--info); }
+.perf-diag > div { flex-basis: 100%; gap: 4px; align-items: baseline; } /* Perf: the diagnosis, an alert; its advice on its own lines */
 .perf-time { align-items: center; gap: 8px; flex-wrap: nowrap; font-size: var(--fs-xs); white-space: nowrap; }
 .perf-split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--hover); }
 .perf-split > .sql, .perf-key.sql::before { background: var(--info); }
