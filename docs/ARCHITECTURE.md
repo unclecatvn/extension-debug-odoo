@@ -1,6 +1,6 @@
 # Odoo Debug — architecture
 
-How the extension is built, for whoever works on it. Using it: [README](../README.md).
+How the extension is built, for whoever works on it. Using it: [README](../README.md). What its interface must do: [UI](UI.md).
 
 ## Status
 
@@ -61,7 +61,7 @@ tests/
   browser/                     built-extension smoke against an isolated in-memory Odoo-shaped fixture
 static/                        manifest.json, icons, i18n/*.po: copied to dist/ as they are
 assets/                        sources of static files (icon.svg → static/icons/*.png)
-scripts/                       build, check-page-fns, check-markup, check-imports, i18n (run by Node as .ts)
+scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n (run by Node as .ts)
 ```
 
 Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`. A tab never

@@ -1,0 +1,226 @@
+# Odoo Debug — UI standard
+
+What the panel's interface must do, for whoever changes it. How the panel is built: [ARCHITECTURE](ARCHITECTURE.md).
+
+A rule marked ✓ is checked by `npm run check:ui`; the others are checked by reading the change against this page, with `npm run screenshots`. Each section ends with the published guidance it rests on ([Sources](#sources)). Where the panel does not follow a rule yet, [Status](#status) says so: a change never moves a part further from this page.
+
+## Status
+
+| Part | State |
+|---|---|
+| This page; `npm run check:ui`, report only | ✅ |
+| Foundations: scales, contrast, focus ring, target sizes, keyboard, reduced motion | ⏳ 14 contrast findings, 166 declarations off the scales (2026-12-04); then `check:ui --strict` joins `npm run check` |
+| Components: one of each (button / toggle chip / tag apart, sub-nav, alert, dialog, one list and detail) | ⏳ |
+| Shell and the tab skeleton | ⏳ |
+| The nine tabs on the skeleton | ⏳ |
+| Popup, launcher, website demo (`website/panel/`, copied by hand), screenshots | ⏳ |
+
+## Principles
+
+1. **The answer first.** What the user came for (allowed or refused, the slow query, the field's value) is at the top of the tab. Setup that is already set folds to one line.
+2. **Say it once.** The header says which record and view; a tab does not repeat it, and a value is not shown twice.
+3. **One concept, one treatment.** An action, a filter and a tag never look alike, and the same concept looks the same in every tab.
+4. **Nothing risky looks routine.** Writing to the database, deleting and uninstalling differ from reading in look and in place.
+5. **Recognition over recall.** A name beside a glyph, a legend beside the table it explains, the subject of a block in its title.
+6. **Dense, not crowded.** Density is what the user gets for the space and time spent. Decoration that says nothing goes; separators and spacing that show what belongs together stay.
+
+Sources: NN/g heuristics · Laws of UX · UI Density.
+
+## Foundations
+
+Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no token file: CSS custom properties are the tokens.
+
+### Colour ✓
+
+| Token | Role | Must |
+|---|---|---|
+| `--bg` · `--surface` | the canvas · cards, fields, the raised option | |
+| `--fg` · `--muted` | text · secondary text (still text) | 4.5:1 on `--bg` and `--surface` |
+| `--line` | separators, card edges: decoration | no minimum |
+| `--border` *(to add)* | the edge of a field: input, select, checkbox | 3:1 on `--bg` and `--surface` |
+| `--focus` *(to add)* | the focus ring | 3:1 on `--bg` and `--surface` |
+| `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection, links · text on it · the selected row, a pressed chip | 4.5:1 as text, and for `--on-accent` on `--accent` |
+| `--ok` `--warn` `--err` `--info`, each with `-soft` | an outcome, and its tint behind | 4.5:1 on `--bg`, `--surface` and its own tint |
+| `--kw` | code only | 4.5:1 on `--surface` |
+| `--shadow-1` · `--shadow-2` *(to add)* | raised (the active tab, the chosen option) · over the content (suggestions, tooltip, dialog) | |
+
+- A status colour says an outcome (allowed / refused, passed / failed, slow) and nothing else. A category (a field's type, a module, a kind of term) is a neutral tag.
+- Never colour alone: an outcome also has a mark or a word.
+- No colour is written outside `:root` ✓: a shadow, a tint, a mix is a token.
+- The dark theme is not the light one inverted: a surface gets lighter as it rises, accents are less saturated.
+- An editor theme (GitHub, Solarized, Nord…) reproduces a published palette. Its text, borders and focus ring must pass like everyone's; the palette's own accent, status and keyword colours are kept as published and listed by the check as notes.
+
+Sources: WCAG 1.4.3, 1.4.11, 1.4.1 · Radix Colors · Primer primitives · Material dark theme.
+
+### Type ✓
+
+- Three sizes, `--fs-xs` 11px (meta, tags, column titles), `--fs-sm` 12px (text and code), `--fs-md` 13px (titles). Nothing else sets a size.
+- Two weights: 400 and 600.
+- Two line heights: `--lh` for text, `--lh-code` for code. No line height in px: text must survive the user's own spacing.
+- Monospace is for code and identifiers (model, field, method, xmlid, technical module name, a value). Never for a title or a column of prose.
+- A section title is `--fs-sm`, 600, `--fg`, sentence case. A column title is `--fs-xs`, 600, `--muted`. No uppercase labels.
+- Numbers in a column: `font-variant-numeric: tabular-nums`, aligned to the end.
+
+Sources: MDN font-variant-numeric · WCAG 1.4.12.
+
+### Spacing ✓
+
+One scale, in px: **2 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 48** (and 1, the hairline, to sit on a border or cancel one). `padding`, `margin` and `gap` take no other value. Written as plain px: the check holds the scale, a variable per step would add nothing.
+
+- 2 to 8: inside a control, between an icon and its label, a cell's padding. A row has 8px above and below (`--row-y`).
+- 12 and 16: a card's padding, the gap between two blocks.
+- 24 and more: an empty state, the wide panel's gutters.
+- What belongs together is closer than what does not.
+
+Sources: Atlassian spacing · Carbon spacing · Laws of UX (proximity).
+
+### Shape, motion, layers
+
+- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (a card, the frame), 999px (a pill).
+- One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner and the flash stop; the text beside them already says what is happening.
+- Three layers: 1–2 a sticky bar (and what sticks inside it), 20 what opens over the content (suggestions, tooltip), 100 the dialog.
+
+Sources: Carbon motion · MDN prefers-reduced-motion.
+
+## Layout
+
+### Widths
+
+The panel is used docked (420px by default, 340px at least) and wide (full screen or its own window). Everything works at 340px without scrolling sideways; code, JSON and tables scroll inside their own box.
+
+Two breakpoints, no more: the shell reads the viewport (900px: the tab strip becomes the sidebar), a component reads its container (`@container`, 760px: a list gains columns, a list and its detail sit side by side).
+
+Sources: WCAG 1.4.10.
+
+### Shell
+
+- **Narrow:** at most two rows above the content, the header line and the tab strip. The header line reads: the mark, the open tab's name, the context (model, id, view type), the window buttons. A long model name ellipsises; its full name is in its tooltip and its copy button.
+- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, raised background) and its name in the header line. Every tab has a tooltip and an accessible name.
+- **Wide:** the tabs are a sidebar, icon and name; the header is one line; the content sits beside.
+- **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
+- Two levels of navigation in the whole panel: the tabs, then a tab's sub-nav. Anything deeper is a disclosure or a list and its detail.
+
+Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA APG tabs · VS Code sidebars.
+
+### A tab's skeleton
+
+Top to bottom. A tab takes the parts it needs, always in this order:
+
+1. **Sub-nav**: the tab's views (Security: Record · By model · This model · Groups · System). Sticky. An item names a role, never data ("This model", not "sale.order").
+2. **Toolbar**: the search or filter field first, then the filters (toggle chips), then the actions at the end: five at most, one of them primary, the rest under "⋯". Sticky under the sub-nav.
+3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › One field: the field and what it is now; Perf: the diagnosis).
+4. **Content**: a list, a table or matrix, a list and its detail, or the console.
+5. **Action bar**, at the bottom, sticky: only for actions on a selection (Apps: the ticked modules). It says how many are selected and is disabled when none is.
+
+Sources: Carbon data table (toolbar) · VS Code views · Pencil & Paper filtering.
+
+### A list and its detail
+
+One implementation (`masterDetail()`), in every tab that has one.
+
+- 760px and more: the list and the detail side by side, the detail staying in sight while the list scrolls.
+- Narrower: one pane at a time. The detail takes the list's place, with a way back that returns to the same row.
+- A row unfolds in place only for a few short facts (a field's definition). Anything with its own actions or its own scrolling opens as the detail.
+
+Sources: Primer navigation (narrow viewports) · NN/g data tables.
+
+### Tables
+
+- Text aligned to the start, numbers to the end, nothing centred, except a matrix cell that holds one mark, under its column title.
+- The header row sticks. The first column is the readable name. Columns in order of importance.
+- Text wraps. An identifier or a path the user must read is never cut; where a cut is unavoidable, the full text is on hover and on focus.
+- Rows are separated by a 1px `--line` and tinted on hover. No stripes.
+- A row shows its one or two actions always, not only on hover; more go under "⋯".
+- An empty cell is empty. "Does not apply" is "—".
+- Narrow: the least important columns move into the row's detail before the table scrolls sideways.
+- Wide: a table is as wide as its columns need, not as the screen. A row's label and its marks stay within one glance.
+
+Sources: Primer data table · NN/g data tables · Pencil & Paper data tables · Carbon data table.
+
+## Components
+
+One of each. The last column is what merges into it.
+
+| Component | Built with | For | Becomes this |
+|---|---|---|---|
+| Button | `.btn`; `.primary` the one main action of a view; `.danger` what destroys | an action | every text button; `.btn.ghost`, `.btn.round` (unused) go |
+| Icon button | `.icon-btn` + `data-tip` + `aria-label` | an action whose icon is known | `.copy-btn`, `.aside-btn` |
+| Toggle chip | `.chip[aria-pressed]`; pressed = tint and a ✓ | a filter, on or off; never an action | action chips become buttons |
+| Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
+| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | the popup's own copy |
+| Sub-nav | `.subnav`, a tab list *(to add)* | the views of a tab | the `.seg` of Security, Translations, Apps |
+| Alert | `.alert` + `.ok` `.warn` `.err` `.info` *(to add)*: mark, text, one action at most | what happened, what is wrong | `.trybar`, `.okline`, `.error`, `.drift`, `.perf-diag`, `errBox()` |
+| Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
+| Loading | `loading()` | a wait over 1 s | |
+| Facts | `kv()` | names and their values | `.facts`, `.kv-line`, `.value-facts` |
+| Card | `block()` | a titled section that folds, open by default | `part()`; the numbered parts of View |
+| List and detail | `masterDetail()` | see above | `.groups-md` |
+| Dialog | `<dialog>` *(to add)* | confirming what cannot be undone | `confirm()`, `prompt()` (21 calls) |
+| Tooltip | `data-tip`, on hover and on focus | the name of an icon, the full text of a cut one | `title` |
+| Disclosure | `details()`, the chevron at the start | more of the same thing, on demand | the chevron at the end |
+| Code | `.code` to read, `.editor` to write, `.json` a tree | | `.code-plain`, `.perf-code` |
+
+A component that is missing is added to `src/ui/` and to this table, not to a tab.
+
+Sources: Primer segmented control · Primer UnderlineNav · VS Code views.
+
+## Actions and safety
+
+- One primary action per view, at the end of the toolbar or of the form it sends.
+- A destructive action is `.btn.danger` and stands apart from the safe ones: a gap, or under "⋯".
+- A mode that writes says so on the button that runs it: its label and colour change with the mode (Code: a dry run and a commit do not share a button's look).
+- Confirm only what the server cannot undo. The dialog names the thing and the outcome, its buttons say the outcome ("Uninstall sale_crm", "Cancel"), focus starts on Cancel, Esc cancels. The gravest (uninstalling) asks to type the name.
+- Everything else is done at once: a confirmation asked every time is clicked through without reading.
+- The same action has the same verb everywhere; where Odoo has a word for it, Odoo's word.
+
+Sources: NN/g confirmation dialogs · ARIA APG dialog · NN/g heuristics (error prevention).
+
+## States and feedback
+
+- **Waiting:** under 0.1 s, nothing. Over 1 s, "Loading…" and what is loading, the region marked `aria-busy`. Over 10 s, the steps or the progress, and a way to stop waiting. Never "nothing here" while loading.
+- **Empty:** why ("No call recorded yet"), and one action or one instruction. Missing rights is an empty state too: it says which right is needed.
+- **Error:** beside its cause, in words: what happened, what to do. What the user typed stays. Odoo's own message and traceback fold under it as the technical detail: this is a developer's tool, they are wanted there.
+- **Result of an action:** an alert where the action was. No toasts: nothing to dismiss, nothing lost when it goes.
+
+Sources: NN/g response times · NN/g empty states · NN/g error messages · JetBrains empty state · Primer loading · Carbon notification.
+
+## Accessibility
+
+- **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1.
+- **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement. A sticky bar never covers the focused element.
+- **Targets:** 24 × 24px at least, chips, segmented options, copy, ✕ and checkboxes included (padding counts).
+- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog, combobox (a search with suggestions).
+- **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
+- **Motion:** see Foundations.
+
+Sources: WCAG 1.4.3, 1.4.11, 2.5.8, 2.4.11, 2.4.13 · ARIA APG tabs, dialog, disclosure, combobox.
+
+## Words, marks, languages
+
+- A button is in Title Case, as it is today; everything else in sentence case. Nothing in capitals.
+- Icons come from one set (Lucide, as masks). The text marks are ✓ yes, ✗ no, — does not apply, ↗ opens a new browser tab, ▸ unfolds. A mark has one meaning in the whole panel, and a matrix has its legend beside it.
+- Ten languages. A label can be two to three times its English length: no fixed width on a labelled control, text wraps.
+- Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right; what points (▸, →, a selection stripe) flips.
+
+Sources: W3C text size in translation · MDN logical properties · W3C declaring direction · Codex and Spectrum bidirectionality.
+
+## The check
+
+`npm run check:ui` (`scripts/check-ui.ts`) reads `src/ui/panel.css`:
+
+- the contrast of every pair in the Colour table, in the light and dark themes and in each editor theme;
+- every `padding`, `margin`, `gap`, `border-radius`, `font-size`, `font-weight` and `line-height` against its scale, and any colour written outside `:root`.
+
+It reports and exits 0; `--strict` fails on a finding, `--list` prints every line. Not read by it: `launcher.css` (four colours, copied from the palette: it lives in the Odoo page, where the panel's variables do not reach).
+
+## Sources
+
+Read on 2026-12-04. Where two disagree, this page says which it follows: row separators over stripes (Pencil & Paper, against NN/g), row actions always in sight (NN/g and Carbon, against Pencil & Paper), a loading indicator from 1 s (NN/g; Primer agrees), wrapping over cutting (Primer).
+
+- Principles: [NN/g, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) · [Laws of UX](https://lawsofux.com/) · [M. Ström-Awn, UI Density](https://mattstromawn.com/writing/ui-density/)
+- Accessibility: WCAG 2.2 [1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) · [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) · [2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) · [2.4.13](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) · [2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · ARIA Authoring Practices: [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) · [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) · [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+- Foundations: [Atlassian, spacing](https://atlassian.design/foundations/spacing) · [Carbon, spacing](https://carbondesignsystem.com/elements/spacing/overview/) · [Carbon, motion](https://carbondesignsystem.com/elements/motion/overview/) · [Radix Colors, the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) · [Primer, colour primitives](https://primer.style/product/primitives/color/) · [Material 2, dark theme](https://m2.material.io/design/color/dark-theme.html) · [MDN, font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) · [MDN, prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+- Navigation and layout: [NN/g, tabs](https://www.nngroup.com/articles/tabs-used-right/) · [NN/g, progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) · [Primer, navigation](https://primer.style/product/ui-patterns/navigation/) · [Primer, UnderlineNav](https://primer.style/product/components/underline-nav/guidelines/) · [Primer, segmented control](https://primer.style/product/components/segmented-control/guidelines/) · VS Code UX guidelines: [views](https://code.visualstudio.com/api/ux-guidelines/views) · [sidebars](https://code.visualstudio.com/api/ux-guidelines/sidebars)
+- Tables and filters: [NN/g, data tables](https://www.nngroup.com/articles/data-tables/) · [Primer, data table](https://primer.style/product/components/data-table/guidelines/) · [Carbon, data table](https://carbondesignsystem.com/components/data-table/usage/) · Pencil & Paper: [data tables](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) · [filtering](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering)
+- Actions, states: [NN/g, confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/) · [NN/g, error messages](https://www.nngroup.com/articles/error-message-guidelines/) · [NN/g, empty states](https://www.nngroup.com/articles/empty-state-interface-design/) · [NN/g, response times](https://www.nngroup.com/articles/response-times-3-important-limits/) · [JetBrains, empty state](https://plugins.jetbrains.com/docs/intellij/empty-state.html) · [Primer, loading](https://primer.style/product/ui-patterns/loading/) · [Carbon, notification](https://carbondesignsystem.com/components/notification/usage/)
+- Languages: [W3C, text size in translation](https://www.w3.org/International/articles/article-text-size.en.html) · [W3C, declaring direction](https://www.w3.org/International/questions/qa-html-dir) · [MDN, logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) · [Wikimedia Codex, bidirectionality](https://doc.wikimedia.org/codex/main/style-guide/bidirectionality.html) · [Adobe Spectrum, bidirectionality](https://spectrum.adobe.com/page/bi-directionality)
