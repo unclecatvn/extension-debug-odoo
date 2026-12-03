@@ -156,6 +156,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
           return x.chip;
         }));
       clear.hidden = !picked.size;
+      for (const b of ops) b.disabled = !picked.size; // nothing picked: nothing to act on (docs/UI.md → A tab's skeleton)
     }
     drawPicked();
     apply();

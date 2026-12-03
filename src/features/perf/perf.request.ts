@@ -58,10 +58,12 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
   if (e.s.baseline != null && !isBase && e.a.profiler.speedscopeMany) {
     h.actions.append(link(_t('Side by Side ↗'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
   }
-  h.actions.append(button(_t('Delete'), async () => {
+  const del = button(_t('Delete'), async () => {
     if (!await confirmAction(_t('Delete this profile (#%s)?', r.id), _t('Delete'), { danger: true })) return;
     void deleteProfiles([r.id]).then(() => { if (e.s.selected === r.id) e.s.selected = null; if (isBase) e.s.baseline = null; e.rerender(); });
-  }, 'chip', _t('Delete this ir.profile record')));
+  }, 'chip', _t('Delete this ir.profile record'));
+  del.classList.add('danger'); // apart from the safe actions beside it, and red (docs/UI.md → Actions and safety)
+  h.actions.append(del);
 
   const python = Math.max(0, r.duration - sum.time);
   h.totals.append(

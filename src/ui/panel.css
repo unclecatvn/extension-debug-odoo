@@ -332,7 +332,7 @@ summary:hover { color: var(--fg); }
 .form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
 .form input[type=text] { font-weight: normal; font-family: var(--mono); font-size: var(--fs-xs); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 8px; }
 .form .note { margin-top: 4px; }
-.btn:disabled { opacity: .5; cursor: progress; }
+.btn:disabled { opacity: .5; cursor: default; }
 .pad + .list { border-top: 1px solid var(--line); }
 .steps { list-style: none; margin: 12px 0 0; padding: 0; }
 .steps li { padding: 4px 0; border-top: 1px solid var(--line); }
@@ -815,7 +815,8 @@ button[data-tip] { cursor: pointer; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
 .pick-box { margin: 0; margin-inline-end: 6px; vertical-align: middle; cursor: pointer; }
 .drift { color: var(--warn); font-weight: 600; }
-.btn.danger { color: var(--err); }
+.btn.danger, .chip.danger { color: var(--err); }
+.chip.danger { margin-inline-start: 8px; } /* a gap: never a slip away from the safe action beside it */
 .btn.danger:hover { border-color: color-mix(in srgb, var(--err) 40%, var(--line)); }
 .module-title { flex-wrap: nowrap; align-items: center; gap: 8px; }
 .module-icon { width: 36px; height: 36px; flex: none; border-radius: 4px; object-fit: contain; }
