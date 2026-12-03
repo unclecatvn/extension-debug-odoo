@@ -110,7 +110,7 @@ function showVersion() {
       mismatches.map((m) => `${m.model}.${m.field} (${m.usedBy})`).join(', ')),
   ].filter((w): w is string => !!w);
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
-  const p = pill(`Odoo ${short}${warnings.length ? ' ⚠' : ''}`, warnings.length ? 'med' : '');
+  const p = pill(`${short}${warnings.length ? ' ⚠' : ''}`, warnings.length ? 'med' : ''); // the number alone: the header line is short of room (its tooltip says Odoo)
   p.title = warnings.join('\n') || _t('Odoo %s, supported', version.label);
   box.replaceChildren(p);
 }
@@ -120,6 +120,7 @@ function statusParts(): HTMLElement[] {
   if (!state.odoo) return [tpl('status-not-odoo').root];
   const { model, resId, viewType, action } = state;
   const parts: HTMLElement[] = [model ? copyable(model, 'model') : tpl('status-no-model').root];
+  if (model) parts[0]!.title = `${model} · ${parts[0]!.title}`; // a long name is cut on the narrow panel: whole here, and when copied
   if (resId) parts.push(pill(`#${resId}`, 'accent'));
   if (viewType) parts.push(pill(viewType));
   if (typeof action?.name === 'string') {

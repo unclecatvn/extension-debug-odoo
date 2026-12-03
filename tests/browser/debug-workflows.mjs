@@ -170,10 +170,10 @@ try {
   await panel.waitForSelector('#code textarea.code');
   const setCode = (code) => panel.$eval('#code textarea.code', (n, code) => { n.value = code; n.dispatchEvent(new Event('input', {bubbles:true})); }, code);
   await setCode('return 11');
-  await clickText('#code button', '▶ Run');
+  await click('#code .btn.primary'); // Run: its label also says the mode it runs in
   await includes('#code .output', '11');
   await setCode('return 22');
-  await clickText('#code button', '▶ Run');
+  await click('#code .btn.primary'); // Run: its label also says the mode it runs in
   await includes('#code .output', '22');
   await clickText('#code button', 'History');
   await panel.waitForSelector('#code [data-ref="pick"]');

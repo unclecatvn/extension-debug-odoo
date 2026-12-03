@@ -97,9 +97,14 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
     flag();
   };
   const flag = () => {
-    const writes = last.mode[lang()] === 'write';
+    const l = lang();
+    const writes = last.mode[l] === 'write';
     r.root.classList.toggle('writes-on', writes);
     refreshBox.hidden = !writes;
+    // the button that runs says the mode it runs in, and turns red when it writes (docs/UI.md → Actions and safety)
+    const mode = MODES[l].find(([v]) => v === last.mode[l])?.[1];
+    run.textContent = `▶ ${_t('Run')}${mode ? ` · ${_t(mode)}` : ''}`;
+    run.classList.toggle('danger', writes);
   };
   const changeLanguage = (l: Lang) => {
     saveCode(key(), ed.ta.value);
