@@ -600,6 +600,9 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 /* View tab (features/view): a story in numbered parts — ① overview ② composition ③ one field ④ action ⑤ arch */
 .part { margin-top: 0; }
 .card > summary.part-head { flex-wrap: wrap; gap: 6px 8px; } /* a <summary>: .card > summary gives padding, chevron, border when open */
+/* its chevron keeps its corner: the title, the summary and the tools wrap beside it, it never drops to a line of its own */
+.card > summary.part-head { position: relative; padding-inline-end: 32px; }
+.card > summary.part-head::after { position: absolute; inset-inline-end: 14px; top: 16px; margin: 0; }
 .part-head h3 { margin: 0; }
 .part-no { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; }
 .part-sub { font-size: var(--fs-xs); }

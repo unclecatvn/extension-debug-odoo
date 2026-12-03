@@ -34,7 +34,7 @@ export function fill(body: HTMLElement, fn: CardBuilder) {
 
 /** A collapsible card of the tab `parent`, remembered as `<tab>:<key>` (key: stable; the title is translated).
  * `no`: its number in a tab told as numbered parts (View). */
-export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no?: string): HTMLDetailsElement {
+export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no?: string, openAtFirst = false): HTMLDetailsElement {
   const id = `${parent.id}:${key}`;
   const { card, no: badge, title: h, body } = tpl('block', { card: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, body: HTMLDivElement }).refs;
   card.dataset.key = key; // the full-screen layout places some side by side (panel.css)
@@ -42,7 +42,7 @@ export function block(parent: HTMLElement, key: string, title: string, fn: CardB
   if (no) { badge.textContent = no; badge.hidden = false; }
   let loaded = false;
   const load = () => { if (!loaded) { loaded = true; fill(body, fn); } };
-  const state = rememberedOpen(id, false);
+  const state = rememberedOpen(id, openAtFirst); // what a tab is for is open the first time; what the user folds stays folded
   card.addEventListener('toggle', () => { state.remember(card.open); if (card.open) load(); });
   card.open = state.open;
   if (card.open) load();
