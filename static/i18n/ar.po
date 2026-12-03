@@ -51,12 +51,14 @@ msgstr "تصغير"
 #: src/entrypoints/panel/index.html:28
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:64
 msgid "Record"
 msgstr "السجل"
 
 #: src/entrypoints/panel/index.html:29
 #: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:34
 #: src/features/view/view.overview.ts:37
 msgid "View"
@@ -280,7 +282,7 @@ msgid "2 levels"
 msgstr "مستويان"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "الكل"
@@ -307,7 +309,7 @@ msgstr "ملاءمة المخطط لعرض المساحة"
 
 #: src/features/apps/apps.graph.ts:125
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "%s modules"
 msgstr "%s تطبيقات"
 
@@ -496,7 +498,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "تحديث قائمة التطبيقات، ثم تثبيته مع تبعياته"
 
 #: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade"
 msgstr "ترقية"
 
@@ -842,7 +844,7 @@ msgid "Pick %s"
 msgstr "اختيار %s"
 
 #: src/features/apps/apps.modules.ts:63
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 #: src/features/translations/translations.modules.ts:124
 msgid "Module"
 msgstr "التطبيق"
@@ -863,78 +865,78 @@ msgstr "%s/%s تطبيقات"
 msgid "Pick at least one module."
 msgstr "اختر تطبيقًا واحدًا على الأقل."
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "تفعيل"
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "تحديث قائمة التطبيقات، ثم تثبيت التطبيقات المختارة مع تبعياتها"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "ترقية التطبيقات المختارة (يجب أن تكون مثبتة)"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open Forms ↗"
 msgstr "فتح الاستمارات ↗"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "فتح استمارة كل تطبيق مختار في علامة تبويب جديدة"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "مسح"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 msgid "Unpick every module"
 msgstr "إلغاء اختيار كل التطبيقات"
 
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "+ This screen: %s"
 msgstr "+ هذه الشاشة: %s"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:141
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "اختيار التطبيقات غير التابعة لـ Odoo S.A. التي تعرّف %s أو توسّعه: %s (الكل: %s)"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:144
 msgid "+ Upgrade needed (%s)"
 msgstr "+ تلزم الترقية (%s)"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:147
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "اختيار التطبيقات المثبتة التي ملف manifest الخاص بها على القرص أحدث من قاعدة البيانات: %s"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Picked:"
 msgstr "المختارة:"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "حدّد تطبيقات، أو اكتب أسماءها ثم Enter، لتنفيذ إجراء عليها."
 
-#: src/features/apps/apps.modules.ts:152
+#: src/features/apps/apps.modules.ts:154
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "ليس في القائمة بعد: «تفعيل» يشغّل «تحديث قائمة التطبيقات» أولًا"
 
-#: src/features/apps/apps.modules.ts:175
+#: src/features/apps/apps.modules.ts:177
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "أحدث على القرص (%s): «ترقية» تطبّقه"
 
-#: src/features/apps/apps.modules.ts:176
+#: src/features/apps/apps.modules.ts:178
 msgid "Older on disk (%s)"
 msgstr "أقدم على القرص (%s)"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:183
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s تطبيقات بانتظار عملية (%s): سينفذها Odoo مع عمليته التالية."
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:184
 msgid "Pending →"
 msgstr "قيد الانتظار ←"
 
@@ -1040,28 +1042,28 @@ msgstr "تطبيق الترقيات المجدولة"
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "«تطبيق الترقيات المجدولة» في Odoo: يثبّتها ويرقّيها ويلغي تثبيتها"
 
-#: src/features/apps/apps.pending.ts:37
 #: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel All"
 msgstr "إلغاء الكل"
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "إلغاء كل العمليات المنتظرة؟ تعود التطبيقات إلى مثبتة / غير مثبتة."
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Keep Them"
 msgstr "الإبقاء عليها"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:41
 msgid "Cancel the waiting operations"
 msgstr "إلغاء العمليات المنتظرة"
 
-#: src/features/apps/apps.pending.ts:45
+#: src/features/apps/apps.pending.ts:46
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "لا يُنفَّذ شيء: يعود كل تطبيق إلى مثبت أو غير مثبت"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 msgid "Waiting for"
 msgstr "بانتظار"
 
@@ -1545,7 +1547,7 @@ msgstr "حذف المقتطف «%s»؟"
 #: src/features/code/code.snippets.ts:70
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 #: src/features/security/security.ui.ts:17
 msgid "Delete"
 msgstr "حذف"
@@ -2106,7 +2108,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "تتطلب علامة تبويب الأداء صلاحيات الإعدادات (base.group_system) لقراءة ir.profile."
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session"
 msgstr "كل الجلسات"
 
@@ -2224,115 +2226,115 @@ msgstr "إيقاف التحليل"
 msgid "Start Profiling"
 msgstr "بدء التحليل"
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:199
 msgid "Collect:"
 msgstr "جمع:"
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Every query, its time and stack: always"
 msgstr "كل استعلام ووقته ومكدسه: دائمًا"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Python stacks"
 msgstr "مكدسات Python"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "يأخذ عيّنة من مكدس Python كل بضع ms، لمخطط اللهب"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "توجيهات QWeb المعروضة ووقتها (التقارير، صفحات الموقع الإلكتروني)"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "كل طلب في هذه الجلسة يكتب ir.profile؛ ولا تُسرد طلبات اللوحة نفسها."
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "أداة التحليل المدمجة في Odoo: SQL وPython لكل طلب في هذه الجلسة (صلاحيات الإعدادات)."
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Allowed on this database until %s."
 msgstr "مسموح على قاعدة البيانات هذه حتى %s."
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "غير مسموح على قاعدة البيانات هذه بعد: «بدء التحليل» يسأل عن المدة."
 
-#: src/features/perf/perf.tab.ts:213
+#: src/features/perf/perf.tab.ts:214
 msgid "Cannot change what the profiler collects."
 msgstr "تعذّر تغيير ما تجمعه أداة التحليل."
 
-#: src/features/perf/perf.tab.ts:219
+#: src/features/perf/perf.tab.ts:220
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "التحليل غير مسموح على قاعدة البيانات هذه. اسمح به لمدة:"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "5 minutes"
 msgstr "5 دقائق"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 hour"
 msgstr "ساعة واحدة"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 day"
 msgstr "يوم واحد"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(يكتب base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:227
 msgid "Profiling"
 msgstr "جارٍ التحليل"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:232
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "أُرسل (HTTP %s)، لكن لم يُعثر على ملف تحليل له."
 
-#: src/features/perf/perf.tab.ts:235
+#: src/features/perf/perf.tab.ts:236
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s استعلامات · مفتوح أدناه"
 
-#: src/features/perf/perf.tab.ts:247
+#: src/features/perf/perf.tab.ts:248
 msgid "Profiled"
 msgstr "تم التحليل"
 
-#: src/features/perf/perf.tab.ts:254
+#: src/features/perf/perf.tab.ts:255
 msgid "Nothing to delete."
 msgstr "لا شيء للحذف."
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: حذف %s من ملفات التحليل (ir.profile)؟ يشمل ذلك ملفات اللوحة نفسها، وهي غير مسرودة."
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:263
 msgid "Clean up:"
 msgstr "تنظيف:"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session (%s)"
 msgstr "هذه الجلسة (%s)"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session"
 msgstr "هذه الجلسة"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Mine"
 msgstr "جلساتي"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Your sessions"
 msgstr "جلساتك"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Every session of %s"
 msgstr "كل جلسات %s"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "كل ملفات التحليل في قاعدة البيانات (يحذفها Odoo بعد 30 يومًا على أي حال)"
 
@@ -3759,14 +3761,13 @@ msgstr "البيانات الخام"
 msgid "Check Again"
 msgstr "إعادة الفحص"
 
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.tab.ts:36
-msgid "Record #%s"
-msgstr "السجل #%s"
-
 #: src/features/security/security.tab.ts:62
 msgid "By model"
 msgstr "حسب النموذج"
+
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "هذا النموذج"
 
 #: src/features/security/security.tpl.html:27
 msgid "Archived too"
@@ -4135,10 +4136,6 @@ msgstr "✗ غير مترجم: يعرض Odoo القيمة الإنجليزية. 
 #: src/features/translations/translations.tab.ts:35
 msgid "Find a Text"
 msgstr "البحث عن نص"
-
-#: src/features/translations/translations.tab.ts:37
-msgid "View (%s)"
-msgstr "العرض (%s)"
 
 #: src/features/translations/translations.tab.ts:38
 msgid "Modules (.po)"

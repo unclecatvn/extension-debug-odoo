@@ -11,7 +11,7 @@
 <template data-tpl="find-bar">
   <form class="row find-bar" data-ref="form">
     <input type="search" data-ref="input" placeholder="A text shown on the page, e.g. Confirm Order" aria-label="A text shown on the page, e.g. Confirm Order" data-i18n="placeholder,aria-label" spellcheck="false">
-    <button type="submit" class="btn" data-ref="go" data-i18n="text">Find</button>
+    <button type="submit" class="btn primary" data-ref="go" data-i18n="text">Find</button>
     <button type="button" class="chip" data-ref="pick" title="Click a text on the Odoo page (Esc to cancel)" data-i18n="text,title">⌖ Pick on Page</button>
   </form>
 </template>
@@ -21,7 +21,7 @@
   <form class="editor-form" data-ref="form">
     <div class="editor-source" data-ref="source"></div>
     <div class="editor-fields" data-ref="fields"></div>
-    <div class="row"><button type="submit" class="btn" data-ref="save" data-i18n="text">Save Translations</button><span class="error" data-ref="error"></span></div>
+    <div class="row"><button type="submit" class="btn primary" data-ref="save" data-i18n="text">Save Translations</button><span class="error" data-ref="error"></span></div>
   </form>
 </template>
 <template data-tpl="editor-field">
@@ -46,7 +46,7 @@
       <input type="file" accept=".po,.pot" data-ref="file" aria-label=".po file" data-i18n="aria-label">
       <select data-ref="lang" aria-label="Language of the file" data-i18n="aria-label"></select>
       <label class="check"><input type="checkbox" data-ref="overwrite"> <span data-i18n="text">Replace the existing translations</span></label>
-      <button type="submit" class="btn" data-ref="go" data-i18n="text">Import</button>
+      <button type="submit" class="btn primary" data-ref="go" data-i18n="text">Import</button>
     </div>
     <div data-ref="out"></div>
   </form>

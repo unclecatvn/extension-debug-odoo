@@ -51,12 +51,14 @@ msgstr "最小化"
 #: src/entrypoints/panel/index.html:28
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:64
 msgid "Record"
 msgstr "レコード"
 
 #: src/entrypoints/panel/index.html:29
 #: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:34
 #: src/features/view/view.overview.ts:37
 msgid "View"
@@ -280,7 +282,7 @@ msgid "2 levels"
 msgstr "2 階層"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "すべて"
@@ -307,7 +309,7 @@ msgstr "図を幅に合わせる"
 
 #: src/features/apps/apps.graph.ts:125
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "%s modules"
 msgstr "%s 個のモジュール"
 
@@ -496,7 +498,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "アプリリストを更新してから、依存モジュールと一緒にインストール"
 
 #: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -842,7 +844,7 @@ msgid "Pick %s"
 msgstr "%s を選択"
 
 #: src/features/apps/apps.modules.ts:63
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 #: src/features/translations/translations.modules.ts:124
 msgid "Module"
 msgstr "モジュール"
@@ -863,78 +865,78 @@ msgstr "%s/%s 個のモジュール"
 msgid "Pick at least one module."
 msgstr "モジュールを 1 つ以上選択してください。"
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "有効化"
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "アプリリストを更新してから、選択したモジュールを依存モジュールと一緒にインストール"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "選択したモジュールをアップグレード（インストール済のもののみ）"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open Forms ↗"
 msgstr "フォームを開く ↗"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "選択した各モジュールのフォームを新しいタブで開く"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "クリア"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 msgid "Unpick every module"
 msgstr "すべてのモジュールの選択を解除"
 
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "+ This screen: %s"
 msgstr "+ この画面：%s"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:141
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "%s を定義・拡張している Odoo S.A. 以外のモジュールを選択：%s（全体：%s）"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:144
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 要アップグレード（%s）"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:147
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "ディスク上のマニフェストがデータベースより新しいインストール済モジュールを選択：%s"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Picked:"
 msgstr "選択中："
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "モジュールにチェックを入れるか、名前を入力して Enter を押すと操作対象になります。"
 
-#: src/features/apps/apps.modules.ts:152
+#: src/features/apps/apps.modules.ts:154
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "まだ一覧にありません：有効化すると最初にアプリリストを更新します"
 
-#: src/features/apps/apps.modules.ts:175
+#: src/features/apps/apps.modules.ts:177
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "ディスク上の方が新しい（%s）：アップグレードで反映されます"
 
-#: src/features/apps/apps.modules.ts:176
+#: src/features/apps/apps.modules.ts:178
 msgid "Older on disk (%s)"
 msgstr "ディスク上の方が古い（%s）"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:183
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s 個のモジュールが操作待ちです（%s）：Odoo は次の操作時にそれらも実行します。"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:184
 msgid "Pending →"
 msgstr "保留中 →"
 
@@ -1040,28 +1042,28 @@ msgstr "スケジュールされた更新を適用"
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "Odoo の「スケジュールされた更新を適用」：それらをインストール・アップグレード・アンインストールします"
 
-#: src/features/apps/apps.pending.ts:37
 #: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel All"
 msgstr "すべてキャンセル"
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "待機中の操作をすべてキャンセルしますか？モジュールはインストール済／未インストールに戻ります。"
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Keep Them"
 msgstr "そのままにする"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:41
 msgid "Cancel the waiting operations"
 msgstr "待機中の操作をキャンセル"
 
-#: src/features/apps/apps.pending.ts:45
+#: src/features/apps/apps.pending.ts:46
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "何も実行されず、各モジュールはインストール済または未インストールに戻ります"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 msgid "Waiting for"
 msgstr "待機中の操作"
 
@@ -1545,7 +1547,7 @@ msgstr "スニペット「%s」を削除しますか？"
 #: src/features/code/code.snippets.ts:70
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 #: src/features/security/security.ui.ts:17
 msgid "Delete"
 msgstr "削除"
@@ -2106,7 +2108,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "性能タブで ir.profile を読み取るには管理設定権限 (base.group_system) が必要です。"
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session"
 msgstr "全セッション"
 
@@ -2224,115 +2226,115 @@ msgstr "プロファイリング停止"
 msgid "Start Profiling"
 msgstr "プロファイリング開始"
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:199
 msgid "Collect:"
 msgstr "収集："
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Every query, its time and stack: always"
 msgstr "すべてのクエリとその時間・スタック：常に収集"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Python stacks"
 msgstr "Python スタック"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "フレームグラフ用に、数 ms ごとに Python スタックをサンプリング"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "レンダリングされた QWeb ディレクティブとその時間（レポート、ウェブサイトのページ）"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "このセッションの各リクエストが ir.profile を書き込みます。パネル自身のものは一覧に表示されません。"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "Odoo 内蔵のプロファイラ：このセッションの各リクエストの SQL と Python（管理設定権限が必要）。"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Allowed on this database until %s."
 msgstr "このデータベースでは %s まで許可されています。"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "このデータベースではまだ許可されていません：プロファイリング開始時に期間を選択します。"
 
-#: src/features/perf/perf.tab.ts:213
+#: src/features/perf/perf.tab.ts:214
 msgid "Cannot change what the profiler collects."
 msgstr "プロファイラの収集対象を変更できません。"
 
-#: src/features/perf/perf.tab.ts:219
+#: src/features/perf/perf.tab.ts:220
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "このデータベースではプロファイリングが許可されていません。許可する期間："
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "5 minutes"
 msgstr "5 分"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 hour"
 msgstr "1 時間"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 day"
 msgstr "1 日"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "(writes base.profiling_enabled_until)"
 msgstr "（base.profiling_enabled_until に書き込み）"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:227
 msgid "Profiling"
 msgstr "プロファイリング"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:232
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "送信しました（HTTP %s）が、そのプロファイルが見つかりません。"
 
-#: src/features/perf/perf.tab.ts:235
+#: src/features/perf/perf.tab.ts:236
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s 件のクエリ · 下に表示"
 
-#: src/features/perf/perf.tab.ts:247
+#: src/features/perf/perf.tab.ts:248
 msgid "Profiled"
 msgstr "プロファイル済"
 
-#: src/features/perf/perf.tab.ts:254
+#: src/features/perf/perf.tab.ts:255
 msgid "Nothing to delete."
 msgstr "削除するものはありません。"
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s：%s 件のプロファイル (ir.profile) を削除しますか？一覧に表示されないパネル自身のものも含まれます。"
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:263
 msgid "Clean up:"
 msgstr "クリーンアップ："
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session (%s)"
 msgstr "このセッション（%s）"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session"
 msgstr "このセッション"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Mine"
 msgstr "自分の分"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Your sessions"
 msgstr "自分のセッション"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Every session of %s"
 msgstr "%s の全セッション"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "データベースの全プロファイル（Odoo はいずれにせよ 30 日後に削除します）"
 
@@ -3759,14 +3761,13 @@ msgstr "生データ"
 msgid "Check Again"
 msgstr "再チェック"
 
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.tab.ts:36
-msgid "Record #%s"
-msgstr "レコード #%s"
-
 #: src/features/security/security.tab.ts:62
 msgid "By model"
 msgstr "モデル別"
+
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "このモデル"
 
 #: src/features/security/security.tpl.html:27
 msgid "Archived too"
@@ -4135,10 +4136,6 @@ msgstr "✗ 未翻訳：Odoo は英語の値を表示します。行をクリッ
 #: src/features/translations/translations.tab.ts:35
 msgid "Find a Text"
 msgstr "テキスト検索"
-
-#: src/features/translations/translations.tab.ts:37
-msgid "View (%s)"
-msgstr "ビュー（%s）"
 
 #: src/features/translations/translations.tab.ts:38
 msgid "Modules (.po)"

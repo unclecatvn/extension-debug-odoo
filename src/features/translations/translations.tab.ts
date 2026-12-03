@@ -8,7 +8,7 @@
 // translations.data.ts reads and writes, translations.logic.ts is pure. 18.0 / 19.0: the code translations' route
 // (odoo/adapter.ts → i18n), the rest is the same.
 import { _t } from '../../i18n/i18n.ts';
-import { segmented } from '../../ui/parts.ts';
+import { subnav } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { readLangs } from './translations.data.ts';
 import { findView } from './translations.find.ts';
@@ -33,15 +33,15 @@ export const translationsTab: TabModule = {
       const c: TranslationsCtx = { page, a: odoo.adapter, s, langs, columns, rerender: draw };
       const views: [View, string][] = [
         ['find', _t('Find a Text')],
-        ...(page.model && page.resId ? [['record', _t('Record #%s', page.resId)] as [View, string]] : []),
-        ...(page.model && page.viewType ? [['view', _t('View (%s)', page.viewType)] as [View, string]] : []),
+        ...(page.model && page.resId ? [['record', _t('Record')] as [View, string]] : []), // named by its role: which one, the header says
+        ...(page.model && page.viewType ? [['view', _t('View')] as [View, string]] : []),
         ['modules', _t('Modules (.po)')],
         ['langs', _t('Languages')],
       ];
       const shown = views.some(([v]) => v === s.view) ? s.view! : 'find';
       const r = tpl('view', { view: HTMLDivElement, head: HTMLDivElement, body: HTMLDivElement }).refs;
       const show = (v: View) => { s.view = v; r.body.replaceChildren(); RENDER[v](r.body, c); };
-      r.head.append(segmented(views, shown, show));
+      r.head.append(subnav(views, shown, show));
       section.append(r.view);
       show(shown);
     };

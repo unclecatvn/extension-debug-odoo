@@ -51,12 +51,14 @@ msgstr "Minimize"
 #: src/entrypoints/panel/index.html:28
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:64
 msgid "Record"
 msgstr "Record"
 
 #: src/entrypoints/panel/index.html:29
 #: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:34
 #: src/features/view/view.overview.ts:37
 msgid "View"
@@ -280,7 +282,7 @@ msgid "2 levels"
 msgstr "2 levels"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "All"
@@ -307,7 +309,7 @@ msgstr "Fit the diagram to the width"
 
 #: src/features/apps/apps.graph.ts:125
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "%s modules"
 msgstr "%s modules"
 
@@ -496,7 +498,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "Update Apps List, then install it with its dependencies"
 
 #: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -842,7 +844,7 @@ msgid "Pick %s"
 msgstr "Pick %s"
 
 #: src/features/apps/apps.modules.ts:63
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 #: src/features/translations/translations.modules.ts:124
 msgid "Module"
 msgstr "Module"
@@ -863,78 +865,78 @@ msgstr "%s/%s modules"
 msgid "Pick at least one module."
 msgstr "Pick at least one module."
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "Activate"
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Update Apps List, then install the picked modules with their dependencies"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Upgrade the picked modules (must be installed)"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open Forms ↗"
 msgstr "Open Forms ↗"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "Open each picked module's form in a new tab"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Clear"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 msgid "Unpick every module"
 msgstr "Unpick every module"
 
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "+ This screen: %s"
 msgstr "+ This screen: %s"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:141
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:144
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Upgrade needed (%s)"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:147
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Pick the installed modules whose manifest on disk is newer than the database: %s"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Picked:"
 msgstr "Picked:"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Tick modules, or type names then Enter, to act on them."
 
-#: src/features/apps/apps.modules.ts:152
+#: src/features/apps/apps.modules.ts:154
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Not in the list yet: Activate runs Update Apps List first"
 
-#: src/features/apps/apps.modules.ts:175
+#: src/features/apps/apps.modules.ts:177
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Newer on disk (%s): Upgrade applies it"
 
-#: src/features/apps/apps.modules.ts:176
+#: src/features/apps/apps.modules.ts:178
 msgid "Older on disk (%s)"
 msgstr "Older on disk (%s)"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:183
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s modules wait for an operation (%s): Odoo runs them at its next one."
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:184
 msgid "Pending →"
 msgstr "Pending →"
 
@@ -1040,28 +1042,28 @@ msgstr "Apply Scheduled Upgrades"
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 
-#: src/features/apps/apps.pending.ts:37
 #: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel All"
 msgstr "Cancel All"
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "Cancel every waiting operation? The modules go back to installed / not installed."
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Keep Them"
 msgstr "Keep Them"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:41
 msgid "Cancel the waiting operations"
 msgstr "Cancel the waiting operations"
 
-#: src/features/apps/apps.pending.ts:45
+#: src/features/apps/apps.pending.ts:46
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "Nothing runs: each module goes back to installed or not installed"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 msgid "Waiting for"
 msgstr "Waiting for"
 
@@ -1545,7 +1547,7 @@ msgstr "Delete the snippet \"%s\"?"
 #: src/features/code/code.snippets.ts:70
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 #: src/features/security/security.ui.ts:17
 msgid "Delete"
 msgstr "Delete"
@@ -2106,7 +2108,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session"
 msgstr "Every session"
 
@@ -2224,115 +2226,115 @@ msgstr "Stop Profiling"
 msgid "Start Profiling"
 msgstr "Start Profiling"
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:199
 msgid "Collect:"
 msgstr "Collect:"
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Every query, its time and stack: always"
 msgstr "Every query, its time and stack: always"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Python stacks"
 msgstr "Python stacks"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Samples the Python stack every few ms, for the flame graph"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "The QWeb directives rendered and their time (reports, website pages)"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Each request of this session writes an ir.profile; the panel's own are not listed."
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Allowed on this database until %s."
 msgstr "Allowed on this database until %s."
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "Not allowed on this database yet: Start Profiling asks for how long."
 
-#: src/features/perf/perf.tab.ts:213
+#: src/features/perf/perf.tab.ts:214
 msgid "Cannot change what the profiler collects."
 msgstr "Cannot change what the profiler collects."
 
-#: src/features/perf/perf.tab.ts:219
+#: src/features/perf/perf.tab.ts:220
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "Profiling is not allowed on this database. Allow it for:"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "5 minutes"
 msgstr "5 minutes"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 hour"
 msgstr "1 hour"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 day"
 msgstr "1 day"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(writes base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:227
 msgid "Profiling"
 msgstr "Profiling"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:232
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Sent (HTTP %s), but no profile of it was found."
 
-#: src/features/perf/perf.tab.ts:235
+#: src/features/perf/perf.tab.ts:236
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s queries · opened below"
 
-#: src/features/perf/perf.tab.ts:247
+#: src/features/perf/perf.tab.ts:248
 msgid "Profiled"
 msgstr "Profiled"
 
-#: src/features/perf/perf.tab.ts:254
+#: src/features/perf/perf.tab.ts:255
 msgid "Nothing to delete."
 msgstr "Nothing to delete."
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:263
 msgid "Clean up:"
 msgstr "Clean up:"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session (%s)"
 msgstr "This session (%s)"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session"
 msgstr "This session"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Mine"
 msgstr "Mine"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Your sessions"
 msgstr "Your sessions"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Every session of %s"
 msgstr "Every session of %s"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Every profile of the database (Odoo deletes them after 30 days anyway)"
 
@@ -3759,14 +3761,13 @@ msgstr "Raw data"
 msgid "Check Again"
 msgstr "Check Again"
 
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.tab.ts:36
-msgid "Record #%s"
-msgstr "Record #%s"
-
 #: src/features/security/security.tab.ts:62
 msgid "By model"
 msgstr "By model"
+
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "This model"
 
 #: src/features/security/security.tpl.html:27
 msgid "Archived too"
@@ -4135,10 +4136,6 @@ msgstr "✗ not translated: Odoo shows the English value. Click a row to edit."
 #: src/features/translations/translations.tab.ts:35
 msgid "Find a Text"
 msgstr "Find a Text"
-
-#: src/features/translations/translations.tab.ts:37
-msgid "View (%s)"
-msgstr "View (%s)"
 
 #: src/features/translations/translations.tab.ts:38
 msgid "Modules (.po)"

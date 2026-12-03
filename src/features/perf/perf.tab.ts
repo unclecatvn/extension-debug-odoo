@@ -179,6 +179,7 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     toggle.disabled = true;
     (recording ? setProfiling(false).then(redraw) : start()).catch((e: unknown) => { toggle.disabled = false; fail(e); });
   });
+  toggle.classList.add('primary'); // the main action of the tab (docs/UI.md → Actions and safety)
   r.actions.append(toggle);
 
   // what it collects: SQL always; the rest saved, and applied at once while recording

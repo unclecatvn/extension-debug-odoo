@@ -57,6 +57,30 @@ export function segmented<V extends string>(options: readonly [V, string][], cur
   return seg;
 }
 
+/**
+ * Sub-nav (docs/UI.md → A tab's skeleton): the views of a tab, a tab list under the tabs; `onPick` when another view is
+ * chosen. The arrow keys move the focus, Enter or Space opens the view (a view reads the server: not on every arrow).
+ */
+export function subnav<V extends string>(views: readonly [V, string][], current: V, onPick: (v: V) => void): HTMLElement {
+  const { nav } = tpl('subnav', { nav: HTMLDivElement }).refs;
+  const buttons = views.map(([value, label]) => {
+    const { button } = tpl('subnav-item', { button: HTMLButtonElement }).refs;
+    button.textContent = label;
+    button.addEventListener('click', () => { if (button.getAttribute('aria-selected') !== 'true') { mark(value); onPick(value); } });
+    return [value, button] as const;
+  });
+  const mark = (on: V) => {
+    for (const [value, button] of buttons) {
+      button.setAttribute('aria-selected', String(value === on));
+      button.tabIndex = value === on ? 0 : -1;
+    }
+  };
+  mark(current);
+  nav.append(...buttons.map(([, b]) => b));
+  roving(nav, 'button', () => 'x');
+  return nav;
+}
+
 export function frag(...nodes: (Node | null | undefined | false)[]): DocumentFragment {
   const f = document.createDocumentFragment();
   f.append(...nodes.filter((n): n is Node => !!n));

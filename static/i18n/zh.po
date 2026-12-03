@@ -51,12 +51,14 @@ msgstr "最小化"
 #: src/entrypoints/panel/index.html:28
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:64
 msgid "Record"
 msgstr "记录"
 
 #: src/entrypoints/panel/index.html:29
 #: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:34
 #: src/features/view/view.overview.ts:37
 msgid "View"
@@ -280,7 +282,7 @@ msgid "2 levels"
 msgstr "2 层"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "全部"
@@ -307,7 +309,7 @@ msgstr "让图适应宽度"
 
 #: src/features/apps/apps.graph.ts:125
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "%s modules"
 msgstr "%s 个模块"
 
@@ -496,7 +498,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "先更新应用程序列表，再连同其依赖一起安装"
 
 #: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade"
 msgstr "升级"
 
@@ -842,7 +844,7 @@ msgid "Pick %s"
 msgstr "选取 %s"
 
 #: src/features/apps/apps.modules.ts:63
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 #: src/features/translations/translations.modules.ts:124
 msgid "Module"
 msgstr "模块"
@@ -863,78 +865,78 @@ msgstr "%s/%s 个模块"
 msgid "Pick at least one module."
 msgstr "请至少选取一个模块。"
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "启用"
 
-#: src/features/apps/apps.modules.ts:125
+#: src/features/apps/apps.modules.ts:124
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "先更新应用程序列表，再连同依赖一起安装已选模块"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:128
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "升级已选模块（须已安装）"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open Forms ↗"
 msgstr "打开表单 ↗"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "在新标签页中分别打开每个已选模块的表单"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "清除"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:131
 msgid "Unpick every module"
 msgstr "取消选取所有模块"
 
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:138
 msgid "+ This screen: %s"
 msgstr "+ 当前界面：%s"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:141
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "选取定义或扩展 %s 的非 Odoo S.A. 模块：%s（全部：%s）"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:144
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 需要升级 (%s)"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:147
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "选取磁盘上 manifest 比数据库新的已安装模块：%s"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Picked:"
 msgstr "已选："
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:150
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "勾选模块，或输入名称后按 Enter，再对其执行操作。"
 
-#: src/features/apps/apps.modules.ts:152
+#: src/features/apps/apps.modules.ts:154
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "尚不在列表中：“启用”会先执行“更新应用程序列表”"
 
-#: src/features/apps/apps.modules.ts:175
+#: src/features/apps/apps.modules.ts:177
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "磁盘上较新 (%s)：执行“升级”即可应用"
 
-#: src/features/apps/apps.modules.ts:176
+#: src/features/apps/apps.modules.ts:178
 msgid "Older on disk (%s)"
 msgstr "磁盘上较旧 (%s)"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:183
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s 个模块在等待操作 (%s)：Odoo 会在下一次模块操作时执行它们。"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:184
 msgid "Pending →"
 msgstr "待处理 →"
 
@@ -1040,28 +1042,28 @@ msgstr "执行已安排升级"
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "Odoo 的“执行已安排升级”：安装、升级和卸载这些模块"
 
-#: src/features/apps/apps.pending.ts:37
 #: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel All"
 msgstr "全部取消"
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "取消所有等待中的操作？这些模块将回到已安装 / 未安装状态。"
 
-#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:39
 msgid "Keep Them"
 msgstr "保留"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:41
 msgid "Cancel the waiting operations"
 msgstr "取消等待中的操作"
 
-#: src/features/apps/apps.pending.ts:45
+#: src/features/apps/apps.pending.ts:46
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "不执行任何操作：每个模块回到已安装或未安装状态"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:48
 msgid "Waiting for"
 msgstr "等待操作"
 
@@ -1545,7 +1547,7 @@ msgstr "删除代码片段“%s”？"
 #: src/features/code/code.snippets.ts:70
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 #: src/features/security/security.ui.ts:17
 msgid "Delete"
 msgstr "删除"
@@ -2106,7 +2108,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "“性能”标签页需要“设置”权限 (base.group_system) 才能读取 ir.profile。"
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session"
 msgstr "所有会话"
 
@@ -2224,115 +2226,115 @@ msgstr "停止性能分析"
 msgid "Start Profiling"
 msgstr "开始性能分析"
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:199
 msgid "Collect:"
 msgstr "收集："
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Every query, its time and stack: always"
 msgstr "每条查询及其耗时和调用栈：始终收集"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Python stacks"
 msgstr "Python 调用栈"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "每隔几毫秒采样一次 Python 调用栈，用于火焰图"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "渲染的 QWeb 指令及其耗时（报表、网站页面）"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "此会话的每个请求都会写入一条 ir.profile；面板自身的请求不列出。"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "Odoo 内置性能分析器：记录此会话中每个请求的 SQL 和 Python（需“设置”权限）。"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Allowed on this database until %s."
 msgstr "此数据库允许至 %s。"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "此数据库尚未允许：“开始性能分析”时会询问允许多久。"
 
-#: src/features/perf/perf.tab.ts:213
+#: src/features/perf/perf.tab.ts:214
 msgid "Cannot change what the profiler collects."
 msgstr "无法更改性能分析器的收集项。"
 
-#: src/features/perf/perf.tab.ts:219
+#: src/features/perf/perf.tab.ts:220
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "此数据库不允许性能分析。允许时长："
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "5 minutes"
 msgstr "5 分钟"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 hour"
 msgstr "1 小时"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "1 day"
 msgstr "1 天"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "(writes base.profiling_enabled_until)"
 msgstr "（写入 base.profiling_enabled_until）"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:227
 msgid "Profiling"
 msgstr "正在分析"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:232
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "已发送 (HTTP %s)，但未找到其性能记录。"
 
-#: src/features/perf/perf.tab.ts:235
+#: src/features/perf/perf.tab.ts:236
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s 条查询 · 已在下方打开"
 
-#: src/features/perf/perf.tab.ts:247
+#: src/features/perf/perf.tab.ts:248
 msgid "Profiled"
 msgstr "已分析"
 
-#: src/features/perf/perf.tab.ts:254
+#: src/features/perf/perf.tab.ts:255
 msgid "Nothing to delete."
 msgstr "没有可删除的内容。"
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s：删除 %s 条性能记录 (ir.profile)？其中包括未列出的面板自身记录。"
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:263
 msgid "Clean up:"
 msgstr "清理："
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session (%s)"
 msgstr "此会话 (%s)"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "This session"
 msgstr "此会话"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Mine"
 msgstr "我的"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Your sessions"
 msgstr "你的会话"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "Every session of %s"
 msgstr "%s 的所有会话"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "数据库中的所有性能记录（Odoo 本来也会在 30 天后删除它们）"
 
@@ -3759,14 +3761,13 @@ msgstr "原始数据"
 msgid "Check Again"
 msgstr "重新检查"
 
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.tab.ts:36
-msgid "Record #%s"
-msgstr "记录 #%s"
-
 #: src/features/security/security.tab.ts:62
 msgid "By model"
 msgstr "按模型"
+
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "此模型"
 
 #: src/features/security/security.tpl.html:27
 msgid "Archived too"
@@ -4135,10 +4136,6 @@ msgstr "✗ 未翻译：Odoo 显示英文值。单击行即可编辑。"
 #: src/features/translations/translations.tab.ts:35
 msgid "Find a Text"
 msgstr "查找文本"
-
-#: src/features/translations/translations.tab.ts:37
-msgid "View (%s)"
-msgstr "视图 (%s)"
 
 #: src/features/translations/translations.tab.ts:38
 msgid "Modules (.po)"

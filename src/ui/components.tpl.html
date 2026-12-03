@@ -167,7 +167,15 @@
   </dialog>
 </template>
 
-<!-- Segmented control (parts.ts → segmented): one button per option. -->
+<!-- Sub-nav (parts.ts → subnav): the views of a tab, one shown. -->
+<template data-tpl="subnav">
+  <div class="subnav" role="tablist" data-ref="nav"></div>
+</template>
+<template data-tpl="subnav-item">
+  <button type="button" role="tab" aria-selected="false" data-ref="button"></button>
+</template>
+
+<!-- Segmented control (parts.ts → segmented): a mode or a format, one button per option. -->
 <template data-tpl="seg">
   <div class="seg" role="radiogroup" data-ref="seg"></div>
 </template>

@@ -186,9 +186,18 @@ input[type=search], select { background-color: var(--surface); border: 1px solid
 select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 10px center; background-size: 14px;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>"); }
 [dir=rtl] select { background-position: left 10px center; }
-.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; min-height: 24px; padding: 2px 8px; white-space: nowrap; } /* 24px: the least a target is */
-.btn { border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: var(--r); padding: 4px 8px; text-decoration: none; font-weight: 600; }
-.btn:hover { background: var(--hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+/* Three things that never look alike (docs/UI.md → Components):
+   - a button does something: a rectangle, its label in 600. .btn, and .primary for the one main action of a view;
+     a .chip without aria-pressed is its small size, for a row or a filter bar.
+   - a toggle chip filters, on or off: a pill, tinted and ticked when on (.chip[aria-pressed]).
+   - a tag says a fact about a thing and is not clicked: a small grey pill (.pill).
+   ponytail: the small button keeps the class "chip" and is told apart by :not([aria-pressed]); a .btn.sm of its own when
+   a third size is needed. */
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); min-height: 24px; padding: 2px 8px; white-space: nowrap; font-weight: 600; } /* 24px: the least a target is */
+.chip[aria-pressed] { border-radius: 999px; font-weight: 400; }
+.chip[aria-pressed=true]::before { content: '✓'; margin-inline-end: 4px; } /* on: never by colour alone */
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: var(--r); padding: 4px 8px; text-decoration: none; font-weight: 600; }
+.btn:hover, .chip:not([aria-pressed]):hover { background: var(--hover); border-color: var(--border); }
 
 /* key/value */
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
@@ -630,8 +639,12 @@ label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--
 .trybar.applied { background: var(--ok-soft); }
 .subview { margin-top: 12px; }
 .subview-head { margin-bottom: 12px; }
-.subview-head .seg { display: flex; flex-wrap: wrap; } /* every view in sight: a second line when narrow */
-.subview-head .seg button { white-space: nowrap; }
+/* Sub-nav (parts.ts → subnav): the views of a tab, a line of names under the tabs. The open one has two cues, its weight
+   and the accent line under it. Every view in sight: a second line when narrow, nothing scrolls away. */
+.subnav { flex: 1; display: flex; flex-wrap: wrap; gap: 0 4px; box-shadow: inset 0 -1px var(--line); }
+.subnav button { border: 0; border-radius: 4px 4px 0 0; background: none; padding: 6px 8px; color: var(--muted); white-space: nowrap; }
+.subnav button:hover { background: var(--hover); color: var(--fg); }
+.subnav button[aria-selected=true] { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
 .subview-body { display: flex; flex-direction: column; gap: 12px; }
 .subview-body > * { margin: 0; }
 .subview-body .story-title { margin: 6px 0 -4px; }
@@ -1011,9 +1024,6 @@ table.compare-table { border: 0; border-radius: 0; }
 .sys-section > .story-title { margin: 12px 0 -2px; }
 .sys-section > :is(.note, .legend) { margin: 0; }
 .sys-section > :is(button, .btn) { align-self: flex-start; }
-/* the views (Record, By model, the model, Groups, System): when they wrap (a long model name), each line is filled, no
-   button left alone at the start of a line */
-.subview-head .seg button { flex: 1 1 auto; }
 
 /* Dialog (ui/dialog.ts): asked before what cannot be undone. The browser's own top layer: nothing to stack. */
 .dialog { width: min(360px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }

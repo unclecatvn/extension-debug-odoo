@@ -121,8 +121,10 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       ops.push(b);
       return b;
     };
+    const activateBtn = op(_t('Activate'), _t('Update Apps List, then install the picked modules with their dependencies'), (list, begin) => activate(list, c.a, simulate, begin));
+    activateBtn.classList.add('primary'); // the main action on the picked modules
     p.actions.append(
-      op(_t('Activate'), _t('Update Apps List, then install the picked modules with their dependencies'), (list, begin) => activate(list, c.a, simulate, begin)),
+      activateBtn,
       op(_t('Upgrade'), _t('Upgrade the picked modules (must be installed)'), (list, begin) => upgrade(list, c.a, begin)),
       op(_t('Open Forms ↗'), _t('Open each picked module\'s form in a new tab'), (list, begin) => openModuleForms(list, c.page.origin, begin)),
     );

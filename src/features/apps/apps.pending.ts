@@ -34,6 +34,7 @@ export function pendingView(body: HTMLElement, c: AppsCtx) {
         setTimeout(() => void reloadPage(), 800);
       });
     }, 'btn', _t('Odoo\'s Apply Scheduled Upgrades: installs, upgrades and uninstalls them'));
+    apply.classList.add('primary');
     const cancel = button(_t('Cancel All'), async () => {
       if (!await confirmAction(_t('Cancel every waiting operation? The modules go back to installed / not installed.'), _t('Cancel All'), { dismiss: _t('Keep Them') })) return;
       void run(log, ops, async (begin) => {
