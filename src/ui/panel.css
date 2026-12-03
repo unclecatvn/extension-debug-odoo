@@ -652,6 +652,15 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 /* ---------- Security tab (features/security): a bar, then five views of permission tables ---------- */
 .sec-bar { padding: 12px; display: flex; flex-direction: column; gap: 12px; overflow: visible; }
 .sec-bar .facts { gap: 8px 16px; align-items: center; }
+/* who the tab is about, on one line; the searches unfold under it (Change) */
+.sec-who > summary { display: flex; align-items: center; gap: 8px; padding: 0; color: var(--fg); list-style: none; }
+.sec-who > summary::-webkit-details-marker { display: none; }
+.sec-who > summary > .muted { flex: none; font-size: var(--fs-xs); }
+.who-line { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sec-change { flex: none; color: var(--accent); font-size: var(--fs-xs); }
+.sec-who[open] > summary { margin-bottom: 12px; }
+.sec-who[open] .sec-change { visibility: hidden; }
+.sec-bar > :empty { display: none; } /* the box for what a write answers: no gap kept for it while empty */
 .sec-bar dt { color: var(--muted); font-size: var(--fs-xs); }
 .sec-bar dd { margin: 0; align-items: center; }
 .user-pick { flex: 1 1 260px; align-items: center; }

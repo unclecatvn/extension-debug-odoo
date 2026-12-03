@@ -162,6 +162,7 @@ msgstr "Tastenkürzel"
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:228
 #: src/features/security/security.groups.ts:264
+#: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "Änderung"
 
@@ -1167,7 +1168,7 @@ msgstr "Keine Antwort – ist das eine Odoo-Seite?"
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
 #: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:208
+#: src/features/code/code.tab.ts:213
 msgid "The screen changed before the run. Run again."
 msgstr "Der Bildschirm hat sich vor der Ausführung geändert. Erneut ausführen."
 
@@ -1679,6 +1680,7 @@ msgid "Read the selection again"
 msgstr "Auswahl erneut lesen"
 
 #: src/features/code/code.tab.ts:90
+#: src/features/code/code.tab.ts:106
 msgid "Run"
 msgstr "Ausführen"
 
@@ -1694,37 +1696,37 @@ msgstr "Auto-Aktualisierung"
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "Nach einer schreibenden Ausführung die Daten der Ansicht neu laden (soft_reload), nicht die ganze Seite"
 
-#: src/features/code/code.tab.ts:125
+#: src/features/code/code.tab.ts:130
 msgid "Snippets"
 msgstr "Snippets"
 
-#: src/features/code/code.tab.ts:125
+#: src/features/code/code.tab.ts:130
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "Mitgelieferte Snippets und die für dieses Odoo gespeicherten"
 
-#: src/features/code/code.tab.ts:126
+#: src/features/code/code.tab.ts:131
 msgid "History"
 msgstr "Verlauf"
 
-#: src/features/code/code.tab.ts:126
+#: src/features/code/code.tab.ts:131
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "Letzte Ausführungen ansehen, Code wiederherstellen oder eine Ausführung als Snippet speichern"
 
-#: src/features/code/code.tab.ts:127
+#: src/features/code/code.tab.ts:132
 msgid "Guide: available variables, recordset API, examples"
 msgstr "Hilfe: verfügbare Variablen, Recordset-API, Beispiele"
 
-#: src/features/code/code.tab.ts:152
-#: src/features/code/code.tab.ts:163
+#: src/features/code/code.tab.ts:157
+#: src/features/code/code.tab.ts:168
 msgid "Name of the snippet:"
 msgstr "Name des Snippets:"
 
-#: src/features/code/code.tab.ts:152
-#: src/features/code/code.tab.ts:163
+#: src/features/code/code.tab.ts:157
+#: src/features/code/code.tab.ts:168
 msgid "Save Snippet"
 msgstr "Snippet speichern"
 
-#: src/features/code/code.tab.ts:209
+#: src/features/code/code.tab.ts:214
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python läuft als Serveraktion: Dafür sind Einstellungsrechte (base.group_system) nötig."
 
@@ -2697,96 +2699,104 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "Als cURL kopieren"
 
-#: src/features/security/security.bar.ts:26
+#: src/features/security/security.bar.ts:29
 #: src/features/security/security.system.ts:46
+#: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "Benutzer"
 
-#: src/features/security/security.bar.ts:33
+#: src/features/security/security.bar.ts:37
 msgid "Search a user by name or login…"
 msgstr "Benutzer nach Name oder Login suchen…"
 
-#: src/features/security/security.bar.ts:34
+#: src/features/security/security.bar.ts:38
 #: src/features/security/security.system.ts:62
 #: src/features/security/security.system.ts:73
 msgid "Companies"
 msgstr "Unternehmen"
 
-#: src/features/security/security.bar.ts:37
-msgid "My User"
-msgstr "Mein Benutzer"
-
-#: src/features/security/security.bar.ts:44
-msgid "Compare with"
-msgstr "Vergleichen mit"
-
-#: src/features/security/security.bar.ts:48
-msgid "Stop comparing"
-msgstr "Vergleich beenden"
-
-#: src/features/security/security.bar.ts:52
-msgid "Another user, to compare…"
-msgstr "Anderer Benutzer zum Vergleichen…"
-
-#: src/features/security/security.bar.ts:60
-msgid "Include archived users in both searches"
-msgstr "Archivierte Benutzer in beide Suchen einbeziehen"
-
-#: src/features/security/security.bar.ts:78
-msgid "%s · #%s · %s groups"
-msgstr "%s · #%s · %s Gruppen"
-
-#: src/features/security/security.bar.ts:81
+#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:87
 msgid "me"
 msgstr "ich"
 
-#: src/features/security/security.bar.ts:82
+#: src/features/security/security.bar.ts:42
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+msgid "%s groups"
+msgstr "%s Gruppen"
+
+#: src/features/security/security.bar.ts:43
+msgid "My User"
+msgstr "Mein Benutzer"
+
+#: src/features/security/security.bar.ts:50
+msgid "Compare with"
+msgstr "Vergleichen mit"
+
+#: src/features/security/security.bar.ts:54
+msgid "Stop comparing"
+msgstr "Vergleich beenden"
+
+#: src/features/security/security.bar.ts:58
+msgid "Another user, to compare…"
+msgstr "Anderer Benutzer zum Vergleichen…"
+
+#: src/features/security/security.bar.ts:66
+msgid "Include archived users in both searches"
+msgstr "Archivierte Benutzer in beide Suchen einbeziehen"
+
+#: src/features/security/security.bar.ts:84
+msgid "%s · #%s · %s groups"
+msgstr "%s · #%s · %s Gruppen"
+
+#: src/features/security/security.bar.ts:88
 msgid "superuser"
 msgstr "Superuser"
 
-#: src/features/security/security.bar.ts:83
+#: src/features/security/security.bar.ts:89
 #: src/features/security/security.ui.ts:135
 msgid "public"
 msgstr "öffentlich"
 
-#: src/features/security/security.bar.ts:83
+#: src/features/security/security.bar.ts:89
 #: src/features/security/security.ui.ts:135
 msgid "portal"
 msgstr "Portal"
 
-#: src/features/security/security.bar.ts:84
+#: src/features/security/security.bar.ts:90
 #: src/features/security/security.ui.ts:135
 msgid "archived"
 msgstr "archiviert"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:104
 msgid "The current company (the first one on)"
 msgstr "Das aktuelle Unternehmen (das erste aktive)"
 
-#: src/features/security/security.bar.ts:108
+#: src/features/security/security.bar.ts:114
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "%s wird in allen Ansichten getestet: simuliert, nichts wird geschrieben."
 
-#: src/features/security/security.bar.ts:110
+#: src/features/security/security.bar.ts:116
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "%s zu %s hinzufügen?"
 
-#: src/features/security/security.bar.ts:110
+#: src/features/security/security.bar.ts:116
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "Zu %s hinzufügen"
 
-#: src/features/security/security.bar.ts:124
+#: src/features/security/security.bar.ts:130
 msgid "Applied…"
 msgstr "Angewendet…"
 
-#: src/features/security/security.bar.ts:129
+#: src/features/security/security.bar.ts:135
 msgid "Applied on %s: %s"
 msgstr "Angewendet auf %s: %s"
 
-#: src/features/security/security.bar.ts:130
+#: src/features/security/security.bar.ts:136
 msgid "Applied: access to this record didn't change."
 msgstr "Angewendet: Der Zugriff auf diesen Datensatz hat sich nicht geändert."
 
@@ -2826,11 +2836,6 @@ msgstr "Benutzer"
 #: src/features/security/security.groups.ts:46
 msgid "Other"
 msgstr "Andere"
-
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:72
-msgid "%s groups"
-msgstr "%s Gruppen"
 
 #: src/features/security/security.groups.ts:49
 msgid "%s has %s"
@@ -3587,7 +3592,6 @@ msgstr "Nicht sicher: Eine Regel konnte nicht geprüft werden"
 
 #: src/features/security/security.record.ts:144
 #: src/features/security/security.record.ts:145
-#: src/features/security/security.record.ts:148
 msgid "Result"
 msgstr "Ergebnis"
 
@@ -3769,43 +3773,43 @@ msgstr "Nach Modell"
 msgid "This model"
 msgstr "Dieses Modell"
 
-#: src/features/security/security.tpl.html:27
+#: src/features/security/security.tpl.html:33
 msgid "Archived too"
 msgstr "Auch archivierte"
 
-#: src/features/security/security.tpl.html:38
+#: src/features/security/security.tpl.html:44
 msgid "Apply"
 msgstr "Anwenden"
 
-#: src/features/security/security.tpl.html:39
+#: src/features/security/security.tpl.html:45
 msgid "Discard"
 msgstr "Verwerfen"
 
-#: src/features/security/security.tpl.html:61
+#: src/features/security/security.tpl.html:67
 msgid "Diagnose an access error message"
 msgstr "Eine Zugriffsfehlermeldung diagnostizieren"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:69
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "Die Meldung des Fehlerdialogs einfügen (der Entwicklermodus fügt Datensätze und Regeln hinzu)"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:69
 msgid "Access error message"
 msgstr "Zugriffsfehlermeldung"
 
-#: src/features/security/security.tpl.html:64
+#: src/features/security/security.tpl.html:70
 msgid "Diagnose"
 msgstr "Diagnostizieren"
 
-#: src/features/security/security.tpl.html:71
+#: src/features/security/security.tpl.html:77
 msgid "As written"
 msgstr "Wie geschrieben"
 
-#: src/features/security/security.tpl.html:72
+#: src/features/security/security.tpl.html:78
 msgid "For the user"
 msgstr "Für den Benutzer"
 
-#: src/features/security/security.tpl.html:111
+#: src/features/security/security.tpl.html:117
 msgid "No issue found."
 msgstr "Kein Problem gefunden."
 

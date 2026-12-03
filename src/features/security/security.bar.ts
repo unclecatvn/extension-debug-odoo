@@ -12,7 +12,10 @@ import { confirmAction } from '../../ui/dialog.ts';
 
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
-  const r = tpl('bar', { bar: HTMLDivElement, facts: HTMLDListElement }).refs;
+  const r = tpl('bar', { bar: HTMLDivElement, fold: HTMLDetailsElement, summary: HTMLSpanElement, facts: HTMLDListElement }).refs;
+  // set once, the settings fold to one line: the answer below comes first (docs/UI.md → Principles)
+  r.fold.open = !!s.barOpen;
+  r.fold.addEventListener('toggle', () => { s.barOpen = r.fold.open; });
   const fact = (label: string) => {
     const f = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
     f.label.textContent = label;
@@ -28,12 +31,15 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     s.uid = uid;
     if (s.compare === uid) s.compare = null; // not compared with themselves
     s.tried.clear(); s.baseline = null; s.companies = null; s.before = null;
+    s.barOpen = false;
     c.rerender();
   };
   user.append(userSearch(c.a, archived, _t('Search a user by name or login…'), pick));
   const comps = fact(_t('Companies')); // under the user: their switcher; removed when they have one company
   void c.sim.then(async (sim) => {
     const w = await who(sim, c, out);
+    const other = c.other ? await c.other.catch(() => null) : null;
+    r.summary.textContent = [sim.user.name, sim.isMe && `(${_t('me')})`, _t('%s groups', sim.groupIds.size), other && `↔ ${other.user.name}`].filter(Boolean).join(' · ');
     if (!sim.isMe) w.append(button(_t('My User'), () => { s.uid = null; if (s.compare === sim.user.id) s.compare = null; s.tried.clear(); s.baseline = null; s.companies = null; c.rerender(); }, 'chip'));
     user.prepend(w);
     if (sim.user.company_ids.length > 1) companies(comps, sim, c);
@@ -50,7 +56,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     }, () => {});
   } else {
     cmp.append(userSearch(c.a, archived, _t('Another user, to compare…'), (uid) => {
-      void c.sim.then((sim) => { if (uid !== sim.user.id) { s.compare = uid; c.rerender(); } });
+      void c.sim.then((sim) => { if (uid !== sim.user.id) { s.compare = uid; s.barOpen = false; c.rerender(); } });
     }));
   }
   // archived users too, in both searches: one box under them

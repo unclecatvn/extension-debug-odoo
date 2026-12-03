@@ -93,7 +93,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
     { label: [_t('→ for the user')], cells: aclSum, kind: 'sum' },
   ] });
 
-  if (resId == null) return [...out, result(sim, x, other, ox)];
+  if (resId == null) return [result(sim, x, other, ox), ...out]; // the answer first, its reasons under it (docs/UI.md → Principles)
 
   const own = input.rules.filter((r) => !r.via);
   const cellsOf = (r: Rule): Cell[] => MODES.map((m) => {
@@ -136,7 +136,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
         return { v, title: v === true ? _t('The parent record passes its rules') : v === false ? _t('The parent record doesn\'t pass its rules: refused') : _t('Could not be checked') }; }) },
     ] });
   }
-  return [...out, result(sim, x, other, ox)];
+  return [result(sim, x, other, ox), ...out];
 }
 
 function result(sim: Simulated, x: Assessment, other: Simulated | null, ox: Assessment | null): MxSection {
@@ -145,7 +145,7 @@ function result(sim: Simulated, x: Assessment, other: Simulated | null, ox: Asse
   if (other && ox?.verdicts.length) rows.push({ label: [_t('Result'), `(${other.user.name})`], cells: ox.verdicts.map((v) => res(v.ok, other.user.name)), kind: 'result' });
   if (x.server) rows.push({ label: [_t('Server (has_access)')], sub: _t('Odoo\'s own answer for you, same companies'), kind: 'sum',
     cells: x.server.map((v, i) => ({ v, title: v !== x.verdicts[i]?.ok ? _t('The server disagrees with the simulation') : v ? _t('Odoo says: allowed') : _t('Odoo says: refused') })) });
-  return { title: _t('Result'), rows };
+  return { rows }; // no section title: its rows are named Result
 }
 
 function legend(sim: Simulated, other: Simulated | null) {

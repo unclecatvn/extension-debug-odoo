@@ -2,9 +2,15 @@
      A bar (the user, their companies, the user compared, the groups being tried), then five views as tables:
      record · by model · this model · groups · system. data-ref: filled by the code, text only. -->
 
-<!-- The bar: one labelled line per setting. -->
+<!-- The bar: who the tab is about, on one line; under it, folded, one labelled line per setting (another user, their
+     companies, a user to compare, archived ones too). -->
 <template data-tpl="bar">
-  <div class="sec-bar card" data-ref="bar"><dl class="facts" data-ref="facts"></dl></div>
+  <div class="sec-bar card" data-ref="bar">
+    <details class="sec-who" data-ref="fold">
+      <summary><span class="muted" data-i18n="text">User</span><span class="who-line" data-ref="summary">…</span><span class="sec-change" data-i18n="text">Change</span></summary>
+      <dl class="facts" data-ref="facts"></dl>
+    </details>
+  </div>
 </template>
 <template data-tpl="facts">
   <dl class="facts" data-ref="list"></dl>

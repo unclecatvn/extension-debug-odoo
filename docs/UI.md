@@ -10,8 +10,10 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 |---|---|
 | This page; `npm run check:ui`, part of `npm run check` | ✅ |
 | Foundations: the scales, contrast in the 11 themes, one focus ring, targets of 24px, arrow keys in the tabs and the segmented controls, reduced motion | ✅ |
-| Components: one of each (button / toggle chip / tag apart, sub-nav, alert, dialog, one list and detail); `aria-expanded` on a row that unfolds; `data-tip` for `title` | ⏳ |
-| Shell and the tab skeleton | ⏳ |
+| Components: button / toggle chip / tag apart, one primary per view, the sub-nav, the alert, the dialog | ✅ |
+| Components still to merge: one list and detail (`.groups-md`), one facts list, one card (`part()`), one code box; `aria-expanded` on a row that unfolds; `data-tip` for `title`; the `button()` and `box()` helpers each tab redeclares | ⏳ |
+| Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
+| Shell and skeleton still to do: the sub-nav and the toolbar sticky together, the verdict strip, tables at full width | ⏳ |
 | The nine tabs on the skeleton | ⏳ |
 | Popup, launcher, website demo (`website/panel/`, copied by hand), screenshots | ⏳ |
 
@@ -95,8 +97,8 @@ Sources: WCAG 1.4.10.
 
 ### Shell
 
-- **Narrow:** at most two rows above the content, the header line and the tab strip. The header line reads: the mark, the open tab's name, the context (model, id, view type), the window buttons. A long model name ellipsises; its full name is in its tooltip and its copy button.
-- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, raised background) and its name in the header line. Every tab has a tooltip and an accessible name.
+- **Narrow:** two rows above the content, the header line and the tab strip. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
+- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, raised background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
 - **Wide:** the tabs are a sidebar, icon and name; the header is one line; the content sits beside.
 - **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
 - Two levels of navigation in the whole panel: the tabs, then a tab's sub-nav. Anything deeper is a disclosure or a list and its detail.
@@ -107,7 +109,7 @@ Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA
 
 Top to bottom. A tab takes the parts it needs, always in this order:
 
-1. **Sub-nav**: the tab's views (Security: Record · By model · This model · Groups · System). Sticky. An item names a role, never data ("This model", not "sale.order").
+1. **Sub-nav** (`subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). It wraps when narrow: every view stays in sight. To come: it sticks, with the toolbar under it.
 2. **Toolbar**: the search or filter field first, then the filters (toggle chips), then the actions at the end: five at most, one of them primary, the rest under "⋯". Sticky under the sub-nav.
 3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › One field: the field and what it is now; Perf: the diagnosis).
 4. **Content**: a list, a table or matrix, a list and its detail, or the console.
@@ -144,19 +146,19 @@ One of each. The last column is what merges into it.
 
 | Component | Built with | For | Becomes this |
 |---|---|---|---|
-| Button | `.btn`; `.primary` the one main action of a view; `.danger` what destroys | an action | every text button; `.btn.ghost`, `.btn.round` (unused) go |
+| Button | `.btn`, neutral; `.primary` the one main action of a view; `.danger` what destroys (with `.primary`: filled red); a `.chip` without `aria-pressed` is its small size, for a row or a filter bar | an action | every text button |
 | Icon button | `.icon-btn` + `data-tip` + `aria-label` | an action whose icon is known | `.copy-btn`, `.aside-btn` |
-| Toggle chip | `.chip[aria-pressed]`; pressed = tint and a ✓ | a filter, on or off; never an action | action chips become buttons |
+| Toggle chip | `.chip[aria-pressed]`, a pill; pressed = tint and a ✓ | a filter, on or off; never an action | |
 | Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
 | Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | the popup's own copy |
-| Sub-nav | `.subnav`, a tab list *(to add)* | the views of a tab | the `.seg` of Security, Translations, Apps |
-| Alert | `.alert` + `.ok` `.warn` `.err` `.info` *(to add)*: mark, text, one action at most | what happened, what is wrong | `.trybar`, `.okline`, `.error`, `.drift`, `.perf-diag`, `errBox()` |
+| Sub-nav | `subnav()`, a tab list: arrow keys move, Enter opens | the views of a tab | |
+| Alert | `.alert` + `.ok` `.warn` `.err` `.info`: mark, text, an action or two; `errBox()` is the `.err` one | what happened, what is wrong | `.error` stays for a short error beside its field |
 | Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
 | Loading | `loading()` | a wait over 1 s | |
 | Facts | `kv()` | names and their values | `.facts`, `.kv-line`, `.value-facts` |
 | Card | `block()` | a titled section that folds, open by default | `part()`; the numbered parts of View |
 | List and detail | `masterDetail()` | see above | `.groups-md` |
-| Dialog | `<dialog>` *(to add)* | confirming what cannot be undone | `confirm()`, `prompt()` (21 calls) |
+| Dialog | `confirmAction()`, `askText()` (`ui/dialog.ts`), a native `<dialog>` | confirming what cannot be undone; asking for a name | |
 | Tooltip | `data-tip`, on hover and on focus | the name of an icon, the full text of a cut one | `title` |
 | Disclosure | `details()`, the chevron at the start | more of the same thing, on demand | the chevron at the end |
 | Code | `.code` to read, `.editor` to write, `.json` a tree | | `.code-plain`, `.perf-code` |
