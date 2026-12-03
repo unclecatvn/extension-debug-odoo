@@ -8,6 +8,7 @@ import { pill } from '../../ui/components.ts';
 import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
 import { afterWrite, stopTrying, type SecurityCtx } from './security.state.ts';
 import { box, button, errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
@@ -105,8 +106,8 @@ async function tryBar(sim: Simulated, c: SecurityCtx, out: HTMLElement) {
   const r = tpl('trybar', { text: HTMLSpanElement, apply: HTMLButtonElement, discard: HTMLButtonElement }).refs;
   const names = [...sim.tried].map((g) => graph.name(g)).join(', ');
   r.text.textContent = _t('Trying %s in every view: simulated, nothing is written.', names);
-  r.apply.addEventListener('click', () => {
-    if (confirm(_t('Add %s to %s?', names, sim.user.name))) {
+  r.apply.addEventListener('click', async () => {
+    if (await confirmAction(_t('Add %s to %s?', names, sim.user.name), _t('Add to %s', sim.user.name))) {
       afterWrite(c, sim.user.id, () => writeGroups(sim.user.id, [...sim.tried].map((g) => [4, g]), c.a)).catch((e: unknown) => errBoxTo(out, e));
     }
   });

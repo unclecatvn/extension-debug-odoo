@@ -1015,5 +1015,17 @@ table.compare-table { border: 0; border-radius: 0; }
    button left alone at the start of a line */
 .subview-head .seg button { flex: 1 1 auto; }
 
+/* Dialog (ui/dialog.ts): asked before what cannot be undone. The browser's own top layer: nothing to stack. */
+.dialog { width: min(360px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }
+.dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.dialog h2 { margin: 0 0 8px; font-size: var(--fs-md); font-weight: 600; overflow-wrap: anywhere; }
+.dialog-detail { max-height: 40vh; overflow: auto; margin: 0 0 12px; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.dialog-detail:empty { display: none; }
+.dialog-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.dialog-field[hidden] { display: none; }
+.dialog-field input { font-family: var(--mono); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.btn.primary.danger { background: var(--err); border-color: var(--err); color: var(--on-accent); }
+
 /* Motion (docs/UI.md): nothing moves for who asked for less; the text beside a spinner already says what is happening. */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

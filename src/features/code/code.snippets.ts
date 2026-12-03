@@ -3,6 +3,7 @@
 import { N_, _t } from '../../i18n/i18n.ts';
 import type { Lang } from './code.logic.ts';
 import { box, button, tpl } from './code.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 export interface Snippet { name: string; lang: Lang; code: string; desc?: string; builtin?: boolean }
 
@@ -66,7 +67,7 @@ export function snippetList(origin: string, lang: Lang, load: (s: Snippet) => vo
     x.pick.textContent = s.builtin ? _t(s.name) : s.name;
     x.pick.addEventListener('click', () => load(s));
     x.desc.textContent = s.desc ? (s.builtin ? _t(s.desc) : s.desc) : s.code.split('\n')[0]!.slice(0, 80);
-    if (!s.builtin) x.row.append(button('×', () => { if (confirm(_t('Delete the snippet "%s"?', s.name))) { deleteSnippet(origin, s); redraw(); } }, 'chip', _t('Delete this snippet')));
+    if (!s.builtin) x.row.append(button('×', async () => { if (await confirmAction(_t('Delete the snippet "%s"?', s.name), _t('Delete'), { danger: true })) { deleteSnippet(origin, s); redraw(); } }, 'chip', _t('Delete this snippet')));
     return x.row;
   };
   const saved = savedSnippets(origin).filter((s) => s.lang === lang);

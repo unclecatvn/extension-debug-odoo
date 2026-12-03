@@ -151,6 +151,22 @@
   </details>
 </template>
 
+<!-- Asking before what cannot be undone (dialog.ts): what will happen, an optional field (a name to type), then Cancel and
+     the button that says the outcome. Cancel is not a submit button: Enter in the field goes on, when the button allows. -->
+<template data-tpl="dialog">
+  <dialog class="dialog" data-ref="dialog">
+    <form method="dialog">
+      <h2 data-ref="title"></h2>
+      <p class="dialog-detail" data-ref="detail"></p>
+      <label class="dialog-field" data-ref="field"><span data-ref="label"></span><input type="text" autocomplete="off" spellcheck="false" data-ref="input"></label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-ref="cancel" data-i18n="text">Cancel</button>
+        <button type="submit" value="ok" class="btn primary" data-ref="ok"></button>
+      </div>
+    </form>
+  </dialog>
+</template>
+
 <!-- Segmented control (parts.ts → segmented): one button per option. -->
 <template data-tpl="seg">
   <div class="seg" role="radiogroup" data-ref="seg"></div>

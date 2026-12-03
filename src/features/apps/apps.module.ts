@@ -22,6 +22,7 @@ import { byKind, definingModule, descriptionDoc, isInstalled, versionDrift, type
 import { activate, formPath, run, uninstall, upgrade } from './apps.ops.ts';
 import type { AppsCtx } from './apps.state.ts';
 import { box, button, fold, link, plainList, row, stateLabel, statePill, stepLog, text, title, tpl } from './apps.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const SHOWN_XMLIDS = 300;
 
@@ -192,14 +193,11 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
       const names = p.modules.map((id) => e.byId.get(id)?.name ?? `#${id}`).filter((n) => n !== m.name).sort();
       const { log: out } = tpl('steps', { log: HTMLUListElement }).refs;
       const ulog = stepLog(out);
-      const go = button(_t('Uninstall %s…', m.name), () => {
+      const go = button(_t('Uninstall %s…', m.name), async () => {
         const lines = [_t('Uninstall %s?', m.name), '',
           names.length ? _t('Removed with it: %s', names.join(', ')) : _t('No other module is removed.'),
           _t('Models whose data is deleted for good: %s', p.models.length), '', _t('This cannot be undone.')];
-        if (!confirm(lines.join('\n'))) return;
-        const typed = prompt(_t('Type %s to uninstall it.', m.name));
-        if (typed == null) return;
-        if (typed.trim() !== m.name) { ulog.clear(); ulog.error(new Error(_t('The name doesn\'t match: nothing was uninstalled.'))); return; }
+        if (!await confirmAction(lines.join('\n'), _t('Uninstall'), { danger: true, typed: m.name, typedLabel: _t('Type %s to uninstall it.', m.name) })) return;
         void run(ulog, [go, ...ops], (begin) => uninstall(m, c.a, begin));
       }, 'btn', _t('Asks to confirm, then to type its name'));
       go.classList.add('danger');

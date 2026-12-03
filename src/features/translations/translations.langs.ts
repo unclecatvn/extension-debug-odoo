@@ -13,6 +13,7 @@ import { frag, note } from '../../ui/parts.ts';
 import { installLang, myLang, setMyLang, usersPerLang, type Lang } from './translations.data.ts';
 import type { TranslationsCtx } from './translations.state.ts';
 import { box, button, row, tpl } from './translations.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const PREVIOUS = 'odoo-debug-previous-lang'; // sessionStorage: survives the page reload "Use" causes
 
@@ -30,8 +31,8 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
       out.replaceChildren(note(_t('Working… (loading terms can take a minute)')));
       try { await what(); then(); } catch (e) { out.replaceChildren(errBox(e)); }
     };
-    const use = (l: Lang) => {
-      if (!confirm(_t('Switch your language to %s? The page reloads.', l.name))) return;
+    const use = async (l: Lang) => {
+      if (!await confirmAction(_t('Switch your language to %s? The page reloads.', l.name), _t('Use'))) return;
       remember(previous() ?? mine);
       void act(() => setMyLang(l.code), () => void exec(pageReload));
     };
@@ -46,10 +47,10 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
         { v: l.code === mine ? true : 'na', title: l.code === mine ? _t('Your language') : _t('Not your language') },
         l.active ? String(count.get(l.code) ?? '?') : '',
         row(...(l.active
-          ? [button(_t('Update'), () => { if (confirm(_t('Reload the translations of %s from the modules\' .po, replacing the ones changed in the database?', l.name))) void act(() => installLang(l.id, true), c.rerender); }, 'chip',
+          ? [button(_t('Update'), async () => { if (await confirmAction(_t('Reload the translations of %s from the modules\' .po, replacing the ones changed in the database?', l.name), _t('Update'))) void act(() => installLang(l.id, true), c.rerender); }, 'chip',
               _t('Load the modules\' translations again, replacing the ones changed in the database')),
             ...(l.code === mine ? [] : [button(_t('Use'), () => use(l), 'chip', _t('Make it your language and reload the page'))])]
-          : [button(_t('Activate'), () => { if (confirm(_t('Activate %s and load its translations for every installed module?', l.name))) void act(() => installLang(l.id, false), c.rerender); }, 'chip')])),
+          : [button(_t('Activate'), async () => { if (await confirmAction(_t('Activate %s and load its translations for every installed module?', l.name), _t('Activate'))) void act(() => installLang(l.id, false), c.rerender); }, 'chip')])),
       ],
     }));
     const table = matrix(_t('Language'), [_t('Active'), _t('Yours'), _t('Users'), ''], [{ rows }]);

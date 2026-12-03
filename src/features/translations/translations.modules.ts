@@ -16,6 +16,7 @@ import { download, exportPo, importPo, type Lang } from './translations.data.ts'
 import { bytesToB64, NEW_LANG, parsePo, poPath, poStats, type PoEntry, type PoStats } from './translations.logic.ts';
 import type { TranslationsCtx } from './translations.state.ts';
 import { box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const FORM = 'translations';
 const SHOWN_MISSING = 40;
@@ -160,7 +161,7 @@ function importForm(active: Lang[]): HTMLElement {
     const file = r.file.files?.[0];
     const lang = active.find((l) => l.code === r.lang.value);
     if (!file || !lang) { r.out.replaceChildren(note(_t('Choose a .po file and its language.'))); return; }
-    if (!confirm(_t('Import %s into %s%s?', file.name, lang.name, r.overwrite.checked ? _t(', replacing the existing translations') : ''))) return;
+    if (!await confirmAction(_t('Import %s into %s%s?', file.name, lang.name, r.overwrite.checked ? _t(', replacing the existing translations') : ''), _t('Import'))) return;
     r.go.disabled = true;
     try {
       const terms = parsePo(await file.text()).length;

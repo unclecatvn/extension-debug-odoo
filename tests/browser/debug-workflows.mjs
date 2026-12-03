@@ -79,7 +79,6 @@ try {
   const errors = [];
   const page = await browser.newPage();
   page.on('pageerror', (e) => { errors.push(String(e)); console.error('PAGE ERROR', String(e)); });
-  page.on('dialog', (d) => d.accept('Fixture snippet'));
   const settings = await settingsOf(browser);
   await settings({ lang: 'en', theme: 'light' });
   await page.goto(`http://127.0.0.1:${server.address().port}/odoo/fixture.record/1`);
@@ -187,6 +186,11 @@ try {
   await includes('#code .output', '22');
   assert.equal(await panel.$$eval('#code [data-ref="pick"]', (ns) => ns.length), 2, 'Restore does not run code');
   await clickText('#code button', 'Save as snippet…');
+  // the panel's own dialog (ui/dialog.ts), not the browser's prompt(): the button works once a name is typed
+  await panel.waitForSelector('dialog[open] input');
+  assert.equal(await panel.$eval('dialog[open] button[value=ok]', (n) => n.disabled), true, 'Save Snippet waits for a name');
+  await panel.$eval('dialog[open] input', (n) => { n.value = 'Fixture snippet'; n.dispatchEvent(new Event('input', { bubbles: true })); });
+  await panel.$eval('dialog[open] button[value=ok]', (n) => n.click());
   await clickText('#code button', 'Snippets');
   await includes('#code .snippets', 'Fixture snippet');
   await clickText('#code button', 'History');

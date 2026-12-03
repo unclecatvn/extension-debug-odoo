@@ -21,6 +21,7 @@ import {
 import { byApp, copyGroups, directGroups, impliedBy, newGrants, shortGroupName, userRisks, type AclRow } from './security.logic.ts';
 import { afterWrite, stopTrying, tryGroup, type SecurityCtx } from './security.state.ts';
 import { box, button, domainDetail, errBoxTo, findings, mark, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const SHOWN_USERS = 60;
 
@@ -221,12 +222,12 @@ function actions(sim: Simulated, id: number, graph: GroupGraph, c: SecurityCtx, 
   if (sim.real.has(id)) {
     const implied = impliedBy(sim.real, (g) => graph.implied(g)).has(id);
     if (!directOf(sim, graph, c).has(id) || implied) return [note(_t('To take it away, remove the group bringing it.'))];
-    return [button(_t('Remove from %s', sim.user.name), () => { if (confirm(_t('Remove %s from %s?', name, sim.user.name))) write(c, out, sim.user.id, [[3, id]]); })];
+    return [button(_t('Remove from %s', sim.user.name), async () => { if (await confirmAction(_t('Remove %s from %s?', name, sim.user.name), _t('Remove'))) write(c, out, sim.user.id, [[3, id]]); })];
   }
   if (sim.groupIds.has(id)) return [];
   return [
     button(_t('Try on %s', sim.user.name), () => void tryGroup(c, id), 'chip', _t('Simulate this group in every view, nothing is written')),
-    button(_t('Add to %s', sim.user.name), () => { if (confirm(_t('Add %s to %s?', name, sim.user.name))) write(c, out, sim.user.id, [[4, id]]); }),
+    button(_t('Add to %s', sim.user.name), async () => { if (await confirmAction(_t('Add %s to %s?', name, sim.user.name), _t('Add to %s', sim.user.name))) write(c, out, sim.user.id, [[4, id]]); }),
   ];
 }
 
@@ -256,8 +257,8 @@ function copyBlock(sim: Simulated, other: Simulated, graph: GroupGraph, c: Secur
     sim.user.share !== other.user.share && _t('Warning: the user type changes (one is a portal user, the other is not).'),
   ].filter((x) => x !== false).join('\n');
   const actionsRow = box(
-    add.adds.length > 0 && button(_t('Add only the missing ones (%s)', add.adds.length), () => { if (confirm(confirmText(add))) write(c, out, sim.user.id, add.commands); }),
-    button(_t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length), () => { if (confirm(confirmText(same))) write(c, out, sim.user.id, same.commands); }),
+    add.adds.length > 0 && button(_t('Add only the missing ones (%s)', add.adds.length), async () => { if (await confirmAction(confirmText(add), _t('Add only the missing ones (%s)', add.adds.length))) write(c, out, sim.user.id, add.commands); }),
+    button(_t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length), async () => { if (await confirmAction(confirmText(same), _t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length))) write(c, out, sim.user.id, same.commands); }),
   );
   actionsRow.className = 'row';
   return frag(title(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name)), matrix(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow);

@@ -18,6 +18,7 @@ import { checkInstance, companyTree, managerState, type UserCompanies } from './
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, facts, findings, title, tpl } from './security.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuristic: the value still shows when the row opens
 
@@ -48,8 +49,8 @@ async function session(): Promise<Node> {
     ]),
     title('user_context'), jsonView(i.user_context, 1),
     await companies(i.user_companies),
-    i.is_system && button(_t('Become Superuser'), () => {
-      if (confirm(_t('Switch the current session to superuser (bypasses every rule)?'))) void exec(pageGo, '/web/become');
+    i.is_system && button(_t('Become Superuser'), async () => {
+      if (await confirmAction(_t('Switch the current session to superuser (bypasses every rule)?'), _t('Become Superuser'))) void exec(pageGo, '/web/become');
     }, 'btn', _t('Odoo\'s built-in /web/become route, base.group_system only')),
   );
 }

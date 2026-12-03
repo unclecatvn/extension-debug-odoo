@@ -7,6 +7,7 @@ import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
+import { confirmAction } from '../../ui/dialog.ts';
 
 export const tpl = templates(html, translateDom);
 
@@ -75,7 +76,7 @@ export function editor(source: string, langs: readonly string[], values: Readonl
     e.preventDefault();
     const changed = new Map([...inputs].filter(([l, i]) => !i.disabled && i.value !== (values.get(l) ?? '')).map(([l, i]) => [l, i.value]));
     if (!changed.size) { r.error.textContent = _t('Nothing changed.'); return; }
-    if (!confirm(_t('Save the translations in %s?', [...changed.keys()].join(', ')))) return;
+    if (!await confirmAction(_t('Save the translations in %s?', [...changed.keys()].join(', ')), _t('Save Translations'))) return;
     r.save.disabled = true;
     r.error.textContent = '';
     try { await save(changed); } catch (err) { r.error.replaceChildren(errBox(err)); } finally { r.save.disabled = false; }

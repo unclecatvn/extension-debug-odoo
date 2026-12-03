@@ -11,6 +11,7 @@ import { pendingOf } from './apps.logic.ts';
 import { run } from './apps.ops.ts';
 import type { AppsCtx } from './apps.state.ts';
 import { box, button, row, statePill, stepLog, tpl } from './apps.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 export function pendingView(body: HTMLElement, c: AppsCtx) {
   fill(body, async () => {
@@ -23,8 +24,8 @@ export function pendingView(body: HTMLElement, c: AppsCtx) {
     const { log: ul } = tpl('steps', { log: HTMLUListElement }).refs;
     const log = stepLog(ul);
     const ops: HTMLButtonElement[] = [];
-    const apply = button(_t('Apply Now'), () => {
-      if (!confirm(_t('Run every waiting operation now?\n\n%s', pending.map((m) => `${m.name}: ${m.state}`).join('\n')))) return;
+    const apply = button(_t('Apply Now'), async () => {
+      if (!await confirmAction(_t('Run every waiting operation now?\n\n%s', pending.map((m) => `${m.name}: ${m.state}`).join('\n')), _t('Apply Now'))) return;
       void run(log, ops, async (begin) => {
         const st = begin(_t('Apply Scheduled Upgrades'));
         await scheduled('apply');
@@ -33,8 +34,8 @@ export function pendingView(body: HTMLElement, c: AppsCtx) {
         setTimeout(() => void reloadPage(), 800);
       });
     }, 'btn', _t('Odoo\'s Apply Scheduled Upgrades: installs, upgrades and uninstalls them'));
-    const cancel = button(_t('Cancel All'), () => {
-      if (!confirm(_t('Cancel every waiting operation? The modules go back to installed / not installed.'))) return;
+    const cancel = button(_t('Cancel All'), async () => {
+      if (!await confirmAction(_t('Cancel every waiting operation? The modules go back to installed / not installed.'), _t('Cancel All'), { dismiss: _t('Keep Them') })) return;
       void run(log, ops, async (begin) => {
         const st = begin(_t('Cancel the waiting operations'));
         await scheduled('cancel');

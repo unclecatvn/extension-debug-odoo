@@ -21,6 +21,7 @@ import {
 } from './perf.logic.ts';
 import { samplesOf, sqlOf, type PerfState } from './perf.state.ts';
 import { box, button, fold, link, queryDetail, text, total, tpl } from './perf.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 /** Over this many queries a request is worth a look (the RPC tab and the list mark it). */
 export const MANY_SQL = 50;
@@ -57,8 +58,8 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
   if (e.s.baseline != null && !isBase && e.a.profiler.speedscopeMany) {
     h.actions.append(link(_t('Side by Side ↗'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
   }
-  h.actions.append(button(_t('Delete'), () => {
-    if (!confirm(_t('Delete this profile (#%s)?', r.id))) return;
+  h.actions.append(button(_t('Delete'), async () => {
+    if (!await confirmAction(_t('Delete this profile (#%s)?', r.id), _t('Delete'), { danger: true })) return;
     void deleteProfiles([r.id]).then(() => { if (e.s.selected === r.id) e.s.selected = null; if (isBase) e.s.baseline = null; e.rerender(); });
   }, 'chip', _t('Delete this ir.profile record')));
 

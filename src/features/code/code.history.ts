@@ -26,9 +26,7 @@ function when(entry: HistoryEntry, day = true) {
 export function historyPane(entries: readonly HistoryEntry[], selected: number | null, actions: HistoryActions): HTMLElement {
   const r = tpl('history', { root: HTMLDivElement, clear: HTMLButtonElement, list: HTMLDivElement, detail: HTMLDivElement }).refs;
   r.clear.disabled = !entries.length;
-  r.clear.addEventListener('click', () => {
-    if (confirm(_t('Clear run history for this database and user? Saved snippets are kept.'))) actions.clear();
-  });
+  r.clear.addEventListener('click', () => actions.clear()); // in memory, nothing on the server: done at once (docs/UI.md → Actions and safety)
   if (!entries.length) r.list.append(text(_t('No completed runs yet.'), 'muted'));
   const picked = entries.find((entry) => entry.id === selected);
   for (const entry of entries) {

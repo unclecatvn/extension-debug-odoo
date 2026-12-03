@@ -27,6 +27,7 @@ import { groupProfiles, isAsset, isOwnRequest, isSessionOf, ms, requestName, ses
 import { MANY_SQL, nameNodes, requestDetail, type RequestEnv } from './perf.request.ts';
 import { collectors, forgetAll, keepCollectors, stateOf, type PerfState } from './perf.state.ts';
 import { box, button, row, select, text, tpl } from './perf.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 export const perfTab: TabModule = {
   render(section, page, odoo) {
@@ -251,7 +252,7 @@ function cleanup(chosen: string | null, userName: string, rows: readonly Profile
   const del = (label: string, domain: Json[]) => async () => {
     const ids = await profileIdsOf(domain);
     if (!ids.length) { out.replaceChildren(note(_t('Nothing to delete.'))); return; }
-    if (!confirm(_t('%s: delete %s profiles (ir.profile)? This includes the panel\'s own, which are not listed.', label, ids.length))) return;
+    if (!await confirmAction(_t('%s: delete %s profiles (ir.profile)? This includes the panel\'s own, which are not listed.', label, ids.length), _t('Delete'), { danger: true })) return;
     await deleteProfiles(ids);
     if (s.selected && ids.includes(s.selected)) s.selected = null;
     if (s.baseline && ids.includes(s.baseline)) s.baseline = null;

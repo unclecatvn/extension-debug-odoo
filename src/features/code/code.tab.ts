@@ -23,6 +23,7 @@ import { guide, saveSnippet, snippetList, type Snippet } from './code.snippets.t
 import { forgetRun, history, keepAutoRefresh, keepLang, last, loadCode, saveCode, selectScope } from './code.state.ts';
 import { suggester } from './code.suggest.ts';
 import { button, check, text, tpl } from './code.ui.ts';
+import { askText } from '../../ui/dialog.ts';
 
 const PLACEHOLDER: Record<Lang, string> = {
   js: N_('// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it.'),
@@ -147,8 +148,8 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
           ed.ta.setSelectionRange(entry.code.length, entry.code.length);
           void paint();
         },
-        save: (entry) => {
-          const name = prompt(_t('Name of the snippet:'))?.trim();
+        save: async (entry) => {
+          const name = await askText(_t('Name of the snippet:'), _t('Save Snippet'));
           if (name) saveSnippet(page.origin, { name, lang: entry.lang, code: entry.code });
         },
         clear: () => { history.clear(scope); last.historyId = null; drawAside(); },
@@ -158,8 +159,8 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
       r.guide.replaceChildren(snippetList(page.origin, lang(), (s: Snippet) => {
         replaceRange(ed.ta, 0, ed.ta.value.length, s.code); // one undo step: Ctrl+Z brings the code back
         ed.ta.setSelectionRange(s.code.length, s.code.length);
-      }, () => {
-        const name = prompt(_t('Name of the snippet:'))?.trim();
+      }, async () => {
+        const name = await askText(_t('Name of the snippet:'), _t('Save Snippet'));
         if (!name) return;
         saveSnippet(page.origin, { name, lang: lang(), code: ed.ta.value });
         drawAside();
