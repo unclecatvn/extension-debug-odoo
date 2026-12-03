@@ -9,7 +9,8 @@ button {
 }
 button:active { cursor: grabbing; }
 button[hidden] { display: none; }
-button:focus-visible { outline: 3px solid #d5a6c8; outline-offset: 2px; }
+/* two rings, a white one then the accent: one of them shows on any page, light or dark (docs/UI.md → Accessibility) */
+button:focus-visible { outline: 3px solid #714b67; outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0, 0, 0, .35); }
 img { width: 24px; height: 24px; pointer-events: none; }
 
 .frame {

@@ -12,8 +12,9 @@ import { RTL, _t, lang, loadLang, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
-import { $ } from '../../ui/dom.ts';
+import { $, roving } from '../../ui/dom.ts';
 import { clearForms } from '../../ui/form-state.ts';
+import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import { startTooltips } from '../../ui/tooltip.ts';
 import html from './panel.tpl.html';
@@ -27,6 +28,12 @@ const tpl = templates(html, translateDom);
 /** In its own window: the tab it inspects (?tab=), else null (in the page; a page framing it never picks the tab: web-accessible). */
 const ownWindowOf = (window.top === window && Number(new URLSearchParams(location.search).get('tab'))) || null;
 for (const b of document.querySelectorAll<HTMLButtonElement>('.tabs button')) b.title = b.firstChild?.textContent?.trim() || ''; // narrow panel: icons only, the name on hover
+// a row of tabs on the narrow panel (← →), a sidebar on the wide one (↑ ↓); Enter opens the tab the focus is on
+const tablist = $('.tabs');
+const orient = () => tablist.setAttribute('aria-orientation', WIDE.matches ? 'vertical' : 'horizontal');
+orient();
+WIDE.addEventListener('change', orient);
+roving(tablist, '[role=tab]', () => (WIDE.matches ? 'y' : 'x'));
 
 let state: PageState = { url: '', origin: '', loadedAt: 0, odoo: false, debug: '' };
 let ctx: OdooContext | null = null;
@@ -84,6 +91,7 @@ function showTab(name: TabName, render = true) {
   for (const b of document.querySelectorAll<HTMLElement>('.tabs button')) {
     b.classList.toggle('active', b.dataset.tab === name);
     b.setAttribute('aria-selected', String(b.dataset.tab === name));
+    b.tabIndex = b.dataset.tab === name ? 0 : -1; // one Tab stop: the open tab (arrow keys reach the others, roving())
   }
   for (const s of document.querySelectorAll('.tab')) s.classList.toggle('active', s.id === name);
   restoreScroll(name);

@@ -8,9 +8,9 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 
 | Part | State |
 |---|---|
-| This page; `npm run check:ui`, report only | ✅ |
-| Foundations: scales, contrast, focus ring, target sizes, keyboard, reduced motion | ⏳ 14 contrast findings, 166 declarations off the scales (2026-12-04); then `check:ui --strict` joins `npm run check` |
-| Components: one of each (button / toggle chip / tag apart, sub-nav, alert, dialog, one list and detail) | ⏳ |
+| This page; `npm run check:ui`, part of `npm run check` | ✅ |
+| Foundations: the scales, contrast in the 11 themes, one focus ring, targets of 24px, arrow keys in the tabs and the segmented controls, reduced motion | ✅ |
+| Components: one of each (button / toggle chip / tag apart, sub-nav, alert, dialog, one list and detail); `aria-expanded` on a row that unfolds; `data-tip` for `title` | ⏳ |
 | Shell and the tab skeleton | ⏳ |
 | The nine tabs on the skeleton | ⏳ |
 | Popup, launcher, website demo (`website/panel/`, copied by hand), screenshots | ⏳ |
@@ -37,18 +37,19 @@ Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no 
 | `--bg` · `--surface` | the canvas · cards, fields, the raised option | |
 | `--fg` · `--muted` | text · secondary text (still text) | 4.5:1 on `--bg` and `--surface` |
 | `--line` | separators, card edges: decoration | no minimum |
-| `--border` *(to add)* | the edge of a field: input, select, checkbox | 3:1 on `--bg` and `--surface` |
-| `--focus` *(to add)* | the focus ring | 3:1 on `--bg` and `--surface` |
+| `--border` | the edge of a field: input, select, textarea, editor | 3:1 on `--bg` and `--surface` |
+| `--focus` | the focus ring | 3:1 on `--bg` and `--surface` |
 | `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection, links · text on it · the selected row, a pressed chip | 4.5:1 as text, and for `--on-accent` on `--accent` |
 | `--ok` `--warn` `--err` `--info`, each with `-soft` | an outcome, and its tint behind | 4.5:1 on `--bg`, `--surface` and its own tint |
 | `--kw` | code only | 4.5:1 on `--surface` |
-| `--shadow-1` · `--shadow-2` *(to add)* | raised (the active tab, the chosen option) · over the content (suggestions, tooltip, dialog) | |
+| `--shadow-1` · `--shadow-2` | raised (the active tab, the chosen option) · over the content (suggestions, tooltip, dialog) | |
+| `--paper` | the white page a module's own description is written for (Apps) | |
 
 - A status colour says an outcome (allowed / refused, passed / failed, slow) and nothing else. A category (a field's type, a module, a kind of term) is a neutral tag.
 - Never colour alone: an outcome also has a mark or a word.
 - No colour is written outside `:root` ✓: a shadow, a tint, a mix is a token.
 - The dark theme is not the light one inverted: a surface gets lighter as it rises, accents are less saturated.
-- An editor theme (GitHub, Solarized, Nord…) reproduces a published palette. Its text, borders and focus ring must pass like everyone's; the palette's own accent, status and keyword colours are kept as published and listed by the check as notes.
+- An editor theme (GitHub, Solarized, Nord…) reproduces a published palette. Its text, borders and focus ring must pass like everyone's; the palette's own accent, status and keyword colours are kept as published, and listed by the check as notes with the secondary text on a selected row's tint.
 
 Sources: WCAG 1.4.3, 1.4.11, 1.4.1 · Radix Colors · Primer primitives · Material dark theme.
 
@@ -188,7 +189,7 @@ Sources: NN/g response times · NN/g empty states · NN/g error messages · JetB
 
 - **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1.
 - **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement. A sticky bar never covers the focused element.
-- **Targets:** 24 × 24px at least, chips, segmented options, copy, ✕ and checkboxes included (padding counts).
+- **Targets:** 24 × 24px at least, chips, segmented options, ✕ and a checkbox with its label included (padding counts). Two exceptions, as WCAG has them: a link or a value to copy inside a line of text is as tall as the line, and so is a line of a JSON tree or of code.
 - **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog, combobox (a search with suggestions).
 - **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
 - **Motion:** see Foundations.
@@ -211,7 +212,7 @@ Sources: W3C text size in translation · MDN logical properties · W3C declaring
 - the contrast of every pair in the Colour table, in the light and dark themes and in each editor theme;
 - every `padding`, `margin`, `gap`, `border-radius`, `font-size`, `font-weight` and `line-height` against its scale, and any colour written outside `:root`.
 
-It reports and exits 0; `--strict` fails on a finding, `--list` prints every line. Not read by it: `launcher.css` (four colours, copied from the palette: it lives in the Odoo page, where the panel's variables do not reach).
+It fails on a finding; `node scripts/check-ui.ts --list` prints every line and every note without failing. Not read by it: `launcher.css` (four colours, copied from the palette: it lives in the Odoo page, where the panel's variables do not reach).
 
 ## Sources
 

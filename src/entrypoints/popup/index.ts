@@ -7,7 +7,7 @@ import { setTab } from '../../extension/run-in-tab.ts';
 import type { Json } from '../../contracts/json.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { rpc } from '../../odoo/rpc.ts';
-import { $ } from '../../ui/dom.ts';
+import { $, roving } from '../../ui/dom.ts';
 import { templates } from '../../ui/template.ts';
 import html from './popup.tpl.html';
 
@@ -24,16 +24,20 @@ $('#version').textContent = `v${chrome.runtime.getManifest().version}`;
 
 /** Segmented control: one button per [value, label, title?], `current` highlighted. */
 function segmented<V extends string>(box: HTMLElement, options: [V, string, string?][], current: V, onPick: (v: V) => void) {
+  const focused = box.contains(document.activeElement); // drawn again: the focus stays on the chosen one
   box.replaceChildren(...options.map(([value, label, title]) => {
     const { button } = tpl('seg-option', { button: HTMLButtonElement }).refs;
     button.textContent = label;
     if (title) button.title = title;
     button.classList.toggle('on', value === current);
     button.setAttribute('aria-checked', String(value === current));
+    button.tabIndex = value === current ? 0 : -1;
     button.addEventListener('click', () => { segmented(box, options, value, onPick); onPick(value); });
     return button;
   }));
+  if (focused) box.querySelector<HTMLElement>('.on')?.focus();
 }
+roving($('#debug'), 'button', () => 'xy', true);
 const option = (value: string, label: string) => {
   const { option } = tpl('option', { option: HTMLOptionElement }).refs;
   option.value = value;

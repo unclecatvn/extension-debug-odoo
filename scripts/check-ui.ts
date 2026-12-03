@@ -4,8 +4,8 @@
 //   ring must pass like everyone's, the palette's own colours (accent, status, keyword) are listed as notes.
 // - scales: spacing, corner radius, font size, weight and line height take their values from the scales, and no colour
 //   is written outside the :root palettes.
-// Reports and exits 0. --strict exits 1 on a finding (what `npm run check` runs once the stylesheet is clean);
-// --list prints every line off a scale and every note.
+// --strict (what `npm run check:ui` runs) exits 1 on a finding; without it the script only reports. --list prints
+// every line off a scale and every note.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -18,7 +18,7 @@ const STATUS = ['ok', 'warn', 'err', 'info'];
     foreground, background, minimum, required of every theme (else: of the light and dark themes, a note elsewhere) */
 const PAIRS: [fg: string, bg: string, min: number, core: boolean][] = [
   ['--fg', '--surface', TEXT, true], ['--fg', '--bg', TEXT, true],
-  ['--muted', '--surface', TEXT, true], ['--muted', '--bg', TEXT, true],
+  ['--muted', '--surface', TEXT, true], ['--muted', '--bg', TEXT, true], ['--muted', '--accent-soft', TEXT, false], // a selected row's meta
   ['--on-accent', '--accent', TEXT, true],
   ['--border', '--surface', UI, true], ['--border', '--bg', UI, true],
   ['--focus', '--surface', UI, true], ['--focus', '--bg', UI, true],
@@ -150,4 +150,4 @@ if (listing) for (const o of offs) console.log(`    ${o.where}`);
 
 const findings = fails.length + offs.length;
 if (findings && process.argv.includes('--strict')) process.exit(1);
-console.log(findings ? `${findings} findings (report only: --strict fails on them, --list prints every line)` : '✓ the stylesheet follows docs/UI.md');
+console.log(findings ? `${findings} findings (--list prints every line)` : '✓ the stylesheet follows docs/UI.md: contrast and scales');

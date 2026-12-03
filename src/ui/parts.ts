@@ -2,6 +2,7 @@
 // components.tpl.html, styles in panel.css (.part, .seg, .note).
 import { rememberedOpen } from './cards.ts';
 import { tpl } from './components.ts';
+import { roving } from './dom.ts';
 
 /**
  * A part of a tab told as a story, appended to `parent`: open unless the user folded it (remembered as `<tab>:<key>`). Its body is
@@ -38,15 +39,21 @@ export function note(text: string): HTMLElement {
 /** Segmented control: one button per [value, label], `current` on; `onPick` when another is chosen. */
 export function segmented<V extends string>(options: readonly [V, string][], current: V, onPick: (v: V) => void): HTMLElement {
   const { seg } = tpl('seg', { seg: HTMLDivElement }).refs;
-  const draw = (on: V) => seg.replaceChildren(...options.map(([value, label]) => {
-    const { button } = tpl('seg-option', { button: HTMLButtonElement }).refs;
-    button.textContent = label;
-    button.classList.toggle('on', value === on);
-    button.setAttribute('aria-checked', String(value === on));
-    button.addEventListener('click', () => { if (value !== on) { draw(value); onPick(value); } });
-    return button;
-  }));
+  const draw = (on: V) => {
+    const focused = seg.contains(document.activeElement); // the buttons are drawn again: the focus stays on the chosen one
+    seg.replaceChildren(...options.map(([value, label]) => {
+      const { button } = tpl('seg-option', { button: HTMLButtonElement }).refs;
+      button.textContent = label;
+      button.classList.toggle('on', value === on);
+      button.setAttribute('aria-checked', String(value === on));
+      button.tabIndex = value === on ? 0 : -1;
+      button.addEventListener('click', () => { if (value !== on) { draw(value); onPick(value); } });
+      return button;
+    }));
+    if (focused) seg.querySelector<HTMLElement>('.on')?.focus();
+  };
   draw(current);
+  roving(seg, 'button', () => 'xy', true);
   return seg;
 }
 
