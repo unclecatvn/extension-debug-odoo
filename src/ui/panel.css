@@ -252,6 +252,7 @@ details.card { margin-top: 0; }
   .toolbar:has(> input[type=search])::after { display: none; }
 }
 input[type=search], select { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; transition: border-color .15s; }
+input { text-overflow: ellipsis; } /* a placeholder longer than its field (a narrow panel, a long language) ends in …, not mid-letter */
 /* selects: the browser's arrow sits against the border (and differs by OS); ours is as far from the right edge as the
    text is from the left one. A mid grey that reads on every theme (a background image can't take currentColor). */
 select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 10px center; background-size: 14px;

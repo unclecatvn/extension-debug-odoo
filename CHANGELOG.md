@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Semantic Versioning](https://semver.org/). Each release on GitHub uses its section below as release notes.
 
+## [Unreleased]
+
+### Changed
+
+- **One look for the whole panel**: its interface now follows a written standard, [docs/UI.md](docs/UI.md) (colour roles, type, one spacing scale, one of each component, risky actions, states, accessibility), each rule with the published guidance it rests on. `npm run check:ui`, part of `npm run check`, measures the stylesheet against it.
+- **Icons**: one set, drawn the same on every system. The characters that stood for icons (● ○ ✓ ✗ ⚠ ▶ ↗ and an emoji lock among them) were drawn by whatever font the system had; every icon is now the set's, in the text's colour, with one stroke at every size. A legend and its table show the same drawing.
+- **Narrow panel**: two rows above the content instead of three. The tab strip is nine icon slots that never move; the open tab is tinted and its name is written at the end of the strip.
+- **Buttons, filters and tags no longer look alike**: a button is a rectangle and each view has one main button; a filter that is on or off is a pill, ticked when on; a tag is a small grey label. What deletes is red and stands apart.
+- **Confirming**: the panel asks in its own dialog, not the browser's: it names what will happen, its button says the outcome ("Uninstall", "Delete"), Cancel has the focus. Uninstalling a module asks for its name to be typed.
+- **Views of a tab**: Security, Translations and Apps show their views as a line of names under the tabs, which stays in sight while the view scrolls, its filter bar under it.
+- **Security**: the result comes first, the reasons under it; who the tab is about is one line, its searches under Change.
+- **Perf**: what the profiler is and its three steps show only while nothing is profiled. **View**: the page's own view opens beside the list on the wide panel. **Code**: the Run button says the mode it runs in and turns red when it writes.
+- **Wide panel**: every tab starts at the same left edge; a table of marks is as wide as its columns need, a row's name and its marks within one glance; a search field no longer stretches across the screen.
+- **Tooltips**: one kind, shown at once, for every button and mark.
+
+### Accessibility
+
+- Text, field borders and the focus ring meet WCAG 2.2 AA contrast in the eleven themes; one visible focus ring for everything the keyboard reaches; the tabs, a tab's views and the segmented controls move with the arrow keys; chips and checkboxes are 24px targets; nothing moves under "reduce motion".
+
 ## [2.3.1] - 2026-11-26
 
 ### Changed

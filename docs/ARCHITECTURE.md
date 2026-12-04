@@ -26,7 +26,7 @@ How the extension is built, for whoever works on it. Using it: [README](../READM
 ```sh
 npm install
 npm run watch        # dist/ rebuilt on save; chrome://extensions → Load unpacked → dist/ (⟳ after a change)
-npm run check        # typecheck + tests + build + injected / markup / imports checks (what CI runs)
+npm run check        # typecheck + tests + build + injected / markup / imports / UI checks (what CI runs)
 npm run i18n         # .pot / .po after adding a translatable string
 ```
 
@@ -51,8 +51,9 @@ src/
   injected/                    functions run IN the Odoo page, shared by several features: page-state, json-rpc,
                                debug-mode, navigation
   extension/                   talking to Chrome: run-in-tab, page-cache, settings, cookies
-  ui/                          the panel's UI kit: template.ts, components.ts + components.tpl.html, panel.css,
-                               form-state.ts, dom.ts
+  ui/                          the panel's UI kit (what it must look like: UI.md): template.ts, components.ts +
+                               components.tpl.html, parts.ts, lists.ts, matrix.ts, cards.ts, dialog.ts, tooltip.ts,
+                               panel.css, form-state.ts, dom.ts
   i18n/                        _t(), .po loading
   contracts/                   what every context shares: json.ts, messages.ts (pure)
   types/                       ambient declarations only: odoo-page.d.ts (window.odoo), page-events.d.ts, assets.d.ts
