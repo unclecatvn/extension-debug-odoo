@@ -325,7 +325,7 @@ msgstr "%s módulo"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:149
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s módulos"
@@ -515,7 +515,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "Actualizar lista de aplicaciones y luego instalarlo con sus dependencias"
 
 #: src/features/apps/apps.module.ts:105
-#: src/features/apps/apps.modules.ts:130
+#: src/features/apps/apps.modules.ts:131
 msgid "Upgrade"
 msgstr "Actualizar"
 
@@ -860,112 +860,104 @@ msgstr "Datos de demostración cargados"
 msgid "… and %s more"
 msgstr "… y %s más"
 
-#: src/features/apps/apps.modules.ts:36
+#: src/features/apps/apps.modules.ts:37
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "Elija un módulo: aquí se muestran su descripción, dependencias y datos."
 
-#: src/features/apps/apps.modules.ts:49
+#: src/features/apps/apps.modules.ts:50
 msgid "Pick %s"
 msgstr "Elegir %s"
 
-#: src/features/apps/apps.modules.ts:64
-#: src/features/apps/apps.pending.ts:49
+#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:125
 msgid "Module"
 msgstr "Módulo"
 
-#: src/features/apps/apps.modules.ts:64
+#: src/features/apps/apps.modules.ts:65
 msgid "State"
 msgstr "Estado"
 
-#: src/features/apps/apps.modules.ts:64
+#: src/features/apps/apps.modules.ts:65
 msgid "Version"
 msgstr "Versión"
 
-#: src/features/apps/apps.modules.ts:75
+#: src/features/apps/apps.modules.ts:76
 msgid "%s/%s modules"
 msgstr "%s/%s módulos"
 
-#: src/features/apps/apps.modules.ts:120
+#: src/features/apps/apps.modules.ts:121
 msgid "Pick at least one module."
 msgstr "Elija al menos un módulo."
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:127
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "Activar"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:127
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Actualizar lista de aplicaciones y luego instalar los módulos elegidos con sus dependencias"
 
-#: src/features/apps/apps.modules.ts:130
+#: src/features/apps/apps.modules.ts:131
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Actualizar los módulos elegidos (deben estar instalados)"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Open Forms"
 msgstr "Abrir formularios"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Open each picked module's form in a new tab"
 msgstr "Abrir el formulario de cada módulo elegido en una pestaña nueva"
 
-#: src/features/apps/apps.modules.ts:134
+#: src/features/apps/apps.modules.ts:135
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Limpiar"
 
-#: src/features/apps/apps.modules.ts:134
+#: src/features/apps/apps.modules.ts:135
 msgid "Unpick every module"
 msgstr "Quitar todos los módulos elegidos"
 
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 msgid "+ This screen: %s"
 msgstr "+ Esta pantalla: %s"
 
-#: src/features/apps/apps.modules.ts:144
+#: src/features/apps/apps.modules.ts:145
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Elegir los módulos que no son de Odoo S.A. y definen o extienden %s: %s (todos: %s)"
 
-#: src/features/apps/apps.modules.ts:147
+#: src/features/apps/apps.modules.ts:148
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Requieren actualización (%s)"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Elegir los módulos instalados cuyo manifiesto en disco es más reciente que la base de datos: %s"
 
-#: src/features/apps/apps.modules.ts:153
+#: src/features/apps/apps.modules.ts:154
 msgid "Picked:"
 msgstr "Elegidos:"
 
-#: src/features/apps/apps.modules.ts:153
+#: src/features/apps/apps.modules.ts:154
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Marque módulos, o escriba nombres y pulse Enter, para actuar sobre ellos."
 
-#: src/features/apps/apps.modules.ts:157
+#: src/features/apps/apps.modules.ts:158
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Aún no está en la lista: Activar ejecuta antes Actualizar lista de aplicaciones"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:182
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Más reciente en disco (%s): Actualizar la aplica"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:183
 msgid "Older on disk (%s)"
 msgstr "Más antigua en disco (%s)"
 
-#: src/features/apps/apps.modules.ts:187
-msgid "%s module waits for an operation (%s): Odoo runs it at its next one."
-msgstr "%s módulo espera una operación (%s): Odoo lo ejecuta en la próxima."
-
-#: src/features/apps/apps.modules.ts:187
-msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
-msgstr "%s módulos esperan una operación (%s): Odoo las ejecuta en la próxima."
-
-#: src/features/apps/apps.modules.ts:188
+#: src/features/apps/apps.modules.ts:189
 msgid "Pending →"
 msgstr "En espera →"
 
@@ -978,7 +970,7 @@ msgid "Modules are waiting: %s. Odoo %s would run them with this one: apply or c
 msgstr "Hay módulos en espera: %s. Odoo %s los ejecutaría junto con esta: aplíquelos o cancélelos antes (En espera)."
 
 #: src/features/apps/apps.ops.ts:44
-#: src/features/apps/apps.pending.ts:34
+#: src/features/apps/apps.pending.ts:45
 msgid "Reloading the Odoo page…"
 msgstr "Recargando la página de Odoo…"
 
@@ -1042,57 +1034,65 @@ msgstr "%s pestaña(s) abierta(s): %s"
 msgid "Not found: %s (Activate runs Update Apps List first)"
 msgstr "No encontrados: %s (Activar ejecuta antes Actualizar lista de aplicaciones)"
 
-#: src/features/apps/apps.pending.ts:21
+#: src/features/apps/apps.pending.ts:20
 msgid "Odoo refuses to install, upgrade or uninstall anything while modules wait (\"Odoo is currently processing another module operation\")."
 msgstr "Odoo se niega a instalar, actualizar o desinstalar nada mientras haya módulos en espera (\"Odoo está procesando una operación de otro módulo\")."
 
-#: src/features/apps/apps.pending.ts:22
+#: src/features/apps/apps.pending.ts:21
 msgid "Odoo %s runs the waiting modules along with the next install, upgrade or uninstall: an install could also uninstall a module waiting here."
 msgstr "Odoo %s ejecuta los módulos en espera junto con la próxima instalación, actualización o desinstalación: una instalación también podría desinstalar un módulo en espera aquí."
 
-#: src/features/apps/apps.pending.ts:23
+#: src/features/apps/apps.pending.ts:25
+msgid "%s module waits for an operation."
+msgstr "%s módulo espera una operación."
+
+#: src/features/apps/apps.pending.ts:25
+msgid "%s modules wait for an operation."
+msgstr "%s módulos esperan una operación."
+
+#: src/features/apps/apps.pending.ts:31
 msgid "No module is waiting for an operation."
 msgstr "Ningún módulo está en espera de una operación."
 
-#: src/features/apps/apps.pending.ts:28
-#: src/features/apps/apps.pending.ts:29
+#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:40
 msgid "Apply Now"
 msgstr "Aplicar ahora"
 
-#: src/features/apps/apps.pending.ts:29
+#: src/features/apps/apps.pending.ts:40
 msgid "Run every waiting operation now?\n\n%s"
 msgstr "¿Ejecutar ahora todas las operaciones en espera?\n\n%s"
 
-#: src/features/apps/apps.pending.ts:31
+#: src/features/apps/apps.pending.ts:42
 msgid "Apply Scheduled Upgrades"
 msgstr "Aplicar actualizaciones programadas"
 
-#: src/features/apps/apps.pending.ts:37
+#: src/features/apps/apps.pending.ts:48
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "Aplicar actualizaciones programadas de Odoo: los instala, actualiza y desinstala"
 
-#: src/features/apps/apps.pending.ts:39
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:50
+#: src/features/apps/apps.pending.ts:51
 msgid "Cancel All"
 msgstr "Cancelar todo"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:51
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "¿Cancelar todas las operaciones en espera? Los módulos vuelven a instalado / no instalado."
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:51
 msgid "Keep Them"
 msgstr "Conservarlas"
 
-#: src/features/apps/apps.pending.ts:42
+#: src/features/apps/apps.pending.ts:53
 msgid "Cancel the waiting operations"
 msgstr "Cancelar las operaciones en espera"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:58
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "No se ejecuta nada: cada módulo vuelve a instalado o no instalado"
 
-#: src/features/apps/apps.pending.ts:49
+#: src/features/apps/apps.pending.ts:61
 msgid "Waiting for"
 msgstr "En espera de"
 

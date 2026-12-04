@@ -25,6 +25,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Fixed
 
+- **Apps › Pending**: with modules waiting, the warning is a warning (its mark, how many wait, what Odoo will do), Cancel All is red and stands apart from Apply Now, and the dialog before applying uses the table's words and a red button when a module is to be uninstalled. The Modules view said on Odoo 19 that Odoo would run the waiting modules at its next operation: 19 refuses, and the line now says so.
 - **Tables**: a column of numbers is aligned to the end, in tabular figures, its title over its numbers (Perf, Security › Groups, Apps); in Translations a long text is shown whole on the wide panel and on four lines on the narrow one, where it was cut at 90 characters.
 - **Perf**: a request opened said its time twice. **Translations › Modules**: the import form is not shown when English is the only language (there is none to import into). **Apps**: a row's checkbox is a 24px target.
 - **Translations › Record** no longer fails on a record with an empty translatable field (a product without a purchase description): Odoo answers `false` for it, and the view now shows no row for a field with nothing to translate.

@@ -2,7 +2,7 @@
 // the modules as a table (state, version installed; ⚠ when the manifest on disk is newer), the module opened beside it
 // (apps.module.ts). Modules are picked by their box, by typing names then Enter (sale; stock), or as "this screen's
 // modules"; the picked ones get Activate (Update Apps List, then install with dependencies), Upgrade, Open Forms.
-import { N_, plural, _t } from '../../i18n/i18n.ts';
+import { _t } from '../../i18n/i18n.ts';
 import { fill } from '../../ui/cards.ts';
 import { odooLink } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
@@ -14,6 +14,7 @@ import { moduleDetail, type ModuleEnv } from './apps.module.ts';
 import { activate, formPath, openModuleForms, run, upgrade } from './apps.ops.ts';
 import { keepForm, loadForm, type AppsCtx } from './apps.state.ts';
 import { box, button, searchBar, statePill, stepLog, text, tpl } from './apps.ui.ts';
+import { waitingText } from './apps.pending.ts';
 import { tablePane } from '../../ui/lists.ts';
 
 export function modulesView(body: HTMLElement, c: AppsCtx) {
@@ -184,7 +185,7 @@ function versionCell(m: AppModule, disk: string | false | undefined): Node | str
 
 function waitingLine(pending: readonly AppModule[], c: AppsCtx): HTMLElement {
   const r = tpl('warn', { bar: HTMLDivElement, text: HTMLSpanElement }).refs;
-  r.text.textContent = plural(pending.length, N_('%s module waits for an operation (%s): Odoo runs it at its next one.'), N_('%s modules wait for an operation (%s): Odoo runs them at its next one.'), pending.length, pending.map((m) => m.name).join(', '));
+  r.text.textContent = waitingText(pending.length, c.a);
   r.bar.append(button(_t('Pending →'), () => c.show('pending'), 'chip'));
   return r.bar;
 }

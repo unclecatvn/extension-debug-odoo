@@ -325,7 +325,7 @@ msgstr "%s module"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:149
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s modules"
@@ -515,7 +515,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "Update Apps List, then install it with its dependencies"
 
 #: src/features/apps/apps.module.ts:105
-#: src/features/apps/apps.modules.ts:130
+#: src/features/apps/apps.modules.ts:131
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -860,112 +860,104 @@ msgstr "Demo data loaded"
 msgid "… and %s more"
 msgstr "… and %s more"
 
-#: src/features/apps/apps.modules.ts:36
+#: src/features/apps/apps.modules.ts:37
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "Choose a module: its description, dependencies and data show here."
 
-#: src/features/apps/apps.modules.ts:49
+#: src/features/apps/apps.modules.ts:50
 msgid "Pick %s"
 msgstr "Pick %s"
 
-#: src/features/apps/apps.modules.ts:64
-#: src/features/apps/apps.pending.ts:49
+#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:125
 msgid "Module"
 msgstr "Module"
 
-#: src/features/apps/apps.modules.ts:64
+#: src/features/apps/apps.modules.ts:65
 msgid "State"
 msgstr "State"
 
-#: src/features/apps/apps.modules.ts:64
+#: src/features/apps/apps.modules.ts:65
 msgid "Version"
 msgstr "Version"
 
-#: src/features/apps/apps.modules.ts:75
+#: src/features/apps/apps.modules.ts:76
 msgid "%s/%s modules"
 msgstr "%s/%s modules"
 
-#: src/features/apps/apps.modules.ts:120
+#: src/features/apps/apps.modules.ts:121
 msgid "Pick at least one module."
 msgstr "Pick at least one module."
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:127
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "Activate"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:127
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Update Apps List, then install the picked modules with their dependencies"
 
-#: src/features/apps/apps.modules.ts:130
+#: src/features/apps/apps.modules.ts:131
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Upgrade the picked modules (must be installed)"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Open Forms"
 msgstr "Open Forms"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Open each picked module's form in a new tab"
 msgstr "Open each picked module's form in a new tab"
 
-#: src/features/apps/apps.modules.ts:134
+#: src/features/apps/apps.modules.ts:135
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Clear"
 
-#: src/features/apps/apps.modules.ts:134
+#: src/features/apps/apps.modules.ts:135
 msgid "Unpick every module"
 msgstr "Unpick every module"
 
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 msgid "+ This screen: %s"
 msgstr "+ This screen: %s"
 
-#: src/features/apps/apps.modules.ts:144
+#: src/features/apps/apps.modules.ts:145
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 
-#: src/features/apps/apps.modules.ts:147
+#: src/features/apps/apps.modules.ts:148
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Upgrade needed (%s)"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Pick the installed modules whose manifest on disk is newer than the database: %s"
 
-#: src/features/apps/apps.modules.ts:153
+#: src/features/apps/apps.modules.ts:154
 msgid "Picked:"
 msgstr "Picked:"
 
-#: src/features/apps/apps.modules.ts:153
+#: src/features/apps/apps.modules.ts:154
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Tick modules, or type names then Enter, to act on them."
 
-#: src/features/apps/apps.modules.ts:157
+#: src/features/apps/apps.modules.ts:158
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Not in the list yet: Activate runs Update Apps List first"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:182
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Newer on disk (%s): Upgrade applies it"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:183
 msgid "Older on disk (%s)"
 msgstr "Older on disk (%s)"
 
-#: src/features/apps/apps.modules.ts:187
-msgid "%s module waits for an operation (%s): Odoo runs it at its next one."
-msgstr "%s module waits for an operation (%s): Odoo runs it at its next one."
-
-#: src/features/apps/apps.modules.ts:187
-msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
-msgstr "%s modules wait for an operation (%s): Odoo runs them at its next one."
-
-#: src/features/apps/apps.modules.ts:188
+#: src/features/apps/apps.modules.ts:189
 msgid "Pending →"
 msgstr "Pending →"
 
@@ -978,7 +970,7 @@ msgid "Modules are waiting: %s. Odoo %s would run them with this one: apply or c
 msgstr "Modules are waiting: %s. Odoo %s would run them with this one: apply or cancel them first (Pending)."
 
 #: src/features/apps/apps.ops.ts:44
-#: src/features/apps/apps.pending.ts:34
+#: src/features/apps/apps.pending.ts:45
 msgid "Reloading the Odoo page…"
 msgstr "Reloading the Odoo page…"
 
@@ -1042,57 +1034,65 @@ msgstr "Opened %s tab(s): %s"
 msgid "Not found: %s (Activate runs Update Apps List first)"
 msgstr "Not found: %s (Activate runs Update Apps List first)"
 
-#: src/features/apps/apps.pending.ts:21
+#: src/features/apps/apps.pending.ts:20
 msgid "Odoo refuses to install, upgrade or uninstall anything while modules wait (\"Odoo is currently processing another module operation\")."
 msgstr "Odoo refuses to install, upgrade or uninstall anything while modules wait (\"Odoo is currently processing another module operation\")."
 
-#: src/features/apps/apps.pending.ts:22
+#: src/features/apps/apps.pending.ts:21
 msgid "Odoo %s runs the waiting modules along with the next install, upgrade or uninstall: an install could also uninstall a module waiting here."
 msgstr "Odoo %s runs the waiting modules along with the next install, upgrade or uninstall: an install could also uninstall a module waiting here."
 
-#: src/features/apps/apps.pending.ts:23
+#: src/features/apps/apps.pending.ts:25
+msgid "%s module waits for an operation."
+msgstr "%s module waits for an operation."
+
+#: src/features/apps/apps.pending.ts:25
+msgid "%s modules wait for an operation."
+msgstr "%s modules wait for an operation."
+
+#: src/features/apps/apps.pending.ts:31
 msgid "No module is waiting for an operation."
 msgstr "No module is waiting for an operation."
 
-#: src/features/apps/apps.pending.ts:28
-#: src/features/apps/apps.pending.ts:29
+#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:40
 msgid "Apply Now"
 msgstr "Apply Now"
 
-#: src/features/apps/apps.pending.ts:29
+#: src/features/apps/apps.pending.ts:40
 msgid "Run every waiting operation now?\n\n%s"
 msgstr "Run every waiting operation now?\n\n%s"
 
-#: src/features/apps/apps.pending.ts:31
+#: src/features/apps/apps.pending.ts:42
 msgid "Apply Scheduled Upgrades"
 msgstr "Apply Scheduled Upgrades"
 
-#: src/features/apps/apps.pending.ts:37
+#: src/features/apps/apps.pending.ts:48
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 
-#: src/features/apps/apps.pending.ts:39
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:50
+#: src/features/apps/apps.pending.ts:51
 msgid "Cancel All"
 msgstr "Cancel All"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:51
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "Cancel every waiting operation? The modules go back to installed / not installed."
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:51
 msgid "Keep Them"
 msgstr "Keep Them"
 
-#: src/features/apps/apps.pending.ts:42
+#: src/features/apps/apps.pending.ts:53
 msgid "Cancel the waiting operations"
 msgstr "Cancel the waiting operations"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:58
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "Nothing runs: each module goes back to installed or not installed"
 
-#: src/features/apps/apps.pending.ts:49
+#: src/features/apps/apps.pending.ts:61
 msgid "Waiting for"
 msgstr "Waiting for"
 

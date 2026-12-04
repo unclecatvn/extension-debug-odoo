@@ -325,7 +325,7 @@ msgstr "%s 個のモジュール"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:149
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s 個のモジュール"
@@ -515,7 +515,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "アプリリストを更新してから、依存モジュールと一緒にインストール"
 
 #: src/features/apps/apps.module.ts:105
-#: src/features/apps/apps.modules.ts:130
+#: src/features/apps/apps.modules.ts:131
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -860,112 +860,104 @@ msgstr "デモデータ読込済"
 msgid "… and %s more"
 msgstr "… ほか %s 件"
 
-#: src/features/apps/apps.modules.ts:36
+#: src/features/apps/apps.modules.ts:37
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "モジュールを選択すると、説明・依存関係・データがここに表示されます。"
 
-#: src/features/apps/apps.modules.ts:49
+#: src/features/apps/apps.modules.ts:50
 msgid "Pick %s"
 msgstr "%s を選択"
 
-#: src/features/apps/apps.modules.ts:64
-#: src/features/apps/apps.pending.ts:49
+#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:125
 msgid "Module"
 msgstr "モジュール"
 
-#: src/features/apps/apps.modules.ts:64
+#: src/features/apps/apps.modules.ts:65
 msgid "State"
 msgstr "ステータス"
 
-#: src/features/apps/apps.modules.ts:64
+#: src/features/apps/apps.modules.ts:65
 msgid "Version"
 msgstr "バージョン"
 
-#: src/features/apps/apps.modules.ts:75
+#: src/features/apps/apps.modules.ts:76
 msgid "%s/%s modules"
 msgstr "%s/%s 個のモジュール"
 
-#: src/features/apps/apps.modules.ts:120
+#: src/features/apps/apps.modules.ts:121
 msgid "Pick at least one module."
 msgstr "モジュールを 1 つ以上選択してください。"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:127
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "有効化"
 
-#: src/features/apps/apps.modules.ts:126
+#: src/features/apps/apps.modules.ts:127
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "アプリリストを更新してから、選択したモジュールを依存モジュールと一緒にインストール"
 
-#: src/features/apps/apps.modules.ts:130
+#: src/features/apps/apps.modules.ts:131
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "選択したモジュールをアップグレード（インストール済のもののみ）"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Open Forms"
 msgstr "フォームを開く"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Open each picked module's form in a new tab"
 msgstr "選択した各モジュールのフォームを新しいタブで開く"
 
-#: src/features/apps/apps.modules.ts:134
+#: src/features/apps/apps.modules.ts:135
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "クリア"
 
-#: src/features/apps/apps.modules.ts:134
+#: src/features/apps/apps.modules.ts:135
 msgid "Unpick every module"
 msgstr "すべてのモジュールの選択を解除"
 
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 msgid "+ This screen: %s"
 msgstr "+ この画面：%s"
 
-#: src/features/apps/apps.modules.ts:144
+#: src/features/apps/apps.modules.ts:145
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "%s を定義・拡張している Odoo S.A. 以外のモジュールを選択：%s（全体：%s）"
 
-#: src/features/apps/apps.modules.ts:147
+#: src/features/apps/apps.modules.ts:148
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 要アップグレード（%s）"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "ディスク上のマニフェストがデータベースより新しいインストール済モジュールを選択：%s"
 
-#: src/features/apps/apps.modules.ts:153
+#: src/features/apps/apps.modules.ts:154
 msgid "Picked:"
 msgstr "選択中："
 
-#: src/features/apps/apps.modules.ts:153
+#: src/features/apps/apps.modules.ts:154
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "モジュールにチェックを入れるか、名前を入力して Enter を押すと操作対象になります。"
 
-#: src/features/apps/apps.modules.ts:157
+#: src/features/apps/apps.modules.ts:158
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "まだ一覧にありません：有効化すると最初にアプリリストを更新します"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:182
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "ディスク上の方が新しい（%s）：アップグレードで反映されます"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:183
 msgid "Older on disk (%s)"
 msgstr "ディスク上の方が古い（%s）"
 
-#: src/features/apps/apps.modules.ts:187
-msgid "%s module waits for an operation (%s): Odoo runs it at its next one."
-msgstr "%s 個のモジュールが操作待ちです（%s）：Odoo は次の操作時にそれらも実行します。"
-
-#: src/features/apps/apps.modules.ts:187
-msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
-msgstr "%s 個のモジュールが操作待ちです（%s）：Odoo は次の操作時にそれらも実行します。"
-
-#: src/features/apps/apps.modules.ts:188
+#: src/features/apps/apps.modules.ts:189
 msgid "Pending →"
 msgstr "保留中 →"
 
@@ -978,7 +970,7 @@ msgid "Modules are waiting: %s. Odoo %s would run them with this one: apply or c
 msgstr "待機中のモジュール：%s。Odoo %s はこの操作と一緒にそれらも実行してしまうため、先に適用またはキャンセルしてください（保留中）。"
 
 #: src/features/apps/apps.ops.ts:44
-#: src/features/apps/apps.pending.ts:34
+#: src/features/apps/apps.pending.ts:45
 msgid "Reloading the Odoo page…"
 msgstr "Odoo ページを再読み込み中…"
 
@@ -1042,57 +1034,65 @@ msgstr "%s 個のタブを開きました：%s"
 msgid "Not found: %s (Activate runs Update Apps List first)"
 msgstr "見つかりません：%s（有効化すると最初にアプリリストを更新します）"
 
-#: src/features/apps/apps.pending.ts:21
+#: src/features/apps/apps.pending.ts:20
 msgid "Odoo refuses to install, upgrade or uninstall anything while modules wait (\"Odoo is currently processing another module operation\")."
 msgstr "モジュールが待機している間、Odoo はインストール・アップグレード・アンインストールを一切拒否します（「Odooは現在、別のモジュール操作を処理中です」）。"
 
-#: src/features/apps/apps.pending.ts:22
+#: src/features/apps/apps.pending.ts:21
 msgid "Odoo %s runs the waiting modules along with the next install, upgrade or uninstall: an install could also uninstall a module waiting here."
 msgstr "Odoo %s は次のインストール・アップグレード・アンインストールと一緒に待機中のモジュールも実行します：インストールしただけで、ここで待機中のモジュールがアンインストールされる可能性もあります。"
 
-#: src/features/apps/apps.pending.ts:23
+#: src/features/apps/apps.pending.ts:25
+msgid "%s module waits for an operation."
+msgstr "%s 個のモジュールが操作を待っています。"
+
+#: src/features/apps/apps.pending.ts:25
+msgid "%s modules wait for an operation."
+msgstr "%s 個のモジュールが操作を待っています。"
+
+#: src/features/apps/apps.pending.ts:31
 msgid "No module is waiting for an operation."
 msgstr "操作待ちのモジュールはありません。"
 
-#: src/features/apps/apps.pending.ts:28
-#: src/features/apps/apps.pending.ts:29
+#: src/features/apps/apps.pending.ts:38
+#: src/features/apps/apps.pending.ts:40
 msgid "Apply Now"
 msgstr "今すぐ適用"
 
-#: src/features/apps/apps.pending.ts:29
+#: src/features/apps/apps.pending.ts:40
 msgid "Run every waiting operation now?\n\n%s"
 msgstr "待機中の操作をすべて今すぐ実行しますか？\n\n%s"
 
-#: src/features/apps/apps.pending.ts:31
+#: src/features/apps/apps.pending.ts:42
 msgid "Apply Scheduled Upgrades"
 msgstr "スケジュールされた更新を適用"
 
-#: src/features/apps/apps.pending.ts:37
+#: src/features/apps/apps.pending.ts:48
 msgid "Odoo's Apply Scheduled Upgrades: installs, upgrades and uninstalls them"
 msgstr "Odoo の「スケジュールされた更新を適用」：それらをインストール・アップグレード・アンインストールします"
 
-#: src/features/apps/apps.pending.ts:39
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:50
+#: src/features/apps/apps.pending.ts:51
 msgid "Cancel All"
 msgstr "すべてキャンセル"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:51
 msgid "Cancel every waiting operation? The modules go back to installed / not installed."
 msgstr "待機中の操作をすべてキャンセルしますか？モジュールはインストール済／未インストールに戻ります。"
 
-#: src/features/apps/apps.pending.ts:40
+#: src/features/apps/apps.pending.ts:51
 msgid "Keep Them"
 msgstr "そのままにする"
 
-#: src/features/apps/apps.pending.ts:42
+#: src/features/apps/apps.pending.ts:53
 msgid "Cancel the waiting operations"
 msgstr "待機中の操作をキャンセル"
 
-#: src/features/apps/apps.pending.ts:47
+#: src/features/apps/apps.pending.ts:58
 msgid "Nothing runs: each module goes back to installed or not installed"
 msgstr "何も実行されず、各モジュールはインストール済または未インストールに戻ります"
 
-#: src/features/apps/apps.pending.ts:49
+#: src/features/apps/apps.pending.ts:61
 msgid "Waiting for"
 msgstr "待機中の操作"
 

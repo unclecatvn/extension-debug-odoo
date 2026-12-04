@@ -922,6 +922,11 @@ button[data-tip] { cursor: pointer; }
 #apps .pickbar { position: sticky; bottom: 0; z-index: 1; margin-top: 8px; padding: 8px 0 6px; background: var(--bg); border-top: 1px solid var(--line); }
 @media (min-width: 900px) { #apps .groups-pane { max-height: calc(100vh - 52px - var(--pick-h, 76px) - var(--stick-top, 0px)); } } /* above the actions (measured: apps.modules.ts sets --pick-h) */
 .pickbar .row { align-items: center; }
+/* Apps › Pending: the warning, the table, the actions (the destructive one 16px beyond the gap, apart), the log */
+.pending { display: flex; flex-direction: column; gap: 12px; }
+.pending .btn.danger { margin-inline-start: 16px; }
+.pending .steps { margin: 0; }
+.pending .steps:empty { display: none; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
 .pick-box { margin: 0; vertical-align: middle; cursor: pointer; }
