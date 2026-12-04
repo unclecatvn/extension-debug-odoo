@@ -270,8 +270,9 @@ select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; ba
 .btn:hover, .chip:not([aria-pressed]):hover { background: var(--hover); border-color: var(--border); }
 
 /* key/value */
-.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
-.kv dt { color: var(--muted); }
+/* names and their values (docs/UI.md → Components, Facts): one grid and one label for kv() and the tabs' own lists */
+.kv, .facts, .value-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; align-items: baseline; }
+:is(.kv, .facts, .value-facts) dt { color: var(--muted); font-size: var(--fs-xs); }
 .kv dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); word-break: break-word; }
 .kv-row { display: contents; } /* ui.tpl.html: one dt + dd pair per row template, laid out by .kv's grid */
 
@@ -648,9 +649,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .part-tools .seg button { padding: 2px 8px; }
 .part .card-body:has(> .master-detail, > .list) { padding: 0; }
 /* ① facts: what | value */
-.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; align-items: baseline; }
 .fact { display: contents; }
-.facts dt { color: var(--muted); font-size: var(--fs-xs); }
 .facts dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; min-width: 0; }
 /* ② a view: its first line, then what it does */
 .view-does { font-size: var(--fs-xs); padding-inline-start: 2px; }
@@ -790,7 +789,7 @@ ul.plain li + li { margin-top: 4px; }
 .dom-leaf code { font-size: var(--fs-sm); }
 
 /* tooltip.ts: shown at once over an element with data-tip */
-.tooltip { position: fixed; z-index: 100; max-width: 280px; padding: 6px 8px; border-radius: 4px; background: var(--fg); color: var(--bg);
+.tooltip { position: fixed; z-index: 100; max-width: 280px; padding: 6px 8px; border-radius: 4px; background: var(--fg); color: var(--bg); white-space: pre-line;
   font-size: var(--fs-xs); line-height: var(--lh); pointer-events: none; box-shadow: var(--shadow-2); }
 [data-tip] { cursor: help; }
 button[data-tip] { cursor: pointer; }
@@ -926,8 +925,8 @@ button[data-tip] { cursor: pointer; }
 .perf-key::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 4px; margin-inline-end: 4px; }
 /* code as code: function() module/path.py:line (a click copies the place), the source line */
 .perf-loc { font-family: var(--mono); font-size: var(--fs-xs); text-align: start; }
-.perf-code { margin: 4px 0 0; padding: 4px 8px; border-radius: 4px; background: var(--hover); font-family: var(--mono); font-size: var(--fs-xs); white-space: pre-wrap; overflow-wrap: anywhere; }
-.perf-diag .perf-code { flex-basis: 100%; background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.code-plain.boxed { margin: 4px 0 0; padding: 4px 8px; border-radius: 4px; background: var(--hover); font-size: var(--fs-xs); } /* a line of code quoted in a text */
+.perf-diag .code-plain.boxed { flex-basis: 100%; background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .perf-says code, .perf-diag code { font-family: var(--mono); font-size: var(--fs-xs); padding: 0 4px; border-radius: 4px; background: var(--hover); }
 .perf-calls { align-items: baseline; gap: 2px 8px; }
 .ok-text { color: var(--ok); }
@@ -976,9 +975,8 @@ table.result-table { border-collapse: collapse; width: 100%; font-size: var(--fs
 .big-value > span:first-child { font-size: var(--fs-md); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .big-value > .muted { font-size: var(--fs-xs); }
 pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-space: pre-wrap; }
-.value-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; }
 .value-facts .fact { display: contents; }
-.value-facts dt { color: var(--muted); font-family: var(--mono); font-size: var(--fs-xs); }
+.value-facts dt { font-family: var(--mono); } /* a dict's keys: identifiers */
 .value-facts dd { margin: 0; }
 .output details.calls { margin-top: 8px; }
 .output details.calls > div { padding: 4px 0; border-top: 1px solid var(--line); }

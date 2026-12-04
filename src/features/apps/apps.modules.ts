@@ -14,6 +14,7 @@ import { moduleDetail, type ModuleEnv } from './apps.module.ts';
 import { activate, formPath, openModuleForms, run, upgrade } from './apps.ops.ts';
 import { keepForm, loadForm, type AppsCtx } from './apps.state.ts';
 import { box, button, searchBar, statePill, stepLog, text, tpl } from './apps.ui.ts';
+import { tablePane } from '../../ui/lists.ts';
 
 export function modulesView(body: HTMLElement, c: AppsCtx) {
   fill(body, async () => {
@@ -32,8 +33,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     const save = () => keepForm({ query: bar.input.value, filters: f, picked: [...picked] });
 
     // ---------- the list, the module opened beside it ----------
-    const md = tpl('apps-md', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-    md.pane.append(note(_t('Choose a module: its description, dependencies and data show here.')));
+    const md = tablePane(_t('Choose a module: its description, dependencies and data show here.'));
     const boxes = new Map<string, HTMLInputElement>();
     const opened = c.s.module != null && byId.has(c.s.module) ? c.s.module : null;
     const drifted = mods.filter((m) => isInstalled(m) && versionDrift(m.latest_version, disk.get(m.id)) === 'disk-newer');

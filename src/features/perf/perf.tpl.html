@@ -20,10 +20,6 @@
   </div>
 </template>
 
-<!-- The requests, and the one opened beside them (wide panel) or under its row. -->
-<template data-tpl="perf-md">
-  <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
-</template>
 <template data-tpl="select">
   <select class="perf-select" data-ref="select"></select>
 </template>
@@ -63,7 +59,7 @@
 </template>
 <!-- A line of the source, as the profiler recorded it. -->
 <template data-tpl="code-line">
-  <pre class="perf-code" data-ref="pre"></pre>
+  <pre class="code-plain boxed mono" data-ref="pre"></pre>
 </template>
 <!-- A function of the modules opened: its line of code, the module functions that called it. -->
 <template data-tpl="hot-detail">

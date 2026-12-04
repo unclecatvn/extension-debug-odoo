@@ -67,6 +67,11 @@
   <div class="master-detail" data-ref="wrap"><aside class="pane" data-ref="pane"></aside></div>
 </template>
 
+<!-- A table with a pane beside it (lists.ts → tablePane): on the wide panel a row's detail shows in the pane (matrix.ts). -->
+<template data-tpl="table-pane">
+  <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
+</template>
+
 <!-- A tab's collapsible card (cards.ts → block): closed until its title is clicked, its body built on first opening. -->
 <template data-tpl="block">
   <details class="card" data-ref="card"><summary><span class="part-no" data-ref="no" hidden></span><h3 data-ref="title"></h3></summary><div class="card-body" data-ref="body"></div></details>

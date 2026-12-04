@@ -154,11 +154,13 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
   const build = r.detail;
   x.row.classList.add('opens');
   x.row.tabIndex = 0;
+  x.row.setAttribute('aria-expanded', 'false');
   let d: HTMLTableRowElement | null = null;
   const toggle = () => {
     if (pane && WIDE.matches) { // master / detail: the row selected, its detail in the pane
-      for (const o of table.querySelectorAll('tr.selected')) o.classList.remove('selected');
+      for (const o of table.querySelectorAll('tr.selected')) { o.classList.remove('selected'); o.setAttribute('aria-expanded', 'false'); }
       x.row.classList.add('selected');
+      x.row.setAttribute('aria-expanded', 'true');
       pane.replaceChildren(loading());
       Promise.resolve().then(build).then((n) => pane.replaceChildren(n), (e: unknown) => pane.replaceChildren(errBox(e)));
       return;
@@ -175,6 +177,7 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
       x.row.after(d);
     } else d.hidden = !d.hidden;
     x.row.classList.toggle('open', !d.hidden);
+    x.row.setAttribute('aria-expanded', String(!d.hidden));
   };
   x.row.addEventListener('click', (e) => { if (!(e.target as Element).closest('button, a, input')) toggle(); });
   x.row.addEventListener('keydown', (e) => { if (e.target === x.row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });

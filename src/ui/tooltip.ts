@@ -25,7 +25,17 @@ export function startTooltips(root: HTMLElement = document.body) {
     box.style.top = `${above >= 4 ? above : r.bottom + 6}px`;
   };
   const hide = () => { current = null; box.hidden = true; };
-  const target = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tip]') : null);
+  // ponytail: a title="…" written in a template or set by code is taken over here, on first hover or focus, instead of
+  // renaming it in every template: one tooltip in the panel, shown at once (a frame keeps its title: it is its name)
+  const target = (e: Event) => {
+    const el = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tip], [title]:not(iframe)') : null;
+    if (el?.title) {
+      el.dataset.tip = el.title;
+      if (!el.getAttribute('aria-label') && !el.textContent?.trim()) el.setAttribute('aria-label', el.title);
+      el.removeAttribute('title');
+    }
+    return el;
+  };
   root.addEventListener('pointerover', (e) => { const el = target(e); if (el && el !== current) show(el); else if (!el && current) hide(); });
   root.addEventListener('pointerleave', hide);
   root.addEventListener('focusin', (e) => { const el = target(e); if (el) show(el); });

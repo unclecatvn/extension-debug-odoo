@@ -22,6 +22,7 @@ import { byApp, copyGroups, directGroups, impliedBy, newGrants, shortGroupName, 
 import { afterWrite, stopTrying, tryGroup, type SecurityCtx } from './security.state.ts';
 import { box, button, domainDetail, errBoxTo, findings, mark, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
+import { tablePane } from '../../ui/lists.ts';
 
 const SHOWN_USERS = 60;
 
@@ -38,8 +39,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     const opened = c.s.group != null && graph.byId.has(c.s.group) ? c.s.group
       : graph.all.find((g) => directOf(sim, graph, c).has(g.id))?.id ?? graph.all[0]?.id;
 
-    const md = tpl('groups-md', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-    md.pane.append(note(_t('Pick a group to see its rights, rules and users.')));
+    const md = tablePane(_t('Pick a group to see its rights, rules and users.'));
     const num = (n: number | undefined) => (n ? String(n) : '·');
     // applications folded (but the one holding the group opened): their title says how many groups, how many the user has
     const table = matrix(_t('Group'), [...people.map((u) => u.user.name), 'ACL', _t('Rules'), _t('Users')], byApp(graph.all).map(({ app, groups }) => ({

@@ -63,5 +63,13 @@ export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
   return wrap;
 }
 
+/** A table (matrix.ts) and the pane its opened row shows in on the wide panel: `list` takes the table, `pane` goes to
+ * matrix() and shows `hint` until a row is opened. */
+export function tablePane(hint: string) {
+  const r = tpl('table-pane', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
+  r.pane.append(empty(hint));
+  return r;
+}
+
 /** The pane's hint of the masterDetail() list `list` (to show again after the list is cleared). */
 export const resetPane = (list: HTMLElement) => { const md = panes.get(list); md?.pane.replaceChildren(md.hint); };

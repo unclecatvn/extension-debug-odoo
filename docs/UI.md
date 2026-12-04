@@ -13,7 +13,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Components: button / toggle chip / tag apart, one primary per view, the sub-nav, the alert, the dialog | ✅ |
 | Icons: one set as masks, one stroke, three sizes; no pictograph from a font; the marks of a text drawn from the set | ✅ |
 | The plain pieces (`button()`, `box()`, `row()`, `toolbar()`, `text()`, `link()`, `title()`, `plainList()`): one of each, in `ui/parts.ts` | ✅ |
-| Components still to merge: one list and detail (`.groups-md`), one facts list, one card (`part()`), one code box; `aria-expanded` on a row that unfolds; `data-tip` for `title` | ⏳ |
+| One tooltip (a `title` is taken over by the panel's own), one table and pane (`tablePane()`), one look for names and values, one short code box (`.code-plain`), `aria-expanded` on a table's row that opens | ✅ |
+| Components still two: a list and its pane (`masterDetail()`) and a table and its pane (`tablePane()`); `kv()` and the tabs' own facts lists (one look, two helpers); `block()` and `part()`; a list's row that unfolds has no `aria-expanded` (it needs a button of its own) | ⏳ |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
@@ -164,18 +165,18 @@ One of each. The last column is what merges into it.
 | Icon button | `.icon-btn` + `data-icon` + `data-tip` + `aria-label`; in a row, a `.chip` with `data-icon` and no text | an action whose icon is known | `.copy-btn`, `.aside-btn` |
 | Toggle chip | `.chip[aria-pressed]`, a pill; pressed = tint and a ✓ | a filter, on or off; never an action | |
 | Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
-| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | the popup's own copy |
+| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit) |
 | Sub-nav | `subnav()`, a tab list: arrow keys move, Enter opens | the views of a tab | |
 | Alert | `.alert` + `.ok` `.warn` `.err` `.info`: mark, text, an action or two; `errBox()` is the `.err` one | what happened, what is wrong | `.error` stays for a short error beside its field |
 | Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
 | Loading | `loading()` | a wait over 1 s | |
 | Facts | `kv()` | names and their values | `.facts`, `.kv-line`, `.value-facts` |
 | Card | `block()` | a titled section that folds, open by default | `part()`; the numbered parts of View |
-| List and detail | `masterDetail()` | see above | `.groups-md` |
+| List and detail | `masterDetail()` for a list, `tablePane()` for a table | see above | one of the two |
 | Dialog | `confirmAction()`, `askText()` (`ui/dialog.ts`), a native `<dialog>` | confirming what cannot be undone; asking for a name | |
-| Tooltip | `data-tip`, on hover and on focus | the name of an icon, the full text of a cut one | `title` |
+| Tooltip | `data-tip`, on hover and on focus; a `title` becomes one on first hover (`ui/tooltip.ts`) | the name of an icon, the full text of a cut one | |
 | Disclosure | `details()`, the chevron at the start | more of the same thing, on demand | the chevron at the end |
-| Code | `.code` to read, `.editor` to write, `.json` a tree | | `.code-plain`, `.perf-code` |
+| Code | `.code` to read (numbered lines), `.code-plain` a short expression (`.boxed`: quoted in a text), `.editor` to write, `.json` a tree | | |
 
 A component that is missing is added to `src/ui/` and to this table, not to a tab.
 

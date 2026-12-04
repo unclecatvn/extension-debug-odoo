@@ -28,6 +28,7 @@ import { MANY_SQL, nameNodes, requestDetail, type RequestEnv } from './perf.requ
 import { collectors, forgetAll, keepCollectors, stateOf, type PerfState } from './perf.state.ts';
 import { box, button, row, select, text, tpl } from './perf.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
+import { tablePane } from '../../ui/lists.ts';
 
 export const perfTab: TabModule = {
   render(section, page, odoo) {
@@ -110,8 +111,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   }
 
   // ---------- the requests, the one opened beside them ----------
-  const md = tpl('perf-md', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-  md.pane.append(note(_t('Click a request to see where its time goes.')));
+  const md = tablePane(_t('Click a request to see where its time goes.'));
   const cpu = rows.some((r) => r.cpu_duration !== undefined);
   const tableRows = (requests: readonly ProfileRow[]): MxRow[] => requests.map((r) => ({
     id: String(r.id),
