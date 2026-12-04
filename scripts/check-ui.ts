@@ -117,7 +117,7 @@ for (const m of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
   }
   const name = /^:root\[data-theme=([\w-]+)\]$/.exec(selector)?.[1];
   if (selector === ':root') base = vars;
-  else if (selector.startsWith(':root[data-theme]:not(')) mixed = vars;
+  else if (selector.startsWith(':root:where([data-theme]:not(')) mixed = vars;
   else if (name && Object.keys(vars).some((k) => k.startsWith('--'))) editor.push([name, vars, vars['color-scheme'] === 'dark']);
 }
 assert.ok(base['--fg'] && editor.length, `${FILE}: the :root palettes were not found`);

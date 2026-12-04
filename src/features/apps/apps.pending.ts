@@ -4,6 +4,7 @@
 // "Apply Scheduled Upgrades" wizard (base.module.upgrade, same in 18.0 / 19.0 / 20.0).
 import { _t } from '../../i18n/i18n.ts';
 import { fill } from '../../ui/cards.ts';
+import { empty } from '../../ui/components.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { reloadPage, scheduled } from './apps.data.ts';
@@ -19,7 +20,7 @@ export function pendingView(body: HTMLElement, c: AppsCtx) {
     const why = note(c.a.modules.refusesWhilePending
       ? _t('Odoo refuses to install, upgrade or uninstall anything while modules wait ("Odoo is currently processing another module operation").')
       : _t('Odoo %s runs the waiting modules along with the next install, upgrade or uninstall: an install could also uninstall a module waiting here.', c.a.major));
-    if (!pending.length) return frag(note(_t('No module is waiting for an operation.')), why);
+    if (!pending.length) return frag(empty(_t('No module is waiting for an operation.')), why);
     const rows: MxRow[] = pending.map((m) => ({ label: [m.shortdesc || m.name], sub: m.name, q: m.name, cells: [statePill(m.state)] }));
     const { log: ul } = tpl('steps', { log: HTMLUListElement }).refs;
     const log = stepLog(ul);

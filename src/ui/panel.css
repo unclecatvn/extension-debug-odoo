@@ -33,7 +33,7 @@
 :root[data-theme=dark] { color-scheme: dark; }
 :root[dir=rtl] { --stripe: -3px; }
 /* Editor color themes: base colors only, the soft backgrounds are mixed from them. Code: string = ok, number = warn, keyword = kw, builtin = accent, function = info. */
-:root[data-theme]:not([data-theme=light], [data-theme=dark]) {
+:root:where([data-theme]:not([data-theme=light], [data-theme=dark])) { /* specificity of :root alone, so an editor theme's own block below overrides a tint */
   --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface)); --ok-soft: color-mix(in srgb, var(--ok) 15%, var(--surface));
   --warn-soft: color-mix(in srgb, var(--warn) 15%, var(--surface)); --err-soft: color-mix(in srgb, var(--err) 15%, var(--surface));
   --info-soft: color-mix(in srgb, var(--info) 15%, var(--surface));
@@ -41,7 +41,11 @@
 :root[data-theme=github-light] { color-scheme: light; --bg: #f6f8fa; --surface: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
   --accent: #0969da; --ok: #1a7f37; --warn: #9a6700; --err: #d1242f; --info: #8250df; --kw: #cf222e; }
 :root[data-theme=solarized-light] { color-scheme: light; --bg: #eee8d5; --surface: #fdf6e3; --fg: #073642; --muted: #4e6a73; --line: #e0d9c3;
-  --accent: #268bd2; --ok: #859900; --warn: #b58900; --err: #dc322f; --info: #2aa198; --kw: #6c71c4; --on-accent: #00141a; }
+  --accent: #268bd2; --ok: #859900; --warn: #b58900; --err: #dc322f; --info: #2aa198; --kw: #6c71c4; --on-accent: #00141a;
+  /* tuned tints (the palette is kept): ok greener, warn more orange, a little more accent on the sidebar's selected tab */
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  --ok-soft: color-mix(in srgb, color-mix(in srgb, var(--ok) 50%, var(--info)) 14%, var(--surface));
+  --warn-soft: color-mix(in srgb, color-mix(in srgb, var(--warn) 50%, var(--err)) 12%, var(--surface)); }
 :root[data-theme=github-dark] { color-scheme: dark; --bg: #010409; --surface: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d;
   --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --err: #f85149; --info: #d2a8ff; --kw: #ff7b72; --on-accent: #0d1117; }
 :root[data-theme=dracula] { color-scheme: dark; --bg: #21222c; --surface: #282a36; --fg: #f8f8f2; --muted: #8b95c2; --line: #44475a;
@@ -53,7 +57,8 @@
 :root[data-theme=nord] { color-scheme: dark; --bg: #2a303b; --surface: #2e3440; --fg: #eceff4; --muted: #9aa3b5; --line: #434c5e;
   --accent: #88c0d0; --ok: #a3be8c; --warn: #ebcb8b; --err: #bf616a; --info: #81a1c1; --kw: #b48ead; --on-accent: #2e3440; }
 :root[data-theme=solarized-dark] { color-scheme: dark; --bg: #00212b; --surface: #002b36; --fg: #93a1a1; --muted: #7a9195; --line: #0d4250;
-  --accent: #268bd2; --ok: #859900; --warn: #b58900; --err: #dc322f; --info: #2aa198; --kw: #6c71c4; --on-accent: #00141a; }
+  --accent: #268bd2; --ok: #859900; --warn: #b58900; --err: #dc322f; --info: #2aa198; --kw: #6c71c4; --on-accent: #00141a;
+  --err-soft: color-mix(in srgb, var(--err) 26%, var(--bg)); } /* a red tint: into the darker --bg the green and blue of --surface do not grey it */
 :root[data-theme=catppuccin] { color-scheme: dark; --bg: #181825; --surface: #1e1e2e; --fg: #cdd6f4; --muted: #9399b2; --line: #313244;
   --accent: #cba6f7; --ok: #a6e3a1; --warn: #fab387; --err: #f38ba8; --info: #89b4fa; --kw: #f5c2e7; --on-accent: #1e1e2e; }
 
