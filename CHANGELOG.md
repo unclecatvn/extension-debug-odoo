@@ -21,6 +21,13 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - **Full screen**: it is the whole window now, with no gap around it, and its layout is flat: one surface, the sections edge to edge with a line between them, a list and its detail divided by one line, instead of rounded cards on a grey canvas. Every tab starts at the same left edge; a table of marks is as wide as its columns need, a row's name and its marks within one glance; a search field no longer stretches across the screen. The narrow panel keeps its cards.
 - **Tooltips**: one kind, shown at once, for every button and mark.
 
+### Fixed
+
+- **Translations › Record** no longer fails on a record with an empty translatable field (a product without a purchase description): Odoo answers `false` for it, and the view now shows no row for a field with nothing to translate.
+- **A detail pane beside a list** stays right under the bar above it when that bar takes two lines (a narrower window): it slid under the bar while scrolling.
+- **Apps › Dependency diagram**, expanded on the wide panel, no longer covers the header and the sidebar.
+- The panel's window buttons (dock, full screen, minimize, own window) wait until the panel knows its tab: a click in the first moment was lost.
+
 ### Accessibility
 
 - Text, field borders and the focus ring meet WCAG 2.2 AA contrast in the eleven themes; one visible focus ring for everything the keyboard reaches; the tabs, a tab's views and the segmented controls move with the arrow keys; chips and checkboxes are 24px targets; nothing moves under "reduce motion".

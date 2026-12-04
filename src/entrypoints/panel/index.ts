@@ -239,6 +239,8 @@ dockBtn.addEventListener('click', () => setDock(dockBtn.getAttribute('aria-press
 // ---------- its own window: open it (from the page), back into the page (from the window) ----------
 const detachBtn = $('#detach');
 const attachBtn = $('#attach');
+// disabled in the markup: a click before the tab is known would do nothing, silently
+if (tabId != null) for (const b of [detachBtn, attachBtn, dockBtn, fullBtn, $('#minimize')]) (b as HTMLButtonElement).disabled = false;
 // removed, not hidden: .icon-btn's display would win over [hidden]
 if (ownWindowOf != null) { detachBtn.remove(); dockBtn.remove(); $('#full').remove(); $('#minimize').remove(); } else attachBtn.remove();
 detachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {}); });

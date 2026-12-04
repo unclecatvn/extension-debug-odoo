@@ -4,7 +4,7 @@
 // Every symbol explains itself on hover (tooltip.ts). Markup: components.tpl.html (matrix, mx-*, sym).
 import { N_, _t } from '../i18n/i18n.ts';
 import { errBox, loading, marks, tpl } from './components.ts';
-import { WIDE } from './lists.ts';
+import { WIDE, stickyAbove } from './lists.ts';
 import { tip } from './tooltip.ts';
 
 /** true / false / null: could not be told. */
@@ -121,18 +121,6 @@ function stickHead(table: HTMLTableElement) {
     table.style.setProperty('--mx-head-h', `${table.tHead?.offsetHeight ?? 0}px`);
   });
   ro.observe(table);
-}
-
-/** The nearest element sticking above `el`: a sticky earlier sibling of it or of one of its ancestors, within its tab
- * and its scrolling box (a bar outside a pane that scrolls by itself does not cover the pane's top). */
-function stickyAbove(el: Element): HTMLElement | null {
-  for (let n: Element | null = el; n && !n.classList.contains('tab'); n = n.parentElement) {
-    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
-      if (s instanceof HTMLElement && getComputedStyle(s).position === 'sticky') return s;
-    }
-    if (n.parentElement && /auto|scroll/.test(getComputedStyle(n.parentElement).overflowY)) return null;
-  }
-  return null;
 }
 
 function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane?: HTMLElement): HTMLTableRowElement[] {

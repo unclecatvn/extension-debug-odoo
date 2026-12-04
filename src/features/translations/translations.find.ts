@@ -105,7 +105,7 @@ async function viewsMatching(model: string, viewType: string, viewId: number | f
   const found: { view: string; source: string }[] = [];
   await Promise.all(views.map(async (v) => {
     for (const t of await viewTerms(v.id, [lang])) {
-      if (normalize(String(t.value || '')) === q || normalize(t.source) === q) found.push({ view: v.xml_id || v.name, source: t.source });
+      if (t.source !== false && (normalize(String(t.value || '')) === q || normalize(t.source) === q)) found.push({ view: v.xml_id || v.name, source: t.source });
     }
   }));
   return found;

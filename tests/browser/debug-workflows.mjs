@@ -200,7 +200,9 @@ try {
 
   // Docked to the side: the page makes room (its root's right margin is the frame's width) and gives it back when undocked.
   const dockState = async () => ({ pressed: await panel.$eval('#dock', (n) => n.getAttribute('aria-pressed')), margin: await page.evaluate(() => document.documentElement.style.marginRight), width: (await (await panel.frameElement()).boundingBox()).width });
-  for (let i = 0; i < 20 && (await dockState()).pressed !== 'true'; i++) { await click('#dock'); await new Promise((r) => setTimeout(r, 300)); } // the first clicks may come before the panel knows its tab
+  await panel.waitForFunction(() => !document.querySelector('#dock').disabled); // enabled once the panel knows its tab
+  await click('#dock');
+  await panel.waitForFunction(() => document.querySelector('#dock').getAttribute('aria-pressed') === 'true');
   const docked = await dockState();
   assert.equal(docked.pressed, 'true');
   assert.equal(docked.margin, `${docked.width}px`);
@@ -234,6 +236,7 @@ try {
   await settings({lang:'en'});
   await panel.waitForFunction(() => document.documentElement.lang === 'en');
   const detachedTarget = browser.waitForTarget((t) => t.type() === 'page' && /\/panel\/index.html\?tab=/.test(t.url()));
+  await panel.waitForFunction(() => !document.querySelector('#detach').disabled); // enabled once the (reloaded) panel knows its tab
   await click('#detach');
   const detached = await (await detachedTarget).page();
   detached.on('pageerror', (e) => errors.push(String(e)));

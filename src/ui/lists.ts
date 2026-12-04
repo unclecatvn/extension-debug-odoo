@@ -45,11 +45,38 @@ export function expandable<E extends HTMLElement>(li: E, detail?: DetailBuilder)
   return li;
 }
 
+/** The nearest element sticking above `el`: a sticky earlier sibling of it or of one of its ancestors, within its tab
+ * and its scrolling box (a bar outside a pane that scrolls by itself does not cover the pane's top). */
+export function stickyAbove(el: Element): HTMLElement | null {
+  for (let n: Element | null = el; n && !n.classList.contains('tab'); n = n.parentElement) {
+    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
+      if (s instanceof HTMLElement && getComputedStyle(s).position === 'sticky') return s;
+    }
+    if (n.parentElement && /auto|scroll/.test(getComputedStyle(n.parentElement).overflowY)) return null;
+  }
+  return null;
+}
+
+/** A pane that stays in sight under the sticky bar above it, whatever that bar's height (a filter bar wraps): sets
+ * --stick-top on the pane (the bar's height plus its own top; panel.css turns it into the pane's top and max-height),
+ * measured when the pane is laid out and again whenever the bar changes height. */
+export function stickUnder(pane: HTMLElement) {
+  let bar: HTMLElement | null = null;
+  const ro = new ResizeObserver(() => {
+    if (!pane.isConnected) return;
+    if (!bar && (bar = stickyAbove(pane))) ro.observe(bar); // looked for again until found: it may turn sticky after the pane
+    const top = bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 0) : 0;
+    pane.style.setProperty('--stick-top', `${top}px`);
+  });
+  ro.observe(pane);
+}
+
 /** `list` (of expandable rows) with a pane beside it, showing `hint` until a row is selected. Narrow panel: the pane
  * hides and rows unfold in place. → the wrapper to put where `list` was. */
 export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
   const { wrap, pane } = tpl('master-detail', { wrap: HTMLDivElement, pane: HTMLElement }).refs;
   const md = { pane, hint: empty(hint) };
+  stickUnder(pane);
   panes.set(list, md);
   wrap.prepend(list);
   const sync = () => { // the layout changed (full screen on / off): the open detail moves between its row and the pane
@@ -72,6 +99,7 @@ export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
 export function tablePane(hint: string) {
   const r = tpl('table-pane', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
   r.pane.append(empty(hint));
+  stickUnder(r.pane);
   return r;
 }
 

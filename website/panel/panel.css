@@ -87,6 +87,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .seg button { border: 0; background: none; padding: 4px 8px; border-radius: 4px; font-size: var(--fs-xs); font-weight: 400; color: var(--muted); } /* the one on: same weight, so picking moves nothing */
 .seg button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
 .icon-btn { display: grid; place-items: center; border: 0; background: none; border-radius: var(--r); width: 28px; height: 28px; padding: 0; font-size: 0; color: var(--muted); }
+.icon-btn:disabled { opacity: .4; pointer-events: none; } /* the window buttons, until the panel knows its tab */
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
 .icon-btn.spin::before { animation: spin .8s linear infinite; }
 .icon-btn[aria-pressed=true]:not(#full) { color: var(--accent); background: var(--accent-soft); } /* on: docked to the side (full screen changes its icon instead) */
@@ -151,7 +152,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=refresh] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8'/><path d='M21 3v5h-5'/></svg>"); }
 [data-icon=minimize] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 12h14'/></svg>"); }
 [data-icon=expand] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='m21 3-7 7'/><path d='m3 21 7-7'/><path d='M9 21H3v-6'/></svg>"); }
-[data-icon=shrink], #full[aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m14 10 7-7'/><path d='M20 10h-6V4'/><path d='m3 21 7-7'/><path d='M4 14h6v6'/></svg>"); }
+[data-icon=shrink], #full[aria-pressed=true], .graph-bar .chip[data-icon=expand][aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m14 10 7-7'/><path d='M20 10h-6V4'/><path d='m3 21 7-7'/><path d='M4 14h6v6'/></svg>"); }
 [data-icon=detach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
 [data-icon=dock] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M15 3v18'/></svg>"); }
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
@@ -634,8 +635,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .master-detail > .list > li > :not(.row, .detail) { padding-inline-start: 0; }
   .master-detail > .list > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
-  .master-detail > .pane { display: block; position: sticky; top: calc(46px + var(--subnav-h, 0px)); max-height: calc(100vh - 98px - var(--subnav-h, 0px)); overflow: auto; padding: 16px 24px; } /* under the filter bar (46px) */
-  .card .master-detail > .pane { top: 0; max-height: calc(100vh - 52px); } /* View: no bar over it */
+  .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px)); overflow: auto; padding: 16px 24px; } /* under the bar above it, measured (lists.ts → stickUnder); 52px: the header, in full screen */
   .pane > .detail { display: block; margin: 0; cursor: auto; }
   .pane > .empty { padding-top: 48px; }
 }
@@ -861,7 +861,7 @@ button[data-tip] { cursor: pointer; }
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
   .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
-  .groups-pane { display: block; position: sticky; top: calc(46px + var(--subnav-h, 0px)); max-height: calc(100vh - 98px - var(--subnav-h, 0px)); overflow: auto; padding: 16px 24px; } /* under the sub-nav and the filter bar (46px) */
+  .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px)); overflow: auto; padding: 16px 24px; } /* under the bar above it, measured (lists.ts → stickUnder) */
 }
 .matrix tr.selected td { background: var(--accent-soft); }
 .matrix tr.selected td:first-child { box-shadow: inset var(--stripe) 0 var(--accent); }
@@ -885,7 +885,7 @@ button[data-tip] { cursor: pointer; }
 #apps .toolbar:has(> .searchbar) { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 6px; margin-block: -6px 6px; }
 .pickbar { display: flex; flex-direction: column; gap: 8px; }
 #apps .pickbar { position: sticky; bottom: 0; z-index: 1; margin-top: 8px; padding: 8px 0 6px; background: var(--bg); border-top: 1px solid var(--line); }
-@media (min-width: 900px) { #apps .groups-pane { top: calc(49px + var(--subnav-h, 0px)); max-height: calc(100vh - 218px - var(--subnav-h, 0px)); } } /* under the sub-nav and the search bar (49px), above the actions (76px) */
+@media (min-width: 900px) { #apps .groups-pane { max-height: calc(100vh - 52px - 76px - var(--stick-top, 0px)); } } /* above the actions (76px) */
 .pickbar .row { align-items: center; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
@@ -929,6 +929,10 @@ button[data-tip] { cursor: pointer; }
 .dep-graph.full { position: fixed; inset: 8px; z-index: 20; padding: 12px; background: var(--bg); border: 1px solid var(--line);
   border-radius: var(--r); box-shadow: var(--shadow-2); }
 .dep-graph.full .graph-scroll { flex: 1; max-height: none; }
+/* its button stays pressed while the diagram is out: a button's corners and its icon turned (as the header's full screen
+   does), not a filter's pill and ✓ */
+.graph-bar .chip[data-icon=expand][aria-pressed] { border-radius: var(--r); }
+.graph-bar .chip[data-icon=expand][aria-pressed=true]::before { margin: 0; }
 
 /* ---------- Perf tab (features/perf): the recorder, the requests and the one opened beside them ---------- */
 #perf .subview { margin: 12px 8px 16px; }
@@ -1182,4 +1186,15 @@ table.compare-table { border: 0; border-radius: 0; }
   /* Menus: as wide as its two columns need, a screen's arrow near its name, not half a window away */
   #menus > .card { max-width: 760px; margin: 24px 24px 0; border-top: 1px solid var(--line); }
   #menus :is(.list > li, .list-head) { padding-inline: 12px; }
+  /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
+     opaque (a table inside it has its own cells), lighter in the dark as the row is */
+  .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }
+  /* Code: the runs listed in the pane beside the editor are a list of that pane (a rule over and under them), not a box
+     in its box; a run opened there has its head's line reach the pane's sides */
+  .history-list { border-width: 1px 0; border-radius: 0; }
+  .code-help .result-head { margin-inline: -12px; padding-inline: 12px; }
+  /* Apps: the dependency diagram out over the tab covers the tab's area (the header and the sidebar stay), flat. The pane
+     holding it sticks, so it is a layer of its own: lifted over the bars while the diagram is out */
+  .groups-pane:has(.dep-graph.full) { z-index: 20; }
+  .dep-graph.full { inset-block: 52px 0; inset-inline: 208px 0; padding: 16px 24px; border: 0; border-radius: 0; box-shadow: none; background: var(--surface); }
 }
