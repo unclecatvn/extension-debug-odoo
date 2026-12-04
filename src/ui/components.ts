@@ -124,11 +124,14 @@ export function copyButton(text: () => string, hint: string): HTMLButtonElement 
 export const loading = (): HTMLElement => tpl('loading').root;
 
 /** Column names of a .list, shown only when the list is laid out as a table (wide panel). */
-export function listHead(main: string, desc: string): HTMLElement {
-  const { root, refs } = tpl('list-head', { main: HTMLSpanElement, desc: HTMLSpanElement });
-  refs.main.textContent = main;
-  refs.desc.textContent = desc;
-  return root;
+export function listHead(...columns: string[]): HTMLElement {
+  const { head } = tpl('list-head', { head: HTMLDivElement }).refs;
+  head.append(...columns.map((name) => {
+    const { col } = tpl('list-col', { col: HTMLSpanElement }).refs;
+    col.textContent = name;
+    return col;
+  }));
+  return head;
 }
 
 /** Opens /odoo/<path> (e.g. res.partner/7) of the inspected Odoo in a new tab (the inspected tab stays put): `text`,

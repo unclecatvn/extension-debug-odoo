@@ -20,17 +20,23 @@
   <div class="note pad-x" data-ref="text"></div>
 </template>
 
-<!-- The field list. -->
+<!-- The field list; on the wide panel a table (panel.css, "Record › Fields"). -->
 <template data-tpl="fields">
-  <ul class="list" data-ref="list"></ul>
+  <ul class="list field-table" data-ref="list"></ul>
 </template>
 
-<!-- One field: name (click: copy), type, value (click: copy it), ↗ to the record it points to; its description below. -->
+<!-- One field: name (click: copy), type, its groups when restricted, value (click: copy it), ↗ to the record it points
+     to; its definition below. Wide, each is a column. -->
 <template data-tpl="field">
   <li data-ref="row">
     <div class="row" data-ref="line"></div>
     <div class="meta" data-ref="meta"></div>
   </li>
+</template>
+
+<!-- Its value and the ↗: one cell of the wide panel's table, the ↗ right after the value (narrow: no box of its own). -->
+<template data-tpl="value">
+  <span class="value-cell" data-ref="cell"></span>
 </template>
 
 <!-- A field with no value read (no record, or not readable). -->

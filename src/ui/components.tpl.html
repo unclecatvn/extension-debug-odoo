@@ -57,9 +57,13 @@
   <div class="loading" data-i18n="text">Loading…</div>
 </template>
 
-<!-- Column names of a .list, shown only when the list is laid out as a table (wide panel, see panel.css). -->
+<!-- Column names of a .list, shown only when the list is laid out as a table (wide panel, see panel.css): a "list-col"
+     per column, added by the code. -->
 <template data-tpl="list-head">
-  <div class="list-head" aria-hidden="true"><span data-ref="main"></span><span data-ref="desc"></span></div>
+  <div class="list-head" aria-hidden="true" data-ref="head"></div>
+</template>
+<template data-tpl="list-col">
+  <span data-ref="col"></span>
 </template>
 
 <!-- What an expandable row shows when opened (lists.ts → expandable), built the first time. -->

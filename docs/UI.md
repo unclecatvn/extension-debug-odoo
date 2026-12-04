@@ -20,7 +20,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
 | The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
-| Still to do in the tabs: a toolbar's actions past five under "⋯", Record and RPC on real columns | ⏳ |
+| Record's fields a table on the wide panel (field, type, value, definition; the head in the filter bar); RPC's log two lines a row beside its pane, the call at the start and the duration at the end | ✅ |
+| No toolbar has more than five actions (four at most: Code's bar, Apps' action bar), so none has a "⋯" yet: the rule waits in [A tab's skeleton](#a-tabs-skeleton) | ✅ |
 | Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
@@ -159,13 +160,15 @@ One implementation (`masterDetail()`), in every tab that has one.
 - 760px and more: the list and the detail side by side, the detail staying in sight while the list scrolls.
 - Narrower: one pane at a time. The detail takes the list's place (`.showing-detail` on the wrapper), under a sticky Back bar that returns to the list as it was: same scroll, the row focused. Typing in the tab's filter also returns. A row the user opened stays opened when the tab is drawn again; a row only opened by default (View's own view, Security's first group) never replaces the list. The detail lives in the pane in both layouts, so a change of width keeps the row opened.
 - A row unfolds in place only for a few short facts (a field's definition). Anything with its own actions or its own scrolling opens as the detail.
+- Beside its pane a list has two fifths of the width: a row keeps two lines, not columns (RPC: the call at the start of the first and its duration at the end, the time and the route under them), which would cut the call's name.
 
 Sources: Primer navigation (narrow viewports) · NN/g data tables.
 
 ### Tables
 
-- Text aligned to the start, numbers to the end, nothing centred, except a matrix cell that holds one mark, under its column title.
+- Text aligned to the start, numbers to the end, nothing centred, except a matrix cell that holds one mark, under its column title. A column of values of every type (Record's) is text: a number starts where the others do.
 - The header row sticks. The first column is the readable name. Columns in order of importance.
+- A list that is a table when wide (Record's fields) has the same tracks in every row and in its head, which sticks in the filter bar: a filter that hides rows moves no column. A column empty in every row (no record, no value) is not drawn.
 - Text wraps. An identifier or a path the user must read is never cut; where a cut is unavoidable, the full text is on hover and on focus.
 - Rows are separated by a 1px `--line` and tinted on hover. No stripes.
 - A row shows its one or two actions always, not only on hover; more go under "⋯".

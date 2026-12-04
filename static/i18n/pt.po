@@ -2485,7 +2485,7 @@ msgid "Record #%s: %s"
 msgstr "Registro #%s: %s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:136
+#: src/features/record/record.tab.ts:140
 msgid "A computed field failed: only stored values are shown."
 msgstr "Um campo calculado falhou: só os valores armazenados são exibidos."
 
@@ -2550,27 +2550,40 @@ msgstr "última atualização por"
 msgid "Click to copy the value"
 msgstr "Clique para copiar o valor"
 
-#: src/features/record/record.tab.ts:113
+#: src/features/record/record.tab.ts:117
 msgid "Filter fields"
 msgstr "Filtrar campos"
 
-#: src/features/record/record.tab.ts:113
+#: src/features/record/record.tab.ts:117
 msgid "Filter name / label / value / type / module"
 msgstr "Filtrar nome / rótulo / valor / tipo / módulo"
 
-#: src/features/record/record.tab.ts:124
-msgid "Field · type · value"
-msgstr "Campo · tipo · valor"
+#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tpl.html:74
+#: src/features/security/security.model.ts:75
+msgid "Field"
+msgstr "Campo"
 
-#: src/features/record/record.tab.ts:124
-msgid "Label · storage · compute · module"
-msgstr "Rótulo · armazenamento · cálculo · módulo"
+#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:128
+msgid "Type"
+msgstr "Tipo"
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:128
+msgid "Value"
+msgstr "Valor"
+
+#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:128
+msgid "Definition"
+msgstr "Definição"
+
+#: src/features/record/record.tab.ts:145
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Módulos e índices requerem Direitos de acesso (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:142
+#: src/features/record/record.tab.ts:146
 msgid "Modules and indexes unavailable: %s"
 msgstr "Módulos e índices indisponíveis: %s"
 
@@ -2599,46 +2612,41 @@ msgstr "Copiar como JSON"
 msgid "Copy the values of the record as JSON"
 msgstr "Copiar os valores do registro como JSON"
 
-#: src/features/record/record.tpl.html:47
+#: src/features/record/record.tpl.html:53
 msgid "Compare selected"
 msgstr "Comparar selecionados"
 
-#: src/features/record/record.tpl.html:48
+#: src/features/record/record.tpl.html:54
 msgid "Compare with pinned"
 msgstr "Comparar com o fixado"
 
-#: src/features/record/record.tpl.html:49
+#: src/features/record/record.tpl.html:55
 msgid "Pin current record"
 msgstr "Fixar registro atual"
 
-#: src/features/record/record.tpl.html:50
-#: src/features/record/record.tpl.html:50
+#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:56
 msgid "Clear pin"
 msgstr "Desafixar"
 
-#: src/features/record/record.tpl.html:52
+#: src/features/record/record.tpl.html:58
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "Selecione 2–5 registros salvos em uma lista ou kanban, ou fixe um e abra outro. Edições não salvas não são comparadas; Recarregar dados desfaz a fixação."
 
-#: src/features/record/record.tpl.html:61
-#: src/features/record/record.tpl.html:61
+#: src/features/record/record.tpl.html:67
+#: src/features/record/record.tpl.html:67
 msgid "Filter field name / label / type"
 msgstr "Filtrar nome do campo / rótulo / tipo"
 
-#: src/features/record/record.tpl.html:63
+#: src/features/record/record.tpl.html:69
 msgid "Differences only"
 msgstr "Só diferenças"
 
-#: src/features/record/record.tpl.html:68
-#: src/features/security/security.model.ts:75
-msgid "Field"
-msgstr "Campo"
-
-#: src/features/record/record.tpl.html:72
+#: src/features/record/record.tpl.html:78
 msgid "No matching fields."
 msgstr "Nenhum campo corresponde."
 
-#: src/features/record/record.tpl.html:73
+#: src/features/record/record.tpl.html:79
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Campos que você não pode acessar não são listados. Só diferenças mantém valores desconhecidos. Binários são comparados pelo tamanho, não pelo conteúdo."
 
@@ -4753,11 +4761,11 @@ msgstr "Clique para copiar"
 msgid "Loading…"
 msgstr "Carregando…"
 
-#: src/ui/components.tpl.html:178
+#: src/ui/components.tpl.html:182
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/ui/components.ts:139
+#: src/ui/components.ts:142
 msgid "Open /odoo/%s"
 msgstr "Abrir /odoo/%s"
 
