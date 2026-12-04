@@ -136,6 +136,7 @@ function exportBar(rows: readonly Record<string, unknown>[], value: unknown): HT
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }, 'chip', _t('Download CSV'));
+  download.dataset.icon = 'download'; // beside Copy CSV: the one that makes a file
   const tools = row(text(_t('Copy'), 'muted'), copy('CSV', _t('Copy CSV'), () => toCsv(rows)), copy('Markdown', _t('Copy Markdown'), () => toMarkdown(rows)),
     copy('JSON', _t('Copy JSON'), () => toJson(value)), download);
   tools.classList.add('value-tools'); // at the right of the value's head line (panel.css)

@@ -811,6 +811,7 @@ button[data-tip] { cursor: pointer; }
 .matrix.wide th.c, .matrix.wide td.c { width: auto; text-align: start; white-space: normal; padding-inline: 8px; overflow-wrap: anywhere; vertical-align: top; }
 .matrix.wide td.c.act { width: auto; }
 .matrix.wide .mx-label { vertical-align: top; }
+.matrix.wide .mx-label .row { flex-wrap: wrap; } /* a tag then an identifier in a third of a narrow panel: the identifier goes under its tag instead of breaking every few letters */
 
 /* ---------- Translations tab (features/translations) ---------- */
 .find-bar { flex-wrap: nowrap; align-items: center; }
