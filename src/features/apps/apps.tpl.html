@@ -35,14 +35,14 @@
   <div class="pickbar" data-ref="bar">
     <div class="row chips" data-ref="chips"></div>
     <div class="row" data-ref="actions"></div>
-    <ul class="steps" data-ref="log"></ul>
+    <ul class="steps" data-ref="log" aria-live="polite"></ul>
   </div>
 </template>
 <template data-tpl="picked">
   <span class="facet" data-ref="chip"><span data-ref="label"></span><button type="button" class="facet-x" data-ref="x" title="Remove" aria-label="Remove" data-i18n="title,aria-label"></button></span>
 </template>
 <template data-tpl="steps">
-  <ul class="steps" data-ref="log"></ul>
+  <ul class="steps" data-ref="log" aria-live="polite"></ul>
 </template>
 <template data-tpl="step">
   <li class="row" data-ref="item"><span class="grow" data-ref="text"></span><span class="muted" data-ref="outcome" data-i18n="text">Running…</span></li>

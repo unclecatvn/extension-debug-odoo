@@ -422,6 +422,7 @@ summary:hover { color: var(--fg); }
 .pad + .list { border-top: 1px solid var(--line); }
 .steps { list-style: none; margin: 12px 0 0; padding: 0; }
 .steps li { padding: 4px 0; border-top: 1px solid var(--line); }
+@media (max-width: 899px) { .steps li { scroll-margin-block-end: calc(var(--pick-h, 0px) + 8px); } } /* narrow: scrolled to, a step stops above Apps' sticky action bar (apps.modules.ts measures --pick-h); wide: the pane ends above it */
 .steps .meta { white-space: pre-line; }
 .picker { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 /* Security tab: its three parts (user, model, instance), the user search (its list drops over the cards below) */
@@ -1198,6 +1199,7 @@ table.compare-table { border: 0; border-radius: 0; }
   :not(.subview-body, .sys-section) > .toolbar + table.matrix:not(.wide) { margin-top: 12px; } /* its own rule over it: never against the bar's */
   #apps .toolbar:has(> .searchbar) { margin: -16px -24px 0; padding: 8px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } /* the first thing of its view */
   #apps .pickbar { margin-top: 0; padding: 8px 24px 12px; background: var(--surface); }
+  #apps .steps { max-width: 600px; } /* the log as wide as the table above it: each outcome beside its step, not a window away */
   #apps .subview-body { padding-bottom: 0; }
   #apps.active { padding-bottom: 0; }
   /* bands: a list and its detail (its rule under it, but over the action bar), Perf's recorder, Security's bar */

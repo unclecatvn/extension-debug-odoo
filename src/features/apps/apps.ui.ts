@@ -32,16 +32,18 @@ export function fold(key: string, name: string, count: string, build: () => Node
 export function stepLog(log: HTMLUListElement) {
   return {
     clear: () => log.replaceChildren(),
+    busy: (on: boolean) => log.setAttribute('aria-busy', String(on)), // an operation is running: Odoo answers when it is done
     step(label: string) {
       const r = tpl('step', { item: HTMLLIElement, text: HTMLSpanElement, outcome: HTMLSpanElement }).refs;
       r.text.textContent = label;
       log.append(r.item);
+      r.item.scrollIntoView({ block: 'nearest' }); // a log far down a long pane (Uninstall's) shows where the run is
       return {
         done: (outcome = '✓', kind: 'ok' | 'med' = 'ok') => r.outcome.replaceWith(pill(outcome, kind)),
         fail: () => r.outcome.replaceWith(pill(_t('error'), 'err')),
       };
     },
-    error(e: unknown) { log.append(...plainList([errBox(e)]).children); },
+    error(e: unknown) { log.append(...plainList([errBox(e)]).children); log.lastElementChild?.scrollIntoView({ block: 'nearest' }); },
   };
 }
 export type StepLog = ReturnType<typeof stepLog>;

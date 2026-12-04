@@ -97,13 +97,15 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     e.togglePick(m.name);
     pickChip.replaceChildren(...marks(e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick')));
   }, 'chip', _t('Add to or remove from the picked modules'));
+  let wantsUninstall = false; // Uninstall… was clicked: show the preview once it is built, where the click can't see it
+  const showUninstall = () => uninstallPart?.scrollIntoView({ block: 'start' });
   const uninstallPart = installed ? uninstallFold() : null;
   const install = m.state === 'uninstalled' ? op(_t('Install'), _t('Update Apps List, then install it with its dependencies'), (begin) => activate([m.name], c.a, e.simulate, begin)) : null;
   install?.classList.add('primary'); // this pane's main action
   h.actions.append(...[
     install,
     (m.state === 'installed' || m.state === 'to upgrade') && op(_t('Upgrade'), _t('Upgrade it now (and the modules depending on it)'), (begin) => upgrade([m.name], c.a, begin)),
-    uninstallPart && button(_t('Uninstall…'), () => { uninstallPart.open = true; uninstallPart.scrollIntoView({ block: 'nearest' }); }, 'btn', _t('See what it would remove, then confirm')),
+    uninstallPart && button(_t('Uninstall…'), () => { wantsUninstall = true; uninstallPart.open = true; showUninstall(); }, 'btn', _t('See what it would remove, then confirm')),
     pickChip,
     odooLink(origin, formPath(m.id), _t('Form')),
   ].filter((x): x is HTMLButtonElement | HTMLAnchorElement => !!x));
@@ -203,6 +205,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
         void run(ulog, [go, ...ops], (begin) => uninstall(m, c.a, begin));
       }, 'btn', _t('Asks to confirm, then to type its name'));
       go.classList.add('danger');
+      if (wantsUninstall) setTimeout(showUninstall); // after the fold put the preview in its body
       return box(
         note(_t('Per Odoo\'s uninstall wizard: modules depending on it are removed too; models only they define lose their table and data.')),
         title(_t('Modules removed with it (%s)', names.length)), names.length ? chips(names, e) : note(_t('No other module.')),
