@@ -131,6 +131,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 :is(.chip, .pill)[data-icon]:not(:empty)::before, .pill.lock::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, tbody.foldable .mx-section th::before { margin-inline-end: 4px; }
 .copied::after, a[target=_blank]:not(:empty)::after { margin-inline-start: 4px; }
 .copied::after { color: var(--ok); }
+[dir=rtl] a[target=_blank]::after, [dir=rtl] :is([data-icon=external], [data-icon=detach])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there */
 .tabs button::before, .icon-btn::before, .aside-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
 .popup .info::before { color: var(--muted); }
 [data-icon=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"); }

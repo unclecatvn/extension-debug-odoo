@@ -95,7 +95,7 @@ await show('menus', null, '#menus .list.menus li');
 await card('menus', await shot('side-menus'), '#menus .list.menus', { maxH: 250 });
 
 await show('rpc'); // the form's web_read, edited and sent again right in its detail: its answer under the editor
-await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.dataset.q === 'sale.order web_read').click());
+await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'web_read' && /sale\.order/.test(li.textContent)).click());
 await panel.waitForSelector('#rpc .detail form.composer textarea'); // editable right away
 await panel.$eval('#rpc .detail form.composer textarea', (t) => { // a smaller specification: the answer fits beside it
   const body = JSON.parse(t.value);
