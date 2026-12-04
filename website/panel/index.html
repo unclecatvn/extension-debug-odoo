@@ -205,7 +205,7 @@
         <input type="search" placeholder="Filter model / method" tabindex="-1">
         <div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Pending</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Slow (≥ 1 s)</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Errors</button></div>
         <button type="button" class="chip" tabindex="-1">Clear</button>
-        <button type="button" class="chip" aria-pressed="false" tabindex="-1">New Request</button>
+        <button type="button" class="chip" aria-expanded="false" tabindex="-1">New Request</button>
         <div class="list-head" aria-hidden="true"><span>Method · model · duration</span><span>Time · route</span></div>
       </div>
       <div></div>
@@ -502,7 +502,7 @@
     <section id="translations" class="tab" role="tabpanel">
       <div class="subview">
         <div class="row subview-head">
-          <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Find a Text</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">View</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Modules (.po)</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Languages</button></div>
+          <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Find a text</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">View</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Modules (.po)</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Languages</button></div>
         </div>
         <div class="subview-body">
           <form class="row find-bar"><input type="search" placeholder="A text shown on the page, e.g. Confirm Order" aria-label="A text shown on the page, e.g. Confirm Order" spellcheck="false" value="Order Date" tabindex="-1"><button type="submit" class="btn primary" tabindex="-1">Find</button><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button></form>
@@ -628,7 +628,7 @@
               </div>
               <div class="pickbar">
                 <div class="row chips"><span class="muted">Tick modules, or type names then Enter, to act on them.</span></div>
-                <div class="row"><button type="button" class="btn primary" disabled tabindex="-1">Activate</button><button type="button" class="btn" disabled tabindex="-1">Upgrade</button><button type="button" class="btn" data-icon="external" disabled tabindex="-1">Open Forms</button></div>
+                <div class="row"><button type="button" class="btn primary" disabled tabindex="-1">Activate</button><button type="button" class="btn" disabled tabindex="-1">Upgrade</button><button type="button" class="btn opens-tab" disabled tabindex="-1">Open Forms</button></div>
               </div>
             </div>
           </div>
@@ -709,7 +709,7 @@
             <div class="muted perf-note">Allowed on this database until 2026-12-04 04:32:51.</div>
             <div></div>
           </div>
-          <div class="toolbar"><select class="perf-select" tabindex="-1"><option>04:31:37 · Mitchell Admin (34)</option><option>04:29:50 · Mitchell Admin (34)</option><option>04:27:51 · Mitchell Admin (34)</option><option>Every session</option></select><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static Files (4)</button></div>
+          <div class="toolbar"><select class="perf-select" tabindex="-1"><option>04:31:37 · Mitchell Admin (34)</option><option>04:29:50 · Mitchell Admin (34)</option><option>04:27:51 · Mitchell Admin (34)</option><option>Every session</option></select><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button></div>
           <div class="groups-md">
             <div class="groups-list">
               <table class="matrix">
@@ -824,7 +824,7 @@
             <div class="row console-bar">
               <span class="console-lang"><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="false" tabindex="-1">JavaScript</button><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">Python</button></div></span>
               <span class="console-mode"><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">Dry run</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Commit</button></div></span>
-              <div class="row console-acts"><button type="button" class="chip aside-btn" data-aside="snippets" data-icon="bookmark" aria-pressed="false" tabindex="-1"><span>Snippets</span></button><button type="button" class="chip aside-btn" data-aside="history" data-icon="history" aria-pressed="false" tabindex="-1"><span>History</span></button><button type="button" class="chip aside-btn" data-aside="guide" data-icon="help" aria-pressed="false" tabindex="-1"><span>?</span></button><button type="button" class="btn primary" data-icon="play" tabindex="-1">Run · Dry run</button></div>
+              <div class="row console-acts"><button type="button" class="chip aside-btn" data-aside="snippets" data-icon="snippets" aria-pressed="false" tabindex="-1"><span>Snippets</span></button><button type="button" class="chip aside-btn" data-aside="history" data-icon="history" aria-pressed="false" tabindex="-1"><span>History</span></button><button type="button" class="chip aside-btn" data-aside="guide" data-icon="help" aria-pressed="false" tabindex="-1"><span>?</span></button><button type="button" class="btn primary" data-icon="play" tabindex="-1">Run · Dry run</button></div>
             </div>
             <div class="row console-screen muted"><span>Runs on:</span><span class="mono">sale.order</span><span class="muted">record #7</span><button type="button" class="chip reload" aria-label="Read the selection again" data-icon="refresh" tabindex="-1"></button><span class="muted who">admin · uid 2</span></div>
             <div class="editor">

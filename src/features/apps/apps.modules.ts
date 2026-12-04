@@ -128,7 +128,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       op(_t('Upgrade'), _t('Upgrade the picked modules (must be installed)'), (list, begin) => upgrade(list, c.a, begin)),
       op(_t('Open Forms'), _t('Open each picked module\'s form in a new tab'), (list, begin) => openModuleForms(list, c.page.origin, begin)),
     );
-    ops.at(-1)!.dataset.icon = 'external';
+    ops.at(-1)!.classList.add('opens-tab'); // its arrow after its label, as on a link (panel.css)
     const clear = button(_t('Clear'), () => { for (const n of [...picked]) setPicked(n, false, false); save(); drawPicked(); apply(); }, 'chip', _t('Unpick every module'));
     p.actions.append(clear);
     // the modules defining or extending the screen's model not by Odoo S.A.: the ones being worked on, usually

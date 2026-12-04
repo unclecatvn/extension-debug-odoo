@@ -32,7 +32,7 @@ export const translationsTab: TabModule = {
       const columns = langs.then((ls) => ['en_US', ...ls.filter((l) => l.active && l.code !== 'en_US').map((l) => l.code)]);
       const c: TranslationsCtx = { page, a: odoo.adapter, s, langs, columns, rerender: draw };
       const views: [View, string][] = [
-        ['find', _t('Find a Text')],
+        ['find', _t('Find a text')],
         ...(page.model && page.resId ? [['record', _t('Record')] as [View, string]] : []), // named by its role: which one, the header says
         ...(page.model && page.viewType ? [['view', _t('View')] as [View, string]] : []),
         ['modules', _t('Modules (.po)')],

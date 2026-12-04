@@ -19,7 +19,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
 | Still to do in the tabs: a toolbar's actions past five under "⋯", a row's detail replacing the list on the narrow panel, Record and RPC on real columns | ⏳ |
-| Popup, launcher, website demo (`website/panel/`, copied by hand), screenshots | ⏳ |
+| Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
+| The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
 ## Principles
 

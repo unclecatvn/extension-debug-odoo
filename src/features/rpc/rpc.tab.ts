@@ -226,7 +226,7 @@ function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
     slot.replaceChildren(root);
     slot.querySelector('textarea')?.focus();
   } else slot.replaceChildren();
-  button.setAttribute('aria-pressed', String(on));
+  button.setAttribute('aria-expanded', String(on)); // it opens the card under the bar: a button, not a filter
 }
 
 /** A request as sent, editable (route, JSON body): Send (or Ctrl/⌘ + Enter) posts it with the page's session, the answer

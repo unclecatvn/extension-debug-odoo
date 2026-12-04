@@ -99,7 +99,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   grouped.setAttribute('aria-pressed', String(s.grouped));
   bar.append(grouped);
   if (assets) {
-    const toggle = button(_t('Static Files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module'));
+    const toggle = button(_t('Static files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module'));
     toggle.setAttribute('aria-pressed', String(s.assets));
     bar.append(toggle);
   }

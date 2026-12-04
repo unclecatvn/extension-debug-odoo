@@ -47,6 +47,11 @@
   <button type="button" class="copy" data-ref="button" title="Click to copy" data-i18n="title"></button>
 </template>
 
+<!-- Where a long identifier may break (components.ts → copyable): after a _ or a . -->
+<template data-tpl="wbr">
+  <wbr data-ref="wbr">
+</template>
+
 <!-- Waiting for an answer. -->
 <template data-tpl="loading">
   <div class="loading" data-i18n="text">Loading…</div>

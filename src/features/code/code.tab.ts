@@ -126,7 +126,7 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
     const b = button('', () => { last.aside = last.aside === which ? null : which; drawAside(); }, 'chip', hint);
     b.classList.add('aside-btn');
     b.dataset.aside = which;
-    b.dataset.icon = { guide: 'help', snippets: 'bookmark', history: 'history' }[which];
+    b.dataset.icon = { guide: 'help', snippets: 'snippets', history: 'history' }[which];
     b.append(text(label));
     return b;
   };

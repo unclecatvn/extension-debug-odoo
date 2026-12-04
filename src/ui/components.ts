@@ -105,7 +105,8 @@ export async function copyText(text: string): Promise<boolean> {
 export function copyable(text: string, cls = 'name', label = text): HTMLButtonElement {
   const { button } = tpl('copy', { button: HTMLButtonElement }).refs;
   button.classList.add(...cls.split(/\s+/).filter(Boolean));
-  button.textContent = label;
+  // a long identifier wraps after a _ or a . , not in the middle of a word
+  button.append(...label.split(/(?<=[_.])/).flatMap((piece, i) => (i ? [tpl('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece])));
   button.addEventListener('click', async () => {
     await copyText(text);
     button.classList.add('copied');
