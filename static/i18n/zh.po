@@ -33,65 +33,73 @@ msgid "Back into the Odoo Page"
 msgstr "停靠回 Odoo 页面"
 
 #: src/entrypoints/panel/index.html:23
+msgid "Dock to the Side (the page makes room beside the panel)"
+msgstr "停靠到侧边（页面在面板旁让出位置）"
+
+#: src/entrypoints/panel/index.html:23
+msgid "Dock to the Side"
+msgstr "停靠到侧边"
+
+#: src/entrypoints/panel/index.html:24
 msgid "Full Screen (Esc to exit)"
 msgstr "全屏（按 Esc 退出）"
 
-#: src/entrypoints/panel/index.html:23
+#: src/entrypoints/panel/index.html:24
 msgid "Full Screen"
 msgstr "全屏"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
 msgid "Minimize (the Odoo Debug button reopens it)"
 msgstr "最小化（点击 Odoo Debug 按钮可重新打开）"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/entrypoints/panel/index.html:28
+#: src/entrypoints/panel/index.html:29
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
 #: src/features/translations/translations.tab.ts:36
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "记录"
 
-#: src/entrypoints/panel/index.html:29
+#: src/entrypoints/panel/index.html:30
 #: src/features/translations/translations.find.ts:70
 #: src/features/translations/translations.tab.ts:37
-#: src/features/view/view.overview.ts:34
-#: src/features/view/view.overview.ts:37
+#: src/features/view/view.overview.ts:28
+#: src/features/view/view.overview.ts:31
 msgid "View"
 msgstr "视图"
 
-#: src/entrypoints/panel/index.html:30
+#: src/entrypoints/panel/index.html:31
 msgid "RPC"
 msgstr "RPC"
 
-#: src/entrypoints/panel/index.html:31
+#: src/entrypoints/panel/index.html:32
 msgid "Security"
 msgstr "安全"
 
-#: src/entrypoints/panel/index.html:32
+#: src/entrypoints/panel/index.html:33
 msgid "Translations"
 msgstr "翻译"
 
-#: src/entrypoints/panel/index.html:33
+#: src/entrypoints/panel/index.html:34
 #: src/features/apps/apps.ui.ts:59
 msgid "Apps"
 msgstr "应用"
 
-#: src/entrypoints/panel/index.html:34
+#: src/entrypoints/panel/index.html:35
 #: src/features/apps/apps.module.ts:46
 #: src/features/menus/menus.logic.ts:13
 msgid "Menus"
 msgstr "菜单"
 
-#: src/entrypoints/panel/index.html:35
+#: src/entrypoints/panel/index.html:36
 msgid "Perf"
 msgstr "性能"
 
-#: src/entrypoints/panel/index.html:36
+#: src/entrypoints/panel/index.html:37
 #: src/features/code/code.tab.ts:65
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
@@ -343,8 +351,8 @@ msgstr "模型"
 
 #: src/features/apps/apps.module.ts:45
 #: src/features/menus/menus.logic.ts:9
-#: src/features/record/record.tab.ts:38
-#: src/features/view/view.overview.ts:73
+#: src/features/record/record.tab.ts:39
+#: src/features/view/view.overview.ts:67
 msgid "Fields"
 msgstr "字段"
 
@@ -384,7 +392,7 @@ msgstr "计划的操作"
 
 #: src/features/apps/apps.module.ts:48
 #: src/features/security/security.tab.ts:64
-#: src/features/view/view.tpl.html:65
+#: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "群组"
 
@@ -830,7 +838,7 @@ msgid "Demo data loaded"
 msgstr "已加载演示数据"
 
 #: src/features/apps/apps.module.ts:273
-#: src/features/code/code.result.ts:161
+#: src/features/code/code.result.ts:162
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:140
@@ -1116,8 +1124,8 @@ msgid "Module description"
 msgstr "模块描述"
 
 #: src/features/apps/apps.ui.ts:41
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:233
+#: src/features/code/code.result.ts:271
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1183,7 +1191,7 @@ msgstr "服务器动作没有返回任何内容：它是以代码方式运行的
 
 #: src/features/code/code.history.ts:17
 #: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:92
+#: src/features/view/view.tpl.html:86
 msgid "Read-only"
 msgstr "只读"
 
@@ -1205,8 +1213,8 @@ msgstr "尚无已完成的运行。"
 
 #: src/features/code/code.history.ts:39
 #: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:237
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:271
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1292,177 +1300,177 @@ msgstr "运行期间界面已变化，因此未刷新。"
 msgid "No view to refresh on this page"
 msgstr "此页面上没有可刷新的视图"
 
-#: src/features/code/code.result.ts:41
+#: src/features/code/code.result.ts:42
 msgid "true"
 msgstr "真"
 
-#: src/features/code/code.result.ts:41
+#: src/features/code/code.result.ts:42
 msgid "false"
 msgstr "假"
 
-#: src/features/code/code.result.ts:48
-#: src/features/code/code.result.ts:80
-#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:49
+#: src/features/code/code.result.ts:81
+#: src/features/code/code.result.ts:159
 msgid "%s records"
 msgstr "%s 条记录"
 
-#: src/features/code/code.result.ts:62
+#: src/features/code/code.result.ts:63
 msgid "binary · %s"
 msgstr "二进制 · %s"
 
-#: src/features/code/code.result.ts:78
+#: src/features/code/code.result.ts:79
 msgid "Not created: in a dry run, create() returns a fake id"
 msgstr "未创建：试运行时 create() 返回一个假 id"
 
-#: src/features/code/code.result.ts:138
+#: src/features/code/code.result.ts:139
 msgid "Download CSV"
 msgstr "下载 CSV"
 
-#: src/features/code/code.result.ts:140
-#: src/features/view/view.tpl.html:42
+#: src/features/code/code.result.ts:141
+#: src/features/view/view.tpl.html:36
 msgid "Copy"
 msgstr "复制"
 
-#: src/features/code/code.result.ts:140
+#: src/features/code/code.result.ts:141
 msgid "Copy CSV"
 msgstr "复制 CSV"
 
-#: src/features/code/code.result.ts:140
+#: src/features/code/code.result.ts:141
 msgid "Copy Markdown"
 msgstr "复制 Markdown"
 
-#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:142
 msgid "Copy JSON"
 msgstr "复制 JSON"
 
-#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:159
 msgid "recordset"
 msgstr "记录集"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "rows of %s"
 msgstr "%s 的行"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "table"
 msgstr "表格"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "%s rows (first %s shown)"
 msgstr "%s 行（显示前 %s 行）"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "%s rows"
 msgstr "%s 行"
 
-#: src/features/code/code.result.ts:172
+#: src/features/code/code.result.ts:173
 msgid "list"
 msgstr "列表"
 
-#: src/features/code/code.result.ts:172
+#: src/features/code/code.result.ts:173
 #: src/ui/json-view.ts:57
 msgid "%s items"
 msgstr "%s 项"
 
-#: src/features/code/code.result.ts:181
+#: src/features/code/code.result.ts:182
 msgid "dict"
 msgstr "字典"
 
-#: src/features/code/code.result.ts:181
+#: src/features/code/code.result.ts:182
 #: src/ui/json-view.ts:57
 msgid "%s keys"
 msgstr "%s 个键"
 
-#: src/features/code/code.result.ts:192
+#: src/features/code/code.result.ts:190
 msgid "%s bytes"
 msgstr "%s 字节"
 
-#: src/features/code/code.result.ts:196
+#: src/features/code/code.result.ts:194
 msgid "JSON"
 msgstr "JSON"
 
-#: src/features/code/code.result.ts:206
+#: src/features/code/code.result.ts:204
 msgid "nothing"
 msgstr "空值"
 
-#: src/features/code/code.result.ts:213
+#: src/features/code/code.result.ts:211
 msgid "text · %s characters"
 msgstr "文本 · %s 个字符"
 
-#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:233
 msgid "ok"
 msgstr "成功"
 
-#: src/features/code/code.result.ts:236
-#: src/features/view/view.overview.ts:64
+#: src/features/code/code.result.ts:234
+#: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "只读"
 
-#: src/features/code/code.result.ts:236
+#: src/features/code/code.result.ts:234
 msgid "dry run"
 msgstr "试运行"
 
-#: src/features/code/code.result.ts:236
+#: src/features/code/code.result.ts:234
 msgid "writes committed"
 msgstr "写入已提交"
 
-#: src/features/code/code.result.ts:238
+#: src/features/code/code.result.ts:236
 msgid "%s calls"
 msgstr "%s 次调用"
 
-#: src/features/code/code.result.ts:239
+#: src/features/code/code.result.ts:237
 msgid "%s writes not sent"
 msgstr "%s 次写入未发送"
 
-#: src/features/code/code.result.ts:240
+#: src/features/code/code.result.ts:238
 msgid "%s write calls"
 msgstr "%s 次写入调用"
 
-#: src/features/code/code.result.ts:241
+#: src/features/code/code.result.ts:239
 msgid "page refreshed"
 msgstr "页面已刷新"
 
-#: src/features/code/code.result.ts:241
+#: src/features/code/code.result.ts:239
 msgid "page not refreshed"
 msgstr "页面未刷新"
 
-#: src/features/code/code.result.ts:245
+#: src/features/code/code.result.ts:243
 msgid "Dry run: the code really ran, then all its changes were rolled back."
 msgstr "试运行：代码确实执行了，随后其所有更改都已回滚。"
 
-#: src/features/code/code.result.ts:246
+#: src/features/code/code.result.ts:244
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "试运行：以下写入未发送；之后的读取仍显示旧值。"
 
-#: src/features/code/code.result.ts:255
+#: src/features/code/code.result.ts:253
 msgid "No return value: end with return … to see one."
 msgstr "没有返回值：以 return … 结尾即可看到结果。"
 
-#: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:262
 msgid "Line %s"
 msgstr "第 %s 行"
 
-#: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:262
 msgid "Go to Line"
 msgstr "转到该行"
 
-#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:263
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "被此页面的 Content-Security-Policy 阻止：请检查 Odoo 前面代理上的 script-src。"
 
-#: src/features/code/code.result.ts:266
+#: src/features/code/code.result.ts:264
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "未保存任何内容：该错误已回滚所有更改。"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:270
 msgid "not sent"
 msgstr "未发送"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:270
 msgid "write"
 msgstr "写入"
 
-#: src/features/code/code.result.ts:276
+#: src/features/code/code.result.ts:274
 msgid "Calls (%s)"
 msgstr "调用 (%s)"
 
@@ -1737,23 +1745,23 @@ msgstr "Python 以服务器动作的方式运行：需要“设置”权限 (bas
 msgid "Suggestions"
 msgstr "建议"
 
-#: src/features/code/code.tpl.html:97
+#: src/features/code/code.tpl.html:91
 msgid "Last 20 completed runs for this database and user; lost when the panel closes."
 msgstr "此数据库和用户最近 20 次已完成的运行；关闭面板后丢失。"
 
-#: src/features/code/code.tpl.html:97
+#: src/features/code/code.tpl.html:91
 msgid "Clear history"
 msgstr "清除历史"
 
-#: src/features/code/code.tpl.html:109
+#: src/features/code/code.tpl.html:103
 msgid "Executed code"
 msgstr "执行的代码"
 
-#: src/features/code/code.tpl.html:111
+#: src/features/code/code.tpl.html:105
 msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
 msgstr "“恢复代码”只会填入编辑器并关闭写入。点击“运行”之前不会执行任何代码。"
 
-#: src/features/code/code.tpl.html:112
+#: src/features/code/code.tpl.html:106
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "值为保存时的值；字段标签和记录名称不会重新读取。"
 
@@ -1803,8 +1811,8 @@ msgstr "菜单 · 模型"
 
 #: src/features/menus/menus.tab.ts:51
 #: src/features/translations/translations.find.ts:67
-#: src/features/view/view.overview.ts:58
-#: src/features/view/view.overview.ts:59
+#: src/features/view/view.overview.ts:52
+#: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "动作"
 
@@ -2406,7 +2414,7 @@ msgid "Record #%s: %s"
 msgstr "记录 #%s：%s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:135
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "某个计算字段出错：仅显示存储的值。"
 
@@ -2427,13 +2435,13 @@ msgid "(unset)"
 msgstr "（未设置）"
 
 #: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:111
+#: src/features/record/record.tab.ts:112
 #: src/features/view/view.field.ts:202
 msgid "%s fields"
 msgstr "%s 个字段"
 
 #: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:111
+#: src/features/record/record.tab.ts:112
 #: src/features/view/view.field.ts:202
 msgid "%s/%s fields"
 msgstr "%s/%s 个字段"
@@ -2454,52 +2462,52 @@ msgstr "未返回"
 msgid "change → recomputes %s"
 msgstr "修改 → 重新计算 %s"
 
-#: src/features/record/record.tab.ts:36
+#: src/features/record/record.tab.ts:37
 #: src/features/view/view.tab.ts:33
 msgid "No model on this screen."
 msgstr "当前界面没有模型。"
 
-#: src/features/record/record.tab.ts:37
+#: src/features/record/record.tab.ts:38
 msgid "Identity & metadata"
 msgstr "标识与元数据"
 
-#: src/features/record/record.tab.ts:39
+#: src/features/record/record.tab.ts:40
 msgid "Compare saved records"
 msgstr "比较已保存的记录"
 
-#: src/features/record/record.tab.ts:56
+#: src/features/record/record.tab.ts:57
 msgid "(none / several records)"
 msgstr "（无 / 多条记录）"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:59
 msgid "created by"
 msgstr "创建人"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:59
 msgid "last updated by"
 msgstr "最后更新人"
 
-#: src/features/record/record.tab.ts:96
+#: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "单击复制值"
 
-#: src/features/record/record.tab.ts:112
+#: src/features/record/record.tab.ts:113
 msgid "Filter name / label / value / type / module"
 msgstr "筛选 名称 / 标签 / 值 / 类型 / 模块"
 
-#: src/features/record/record.tab.ts:123
+#: src/features/record/record.tab.ts:124
 msgid "Field · type · value"
 msgstr "字段 · 类型 · 值"
 
-#: src/features/record/record.tab.ts:123
+#: src/features/record/record.tab.ts:124
 msgid "Label · storage · compute · module"
 msgstr "标签 · 存储 · 计算 · 模块"
 
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "模块和索引需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "模块和索引不可用：%s"
 
@@ -2516,7 +2524,7 @@ msgid "Relational"
 msgstr "关系"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:93
+#: src/features/view/view.tpl.html:87
 msgid "Required"
 msgstr "必填"
 
@@ -2667,8 +2675,8 @@ msgstr "Odoo 从缓存中响应的调用（视图、动作…）不会被记录�
 
 #: src/features/rpc/rpc.tpl.html:35
 #: src/features/rpc/rpc.tpl.html:35
-#: src/features/security/security.tpl.html:49
-#: src/features/security/security.tpl.html:49
+#: src/features/security/security.tpl.html:43
+#: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "关闭"
 
@@ -2700,104 +2708,104 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "复制为 cURL"
 
-#: src/features/security/security.bar.ts:29
+#: src/features/security/security.bar.ts:26
 #: src/features/security/security.system.ts:46
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "用户"
 
-#: src/features/security/security.bar.ts:37
+#: src/features/security/security.bar.ts:34
 msgid "Search a user by name or login…"
 msgstr "按名称或登录名搜索用户…"
 
-#: src/features/security/security.bar.ts:38
+#: src/features/security/security.bar.ts:35
 #: src/features/security/security.system.ts:62
 #: src/features/security/security.system.ts:73
 msgid "Companies"
 msgstr "公司"
 
-#: src/features/security/security.bar.ts:42
-#: src/features/security/security.bar.ts:89
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.bar.ts:86
 msgid "me"
 msgstr "我"
 
-#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:72
 msgid "%s groups"
 msgstr "%s 个群组"
 
-#: src/features/security/security.bar.ts:43
+#: src/features/security/security.bar.ts:40
 msgid "My User"
 msgstr "我自己"
 
-#: src/features/security/security.bar.ts:50
+#: src/features/security/security.bar.ts:47
 msgid "Compare with"
 msgstr "比较对象"
 
-#: src/features/security/security.bar.ts:54
+#: src/features/security/security.bar.ts:51
 msgid "Stop comparing"
 msgstr "停止比较"
 
-#: src/features/security/security.bar.ts:60
+#: src/features/security/security.bar.ts:57
 msgid "Another user, to compare…"
 msgstr "选择另一个用户进行比较…"
 
-#: src/features/security/security.bar.ts:68
+#: src/features/security/security.bar.ts:65
 msgid "Include archived users in both searches"
 msgstr "两个搜索中都包含已归档用户"
 
-#: src/features/security/security.bar.ts:86
+#: src/features/security/security.bar.ts:83
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s 个群组"
 
-#: src/features/security/security.bar.ts:90
+#: src/features/security/security.bar.ts:87
 msgid "superuser"
 msgstr "超级用户"
 
-#: src/features/security/security.bar.ts:91
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:88
+#: src/features/security/security.ui.ts:113
 msgid "public"
 msgstr "公共"
 
-#: src/features/security/security.bar.ts:91
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:88
+#: src/features/security/security.ui.ts:113
 msgid "portal"
 msgstr "门户"
 
-#: src/features/security/security.bar.ts:92
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:89
+#: src/features/security/security.ui.ts:113
 msgid "archived"
 msgstr "已归档"
 
-#: src/features/security/security.bar.ts:106
+#: src/features/security/security.bar.ts:103
 msgid "The current company (the first one on)"
 msgstr "当前公司（第一个启用的公司）"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:113
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "正在所有视图中试用 %s：仅为模拟，不会写入任何内容。"
 
-#: src/features/security/security.bar.ts:118
+#: src/features/security/security.bar.ts:115
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "将 %s 添加给 %s？"
 
-#: src/features/security/security.bar.ts:118
+#: src/features/security/security.bar.ts:115
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "添加给 %s"
 
-#: src/features/security/security.bar.ts:132
+#: src/features/security/security.bar.ts:129
 msgid "Applied…"
 msgstr "已应用…"
 
-#: src/features/security/security.bar.ts:137
+#: src/features/security/security.bar.ts:134
 msgid "Applied on %s: %s"
 msgstr "已应用于 %s：%s"
 
-#: src/features/security/security.bar.ts:138
+#: src/features/security/security.bar.ts:135
 msgid "Applied: access to this record didn't change."
 msgstr "已应用：对此记录的访问权限没有变化。"
 
@@ -3775,43 +3783,43 @@ msgstr "重新检查"
 msgid "By model"
 msgstr "按模型"
 
-#: src/features/security/security.tpl.html:33
+#: src/features/security/security.tpl.html:27
 msgid "Archived too"
 msgstr "含已归档"
 
-#: src/features/security/security.tpl.html:44
+#: src/features/security/security.tpl.html:38
 msgid "Apply"
 msgstr "应用"
 
-#: src/features/security/security.tpl.html:45
+#: src/features/security/security.tpl.html:39
 msgid "Discard"
 msgstr "放弃"
 
-#: src/features/security/security.tpl.html:67
+#: src/features/security/security.tpl.html:61
 msgid "Diagnose an access error message"
 msgstr "诊断访问错误消息"
 
-#: src/features/security/security.tpl.html:69
+#: src/features/security/security.tpl.html:63
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "粘贴错误对话框中的消息（调试模式下会附带记录和规则）"
 
-#: src/features/security/security.tpl.html:69
+#: src/features/security/security.tpl.html:63
 msgid "Access error message"
 msgstr "访问错误消息"
 
-#: src/features/security/security.tpl.html:70
+#: src/features/security/security.tpl.html:64
 msgid "Diagnose"
 msgstr "诊断"
 
-#: src/features/security/security.tpl.html:77
+#: src/features/security/security.tpl.html:71
 msgid "As written"
 msgstr "原始写法"
 
-#: src/features/security/security.tpl.html:78
+#: src/features/security/security.tpl.html:72
 msgid "For the user"
 msgstr "对该用户求值"
 
-#: src/features/security/security.tpl.html:96
+#: src/features/security/security.tpl.html:90
 msgid "No issue found."
 msgstr "未发现问题。"
 
@@ -3863,7 +3871,7 @@ msgstr "试用中：仅为模拟，不写入任何内容"
 msgid "cannot evaluate: %s"
 msgstr "无法求值：%s"
 
-#: src/features/security/security.ui.ts:144
+#: src/features/security/security.ui.ts:141
 msgid "Log in as %s in an incognito window"
 msgstr "在无痕窗口中以 %s 的身份登录"
 
@@ -3877,7 +3885,7 @@ msgstr "单击页面上的文本…（按 Esc 取消）"
 
 #: src/features/translations/translations.find.ts:38
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "在页面上选取"
 
@@ -3898,7 +3906,7 @@ msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Te
 msgstr "字段 %s：其模块的 .po (model:ir.model.fields…)，或 设置 › 技术 › 字段"
 
 #: src/features/translations/translations.find.ts:63
-#: src/features/view/view.overview.ts:57
+#: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "菜单"
 
@@ -4493,111 +4501,111 @@ msgstr "没有打开的表单视图。"
 msgid "Overview"
 msgstr "概览"
 
-#: src/features/view/view.overview.ts:36
+#: src/features/view/view.overview.ts:30
 msgid "File"
 msgstr "文件"
 
-#: src/features/view/view.overview.ts:37
+#: src/features/view/view.overview.ts:31
 msgid "none: a client action (%s)"
 msgstr "无：客户端动作 (%s)"
 
-#: src/features/view/view.overview.ts:44
+#: src/features/view/view.overview.ts:38
 msgid "(no module)"
 msgstr "（无模块）"
 
-#: src/features/view/view.overview.ts:46
-#: src/features/view/view.overview.ts:51
+#: src/features/view/view.overview.ts:40
+#: src/features/view/view.overview.ts:45
 msgid "Built from"
 msgstr "构成"
 
-#: src/features/view/view.overview.ts:47
+#: src/features/view/view.overview.ts:41
 msgid "%s base + %s extensions · %s modules"
 msgstr "%s 个基础 + %s 个扩展 · %s 个模块"
 
-#: src/features/view/view.overview.ts:48
+#: src/features/view/view.overview.ts:42
 msgid "%s inactive"
 msgstr "%s 个未启用"
 
-#: src/features/view/view.overview.ts:51
+#: src/features/view/view.overview.ts:45
 msgid "unknown: the inheritance needs Settings rights (base.group_system)"
 msgstr "未知：继承信息需要“设置”权限 (base.group_system)"
 
-#: src/features/view/view.overview.ts:59
+#: src/features/view/view.overview.ts:53
 msgid "none: opened directly by its URL"
 msgstr "无：直接通过 URL 打开"
 
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "new"
 msgstr "新建"
 
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "editing"
 msgstr "编辑中"
 
-#: src/features/view/view.overview.ts:73
+#: src/features/view/view.overview.ts:67
 msgid "%s on the form"
 msgstr "表单上 %s 个"
 
-#: src/features/view/view.overview.ts:74
+#: src/features/view/view.overview.ts:68
 msgid "%s hidden"
 msgstr "%s 个隐藏"
 
-#: src/features/view/view.overview.ts:74
+#: src/features/view/view.overview.ts:68
 msgid "%s not shown"
 msgstr "%s 个未显示"
 
-#: src/features/view/view.overview.ts:75
+#: src/features/view/view.overview.ts:69
 msgid "%s read-only"
 msgstr "%s 个只读"
 
-#: src/features/view/view.overview.ts:75
+#: src/features/view/view.overview.ts:69
 msgid "%s required"
 msgstr "%s 个必填"
 
-#: src/features/view/view.overview.ts:76
+#: src/features/view/view.overview.ts:70
 msgid "%s expression errors"
 msgstr "%s 个表达式错误"
 
-#: src/features/view/view.overview.ts:84
+#: src/features/view/view.overview.ts:78
 msgid "Views of the action"
 msgstr "动作的视图"
 
-#: src/features/view/view.overview.ts:85
+#: src/features/view/view.overview.ts:79
 msgid "search: %s"
 msgstr "搜索：%s"
 
-#: src/features/view/view.tpl.html:25
-#: src/features/view/view.tpl.html:32
-#: src/features/view/view.tpl.html:83
+#: src/features/view/view.tpl.html:19
+#: src/features/view/view.tpl.html:26
+#: src/features/view/view.tpl.html:77
 msgid "Show this line in the own arch"
 msgstr "在自身 arch 中显示此行"
 
-#: src/features/view/view.tpl.html:48
-#: src/features/view/view.tpl.html:48
+#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:42
 msgid "Field to inspect, e.g. partner_id"
 msgstr "要检查的字段，例如 partner_id"
 
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:44
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "单击 Odoo 页面上的字段（按 Esc 取消）"
 
-#: src/features/view/view.tpl.html:61
+#: src/features/view/view.tpl.html:55
 msgid "Now"
 msgstr "当前"
 
-#: src/features/view/view.tpl.html:63
+#: src/features/view/view.tpl.html:57
 msgid "Its story through the views"
 msgstr "它在各视图中的经历"
 
-#: src/features/view/view.tpl.html:90
+#: src/features/view/view.tpl.html:84
 msgid "Hidden"
 msgstr "隐藏"
 
-#: src/features/view/view.tpl.html:91
+#: src/features/view/view.tpl.html:85
 msgid "Not shown"
 msgstr "未显示"
 
-#: src/features/view/view.tpl.html:94
+#: src/features/view/view.tpl.html:88
 msgid "Expression error"
 msgstr "表达式错误"
 
@@ -4621,11 +4629,11 @@ msgstr "单击复制"
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: src/ui/components.tpl.html:178
+#: src/ui/components.tpl.html:173
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/components.ts:148
+#: src/ui/components.ts:137
 msgid "Open /odoo/%s"
 msgstr "打开 /odoo/%s"
 

@@ -33,65 +33,73 @@ msgid "Back into the Odoo Page"
 msgstr "Odoo ページに戻す"
 
 #: src/entrypoints/panel/index.html:23
+msgid "Dock to the Side (the page makes room beside the panel)"
+msgstr "横に固定(ページがパネルの横に収まります)"
+
+#: src/entrypoints/panel/index.html:23
+msgid "Dock to the Side"
+msgstr "横に固定"
+
+#: src/entrypoints/panel/index.html:24
 msgid "Full Screen (Esc to exit)"
 msgstr "全画面表示（Esc で終了）"
 
-#: src/entrypoints/panel/index.html:23
+#: src/entrypoints/panel/index.html:24
 msgid "Full Screen"
 msgstr "全画面表示"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
 msgid "Minimize (the Odoo Debug button reopens it)"
 msgstr "最小化（Odoo Debug ボタンで再表示）"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/entrypoints/panel/index.html:28
+#: src/entrypoints/panel/index.html:29
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
 #: src/features/translations/translations.tab.ts:36
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "レコード"
 
-#: src/entrypoints/panel/index.html:29
+#: src/entrypoints/panel/index.html:30
 #: src/features/translations/translations.find.ts:70
 #: src/features/translations/translations.tab.ts:37
-#: src/features/view/view.overview.ts:34
-#: src/features/view/view.overview.ts:37
+#: src/features/view/view.overview.ts:28
+#: src/features/view/view.overview.ts:31
 msgid "View"
 msgstr "ビュー"
 
-#: src/entrypoints/panel/index.html:30
+#: src/entrypoints/panel/index.html:31
 msgid "RPC"
 msgstr "RPC"
 
-#: src/entrypoints/panel/index.html:31
+#: src/entrypoints/panel/index.html:32
 msgid "Security"
 msgstr "セキュリティ"
 
-#: src/entrypoints/panel/index.html:32
+#: src/entrypoints/panel/index.html:33
 msgid "Translations"
 msgstr "翻訳"
 
-#: src/entrypoints/panel/index.html:33
+#: src/entrypoints/panel/index.html:34
 #: src/features/apps/apps.ui.ts:59
 msgid "Apps"
 msgstr "アプリ"
 
-#: src/entrypoints/panel/index.html:34
+#: src/entrypoints/panel/index.html:35
 #: src/features/apps/apps.module.ts:46
 #: src/features/menus/menus.logic.ts:13
 msgid "Menus"
 msgstr "メニュー"
 
-#: src/entrypoints/panel/index.html:35
+#: src/entrypoints/panel/index.html:36
 msgid "Perf"
 msgstr "性能"
 
-#: src/entrypoints/panel/index.html:36
+#: src/entrypoints/panel/index.html:37
 #: src/features/code/code.tab.ts:65
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
@@ -343,8 +351,8 @@ msgstr "モデル"
 
 #: src/features/apps/apps.module.ts:45
 #: src/features/menus/menus.logic.ts:9
-#: src/features/record/record.tab.ts:38
-#: src/features/view/view.overview.ts:73
+#: src/features/record/record.tab.ts:39
+#: src/features/view/view.overview.ts:67
 msgid "Fields"
 msgstr "フィールド"
 
@@ -384,7 +392,7 @@ msgstr "スケジュールされたアクション"
 
 #: src/features/apps/apps.module.ts:48
 #: src/features/security/security.tab.ts:64
-#: src/features/view/view.tpl.html:65
+#: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "グループ"
 
@@ -830,7 +838,7 @@ msgid "Demo data loaded"
 msgstr "デモデータ読込済"
 
 #: src/features/apps/apps.module.ts:273
-#: src/features/code/code.result.ts:161
+#: src/features/code/code.result.ts:162
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:140
@@ -1116,8 +1124,8 @@ msgid "Module description"
 msgstr "モジュールの説明"
 
 #: src/features/apps/apps.ui.ts:41
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:233
+#: src/features/code/code.result.ts:271
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1183,7 +1191,7 @@ msgstr "サーバアクションが何も返しませんでした：コードと
 
 #: src/features/code/code.history.ts:17
 #: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:92
+#: src/features/view/view.tpl.html:86
 msgid "Read-only"
 msgstr "読み取り専用"
 
@@ -1205,8 +1213,8 @@ msgstr "完了した実行はまだありません。"
 
 #: src/features/code/code.history.ts:39
 #: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:237
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:271
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1292,177 +1300,177 @@ msgstr "実行中に画面が変わったため、更新しませんでした。
 msgid "No view to refresh on this page"
 msgstr "このページには更新するビューがありません"
 
-#: src/features/code/code.result.ts:41
+#: src/features/code/code.result.ts:42
 msgid "true"
 msgstr "真"
 
-#: src/features/code/code.result.ts:41
+#: src/features/code/code.result.ts:42
 msgid "false"
 msgstr "偽"
 
-#: src/features/code/code.result.ts:48
-#: src/features/code/code.result.ts:80
-#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:49
+#: src/features/code/code.result.ts:81
+#: src/features/code/code.result.ts:159
 msgid "%s records"
 msgstr "%s 件のレコード"
 
-#: src/features/code/code.result.ts:62
+#: src/features/code/code.result.ts:63
 msgid "binary · %s"
 msgstr "バイナリ · %s"
 
-#: src/features/code/code.result.ts:78
+#: src/features/code/code.result.ts:79
 msgid "Not created: in a dry run, create() returns a fake id"
 msgstr "未作成：ドライランでは create() は仮の id を返します"
 
-#: src/features/code/code.result.ts:138
+#: src/features/code/code.result.ts:139
 msgid "Download CSV"
 msgstr "CSV をダウンロード"
 
-#: src/features/code/code.result.ts:140
-#: src/features/view/view.tpl.html:42
+#: src/features/code/code.result.ts:141
+#: src/features/view/view.tpl.html:36
 msgid "Copy"
 msgstr "コピー"
 
-#: src/features/code/code.result.ts:140
+#: src/features/code/code.result.ts:141
 msgid "Copy CSV"
 msgstr "CSV をコピー"
 
-#: src/features/code/code.result.ts:140
+#: src/features/code/code.result.ts:141
 msgid "Copy Markdown"
 msgstr "Markdown をコピー"
 
-#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:142
 msgid "Copy JSON"
 msgstr "JSON をコピー"
 
-#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:159
 msgid "recordset"
 msgstr "レコードセット"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "rows of %s"
 msgstr "%s の行"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "table"
 msgstr "テーブル"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "%s rows (first %s shown)"
 msgstr "%s 行（先頭 %s 行を表示）"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "%s rows"
 msgstr "%s 行"
 
-#: src/features/code/code.result.ts:172
+#: src/features/code/code.result.ts:173
 msgid "list"
 msgstr "list"
 
-#: src/features/code/code.result.ts:172
+#: src/features/code/code.result.ts:173
 #: src/ui/json-view.ts:57
 msgid "%s items"
 msgstr "%s 個の要素"
 
-#: src/features/code/code.result.ts:181
+#: src/features/code/code.result.ts:182
 msgid "dict"
 msgstr "dict"
 
-#: src/features/code/code.result.ts:181
+#: src/features/code/code.result.ts:182
 #: src/ui/json-view.ts:57
 msgid "%s keys"
 msgstr "%s 個のキー"
 
-#: src/features/code/code.result.ts:192
+#: src/features/code/code.result.ts:190
 msgid "%s bytes"
 msgstr "%s バイト"
 
-#: src/features/code/code.result.ts:196
+#: src/features/code/code.result.ts:194
 msgid "JSON"
 msgstr "JSON"
 
-#: src/features/code/code.result.ts:206
+#: src/features/code/code.result.ts:204
 msgid "nothing"
 msgstr "値なし"
 
-#: src/features/code/code.result.ts:213
+#: src/features/code/code.result.ts:211
 msgid "text · %s characters"
 msgstr "テキスト · %s 文字"
 
-#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:233
 msgid "ok"
 msgstr "成功"
 
-#: src/features/code/code.result.ts:236
-#: src/features/view/view.overview.ts:64
+#: src/features/code/code.result.ts:234
+#: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "読み取り専用"
 
-#: src/features/code/code.result.ts:236
+#: src/features/code/code.result.ts:234
 msgid "dry run"
 msgstr "ドライラン"
 
-#: src/features/code/code.result.ts:236
+#: src/features/code/code.result.ts:234
 msgid "writes committed"
 msgstr "書き込みをコミット済"
 
-#: src/features/code/code.result.ts:238
+#: src/features/code/code.result.ts:236
 msgid "%s calls"
 msgstr "%s 回の呼び出し"
 
-#: src/features/code/code.result.ts:239
+#: src/features/code/code.result.ts:237
 msgid "%s writes not sent"
 msgstr "%s 件の書き込みを未送信"
 
-#: src/features/code/code.result.ts:240
+#: src/features/code/code.result.ts:238
 msgid "%s write calls"
 msgstr "%s 件の書き込み呼び出し"
 
-#: src/features/code/code.result.ts:241
+#: src/features/code/code.result.ts:239
 msgid "page refreshed"
 msgstr "ページ更新済"
 
-#: src/features/code/code.result.ts:241
+#: src/features/code/code.result.ts:239
 msgid "page not refreshed"
 msgstr "ページ未更新"
 
-#: src/features/code/code.result.ts:245
+#: src/features/code/code.result.ts:243
 msgid "Dry run: the code really ran, then all its changes were rolled back."
 msgstr "ドライラン：コードは実際に実行され、その後すべての変更がロールバックされました。"
 
-#: src/features/code/code.result.ts:246
+#: src/features/code/code.result.ts:244
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "ドライラン：以下の書き込みは送信されていないため、その後の読み取りでは古い値が返ります。"
 
-#: src/features/code/code.result.ts:255
+#: src/features/code/code.result.ts:253
 msgid "No return value: end with return … to see one."
 msgstr "戻り値がありません：値を表示するには return … で終えてください。"
 
-#: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:262
 msgid "Line %s"
 msgstr "%s 行目"
 
-#: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:262
 msgid "Go to Line"
 msgstr "行へ移動"
 
-#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:263
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "このページの Content-Security-Policy によりブロックされました：Odoo の前段にあるプロキシの script-src を確認してください。"
 
-#: src/features/code/code.result.ts:266
+#: src/features/code/code.result.ts:264
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "何も保存されていません：エラーによりすべての変更がロールバックされました。"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:270
 msgid "not sent"
 msgstr "未送信"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:270
 msgid "write"
 msgstr "書き込み"
 
-#: src/features/code/code.result.ts:276
+#: src/features/code/code.result.ts:274
 msgid "Calls (%s)"
 msgstr "呼び出し（%s）"
 
@@ -1737,23 +1745,23 @@ msgstr "Python はサーバアクションとして実行されるため、管�
 msgid "Suggestions"
 msgstr "候補"
 
-#: src/features/code/code.tpl.html:97
+#: src/features/code/code.tpl.html:91
 msgid "Last 20 completed runs for this database and user; lost when the panel closes."
 msgstr "このデータベースとユーザで完了した直近 20 件の実行。パネルを閉じると消えます。"
 
-#: src/features/code/code.tpl.html:97
+#: src/features/code/code.tpl.html:91
 msgid "Clear history"
 msgstr "履歴をクリア"
 
-#: src/features/code/code.tpl.html:109
+#: src/features/code/code.tpl.html:103
 msgid "Executed code"
 msgstr "実行したコード"
 
-#: src/features/code/code.tpl.html:111
+#: src/features/code/code.tpl.html:105
 msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
 msgstr "復元はエディタに入力するだけで、書き込みはオフになります。実行をクリックするまで何も実行されません。"
 
-#: src/features/code/code.tpl.html:112
+#: src/features/code/code.tpl.html:106
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "保存時の値です。フィールドラベルとレコード名は再読み込みされません。"
 
@@ -1803,8 +1811,8 @@ msgstr "メニュー · モデル"
 
 #: src/features/menus/menus.tab.ts:51
 #: src/features/translations/translations.find.ts:67
-#: src/features/view/view.overview.ts:58
-#: src/features/view/view.overview.ts:59
+#: src/features/view/view.overview.ts:52
+#: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "アクション"
 
@@ -2406,7 +2414,7 @@ msgid "Record #%s: %s"
 msgstr "レコード #%s：%s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:135
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "計算フィールドが失敗しました：保存されている値のみ表示しています。"
 
@@ -2427,13 +2435,13 @@ msgid "(unset)"
 msgstr "（未設定）"
 
 #: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:111
+#: src/features/record/record.tab.ts:112
 #: src/features/view/view.field.ts:202
 msgid "%s fields"
 msgstr "%s 個のフィールド"
 
 #: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:111
+#: src/features/record/record.tab.ts:112
 #: src/features/view/view.field.ts:202
 msgid "%s/%s fields"
 msgstr "%s/%s 個のフィールド"
@@ -2454,52 +2462,52 @@ msgstr "返されず"
 msgid "change → recomputes %s"
 msgstr "変更 → %s を再計算"
 
-#: src/features/record/record.tab.ts:36
+#: src/features/record/record.tab.ts:37
 #: src/features/view/view.tab.ts:33
 msgid "No model on this screen."
 msgstr "この画面にはモデルがありません。"
 
-#: src/features/record/record.tab.ts:37
+#: src/features/record/record.tab.ts:38
 msgid "Identity & metadata"
 msgstr "識別情報とメタデータ"
 
-#: src/features/record/record.tab.ts:39
+#: src/features/record/record.tab.ts:40
 msgid "Compare saved records"
 msgstr "保存済みレコードを比較"
 
-#: src/features/record/record.tab.ts:56
+#: src/features/record/record.tab.ts:57
 msgid "(none / several records)"
 msgstr "（なし／複数レコード）"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:59
 msgid "created by"
 msgstr "作成者"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:59
 msgid "last updated by"
 msgstr "最終更新者"
 
-#: src/features/record/record.tab.ts:96
+#: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "クリックで値をコピー"
 
-#: src/features/record/record.tab.ts:112
+#: src/features/record/record.tab.ts:113
 msgid "Filter name / label / value / type / module"
 msgstr "名前 / ラベル / 値 / タイプ / モジュールで絞り込み"
 
-#: src/features/record/record.tab.ts:123
+#: src/features/record/record.tab.ts:124
 msgid "Field · type · value"
 msgstr "フィールド · タイプ · 値"
 
-#: src/features/record/record.tab.ts:123
+#: src/features/record/record.tab.ts:124
 msgid "Label · storage · compute · module"
 msgstr "ラベル · 保存 · 計算 · モジュール"
 
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "モジュールとインデックスの表示にはアクセス権 (base.group_erp_manager) が必要です。"
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "モジュールとインデックスを取得できません：%s"
 
@@ -2516,7 +2524,7 @@ msgid "Relational"
 msgstr "リレーション"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:93
+#: src/features/view/view.tpl.html:87
 msgid "Required"
 msgstr "必須"
 
@@ -2667,8 +2675,8 @@ msgstr "Odoo がキャッシュから応答する呼び出し（ビュー、ア�
 
 #: src/features/rpc/rpc.tpl.html:35
 #: src/features/rpc/rpc.tpl.html:35
-#: src/features/security/security.tpl.html:49
-#: src/features/security/security.tpl.html:49
+#: src/features/security/security.tpl.html:43
+#: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "閉じる"
 
@@ -2700,104 +2708,104 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "cURL としてコピー"
 
-#: src/features/security/security.bar.ts:29
+#: src/features/security/security.bar.ts:26
 #: src/features/security/security.system.ts:46
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "ユーザ"
 
-#: src/features/security/security.bar.ts:37
+#: src/features/security/security.bar.ts:34
 msgid "Search a user by name or login…"
 msgstr "名前またはログインでユーザを検索…"
 
-#: src/features/security/security.bar.ts:38
+#: src/features/security/security.bar.ts:35
 #: src/features/security/security.system.ts:62
 #: src/features/security/security.system.ts:73
 msgid "Companies"
 msgstr "会社"
 
-#: src/features/security/security.bar.ts:42
-#: src/features/security/security.bar.ts:89
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.bar.ts:86
 msgid "me"
 msgstr "自分"
 
-#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:72
 msgid "%s groups"
 msgstr "%s 個のグループ"
 
-#: src/features/security/security.bar.ts:43
+#: src/features/security/security.bar.ts:40
 msgid "My User"
 msgstr "自分のユーザ"
 
-#: src/features/security/security.bar.ts:50
+#: src/features/security/security.bar.ts:47
 msgid "Compare with"
 msgstr "比較対象"
 
-#: src/features/security/security.bar.ts:54
+#: src/features/security/security.bar.ts:51
 msgid "Stop comparing"
 msgstr "比較をやめる"
 
-#: src/features/security/security.bar.ts:60
+#: src/features/security/security.bar.ts:57
 msgid "Another user, to compare…"
 msgstr "比較する別のユーザ…"
 
-#: src/features/security/security.bar.ts:68
+#: src/features/security/security.bar.ts:65
 msgid "Include archived users in both searches"
 msgstr "両方の検索にアーカイブ済ユーザを含める"
 
-#: src/features/security/security.bar.ts:86
+#: src/features/security/security.bar.ts:83
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s 個のグループ"
 
-#: src/features/security/security.bar.ts:90
+#: src/features/security/security.bar.ts:87
 msgid "superuser"
 msgstr "スーパーユーザ"
 
-#: src/features/security/security.bar.ts:91
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:88
+#: src/features/security/security.ui.ts:113
 msgid "public"
 msgstr "公開"
 
-#: src/features/security/security.bar.ts:91
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:88
+#: src/features/security/security.ui.ts:113
 msgid "portal"
 msgstr "ポータル"
 
-#: src/features/security/security.bar.ts:92
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:89
+#: src/features/security/security.ui.ts:113
 msgid "archived"
 msgstr "アーカイブ済"
 
-#: src/features/security/security.bar.ts:106
+#: src/features/security/security.bar.ts:103
 msgid "The current company (the first one on)"
 msgstr "現在の会社（有効なもののうち最初）"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:113
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "すべてのビューで %s を試行中：シミュレーションのみで、何も書き込まれません。"
 
-#: src/features/security/security.bar.ts:118
+#: src/features/security/security.bar.ts:115
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "%s を %s に追加しますか？"
 
-#: src/features/security/security.bar.ts:118
+#: src/features/security/security.bar.ts:115
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "%s に追加"
 
-#: src/features/security/security.bar.ts:132
+#: src/features/security/security.bar.ts:129
 msgid "Applied…"
 msgstr "適用しました…"
 
-#: src/features/security/security.bar.ts:137
+#: src/features/security/security.bar.ts:134
 msgid "Applied on %s: %s"
 msgstr "適用しました（%s）：%s"
 
-#: src/features/security/security.bar.ts:138
+#: src/features/security/security.bar.ts:135
 msgid "Applied: access to this record didn't change."
 msgstr "適用しました：このレコードへのアクセスは変わりませんでした。"
 
@@ -3775,43 +3783,43 @@ msgstr "再チェック"
 msgid "By model"
 msgstr "モデル別"
 
-#: src/features/security/security.tpl.html:33
+#: src/features/security/security.tpl.html:27
 msgid "Archived too"
 msgstr "アーカイブ済も含む"
 
-#: src/features/security/security.tpl.html:44
+#: src/features/security/security.tpl.html:38
 msgid "Apply"
 msgstr "適用"
 
-#: src/features/security/security.tpl.html:45
+#: src/features/security/security.tpl.html:39
 msgid "Discard"
 msgstr "破棄"
 
-#: src/features/security/security.tpl.html:67
+#: src/features/security/security.tpl.html:61
 msgid "Diagnose an access error message"
 msgstr "アクセスエラーのメッセージを診断"
 
-#: src/features/security/security.tpl.html:69
+#: src/features/security/security.tpl.html:63
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "エラーダイアログのメッセージを貼り付け（デバッグモードではレコードとルールが含まれます）"
 
-#: src/features/security/security.tpl.html:69
+#: src/features/security/security.tpl.html:63
 msgid "Access error message"
 msgstr "アクセスエラーのメッセージ"
 
-#: src/features/security/security.tpl.html:70
+#: src/features/security/security.tpl.html:64
 msgid "Diagnose"
 msgstr "診断"
 
-#: src/features/security/security.tpl.html:77
+#: src/features/security/security.tpl.html:71
 msgid "As written"
 msgstr "元のドメイン"
 
-#: src/features/security/security.tpl.html:78
+#: src/features/security/security.tpl.html:72
 msgid "For the user"
 msgstr "ユーザで評価後"
 
-#: src/features/security/security.tpl.html:96
+#: src/features/security/security.tpl.html:90
 msgid "No issue found."
 msgstr "問題は見つかりませんでした。"
 
@@ -3863,7 +3871,7 @@ msgstr "試行中：シミュレーションのみ、書き込みなし"
 msgid "cannot evaluate: %s"
 msgstr "評価できません：%s"
 
-#: src/features/security/security.ui.ts:144
+#: src/features/security/security.ui.ts:141
 msgid "Log in as %s in an incognito window"
 msgstr "シークレットウィンドウで %s としてログイン"
 
@@ -3877,7 +3885,7 @@ msgstr "ページ上のテキストをクリック…（Esc でキャンセル�
 
 #: src/features/translations/translations.find.ts:38
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "ページで選択"
 
@@ -3898,7 +3906,7 @@ msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Te
 msgstr "フィールド %s：そのモジュールの .po (model:ir.model.fields…)、または 管理設定 › 技術設定 › フィールド"
 
 #: src/features/translations/translations.find.ts:63
-#: src/features/view/view.overview.ts:57
+#: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "メニュー"
 
@@ -4493,111 +4501,111 @@ msgstr "フォームビューが開かれていません。"
 msgid "Overview"
 msgstr "概要"
 
-#: src/features/view/view.overview.ts:36
+#: src/features/view/view.overview.ts:30
 msgid "File"
 msgstr "ファイル"
 
-#: src/features/view/view.overview.ts:37
+#: src/features/view/view.overview.ts:31
 msgid "none: a client action (%s)"
 msgstr "なし：クライアントアクション（%s）"
 
-#: src/features/view/view.overview.ts:44
+#: src/features/view/view.overview.ts:38
 msgid "(no module)"
 msgstr "（モジュールなし）"
 
-#: src/features/view/view.overview.ts:46
-#: src/features/view/view.overview.ts:51
+#: src/features/view/view.overview.ts:40
+#: src/features/view/view.overview.ts:45
 msgid "Built from"
 msgstr "構成"
 
-#: src/features/view/view.overview.ts:47
+#: src/features/view/view.overview.ts:41
 msgid "%s base + %s extensions · %s modules"
 msgstr "基本 %s + 拡張 %s · %s 個のモジュール"
 
-#: src/features/view/view.overview.ts:48
+#: src/features/view/view.overview.ts:42
 msgid "%s inactive"
 msgstr "無効 %s"
 
-#: src/features/view/view.overview.ts:51
+#: src/features/view/view.overview.ts:45
 msgid "unknown: the inheritance needs Settings rights (base.group_system)"
 msgstr "不明：継承の表示には管理設定権限 (base.group_system) が必要"
 
-#: src/features/view/view.overview.ts:59
+#: src/features/view/view.overview.ts:53
 msgid "none: opened directly by its URL"
 msgstr "なし：URL から直接開かれました"
 
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "new"
 msgstr "新規"
 
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "editing"
 msgstr "編集中"
 
-#: src/features/view/view.overview.ts:73
+#: src/features/view/view.overview.ts:67
 msgid "%s on the form"
 msgstr "フォーム上に %s 個"
 
-#: src/features/view/view.overview.ts:74
+#: src/features/view/view.overview.ts:68
 msgid "%s hidden"
 msgstr "非表示 %s"
 
-#: src/features/view/view.overview.ts:74
+#: src/features/view/view.overview.ts:68
 msgid "%s not shown"
 msgstr "未表示 %s"
 
-#: src/features/view/view.overview.ts:75
+#: src/features/view/view.overview.ts:69
 msgid "%s read-only"
 msgstr "読み取り専用 %s"
 
-#: src/features/view/view.overview.ts:75
+#: src/features/view/view.overview.ts:69
 msgid "%s required"
 msgstr "必須 %s"
 
-#: src/features/view/view.overview.ts:76
+#: src/features/view/view.overview.ts:70
 msgid "%s expression errors"
 msgstr "式エラー %s"
 
-#: src/features/view/view.overview.ts:84
+#: src/features/view/view.overview.ts:78
 msgid "Views of the action"
 msgstr "アクションのビュー"
 
-#: src/features/view/view.overview.ts:85
+#: src/features/view/view.overview.ts:79
 msgid "search: %s"
 msgstr "検索ビュー：%s"
 
-#: src/features/view/view.tpl.html:25
-#: src/features/view/view.tpl.html:32
-#: src/features/view/view.tpl.html:83
+#: src/features/view/view.tpl.html:19
+#: src/features/view/view.tpl.html:26
+#: src/features/view/view.tpl.html:77
 msgid "Show this line in the own arch"
 msgstr "自身の arch でこの行を表示"
 
-#: src/features/view/view.tpl.html:48
-#: src/features/view/view.tpl.html:48
+#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:42
 msgid "Field to inspect, e.g. partner_id"
 msgstr "調べるフィールド（例：partner_id）"
 
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:44
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Odoo ページ上のフィールドをクリック（Esc でキャンセル）"
 
-#: src/features/view/view.tpl.html:61
+#: src/features/view/view.tpl.html:55
 msgid "Now"
 msgstr "現在の状態"
 
-#: src/features/view/view.tpl.html:63
+#: src/features/view/view.tpl.html:57
 msgid "Its story through the views"
 msgstr "ビューを通じた経緯"
 
-#: src/features/view/view.tpl.html:90
+#: src/features/view/view.tpl.html:84
 msgid "Hidden"
 msgstr "非表示"
 
-#: src/features/view/view.tpl.html:91
+#: src/features/view/view.tpl.html:85
 msgid "Not shown"
 msgstr "未表示"
 
-#: src/features/view/view.tpl.html:94
+#: src/features/view/view.tpl.html:88
 msgid "Expression error"
 msgstr "式エラー"
 
@@ -4621,11 +4629,11 @@ msgstr "クリックでコピー"
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/ui/components.tpl.html:178
+#: src/ui/components.tpl.html:173
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/components.ts:148
+#: src/ui/components.ts:137
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s を開く"
 

@@ -20,7 +20,11 @@ img { width: 24px; height: 24px; pointer-events: none; }
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 12px 40px rgba(0, 0, 0, .22);
 }
 .frame[hidden] { display: none; }
-.frame.full { width: calc(100vw - 2 * var(--gap)); height: calc(100vh - 2 * var(--gap)); max-width: none; }
+/* Full screen is the whole window: no gap around it, no rounded corners, nothing of the page left in sight */
+.frame.full { width: 100vw; height: 100vh; max-width: none; border-radius: 0; box-shadow: none; }
+/* Docked to the side (index.ts → setDocked): the window's right edge, top to bottom; the page makes room beside it */
+.frame.docked { top: 0; right: 0; height: 100vh; max-width: calc(100vw - 320px); border-radius: 0; box-shadow: -1px 0 0 rgba(0, 0, 0, .12); }
+.frame.docked .grip:not([data-grip=x]) { display: none; }
 iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .toast {

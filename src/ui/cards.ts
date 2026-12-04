@@ -44,7 +44,7 @@ export function part(parent: HTMLElement, key: string, no: string, title: string
   r.no.textContent = no;
   r.no.hidden = !no;
   r.title.textContent = title;
-  r.part.dataset.key = key; // the full-screen layout places some side by side (panel.css)
+  r.part.dataset.key = key; // found again by it (a link from another card, the screenshots)
   r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
   const state = rememberedOpen(`${parent.id}:${key}`, openAtFirst);
   let build: (() => void) | null = null;

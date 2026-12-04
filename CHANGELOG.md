@@ -2,7 +2,11 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Semantic Versioning](https://semver.org/). Each release on GitHub uses its section below as release notes.
 
-## [Unreleased]
+## [3.0.0] - 2026-12-04
+
+### Added
+
+- **Dock to the Side**: a button in the panel's header puts the panel on the window's right edge, top to bottom, and the Odoo page makes room beside it instead of lying under it: its dialogs and menus stay in the page's part. Drag the panel's edge to resize; the page keeps at least 768px. Remembered per Odoo.
 
 ### Changed
 
@@ -14,7 +18,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - **Views of a tab**: Security, Translations and Apps show their views as a line of names under the tabs, which stays in sight while the view scrolls, its filter bar under it.
 - **Security**: the result comes first, the reasons under it; who the tab is about is one line, its searches under Change.
 - **Perf**: what the profiler is and its three steps show only while nothing is profiled. **View**: the page's own view opens beside the list on the wide panel. **Code**: the Run button says the mode it runs in and turns red when it writes.
-- **Wide panel**: every tab starts at the same left edge; a table of marks is as wide as its columns need, a row's name and its marks within one glance; a search field no longer stretches across the screen.
+- **Full screen**: it is the whole window now, with no gap around it, and its layout is flat: one surface, the sections edge to edge with a line between them, a list and its detail divided by one line, instead of rounded cards on a grey canvas. Every tab starts at the same left edge; a table of marks is as wide as its columns need, a row's name and its marks within one glance; a search field no longer stretches across the screen. The narrow panel keeps its cards.
 - **Tooltips**: one kind, shown at once, for every button and mark.
 
 ### Accessibility

@@ -23,7 +23,7 @@
      3:1 on both backgrounds, in every theme (npm run check:ui measures them). */
   --border: color-mix(in srgb, var(--muted) 80%, var(--surface));
   --focus: var(--accent);
-  --shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .4)); /* raised: the open tab, the chosen option, a block of the wide panel */
+  --shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .4)); /* raised: the open tab, the chosen option */
   --shadow-2: 0 8px 24px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .5)); /* over the content: suggestions, tooltip, a menu */
   --paper: #fff; /* a module's description (Apps) is written for a white page, whatever the theme */
   --stripe: 3px; /* the bar at the start of a selected row (an inset shadow: its side flips right to left) */
@@ -89,6 +89,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .icon-btn { display: grid; place-items: center; border: 0; background: none; border-radius: var(--r); width: 28px; height: 28px; padding: 0; font-size: 0; color: var(--muted); }
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
 .icon-btn.spin::before { animation: spin .8s linear infinite; }
+.icon-btn[aria-pressed=true]:not(#full) { color: var(--accent); background: var(--accent-soft); } /* on: docked to the side (full screen changes its icon instead) */
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
@@ -110,6 +111,9 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
   .context { order: 0; flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
   .context > * { flex: none; }
   .context > .model { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brand-row .icon-btn { width: 26px; height: 26px; } /* five of them now: each gives 2px back to the model's name */
+  .brand-row, .context { gap: 4px; }
+  .context > .model wbr { display: none; } /* one line here: a long name is cut with …, not broken after a dot (a <wbr> breaks even where nothing wraps) */
   .context > .status-text { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tabs { position: relative; }
   .tabs button, .tabs button.active { flex: 0 1 32px; min-width: 24px; padding: 0; font-size: 0; transition: color .15s; }
@@ -149,6 +153,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=expand] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='m21 3-7 7'/><path d='m3 21 7-7'/><path d='M9 21H3v-6'/></svg>"); }
 [data-icon=shrink], #full[aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m14 10 7-7'/><path d='M20 10h-6V4'/><path d='m3 21 7-7'/><path d='M4 14h6v6'/></svg>"); }
 [data-icon=detach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
+[data-icon=dock] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M15 3v18'/></svg>"); }
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
 [data-icon=external], a[target=_blank], .opens-tab { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
@@ -548,48 +553,49 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .master-detail > .pane { display: none; }
 
 /* Wide panel (full screen), like an editor (last in the file: it overrides the rules above): one header line, the tabs in a
-   sidebar on the left, the content on one plane beside it. No card frames there: titles and whitespace separate the
-   blocks, only rows keep a line between them. Short blocks sit side by side (data-key, see block()). */
+   sidebar on the left, the content on one surface beside it (docs/UI.md → Layout, Wide). */
 @media (min-width: 900px) {
   body { display: grid; grid-template: "top top" auto "nav main" minmax(0, 1fr) / 208px minmax(0, 1fr); }
   .top { display: contents; }
   /* the brand heads the sidebar: a column of the sidebar's color, over the header's bottom line */
   .brand-row { grid-area: top; flex-wrap: nowrap; gap: 8px; height: 52px; padding: 0; padding-inline-end: 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
-  .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 12px; }
+  .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 16px; } /* 24px in, as the content under it */
   .tabs { grid-area: nav; flex-direction: column; gap: 2px; margin: 0; padding: 12px 8px; overflow-y: auto; border-radius: 0; background: var(--bg); box-shadow: none; border-inline-end: 1px solid var(--line); }
   .tabs button { flex: none; justify-content: flex-start; gap: 8px; height: 34px; padding: 0 8px; font-size: var(--fs-md); transition: none; }
   .tabs button.active { flex: none; font-size: var(--fs-md); font-weight: 600; box-shadow: inset var(--stripe) 0 var(--accent); } /* a sidebar: the line at its start, as on a selected row */
   .tabs button:hover:not(.active) { background: var(--hover); }
-  main { grid-area: main; background: var(--bg); }
+  main { grid-area: main; background: var(--surface); }
 
-  /* content: a grey canvas, each block a white panel (rounded, hairline border), tables inside with a tinted header row */
-  .tab.active { padding: 24px 24px 32px; }
-  .tab.active:not(#code, #apps, #translations) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; align-content: start; } /* those three fill the height (flex, above) */
-  .tab > * { grid-column: 1 / -1; min-width: 0; }
-  .tab > :is([data-key=action], [data-key=context], [data-key=groups], [data-key=user-risks], [data-key=acl], [data-key=hidden-fields],
-    [data-key=session], [data-key=params]) { grid-column: auto; }
-  .tab > .toolbar { padding-inline: 0; }
+  /* The content: one surface, not cards on a canvas. Bands run edge to edge, their content 24px in, a 1px rule under
+     each: a section (its title line, then its body), a bar (the sub-nav, a filter bar; the action bar has its rule over
+     it), a list and its detail (two panes, one line between them). A band draws no rule over itself: where two meet,
+     one line. No shadow; no radius on a section, a bar, a table or a pane. A table of marks is as wide as its columns
+     need: it sits 24px in, a rule over and under it, no side. */
+  .tab.active { padding: 0 0 32px; }
+  .tab > * { min-width: 0; }
   /* a field is as wide as what is typed in it, not as the screen (docs/UI.md → Tables: within one glance) */
   .toolbar > input[type=search], .toolbar > .searchbar { max-width: 480px; }
   .tab > .section { margin: 12px 2px 12px; }
   .tab > .section:first-child { margin-top: 0; }
 
-  .card { margin: 0 0 16px; border-radius: 12px; box-shadow: var(--shadow-1); }
-  .card > summary { padding: 12px 16px; }
+  .card { margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .card > summary { padding: 12px 24px; }
   .card h3 { font-size: var(--fs-md); }
-  .card-body { padding: 12px 16px; }
-  .pad { padding: 12px 16px; }
-  .pad-top { padding: 12px 16px 0; }
-  .pad-bottom { padding: 0 16px 12px; }
-  .pad-x { padding: 0 16px; }
-  .card .toolbar:has(input[type=search]) { padding: 8px 16px; }
-  .list > li, .findings li { padding: 8px 16px; }
+  .card-body { padding: 16px 24px; }
+  .pad { padding: 12px 24px; }
+  .pad-top { padding: 12px 24px 0; }
+  .pad-bottom { padding: 0 24px 12px; }
+  .pad-x { padding: 0 24px; }
+  /* a filter bar: a band on the surface, sticking where it did */
+  .toolbar:has(input[type=search]), .card .toolbar:has(input[type=search]) { margin: 0; padding: 8px 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .list > li, .findings li { padding: 8px 24px; }
   .list > li:first-child { border-top: 0; }
-  .list-head { padding: 8px 16px; background: color-mix(in srgb, var(--fg) 3%, var(--surface)); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; border-bottom: 1px solid var(--line); }
+  .list-head { padding: 8px 24px; background: color-mix(in srgb, var(--fg) 3%, var(--surface)); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; border-bottom: 1px solid var(--line); }
   .list-head > span + span, .list > li > :not(.row, .detail) { border-inline-start: 0; }
-  .toolbar > .list-head { flex-basis: calc(100% + 32px); margin: 4px -16px -8px; }
-  .tab > .toolbar > .list-head { border-radius: 12px 12px 0 0; }
+  .toolbar > .list-head { flex-basis: calc(100% + 48px); margin: 4px -24px -8px; }
+  /* a list inside a pane or a fold is not a band: its rows keep a cell's padding */
+  :is(.pane, .groups-pane, .detail, .fold-body) :is(.list > li, .findings li) { padding-inline: 12px; }
   /* ↗ and other row actions: quiet until hovered */
   .actions > .btn { border-color: transparent; background: none; }
   .actions > .btn:hover { background: var(--hover); border-color: var(--line); }
@@ -611,17 +617,25 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .console:has(> .code-help[hidden]) > .output { grid-row: 2 / 4; }
   .console:has(> .output:empty) > .code-help { grid-row: 2 / 4; }
   .console:has(> .code-help[hidden]):has(> .output:empty) > .editor { grid-column: 1 / -1; } /* nothing beside it yet */
+  /* the console fills the tab: its bar a band over the editor */
+  #code.active { padding: 0; }
+  #code > .card { border-bottom: 0; }
+  #code .card-body { padding: 8px 24px 24px; }
+  #code .console > .console-screen { margin: 0 -24px 8px; padding: 0 24px 8px; border-bottom: 1px solid var(--line); }
 
-  /* masterDetail() (RPC, Perf): the list on the left (one row over its meta), the selected row's detail on the right, which
-     stays in sight while the list scrolls (under the sticky filter bar) */
+  /* masterDetail() (RPC, View): the list on the left (one row over its meta), the selected row's detail on the right, which
+     stays in sight while the list scrolls (under the sticky filter bar); one line between them, the whole height */
   .master-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
-  .tab > .master-detail { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-1); overflow: clip; } /* RPC: no card around it */
+  .tab > .master-detail { border-bottom: 1px solid var(--line); } /* RPC: a band of the tab, and the request drafted over it */
+  .tab > .master-detail:has(~ .empty:not([hidden])) { display: none; } /* nothing logged yet: the empty state alone, no empty panes */
+  .rpc-draft { margin: 0; padding: 12px 24px 16px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
   .master-detail > .list { align-self: stretch; border-inline-end: 1px solid var(--line); } /* the line runs the whole height, beside a longer pane too */
   .master-detail > .list > li:not([hidden]) { display: block; }
   .master-detail > .list > li > :not(.row, .detail) { padding-inline-start: 0; }
   .master-detail > .list > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
-  .master-detail > .pane { display: block; position: sticky; top: calc(56px + var(--subnav-h, 0px)); max-height: calc(100vh - 130px - var(--subnav-h, 0px)); overflow: auto; padding: 12px 16px; }
+  .master-detail > .pane { display: block; position: sticky; top: calc(46px + var(--subnav-h, 0px)); max-height: calc(100vh - 98px - var(--subnav-h, 0px)); overflow: auto; padding: 16px 24px; } /* under the filter bar (46px) */
+  .card .master-detail > .pane { top: 0; max-height: calc(100vh - 52px); } /* View: no bar over it */
   .pane > .detail { display: block; margin: 0; cursor: auto; }
   .pane > .empty { padding-top: 48px; }
 }
@@ -844,10 +858,10 @@ button[data-tip] { cursor: pointer; }
 
 /* Security › Groups: the list, and the group opened beside it (wide panel) or under its row */
 .groups-pane { display: none; }
-@media (min-width: 900px) {
-  .groups-md { display: grid; grid-template-columns: minmax(340px, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
-  .groups-pane { display: block; position: sticky; top: 8px; max-height: calc(100vh - 120px); overflow: auto; padding: 12px 16px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+@media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
+  .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
+  .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
+  .groups-pane { display: block; position: sticky; top: calc(46px + var(--subnav-h, 0px)); max-height: calc(100vh - 98px - var(--subnav-h, 0px)); overflow: auto; padding: 16px 24px; } /* under the sub-nav and the filter bar (46px) */
 }
 .matrix tr.selected td { background: var(--accent-soft); }
 .matrix tr.selected td:first-child { box-shadow: inset var(--stripe) 0 var(--accent); }
@@ -871,7 +885,7 @@ button[data-tip] { cursor: pointer; }
 #apps .toolbar:has(> .searchbar) { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 6px; margin-block: -6px 6px; }
 .pickbar { display: flex; flex-direction: column; gap: 8px; }
 #apps .pickbar { position: sticky; bottom: 0; z-index: 1; margin-top: 8px; padding: 8px 0 6px; background: var(--bg); border-top: 1px solid var(--line); }
-@media (min-width: 900px) { #apps .groups-pane { top: calc(56px + var(--subnav-h, 0px)); max-height: calc(100vh - 240px - var(--subnav-h, 0px)); } } /* under the sub-nav and the search bar, above the actions */
+@media (min-width: 900px) { #apps .groups-pane { top: calc(49px + var(--subnav-h, 0px)); max-height: calc(100vh - 218px - var(--subnav-h, 0px)); } } /* under the sub-nav and the search bar (49px), above the actions (76px) */
 .pickbar .row { align-items: center; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
@@ -1123,9 +1137,49 @@ table.compare-table { border: 0; border-radius: 0; }
 /* Motion (docs/UI.md): nothing moves for who asked for less; the text beside a spinner already says what is happening. */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Wide panel, after every tab's own margins: one left edge for all of them, a sub-view and Security's bar bring none */
+/* Wide panel, after every tab's own rules: the bands of the views (docs/UI.md → Layout, Wide). The sub-nav a band (the
+   first name 24px in, as the content), then the view, 24px in. A band in the view (a filter bar, a list and its detail, a
+   table of texts, Perf's recorder, Apps' action bar) runs edge to edge again; first in the view or under another band, it
+   sits against it. */
 @media (min-width: 900px) {
-  #security .subview, #translations .subview, #apps .subview, #perf .subview { margin: 0 0 16px; }
-  #security > .sec-bar { margin: 0 0 12px; max-width: 600px; } /* as wide as the table under it: Change within reach of the name */
-  #menus > .card { max-width: 760px; } /* a screen's arrow near its name, not half a window away */
+  #security .subview, #translations .subview, #apps .subview, #perf .subview { margin: 0; }
+  .subview-head { margin: 0; padding-inline: 16px; background: var(--surface); box-shadow: inset 0 -1px var(--line); }
+  .subnav { padding-top: 8px; box-shadow: none; }
+  .subview-body { padding: 16px 24px 24px; }
+  .subview-body .subview-body { padding: 0; }
+  .subview-body :is(.toolbar:has(input[type=search]), .groups-md, .perf-recorder, table.matrix.wide), #apps .pickbar { margin-inline: -24px; }
+  .subview-body > :first-child:is(.toolbar, .perf-recorder), .subview-body > :first-child > .toolbar:first-child { margin-top: -16px; }
+  .subview-body > :is(.toolbar, .perf-recorder) + :is(.toolbar, .groups-md, table.matrix.wide) { margin-top: -12px; }
+  :not(.subview-body, .sys-section) > .toolbar + table.matrix:not(.wide) { margin-top: 12px; } /* its own rule over it: never against the bar's */
+  #apps .toolbar:has(> .searchbar) { margin: -16px -24px 0; padding: 8px 24px; background: var(--surface); border-bottom: 1px solid var(--line); } /* the first thing of its view */
+  #apps .pickbar { margin-top: 0; padding: 8px 24px 12px; background: var(--surface); }
+  #apps .subview-body { padding-bottom: 0; }
+  #apps.active { padding-bottom: 0; }
+  /* bands: a list and its detail (its rule under it, but over the action bar), Perf's recorder, Security's bar */
+  .groups-md { border-bottom: 1px solid var(--line); }
+  .groups-md:has(+ .pickbar) { border-bottom: 0; }
+  .perf-recorder { padding: 16px 24px; }
+  #perf .subview > :not(.subview-head, .subview-body) { padding-inline: 24px; }
+  #security > .sec-bar { margin: 0; padding: 12px 24px; }
+  #security > .sec-bar > * { max-width: 600px; } /* as wide as the table under it: Change within reach of the name */
+  .group-head { padding-bottom: 0; border-bottom: 0; } /* a pane's head: the rule of its first fold is under it, one line */
+  /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */
+  table.matrix { border-width: 1px 0; border-radius: 0; }
+  .matrix thead th, .mx-section th { background: color-mix(in srgb, var(--fg) 3%, var(--surface)); } /* the canvas's grey is gone: a tint of the surface, lighter in the dark */
+  .subview-body table.matrix.wide, .groups-list table.matrix { border-top: 0; }
+  .groups-list table.matrix { border-bottom: 0; }
+  .subview-body table.matrix.wide { width: calc(100% + 48px); }
+  :is(.groups-list, .subview-body table.matrix.wide) :is(th, td):first-child { padding-inline-start: 24px; }
+  .subview-body table.matrix.wide :is(th, td):last-child { padding-inline-end: 24px; }
+  /* Security's findings: a list of the view, a rule over and under it */
+  #security .findings { border-width: 1px 0; border-radius: 0; background: none; }
+  /* a section's chevron at the end of its title line, 24px in as the content. View's views indented from 24px: its code
+     sets 10px, and 14px a level; 12px and the 2px of a view's lines (.view-does has its own) make the first level 24px */
+  .card > summary.part-head { padding-inline-end: 48px; }
+  .card > summary.part-head::after { inset-inline-end: 24px; }
+  #view li.view-row > * { margin-inline-start: 12px; }
+  #view li.view-row > :not(.view-does) { padding-inline-start: 2px; }
+  /* Menus: as wide as its two columns need, a screen's arrow near its name, not half a window away */
+  #menus > .card { max-width: 760px; margin: 24px 24px 0; border-top: 1px solid var(--line); }
+  #menus :is(.list > li, .list-head) { padding-inline: 12px; }
 }

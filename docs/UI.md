@@ -18,6 +18,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Still two, on purpose for now: a list and its pane (`masterDetail()`, rows of a `<ul>`) and a table and its pane (`tablePane()`, rows of a `<table>`): one layout, two kinds of rows. A list's row carries `aria-expanded` itself; a button of its own in each row is the stricter form | ⏳ |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
+| The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
 | Still to do in the tabs: a toolbar's actions past five under "⋯", a row's detail replacing the list on the narrow panel, Record and RPC on real columns | ⏳ |
 | Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
@@ -42,7 +43,7 @@ Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no 
 
 | Token | Role | Must |
 |---|---|---|
-| `--bg` · `--surface` | the canvas · cards, fields, the raised option | |
+| `--bg` · `--surface` | the canvas (the wide panel's sidebar) · cards, fields, the raised option, the wide panel's content | |
 | `--fg` · `--muted` | text · secondary text (still text) | 4.5:1 on `--bg` and `--surface` |
 | `--line` | separators, card edges: decoration | no minimum |
 | `--border` | the edge of a field: input, select, textarea, editor | 3:1 on `--bg` and `--surface` |
@@ -96,7 +97,7 @@ Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vecto
 
 ### Shape, motion, layers
 
-- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (a card, the frame), 999px (a pill).
+- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the narrow panel's cards, the floating frame, the dialog), 999px (a pill). On the wide panel no section, bar, table or pane is rounded ([The wide panel](#the-wide-panel)).
 - One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner and the flash stop; the text beside them already says what is happening.
 - Three layers: 1–2 a sticky bar (and what sticks inside it), 20 what opens over the content (suggestions, tooltip), 100 the dialog.
 
@@ -116,11 +117,28 @@ Sources: WCAG 1.4.10.
 
 - **Narrow:** two rows above the content, the header line and the tab strip. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
 - **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, tinted background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
-- **Wide:** the tabs are a sidebar, icon and name; the header is one line; the content sits beside.
+- **Wide:** the tabs are a sidebar, icon and name, under the brand: one column of `--bg`, a rule at its end. The header is one line, a rule under it, the context 24px in as the content. The content sits beside, on one surface ([The wide panel](#the-wide-panel)).
 - **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
 - Two levels of navigation in the whole panel: the tabs, then a tab's sub-nav. Anything deeper is a disclosure or a list and its detail.
 
 Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA APG tabs · VS Code sidebars.
+
+### The wide panel
+
+One surface, as in an editor: no cards on a canvas. Rules and spacing separate the parts.
+
+- A band runs edge to edge, its content 24px in, a 1px `--line` under it. A band draws no rule over itself: where two bands meet, one line.
+- A section (`part()`, `block()`) is a band: its title line (`--fs-md`, 600; its number, its tools, the chevron at its end), a rule, its body. No radius, no shadow, no gap between two sections.
+- The sub-nav, a filter bar, Security's user bar and Perf's recorder are bands, their rule under them; the action bar (Apps) has its rule over it. A bar that sticks has the surface's colour.
+- A list, a table of texts, a list and its detail run the width of the tab, their first column 24px in. A table's head row is tinted (`--fg` 3% on `--surface`), as its section rows; its rows are separated by `--line`.
+- A list and its detail are two panes and one line between them, the whole height. The detail sticks under the bars while the list scrolls.
+- A table of marks and the Menus list are as wide as their columns need ([Tables](#tables)): 24px in, a rule over and under them, no side.
+- What a view holds besides its bands (a title, a table of marks, a legend, a form) sits 24px in, 16px under the band over it.
+- A radius is for a control (button, field, chip, tag), a box of code or of a document (`.code`, `.editor`, `.json`, the console's guide and result, a module's description and diagram), an alert, and what opens over the content (suggestions, the tooltip, the dialog). No section, bar, table or pane is rounded or raised.
+
+The narrow panel keeps its cards: 8px from the panel's edges, a hairline border, 12px corners.
+
+Sources: VS Code views · Primer data table · Carbon data table.
 
 ### A tab's skeleton
 

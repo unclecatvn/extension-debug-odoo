@@ -198,6 +198,16 @@ try {
   await includes('#code', 'No completed runs yet.');
   console.log('PASS Code: snapshots, inspect/restore without rerun, save snippet, clear');
 
+  // Docked to the side: the page makes room (its root's right margin is the frame's width) and gives it back when undocked.
+  const dockState = async () => ({ pressed: await panel.$eval('#dock', (n) => n.getAttribute('aria-pressed')), margin: await page.evaluate(() => document.documentElement.style.marginRight), width: (await (await panel.frameElement()).boundingBox()).width });
+  for (let i = 0; i < 20 && (await dockState()).pressed !== 'true'; i++) { await click('#dock'); await new Promise((r) => setTimeout(r, 300)); } // the first clicks may come before the panel knows its tab
+  const docked = await dockState();
+  assert.equal(docked.pressed, 'true');
+  assert.equal(docked.margin, `${docked.width}px`);
+  await click('#dock');
+  await panel.waitForFunction(() => document.querySelector('#dock').getAttribute('aria-pressed') === 'false');
+  assert.deepEqual({ ...(await dockState()), width: 0 }, { pressed: 'false', margin: '', width: 0 });
+  console.log('PASS dock to the side: page margin = frame width, gone on undock');
   // Narrow mode still drills into the same grouped request UI.
   await click('#full');
   await click('[data-tab="perf"]');

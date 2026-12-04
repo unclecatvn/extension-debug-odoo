@@ -225,14 +225,25 @@ addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is cle
   if (e.key === 'Escape' && isFull() && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
 
+// ---------- docked to the side: the frame is the launcher's here too; the page makes room beside it ----------
+const dockBtn = $('#dock');
+const setDock = (on?: boolean) => {
+  if (tabId == null) return;
+  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-dock', on }).then((now) => {
+    dockBtn.setAttribute('aria-pressed', String(!!now));
+    if (now && on) fullBtn.setAttribute('aria-pressed', 'false'); // docking leaves full screen
+  }, () => {});
+};
+dockBtn.addEventListener('click', () => setDock(dockBtn.getAttribute('aria-pressed') !== 'true'));
+
 // ---------- its own window: open it (from the page), back into the page (from the window) ----------
 const detachBtn = $('#detach');
 const attachBtn = $('#attach');
 // removed, not hidden: .icon-btn's display would win over [hidden]
-if (ownWindowOf != null) { detachBtn.remove(); $('#full').remove(); $('#minimize').remove(); } else attachBtn.remove();
+if (ownWindowOf != null) { detachBtn.remove(); dockBtn.remove(); $('#full').remove(); $('#minimize').remove(); } else attachBtn.remove();
 detachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {}); });
 attachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-attach', tabId } satisfies ExtMessage).catch(() => {}); });
 if (ownWindowOf != null) chrome.tabs.onRemoved.addListener((id) => { if (id === ownWindowOf) window.close(); }); // nothing left to inspect
 
-if (ownWindowOf == null) setFull(); // no argument: just read the state (full screen survives a reload)
+if (ownWindowOf == null) { setFull(); setDock(); } // no argument: just read the state (full screen survives a reload, docked is kept per Odoo)
 void refresh();

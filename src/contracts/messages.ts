@@ -25,6 +25,7 @@ export type ExtMessage =
   | { type: 'odoo-pick'; name: string } // rpc-relay → panel: field picked on the page ('' = cancelled)
   | { type: 'odoo-toggle'; open?: boolean } // popup / shortcut / panel → launcher: show or hide the panel (no `open`: toggle)
   | { type: 'odoo-full'; on?: boolean } // panel → launcher: full screen on / off (no `on`: ask); answer: the state (boolean)
+  | { type: 'odoo-dock'; on?: boolean } // panel → launcher: docked to the side on / off (no `on`: ask); answer: the state (boolean)
   // The panel in its own window (entrypoints/background/detached-panel.ts keeps which tab's panel is in which window):
   | { type: 'odoo-detach'; tabId: number } // panel in the page → background: open it in its own window
   | { type: 'odoo-attach'; tabId: number } // panel in its window → background: back into the page of tabId
@@ -35,7 +36,7 @@ export type ExtMessage =
 export type ExtMessageType = ExtMessage['type'];
 
 const TYPES: ReadonlySet<string> = new Set<ExtMessageType>([
-  'odoo-rpc', 'odoo-pick', 'odoo-toggle', 'odoo-full', 'odoo-detach', 'odoo-attach', 'odoo-detached', 'odoo-focus-panel', 'odoo-detached-state',
+  'odoo-rpc', 'odoo-pick', 'odoo-toggle', 'odoo-full', 'odoo-dock', 'odoo-detach', 'odoo-attach', 'odoo-detached', 'odoo-focus-panel', 'odoo-detached-state',
 ]);
 
 /** Messages come from other extensions' pages too (and older copies of ours): checked before use. */

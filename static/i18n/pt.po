@@ -33,65 +33,73 @@ msgid "Back into the Odoo Page"
 msgstr "Voltar para a página do Odoo"
 
 #: src/entrypoints/panel/index.html:23
+msgid "Dock to the Side (the page makes room beside the panel)"
+msgstr "Encaixar na lateral (a página abre espaço ao lado do painel)"
+
+#: src/entrypoints/panel/index.html:23
+msgid "Dock to the Side"
+msgstr "Encaixar na lateral"
+
+#: src/entrypoints/panel/index.html:24
 msgid "Full Screen (Esc to exit)"
 msgstr "Tela cheia (Esc para sair)"
 
-#: src/entrypoints/panel/index.html:23
+#: src/entrypoints/panel/index.html:24
 msgid "Full Screen"
 msgstr "Tela cheia"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
 msgid "Minimize (the Odoo Debug button reopens it)"
 msgstr "Minimizar (o botão Odoo Debug o reabre)"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
 msgid "Minimize"
 msgstr "Minimizar"
 
-#: src/entrypoints/panel/index.html:28
+#: src/entrypoints/panel/index.html:29
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
 #: src/features/translations/translations.tab.ts:36
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "Registro"
 
-#: src/entrypoints/panel/index.html:29
+#: src/entrypoints/panel/index.html:30
 #: src/features/translations/translations.find.ts:70
 #: src/features/translations/translations.tab.ts:37
-#: src/features/view/view.overview.ts:34
-#: src/features/view/view.overview.ts:37
+#: src/features/view/view.overview.ts:28
+#: src/features/view/view.overview.ts:31
 msgid "View"
 msgstr "Visualização"
 
-#: src/entrypoints/panel/index.html:30
+#: src/entrypoints/panel/index.html:31
 msgid "RPC"
 msgstr "RPC"
 
-#: src/entrypoints/panel/index.html:31
+#: src/entrypoints/panel/index.html:32
 msgid "Security"
 msgstr "Segurança"
 
-#: src/entrypoints/panel/index.html:32
+#: src/entrypoints/panel/index.html:33
 msgid "Translations"
 msgstr "Traduções"
 
-#: src/entrypoints/panel/index.html:33
+#: src/entrypoints/panel/index.html:34
 #: src/features/apps/apps.ui.ts:59
 msgid "Apps"
 msgstr "Aplicativos"
 
-#: src/entrypoints/panel/index.html:34
+#: src/entrypoints/panel/index.html:35
 #: src/features/apps/apps.module.ts:46
 #: src/features/menus/menus.logic.ts:13
 msgid "Menus"
 msgstr "Menus"
 
-#: src/entrypoints/panel/index.html:35
+#: src/entrypoints/panel/index.html:36
 msgid "Perf"
 msgstr "Perf"
 
-#: src/entrypoints/panel/index.html:36
+#: src/entrypoints/panel/index.html:37
 #: src/features/code/code.tab.ts:65
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
@@ -343,8 +351,8 @@ msgstr "Modelos"
 
 #: src/features/apps/apps.module.ts:45
 #: src/features/menus/menus.logic.ts:9
-#: src/features/record/record.tab.ts:38
-#: src/features/view/view.overview.ts:73
+#: src/features/record/record.tab.ts:39
+#: src/features/view/view.overview.ts:67
 msgid "Fields"
 msgstr "Campos"
 
@@ -384,7 +392,7 @@ msgstr "Ações programadas"
 
 #: src/features/apps/apps.module.ts:48
 #: src/features/security/security.tab.ts:64
-#: src/features/view/view.tpl.html:65
+#: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "Grupos"
 
@@ -830,7 +838,7 @@ msgid "Demo data loaded"
 msgstr "Dados de demonstração carregados"
 
 #: src/features/apps/apps.module.ts:273
-#: src/features/code/code.result.ts:161
+#: src/features/code/code.result.ts:162
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:140
@@ -1116,8 +1124,8 @@ msgid "Module description"
 msgstr "Descrição do módulo"
 
 #: src/features/apps/apps.ui.ts:41
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:233
+#: src/features/code/code.result.ts:271
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1183,7 +1191,7 @@ msgstr "A ação de servidor não retornou nada: ela foi executada como código?
 
 #: src/features/code/code.history.ts:17
 #: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:92
+#: src/features/view/view.tpl.html:86
 msgid "Read-only"
 msgstr "Somente leitura"
 
@@ -1205,8 +1213,8 @@ msgstr "Nenhuma execução concluída ainda."
 
 #: src/features/code/code.history.ts:39
 #: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:237
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:271
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1292,177 +1300,177 @@ msgstr "A tela mudou durante a execução, por isso não foi atualizada."
 msgid "No view to refresh on this page"
 msgstr "Nenhuma visualização para atualizar nesta página"
 
-#: src/features/code/code.result.ts:41
+#: src/features/code/code.result.ts:42
 msgid "true"
 msgstr "verdadeiro"
 
-#: src/features/code/code.result.ts:41
+#: src/features/code/code.result.ts:42
 msgid "false"
 msgstr "falso"
 
-#: src/features/code/code.result.ts:48
-#: src/features/code/code.result.ts:80
-#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:49
+#: src/features/code/code.result.ts:81
+#: src/features/code/code.result.ts:159
 msgid "%s records"
 msgstr "%s registros"
 
-#: src/features/code/code.result.ts:62
+#: src/features/code/code.result.ts:63
 msgid "binary · %s"
 msgstr "binário · %s"
 
-#: src/features/code/code.result.ts:78
+#: src/features/code/code.result.ts:79
 msgid "Not created: in a dry run, create() returns a fake id"
 msgstr "Não criado: em uma simulação, create() retorna um id fictício"
 
-#: src/features/code/code.result.ts:138
+#: src/features/code/code.result.ts:139
 msgid "Download CSV"
 msgstr "Baixar CSV"
 
-#: src/features/code/code.result.ts:140
-#: src/features/view/view.tpl.html:42
+#: src/features/code/code.result.ts:141
+#: src/features/view/view.tpl.html:36
 msgid "Copy"
 msgstr "Copiar"
 
-#: src/features/code/code.result.ts:140
+#: src/features/code/code.result.ts:141
 msgid "Copy CSV"
 msgstr "Copiar CSV"
 
-#: src/features/code/code.result.ts:140
+#: src/features/code/code.result.ts:141
 msgid "Copy Markdown"
 msgstr "Copiar Markdown"
 
-#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:142
 msgid "Copy JSON"
 msgstr "Copiar JSON"
 
-#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:159
 msgid "recordset"
 msgstr "recordset"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "rows of %s"
 msgstr "linhas de %s"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "table"
 msgstr "tabela"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "%s rows (first %s shown)"
 msgstr "%s linhas (primeiras %s exibidas)"
 
-#: src/features/code/code.result.ts:165
+#: src/features/code/code.result.ts:166
 msgid "%s rows"
 msgstr "%s linhas"
 
-#: src/features/code/code.result.ts:172
+#: src/features/code/code.result.ts:173
 msgid "list"
 msgstr "lista"
 
-#: src/features/code/code.result.ts:172
+#: src/features/code/code.result.ts:173
 #: src/ui/json-view.ts:57
 msgid "%s items"
 msgstr "%s itens"
 
-#: src/features/code/code.result.ts:181
+#: src/features/code/code.result.ts:182
 msgid "dict"
 msgstr "dict"
 
-#: src/features/code/code.result.ts:181
+#: src/features/code/code.result.ts:182
 #: src/ui/json-view.ts:57
 msgid "%s keys"
 msgstr "%s chaves"
 
-#: src/features/code/code.result.ts:192
+#: src/features/code/code.result.ts:190
 msgid "%s bytes"
 msgstr "%s bytes"
 
-#: src/features/code/code.result.ts:196
+#: src/features/code/code.result.ts:194
 msgid "JSON"
 msgstr "JSON"
 
-#: src/features/code/code.result.ts:206
+#: src/features/code/code.result.ts:204
 msgid "nothing"
 msgstr "nada"
 
-#: src/features/code/code.result.ts:213
+#: src/features/code/code.result.ts:211
 msgid "text · %s characters"
 msgstr "texto · %s caracteres"
 
-#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:233
 msgid "ok"
 msgstr "ok"
 
-#: src/features/code/code.result.ts:236
-#: src/features/view/view.overview.ts:64
+#: src/features/code/code.result.ts:234
+#: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "somente leitura"
 
-#: src/features/code/code.result.ts:236
+#: src/features/code/code.result.ts:234
 msgid "dry run"
 msgstr "simulação"
 
-#: src/features/code/code.result.ts:236
+#: src/features/code/code.result.ts:234
 msgid "writes committed"
 msgstr "gravações efetivadas"
 
-#: src/features/code/code.result.ts:238
+#: src/features/code/code.result.ts:236
 msgid "%s calls"
 msgstr "%s chamadas"
 
-#: src/features/code/code.result.ts:239
+#: src/features/code/code.result.ts:237
 msgid "%s writes not sent"
 msgstr "%s gravações não enviadas"
 
-#: src/features/code/code.result.ts:240
+#: src/features/code/code.result.ts:238
 msgid "%s write calls"
 msgstr "%s chamadas de gravação"
 
-#: src/features/code/code.result.ts:241
+#: src/features/code/code.result.ts:239
 msgid "page refreshed"
 msgstr "página atualizada"
 
-#: src/features/code/code.result.ts:241
+#: src/features/code/code.result.ts:239
 msgid "page not refreshed"
 msgstr "página não atualizada"
 
-#: src/features/code/code.result.ts:245
+#: src/features/code/code.result.ts:243
 msgid "Dry run: the code really ran, then all its changes were rolled back."
 msgstr "Simulação: o código foi realmente executado e depois todas as alterações foram revertidas."
 
-#: src/features/code/code.result.ts:246
+#: src/features/code/code.result.ts:244
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "Simulação: as gravações abaixo não foram enviadas; as leituras seguintes mostram os valores antigos."
 
-#: src/features/code/code.result.ts:255
+#: src/features/code/code.result.ts:253
 msgid "No return value: end with return … to see one."
 msgstr "Sem valor de retorno: termine com return … para ver um."
 
-#: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:262
 msgid "Line %s"
 msgstr "Linha %s"
 
-#: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:262
 msgid "Go to Line"
 msgstr "Ir para a linha"
 
-#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:263
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "Bloqueado pela Content-Security-Policy desta página: verifique o script-src no proxy à frente do Odoo."
 
-#: src/features/code/code.result.ts:266
+#: src/features/code/code.result.ts:264
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "Nada foi salvo: o erro reverteu todas as alterações."
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:270
 msgid "not sent"
 msgstr "não enviado"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:270
 msgid "write"
 msgstr "gravação"
 
-#: src/features/code/code.result.ts:276
+#: src/features/code/code.result.ts:274
 msgid "Calls (%s)"
 msgstr "Chamadas (%s)"
 
@@ -1737,23 +1745,23 @@ msgstr "O Python é executado como ação de servidor: requer direitos de Defini
 msgid "Suggestions"
 msgstr "Sugestões"
 
-#: src/features/code/code.tpl.html:97
+#: src/features/code/code.tpl.html:91
 msgid "Last 20 completed runs for this database and user; lost when the panel closes."
 msgstr "Últimas 20 execuções concluídas desta base de dados e deste usuário; perdidas ao fechar o painel."
 
-#: src/features/code/code.tpl.html:97
+#: src/features/code/code.tpl.html:91
 msgid "Clear history"
 msgstr "Limpar histórico"
 
-#: src/features/code/code.tpl.html:109
+#: src/features/code/code.tpl.html:103
 msgid "Executed code"
 msgstr "Código executado"
 
-#: src/features/code/code.tpl.html:111
+#: src/features/code/code.tpl.html:105
 msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
 msgstr "Restaurar só preenche o editor, com gravações desativadas. Nada é executado até você clicar em Executar."
 
-#: src/features/code/code.tpl.html:112
+#: src/features/code/code.tpl.html:106
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "Valores como foram salvos; rótulos de campos e nomes de registros não são lidos novamente."
 
@@ -1803,8 +1811,8 @@ msgstr "Menu · modelo"
 
 #: src/features/menus/menus.tab.ts:51
 #: src/features/translations/translations.find.ts:67
-#: src/features/view/view.overview.ts:58
-#: src/features/view/view.overview.ts:59
+#: src/features/view/view.overview.ts:52
+#: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "Ação"
 
@@ -2406,7 +2414,7 @@ msgid "Record #%s: %s"
 msgstr "Registro #%s: %s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:135
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "Um campo calculado falhou: só os valores armazenados são exibidos."
 
@@ -2427,13 +2435,13 @@ msgid "(unset)"
 msgstr "(vazio)"
 
 #: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:111
+#: src/features/record/record.tab.ts:112
 #: src/features/view/view.field.ts:202
 msgid "%s fields"
 msgstr "%s campos"
 
 #: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:111
+#: src/features/record/record.tab.ts:112
 #: src/features/view/view.field.ts:202
 msgid "%s/%s fields"
 msgstr "%s/%s campos"
@@ -2454,52 +2462,52 @@ msgstr "Não retornado"
 msgid "change → recomputes %s"
 msgstr "alteração → recalcula %s"
 
-#: src/features/record/record.tab.ts:36
+#: src/features/record/record.tab.ts:37
 #: src/features/view/view.tab.ts:33
 msgid "No model on this screen."
 msgstr "Nenhum modelo nesta tela."
 
-#: src/features/record/record.tab.ts:37
+#: src/features/record/record.tab.ts:38
 msgid "Identity & metadata"
 msgstr "Identidade e metadados"
 
-#: src/features/record/record.tab.ts:39
+#: src/features/record/record.tab.ts:40
 msgid "Compare saved records"
 msgstr "Comparar registros salvos"
 
-#: src/features/record/record.tab.ts:56
+#: src/features/record/record.tab.ts:57
 msgid "(none / several records)"
 msgstr "(nenhum / vários registros)"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:59
 msgid "created by"
 msgstr "criado por"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:59
 msgid "last updated by"
 msgstr "última atualização por"
 
-#: src/features/record/record.tab.ts:96
+#: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "Clique para copiar o valor"
 
-#: src/features/record/record.tab.ts:112
+#: src/features/record/record.tab.ts:113
 msgid "Filter name / label / value / type / module"
 msgstr "Filtrar nome / rótulo / valor / tipo / módulo"
 
-#: src/features/record/record.tab.ts:123
+#: src/features/record/record.tab.ts:124
 msgid "Field · type · value"
 msgstr "Campo · tipo · valor"
 
-#: src/features/record/record.tab.ts:123
+#: src/features/record/record.tab.ts:124
 msgid "Label · storage · compute · module"
 msgstr "Rótulo · armazenamento · cálculo · módulo"
 
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Módulos e índices requerem Direitos de acesso (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "Módulos e índices indisponíveis: %s"
 
@@ -2516,7 +2524,7 @@ msgid "Relational"
 msgstr "Relacional"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:93
+#: src/features/view/view.tpl.html:87
 msgid "Required"
 msgstr "Obrigatório"
 
@@ -2667,8 +2675,8 @@ msgstr "Chamadas que o Odoo responde do cache (visualizações, ações…) não
 
 #: src/features/rpc/rpc.tpl.html:35
 #: src/features/rpc/rpc.tpl.html:35
-#: src/features/security/security.tpl.html:49
-#: src/features/security/security.tpl.html:49
+#: src/features/security/security.tpl.html:43
+#: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "Fechar"
 
@@ -2700,104 +2708,104 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "Copiar como cURL"
 
-#: src/features/security/security.bar.ts:29
+#: src/features/security/security.bar.ts:26
 #: src/features/security/security.system.ts:46
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "Usuário"
 
-#: src/features/security/security.bar.ts:37
+#: src/features/security/security.bar.ts:34
 msgid "Search a user by name or login…"
 msgstr "Buscar um usuário por nome ou login…"
 
-#: src/features/security/security.bar.ts:38
+#: src/features/security/security.bar.ts:35
 #: src/features/security/security.system.ts:62
 #: src/features/security/security.system.ts:73
 msgid "Companies"
 msgstr "Empresas"
 
-#: src/features/security/security.bar.ts:42
-#: src/features/security/security.bar.ts:89
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.bar.ts:86
 msgid "me"
 msgstr "eu"
 
-#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:72
 msgid "%s groups"
 msgstr "%s grupos"
 
-#: src/features/security/security.bar.ts:43
+#: src/features/security/security.bar.ts:40
 msgid "My User"
 msgstr "Meu usuário"
 
-#: src/features/security/security.bar.ts:50
+#: src/features/security/security.bar.ts:47
 msgid "Compare with"
 msgstr "Comparar com"
 
-#: src/features/security/security.bar.ts:54
+#: src/features/security/security.bar.ts:51
 msgid "Stop comparing"
 msgstr "Parar de comparar"
 
-#: src/features/security/security.bar.ts:60
+#: src/features/security/security.bar.ts:57
 msgid "Another user, to compare…"
 msgstr "Outro usuário, para comparar…"
 
-#: src/features/security/security.bar.ts:68
+#: src/features/security/security.bar.ts:65
 msgid "Include archived users in both searches"
 msgstr "Incluir usuários arquivados nas duas buscas"
 
-#: src/features/security/security.bar.ts:86
+#: src/features/security/security.bar.ts:83
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s grupos"
 
-#: src/features/security/security.bar.ts:90
+#: src/features/security/security.bar.ts:87
 msgid "superuser"
 msgstr "superusuário"
 
-#: src/features/security/security.bar.ts:91
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:88
+#: src/features/security/security.ui.ts:113
 msgid "public"
 msgstr "público"
 
-#: src/features/security/security.bar.ts:91
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:88
+#: src/features/security/security.ui.ts:113
 msgid "portal"
 msgstr "portal"
 
-#: src/features/security/security.bar.ts:92
-#: src/features/security/security.ui.ts:116
+#: src/features/security/security.bar.ts:89
+#: src/features/security/security.ui.ts:113
 msgid "archived"
 msgstr "arquivado"
 
-#: src/features/security/security.bar.ts:106
+#: src/features/security/security.bar.ts:103
 msgid "The current company (the first one on)"
 msgstr "A empresa atual (a primeira ativada)"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:113
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Testando %s em todas as visualizações: simulado, nada é gravado."
 
-#: src/features/security/security.bar.ts:118
+#: src/features/security/security.bar.ts:115
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "Adicionar %s a %s?"
 
-#: src/features/security/security.bar.ts:118
+#: src/features/security/security.bar.ts:115
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "Adicionar a %s"
 
-#: src/features/security/security.bar.ts:132
+#: src/features/security/security.bar.ts:129
 msgid "Applied…"
 msgstr "Aplicado…"
 
-#: src/features/security/security.bar.ts:137
+#: src/features/security/security.bar.ts:134
 msgid "Applied on %s: %s"
 msgstr "Aplicado em %s: %s"
 
-#: src/features/security/security.bar.ts:138
+#: src/features/security/security.bar.ts:135
 msgid "Applied: access to this record didn't change."
 msgstr "Aplicado: o acesso a este registro não mudou."
 
@@ -3775,43 +3783,43 @@ msgstr "Verificar de novo"
 msgid "By model"
 msgstr "Por modelo"
 
-#: src/features/security/security.tpl.html:33
+#: src/features/security/security.tpl.html:27
 msgid "Archived too"
 msgstr "Arquivados também"
 
-#: src/features/security/security.tpl.html:44
+#: src/features/security/security.tpl.html:38
 msgid "Apply"
 msgstr "Aplicar"
 
-#: src/features/security/security.tpl.html:45
+#: src/features/security/security.tpl.html:39
 msgid "Discard"
 msgstr "Descartar"
 
-#: src/features/security/security.tpl.html:67
+#: src/features/security/security.tpl.html:61
 msgid "Diagnose an access error message"
 msgstr "Diagnosticar uma mensagem de erro de acesso"
 
-#: src/features/security/security.tpl.html:69
+#: src/features/security/security.tpl.html:63
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "Cole a mensagem da caixa de erro (o modo de desenvolvedor adiciona registros e regras)"
 
-#: src/features/security/security.tpl.html:69
+#: src/features/security/security.tpl.html:63
 msgid "Access error message"
 msgstr "Mensagem de erro de acesso"
 
-#: src/features/security/security.tpl.html:70
+#: src/features/security/security.tpl.html:64
 msgid "Diagnose"
 msgstr "Diagnosticar"
 
-#: src/features/security/security.tpl.html:77
+#: src/features/security/security.tpl.html:71
 msgid "As written"
 msgstr "Como escrito"
 
-#: src/features/security/security.tpl.html:78
+#: src/features/security/security.tpl.html:72
 msgid "For the user"
 msgstr "Para o usuário"
 
-#: src/features/security/security.tpl.html:96
+#: src/features/security/security.tpl.html:90
 msgid "No issue found."
 msgstr "Nenhum problema encontrado."
 
@@ -3863,7 +3871,7 @@ msgstr "Em teste: simulado, nada gravado"
 msgid "cannot evaluate: %s"
 msgstr "não é possível avaliar: %s"
 
-#: src/features/security/security.ui.ts:144
+#: src/features/security/security.ui.ts:141
 msgid "Log in as %s in an incognito window"
 msgstr "Entrar como %s em uma janela anônima"
 
@@ -3877,7 +3885,7 @@ msgstr "Clique em um texto na página… (Esc para cancelar)"
 
 #: src/features/translations/translations.find.ts:38
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "Escolher na página"
 
@@ -3898,7 +3906,7 @@ msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Te
 msgstr "Campo %s: o .po do módulo dele (model:ir.model.fields…), ou Definições › Técnico › Campos"
 
 #: src/features/translations/translations.find.ts:63
-#: src/features/view/view.overview.ts:57
+#: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "Menu"
 
@@ -4493,111 +4501,111 @@ msgstr "Nenhuma visualização de formulário aberta."
 msgid "Overview"
 msgstr "Visão geral"
 
-#: src/features/view/view.overview.ts:36
+#: src/features/view/view.overview.ts:30
 msgid "File"
 msgstr "Arquivo"
 
-#: src/features/view/view.overview.ts:37
+#: src/features/view/view.overview.ts:31
 msgid "none: a client action (%s)"
 msgstr "nenhuma: uma ação do cliente (%s)"
 
-#: src/features/view/view.overview.ts:44
+#: src/features/view/view.overview.ts:38
 msgid "(no module)"
 msgstr "(sem módulo)"
 
-#: src/features/view/view.overview.ts:46
-#: src/features/view/view.overview.ts:51
+#: src/features/view/view.overview.ts:40
+#: src/features/view/view.overview.ts:45
 msgid "Built from"
 msgstr "Montada a partir de"
 
-#: src/features/view/view.overview.ts:47
+#: src/features/view/view.overview.ts:41
 msgid "%s base + %s extensions · %s modules"
 msgstr "%s base + %s extensões · %s módulos"
 
-#: src/features/view/view.overview.ts:48
+#: src/features/view/view.overview.ts:42
 msgid "%s inactive"
 msgstr "%s inativas"
 
-#: src/features/view/view.overview.ts:51
+#: src/features/view/view.overview.ts:45
 msgid "unknown: the inheritance needs Settings rights (base.group_system)"
 msgstr "desconhecido: a herança requer direitos de Definições (base.group_system)"
 
-#: src/features/view/view.overview.ts:59
+#: src/features/view/view.overview.ts:53
 msgid "none: opened directly by its URL"
 msgstr "nenhuma: aberta diretamente pela URL"
 
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "new"
 msgstr "novo"
 
-#: src/features/view/view.overview.ts:64
+#: src/features/view/view.overview.ts:58
 msgid "editing"
 msgstr "editando"
 
-#: src/features/view/view.overview.ts:73
+#: src/features/view/view.overview.ts:67
 msgid "%s on the form"
 msgstr "%s no formulário"
 
-#: src/features/view/view.overview.ts:74
+#: src/features/view/view.overview.ts:68
 msgid "%s hidden"
 msgstr "%s ocultos"
 
-#: src/features/view/view.overview.ts:74
+#: src/features/view/view.overview.ts:68
 msgid "%s not shown"
 msgstr "%s não exibidos"
 
-#: src/features/view/view.overview.ts:75
+#: src/features/view/view.overview.ts:69
 msgid "%s read-only"
 msgstr "%s somente leitura"
 
-#: src/features/view/view.overview.ts:75
+#: src/features/view/view.overview.ts:69
 msgid "%s required"
 msgstr "%s obrigatórios"
 
-#: src/features/view/view.overview.ts:76
+#: src/features/view/view.overview.ts:70
 msgid "%s expression errors"
 msgstr "%s erros de expressão"
 
-#: src/features/view/view.overview.ts:84
+#: src/features/view/view.overview.ts:78
 msgid "Views of the action"
 msgstr "Visualizações da ação"
 
-#: src/features/view/view.overview.ts:85
+#: src/features/view/view.overview.ts:79
 msgid "search: %s"
 msgstr "pesquisa: %s"
 
-#: src/features/view/view.tpl.html:25
-#: src/features/view/view.tpl.html:32
-#: src/features/view/view.tpl.html:83
+#: src/features/view/view.tpl.html:19
+#: src/features/view/view.tpl.html:26
+#: src/features/view/view.tpl.html:77
 msgid "Show this line in the own arch"
 msgstr "Mostrar esta linha na arch própria"
 
-#: src/features/view/view.tpl.html:48
-#: src/features/view/view.tpl.html:48
+#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:42
 msgid "Field to inspect, e.g. partner_id"
 msgstr "Campo a inspecionar, ex.: partner_id"
 
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:44
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Clique em um campo na página do Odoo (Esc para cancelar)"
 
-#: src/features/view/view.tpl.html:61
+#: src/features/view/view.tpl.html:55
 msgid "Now"
 msgstr "Agora"
 
-#: src/features/view/view.tpl.html:63
+#: src/features/view/view.tpl.html:57
 msgid "Its story through the views"
 msgstr "Sua trajetória pelas visualizações"
 
-#: src/features/view/view.tpl.html:90
+#: src/features/view/view.tpl.html:84
 msgid "Hidden"
 msgstr "Oculto"
 
-#: src/features/view/view.tpl.html:91
+#: src/features/view/view.tpl.html:85
 msgid "Not shown"
 msgstr "Não exibido"
 
-#: src/features/view/view.tpl.html:94
+#: src/features/view/view.tpl.html:88
 msgid "Expression error"
 msgstr "Erro de expressão"
 
@@ -4621,11 +4629,11 @@ msgstr "Clique para copiar"
 msgid "Loading…"
 msgstr "Carregando…"
 
-#: src/ui/components.tpl.html:178
+#: src/ui/components.tpl.html:173
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/ui/components.ts:148
+#: src/ui/components.ts:137
 msgid "Open /odoo/%s"
 msgstr "Abrir /odoo/%s"
 
