@@ -7,7 +7,7 @@ import { groupNames } from '../../odoo/reads.ts';
 import { fill } from '../../ui/cards.ts';
 import { xmlCode, xmlInline, type CodeBlock, type LineMark } from '../../ui/code.ts';
 import { copyable, copyText, details, odooLink, pill } from '../../ui/components.ts';
-import { expandable, masterDetail } from '../../ui/lists.ts';
+import { expandable, masterDetail, WIDE } from '../../ui/lists.ts';
 import { fieldSteps, moduleOf, specsOf, type ViewSummary } from './arch.logic.ts';
 import type { ComposedView, Composition } from './view.data.ts';
 import { inspectedField, onInspect, setRevealer } from './view.state.ts';
@@ -60,17 +60,17 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       const { view, depth } = cv;
       r.row.style.paddingInlineStart = `${10 + depth * 14}px`;
       if (!depth) r.branch.remove();
-      if (view.id === comp.view.id) r.row.classList.add('current');
       if (!view.active) r.row.classList.add('inactive');
       const touches = pill('', 'accent');
       touches.hidden = true;
       r.head.append(pill(moduleOf(view.xml_id) ?? '—'), view.xml_id ? copyable(view.xml_id, 'name', shortName(view.xml_id, view.id)) : `#${view.id}`,
-        ...(view.mode === 'primary' ? [pill(_t('primary'), 'accent')] : []),
+        ...(view.id === comp.view.id ? [pill(_t('This page'), 'accent')] : []), // the view the screen uses; the tint says which row is open
+        ...(view.mode === 'primary' ? [pill(_t('primary'))] : []),
         ...(cv.restricted.length ? [lock(String(cv.restricted.length), _t('%s elements restricted to groups', cv.restricted.length))] : []),
         ...(view.active ? [] : [pill(_t('inactive'))]), touches);
       r.does.textContent = describe(cv.summary);
       r.meta.textContent = [view.name, `#${view.id}`, view.arch_fs, `prio ${view.priority}`].filter(Boolean).join(' · ');
-      r.meta.append(' ', odooLink(origin, `ir.ui.view/${view.id}`));
+      r.head.append(odooLink(origin, `ir.ui.view/${view.id}`)); // its form: kept at the row's corner (panel.css), every row's in one column
       rows.set(view.id, r.row);
       expandable(r.row, () => detail(cv, names));
       return { cv, row: r.row, touches };
@@ -90,7 +90,9 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
 
     const { list } = tpl('list', { list: HTMLUListElement }).refs;
     list.append(...items.map((i) => i.row));
-    return masterDetail(list, _t('Select a view to see what it does and its own arch.'));
+    const md = masterDetail(list, _t('Select a view to see what it does and its own arch.'));
+    if (WIDE.matches) rows.get(comp.view.id)?.click(); // a pane beside the list: the screen's own view opens in it, nothing to choose first
+    return md;
   }
 
   /** A view opened: what it does, spec by spec; its elements restricted to groups; its own arch (as written: the
@@ -113,7 +115,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       for (const s of specs) {
         const r = tpl('spec', { line: HTMLButtonElement, position: HTMLSpanElement, target: HTMLSpanElement, adds: HTMLDivElement }).refs;
         lineLink(r.line, s.line);
-        r.position.replaceWith(pill(s.position, s.position === 'replace' ? 'med' : 'accent'));
+        r.position.replaceWith(pill(s.position, s.position === 'replace' ? 'med' : ''));
         r.target.append(xmlInline(s.target.label));
         if (s.position === 'replace' && !s.adds.length) r.adds.textContent = _t('removed');
         for (const a of s.adds) r.adds.append(xmlInline(`${a.moved ? '↕' : '+'} <${a.tag}${a.name ? ` name="${a.name}"` : ''}>`), ' ');

@@ -131,7 +131,7 @@ msgid "Not an Odoo page"
 msgstr "Không phải trang Odoo"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:48
+#: src/features/security/security.record.ts:50
 msgid "This page"
 msgstr "Trang hiện tại"
 
@@ -394,7 +394,7 @@ msgstr "Quyền truy cập (ir.access)"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:124
 #: src/features/security/security.model.ts:29
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "Quyền truy cập (ACL)"
 
@@ -831,7 +831,7 @@ msgstr "Đã nạp dữ liệu demo"
 #: src/features/apps/apps.module.ts:273
 #: src/features/code/code.result.ts:160
 #: src/features/security/security.groups.ts:152
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:140
 msgid "… and %s more"
 msgstr "… và %s nữa"
@@ -1467,6 +1467,8 @@ msgstr "Lời gọi (%s)"
 
 #: src/features/code/code.snippets.ts:11
 #: src/features/code/code.snippets.ts:27
+#: src/features/security/security.record.ts:40
+#: src/features/translations/translations.record.ts:38
 msgid "This record"
 msgstr "Bản ghi này"
 
@@ -1924,7 +1926,7 @@ msgstr "Số lần"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:126
+#: src/features/perf/perf.tab.ts:127
 msgid "Time"
 msgstr "Thời gian"
 
@@ -2109,152 +2111,148 @@ msgstr "Câu lệnh lặp lại giống hệt mốc."
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "Tab Perf cần quyền Settings (base.group_system) để đọc ir.profile."
 
-#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:78
 #: src/features/perf/perf.tab.ts:267
 msgid "Every session"
 msgstr "Mọi phiên"
 
-#: src/features/perf/perf.tab.ts:88
+#: src/features/perf/perf.tab.ts:90
 msgid "Profile session"
 msgstr "Phiên profile"
 
-#: src/features/perf/perf.tab.ts:89
+#: src/features/perf/perf.tab.ts:91
 msgid "Filter requests…"
 msgstr "Lọc request…"
 
-#: src/features/perf/perf.tab.ts:90
+#: src/features/perf/perf.tab.ts:92
 msgid "Read the profiles again"
 msgstr "Đọc lại các profile"
 
-#: src/features/perf/perf.tab.ts:94
+#: src/features/perf/perf.tab.ts:96
 msgid "Group by method"
 msgstr "Nhóm theo phương thức"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:97
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Nhóm request theo model và phương thức, hoặc theo route nếu không có"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:101
 msgid "Static Files (%s)"
 msgstr "File tĩnh (%s)"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:101
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Script, ảnh, manifest…: không có gì để tối ưu trong module"
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:108
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Đang ghi: làm thao tác bị chậm trên trang Odoo, rồi bấm ⟳."
 
-#: src/features/perf/perf.tab.ts:107
+#: src/features/perf/perf.tab.ts:108
 msgid "No request in this session."
 msgstr "Phiên này chưa có request nào."
 
-#: src/features/perf/perf.tab.ts:107
-msgid "No profile yet: Start Profiling, use the Odoo page, then come back."
-msgstr "Chưa có profile: bấm Bật profiling, thao tác trên trang Odoo, rồi quay lại."
-
-#: src/features/perf/perf.tab.ts:113
+#: src/features/perf/perf.tab.ts:114
 msgid "Click a request to see where its time goes."
 msgstr "Bấm vào một request để xem thời gian của nó tiêu vào đâu."
 
-#: src/features/perf/perf.tab.ts:117
+#: src/features/perf/perf.tab.ts:118
 msgid "baseline"
 msgstr "mốc"
 
-#: src/features/perf/perf.tab.ts:126
+#: src/features/perf/perf.tab.ts:127
 msgid "At"
 msgstr "Lúc"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "%s groups · %s requests"
 msgstr "%s nhóm · %s request"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "Mở một nhóm, rồi chọn request để xem SQL, mốc so sánh và flame graph."
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Method / route"
 msgstr "Phương thức / route"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Calls"
 msgstr "Số lần gọi"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Sum of times"
 msgstr "Tổng thời gian"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Median"
 msgstr "Trung vị"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:151
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
 msgid "%s requests"
 msgstr "%s request"
 
-#: src/features/perf/perf.tab.ts:142
-#: src/features/perf/perf.tab.ts:149
+#: src/features/perf/perf.tab.ts:143
+#: src/features/perf/perf.tab.ts:150
 msgid "Request"
 msgstr "Request"
 
-#: src/features/perf/perf.tab.ts:156
+#: src/features/perf/perf.tab.ts:157
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "Đã tải %s profile mới nhất (giới hạn %s), không tính request của panel và file tĩnh đang ẩn. Tổng thời gian không phải thời gian tải trang."
 
-#: src/features/perf/perf.tab.ts:157
+#: src/features/perf/perf.tab.ts:158
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "Route không có model và phương thức trong URL được nhóm theo đường dẫn."
 
 #: src/features/perf/perf.tab.ts:171
-msgid "RECORDING"
-msgstr "ĐANG GHI"
-
-#: src/features/perf/perf.tab.ts:171
-msgid "off"
-msgstr "tắt"
+msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
+msgstr "Quay lại và làm mới (⟳): request chậm nhất ở trên cùng; bấm vào một request để xem vì sao."
 
 #: src/features/perf/perf.tab.ts:172
+msgid "Recording"
+msgstr "Đang ghi"
+
+#: src/features/perf/perf.tab.ts:172
+msgid "Off"
+msgstr "Tắt"
+
+#: src/features/perf/perf.tab.ts:173
 msgid "since %s"
 msgstr "từ %s"
 
-#: src/features/perf/perf.tab.ts:179
+#: src/features/perf/perf.tab.ts:180
 msgid "Stop Profiling"
 msgstr "Tắt profiling"
 
-#: src/features/perf/perf.tab.ts:179
+#: src/features/perf/perf.tab.ts:180
 msgid "Start Profiling"
 msgstr "Bật profiling"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Collect:"
 msgstr "Thu thập:"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Every query, its time and stack: always"
 msgstr "Mọi câu SQL, thời gian và stack: luôn bật"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "Python stacks"
 msgstr "Stack Python"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Lấy mẫu stack Python vài ms một lần, cho flame graph"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "Các directive QWeb được render và thời gian (báo cáo, trang website)"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Mỗi request của phiên này ghi một ir.profile; request của panel không được liệt kê."
-
-#: src/features/perf/perf.tab.ts:206
-msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
-msgstr "Profiler có sẵn của Odoo: SQL và Python của từng request trong phiên này (quyền Settings)."
 
 #: src/features/perf/perf.tab.ts:207
 msgid "Allowed on this database until %s."
@@ -2313,8 +2311,8 @@ msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which
 msgstr "%s: xoá %s profile (ir.profile)? Gồm cả profile của panel, vốn không hiện trong danh sách."
 
 #: src/features/perf/perf.tab.ts:264
-msgid "Clean up:"
-msgstr "Dọn dẹp:"
+msgid "Delete profiles:"
+msgstr "Xoá profile:"
 
 #: src/features/perf/perf.tab.ts:265
 msgid "This session (%s)"
@@ -2340,17 +2338,17 @@ msgstr "Mọi phiên của %s"
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Mọi profile trong database (dù sao Odoo cũng tự xoá sau 30 ngày)"
 
-#: src/features/perf/perf.tpl.html:11
+#: src/features/perf/perf.tpl.html:12
+msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
+msgstr "Profiler có sẵn của Odoo: SQL và Python của từng request trong phiên này (quyền Settings)."
+
+#: src/features/perf/perf.tpl.html:14
 msgid "Start profiling (Odoo's built-in profiler, administrators only)."
 msgstr "Bật profiling (profiler có sẵn của Odoo, chỉ dành cho quản trị viên)."
 
-#: src/features/perf/perf.tpl.html:12
+#: src/features/perf/perf.tpl.html:15
 msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
 msgstr "Làm thao tác bị chậm trên trang Odoo: mở bản ghi, lưu, xác nhận…"
-
-#: src/features/perf/perf.tpl.html:13
-msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
-msgstr "Quay lại và làm mới (⟳): request chậm nhất ở trên cùng; bấm vào một request để xem vì sao."
 
 #: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
@@ -2923,7 +2921,7 @@ msgstr "Rule áp cho thao tác này"
 
 #: src/features/security/security.groups.ts:141
 #: src/features/security/security.model.ts:44
-#: src/features/security/security.record.ts:100
+#: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "Rule không áp cho thao tác này"
 
@@ -2979,8 +2977,8 @@ msgstr "Ngầm định qua %s"
 
 #: src/features/security/security.groups.ts:201
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:75
-#: src/features/security/security.record.ts:76
+#: src/features/security/security.record.ts:77
+#: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s không có nhóm này"
 
@@ -3021,7 +3019,7 @@ msgid "Try on %s"
 msgstr "Thử cho %s"
 
 #: src/features/security/security.groups.ts:229
-#: src/features/security/security.record.ts:166
+#: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Mô phỏng nhóm này ở mọi view của tab, không ghi gì"
 
@@ -3201,8 +3199,8 @@ msgid "User is archived."
 msgstr "User đã bị lưu trữ."
 
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:75
-#: src/features/security/security.record.ts:76
+#: src/features/security/security.record.ts:77
+#: src/features/security/security.record.ts:78
 msgid "%s has this group"
 msgstr "%s có nhóm này"
 
@@ -3211,18 +3209,18 @@ msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_man
 msgstr "Đọc ACL và record rule cần quyền Access Rights (base.group_erp_manager)."
 
 #: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:87
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:108
 msgid "every user"
 msgstr "mọi user"
 
 #: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:91
 msgid "This ACL grants it"
 msgstr "ACL này cấp quyền này"
 
 #: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:91
 msgid "This ACL doesn't grant it"
 msgstr "ACL này không cấp quyền này"
 
@@ -3443,17 +3441,17 @@ msgid "A record must match every global rule and at least one group rule. Click 
 msgstr "Bản ghi phải khớp mọi rule toàn cục và ít nhất một rule nhóm. Bấm vào rule để xem domain."
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:148
 msgid "Server (has_access)"
 msgstr "Server (has_access)"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "Odoo says: allowed"
 msgstr "Odoo trả lời: được phép"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "Odoo says: refused"
 msgstr "Odoo trả lời: bị chặn"
 
@@ -3465,204 +3463,209 @@ msgstr "Chỉ có câu trả lời của server cho bạn: xem lý do cần quy�
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "Mô phỏng user khác hoặc nhóm đang thử cần quyền Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.record.ts:48
+#: src/features/security/security.record.ts:40
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "Model này"
+
+#: src/features/security/security.record.ts:50
 msgid "From an error"
 msgstr "Từ một lỗi"
 
-#: src/features/security/security.record.ts:52
+#: src/features/security/security.record.ts:54
 msgid "Back to this page"
 msgstr "Về bản ghi của trang"
 
-#: src/features/security/security.record.ts:56
+#: src/features/security/security.record.ts:58
 msgid "the first record is checked"
 msgstr "kiểm tra bản ghi đầu tiên"
 
-#: src/features/security/security.record.ts:57
+#: src/features/security/security.record.ts:59
 msgid "rules blamed: %s"
 msgstr "rule bị nêu tên: %s"
 
-#: src/features/security/security.record.ts:58
+#: src/features/security/security.record.ts:60
 msgid "groups allowed: %s"
 msgstr "nhóm được phép: %s"
 
-#: src/features/security/security.record.ts:59
+#: src/features/security/security.record.ts:61
 msgid "operation not named in the message"
 msgstr "thông báo không nêu thao tác"
 
-#: src/features/security/security.record.ts:60
+#: src/features/security/security.record.ts:62
 msgid "no record in the message: debug mode adds them"
 msgstr "thông báo không có bản ghi: chế độ debug sẽ thêm vào"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:63
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "Chưa mở bản ghi: chỉ xét ACL (rule cần một bản ghi)."
 
-#: src/features/security/security.record.ts:83
+#: src/features/security/security.record.ts:85
 msgid "An ACL of the user's groups grants it"
 msgstr "Có ACL của nhóm user cấp quyền này"
 
-#: src/features/security/security.record.ts:83
+#: src/features/security/security.record.ts:85
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "Không ACL nào của nhóm user cấp quyền này: bị chặn"
 
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:87
 msgid "one is enough"
 msgstr "chỉ cần một"
 
-#: src/features/security/security.record.ts:92
+#: src/features/security/security.record.ts:94
 msgid "No ACL: only the superuser"
 msgstr "Không có ACL: chỉ superuser"
 
-#: src/features/security/security.record.ts:93
-#: src/features/security/security.record.ts:119
-#: src/features/security/security.record.ts:135
+#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:121
+#: src/features/security/security.record.ts:137
 msgid "→ for the user"
 msgstr "→ với user"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "The record matches this rule"
 msgstr "Bản ghi khớp rule này"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "The record doesn't match this rule"
 msgstr "Bản ghi không khớp rule này"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "Could not be checked: open the rule"
 msgstr "Không kiểm tra được: bấm vào rule để xem"
 
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:115
 msgid "Global rules"
 msgstr "Rule toàn cục"
 
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:115
 msgid "the record must match every one"
 msgstr "bản ghi phải khớp tất cả"
 
-#: src/features/security/security.record.ts:117
+#: src/features/security/security.record.ts:119
 msgid "Group rules"
 msgstr "Rule nhóm"
 
-#: src/features/security/security.record.ts:117
+#: src/features/security/security.record.ts:119
 msgid "the record must match one of the user's"
 msgstr "bản ghi chỉ cần khớp một rule của user"
 
-#: src/features/security/security.record.ts:122
+#: src/features/security/security.record.ts:124
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "User không có rule nhóm nào cho thao tác này: không bị giới hạn"
 
-#: src/features/security/security.record.ts:123
+#: src/features/security/security.record.ts:125
 msgid "One of the user's group rules matches: enough"
 msgstr "Có một rule nhóm của user khớp: đủ"
 
-#: src/features/security/security.record.ts:123
+#: src/features/security/security.record.ts:125
 msgid "None of the user's group rules matches: refused"
 msgstr "Không rule nhóm nào của user khớp: bị chặn"
 
-#: src/features/security/security.record.ts:123
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:125
+#: src/features/security/security.record.ts:138
 msgid "Could not be checked"
 msgstr "Không kiểm tra được"
 
-#: src/features/security/security.record.ts:133
+#: src/features/security/security.record.ts:135
 msgid "Rules of %s, through %s"
 msgstr "Rule của %s, qua %s"
 
-#: src/features/security/security.record.ts:133
+#: src/features/security/security.record.ts:135
 msgid "counted as one global rule"
 msgstr "tính như một rule toàn cục"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:138
 msgid "The parent record passes its rules"
 msgstr "Bản ghi cha qua được các rule của nó"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:138
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "Bản ghi cha không qua được các rule của nó: bị chặn"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "%s can do it"
 msgstr "%s được phép"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "%s is refused"
 msgstr "%s bị chặn"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "Not certain: a rule could not be checked"
 msgstr "Chưa chắc chắn: có rule không kiểm tra được"
 
-#: src/features/security/security.record.ts:144
-#: src/features/security/security.record.ts:145
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
 msgid "Result"
 msgstr "Kết quả"
 
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "câu trả lời của Odoo cho bạn, cùng các công ty đang bật"
 
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "The server disagrees with the simulation"
 msgstr "Server khác với kết quả mô phỏng"
 
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:154
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ được / khớp · ✗ bị chặn / không khớp · · không áp dụng · ? chưa rõ · ● user có nhóm · ○ không có. Bấm vào rule để xem domain."
 
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:155
 msgid "Marks: %s, then %s."
 msgstr "Ký hiệu: %s trước, %s sau."
 
-#: src/features/security/security.record.ts:162
-#: src/features/security/security.record.ts:179
+#: src/features/security/security.record.ts:164
+#: src/features/security/security.record.ts:181
 msgid "To allow it"
 msgstr "Để được phép"
 
-#: src/features/security/security.record.ts:162
+#: src/features/security/security.record.ts:164
 msgid "No single group allows it."
 msgstr "Không có nhóm nào tự mở được quyền này."
 
-#: src/features/security/security.record.ts:166
+#: src/features/security/security.record.ts:168
 msgid "Try"
 msgstr "Thử"
 
-#: src/features/security/security.record.ts:167
+#: src/features/security/security.record.ts:169
 msgid "also adds: %s"
 msgstr "kéo theo: %s"
 
-#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:170
 msgid "Adding this group allows it"
 msgstr "Thêm nhóm này thì được phép"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:171
 msgid "Already allowed"
 msgstr "Đã được phép sẵn"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:171
 msgid "Still refused with this group"
 msgstr "Thêm nhóm này vẫn bị chặn"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:174
 msgid "No new right on other models."
 msgstr "Không thêm quyền trên model khác."
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:177
 msgid "Also opens, on %s other models:"
 msgstr "Còn mở thêm trên %s model khác:"
 
-#: src/features/security/security.record.ts:179
+#: src/features/security/security.record.ts:181
 msgid "Group to add"
 msgstr "Nhóm cần thêm"
 
-#: src/features/security/security.record.ts:180
+#: src/features/security/security.record.ts:182
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "Ít nhóm phải thêm nhất xếp trước; còn %s cách khác không hiện. Bấm vào nhóm để xem còn mở thêm gì."
 
-#: src/features/security/security.record.ts:181
+#: src/features/security/security.record.ts:183
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "Ít nhóm phải thêm nhất xếp trước. Bấm vào nhóm để xem còn mở thêm gì."
 
-#: src/features/security/security.record.ts:189
+#: src/features/security/security.record.ts:191
 msgid "No model found in this message: is it an access error?"
 msgstr "Không tìm thấy model trong thông báo: đây có phải lỗi phân quyền không?"
 
@@ -3771,10 +3774,6 @@ msgstr "Kiểm tra lại"
 msgid "By model"
 msgstr "Theo model"
 
-#: src/features/security/security.tab.ts:63
-msgid "This model"
-msgstr "Model này"
-
 #: src/features/security/security.tpl.html:33
 msgid "Archived too"
 msgstr "Gồm đã lưu trữ"
@@ -3828,20 +3827,20 @@ msgid "Create"
 msgstr "Tạo"
 
 #: src/features/security/security.ui.ts:24
-msgid "HIGH"
-msgstr "CAO"
+msgid "High"
+msgstr "Cao"
 
 #: src/features/security/security.ui.ts:24
-msgid "MEDIUM"
-msgstr "TRUNG BÌNH"
+msgid "Medium"
+msgstr "Trung bình"
 
 #: src/features/security/security.ui.ts:24
-msgid "LOW"
-msgstr "THẤP"
+msgid "Low"
+msgstr "Thấp"
 
 #: src/features/security/security.ui.ts:24
-msgid "INFO"
-msgstr "THÔNG TIN"
+msgid "Info"
+msgstr "Thông tin"
 
 #: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"

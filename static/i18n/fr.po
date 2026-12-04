@@ -131,7 +131,7 @@ msgid "Not an Odoo page"
 msgstr "Pas une page Odoo"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:48
+#: src/features/security/security.record.ts:50
 msgid "This page"
 msgstr "Cette page"
 
@@ -394,7 +394,7 @@ msgstr "Accès"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:124
 #: src/features/security/security.model.ts:29
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "Droits d'accès (ACL)"
 
@@ -831,7 +831,7 @@ msgstr "Données de démo chargées"
 #: src/features/apps/apps.module.ts:273
 #: src/features/code/code.result.ts:160
 #: src/features/security/security.groups.ts:152
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:140
 msgid "… and %s more"
 msgstr "… et %s de plus"
@@ -1467,6 +1467,8 @@ msgstr "Appels (%s)"
 
 #: src/features/code/code.snippets.ts:11
 #: src/features/code/code.snippets.ts:27
+#: src/features/security/security.record.ts:40
+#: src/features/translations/translations.record.ts:38
 msgid "This record"
 msgstr "Cet enregistrement"
 
@@ -1924,7 +1926,7 @@ msgstr "Exécutions"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:126
+#: src/features/perf/perf.tab.ts:127
 msgid "Time"
 msgstr "Durée"
 
@@ -2109,152 +2111,148 @@ msgstr "Mêmes instructions répétées que la référence."
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "L'onglet Perf requiert les droits Paramètres (base.group_system) pour lire ir.profile."
 
-#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:78
 #: src/features/perf/perf.tab.ts:267
 msgid "Every session"
 msgstr "Toutes les sessions"
 
-#: src/features/perf/perf.tab.ts:88
+#: src/features/perf/perf.tab.ts:90
 msgid "Profile session"
 msgstr "Session de profilage"
 
-#: src/features/perf/perf.tab.ts:89
+#: src/features/perf/perf.tab.ts:91
 msgid "Filter requests…"
 msgstr "Filtrer les requêtes…"
 
-#: src/features/perf/perf.tab.ts:90
+#: src/features/perf/perf.tab.ts:92
 msgid "Read the profiles again"
 msgstr "Relire les profils"
 
-#: src/features/perf/perf.tab.ts:94
+#: src/features/perf/perf.tab.ts:96
 msgid "Group by method"
 msgstr "Grouper par méthode"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:97
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Grouper les requêtes par modèle et méthode, ou par route à défaut"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:101
 msgid "Static Files (%s)"
 msgstr "Fichiers statiques (%s)"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:101
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Scripts, images, manifest… : rien à optimiser dans un module"
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:108
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Profilage en cours : faites l'action lente sur la page Odoo, puis ⟳."
 
-#: src/features/perf/perf.tab.ts:107
+#: src/features/perf/perf.tab.ts:108
 msgid "No request in this session."
 msgstr "Aucune requête dans cette session."
 
-#: src/features/perf/perf.tab.ts:107
-msgid "No profile yet: Start Profiling, use the Odoo page, then come back."
-msgstr "Aucun profil pour l'instant : cliquez sur Démarrer le profilage, utilisez la page Odoo, puis revenez."
-
-#: src/features/perf/perf.tab.ts:113
+#: src/features/perf/perf.tab.ts:114
 msgid "Click a request to see where its time goes."
 msgstr "Cliquez sur une requête pour voir où passe son temps."
 
-#: src/features/perf/perf.tab.ts:117
+#: src/features/perf/perf.tab.ts:118
 msgid "baseline"
 msgstr "référence"
 
-#: src/features/perf/perf.tab.ts:126
+#: src/features/perf/perf.tab.ts:127
 msgid "At"
 msgstr "Heure"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "%s groups · %s requests"
 msgstr "%s groupes · %s requêtes"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "Ouvrez un groupe, puis une requête pour examiner son SQL, sa référence et son flame graph."
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Method / route"
 msgstr "Méthode / route"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Calls"
 msgstr "Appels"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Sum of times"
 msgstr "Somme des durées"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Median"
 msgstr "Médiane"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:151
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
 msgid "%s requests"
 msgstr "%s requêtes"
 
-#: src/features/perf/perf.tab.ts:142
-#: src/features/perf/perf.tab.ts:149
+#: src/features/perf/perf.tab.ts:143
+#: src/features/perf/perf.tab.ts:150
 msgid "Request"
 msgstr "Requête"
 
-#: src/features/perf/perf.tab.ts:156
+#: src/features/perf/perf.tab.ts:157
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "%s derniers profils chargés (limite %s), sans les requêtes du panneau ni les fichiers statiques masqués. La somme des durées n'est pas le temps de chargement de la page."
 
-#: src/features/perf/perf.tab.ts:157
+#: src/features/perf/perf.tab.ts:158
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "Les routes sans modèle ni méthode dans leur URL sont groupées par chemin."
 
 #: src/features/perf/perf.tab.ts:171
-msgid "RECORDING"
-msgstr "PROFILAGE"
-
-#: src/features/perf/perf.tab.ts:171
-msgid "off"
-msgstr "arrêté"
+msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
+msgstr "Revenez et actualisez (⟳) : les requêtes les plus lentes d'abord ; cliquez sur l'une d'elles pour voir pourquoi."
 
 #: src/features/perf/perf.tab.ts:172
+msgid "Recording"
+msgstr "Profilage"
+
+#: src/features/perf/perf.tab.ts:172
+msgid "Off"
+msgstr "Arrêté"
+
+#: src/features/perf/perf.tab.ts:173
 msgid "since %s"
 msgstr "depuis %s"
 
-#: src/features/perf/perf.tab.ts:179
+#: src/features/perf/perf.tab.ts:180
 msgid "Stop Profiling"
 msgstr "Arrêter le profilage"
 
-#: src/features/perf/perf.tab.ts:179
+#: src/features/perf/perf.tab.ts:180
 msgid "Start Profiling"
 msgstr "Démarrer le profilage"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Collect:"
 msgstr "Collecter :"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Every query, its time and stack: always"
 msgstr "Chaque requête SQL, sa durée et sa pile : toujours"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "Python stacks"
 msgstr "Piles Python"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Échantillonne la pile Python toutes les quelques ms, pour le flame graph"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "Les directives QWeb rendues et leur durée (rapports, pages du site web)"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Chaque requête de cette session écrit un ir.profile ; ceux du panneau ne sont pas listés."
-
-#: src/features/perf/perf.tab.ts:206
-msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
-msgstr "Le profileur intégré d'Odoo : le SQL et le Python de chaque requête de cette session (droits Paramètres)."
 
 #: src/features/perf/perf.tab.ts:207
 msgid "Allowed on this database until %s."
@@ -2313,8 +2311,8 @@ msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which
 msgstr "%s : supprimer %s profils (ir.profile) ? Cela inclut ceux du panneau, qui ne sont pas listés."
 
 #: src/features/perf/perf.tab.ts:264
-msgid "Clean up:"
-msgstr "Nettoyer :"
+msgid "Delete profiles:"
+msgstr "Supprimer les profils :"
 
 #: src/features/perf/perf.tab.ts:265
 msgid "This session (%s)"
@@ -2340,17 +2338,17 @@ msgstr "Toutes les sessions de %s"
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Tous les profils de la base de données (Odoo les supprime de toute façon après 30 jours)"
 
-#: src/features/perf/perf.tpl.html:11
+#: src/features/perf/perf.tpl.html:12
+msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
+msgstr "Le profileur intégré d'Odoo : le SQL et le Python de chaque requête de cette session (droits Paramètres)."
+
+#: src/features/perf/perf.tpl.html:14
 msgid "Start profiling (Odoo's built-in profiler, administrators only)."
 msgstr "Démarrez le profilage (profileur intégré d'Odoo, administrateurs uniquement)."
 
-#: src/features/perf/perf.tpl.html:12
+#: src/features/perf/perf.tpl.html:15
 msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
 msgstr "Faites l'action lente sur la page Odoo : ouvrir l'enregistrement, enregistrer, confirmer…"
-
-#: src/features/perf/perf.tpl.html:13
-msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
-msgstr "Revenez et actualisez (⟳) : les requêtes les plus lentes d'abord ; cliquez sur l'une d'elles pour voir pourquoi."
 
 #: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
@@ -2923,7 +2921,7 @@ msgstr "La règle couvre cette opération"
 
 #: src/features/security/security.groups.ts:141
 #: src/features/security/security.model.ts:44
-#: src/features/security/security.record.ts:100
+#: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "La règle ne couvre pas cette opération"
 
@@ -2979,8 +2977,8 @@ msgstr "Impliqué par %s"
 
 #: src/features/security/security.groups.ts:201
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:75
-#: src/features/security/security.record.ts:76
+#: src/features/security/security.record.ts:77
+#: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s n'a pas ce groupe"
 
@@ -3021,7 +3019,7 @@ msgid "Try on %s"
 msgstr "Essayer sur %s"
 
 #: src/features/security/security.groups.ts:229
-#: src/features/security/security.record.ts:166
+#: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Simuler ce groupe dans toutes les vues, rien n'est écrit"
 
@@ -3201,8 +3199,8 @@ msgid "User is archived."
 msgstr "L'utilisateur est archivé."
 
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:75
-#: src/features/security/security.record.ts:76
+#: src/features/security/security.record.ts:77
+#: src/features/security/security.record.ts:78
 msgid "%s has this group"
 msgstr "%s a ce groupe"
 
@@ -3211,18 +3209,18 @@ msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_man
 msgstr "Lire les ACL et les règles sur les enregistrements nécessite le groupe Droits d'accès (base.group_erp_manager)."
 
 #: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:87
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:108
 msgid "every user"
 msgstr "tous les utilisateurs"
 
 #: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:91
 msgid "This ACL grants it"
 msgstr "Cette ACL l'accorde"
 
 #: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:91
 msgid "This ACL doesn't grant it"
 msgstr "Cette ACL ne l'accorde pas"
 
@@ -3443,17 +3441,17 @@ msgid "A record must match every global rule and at least one group rule. Click 
 msgstr "Un enregistrement doit satisfaire toutes les règles globales et au moins une règle de groupe. Cliquez sur une règle pour voir son domaine."
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:148
 msgid "Server (has_access)"
 msgstr "Serveur (has_access)"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "Odoo says: allowed"
 msgstr "Odoo répond : autorisé"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "Odoo says: refused"
 msgstr "Odoo répond : refusé"
 
@@ -3465,204 +3463,209 @@ msgstr "Seulement la réponse du serveur pour vous : les raisons nécessitent l
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "Simuler un autre utilisateur ou des groupes à l'essai nécessite le groupe Droits d'accès (base.group_erp_manager)."
 
-#: src/features/security/security.record.ts:48
+#: src/features/security/security.record.ts:40
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "Ce modèle"
+
+#: src/features/security/security.record.ts:50
 msgid "From an error"
 msgstr "Depuis une erreur"
 
-#: src/features/security/security.record.ts:52
+#: src/features/security/security.record.ts:54
 msgid "Back to this page"
 msgstr "Revenir à cette page"
 
-#: src/features/security/security.record.ts:56
+#: src/features/security/security.record.ts:58
 msgid "the first record is checked"
 msgstr "le premier enregistrement est vérifié"
 
-#: src/features/security/security.record.ts:57
+#: src/features/security/security.record.ts:59
 msgid "rules blamed: %s"
 msgstr "règles en cause : %s"
 
-#: src/features/security/security.record.ts:58
+#: src/features/security/security.record.ts:60
 msgid "groups allowed: %s"
 msgstr "groupes autorisés : %s"
 
-#: src/features/security/security.record.ts:59
+#: src/features/security/security.record.ts:61
 msgid "operation not named in the message"
 msgstr "opération non nommée dans le message"
 
-#: src/features/security/security.record.ts:60
+#: src/features/security/security.record.ts:62
 msgid "no record in the message: debug mode adds them"
 msgstr "aucun enregistrement dans le message : le mode débogage les ajoute"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:63
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "Aucun enregistrement ouvert : ACL seulement (les règles nécessitent un enregistrement)."
 
-#: src/features/security/security.record.ts:83
+#: src/features/security/security.record.ts:85
 msgid "An ACL of the user's groups grants it"
 msgstr "Une ACL des groupes de l'utilisateur l'accorde"
 
-#: src/features/security/security.record.ts:83
+#: src/features/security/security.record.ts:85
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "Aucune ACL des groupes de l'utilisateur ne l'accorde : refusé"
 
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:87
 msgid "one is enough"
 msgstr "une suffit"
 
-#: src/features/security/security.record.ts:92
+#: src/features/security/security.record.ts:94
 msgid "No ACL: only the superuser"
 msgstr "Aucune ACL : superutilisateur seulement"
 
-#: src/features/security/security.record.ts:93
-#: src/features/security/security.record.ts:119
-#: src/features/security/security.record.ts:135
+#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:121
+#: src/features/security/security.record.ts:137
 msgid "→ for the user"
 msgstr "→ pour l'utilisateur"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "The record matches this rule"
 msgstr "L'enregistrement satisfait cette règle"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "The record doesn't match this rule"
 msgstr "L'enregistrement ne satisfait pas cette règle"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "Could not be checked: open the rule"
 msgstr "Vérification impossible : ouvrez la règle"
 
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:115
 msgid "Global rules"
 msgstr "Règles globales"
 
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:115
 msgid "the record must match every one"
 msgstr "l'enregistrement doit toutes les satisfaire"
 
-#: src/features/security/security.record.ts:117
+#: src/features/security/security.record.ts:119
 msgid "Group rules"
 msgstr "Règles de groupe"
 
-#: src/features/security/security.record.ts:117
+#: src/features/security/security.record.ts:119
 msgid "the record must match one of the user's"
 msgstr "l'enregistrement doit satisfaire l'une de celles de l'utilisateur"
 
-#: src/features/security/security.record.ts:122
+#: src/features/security/security.record.ts:124
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "L'utilisateur n'a aucune règle de groupe pour cette opération : aucune restriction"
 
-#: src/features/security/security.record.ts:123
+#: src/features/security/security.record.ts:125
 msgid "One of the user's group rules matches: enough"
 msgstr "Une des règles de groupe de l'utilisateur est satisfaite : suffisant"
 
-#: src/features/security/security.record.ts:123
+#: src/features/security/security.record.ts:125
 msgid "None of the user's group rules matches: refused"
 msgstr "Aucune des règles de groupe de l'utilisateur n'est satisfaite : refusé"
 
-#: src/features/security/security.record.ts:123
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:125
+#: src/features/security/security.record.ts:138
 msgid "Could not be checked"
 msgstr "Vérification impossible"
 
-#: src/features/security/security.record.ts:133
+#: src/features/security/security.record.ts:135
 msgid "Rules of %s, through %s"
 msgstr "Règles de %s, via %s"
 
-#: src/features/security/security.record.ts:133
+#: src/features/security/security.record.ts:135
 msgid "counted as one global rule"
 msgstr "comptées comme une règle globale"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:138
 msgid "The parent record passes its rules"
 msgstr "L'enregistrement parent passe ses règles"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:138
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "L'enregistrement parent ne passe pas ses règles : refusé"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "%s can do it"
 msgstr "%s peut le faire"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "%s is refused"
 msgstr "%s est refusé"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "Not certain: a rule could not be checked"
 msgstr "Incertain : une règle n'a pas pu être vérifiée"
 
-#: src/features/security/security.record.ts:144
-#: src/features/security/security.record.ts:145
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
 msgid "Result"
 msgstr "Résultat"
 
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "La réponse d'Odoo lui-même pour vous, mêmes sociétés"
 
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "The server disagrees with the simulation"
 msgstr "Le serveur contredit la simulation"
 
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:154
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ autorisé / satisfaite · ✗ refusé / non satisfaite · · ne s'applique pas · ? inconnu · ● l'utilisateur a le groupe · ○ non. Cliquez sur une règle pour voir son domaine."
 
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:155
 msgid "Marks: %s, then %s."
 msgstr "Marques : %s, puis %s."
 
-#: src/features/security/security.record.ts:162
-#: src/features/security/security.record.ts:179
+#: src/features/security/security.record.ts:164
+#: src/features/security/security.record.ts:181
 msgid "To allow it"
 msgstr "Pour l'autoriser"
 
-#: src/features/security/security.record.ts:162
+#: src/features/security/security.record.ts:164
 msgid "No single group allows it."
 msgstr "Aucun groupe seul ne l'autorise."
 
-#: src/features/security/security.record.ts:166
+#: src/features/security/security.record.ts:168
 msgid "Try"
 msgstr "Essayer"
 
-#: src/features/security/security.record.ts:167
+#: src/features/security/security.record.ts:169
 msgid "also adds: %s"
 msgstr "ajoute aussi : %s"
 
-#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:170
 msgid "Adding this group allows it"
 msgstr "Ajouter ce groupe l'autorise"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:171
 msgid "Already allowed"
 msgstr "Déjà autorisé"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:171
 msgid "Still refused with this group"
 msgstr "Toujours refusé avec ce groupe"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:174
 msgid "No new right on other models."
 msgstr "Aucun nouveau droit sur d'autres modèles."
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:177
 msgid "Also opens, on %s other models:"
 msgstr "Ouvre aussi, sur %s autres modèles :"
 
-#: src/features/security/security.record.ts:179
+#: src/features/security/security.record.ts:181
 msgid "Group to add"
 msgstr "Groupe à ajouter"
 
-#: src/features/security/security.record.ts:180
+#: src/features/security/security.record.ts:182
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "Le moins de nouveaux groupes d'abord ; %s autres non affichés. Cliquez sur un groupe pour voir ce qu'il ouvre d'autre."
 
-#: src/features/security/security.record.ts:181
+#: src/features/security/security.record.ts:183
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "Le moins de nouveaux groupes d'abord. Cliquez sur un groupe pour voir ce qu'il ouvre d'autre."
 
-#: src/features/security/security.record.ts:189
+#: src/features/security/security.record.ts:191
 msgid "No model found in this message: is it an access error?"
 msgstr "Aucun modèle trouvé dans ce message : est-ce une erreur d'accès ?"
 
@@ -3771,10 +3774,6 @@ msgstr "Revérifier"
 msgid "By model"
 msgstr "Par modèle"
 
-#: src/features/security/security.tab.ts:63
-msgid "This model"
-msgstr "Ce modèle"
-
 #: src/features/security/security.tpl.html:33
 msgid "Archived too"
 msgstr "Archivés aussi"
@@ -3828,20 +3827,20 @@ msgid "Create"
 msgstr "Créer"
 
 #: src/features/security/security.ui.ts:24
-msgid "HIGH"
-msgstr "ÉLEVÉ"
+msgid "High"
+msgstr "Élevé"
 
 #: src/features/security/security.ui.ts:24
-msgid "MEDIUM"
-msgstr "MOYEN"
+msgid "Medium"
+msgstr "Moyen"
 
 #: src/features/security/security.ui.ts:24
-msgid "LOW"
-msgstr "FAIBLE"
+msgid "Low"
+msgstr "Faible"
 
 #: src/features/security/security.ui.ts:24
-msgid "INFO"
-msgstr "INFO"
+msgid "Info"
+msgstr "Info"
 
 #: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"

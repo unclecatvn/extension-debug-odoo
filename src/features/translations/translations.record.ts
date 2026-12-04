@@ -35,7 +35,7 @@ export function recordView(body: HTMLElement, c: TranslationsCtx) {
         rows: translationMxRows(rows, langs, (r) => [r.source], () => undefined, save(x.f.name, true)) });
     }
     const total = sections.reduce((n, s) => n + s.rows.length, 0);
-    const table = matrix(`${model} #${resId}`, langs, sections, -1, true);
+    const table = matrix(_t('This record'), langs, sections, -1, true);
     const legend = note(_t('✗ not translated: Odoo shows the English value. Click a row to edit.'));
     legend.classList.add('legend');
     return frag(tableFilter(table, total), table, legend);

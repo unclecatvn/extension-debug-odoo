@@ -154,21 +154,21 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
     if (!snapshot && !names && rs.ids.length) names = (await call<{ id: number; display_name: string }[]>(rs.$recordset, 'read', [rs.ids.slice(0, MAX_ROWS), ['display_name']]).catch(() => []))
       .map((x) => x.display_name);
     const rows = rs.ids.slice(0, MAX_ROWS).map((id, i) => ({ id, display_name: names?.[i] ?? '' }));
-    head(pill(_t('recordset'), 'accent'), text(rs.$recordset, 'mono'), text(_t('%s records', n), 'muted'));
+    head(pill(_t('recordset')), text(rs.$recordset, 'mono'), text(_t('%s records', n), 'muted'));
     const fields = snapshot ? null : await modelFields(rs.$recordset);
     if (rows.length) { r.body.append(table(rows, f, fields)); head(exportBar(rows, v)); }
     if (n > rows.length) r.body.append(text(_t('… and %s more', n - rows.length), 'muted'));
   } else if (kind === 'rows' || kind === 'table') {
     const model = kind === 'rows' ? (v as { $rows: string }).$rows : null;
     const rows = kind === 'rows' ? (v as { rows: Record<string, unknown>[] }).rows : (v as Record<string, unknown>[]);
-    head(pill(model ? _t('rows of %s', model) : _t('table'), 'accent'), text(rows.length > MAX_ROWS ? _t('%s rows (first %s shown)', rows.length, MAX_ROWS) : _t('%s rows', rows.length), 'muted'));
+    head(pill(model ? _t('rows of %s', model) : _t('table')), text(rows.length > MAX_ROWS ? _t('%s rows (first %s shown)', rows.length, MAX_ROWS) : _t('%s rows', rows.length), 'muted'));
     r.body.append(table(rows, f, model && !snapshot ? await modelFields(model) : null));
     head(exportBar(rows, v));
   } else if (kind === 'number' || kind === 'string' || kind === 'boolean' || kind === 'null' || kind === 'date' || kind === 'datetime') {
     r.body.append(big(v, kind, f));
   } else if (kind === 'list') {
     const list = v as unknown[];
-    head(pill(_t('list'), 'accent'), text(_t('%s items', list.length), 'muted'));
+    head(pill(_t('list')), text(_t('%s items', list.length), 'muted'));
     const scalars = list.every((x) => x === null || ['string', 'number', 'boolean'].includes(typeof x));
     if (scalars && list.length) {
       const rows = list.map((x) => ({ value: x }));
@@ -177,7 +177,7 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
     } else r.body.append(jsonView(v, 2));
   } else if (kind === 'dict') {
     const obj = v as Record<string, unknown>;
-    head(pill(_t('dict'), 'accent'), text(_t('%s keys', Object.keys(obj).length), 'muted'));
+    head(pill(_t('dict')), text(_t('%s keys', Object.keys(obj).length), 'muted'));
     const { list } = tpl('facts', { list: HTMLDListElement }).refs;
     for (const [k, x] of Object.entries(obj)) {
       const fr = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;

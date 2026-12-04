@@ -21,7 +21,7 @@ const MODE_LABEL: Record<Mode, string> = { read: N_('Read'), write: N_('Write'),
 export const modeLabel = (m: Mode) => _t(MODE_LABEL[m]);
 export const modeHeads = () => MODES.map(modeLabel);
 
-const LEVEL: Record<Level, string> = { high: N_('HIGH'), med: N_('MEDIUM'), low: N_('LOW'), info: N_('INFO') };
+const LEVEL: Record<Level, string> = { high: N_('High'), med: N_('Medium'), low: N_('Low'), info: N_('Info') };
 
 export function findings(list: readonly Finding[]): HTMLElement {
   if (!list.length) return tpl('okline').root;

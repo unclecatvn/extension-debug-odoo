@@ -36,7 +36,7 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
 
     const results = box();
     const picker = modulePicker(mods, chosen, () => { save(); results.replaceChildren(); });
-    const langChips = row(tip(pill(_t('Template (.pot)'), 'accent'), _t('Always exported: the empty template, <module>.pot')),
+    const langChips = row(tip(pill(_t('Template (.pot)')), _t('Always exported: the empty template, <module>.pot')),
       ...active.map((l) => {
         const b = button(l.code, () => {
           if (picked.has(l.code)) picked.delete(l.code); else picked.add(l.code);

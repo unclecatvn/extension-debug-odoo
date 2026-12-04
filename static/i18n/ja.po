@@ -131,7 +131,7 @@ msgid "Not an Odoo page"
 msgstr "Odoo のページではありません"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:48
+#: src/features/security/security.record.ts:50
 msgid "This page"
 msgstr "このページ"
 
@@ -394,7 +394,7 @@ msgstr "アクセス"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:124
 #: src/features/security/security.model.ts:29
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "アクセス権 (ACL)"
 
@@ -831,7 +831,7 @@ msgstr "デモデータ読込済"
 #: src/features/apps/apps.module.ts:273
 #: src/features/code/code.result.ts:160
 #: src/features/security/security.groups.ts:152
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:140
 msgid "… and %s more"
 msgstr "… ほか %s 件"
@@ -1467,6 +1467,8 @@ msgstr "呼び出し（%s）"
 
 #: src/features/code/code.snippets.ts:11
 #: src/features/code/code.snippets.ts:27
+#: src/features/security/security.record.ts:40
+#: src/features/translations/translations.record.ts:38
 msgid "This record"
 msgstr "このレコード"
 
@@ -1924,7 +1926,7 @@ msgstr "実行回数"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:126
+#: src/features/perf/perf.tab.ts:127
 msgid "Time"
 msgstr "時間"
 
@@ -2109,152 +2111,148 @@ msgstr "繰り返される SQL文はベースラインと同じです。"
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "性能タブで ir.profile を読み取るには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:78
 #: src/features/perf/perf.tab.ts:267
 msgid "Every session"
 msgstr "全セッション"
 
-#: src/features/perf/perf.tab.ts:88
+#: src/features/perf/perf.tab.ts:90
 msgid "Profile session"
 msgstr "プロファイルセッション"
 
-#: src/features/perf/perf.tab.ts:89
+#: src/features/perf/perf.tab.ts:91
 msgid "Filter requests…"
 msgstr "リクエストを絞り込み…"
 
-#: src/features/perf/perf.tab.ts:90
+#: src/features/perf/perf.tab.ts:92
 msgid "Read the profiles again"
 msgstr "プロファイルを再読み込み"
 
-#: src/features/perf/perf.tab.ts:94
+#: src/features/perf/perf.tab.ts:96
 msgid "Group by method"
 msgstr "メソッド別にグループ化"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:97
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "リクエストをモデルとメソッドで、それがない場合はルートでグループ化"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:101
 msgid "Static Files (%s)"
 msgstr "静的ファイル（%s）"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:101
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "スクリプト、画像、マニフェスト…：モジュール側で最適化するものはありません"
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:108
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "記録中：Odoo ページで遅い操作を行ってから ⟳ を押してください。"
 
-#: src/features/perf/perf.tab.ts:107
+#: src/features/perf/perf.tab.ts:108
 msgid "No request in this session."
 msgstr "このセッションにはリクエストがありません。"
 
-#: src/features/perf/perf.tab.ts:107
-msgid "No profile yet: Start Profiling, use the Odoo page, then come back."
-msgstr "プロファイルはまだありません：プロファイリングを開始し、Odoo ページを操作してから戻ってください。"
-
-#: src/features/perf/perf.tab.ts:113
+#: src/features/perf/perf.tab.ts:114
 msgid "Click a request to see where its time goes."
 msgstr "リクエストをクリックすると、時間の内訳を表示します。"
 
-#: src/features/perf/perf.tab.ts:117
+#: src/features/perf/perf.tab.ts:118
 msgid "baseline"
 msgstr "ベースライン"
 
-#: src/features/perf/perf.tab.ts:126
+#: src/features/perf/perf.tab.ts:127
 msgid "At"
 msgstr "時刻"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "%s groups · %s requests"
 msgstr "%s 個のグループ · %s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "グループを開いてリクエストを選ぶと、SQL、ベースライン、フレームグラフを確認できます。"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Method / route"
 msgstr "メソッド / ルート"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Calls"
 msgstr "呼び出し数"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Sum of times"
 msgstr "合計時間"
 
-#: src/features/perf/perf.tab.ts:134
+#: src/features/perf/perf.tab.ts:135
 msgid "Median"
 msgstr "中央値"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:151
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
 msgid "%s requests"
 msgstr "%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:142
-#: src/features/perf/perf.tab.ts:149
+#: src/features/perf/perf.tab.ts:143
+#: src/features/perf/perf.tab.ts:150
 msgid "Request"
 msgstr "リクエスト"
 
-#: src/features/perf/perf.tab.ts:156
+#: src/features/perf/perf.tab.ts:157
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "最新のプロファイル %s 件を読み込みました（上限 %s）。パネルのリクエストと非表示の静的ファイルは除きます。合計時間はページの読み込み時間ではありません。"
 
-#: src/features/perf/perf.tab.ts:157
+#: src/features/perf/perf.tab.ts:158
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "URL にモデルとメソッドがないルートは、パスでグループ化されます。"
 
 #: src/features/perf/perf.tab.ts:171
-msgid "RECORDING"
-msgstr "記録中"
-
-#: src/features/perf/perf.tab.ts:171
-msgid "off"
-msgstr "オフ"
+msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
+msgstr "戻って更新（⟳）します：遅いリクエストから順に並ぶので、クリックして原因を確認します。"
 
 #: src/features/perf/perf.tab.ts:172
+msgid "Recording"
+msgstr "記録中"
+
+#: src/features/perf/perf.tab.ts:172
+msgid "Off"
+msgstr "オフ"
+
+#: src/features/perf/perf.tab.ts:173
 msgid "since %s"
 msgstr "%s から"
 
-#: src/features/perf/perf.tab.ts:179
+#: src/features/perf/perf.tab.ts:180
 msgid "Stop Profiling"
 msgstr "プロファイリング停止"
 
-#: src/features/perf/perf.tab.ts:179
+#: src/features/perf/perf.tab.ts:180
 msgid "Start Profiling"
 msgstr "プロファイリング開始"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Collect:"
 msgstr "収集："
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Every query, its time and stack: always"
 msgstr "すべてのクエリとその時間・スタック：常に収集"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "Python stacks"
 msgstr "Python スタック"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "フレームグラフ用に、数 ms ごとに Python スタックをサンプリング"
 
-#: src/features/perf/perf.tab.ts:203
+#: src/features/perf/perf.tab.ts:204
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "レンダリングされた QWeb ディレクティブとその時間（レポート、ウェブサイトのページ）"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "このセッションの各リクエストが ir.profile を書き込みます。パネル自身のものは一覧に表示されません。"
-
-#: src/features/perf/perf.tab.ts:206
-msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
-msgstr "Odoo 内蔵のプロファイラ：このセッションの各リクエストの SQL と Python（管理設定権限が必要）。"
 
 #: src/features/perf/perf.tab.ts:207
 msgid "Allowed on this database until %s."
@@ -2313,8 +2311,8 @@ msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which
 msgstr "%s：%s 件のプロファイル (ir.profile) を削除しますか？一覧に表示されないパネル自身のものも含まれます。"
 
 #: src/features/perf/perf.tab.ts:264
-msgid "Clean up:"
-msgstr "クリーンアップ："
+msgid "Delete profiles:"
+msgstr "プロファイルを削除:"
 
 #: src/features/perf/perf.tab.ts:265
 msgid "This session (%s)"
@@ -2340,17 +2338,17 @@ msgstr "%s の全セッション"
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "データベースの全プロファイル（Odoo はいずれにせよ 30 日後に削除します）"
 
-#: src/features/perf/perf.tpl.html:11
+#: src/features/perf/perf.tpl.html:12
+msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
+msgstr "Odoo 内蔵のプロファイラ：このセッションの各リクエストの SQL と Python（管理設定権限が必要）。"
+
+#: src/features/perf/perf.tpl.html:14
 msgid "Start profiling (Odoo's built-in profiler, administrators only)."
 msgstr "プロファイリングを開始します（Odoo 内蔵のプロファイラ、管理者のみ）。"
 
-#: src/features/perf/perf.tpl.html:12
+#: src/features/perf/perf.tpl.html:15
 msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
 msgstr "Odoo ページで遅い操作を行います：レコードを開く、保存、確認…"
-
-#: src/features/perf/perf.tpl.html:13
-msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
-msgstr "戻って更新（⟳）します：遅いリクエストから順に並ぶので、クリックして原因を確認します。"
 
 #: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
@@ -2923,7 +2921,7 @@ msgstr "このルールはこの操作に適用されます"
 
 #: src/features/security/security.groups.ts:141
 #: src/features/security/security.model.ts:44
-#: src/features/security/security.record.ts:100
+#: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "このルールはこの操作に適用されません"
 
@@ -2979,8 +2977,8 @@ msgstr "%s により内包"
 
 #: src/features/security/security.groups.ts:201
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:75
-#: src/features/security/security.record.ts:76
+#: src/features/security/security.record.ts:77
+#: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s はこのグループに属していません"
 
@@ -3021,7 +3019,7 @@ msgid "Try on %s"
 msgstr "%s で試す"
 
 #: src/features/security/security.groups.ts:229
-#: src/features/security/security.record.ts:166
+#: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "すべてのビューでこのグループをシミュレート（書き込みなし）"
 
@@ -3201,8 +3199,8 @@ msgid "User is archived."
 msgstr "ユーザはアーカイブ済です。"
 
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:75
-#: src/features/security/security.record.ts:76
+#: src/features/security/security.record.ts:77
+#: src/features/security/security.record.ts:78
 msgid "%s has this group"
 msgstr "%s はこのグループに所属"
 
@@ -3211,18 +3209,18 @@ msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_man
 msgstr "ACL とレコードルールの読み取りにはアクセス権 (base.group_erp_manager) が必要です。"
 
 #: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:87
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:108
 msgid "every user"
 msgstr "全ユーザ"
 
 #: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:91
 msgid "This ACL grants it"
 msgstr "この ACL が付与"
 
 #: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:89
+#: src/features/security/security.record.ts:91
 msgid "This ACL doesn't grant it"
 msgstr "この ACL は付与しない"
 
@@ -3443,17 +3441,17 @@ msgid "A record must match every global rule and at least one group rule. Click 
 msgstr "レコードはすべてのグローバルルールと、少なくとも 1 つのグループルールに一致する必要があります。ルールをクリックするとドメインを表示します。"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:148
 msgid "Server (has_access)"
 msgstr "サーバ (has_access)"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "Odoo says: allowed"
 msgstr "Odoo の判定：許可"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "Odoo says: refused"
 msgstr "Odoo の判定：拒否"
 
@@ -3465,204 +3463,209 @@ msgstr "あなたに対するサーバの回答のみ：理由の表示にはア
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "別ユーザや試行グループのシミュレーションにはアクセス権 (base.group_erp_manager) が必要です。"
 
-#: src/features/security/security.record.ts:48
+#: src/features/security/security.record.ts:40
+#: src/features/security/security.tab.ts:63
+msgid "This model"
+msgstr "このモデル"
+
+#: src/features/security/security.record.ts:50
 msgid "From an error"
 msgstr "エラーから"
 
-#: src/features/security/security.record.ts:52
+#: src/features/security/security.record.ts:54
 msgid "Back to this page"
 msgstr "このページに戻る"
 
-#: src/features/security/security.record.ts:56
+#: src/features/security/security.record.ts:58
 msgid "the first record is checked"
 msgstr "最初のレコードを確認"
 
-#: src/features/security/security.record.ts:57
+#: src/features/security/security.record.ts:59
 msgid "rules blamed: %s"
 msgstr "原因のルール：%s"
 
-#: src/features/security/security.record.ts:58
+#: src/features/security/security.record.ts:60
 msgid "groups allowed: %s"
 msgstr "許可されるグループ：%s"
 
-#: src/features/security/security.record.ts:59
+#: src/features/security/security.record.ts:61
 msgid "operation not named in the message"
 msgstr "メッセージに操作名なし"
 
-#: src/features/security/security.record.ts:60
+#: src/features/security/security.record.ts:62
 msgid "no record in the message: debug mode adds them"
 msgstr "メッセージにレコードなし：デバッグモードで追加されます"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:63
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "開いているレコードなし：ACL のみ（ルールにはレコードが必要）。"
 
-#: src/features/security/security.record.ts:83
+#: src/features/security/security.record.ts:85
 msgid "An ACL of the user's groups grants it"
 msgstr "ユーザのグループの ACL が付与"
 
-#: src/features/security/security.record.ts:83
+#: src/features/security/security.record.ts:85
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "ユーザのグループのどの ACL も付与していない：拒否"
 
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:87
 msgid "one is enough"
 msgstr "1 つで十分"
 
-#: src/features/security/security.record.ts:92
+#: src/features/security/security.record.ts:94
 msgid "No ACL: only the superuser"
 msgstr "ACL なし：スーパーユーザのみ"
 
-#: src/features/security/security.record.ts:93
-#: src/features/security/security.record.ts:119
-#: src/features/security/security.record.ts:135
+#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:121
+#: src/features/security/security.record.ts:137
 msgid "→ for the user"
 msgstr "→ ユーザへの結果"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "The record matches this rule"
 msgstr "レコードはこのルールに一致"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "The record doesn't match this rule"
 msgstr "レコードはこのルールに一致しない"
 
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.record.ts:104
 msgid "Could not be checked: open the rule"
 msgstr "確認できません：ルールを開いてください"
 
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:115
 msgid "Global rules"
 msgstr "グローバルルール"
 
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:115
 msgid "the record must match every one"
 msgstr "レコードはすべてに一致する必要あり"
 
-#: src/features/security/security.record.ts:117
+#: src/features/security/security.record.ts:119
 msgid "Group rules"
 msgstr "グループルール"
 
-#: src/features/security/security.record.ts:117
+#: src/features/security/security.record.ts:119
 msgid "the record must match one of the user's"
 msgstr "レコードはユーザのルールのいずれかに一致する必要あり"
 
-#: src/features/security/security.record.ts:122
+#: src/features/security/security.record.ts:124
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "この操作に対するユーザのグループルールなし：制限なし"
 
-#: src/features/security/security.record.ts:123
+#: src/features/security/security.record.ts:125
 msgid "One of the user's group rules matches: enough"
 msgstr "ユーザのグループルールの 1 つが一致：十分"
 
-#: src/features/security/security.record.ts:123
+#: src/features/security/security.record.ts:125
 msgid "None of the user's group rules matches: refused"
 msgstr "ユーザのグループルールがどれも一致しない：拒否"
 
-#: src/features/security/security.record.ts:123
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:125
+#: src/features/security/security.record.ts:138
 msgid "Could not be checked"
 msgstr "確認できません"
 
-#: src/features/security/security.record.ts:133
+#: src/features/security/security.record.ts:135
 msgid "Rules of %s, through %s"
 msgstr "%s のルール（%s 経由）"
 
-#: src/features/security/security.record.ts:133
+#: src/features/security/security.record.ts:135
 msgid "counted as one global rule"
 msgstr "グローバルルール 1 つとして計算"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:138
 msgid "The parent record passes its rules"
 msgstr "親レコードはそのルールを満たす"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:138
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "親レコードがそのルールを満たさない：拒否"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "%s can do it"
 msgstr "%s は実行可能"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "%s is refused"
 msgstr "%s は拒否"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:145
 msgid "Not certain: a rule could not be checked"
 msgstr "不確定：確認できないルールがあります"
 
-#: src/features/security/security.record.ts:144
-#: src/features/security/security.record.ts:145
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
 msgid "Result"
 msgstr "結果"
 
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "あなたに対する Odoo 自身の回答（同じ会社で）"
 
-#: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:149
 msgid "The server disagrees with the simulation"
 msgstr "サーバの判定がシミュレーションと異なります"
 
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:154
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ 許可／一致 · ✗ 拒否／不一致 · · 適用外 · ? 不明 · ● ユーザがグループに所属 · ○ 未所属。ルールをクリックするとドメインを表示します。"
 
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:155
 msgid "Marks: %s, then %s."
 msgstr "マーク：%s、次に %s。"
 
-#: src/features/security/security.record.ts:162
-#: src/features/security/security.record.ts:179
+#: src/features/security/security.record.ts:164
+#: src/features/security/security.record.ts:181
 msgid "To allow it"
 msgstr "許可するには"
 
-#: src/features/security/security.record.ts:162
+#: src/features/security/security.record.ts:164
 msgid "No single group allows it."
 msgstr "単独で許可できるグループはありません。"
 
-#: src/features/security/security.record.ts:166
+#: src/features/security/security.record.ts:168
 msgid "Try"
 msgstr "試す"
 
-#: src/features/security/security.record.ts:167
+#: src/features/security/security.record.ts:169
 msgid "also adds: %s"
 msgstr "さらに追加：%s"
 
-#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:170
 msgid "Adding this group allows it"
 msgstr "このグループを追加すると許可"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:171
 msgid "Already allowed"
 msgstr "既に許可"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:171
 msgid "Still refused with this group"
 msgstr "このグループでも拒否"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:174
 msgid "No new right on other models."
 msgstr "他のモデルに新しい権限は付きません。"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:177
 msgid "Also opens, on %s other models:"
 msgstr "他の %s 個のモデルでも権限が付きます："
 
-#: src/features/security/security.record.ts:179
+#: src/features/security/security.record.ts:181
 msgid "Group to add"
 msgstr "追加するグループ"
 
-#: src/features/security/security.record.ts:180
+#: src/features/security/security.record.ts:182
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "追加グループが少ない順。ほか %s 件は非表示。グループをクリックすると、他に付く権限を表示します。"
 
-#: src/features/security/security.record.ts:181
+#: src/features/security/security.record.ts:183
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "追加グループが少ない順。グループをクリックすると、他に付く権限を表示します。"
 
-#: src/features/security/security.record.ts:189
+#: src/features/security/security.record.ts:191
 msgid "No model found in this message: is it an access error?"
 msgstr "このメッセージにモデルが見つかりません：アクセスエラーのメッセージですか？"
 
@@ -3771,10 +3774,6 @@ msgstr "再チェック"
 msgid "By model"
 msgstr "モデル別"
 
-#: src/features/security/security.tab.ts:63
-msgid "This model"
-msgstr "このモデル"
-
 #: src/features/security/security.tpl.html:33
 msgid "Archived too"
 msgstr "アーカイブ済も含む"
@@ -3828,19 +3827,19 @@ msgid "Create"
 msgstr "作成"
 
 #: src/features/security/security.ui.ts:24
-msgid "HIGH"
+msgid "High"
 msgstr "高"
 
 #: src/features/security/security.ui.ts:24
-msgid "MEDIUM"
+msgid "Medium"
 msgstr "中"
 
 #: src/features/security/security.ui.ts:24
-msgid "LOW"
+msgid "Low"
 msgstr "低"
 
 #: src/features/security/security.ui.ts:24
-msgid "INFO"
+msgid "Info"
 msgstr "情報"
 
 #: src/features/security/security.ui.ts:43

@@ -24,7 +24,7 @@ const SHOWN_MODELS = 40;
 
 export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
-  body.append(subjectLine(c, subject));
+  if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
   const tables = box();
   body.append(tables, paste(c));
   fill(tables, async () => {
@@ -36,7 +36,9 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
         note(x.server ? _t('Only the server\'s answer for you: the reasons need Access Rights (base.group_erp_manager).')
           : _t('Simulating another user or tried groups needs Access Rights (base.group_erp_manager).')));
     }
-    return frag(matrix(subject.resId ? `${subject.model} #${subject.resId}` : subject.model, modeHeads(), sections(sim, x, graph, other, ox), focus),
+    // this page's record: the header names it; another one (from an error) is named here
+    const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
+    return frag(matrix(what, modeHeads(), sections(sim, x, graph, other, ox), focus),
       legend(sim, other), fixList(sim, x, graph, c));
   });
 }

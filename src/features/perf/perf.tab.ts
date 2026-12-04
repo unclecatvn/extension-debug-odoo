@@ -15,7 +15,7 @@ import type { OdooContext } from '../../odoo/detect.ts';
 import { takeCallToProfile, type CallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
-import { errBox, pill } from '../../ui/components.ts';
+import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note, toolbar } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
@@ -52,7 +52,8 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const [recording, until] = await Promise.all([profilingState(), enabledUntil(a).catch(() => null)]);
   const out = box();
   out.className = 'subview-body';
-  out.append(recorder(recording, until, redraw));
+  const rec = recorder(recording, until, redraw);
+  out.append(rec.root);
 
   if (handed) {
     const slot = box();
@@ -67,6 +68,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const sessions = await readSessions(a).catch(() => []);
   const today = new Date().toISOString().slice(0, 10);
   const mine = sessions.filter((x) => isSessionOf(x.session, info.name));
+  rec.howto.hidden = !!recording || sessions.length > 0; // nothing profiled yet: what this is and how to go about it
   const chosen = s.session === 'all' ? 'all'
     : s.session && sessions.some((x) => x.session === s.session) ? s.session
       : recording ?? mine[0]?.session ?? sessions[0]?.session ?? null;
@@ -102,10 +104,9 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   }
 
   if (!rows.length) {
-    out.append(bar, note(recording
-      ? _t('Recording: do the slow action on the Odoo page, then ⟳.')
-      : chosen ? _t('No request in this session.') : _t('No profile yet: Start Profiling, use the Odoo page, then come back.')));
-    return frag(out, cleanup(chosen, info.name, rows, s, redraw));
+    // nothing profiled at all: the recorder's steps are the empty state, with nothing to filter or to delete
+    if (recording || sessions.length) out.append(bar, note(recording ? _t('Recording: do the slow action on the Odoo page, then ⟳.') : _t('No request in this session.')));
+    return frag(out, sessions.length ? cleanup(chosen, info.name, rows, s, redraw) : null);
   }
 
   // ---------- the requests, the one opened beside them ----------
@@ -165,10 +166,10 @@ function groupLabel(name: string): Pick<MxRow, 'label' | 'sub'> {
 }
 
 /** On / off, what it collects, until when the database allows it. */
-function recorder(recording: string | null, until: string | null, redraw: () => void): HTMLElement {
-  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, note: HTMLDivElement, steps: HTMLOListElement, out: HTMLDivElement }).refs;
-  r.steps.hidden = !!recording; // off: how to find out why a screen is slow
-  r.pill.replaceWith(pill(recording ? _t('RECORDING') : _t('off'), recording ? 'ok' : ''));
+function recorder(recording: string | null, until: string | null, redraw: () => void) {
+  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, note: HTMLDivElement, howto: HTMLDivElement, last: HTMLLIElement, out: HTMLDivElement }).refs;
+  r.last.append(...marks(_t('Come back and refresh (⟳): slowest requests first; click one to see why.'))); // ⟳ drawn as the button is
+  r.pill.replaceWith(pill(recording ? _t('Recording') : _t('Off'), recording ? 'ok' : ''));
   r.since.textContent = recording ? _t('since %s', recording.slice(11, 19)) : '';
   const fail = (e: unknown) => r.out.replaceChildren(errBox(e));
   const start = async () => {
@@ -202,11 +203,10 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     chip('traces_async', _t('Python stacks'), _t('Samples the Python stack every few ms, for the flame graph')),
     chip('qweb', 'QWeb', _t('The QWeb directives rendered and their time (reports, website pages)')));
   r.note.textContent = [
-    recording ? _t('Each request of this session writes an ir.profile; the panel\'s own are not listed.')
-      : _t('Odoo\'s built-in profiler: the SQL and Python of each request in this session (Settings rights).'),
+    recording && _t('Each request of this session writes an ir.profile; the panel\'s own are not listed.'),
     until ? _t('Allowed on this database until %s.', until) : _t('Not allowed on this database yet: Start Profiling asks for how long.'),
-  ].join(' ');
-  return r.root;
+  ].filter(Boolean).join(' ');
+  return r;
 }
 
 /** The collectors of the session recording, changed without stopping it. */
@@ -261,10 +261,11 @@ function cleanup(chosen: string | null, userName: string, rows: readonly Profile
     redraw();
   };
   const wrap = (fn: () => Promise<void>) => () => { void fn().catch((e: unknown) => out.replaceChildren(errBox(e))); };
-  const r = row(text(_t('Clean up:'), 'muted'),
+  const r = row(text(_t('Delete profiles:'), 'muted'),
     chosen && chosen !== 'all' && rows.length > 0 && button(_t('This session (%s)', rows.length), wrap(del(_t('This session'), [['session', '=', chosen]])), 'chip'),
     button(_t('Mine'), wrap(del(_t('Your sessions'), [['session', '=like', `% ${userName}`]])), 'chip', _t('Every session of %s', userName)),
     button(_t('All'), wrap(del(_t('Every session'), [])), 'chip', _t('Every profile of the database (Odoo deletes them after 30 days anyway)')));
   r.classList.add('perf-cleanup');
+  for (const b of r.querySelectorAll('button')) b.classList.add('danger'); // each deletes (docs/UI.md → Actions and safety)
   return box(r, out);
 }

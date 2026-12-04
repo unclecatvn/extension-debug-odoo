@@ -42,7 +42,7 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
   run(c.s.query);
 }
 
-const kind = (label: string, k: '' | 'ok' | 'info' | 'accent' | 'med' = 'accent') => pill(label, k);
+const kind = (label: string) => pill(label); // a kind of term: a neutral tag (docs/UI.md → Colour)
 
 async function search(q: string, c: TranslationsCtx): Promise<Node> {
   const lang = await myLang();
@@ -58,16 +58,16 @@ async function search(q: string, c: TranslationsCtx): Promise<Node> {
   const rows: MxRow[] = [];
   for (const t of code) rows.push({ label: [kind(_t('Code')), t.module], sub: t.exact ? undefined : _t('contains the text'),
     cells: [text(t.msgid, 'mono'), text(`${t.module}/i18n/${lang}.po`, 'mono')] });
-  for (const l of labels) rows.push({ label: [kind(l.selection ? _t('Selection') : _t('Field label'), 'info'), `${model}.${l.field}`],
+  for (const l of labels) rows.push({ label: [kind(l.selection ? _t('Selection') : _t('Field label')), `${model}.${l.field}`],
     cells: [text(l.en), text(_t('Field %s: its module\'s .po (model:ir.model.fields…), or Settings › Technical › Fields', l.field))] });
-  for (const m of menus) rows.push({ label: [kind(_t('Menu'), 'info'), m.complete_name], cells: [text(m.en), text(_t('Translate the menu\'s name in Odoo or in the module\'s .po'))] });
+  for (const m of menus) rows.push({ label: [kind(_t('Menu')), m.complete_name], cells: [text(m.en), text(_t('Translate the menu\'s name in Odoo or in the module\'s .po'))] });
   if (action && typeof action.name === 'string' && normalize(action.name) === q) {
     const en = typeof action.id === 'number' && typeof action.type === 'string'
       ? await call<{ name: string }[]>(action.type, 'read', [[action.id], ['name']], { context: { lang: 'en_US' } }).then((r) => r[0]?.name ?? '', () => '') : '';
-    rows.push({ label: [kind(_t('Action'), 'info'), String(action.xml_id || action.id || '')], cells: [text(en || '—'), text(_t('Translate the action\'s name in Odoo or in the module\'s .po'))] });
+    rows.push({ label: [kind(_t('Action')), String(action.xml_id || action.id || '')], cells: [text(en || '—'), text(_t('Translate the action\'s name in Odoo or in the module\'s .po'))] });
   }
-  for (const f of record) rows.push({ label: [kind(_t('Record'), 'ok'), `${model} #${resId}`], sub: f.field, cells: [text(f.en || '—'), text(_t('Edit it in Translations › Record'))] });
-  for (const v of views ?? []) rows.push({ label: [kind(_t('View'), 'ok'), v.view], cells: [text(v.source), text(_t('Edit it in Translations › View'))] });
+  for (const f of record) rows.push({ label: [kind(_t('Record')), `${model} #${resId}`], sub: f.field, cells: [text(f.en || '—'), text(_t('Edit it in Translations › Record'))] });
+  for (const v of views ?? []) rows.push({ label: [kind(_t('View')), v.view], cells: [text(v.source), text(_t('Edit it in Translations › View'))] });
 
   const out: (Node | null)[] = [];
   out.push(rows.length ? matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true)

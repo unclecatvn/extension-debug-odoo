@@ -7,11 +7,15 @@
     <div class="row" data-ref="line"><span data-ref="pill"></span><span class="grow" data-ref="since"></span><span data-ref="actions"></span></div>
     <div class="row perf-collectors" data-ref="collectors"></div>
     <div class="muted perf-note" data-ref="note"></div>
-    <ol class="perf-steps" data-ref="steps" hidden>
-      <li data-i18n="text">Start profiling (Odoo's built-in profiler, administrators only).</li>
-      <li data-i18n="text">Do the slow action on the Odoo page: open the record, save, confirm…</li>
-      <li data-i18n="text">Come back and refresh (⟳): slowest requests first; click one to see why.</li>
-    </ol>
+    <!-- Nothing profiled yet (the empty state): what this is, and the three steps. -->
+    <div class="perf-howto" data-ref="howto" hidden>
+      <div data-i18n="text">Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights).</div>
+      <ol class="perf-steps">
+        <li data-i18n="text">Start profiling (Odoo's built-in profiler, administrators only).</li>
+        <li data-i18n="text">Do the slow action on the Odoo page: open the record, save, confirm…</li>
+        <li data-ref="last"></li>
+      </ol>
+    </div>
     <div data-ref="out"></div>
   </div>
 </template>

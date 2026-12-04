@@ -128,6 +128,8 @@ export function subnav<V extends string>(views: readonly [V, string][], current:
   mark(current);
   nav.append(...buttons.map(([, b]) => b));
   roving(nav, 'button', () => 'x');
+  // it sticks; what sticks under it (a filter bar, a pane) starts at its height, which changes when it wraps (panel.css)
+  new ResizeObserver(() => nav.closest<HTMLElement>('.subview')?.style.setProperty('--subnav-h', `${nav.offsetHeight}px`)).observe(nav);
   return nav;
 }
 

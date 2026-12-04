@@ -15,8 +15,9 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | The plain pieces (`button()`, `box()`, `row()`, `toolbar()`, `text()`, `link()`, `title()`, `plainList()`): one of each, in `ui/parts.ts` | ✅ |
 | Components still to merge: one list and detail (`.groups-md`), one facts list, one card (`part()`), one code box; `aria-expanded` on a row that unfolds; `data-tip` for `title` | ⏳ |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
-| Shell and skeleton still to do: the sub-nav and the toolbar sticky together, the verdict strip, tables at full width | ⏳ |
-| The nine tabs on the skeleton | ⏳ |
+| Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
+| The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
+| Still to do in the tabs: a toolbar's actions past five under "⋯", a row's detail replacing the list on the narrow panel, Record and RPC on real columns | ⏳ |
 | Popup, launcher, website demo (`website/panel/`, copied by hand), screenshots | ⏳ |
 
 ## Principles
@@ -122,7 +123,7 @@ Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA
 
 Top to bottom. A tab takes the parts it needs, always in this order:
 
-1. **Sub-nav** (`subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). It wraps when narrow: every view stays in sight. To come: it sticks, with the toolbar under it.
+1. **Sub-nav** (`subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). It wraps when narrow: every view stays in sight. It sticks, the view's filter bar under it.
 2. **Toolbar**: the search or filter field first, then the filters (toggle chips), then the actions at the end: five at most, one of them primary, the rest under "⋯". Sticky under the sub-nav.
 3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › One field: the field and what it is now; Perf: the diagnosis).
 4. **Content**: a list, a table or matrix, a list and its detail, or the console.
@@ -147,7 +148,7 @@ Sources: Primer navigation (narrow viewports) · NN/g data tables.
 - Text wraps. An identifier or a path the user must read is never cut; where a cut is unavoidable, the full text is on hover and on focus.
 - Rows are separated by a 1px `--line` and tinted on hover. No stripes.
 - A row shows its one or two actions always, not only on hover; more go under "⋯".
-- An empty cell is empty. "Does not apply" is "—".
+- An empty cell is empty. "Does not apply" is "·" among marks, "—" among values.
 - Narrow: the least important columns move into the row's detail before the table scrolls sideways.
 - Wide: a table is as wide as its columns need, not as the screen. A row's label and its marks stay within one glance.
 

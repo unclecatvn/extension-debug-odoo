@@ -31,7 +31,7 @@ export function overviewPart(parent: HTMLElement, state: PageState, main: Promis
     const views = comp?.views ?? null;
     const current = views?.find((v) => v.view.id === comp?.view.id)?.view;
     if (comp) {
-      fact(_t('View'), pill(comp.type, 'accent'), current?.xml_id ? copyable(current.xml_id) : `#${comp.view.id}`,
+      fact(_t('View'), pill(comp.type), current?.xml_id ? copyable(current.xml_id) : `#${comp.view.id}`,
         current && pill(current.name), current?.xml_id && `#${comp.view.id}`);
       if (current?.arch_fs) fact(_t('File'), copyable(current.arch_fs, 'mono'));
     } else if (!state.viewType) fact(_t('View'), _t('none: a client action (%s)', String(state.action?.tag ?? state.action?.type ?? '?')));

@@ -64,7 +64,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
   h.icon.hidden = true;
   h.icon.addEventListener('load', () => { h.icon.hidden = false; });
   void detail.then((d) => { if (d.icon) h.icon.src = new URL(d.icon, origin).href; }, () => {});
-  h.meta.append(...[copyable(m.name), statePill(m.state), m.application && pill(_t('App'), 'accent'), m.category_id && pill(m.category_id[1]),
+  h.meta.append(...[copyable(m.name), statePill(m.state), m.application && pill(_t('App')), m.category_id && pill(m.category_id[1]),
     m.auto_install && tip(pill(_t('auto-install')), _t('Installs itself once all its dependencies are installed')),
     m.to_buy && pill(_t('Enterprise'), 'info')].filter((x): x is HTMLElement => !!x));
   if (m.summary) h.summary.textContent = m.summary;
