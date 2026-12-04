@@ -16,6 +16,7 @@ import {
   callStats, columnType, columnsOf, isRecordset, kindOf, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
 } from './code.logic.ts';
 import { box, button, link, row, text, tpl } from './code.ui.ts';
+import { facts } from '../../ui/parts.ts';
 
 export const MAX_ROWS = 500;
 
@@ -179,13 +180,10 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
   } else if (kind === 'dict') {
     const obj = v as Record<string, unknown>;
     head(pill(_t('dict')), text(_t('%s keys', Object.keys(obj).length), 'muted'));
-    const { list } = tpl('facts', { list: HTMLDListElement }).refs;
+    const { list, fact } = facts('value-facts');
     for (const [k, x] of Object.entries(obj)) {
-      const fr = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
-      fr.label.textContent = k;
       const xk = kindOf(x);
-      fr.value.append(xk === 'dict' || xk === 'list' || xk === 'table' || xk === 'rows' ? jsonView(x, 1) : cell(x, f, columnType(k, [x])));
-      list.append(fr.label.parentElement!);
+      fact(k, xk === 'dict' || xk === 'list' || xk === 'table' || xk === 'rows' ? jsonView(x, 1) : cell(x, f, columnType(k, [x])));
     }
     r.body.append(list);
   } else if (kind === 'bytes') {

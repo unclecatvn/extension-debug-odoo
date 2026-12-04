@@ -1,6 +1,5 @@
-// What the tabs are built with: buttons, boxes and rows, text, links, numbered parts that fold, notes, segmented
-// controls, the sub-nav. Markup in components.tpl.html, styles in panel.css.
-import { rememberedOpen } from './cards.ts';
+// What the tabs are built with: buttons, boxes and rows, text, links, names and their values, notes, segmented
+// controls, the sub-nav (a tab's cards: cards.ts). Markup in components.tpl.html, styles in panel.css.
 import { marks, tpl } from './components.ts';
 import { roving } from './dom.ts';
 import { tip } from './tooltip.ts';
@@ -47,36 +46,31 @@ export function title(value: string): HTMLHeadingElement {
   return t;
 }
 
+/** Names and their values (docs/UI.md → Components, Facts): `fact(label, ...value)` adds a line and returns the value's
+ * box, to fill later. */
+export function facts(cls = '') {
+  const { list } = tpl('facts', { list: HTMLDListElement }).refs;
+  if (cls) list.classList.add(cls);
+  const fact = (label: string, ...value: Child[]): HTMLElement => {
+    const r = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
+    r.label.textContent = label;
+    list.append(r.label.parentElement!);
+    return fill(r.value, value);
+  };
+  return { list, fact };
+}
+
+/** The entries of `obj` as facts, each value as text in the code font (an object as its JSON). */
+export function kv(obj: Record<string, unknown>): HTMLElement {
+  const f = facts('kv');
+  for (const [k, v] of Object.entries(obj)) f.fact(k, v !== null && typeof v === 'object' ? JSON.stringify(v) : String(v ?? ''));
+  return f.list;
+}
+
 export function plainList(items: readonly (string | Node)[]): HTMLUListElement {
   const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
   for (const x of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.append(x); list.append(item); }
   return list;
-}
-
-/**
- * A part of a tab told as a story, appended to `parent`: open unless the user folded it (remembered as `<tab>:<key>`). Its body is
- * built by `lazy(build)` when first open, so a folded part costs nothing; `open()` unfolds it from code (a link from
- * another part). Its tools stay usable folded, and using them doesn't fold or unfold it.
- */
-export function part(parent: HTMLElement, key: string, no: string, title: string) {
-  const r = tpl('part', { part: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, sub: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
-  r.no.textContent = no;
-  r.title.textContent = title;
-  r.part.dataset.key = key;
-  r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
-  const state = rememberedOpen(`${parent.id}:${key}`, true);
-  let build: (() => void) | null = null;
-  let built = false;
-  const ensure = () => { if (!built && build && r.part.open) { built = true; build(); } };
-  r.part.addEventListener('toggle', () => { state.remember(r.part.open); ensure(); });
-  r.part.open = state.open;
-  parent.append(r.part);
-  return {
-    ...r,
-    /** what fills the body, on first opening */
-    lazy(fn: () => void) { build = fn; ensure(); },
-    open() { r.part.open = true; ensure(); },
-  };
 }
 
 /** Why something is missing, a hint, or a table's legend: its marks drawn as the table draws them. */

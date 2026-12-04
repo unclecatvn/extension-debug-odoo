@@ -7,14 +7,14 @@ import { _t, N_ } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
-import { countText, fill, filterBox } from '../../ui/cards.ts';
+import { countText, fill, filterBox, part } from '../../ui/cards.ts';
 import { xmlInline } from '../../ui/code.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { archFields, fieldSteps, moduleOf, type Step } from './arch.logic.ts';
 import type { Composition } from './view.data.ts';
 import { pagePick, type FormField, type FormFields, type Modifier } from './view.injected.ts';
 import { inspect, inspectedField, onInspect, revealLine } from './view.state.ts';
-import { frag, note, part } from '../../ui/parts.ts';
+import { frag, note } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 const MODIFIERS = ['invisible', 'readonly', 'required'] as const;

@@ -11,7 +11,7 @@ import { tip } from '../../ui/tooltip.ts';
 import { keyGroups, searchUsers } from './security.data.ts';
 import { shortError, type Finding, type Level } from './security.logic.ts';
 import html from './security.tpl.html';
-import { box, button, plainList, title } from '../../ui/parts.ts';
+import { box, button, facts as factList, plainList, title } from '../../ui/parts.ts';
 
 export const tpl = templates(html, translateDom);
 
@@ -69,14 +69,11 @@ export function domainDetail(domain: string, ev: { domain: unknown } | { error: 
 
 /** Key / value lines, each value as its type reads best: a boolean as ✓ / ✗, a number or identifier in code font. */
 export function facts(entries: [string, unknown][]): HTMLElement {
-  const { list } = tpl('facts', { list: HTMLDListElement }).refs;
+  const { list, fact } = factList();
   for (const [k, v] of entries) {
-    const f = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
-    f.label.textContent = k;
-    if (typeof v === 'boolean') f.value.append(symbol(v));
-    else if (v instanceof Node) f.value.append(v);
-    else { f.value.textContent = v == null || v === '' ? '—' : String(v); f.value.classList.add('mono'); }
-    list.append(f.label.parentElement!);
+    if (typeof v === 'boolean') fact(k, symbol(v));
+    else if (v instanceof Node) fact(k, v);
+    else fact(k, v == null || v === '' ? '—' : String(v)).classList.add('mono');
   }
   return list;
 }

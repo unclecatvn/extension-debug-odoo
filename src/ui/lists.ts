@@ -18,6 +18,9 @@ export type DetailBuilder = () => Node | null | undefined | Promise<Node | null 
  */
 export function expandable<E extends HTMLElement>(li: E, detail?: DetailBuilder): E {
   li.tabIndex = 0;
+  // ponytail: the row itself says whether it is open. A list item is not among the roles aria-expanded is defined
+  // for (screen readers read it on what has the focus all the same); a button of its own in each row when one is added.
+  li.setAttribute('aria-expanded', 'false');
   li.addEventListener('keydown', (ev) => {
     if (ev.target === li && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); li.click(); }
   });
@@ -26,8 +29,9 @@ export function expandable<E extends HTMLElement>(li: E, detail?: DetailBuilder)
     if (own && li.contains(own)) return; // not an ancestor: a row nested in another row's .detail still toggles
     const list = li.parentElement;
     const md = WIDE.matches && list ? panes.get(list) : undefined;
-    if (md && list) for (const o of list.children) if (o !== li) o.classList.remove('open');
+    if (md && list) for (const o of list.children) if (o !== li) { o.classList.remove('open'); o.setAttribute('aria-expanded', 'false'); }
     const open = li.classList.toggle('open');
+    li.setAttribute('aria-expanded', String(open));
     if (detail && !details.has(li)) {
       const { detail: d } = tpl('row-detail', { detail: HTMLDivElement }).refs;
       d.append(loading());

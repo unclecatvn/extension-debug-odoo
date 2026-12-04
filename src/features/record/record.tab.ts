@@ -11,7 +11,7 @@ import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
 import { block, countText, filterBox } from '../../ui/cards.ts';
-import { copyable, copyText, empty, errBox, kv, listHead, odooLink, pill, pre } from '../../ui/components.ts';
+import { copyable, copyText, empty, errBox, listHead, odooLink, pill, pre } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { expandable } from '../../ui/lists.ts';
@@ -21,6 +21,7 @@ import { copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJso
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
 import { readValues } from './record.data.ts';
+import { kv } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
 let panel: PanelContext | null = null;

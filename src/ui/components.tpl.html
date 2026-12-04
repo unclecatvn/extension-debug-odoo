@@ -34,12 +34,12 @@
   </div>
 </template>
 
-<!-- Key / value list; one kv-row per entry. -->
-<template data-tpl="kv">
-  <dl class="kv" data-ref="list"></dl>
+<!-- Names and their values (parts.ts → facts, kv): one fact per line. -->
+<template data-tpl="facts">
+  <dl class="facts" data-ref="list"></dl>
 </template>
-<template data-tpl="kv-row">
-  <div class="kv-row"><dt data-ref="key"></dt><dd data-ref="value"></dd></div>
+<template data-tpl="fact">
+  <div class="fact"><dt data-ref="label"></dt><dd data-ref="value"></dd></div>
 </template>
 
 <!-- A field name, model, xmlid…: clicking copies it (✓ for a second). Extra classes added by the code. -->
@@ -75,11 +75,6 @@
 <!-- A table with a pane beside it (lists.ts → tablePane): on the wide panel a row's detail shows in the pane (matrix.ts). -->
 <template data-tpl="table-pane">
   <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
-</template>
-
-<!-- A tab's collapsible card (cards.ts → block): closed until its title is clicked, its body built on first opening. -->
-<template data-tpl="block">
-  <details class="card" data-ref="card"><summary><span class="part-no" data-ref="no" hidden></span><h3 data-ref="title"></h3></summary><div class="card-body" data-ref="body"></div></details>
 </template>
 
 <!-- A tab's only card (cards.ts → card): no title, its body built right away. -->
@@ -151,8 +146,8 @@
   <button type="button" class="chip json-more" data-ref="button"></button>
 </template>
 
-<!-- A part of a tab told as a story (parts.ts → part), folded by its title: number, title, a one-line summary, its tools (segmented control,
-     search), which work folded too and don't fold it. -->
+<!-- A tab's card (cards.ts → part, block), folded by its title: its number (a tab told as numbered parts), title, a
+     one-line summary, its tools (segmented control, search), which work folded too and don't fold it. -->
 <template data-tpl="part">
   <details class="card part" data-ref="part">
     <summary class="part-head">

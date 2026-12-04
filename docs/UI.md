@@ -14,7 +14,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Icons: one set as masks, one stroke, three sizes; no pictograph from a font; the marks of a text drawn from the set | ✅ |
 | The plain pieces (`button()`, `box()`, `row()`, `toolbar()`, `text()`, `link()`, `title()`, `plainList()`): one of each, in `ui/parts.ts` | ✅ |
 | One tooltip (a `title` is taken over by the panel's own), one table and pane (`tablePane()`), one look for names and values, one short code box (`.code-plain`), `aria-expanded` on a table's row that opens | ✅ |
-| Components still two: a list and its pane (`masterDetail()`) and a table and its pane (`tablePane()`); `kv()` and the tabs' own facts lists (one look, two helpers); `block()` and `part()`; a list's row that unfolds has no `aria-expanded` (it needs a button of its own) | ⏳ |
+| One card (`part()`, and `block()` its use with a body built on opening), one facts list (`facts()`, and `kv()` its use for plain values), `aria-expanded` on a list's row that opens | ✅ |
+| Still two, on purpose for now: a list and its pane (`masterDetail()`, rows of a `<ul>`) and a table and its pane (`tablePane()`, rows of a `<table>`): one layout, two kinds of rows. A list's row carries `aria-expanded` itself; a button of its own in each row is the stricter form | ⏳ |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
@@ -171,8 +172,8 @@ One of each. The last column is what merges into it.
 | Alert | `.alert` + `.ok` `.warn` `.err` `.info`: mark, text, an action or two; `errBox()` is the `.err` one | what happened, what is wrong | `.error` stays for a short error beside its field |
 | Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
 | Loading | `loading()` | a wait over 1 s | |
-| Facts | `kv()` | names and their values | `.facts`, `.kv-line`, `.value-facts` |
-| Card | `block()` | a titled section that folds, open by default | `part()`; the numbered parts of View |
+| Facts | `facts()`; `kv()` for plain values in the code font | names and their values | `.kv-line` |
+| Card | `part()`; `block()` when one function builds its body on first opening | a titled section that folds: what a tab is for is open the first time | |
 | List and detail | `masterDetail()` for a list, `tablePane()` for a table | see above | one of the two |
 | Dialog | `confirmAction()`, `askText()` (`ui/dialog.ts`), a native `<dialog>` | confirming what cannot be undone; asking for a name | |
 | Tooltip | `data-tip`, on hover and on focus; a `title` becomes one on first hover (`ui/tooltip.ts`) | the name of an icon, the full text of a cut one | |

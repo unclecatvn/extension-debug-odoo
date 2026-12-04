@@ -4,14 +4,14 @@
 import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { groupNames } from '../../odoo/reads.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, part } from '../../ui/cards.ts';
 import { xmlCode, xmlInline, type CodeBlock, type LineMark } from '../../ui/code.ts';
 import { copyable, copyText, details, odooLink, pill } from '../../ui/components.ts';
 import { expandable, masterDetail, WIDE } from '../../ui/lists.ts';
 import { fieldSteps, moduleOf, specsOf, type ViewSummary } from './arch.logic.ts';
 import type { ComposedView, Composition } from './view.data.ts';
 import { inspectedField, onInspect, setRevealer } from './view.state.ts';
-import { frag, note, part, segmented } from '../../ui/parts.ts';
+import { frag, note, segmented } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 export function compositionPart(parent: HTMLElement, origin: string, comps: { type: string; promise: Promise<Composition | null> }[]) {

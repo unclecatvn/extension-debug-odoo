@@ -12,9 +12,9 @@
 //   Uninstall     Odoo's own preview (base.module.uninstall): the modules removed with it, the models whose data is
 //                 dropped; then confirm, then type its name
 import { N_, _t } from '../../i18n/i18n.ts';
-import { copyable, kv, marks, odooLink, pill } from '../../ui/components.ts';
+import { copyable, marks, odooLink, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, kv, note } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { dependencyDiagram } from './apps.graph.ts';
 import { hasIndexHtml, readDetail, readModels, readXmlIds, uninstallPreview, type ModuleDetail } from './apps.data.ts';

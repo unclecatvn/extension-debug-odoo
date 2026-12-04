@@ -9,6 +9,7 @@ import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
 import { afterWrite, stopTrying, type SecurityCtx } from './security.state.ts';
 import { box, button, errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
+import { facts } from '../../ui/parts.ts';
 
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
@@ -16,12 +17,8 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   // set once, the settings fold to one line: the answer below comes first (docs/UI.md → Principles)
   r.fold.open = !!s.barOpen;
   r.fold.addEventListener('toggle', () => { s.barOpen = r.fold.open; });
-  const fact = (label: string) => {
-    const f = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
-    f.label.textContent = label;
-    r.facts.append(f.label.parentElement!);
-    return f.value;
-  };
+  const { list, fact } = facts();
+  r.facts.replaceWith(list);
   const archived = { value: s.archived, set: (v: boolean) => { s.archived = v; } };
   const out = box();
 

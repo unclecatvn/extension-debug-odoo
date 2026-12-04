@@ -3,12 +3,12 @@
 // fields, the other views of the action.
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, part } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import type { FormFields } from './view.injected.ts';
 import { moduleOf } from './arch.logic.ts';
 import { actionRef, actionXmlId, menusOf, type Composition } from './view.data.ts';
-import { frag, part } from '../../ui/parts.ts';
+import { facts, frag } from '../../ui/parts.ts';
 import { tpl } from './view.ui.ts';
 
 const MODULES_SHOWN = 8;
@@ -19,13 +19,7 @@ export function overviewPart(parent: HTMLElement, state: PageState, main: Promis
   p.lazy(() => fill(p.body, async () => {
     const [comp, searchComp, fields] = await Promise.all([main, search, form].map((x) => x?.catch(() => null) ?? null)) as
       [Composition | null, Composition | null, FormFields | null];
-    const { list } = tpl('facts', { list: HTMLDListElement }).refs;
-    const fact = (label: string, ...value: (Node | string | null | false | undefined)[]) => {
-      const r = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
-      r.label.textContent = label;
-      r.value.append(...value.filter((v): v is Node | string => !!v));
-      list.append(r.label.parentElement!);
-    };
+    const { list, fact } = facts();
 
     // the view on screen
     const views = comp?.views ?? null;

@@ -64,17 +64,6 @@ export function errBox(e: unknown): HTMLElement {
   return root;
 }
 
-export function kv(obj: Record<string, unknown>): HTMLElement {
-  const { root, refs } = tpl('kv', { list: HTMLDListElement });
-  for (const [k, v] of Object.entries(obj)) {
-    const row = tpl('kv-row', { key: HTMLElement, value: HTMLElement });
-    row.refs.key.textContent = k;
-    row.refs.value.textContent = v !== null && typeof v === 'object' ? JSON.stringify(v) : String(v ?? '');
-    refs.list.append(row.root);
-  }
-  return root;
-}
-
 type PolicyDoc = Document & { permissionsPolicy?: { allowsFeature(f: string): boolean }; featurePolicy?: { allowsFeature(f: string): boolean } };
 
 /** Whether this document may use the Clipboard API. The panel is a frame of the Odoo page (it asks for clipboard-write,
