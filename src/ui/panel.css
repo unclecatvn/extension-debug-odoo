@@ -142,7 +142,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 :is(.chip, .pill)[data-icon]:not(:empty)::before, .pill.lock::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, tbody.foldable .mx-section th::before { margin-inline-end: 4px; }
 .copied::after, a[target=_blank]:not(:empty)::after, .opens-tab::after { margin-inline-start: 4px; } /* the new-tab arrow follows its label, on a link and on a button alike */
 .copied::after { color: var(--ok); }
-[dir=rtl] :is(a[target=_blank], .opens-tab)::after, [dir=rtl] :is([data-icon=external], [data-icon=detach])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there */
+[dir=rtl] :is(a[target=_blank], .opens-tab)::after, [dir=rtl] :is([data-icon=external], [data-icon=detach], [data-icon=back])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there */
 .tabs button::before, .icon-btn::before, .aside-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
 .popup .info::before { color: var(--muted); }
 [data-icon=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"); }
@@ -175,6 +175,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=dot] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='7.7' fill='black' stroke='none'/></svg>"); }
 [data-icon=half] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='6.4'/><path d='M12 5.6a6.4 6.4 0 0 0 0 12.8z' fill='black' stroke='none'/></svg>"); }
 [data-icon=ring] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='6.4'/></svg>"); }
+[data-icon=back] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m12 19-7-7 7-7'/><path d='M19 12H5'/></svg>"); }
 [data-icon=plus] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 12h14'/><path d='M12 5v14'/></svg>"); }
 [data-icon=lock], .pill.lock { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"); }
 [data-icon=users] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><path d='M16 3.128a4 4 0 0 1 0 7.744'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><circle cx='9' cy='7' r='4'/></svg>"); }
@@ -564,8 +565,17 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .module-picker label.pick > .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line per module */
 .module-picker .list > li:not([hidden]) { display: block; } /* one line even in the wide 2-column layout */
 
-/* masterDetail() (RPC, Perf): the pane beside the list only exists on a wide panel; narrow, rows unfold in place */
-.master-detail > .pane { display: none; }
+/* A list and its detail (lists.ts → masterDetail, tablePane): wide, the pane is beside the list; narrow, the pane only shows
+   once the user opened a row (.showing-detail on the wrapper) and then it takes the list's place, a back bar over it */
+.master-detail > .pane, .groups-pane { display: none; }
+.pane-back { display: none; }
+.pane > .detail { display: block; margin: 0; cursor: auto; } /* its row's detail, shown in the pane in either layout */
+@media (max-width: 899.98px) {
+  .showing-detail > :is(.pane, .groups-pane) { display: block; scroll-margin-top: var(--stick-top, 0px); }
+  .showing-detail > :is(.list, .groups-list) { display: none; }
+  .pane-back { display: block; position: sticky; top: var(--stick-top, 0px); z-index: 1; padding: 6px 2px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .card .pane-back { background: var(--surface); } /* View: the list's card */
+}
 
 /* Wide panel (full screen), like an editor (last in the file: it overrides the rules above): one header line, the tabs in a
    sidebar on the left, the content on one surface beside it (docs/UI.md → Layout, Wide). */
@@ -653,7 +663,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .master-detail > .list > li.open .pill.accent { background: var(--surface); } /* a tag of the accent's tint ("This page") kept a tag on the row of that tint */
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
   .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block, both measured (lists.ts → stickUnder); 52px: the header, in full screen */
-  .pane > .detail { display: block; margin: 0; cursor: auto; }
   .pane > .empty { padding-top: 48px; }
 }
 .btn.warn { color: var(--warn); } /* rpc.tab.ts: Copy as cURL wrote warnings (unnamed JSON-2 arguments); its title lists them */
@@ -879,7 +888,6 @@ button[data-tip] { cursor: pointer; }
 .cov-low { color: var(--warn); font-weight: 600; }
 
 /* Security › Groups: the list, and the group opened beside it (wide panel) or under its row */
-.groups-pane { display: none; }
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
   .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }

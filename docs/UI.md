@@ -20,7 +20,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
 | The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
-| Still to do in the tabs: a toolbar's actions past five under "⋯", a row's detail replacing the list on the narrow panel, Record and RPC on real columns | ⏳ |
+| Still to do in the tabs: a toolbar's actions past five under "⋯", Record and RPC on real columns | ⏳ |
 | Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
@@ -157,7 +157,7 @@ Sources: Carbon data table (toolbar) · VS Code views · Pencil & Paper filterin
 One implementation (`masterDetail()`), in every tab that has one.
 
 - 760px and more: the list and the detail side by side, the detail staying in sight while the list scrolls.
-- Narrower: one pane at a time. The detail takes the list's place, with a way back that returns to the same row.
+- Narrower: one pane at a time. The detail takes the list's place (`.showing-detail` on the wrapper), under a sticky Back bar that returns to the list as it was: same scroll, the row focused. Typing in the tab's filter also returns. A row the user opened stays opened when the tab is drawn again; a row only opened by default (View's own view, Security's first group) never replaces the list. The detail lives in the pane in both layouts, so a change of width keeps the row opened.
 - A row unfolds in place only for a few short facts (a field's definition). Anything with its own actions or its own scrolling opens as the detail.
 
 Sources: Primer navigation (narrow viewports) · NN/g data tables.

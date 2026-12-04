@@ -4,7 +4,7 @@
 // Every symbol explains itself on hover (tooltip.ts). Markup: components.tpl.html (matrix, mx-*, sym).
 import { N_, _t } from '../i18n/i18n.ts';
 import { breakable, errBox, loading, marks, tpl } from './components.ts';
-import { WIDE, stickyAbove } from './lists.ts';
+import { WIDE, closePane, openIn, opensOn, reveal, setPane, stickyAbove } from './lists.ts';
 import { tip } from './tooltip.ts';
 
 /** true / false / null: could not be told. */
@@ -24,8 +24,11 @@ export interface MxRow {
   q?: string;
   /** what a filter can keep it by (filterMatrix's `keep`) */
   tags?: string[];
-  /** its detail open from the start */
-  open?: boolean;
+  /** its detail open from the start: `true` when the user chose it (it stays open when the tab is drawn again, and
+   * replaces the list on the narrow panel), 'default' when it is only there to fill the pane (wide panel) */
+  open?: boolean | 'default';
+  /** called when the user opens this row's detail in the pane (true) or leaves it (false) */
+  choose?: (on: boolean) => void;
   /** found again by it: tr[data-id] */
   id?: string;
 }
@@ -54,10 +57,11 @@ function fillCell(td: HTMLTableCellElement, c: Cell) {
 /**
  * A table: `heads` name the columns after the first; `sections` group the rows under a title line (folding by it when
  * asked). `focus`: a column to underline (the operation an error named). A row with a detail opens it below on click.
+ * With a `pane` (lists.ts → tablePane) it opens there instead: beside the table, or in its place when narrow.
  * `numeric`: the indexes (in `heads`) of the columns of numbers, aligned to the end, head and cells alike.
  */
 export function matrix(first: string, heads: readonly string[], sections: readonly MxSection[], focus = -1, wide = false,
-  /** a pane beside the table: on a wide panel a row's detail shows there (one at a time) instead of under the row */
+  /** a pane for the row's detail (one at a time) instead of under the row */
   pane?: HTMLElement, numeric: readonly number[] = []): HTMLTableElement {
   const t = tpl('matrix', { head: HTMLTableRowElement, first: HTMLTableCellElement }).refs;
   const table = t.head.closest('table')!;
@@ -87,26 +91,7 @@ export function matrix(first: string, heads: readonly string[], sections: readon
     table.append(sec.body);
   }
   stickHead(table);
-  if (pane) followLayout(table);
   return table;
-}
-
-/** Full screen on / off (lists.ts: WIDE) with a pane: the detail open moves between under its row and the pane, never
- * shown in both. */
-function followLayout(table: HTMLTableElement) {
-  const sync = () => {
-    if (!table.isConnected) { WIDE.removeEventListener('change', sync); return; } // re-rendered away
-    if (WIDE.matches) {
-      const open = [...table.querySelectorAll<HTMLTableRowElement>('tr.opens.open')];
-      for (const r of open) { r.classList.remove('open'); if (r.nextElementSibling?.classList.contains('mx-detail')) (r.nextElementSibling as HTMLElement).hidden = true; }
-      open[0]?.click(); // into the pane
-    } else {
-      const selected = table.querySelector<HTMLTableRowElement>('tr.selected');
-      selected?.classList.remove('selected');
-      selected?.click(); // unfolds under it
-    }
-  };
-  WIDE.addEventListener('change', sync);
 }
 
 /** The column names stay in sight while the table scrolls by: under the sticky bar above the table if there is one (a
@@ -147,17 +132,19 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
   x.row.tabIndex = 0;
   x.row.setAttribute('aria-expanded', 'false');
   let d: HTMLTableRowElement | null = null;
-  const toggle = () => {
-    if (pane && WIDE.matches) { // master / detail: the row selected, its detail in the pane
+  const toggle = (user = true, scroll = user) => {
+    if (pane) { // master / detail: the row selected, its detail in the pane
+      const own = x.row.classList.contains('selected');
       for (const o of table.querySelectorAll('tr.selected')) { o.classList.remove('selected'); o.setAttribute('aria-expanded', 'false'); }
+      if (!opensOn(pane, own)) { r.choose?.(false); closePane(pane); return; }
       x.row.classList.add('selected');
       x.row.setAttribute('aria-expanded', 'true');
-      pane.replaceChildren(loading());
-      Promise.resolve().then(build).then((n) => pane.replaceChildren(n), (e: unknown) => pane.replaceChildren(errBox(e)));
+      const back = () => { x.row.classList.remove('selected'); x.row.setAttribute('aria-expanded', 'false'); r.choose?.(false); closePane(pane); };
+      openIn(pane, loading(), x.row, back, user, scroll);
+      if (user) r.choose?.(true);
+      const show = (n: Node) => { if (!x.row.classList.contains('selected')) return; setPane(pane, n, x.main.textContent ?? ''); if (user) reveal(pane); };
+      Promise.resolve().then(build).then(show, (e: unknown) => show(errBox(e)));
       return;
-    }
-    if (pane && (!d || d.hidden)) { // master / detail on a narrow panel: one row open at a time, like the pane
-      for (const o of table.querySelectorAll<HTMLTableRowElement>('tr.open')) if (o !== x.row) o.click();
     }
     if (!d) {
       const dt = tpl('mx-detail', { row: HTMLTableRowElement, cell: HTMLTableCellElement }).refs;
@@ -172,7 +159,15 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
   };
   x.row.addEventListener('click', (e) => { if (!(e.target as Element).closest('button, a, input, label')) toggle(); });
   x.row.addEventListener('keydown', (e) => { if (e.target === x.row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
-  if (r.open) queueMicrotask(toggle); // once the row is in its table
+  if (r.open === true) queueMicrotask(() => toggle(true, false)); // once the row is in its table
+  else if (r.open && pane) { // only there to fill the pane: wide, not narrow (where it would replace the list)
+    queueMicrotask(() => { if (WIDE.matches) toggle(false); });
+    const onWide = () => {
+      if (!table.isConnected) WIDE.removeEventListener('change', onWide); // drawn again
+      else if (WIDE.matches && !table.querySelector('tr.selected')) toggle(false);
+    };
+    WIDE.addEventListener('change', onWide);
+  }
   return [x.row];
 }
 

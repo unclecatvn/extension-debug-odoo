@@ -36,8 +36,8 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     const rulesPer = new Map<number, number>();
     for (const r of rules ?? []) for (const g of r.groups) rulesPer.set(g, (rulesPer.get(g) ?? 0) + 1);
     const held = (id: number) => people.some((u) => u.groupIds.has(id));
-    const opened = c.s.group != null && graph.byId.has(c.s.group) ? c.s.group
-      : graph.all.find((g) => directOf(sim, graph, c).has(g.id))?.id ?? graph.all[0]?.id;
+    const chosen = c.s.group != null && graph.byId.has(c.s.group); // by the user: kept when the tab is drawn again
+    const opened = chosen ? c.s.group : graph.all.find((g) => directOf(sim, graph, c).has(g.id))?.id ?? graph.all[0]?.id;
 
     const md = tablePane(_t('Pick a group to see its rights, rules and users.'));
     const num = (n: number | undefined) => (n ? String(n) : '·');
@@ -56,7 +56,8 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
         tags: held(g.id) ? ['held'] : [],
         kind: sim.groupIds.has(g.id) ? undefined : 'off',
         cells: [...status.map((s): Cell => s(g.id)), num(aclModels?.get(g.id)), num(rulesPer.get(g.id)), num(users.get(g.id))],
-        open: g.id === opened,
+        open: g.id === opened && (chosen || 'default'), // else the user's first group fills the pane beside the list, not the narrow panel
+        choose: (on) => { c.s.group = on ? g.id : null; },
         detail: () => detail(g.id),
       })),
     })), -1, false, md.pane, [people.length, people.length + 1, people.length + 2]); // ACL, Rules, Users
@@ -96,7 +97,6 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     };
 
     async function detail(id: number): Promise<Node> {
-      c.s.group = id;
       const g = graph.byId.get(id)!;
       const d = await groupDetail(id, c.a);
       const h = tpl('group-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, comment: HTMLDivElement, status: HTMLDivElement, actions: HTMLDivElement }).refs;

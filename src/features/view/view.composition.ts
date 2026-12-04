@@ -7,7 +7,7 @@ import { groupNames } from '../../odoo/reads.ts';
 import { fill, part } from '../../ui/cards.ts';
 import { xmlCode, xmlInline, type CodeBlock, type LineMark } from '../../ui/code.ts';
 import { copyable, copyText, details, odooLink, pill } from '../../ui/components.ts';
-import { expandable, masterDetail, WIDE } from '../../ui/lists.ts';
+import { expandable, masterDetail, openByDefault, WIDE } from '../../ui/lists.ts';
 import { fieldSteps, moduleOf, specsOf, type ViewSummary } from './arch.logic.ts';
 import type { ComposedView, Composition } from './view.data.ts';
 import { inspectedField, onInspect, setRevealer } from './view.state.ts';
@@ -91,7 +91,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
     const { list } = tpl('list', { list: HTMLUListElement }).refs;
     list.append(...items.map((i) => i.row));
     const md = masterDetail(list, _t('Select a view to see what it does and its own arch.'));
-    if (WIDE.matches) rows.get(comp.view.id)?.click(); // a pane beside the list: the screen's own view opens in it, nothing to choose first
+    if (WIDE.matches) { const own = rows.get(comp.view.id); if (own) openByDefault(own); } // a pane beside the list: the screen's own view opens in it, nothing to choose first (narrow: the list first)
     return md;
   }
 

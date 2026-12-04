@@ -28,7 +28,7 @@ import { MANY_SQL, nameNodes, requestDetail, type RequestEnv } from './perf.requ
 import { collectors, forgetAll, keepCollectors, stateOf, type PerfState } from './perf.state.ts';
 import { box, button, row, select, text, tpl } from './perf.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
-import { tablePane } from '../../ui/lists.ts';
+import { setHint, tablePane } from '../../ui/lists.ts';
 
 export const perfTab: TabModule = {
   render(section, page, odoo) {
@@ -123,6 +123,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       ...(cpu ? [ms(r.cpu_duration)] : []), r.create_date ? r.create_date.slice(11, 19) : ''],
     open: r.id === s.selected,
     detail: () => { s.selected = r.id; return requestDetail(r, env); },
+    choose: (on) => { if (!on) s.selected = null; }, // Back to the list: nothing is opened any more
   }));
   const heads = ['SQL', _t('Time'), ...(cpu ? ['CPU'] : []), _t('At')];
   const numeric = heads.map((_, i) => i); // all of them: counts, durations, a time of day
@@ -132,12 +133,13 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       const matches = rows.filter((r) => `${r.name} ${r.id}`.toLowerCase().includes(q));
       const groups = groupProfiles(matches);
       count.textContent = `${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`;
-      md.pane.replaceChildren(note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
+      setHint(md.pane, note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
       md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
         ...groupLabel(g.name),
         cells: [String(g.count), ms(g.duration), ms(g.median), String(g.sql)],
         open: s.group === g.key || (s.group === null && g.rows.some((r) => r.id === s.selected)),
+        choose: (on) => { if (!on) { s.group = null; s.selected = null; } },
         detail: () => {
           s.group = g.key;
           return box(row(...nameNodes(g.name), text(plural(g.count, N_('%s request'), N_('%s requests')), 'muted')),

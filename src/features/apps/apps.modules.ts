@@ -58,6 +58,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
         cells: [statePill(m.state), versionCell(m, disk.get(m.id)), odooLink(c.page.origin, formPath(m.id))],
         open: m.id === opened,
         detail: () => { c.s.module = m.id; return moduleDetail(m, env); },
+        choose: (on) => { if (!on) c.s.module = null; },
       };
     });
     const table = matrix(_t('Module'), [_t('State'), _t('Version'), ''], [{ rows }], -1, false, md.pane);

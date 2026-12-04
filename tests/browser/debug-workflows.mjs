@@ -210,7 +210,7 @@ try {
   await panel.waitForFunction(() => document.querySelector('#dock').getAttribute('aria-pressed') === 'false');
   assert.deepEqual({ ...(await dockState()), width: 0 }, { pressed: 'false', margin: '', width: 0 });
   console.log('PASS dock to the side: page margin = frame width, gone on undock');
-  // Narrow mode still drills into the same grouped request UI.
+  // Drills into the grouped request UI (the panel full screen here, narrow below).
   await click('#full');
   await click('[data-tab="perf"]');
   await includes('#perf', '2 groups · 3 requests');
@@ -219,6 +219,13 @@ try {
   await panel.waitForSelector('#perf tr[data-id="1"]');
   await click('#perf tr[data-id="1"]');
   await includes('#perf', 'Set as Baseline');
+  // The panel made narrow again: the group opened stays opened, in place of the list under a back bar; Back returns to the list, its row focused.
+  await click('#full');
+  await panel.waitForFunction(() => !matchMedia('(min-width: 900px)').matches);
+  assert.deepEqual(await panel.$eval('#perf .groups-md', (n) => [n.classList.contains('showing-detail'), n.querySelector('.groups-list').getBoundingClientRect().height, n.querySelector('.pane-back button').textContent]), [true, 0, 'Back']);
+  await click('#perf .pane-back button');
+  assert.deepEqual(await panel.evaluate(() => [document.querySelector('#perf .groups-md').classList.contains('showing-detail'), document.querySelector('#perf .groups-list').getBoundingClientRect().height > 0, document.activeElement.dataset.id]), [false, true, 'method:fixture.record/search']);
+  await click('#full'); // and full screen again for what follows
   if (process.env.SMOKE_SCREENSHOT) await page.screenshot({path: process.env.SMOKE_SCREENSHOT});
   console.log('PASS narrow-panel Perf drilldown');
   // The newly added template labels and dynamic strings also render in Vietnamese.
