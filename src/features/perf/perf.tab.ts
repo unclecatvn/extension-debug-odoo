@@ -125,6 +125,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
     detail: () => { s.selected = r.id; return requestDetail(r, env); },
   }));
   const heads = ['SQL', _t('Time'), ...(cpu ? ['CPU'] : []), _t('At')];
+  const numeric = heads.map((_, i) => i); // all of them: counts, durations, a time of day
   if (s.grouped) {
     const apply = () => {
       const q = f.input.value.trim().toLowerCase();
@@ -140,14 +141,14 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
         detail: () => {
           s.group = g.key;
           return box(row(...nameNodes(g.name), text(plural(g.count, N_('%s request'), N_('%s requests')), 'muted')),
-            matrix(_t('Request'), heads, [{ rows: tableRows(g.rows) }]));
+            matrix(_t('Request'), heads, [{ rows: tableRows(g.rows) }], -1, false, undefined, numeric));
         },
-      })) }], -1, false, md.pane));
+      })) }], -1, false, md.pane, [0, 1, 2, 3]));
     };
     f.input.addEventListener('input', apply);
     apply();
   } else {
-    const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane);
+    const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane, numeric);
     md.list.append(table);
     const apply = () => { count.textContent = plural(filterMatrix(table, f.input.value), N_('%s request'), N_('%s requests')); };
     f.input.addEventListener('input', apply);

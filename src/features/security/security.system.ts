@@ -70,7 +70,7 @@ async function companies(uc: unknown): Promise<Node> {
   }));
   const legend = note(_t('Default: the company the user starts in. On: enabled in the page\'s switcher, read by record rules.'));
   legend.classList.add('legend');
-  return frag(title(_t('Companies')), matrix(_t('Company'), ['ID', _t('Default'), _t('On')], [{ rows }]), legend);
+  return frag(title(_t('Companies')), matrix(_t('Company'), ['ID', _t('Default'), _t('On')], [{ rows }], -1, false, undefined, [0]), legend);
 }
 
 /** base.group_system only: said instead of an AccessError. Not cached: edited while debugging. */

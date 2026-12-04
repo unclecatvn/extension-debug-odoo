@@ -44,14 +44,14 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       open: (n) => openModule(n),
     };
     const rows: MxRow[] = mods.map((m) => {
-      const { box: cb } = tpl('pick', { box: HTMLInputElement }).refs;
+      const { box: cb, label: pickLabel } = tpl('pick', { box: HTMLInputElement, label: HTMLLabelElement }).refs;
       cb.checked = picked.has(m.name);
       cb.setAttribute('aria-label', _t('Pick %s', m.name));
       cb.addEventListener('change', () => setPicked(m.name, cb.checked));
       boxes.set(m.name, cb);
       return {
         id: String(m.id),
-        label: [cb, m.shortdesc || m.name],
+        label: [pickLabel, m.shortdesc || m.name],
         sub: m.author ? `${m.name} · ${m.author}` : m.name,
         q: searchText(m),
         kind: isInstalled(m) ? undefined : 'off',

@@ -77,7 +77,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
       folded: true,
       rows: g.rows.sort((x, y) => String(x.label[0]).localeCompare(String(y.label[0]))),
     }));
-    const table = matrix(_t('Model'), [...modeHeads(), _t('Rules')], sections);
+    const table = matrix(_t('Model'), [...modeHeads(), _t('Rules')], sections, -1, false, undefined, [modeHeads().length]);
     table.classList.add('by-model');
 
     // filter, fold / unfold every module, only differences / only what the tried groups add

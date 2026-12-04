@@ -53,7 +53,7 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
           : [button(_t('Activate'), async () => { if (await confirmAction(_t('Activate %s and load its translations for every installed module?', l.name), _t('Activate'))) void act(() => installLang(l.id, false), c.rerender); }, 'chip')])),
       ],
     }));
-    const table = matrix(_t('Language'), [_t('Active'), _t('Yours'), _t('Users'), ''], [{ rows }]);
+    const table = matrix(_t('Language'), [_t('Active'), _t('Yours'), _t('Users'), ''], [{ rows }], -1, false, undefined, [2]);
     const bar = toolbar();
     const { text: shown } = tpl('count', { text: HTMLSpanElement }).refs;
     const f = filterBox([], _t('Find a language to activate…'));

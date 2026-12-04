@@ -5,6 +5,7 @@ import { errBox } from '../../ui/components.ts';
 import { filterBox } from '../../ui/cards.ts';
 import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
+import { cellText } from './translations.logic.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
 import { box, button, plainList, row, text as plain, title, toolbar } from '../../ui/parts.ts';
@@ -14,12 +15,10 @@ export const tpl = templates(html, translateDom);
 
 export { box, button, plainList, row, title };
 
-const CLIP = 90;
-
-/** A text in a cell: clipped, the whole of it on hover. */
+/** A text in a cell: all of it, wrapped (the stylesheet shows four lines of it on the narrow panel: .clamp); a long one also on hover. */
 export function text(value: string, cls = ''): HTMLSpanElement {
-  const flat = value.replace(/\s+/g, ' ').trim();
-  return flat.length > CLIP ? plain(`${flat.slice(0, CLIP)}…`, cls, flat.slice(0, 600)) : plain(flat, cls);
+  const { flat, hint } = cellText(value);
+  return plain(flat, `clamp ${cls}`.trim(), hint);
 }
 
 /** A translation in a table: its text, or ✗ when missing. */
@@ -32,7 +31,7 @@ export const valueCell = (v: string | null | undefined, lang: string): Node => (
 export function editor(source: string, langs: readonly string[], values: ReadonlyMap<string, string | null>,
   save: (changed: Map<string, string>) => Promise<unknown>): HTMLElement {
   const r = tpl('editor', { form: HTMLFormElement, source: HTMLDivElement, fields: HTMLDivElement, save: HTMLButtonElement, error: HTMLSpanElement }).refs;
-  r.source.append(text(source, 'mono'));
+  r.source.append(plain(cellText(source).flat, 'mono')); // read whole: it is what is being translated
   const inputs = new Map<string, HTMLTextAreaElement>();
   for (const lang of langs) {
     const f = tpl('editor-field', { lang: HTMLSpanElement, input: HTMLTextAreaElement }).refs;

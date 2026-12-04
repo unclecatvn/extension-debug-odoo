@@ -11,7 +11,7 @@ import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { call } from '../../odoo/rpc.ts';
 import { fill } from '../../ui/cards.ts';
-import { pill } from '../../ui/components.ts';
+import { empty, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { fieldLabels, menusNamed, myLang, translatableFields, viewsOf, viewTerms, webTerms } from './translations.data.ts';
@@ -25,7 +25,7 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
   const results = box();
   const run = (q: string) => {
     c.s.query = q;
-    if (!normalize(q)) { results.replaceChildren(note(_t('Type or pick a text on the page to find its source and where to change it.'))); return; }
+    if (!normalize(q)) { results.replaceChildren(empty(_t('Type or pick a text on the page to find its source and where to change it.'))); return; }
     fill(results, () => search(normalize(q), c));
   };
   r.input.value = c.s.query;

@@ -59,7 +59,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
         open: g.id === opened,
         detail: () => detail(g.id),
       })),
-    })), -1, false, md.pane);
+    })), -1, false, md.pane, [people.length, people.length + 1, people.length + 2]); // ACL, Rules, Users
     md.list.append(table);
 
     // filter: the users' groups, or all of them

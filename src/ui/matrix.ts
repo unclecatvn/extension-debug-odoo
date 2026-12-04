@@ -54,10 +54,11 @@ function fillCell(td: HTMLTableCellElement, c: Cell) {
 /**
  * A table: `heads` name the columns after the first; `sections` group the rows under a title line (folding by it when
  * asked). `focus`: a column to underline (the operation an error named). A row with a detail opens it below on click.
+ * `numeric`: the indexes (in `heads`) of the columns of numbers, aligned to the end, head and cells alike.
  */
 export function matrix(first: string, heads: readonly string[], sections: readonly MxSection[], focus = -1, wide = false,
   /** a pane beside the table: on a wide panel a row's detail shows there (one at a time) instead of under the row */
-  pane?: HTMLElement): HTMLTableElement {
+  pane?: HTMLElement, numeric: readonly number[] = []): HTMLTableElement {
   const t = tpl('matrix', { head: HTMLTableRowElement, first: HTMLTableCellElement }).refs;
   const table = t.head.closest('table')!;
   if (wide) table.classList.add('wide'); // text in the columns: they share the width, left aligned
@@ -66,6 +67,7 @@ export function matrix(first: string, heads: readonly string[], sections: readon
     const { cell } = tpl('mx-th', { cell: HTMLTableCellElement }).refs;
     cell.textContent = h;
     if (i === focus) cell.classList.add('focus');
+    if (numeric.includes(i)) cell.classList.add('n');
     t.head.append(cell);
   });
   const span = heads.length + 1;
@@ -81,7 +83,7 @@ export function matrix(first: string, heads: readonly string[], sections: readon
         sec.row.addEventListener('click', () => sec.body.classList.toggle('folded'));
       }
     } else sec.row.remove();
-    for (const r of s.rows) sec.body.append(...row(r, span, focus, table, pane));
+    for (const r of s.rows) sec.body.append(...row(r, span, focus, table, pane, numeric));
     table.append(sec.body);
   }
   stickHead(table);
@@ -123,7 +125,7 @@ function stickHead(table: HTMLTableElement) {
   ro.observe(table);
 }
 
-function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane?: HTMLElement): HTMLTableRowElement[] {
+function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane: HTMLElement | undefined, numeric: readonly number[]): HTMLTableRowElement[] {
   const x = tpl('mx-row', { row: HTMLTableRowElement, main: HTMLDivElement, sub: HTMLDivElement }).refs;
   x.main.append(...r.label);
   if (r.sub) x.sub.append(...breakable(r.sub)); // often an identifier (a field, a technical name): it wraps after a _ or a .
@@ -136,6 +138,7 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
     const { cell } = tpl('mx-cell', { cell: HTMLTableCellElement }).refs;
     fillCell(cell, c);
     if (i === focus) cell.classList.add('focus');
+    if (numeric.includes(i)) cell.classList.add('n');
     x.row.append(cell);
   });
   if (!r.detail) return [x.row];
@@ -167,7 +170,7 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
     x.row.classList.toggle('open', !d.hidden);
     x.row.setAttribute('aria-expanded', String(!d.hidden));
   };
-  x.row.addEventListener('click', (e) => { if (!(e.target as Element).closest('button, a, input')) toggle(); });
+  x.row.addEventListener('click', (e) => { if (!(e.target as Element).closest('button, a, input, label')) toggle(); });
   x.row.addEventListener('keydown', (e) => { if (e.target === x.row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
   if (r.open) queueMicrotask(toggle); // once the row is in its table
   return [x.row];

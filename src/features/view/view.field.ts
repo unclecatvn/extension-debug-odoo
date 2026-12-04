@@ -14,7 +14,7 @@ import { archFields, fieldSteps, moduleOf, type Step } from './arch.logic.ts';
 import type { Composition } from './view.data.ts';
 import { pagePick, type FormField, type FormFields, type Modifier } from './view.injected.ts';
 import { inspect, inspectedField, onInspect, revealLine } from './view.state.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, note, text } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 const MODIFIERS = ['invisible', 'readonly', 'required'] as const;
@@ -72,8 +72,8 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
   const r = tpl('inspection', { id: HTMLDivElement, nowTitle: HTMLElement, now: HTMLDivElement, story: HTMLOListElement, groupsTitle: HTMLElement, groups: HTMLDivElement }).refs;
   const def = fields[field];
   const node = nodes?.find((n) => n.name === field) ?? null;
-  r.id.append(copyable(field), ...(def ? [pill(def.type), def.string] : [pill(_t('not a field of this model'), 'med')]),
-    ...(def?.relation ? [`→ ${def.relation}`] : []), ...(node?.widget ? [pill(node.widget)] : []));
+  r.id.append(copyable(field), ...(def ? [pill(def.type), text(def.string)] : [pill(_t('not a field of this model'), 'med')]),
+    ...(def?.relation ? [text(`→ ${def.relation}`)] : []), ...(node?.widget ? [pill(node.widget)] : []));
 
   // now: the modifiers as the webclient evaluates them, on this record
   if (node) {

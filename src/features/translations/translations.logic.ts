@@ -21,6 +21,12 @@ export function resolveLangs(wanted: readonly string[], active: readonly string[
 /** Text as a person compares it: whitespace collapsed, trimmed. */
 export const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+/** A table cell's text, whitespace collapsed, whole; `hint`: its first 600 characters for the tooltip, only when it is long. */
+export function cellText(value: string, long = 90): { flat: string; hint: string } {
+  const flat = normalize(value);
+  return { flat, hint: flat.length > long ? flat.slice(0, 600) : '' };
+}
+
 // ---------- .po ----------
 
 export interface PoEntry {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { test } from 'node:test';
 import {
-  b64ToBytes, bytesToB64, findWebTerms, gunzip, missingIn, normalize, parsePo, poPath, poStats, resolveLangs, translationRows, untar,
+  b64ToBytes, bytesToB64, cellText, findWebTerms, gunzip, missingIn, normalize, parsePo, poPath, poStats, resolveLangs, translationRows, untar,
 } from '../../../../src/features/translations/translations.logic.ts';
 
 const PO = `# Translation of Odoo Server.
@@ -83,4 +83,14 @@ test('a text found among the code translations: exact, else containing it', () =
   assert.deepEqual(findWebTerms(modules, ' Xác nhận   đơn '), [{ module: 'sale', msgid: 'Confirm Order', msgstr: 'Xác nhận đơn', exact: true }]);
   assert.deepEqual(findWebTerms(modules, 'nhận').map((t) => [t.msgid, t.exact]), [['Confirm Order', false]]);
   assert.deepEqual(findWebTerms(modules, ''), []);
+});
+
+test('a cell\'s text: whole, whitespace collapsed; a tooltip only when it is long', () => {
+  assert.deepEqual(cellText('  Order\n  Reference '), { flat: 'Order Reference', hint: '' });
+  const long = `${'word '.repeat(30)}end`;
+  const c = cellText(long);
+  assert.equal(c.flat, long.replace(/ +/g, ' '));
+  assert.equal(c.hint, c.flat);
+  assert.equal(cellText('x'.repeat(700)).flat.length, 700);
+  assert.equal(cellText('x'.repeat(700)).hint.length, 600);
 });

@@ -4,6 +4,7 @@
 // editor: update_field_translations, the record's write rights. get_field_translations needs only read rights.
 import { _t } from '../../i18n/i18n.ts';
 import { fill } from '../../ui/cards.ts';
+import { empty } from '../../ui/components.ts';
 import { matrix, type MxSection } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { fieldTranslations, translatableFields, updateTranslations } from './translations.data.ts';
@@ -13,10 +14,10 @@ import { tableFilter, translationMxRows } from './translations.ui.ts';
 
 export function recordView(body: HTMLElement, c: TranslationsCtx) {
   const { model, resId } = c.page;
-  if (!model || !resId) { body.append(note(_t('Open a record to see its translations.'))); return; }
+  if (!model || !resId) { body.append(empty(_t('Open a record to see its translations.'))); return; }
   fill(body, async () => {
     const [langs, fields] = await Promise.all([c.columns, translatableFields(model)]);
-    if (!fields.length) return note(_t('%s has no translatable field.', model));
+    if (!fields.length) return empty(_t('%s has no translatable field.', model));
     const all = await Promise.all(fields.map(async (f) => ({ f, ...(await fieldTranslations(model, resId, f.name, langs)) })));
     const save = (field: string, byTerm: boolean) => async (source: string, changed: Map<string, string>) => {
       const translations = Object.fromEntries([...changed].map(([l, v]) => [l, byTerm ? { [source]: v } : v || false]));

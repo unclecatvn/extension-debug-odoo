@@ -16,7 +16,7 @@ import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { deleteProfiles, speedscopeUrl } from './perf.data.ts';
 import {
-  appFrame, callerOf, compare, delta, describeQuery, diagnose, FRAMEWORK_CALLER, frameText, hotspots, ms, normalizeQuery, requestName, shortFile, sqlSummary,
+  appFrame, callerOf, compare, delta, describeQuery, diagnose, FRAMEWORK_CALLER, frameText, hotspots, ms, normalizeQuery, requestMeta, requestName, shortFile, sqlSummary,
   type Frame, type Hotspot, type ProfileRow, type SqlEntry, type SqlSummary,
 } from './perf.logic.ts';
 import { samplesOf, sqlOf, type PerfState } from './perf.state.ts';
@@ -47,7 +47,7 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
   const sum = sqlSummary(entries);
   const h = tpl('req-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, actions: HTMLDivElement, totals: HTMLDivElement }).refs;
   h.name.append(...nameNodes(r.name));
-  h.meta.textContent = [`#${r.id}`, r.create_date ? r.create_date.slice(11, 19) : '', r.session, r.name].filter(Boolean).join(' · ');
+  h.meta.textContent = requestMeta(r);
 
   const isBase = e.s.baseline === r.id;
   const flame = link(_t('Flame Graph'), speedscopeUrl(e.origin, [r.id]),
@@ -83,12 +83,12 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
       ? frag(matrix(_t('Statement'), [_t('Runs'), _t('Time')], [{ rows: sum.repeated.map((g): MxRow => ({
         label: [querySays(g.query)], sub: g.callers.map((x) => (x === FRAMEWORK_CALLER ? _t('Odoo itself') : x)).join(' · '), q: g.query,
         cells: [pill(`${g.count}×`, g.count >= 5 ? 'err' : 'med'), ms(g.time)], detail: () => queryDetail(g.first),
-      })) }], -1), note(_t('The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.')))
+      })) }], -1, false, undefined, [0, 1]), note(_t('The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.')))
       : note(_t('✓ No statement runs twice.'))), true));
     const slowest = sum.slowest[0]?.time ?? 0;
     parts.push(fold('slowest', _t('Slowest queries'), String(sum.slowest.length), () => frag(matrix(_t('Statement'), [_t('Time')], [{
       rows: sum.slowest.map((x): MxRow => ({ label: [querySays(x.query)], sub: frameText(appFrame(x.stack)), q: normalizeQuery(x.query), cells: [ms(x.time)], detail: () => queryDetail(x) })),
-    }], -1), note(slowest < 0.01
+    }], -1, false, undefined, [0]), note(slowest < 0.01
       ? _t('✓ No slow query (the slowest took %s): the database is not the problem here.', ms(slowest))
       : _t('The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed.', ms(slowest))))));
   }
@@ -178,7 +178,7 @@ async function byCode(r: ProfileRow, entries: readonly SqlEntry[], e: RequestEnv
     q: frameText(h.frame),
     cells: [ms(h.time), h.count ? `${h.count}×` : '—'],
     detail: () => hotDetail(h),
-  })) }], -1), intro);
+  })) }], -1, false, undefined, [0, 1]), intro);
 }
 
 /** A function opened: its line of code, the module functions that called it (innermost first). */
@@ -204,9 +204,9 @@ function callersTable(entries: readonly SqlEntry[], sum: SqlSummary): Node {
         for (const x of mine) { const k = normalizeQuery(x.query); const g = groups.get(k); if (g) g.n++; else groups.set(k, { n: 1, first: x }); }
         return matrix(_t('Statement'), [_t('Runs')], [{ rows: [...groups].sort((a, b) => b[1].n - a[1].n).map(([q, g]): MxRow => ({
           label: [querySays(q)], q, cells: [`${g.n}×`], detail: () => queryDetail(g.first),
-        })) }], -1);
+        })) }], -1, false, undefined, [0]);
       },
-    })) }], -1),
+    })) }], -1, false, undefined, [0, 1, 2]),
     note(_t('The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1).')));
 }
 
@@ -229,6 +229,6 @@ async function comparison(r: ProfileRow, sum: SqlSummary, e: RequestEnv): Promis
   return box(head,
     matrix('', [_t('Baseline'), _t('This one'), _t('Change')], [{ rows: [
       line(_t('Queries'), c.sql, String), line(_t('Total'), c.duration, ms), line(_t('In SQL'), c.sqlTime, ms),
-    ] }], -1),
+    ] }], -1, false, undefined, [0, 1, 2]),
     ...(groups.length ? groups : [note(_t('Same repeated statements as the baseline.'))]));
 }

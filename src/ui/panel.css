@@ -72,6 +72,8 @@ button { cursor: pointer; }
 :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--focus); }
 code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-height: var(--lh-code); }
 .mono { word-break: break-word; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; } /* a long text in a cell: four lines, its end on hover (translations.ui.ts) */
+@media (min-width: 900px) { .clamp { display: inline; -webkit-line-clamp: unset; overflow: visible; } } /* the wide panel has room for all of it */
 /* right to left (Arabic): code and technical names stay left to right, one unit inside the sentence */
 [dir=rtl] :is(code, pre, kbd, .mono, .editor, .json, .code-line, .model, .name, .perf-loc) { direction: ltr; unicode-bidi: isolate; } /* names in the code font too ("/mail/data", not "mail/data/"); the header's model cut at its end */
 [dir=rtl] :is(.val, .ms, .matrix td.c) { unicode-bidi: plaintext; } /* a value, a time, a number and its unit: in the direction of their own text ("159 ms", not "ms 159"; an Arabic value stays right to left) */
@@ -301,7 +303,7 @@ a.btn:empty:hover { background: var(--hover); border-color: transparent; color: 
 input[type=checkbox] { flex: none; width: 14px; height: 14px; margin: 0; accent-color: var(--accent); vertical-align: -2px; }
 .mx-label input[type=checkbox] { margin-inline-end: 2px; }
 /* a row named after a mark or a checkbox: its second line starts under the name, not under the mark */
-.mx-label:has(> .row > :is(.mark, input[type=checkbox]):first-child) > .meta { padding-inline-start: 24px; }
+.mx-label:has(> .row > :is(.mark, input[type=checkbox], .pick-label):first-child) > .meta { padding-inline-start: 24px; }
 .kv dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); word-break: break-word; }
 
 /* lists (fields, rpc, rules) */
@@ -650,7 +652,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .master-detail > .list > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
   .master-detail > .list > li.open .pill.accent { background: var(--surface); } /* a tag of the accent's tint ("This page") kept a tag on the row of that tint */
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
-  .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px)); overflow: auto; padding: 16px 24px; } /* under the bar above it, measured (lists.ts → stickUnder); 52px: the header, in full screen */
+  .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block, both measured (lists.ts → stickUnder); 52px: the header, in full screen */
   .pane > .detail { display: block; margin: 0; cursor: auto; }
   .pane > .empty { padding-top: 48px; }
 }
@@ -778,6 +780,7 @@ table.matrix { background: var(--surface); border: 1px solid var(--line); border
 .matrix th.c, .matrix td.c { width: 58px; padding-inline: 4px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .matrix :is(th, td).c:last-child { padding-inline-end: 12px; } /* as far from the table's end as the first column from its start: a time (Perf's "At") sat 4px from the edge */
 .matrix td.c.act { width: 1%; padding-inline: 8px; }
+.matrix :is(th, td).c.n { text-align: end; padding-inline: 12px; font-variant-numeric: tabular-nums; } /* a column of numbers (matrix()'s `numeric`): to the end, its head over them, the padding of a text cell */
 .matrix th.c.focus { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
 .matrix td.c.focus { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .mx-section th { background: var(--bg); color: var(--fg); font-size: var(--fs-xs); font-weight: 600; text-align: start; }
@@ -821,7 +824,7 @@ ul.plain li + li { margin-top: 4px; }
 #security .subview, #translations .subview, #apps .subview { margin: 12px 8px 16px; }
 #security > .sec-bar { margin: 8px 8px 0; }
 .mx-label .row { flex-wrap: nowrap; align-items: baseline; }
-.mx-label .row > input[type=checkbox] { translate: 0 2px; } /* on the baseline its bottom sat on it, 2px over the name's middle: lowered as vertical-align: -2px does in a line (Apps) */
+.mx-label .row > :is(input[type=checkbox], .pick-label) { translate: 0 2px; } /* on the baseline its bottom sat on it, 2px over the name's middle: lowered as vertical-align: -2px does in a line (Apps) */
 .mx-label .mark { flex: none; }
 .who .chip { padding: 1px 8px; }
 
@@ -880,7 +883,7 @@ button[data-tip] { cursor: pointer; }
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
   .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
-  .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px)); overflow: auto; padding: 16px 24px; } /* under the bar above it, measured (lists.ts → stickUnder) */
+  .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
 }
 .matrix tr.selected td { background: var(--accent-soft); }
 .matrix tr.selected td:first-child { box-shadow: inset var(--stripe) 0 var(--accent); }
@@ -908,7 +911,8 @@ button[data-tip] { cursor: pointer; }
 .pickbar .row { align-items: center; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
-.pick-box { margin: 0; margin-inline-end: 6px; vertical-align: middle; cursor: pointer; }
+.pick-box { margin: 0; vertical-align: middle; cursor: pointer; }
+.pick-label { display: inline-flex; padding: 6px; margin: -6px; cursor: pointer; } /* the box's target is 25px, its padding clickable; the negative margin keeps the row as high and as wide as the bare box was */
 .drift { color: var(--warn); font-weight: 600; }
 .btn.danger, .chip.danger { color: var(--err); }
 .chip.danger { margin-inline-start: 8px; } /* a gap: never a slip away from the safe action beside it */
@@ -1184,11 +1188,10 @@ table.compare-table { border: 0; border-radius: 0; }
   .perf-recorder { padding: 16px 24px; }
   /* A list and its pane that end the tab have nothing under them but what must be there: the pane, as tall as the window
      under the bar, would otherwise rise under that bar by as much when the page reaches its end (a short list: after
-     one turn of the wheel). RPC: nothing. Perf: the line that deletes profiles, the pane leaving it its room. */
+     one turn of the wheel). RPC: nothing. Perf: the line that deletes profiles, whose height the pane leaves free (--after-h, up to 64px: a longer tail, as Security › Groups has, would cost the pane half its height all the time to spare the last turn of the wheel). */
   .tab.active:has(> .master-detail), #perf.active, #perf .subview-body { padding-bottom: 0; }
   #perf .subview > :not(.subview-head, .subview-body) { padding: 16px 24px; }
   #perf .perf-cleanup { margin-top: 0; }
-  #perf .groups-pane { max-height: calc(100vh - 52px - var(--stick-top, 0px) - 56px); } /* 56: that line, 16 + a chip's 24 + 16 */
   #security > .sec-bar { margin: 0; padding: 12px 24px; }
   #security > .sec-bar > * { max-width: 600px; } /* as wide as the table under it: Change within reach of the name */
   /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */

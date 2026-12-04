@@ -163,7 +163,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
         detail: () => xmlidList(m.name, k.model, k.rows, origin),
       };
     });
-    return frag(note(plural(rows.length, N_('%s xmlid. Click a kind for its records.'), N_('%s xmlids. Click a kind for its records.'))), matrix(_t('Kind'), [_t('Records'), 'noupdate'], [{ rows: tableRows }]));
+    return frag(note(plural(rows.length, N_('%s xmlid. Click a kind for its records.'), N_('%s xmlids. Click a kind for its records.'))), matrix(_t('Kind'), [_t('Records'), 'noupdate'], [{ rows: tableRows }], -1, false, undefined, [0, 1]));
   }));
 
   parts.push(fold('models', _t('Models'), '', async () => {
@@ -183,7 +183,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     return matrix(_t('Model'), [_t('Modules')], [
       { title: _t('Creates (%s)', creates.length), rows: creates },
       { title: _t('Extends (%s)', extendsRows.length), rows: extendsRows },
-    ].filter((s) => s.rows.length));
+    ].filter((s) => s.rows.length), -1, false, undefined, [0]);
   }));
 
   if (uninstallPart) parts.push(uninstallPart);

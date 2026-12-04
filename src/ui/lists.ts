@@ -59,16 +59,23 @@ export function stickyAbove(el: Element): HTMLElement | null {
 
 /** A pane that stays in sight under the sticky bar above it, whatever that bar's height (a filter bar wraps): sets
  * --stick-top on the pane (the bar's height plus its own top; panel.css turns it into the pane's top and max-height),
- * measured when the pane is laid out and again whenever the bar changes height. */
+ * measured when the pane is laid out and again whenever the bar changes height. Also --after-h, how far the page still
+ * scrolls past the pane's block (a legend, a line of actions under it; 0 when nothing follows): at the end of the scroll
+ * the pane rests on the block's end, so it is that much shorter, else its top would slide under the bar. */
 export function stickUnder(pane: HTMLElement) {
-  let bar: HTMLElement | null = null;
+  let bar: HTMLElement | null = null, tab: Element | null = null;
   const ro = new ResizeObserver(() => {
     if (!pane.isConnected) return;
     if (!bar && (bar = stickyAbove(pane))) ro.observe(bar); // looked for again until found: it may turn sticky after the pane
+    if (!tab && (tab = pane.closest('.tab'))) ro.observe(tab); // what follows the block loads, folds and unfolds: the tab's height says so
     const top = bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 0) : 0;
     pane.style.setProperty('--stick-top', `${top}px`);
+    const main = pane.closest('main'), block = pane.parentElement;
+    const after = main && block ? main.scrollHeight - (block.getBoundingClientRect().bottom - main.getBoundingClientRect().top + main.scrollTop) : 0;
+    pane.style.setProperty('--after-h', `${Math.max(0, Math.round(after))}px`);
   });
   ro.observe(pane);
+  if (pane.parentElement) ro.observe(pane.parentElement);
 }
 
 /** `list` (of expandable rows) with a pane beside it, showing `hint` until a row is selected. Narrow panel: the pane

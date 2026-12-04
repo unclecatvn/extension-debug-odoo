@@ -75,7 +75,9 @@ export function snippetList(origin: string, lang: Lang, load: (s: Snippet) => vo
     return x.row;
   };
   const saved = savedSnippets(origin).filter((s) => s.lang === lang);
-  r.list.append(box(button(_t('+ Save the code as a snippet…'), saveCurrent, 'chip')),
+  const save = button(_t('Save the code as a snippet…'), saveCurrent, 'chip');
+  save.dataset.icon = 'plus';
+  r.list.append(box(save),
     ...saved.map(line),
     ...BUILTIN.filter((s) => s.lang === lang).map((s) => line({ ...s, builtin: true })));
   return r.root;
