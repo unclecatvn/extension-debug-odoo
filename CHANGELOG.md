@@ -24,6 +24,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Fixed
 
+- **Tables**: a column of numbers is aligned to the end, in tabular figures, its title over its numbers (Perf, Security › Groups, Apps); in Translations a long text is shown whole on the wide panel and on four lines on the narrow one, where it was cut at 90 characters.
+- **Perf**: a request opened said its time twice. **Translations › Modules**: the import form is not shown when English is the only language (there is none to import into). **Apps**: a row's checkbox is a 24px target.
 - **Translations › Record** no longer fails on a record with an empty translatable field (a product without a purchase description): Odoo answers `false` for it, and the view now shows no row for a field with nothing to translate.
 - **A detail pane beside a list** stays right under the bar above it when that bar takes two lines (a narrower window): it slid under the bar while scrolling.
 - **Apps › Dependency diagram**, expanded on the wide panel, no longer covers the header and the sidebar. A module opened beside the list ends above the action bar however many picked modules that bar shows, and its Manifest shows one name and its value per line (three abreast left each value two letters wide).
