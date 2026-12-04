@@ -65,6 +65,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 /* Focus (docs/UI.md → Accessibility): one ring for everything the keyboard reaches, a 2px outline of --focus. In a list,
    a table or a box that clips, it is drawn inwards, where nothing cuts it; a field's ring sits on its border. */
+[hidden] { display: none !important; } /* hidden is hidden, whatever display its class gives it: said once, here */
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 :is(summary, .list > li, .matrix tr.opens, .history-entry, .tabs button):focus-visible { outline-offset: -2px; }
 :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--focus); }
@@ -285,7 +286,6 @@ a.btn:empty:hover { background: var(--hover); border-color: transparent; color: 
 .list > li { padding: var(--row-y) 12px; border-top: 1px solid var(--line); cursor: pointer; }
 .list > li:first-child { border-top: 0; }
 .list > li:hover { background: var(--hover); }
-.list > li[hidden] { display: none; }
 .groups > li { cursor: default; } /* Security › Groups: the buttons act, not the row */
 .list.groups > li:not([hidden]) { display: block; } /* one line per group, button at the right edge, also in full screen (no 2-column table) */
 .groups > li.addable > .row > .grow { color: var(--muted); } /* a group the user doesn't have */
@@ -440,7 +440,6 @@ body.popup { width: 320px; height: auto; display: block; padding-bottom: 12px; b
 .btn.primary:hover { filter: brightness(1.1); background: var(--accent); border-color: var(--accent); }
 .console .editor { flex: 3 1 0; min-height: 140px; }
 .console .code-help { flex: 2 1 0; min-height: 100px; overflow: auto; margin: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; }
-.console .code-help[hidden] { display: none; }
 .console .output { flex: 2 1 0; min-height: 100px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; padding: 0 8px 8px; }
 .console .output:empty { display: none; } /* before the first run: the editor takes it all */
 .console .output > .loading, .console .output > .error:first-child { margin-top: 8px; }
@@ -471,7 +470,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .tok-builtin { color: var(--accent); font-weight: 600; }
 .tok-fn { color: var(--info); }
 .check { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; cursor: pointer; }
-.check[hidden] { display: none; }
 .writes-on .writes-check { color: var(--warn); font-weight: 600; }
 .output pre.prints { margin-top: 6px; }
 .table-wrap { overflow: auto; max-height: 50vh; border: 1px solid var(--line); border-radius: 4px; margin-top: 4px; }
@@ -523,7 +521,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .search-toggle[aria-expanded=true] { color: var(--accent); background: var(--accent-soft); }
 .search-panel { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
   padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow-2); }
-.search-panel[hidden] { display: none; }
 .search-col { display: flex; flex-direction: column; min-width: 0; }
 .search-col.cats { max-height: 260px; overflow-y: auto; border-inline-start: 1px solid var(--line); padding-inline-start: 8px; }
 .search-col hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
@@ -691,7 +688,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .json-children { margin-inline-start: 4px; padding-inline-start: 12px; border-inline-start: 1px dashed var(--line); }
 .json-leaf { white-space: pre-wrap; word-break: break-word; }
 .json-more { margin: 4px 0; font-size: var(--fs-xs); }
-.part-no[hidden] { display: none; } /* a card without a number (cards.ts → block without `no`) */
 .json-children.json-inline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .json-inline > .json-more { flex-basis: 100%; }
 .json-preview { color: var(--muted); margin-inline-end: 4px; }
@@ -903,7 +899,6 @@ button[data-tip] { cursor: pointer; }
 .focused .g-edge:not(.hl) { opacity: .2; }
 .g-edge.hl { stroke: var(--accent); stroke-width: 2.2; opacity: 1; }
 .g-node.picked rect { stroke-width: 2.6; }
-.graph-bar > [hidden] { display: none !important; } /* the depth and "installed only" tools: Used by only */
 .chip[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 /* ⤢: the diagram over the whole tab */
 .dep-graph.full { position: fixed; inset: 8px; z-index: 20; padding: 12px; background: var(--bg); border: 1px solid var(--line);
@@ -1056,7 +1051,6 @@ textarea.code { max-height: none; }
 .compare { padding: 12px 0; }
 .compare-bar { margin: 0; }
 .compare-bar > .facet { margin-inline-start: auto; padding-block: 2px; } /* the pin, at the end of the line */
-.compare-bar > [hidden] { display: none; }
 .compare-intro { margin: 8px 0 0; }
 .compare:has(> .compare-out:not(:empty)) > .compare-intro { display: none; } /* said once: the table is there now */
 .compare-status:empty { display: none; }
@@ -1111,7 +1105,6 @@ table.compare-table { border: 0; border-radius: 0; }
 .dialog-detail { max-height: 40vh; overflow: auto; margin: 0 0 12px; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
 .dialog-detail:empty { display: none; }
 .dialog-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-.dialog-field[hidden] { display: none; }
 .dialog-field input { font-family: var(--mono); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .btn.primary.danger { background: var(--err); border-color: var(--err); color: var(--on-accent); }
