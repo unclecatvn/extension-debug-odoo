@@ -15,7 +15,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | The plain pieces (`button()`, `box()`, `row()`, `toolbar()`, `text()`, `link()`, `title()`, `plainList()`): one of each, in `ui/parts.ts` | ✅ |
 | One tooltip (a `title` is taken over by the panel's own), one table and pane (`tablePane()`), one look for names and values, one short code box (`.code-plain`), `aria-expanded` on a table's row that opens | ✅ |
 | One card (`part()`, and `block()` its use with a body built on opening), one facts list (`facts()`, and `kv()` its use for plain values), `aria-expanded` on a list's row that opens | ✅ |
-| Still two, on purpose for now: a list and its pane (`masterDetail()`, rows of a `<ul>`) and a table and its pane (`tablePane()`, rows of a `<table>`): one layout, two kinds of rows. A list's row carries `aria-expanded` itself; a button of its own in each row is the stricter form | ⏳ |
+| One pane for a list's detail and a table's (`ui/lists.ts`: beside the list when wide, in its place under a Back bar when narrow); a list's row and a table's row both say `aria-expanded` | ✅ |
+| Left as it is, on purpose: two kinds of rows open a pane (a `<ul>`'s through `masterDetail()`, a `<table>`'s through `tablePane()`), and a list's row carries `aria-expanded` itself where the strict pattern is a button of its own in each row | — |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
 | The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |

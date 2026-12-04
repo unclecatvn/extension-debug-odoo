@@ -76,11 +76,11 @@
             <span class="row chips"><button type="button" class="chip" aria-pressed="false" tabindex="-1">Stored</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Computed</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Relational</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">groups</button></span>
             <button type="button" class="chip" tabindex="-1">Copy as JSON</button>
             <span class="muted">1/100 fields</span>
-            <div class="list-head" aria-hidden="true"><span>Field · type · value</span><span>Label · storage · compute · module</span></div>
+            <div class="list-head" aria-hidden="true"><span>Field</span><span>Type</span><span>Value</span><span>Definition</span></div>
           </div>
-          <ul class="list">
+          <ul class="list field-table">
             <li aria-expanded="true" class="open" tabindex="-1">
-              <div class="row"><button type="button" class="copy name" tabindex="-1">amount_<wbr>total</button><span class="pill">monetary</span><button type="button" class="copy grow val" tabindex="-1">1706</button></div>
+              <div class="row"><button type="button" class="copy name" tabindex="-1">amount_<wbr>total</button><span class="pill">monetary</span><span class="value-cell"><button type="button" class="copy grow val" tabindex="-1">1706</button></span></div>
               <div class="meta">Total · stored · ƒ order_line.price_subtotal, currency_id, company_id, payment_term_id · readonly · [sale] · change → recomputes partner_credit_warning</div>
               <div class="detail">
                 <div class="json">
@@ -225,73 +225,75 @@
         <div class="list-head" aria-hidden="true"><span>Method · model · duration</span><span>Time · route</span></div>
       </div>
       <div></div>
-      <div class="master-detail">
+      <div class="master-detail showing-detail">
         <ul class="list">
           <li aria-expanded="false" tabindex="-1">
-            <div class="row"><span class="dot"></span><span class="name">/mail/thread/messages</span><span class="grow muted"></span><span></span><span class="ms">31 ms</span></div>
-            <div class="meta">10:22:44 · /mail/thread/messages</div>
+            <div class="row"><span class="dot"></span><span class="name">/mail/thread/messages</span><span class="grow muted"></span><span></span><span class="ms">23 ms</span></div>
+            <div class="meta">11:55:39 · /mail/thread/messages</div>
           </li>
           <li aria-expanded="false" tabindex="-1">
-            <div class="row"><span class="dot"></span><span class="name">/mail/thread/data</span><span class="grow muted"></span><span></span><span class="ms">45 ms</span></div>
-            <div class="meta">10:22:44 · /mail/thread/data</div>
+            <div class="row"><span class="dot"></span><span class="name">/mail/thread/data</span><span class="grow muted"></span><span></span><span class="ms">23 ms</span></div>
+            <div class="meta">11:55:39 · /mail/thread/data</div>
           </li>
           <li aria-expanded="true" class="open" tabindex="-1">
-            <div class="row"><span class="dot"></span><span class="name">web_read</span><span class="grow muted">sale.order</span><span></span><span class="ms">110 ms</span></div>
-            <div class="meta">10:22:44 · /web/dataset/call_kw/sale.order/web_read</div>
-            <div class="detail">
-              <form class="composer">
-                <input type="text" spellcheck="false" aria-label="Route" value="/web/dataset/call_kw/sale.order/web_read" tabindex="-1">
-                <div class="editor">
-                  <div class="editor-body" style="--digits: 3;"><pre class="hl" aria-hidden="true"><div><span class="tok-punct">{</span></div><div>  <span class="tok-fn">"id"</span><span class="tok-punct">:</span> <span class="tok-number">3</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"jsonrpc"</span><span class="tok-punct">:</span> <span class="tok-string">"2.0"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"call"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"params"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span></div><div>    <span class="tok-fn">"model"</span><span class="tok-punct">:</span> <span class="tok-string">"sale.order"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"web_read"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"args"</span><span class="tok-punct">:</span> <span class="tok-punct">[</span></div><div>      <span class="tok-punct">[</span></div><div>        <span class="tok-number">7</span></div><div>      <span class="tok-punct">]</span></div><div>    <span class="tok-punct">]</span><span class="tok-punct">,</span></div></pre><textarea class="code" rows="18" spellcheck="false" aria-label="Body (JSON)" tabindex="-1"></textarea></div>
-                </div>
-                <div class="row actions-bar"><button type="submit" class="btn primary" tabindex="-1">Send</button><button type="button" class="btn" tabindex="-1">Copy as cURL</button><button type="button" class="btn" data-icon="timer" tabindex="-1">Profile → Perf</button><span class="muted">Ctrl/⌘ + Enter</span></div>
-                <div class="answer">
-                  <div class="row"><span class="pill ok">ok</span><span class="muted">Recorded at 10:22:44 · 110 ms</span></div>
-                  <div class="json">
-                    <details class="json-branch" open>
-                      <summary><span></span><span class="tok-punct">[</span><span class="json-count">1 item</span><span class="json-preview json-folded"></span><span class="tok-punct json-folded">…]</span></summary>
-                      <div class="json-children">
-                        <details class="json-branch" open>
-                          <summary><span></span><span class="tok-punct">{</span><span class="json-count">50 keys</span><span class="json-preview json-folded">id: 7, display_name: "S00007", name: "S00007"</span><span class="tok-punct json-folded">…}</span></summary>
-                          <div class="json-children">
-                            <div class="json-leaf"><span class="tok-fn">"id"</span><span class="tok-punct">: </span><span class="tok-number">7</span><span class="tok-punct">,</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"locked"</span><span class="tok-punct">: </span><span class="tok-kw">false</span><span class="tok-punct">,</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"authorized_transaction_ids"</span><span class="tok-punct">: </span><span class="tok-punct">[],</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"state"</span><span class="tok-punct">: </span><span class="tok-string">"sale"</span><span class="tok-punct">,</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"partner_credit_warning"</span><span class="tok-punct">: </span><span class="tok-string">""</span><span class="tok-punct">,</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"duplicated_order_ids"</span><span class="tok-punct">: </span><span class="tok-punct">[],</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"invoice_count"</span><span class="tok-punct">: </span><span class="tok-number">0</span><span class="tok-punct">,</span></div>
-                            <div class="json-leaf"><span class="tok-fn">"name"</span><span class="tok-punct">: </span><span class="tok-string">"S00007"</span><span class="tok-punct">,</span></div>
-                            <details class="json-branch">
-                              <summary><span><span class="tok-fn">"partner_id"</span><span class="tok-punct">: </span></span><span class="tok-punct">{</span><span class="json-count">2 keys</span><span class="json-preview json-folded">id: 11</span><span class="tok-punct json-folded">…},</span></summary>
-                              <div class="json-children"></div>
-                              <div class="json-close"><span class="tok-punct">},</span></div>
-                            </details>
-                          </div>
-                          <div class="json-close"><span class="tok-punct">}</span></div>
-                        </details>
-                      </div>
-                      <div class="json-close"><span class="tok-punct">]</span></div>
-                    </details>
-                  </div>
-                </div>
-              </form>
-            </div>
+            <div class="row"><span class="dot"></span><span class="name">web_read</span><span class="grow muted">sale.order</span><span></span><span class="ms">62 ms</span></div>
+            <div class="meta">11:55:39 · /web/dataset/call_kw/sale.order/web_read</div>
           </li>
           <li aria-expanded="false" tabindex="-1">
-            <div class="row"><span class="dot"></span><span class="name">get_views</span><span class="grow muted">sale.order</span><span></span><span class="ms">65 ms</span></div>
-            <div class="meta">10:22:44 · /web/dataset/call_kw/sale.order/get_views</div>
+            <div class="row"><span class="dot"></span><span class="name">get_views</span><span class="grow muted">sale.order</span><span></span><span class="ms">31 ms</span></div>
+            <div class="meta">11:55:39 · /web/dataset/call_kw/sale.order/get_views</div>
           </li>
           <li aria-expanded="false" tabindex="-1">
-            <div class="row"><span class="dot"></span><span class="name">/web/action/load</span><span class="grow muted"></span><span></span><span class="ms">63 ms</span></div>
-            <div class="meta">10:22:44 · /web/action/load</div>
+            <div class="row"><span class="dot"></span><span class="name">/mail/data</span><span class="grow muted"></span><span></span><span class="ms">49 ms</span></div>
+            <div class="meta">11:55:39 · /mail/data</div>
           </li>
           <li aria-expanded="false" tabindex="-1">
-            <div class="row"><span class="dot"></span><span class="name">/mail/data</span><span class="grow muted"></span><span></span><span class="ms">102 ms</span></div>
-            <div class="meta">10:22:44 · /mail/data</div>
+            <div class="row"><span class="dot"></span><span class="name">/web/action/load</span><span class="grow muted"></span><span></span><span class="ms">25 ms</span></div>
+            <div class="meta">11:55:39 · /web/action/load</div>
           </li>
         </ul>
-        <aside class="pane"></aside>
+        <aside class="pane" role="region">
+          <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+          <div class="detail">
+            <form class="composer">
+              <input type="text" spellcheck="false" aria-label="Route" value="/web/dataset/call_kw/sale.order/web_read" tabindex="-1">
+              <div class="editor">
+                <div class="editor-body" style="--digits: 3;"><pre class="hl" aria-hidden="true"><div><span class="tok-punct">{</span></div><div>  <span class="tok-fn">"id"</span><span class="tok-punct">:</span> <span class="tok-number">3</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"jsonrpc"</span><span class="tok-punct">:</span> <span class="tok-string">"2.0"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"call"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"params"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span></div><div>    <span class="tok-fn">"model"</span><span class="tok-punct">:</span> <span class="tok-string">"sale.order"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"web_read"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"args"</span><span class="tok-punct">:</span> <span class="tok-punct">[</span></div><div>      <span class="tok-punct">[</span></div><div>        <span class="tok-number">7</span></div><div>      <span class="tok-punct">]</span></div><div>    <span class="tok-punct">]</span><span class="tok-punct">,</span></div></pre><textarea class="code" rows="18" spellcheck="false" aria-label="Body (JSON)" tabindex="-1"></textarea></div>
+              </div>
+              <div class="row actions-bar"><button type="submit" class="btn primary" tabindex="-1">Send</button><button type="button" class="btn" tabindex="-1">Copy as cURL</button><button type="button" class="btn" data-icon="timer" tabindex="-1">Profile → Perf</button><span class="muted">Ctrl/⌘ + Enter</span></div>
+              <div class="answer">
+                <div class="row"><span class="pill ok">ok</span><span class="muted">Recorded at 11:55:39 · 62 ms</span></div>
+                <div class="json">
+                  <details class="json-branch" open>
+                    <summary><span></span><span class="tok-punct">[</span><span class="json-count">1 item</span><span class="json-preview json-folded"></span><span class="tok-punct json-folded">…]</span></summary>
+                    <div class="json-children">
+                      <details class="json-branch" open>
+                        <summary><span></span><span class="tok-punct">{</span><span class="json-count">50 keys</span><span class="json-preview json-folded">id: 7, display_name: "S00007", name: "S00007"</span><span class="tok-punct json-folded">…}</span></summary>
+                        <div class="json-children">
+                          <div class="json-leaf"><span class="tok-fn">"id"</span><span class="tok-punct">: </span><span class="tok-number">7</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"locked"</span><span class="tok-punct">: </span><span class="tok-kw">false</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"authorized_transaction_ids"</span><span class="tok-punct">: </span><span class="tok-punct">[],</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"state"</span><span class="tok-punct">: </span><span class="tok-string">"sale"</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"partner_credit_warning"</span><span class="tok-punct">: </span><span class="tok-string">""</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"duplicated_order_ids"</span><span class="tok-punct">: </span><span class="tok-punct">[],</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"invoice_count"</span><span class="tok-punct">: </span><span class="tok-number">0</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"name"</span><span class="tok-punct">: </span><span class="tok-string">"S00007"</span><span class="tok-punct">,</span></div>
+                          <details class="json-branch">
+                            <summary><span><span class="tok-fn">"partner_id"</span><span class="tok-punct">: </span></span><span class="tok-punct">{</span><span class="json-count">2 keys</span><span class="json-preview json-folded">id: 11</span><span class="tok-punct json-folded">…},</span></summary>
+                            <div class="json-children"></div>
+                            <div class="json-close"><span class="tok-punct">},</span></div>
+                          </details>
+                        </div>
+                        <div class="json-close"><span class="tok-punct">}</span></div>
+                      </details>
+                    </div>
+                    <div class="json-close"><span class="tok-punct">]</span></div>
+                  </details>
+                </div>
+              </div>
+            </form>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -565,7 +567,7 @@
               <div class="toolbar">
                 <div class="searchbar"><span class="facets"></span><input type="text" placeholder="Search modules" aria-label="Search modules" spellcheck="false" value="website_sale;" tabindex="-1"><span class="muted count-note">1/710 modules</span><button type="button" class="search-toggle" data-icon="chevron-down" aria-label="Filters" aria-expanded="false" tabindex="-1"></button></div>
               </div>
-              <div class="groups-md">
+              <div class="groups-md showing-detail">
                 <div class="groups-list">
                   <table class="matrix">
                     <thead>
@@ -577,7 +579,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr class="off opens open" data-id="672" aria-expanded="true" tabindex="-1">
+                      <tr class="off opens selected" data-id="672" aria-expanded="true" tabindex="-1">
                         <td class="mx-label">
                           <div class="row"><label class="pick-label"><input type="checkbox" class="pick-box" aria-label="Pick website_sale" tabindex="-1"></label>eCommerce</div>
                           <div class="meta">website_<wbr>sale · Odoo S.<wbr>A.</div>
@@ -586,60 +588,56 @@
                         <td class="c"></td>
                         <td class="c act"><a class="btn" target="_blank" aria-label="Open /odoo/action-base.open_module_tree/672"></a></td>
                       </tr>
-                      <tr class="mx-detail">
-                        <td colspan="4">
-                          <div>
-                            <div class="group-head module-head">
-                              <div class="row module-title">
-                                <h3>eCommerce</h3>
-                              </div>
-                              <div class="row"><button type="button" class="copy name" tabindex="-1">website_<wbr>sale</button><span class="pill">Not installed</span><span class="pill">App</span><span class="pill">Website</span></div>
-                              <div class="muted">Sell your products online</div>
-                              <div class="row"><button type="button" class="btn primary" tabindex="-1">Install</button><button type="button" class="chip" tabindex="-1">Pick</button><a class="btn" target="_blank">Form</a></div>
-                            </div>
-                            <details class="fold">
-                              <summary><span>Description</span><span class="muted"></span></summary>
-                            </details>
-                            <details class="fold">
-                              <summary><span>Manifest</span><span class="muted"></span></summary>
-                            </details>
-                            <details class="fold" open>
-                              <summary><span>Depends</span><span class="muted"> · 7 declared</span></summary>
-                              <div class="fold-body">
-                                <div>
-                                  <h4 class="story-title">Declared in its manifest</h4>
-                                  <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button></div>
-                                  <h4 class="story-title">Needs in all (31)</h4>
-                                  <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> portal</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> resource</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sales_team</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> utm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> auth_signup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> html_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> http_routing</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base_setup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> bus</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_tour</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> analytic</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> onboarding</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> product</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> uom</button></div>
-                                  <h4 class="story-title" data-focus>Installing it also installs (8)</h4>
-                                  <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button></div>
-                                  <h4 class="story-title">And auto-installs (5)</h4>
-                                  <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> spreadsheet_dashboard_website_sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sale_autocomplete</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sms</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm_sms</button></div>
-                                  <div class="note">Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country.</div>
-                                  <div class="note legend"><span class="ic" data-icon="dot">●</span> installed · <span class="ic" data-icon="ring">○</span> not installed · <span class="ic" data-icon="close">✗</span> not on this server. Click a module to open it.</div>
-                                </div>
-                              </div>
-                            </details>
-                            <details class="fold">
-                              <summary><span>Dependency diagram</span><span class="muted"></span></summary>
-                            </details>
-                            <details class="fold">
-                              <summary><span>Used by</span><span class="muted"> · 20 modules</span></summary>
-                            </details>
-                            <details class="fold">
-                              <summary><span>Data (xmlids)</span><span class="muted"></span></summary>
-                            </details>
-                            <details class="fold">
-                              <summary><span>Models</span><span class="muted"></span></summary>
-                            </details>
-                          </div>
-                        </td>
-                      </tr>
                     </tbody>
                   </table>
                 </div>
-                <aside class="groups-pane">
-                  <div class="empty">Choose a module: its description, dependencies and data show here.</div>
+                <aside class="groups-pane" role="region">
+                  <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+                  <div>
+                    <div class="group-head module-head">
+                      <div class="row module-title">
+                        <h3>eCommerce</h3>
+                      </div>
+                      <div class="row"><button type="button" class="copy name" tabindex="-1">website_<wbr>sale</button><span class="pill">Not installed</span><span class="pill">App</span><span class="pill">Website</span></div>
+                      <div class="muted">Sell your products online</div>
+                      <div class="row"><button type="button" class="btn primary" tabindex="-1">Install</button><button type="button" class="chip" tabindex="-1">Pick</button><a class="btn" target="_blank">Form</a></div>
+                    </div>
+                    <details class="fold">
+                      <summary><span>Description</span><span class="muted"></span></summary>
+                    </details>
+                    <details class="fold">
+                      <summary><span>Manifest</span><span class="muted"></span></summary>
+                    </details>
+                    <details class="fold" open>
+                      <summary><span>Depends</span><span class="muted"> · 7 declared</span></summary>
+                      <div class="fold-body">
+                        <div>
+                          <h4 class="story-title">Declared in its manifest</h4>
+                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button></div>
+                          <h4 class="story-title">Needs in all (31)</h4>
+                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> portal</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> resource</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sales_team</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> utm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> auth_signup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> html_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> http_routing</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base_setup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> bus</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_tour</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> analytic</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> onboarding</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> product</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> uom</button></div>
+                          <h4 class="story-title" data-focus>Installing it also installs (8)</h4>
+                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button></div>
+                          <h4 class="story-title">And auto-installs (5)</h4>
+                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> spreadsheet_dashboard_website_sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sale_autocomplete</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sms</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm_sms</button></div>
+                          <div class="note">Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country.</div>
+                          <div class="note legend"><span class="ic" data-icon="dot">●</span> installed · <span class="ic" data-icon="ring">○</span> not installed · <span class="ic" data-icon="close">✗</span> not on this server. Click a module to open it.</div>
+                        </div>
+                      </div>
+                    </details>
+                    <details class="fold">
+                      <summary><span>Dependency diagram</span><span class="muted"></span></summary>
+                    </details>
+                    <details class="fold">
+                      <summary><span>Used by</span><span class="muted"> · 20 modules</span></summary>
+                    </details>
+                    <details class="fold">
+                      <summary><span>Data (xmlids)</span><span class="muted"></span></summary>
+                    </details>
+                    <details class="fold">
+                      <summary><span>Models</span><span class="muted"></span></summary>
+                    </details>
+                  </div>
                 </aside>
               </div>
               <div class="pickbar">
@@ -722,11 +720,11 @@
           <div class="card perf-recorder">
             <div class="row"><span class="pill">Off</span><span class="grow"></span><span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
             <div class="row perf-collectors"><span class="muted">Collect:</span><button type="button" class="chip" aria-pressed="true" disabled tabindex="-1">SQL</button><button type="button" class="chip" aria-pressed="true" tabindex="-1">Python stacks</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">QWeb</button></div>
-            <div class="muted perf-note">Allowed on this database until 2026-12-04 10:27:02.</div>
+            <div class="muted perf-note">Allowed on this database until 2026-12-04 11:57:26.</div>
             <div></div>
           </div>
-          <div class="toolbar"><select class="perf-select" tabindex="-1"><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button></div>
-          <div class="groups-md">
+          <div class="toolbar"><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button></div>
+          <div class="groups-md showing-detail">
             <div class="groups-list">
               <table class="matrix">
                 <thead>
@@ -738,91 +736,87 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr data-id="1258" class="opens open" aria-expanded="true" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></div>
-                      <div class="meta">#1258</div>
-                    </td>
-                    <td class="c act n"><span class="pill err">70</span></td>
-                    <td class="c n">99 ms</td>
-                    <td class="c n">10:23:46</td>
-                  </tr>
-                  <tr class="mx-detail">
-                    <td colspan="4">
-                      <div>
-                        <div class="group-head">
-                          <h3 class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></h3>
-                          <div class="muted">#1258 · 2026-12-04 10:23:45 Mitchell Admin · /web/dataset/call_kw/sale.order/web_read?</div>
-                          <div class="row"><a target="_blank" class="btn">Flame Graph</a><button type="button" class="chip" tabindex="-1">Set as Baseline</button><button type="button" class="chip danger" tabindex="-1">Delete</button></div>
-                          <div class="row perf-totals"><span class="perf-total"><b>70</b><span class="muted">queries</span></span><span class="perf-total"><b>59 ms</b><span class="muted">in SQL</span></span><span class="perf-total"><b>99 ms</b><span class="muted">total</span></span><span class="perf-total"><b>≈ 40 ms</b><span class="muted">Python</span></span></div>
-                        </div>
-                        <div class="alert perf-diag err">
-                          <strong>N+1: one query runs 10× in this request</strong>
-                          <div class="row"><button type="button" class="copy perf-loc" tabindex="-1">_<wbr>get_<wbr>rules() base/models/ir_<wbr>rule.<wbr>py:134</button> runs it once per record: read them all at once (recordset, mapped(), read_group…).<pre class="code-plain boxed mono">return self.browse(v for v, in self.env.execute_query(sql))</pre></div>
-                        </div>
-                        <div class="row perf-time"><span class="perf-key sql">SQL 59 ms</span><span class="perf-split grow" role="img" aria-label="SQL 59 ms, Python ≈ 40 ms"><i class="sql" style="width: 59.6321%;"></i><i class="py" style="width: 40.3679%;"></i></span><span class="perf-key py">Python ≈ 40 ms</span></div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr data-id="1253" class="opens" aria-expanded="false" tabindex="-1">
+                  <tr data-id="1389" class="opens" aria-expanded="false" tabindex="-1">
                     <td class="mx-label">
                       <div class="row"><span class="name">get_views</span><span class="muted"> sale.order</span></div>
-                      <div class="meta">#1253</div>
+                      <div class="meta">#1389</div>
                     </td>
                     <td class="c act n"><span class="pill err">90</span></td>
-                    <td class="c n">75 ms</td>
-                    <td class="c n">10:23:46</td>
+                    <td class="c n">96 ms</td>
+                    <td class="c n">11:56:41</td>
                   </tr>
-                  <tr data-id="1247" class="opens" aria-expanded="false" tabindex="-1">
+                  <tr data-id="1383" class="opens" aria-expanded="false" tabindex="-1">
                     <td class="mx-label">
                       <div class="row"><span class="name mono">/mail/data</span></div>
-                      <div class="meta">#1247</div>
+                      <div class="meta">#1383</div>
                     </td>
                     <td class="c act n"><span class="pill err">59</span></td>
-                    <td class="c n">66 ms</td>
-                    <td class="c n">10:23:46</td>
+                    <td class="c n">48 ms</td>
+                    <td class="c n">11:56:41</td>
                   </tr>
-                  <tr data-id="1260" class="opens" aria-expanded="false" tabindex="-1">
+                  <tr data-id="1394" class="opens selected" aria-expanded="true" tabindex="-1">
                     <td class="mx-label">
-                      <div class="row"><span class="name mono">/mail/thread/data</span></div>
-                      <div class="meta">#1260</div>
+                      <div class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></div>
+                      <div class="meta">#1394</div>
                     </td>
-                    <td class="c n">43</td>
-                    <td class="c n">46 ms</td>
-                    <td class="c n">10:23:46</td>
+                    <td class="c act n"><span class="pill err">70</span></td>
+                    <td class="c n">42 ms</td>
+                    <td class="c n">11:56:41</td>
                   </tr>
-                  <tr data-id="1242" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/odoo/orders/7</span></div>
-                      <div class="meta">#1242</div>
-                    </td>
-                    <td class="c n">20</td>
-                    <td class="c n">43 ms</td>
-                    <td class="c n">10:23:46</td>
-                  </tr>
-                  <tr data-id="1259" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/mail/thread/messages</span></div>
-                      <div class="meta">#1259</div>
-                    </td>
-                    <td class="c n">20</td>
-                    <td class="c n">24 ms</td>
-                    <td class="c n">10:23:46</td>
-                  </tr>
-                  <tr data-id="1245" class="opens" aria-expanded="false" tabindex="-1">
+                  <tr data-id="1381" class="opens" aria-expanded="false" tabindex="-1">
                     <td class="mx-label">
                       <div class="row"><span class="name mono">/web/action/load</span></div>
-                      <div class="meta">#1245</div>
+                      <div class="meta">#1381</div>
                     </td>
                     <td class="c n">12</td>
+                    <td class="c n">39 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1396" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/mail/thread/data</span></div>
+                      <div class="meta">#1396</div>
+                    </td>
+                    <td class="c n">43</td>
+                    <td class="c n">31 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1378" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/odoo/orders/7</span></div>
+                      <div class="meta">#1378</div>
+                    </td>
+                    <td class="c n">20</td>
                     <td class="c n">22 ms</td>
-                    <td class="c n">10:23:46</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1395" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/mail/thread/messages</span></div>
+                      <div class="meta">#1395</div>
+                    </td>
+                    <td class="c n">20</td>
+                    <td class="c n">22 ms</td>
+                    <td class="c n">11:56:41</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <aside class="groups-pane">
-              <div class="empty">Click a request to see where its time goes.</div>
+            <aside class="groups-pane" role="region">
+              <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+              <div>
+                <div class="group-head">
+                  <h3 class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></h3>
+                  <div class="muted">#1394 · 2026-12-04 11:56:40 Mitchell Admin · /web/dataset/call_kw/sale.order/web_read?</div>
+                  <div class="row"><a target="_blank" class="btn">Flame Graph</a><button type="button" class="chip" tabindex="-1">Set as Baseline</button><button type="button" class="chip danger" tabindex="-1">Delete</button></div>
+                  <div class="row perf-totals"><span class="perf-total"><b>70</b><span class="muted">queries</span></span><span class="perf-total"><b>20 ms</b><span class="muted">in SQL</span></span><span class="perf-total"><b>42 ms</b><span class="muted">total</span></span><span class="perf-total"><b>≈ 22 ms</b><span class="muted">Python</span></span></div>
+                </div>
+                <div class="alert perf-diag err">
+                  <strong>N+1: one query runs 10× in this request</strong>
+                  <div class="row"><button type="button" class="copy perf-loc" tabindex="-1">_<wbr>get_<wbr>rules() base/models/ir_<wbr>rule.<wbr>py:134</button> runs it once per record: read them all at once (recordset, mapped(), read_group…).<pre class="code-plain boxed mono">return self.browse(v for v, in self.env.execute_query(sql))</pre></div>
+                </div>
+                <div class="row perf-time"><span class="perf-key sql">SQL 20 ms</span><span class="perf-split grow" role="img" aria-label="SQL 20 ms, Python ≈ 22 ms"><i class="sql" style="width: 47.6978%;"></i><i class="py" style="width: 52.3022%;"></i></span><span class="perf-key py">Python ≈ 22 ms</span></div>
+              </div>
             </aside>
           </div>
         </div>
@@ -847,7 +841,7 @@
               <div class="editor-body" style="--digits: 2;"><pre class="hl" aria-hidden="true"><div><span class="tok-builtin">record</span>.<span class="tok-prop">order_line</span>.<span class="tok-fn">write</span>({<span class="tok-string">'discount'</span>: <span class="tok-number">10</span>})</div><div><span class="tok-kw">return</span> <span class="tok-builtin">record</span>.<span class="tok-fn">read</span>([<span class="tok-string">'amount_untaxed'</span>, <span class="tok-string">'amount_total'</span>])</div></pre><textarea class="code" rows="10" spellcheck="false" aria-label="Code" tabindex="-1"></textarea></div>
             </div>
             <div class="output" aria-live="polite">
-              <div class="row result-head"><span class="pill ok">ok</span><span class="pill">Python</span><span class="pill info">dry run</span><span class="ms">102 ms</span></div>
+              <div class="row result-head"><span class="pill ok">ok</span><span class="pill">Python</span><span class="pill info">dry run</span><span class="ms">108 ms</span></div>
               <span class="muted dry-note">Dry run: the code really ran, then all its changes were rolled back.</span>
               <div class="value-box">
                 <div class="row value-head">
