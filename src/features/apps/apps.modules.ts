@@ -111,6 +111,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     // ---------- the modules picked, the actions ----------
     const p = tpl('pickbar', { bar: HTMLDivElement, chips: HTMLDivElement, actions: HTMLDivElement, log: HTMLUListElement }).refs;
     const log = stepLog(p.log);
+    new ResizeObserver(() => md.pane.style.setProperty('--pick-h', `${p.bar.offsetHeight}px`)).observe(p.bar); // the pane ends above this bar, whatever its height (picked chips wrap, a log grows)
     const ops: HTMLButtonElement[] = [];
     const op = (label: string, hint: string, fn: (list: string[], begin: Parameters<Parameters<typeof run>[2]>[0]) => Promise<void>) => {
       const b = button(label, () => {

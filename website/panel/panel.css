@@ -608,6 +608,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   /* key / value: three pairs per line, the key a small label */
   .kv { grid-template-columns: repeat(3, max-content minmax(0, 1fr)); gap: 8px 16px; align-items: baseline; }
   .kv dt { font-size: var(--fs-xs); }
+  :is(.pane, .groups-pane, .detail, .mx-detail) .kv { grid-template-columns: max-content minmax(0, 1fr); } /* beside a list there is half the room: one name and its value per line (three abreast left each value two letters wide) */
 
   /* Code: editor on the left, the guide and the result stacked on the right (either one alone takes the whole height) */
   .console { display: grid; grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; }
@@ -885,7 +886,7 @@ button[data-tip] { cursor: pointer; }
 #apps .toolbar:has(> .searchbar) { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 6px; margin-block: -6px 6px; }
 .pickbar { display: flex; flex-direction: column; gap: 8px; }
 #apps .pickbar { position: sticky; bottom: 0; z-index: 1; margin-top: 8px; padding: 8px 0 6px; background: var(--bg); border-top: 1px solid var(--line); }
-@media (min-width: 900px) { #apps .groups-pane { max-height: calc(100vh - 52px - 76px - var(--stick-top, 0px)); } } /* above the actions (76px) */
+@media (min-width: 900px) { #apps .groups-pane { max-height: calc(100vh - 52px - var(--pick-h, 76px) - var(--stick-top, 0px)); } } /* above the actions (measured: apps.modules.ts sets --pick-h) */
 .pickbar .row { align-items: center; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */

@@ -90,12 +90,14 @@ export async function copyText(text: string): Promise<boolean> {
   return ok;
 }
 
+/** `text` with a place to break after each _ and . : a long identifier wraps there, not in the middle of a word. */
+export const breakable = (text: string): (string | Node)[] => text.split(/(?<=[_.])/).flatMap((piece, i) => (i ? [tpl('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece]));
+
 /** `text` (a field name, xmlid…) as a button copying it to the clipboard; ✓ for a second after. `label`: shown instead (e.g. masked). */
 export function copyable(text: string, cls = 'name', label = text): HTMLButtonElement {
   const { button } = tpl('copy', { button: HTMLButtonElement }).refs;
   button.classList.add(...cls.split(/\s+/).filter(Boolean));
-  // a long identifier wraps after a _ or a . , not in the middle of a word
-  button.append(...label.split(/(?<=[_.])/).flatMap((piece, i) => (i ? [tpl('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece])));
+  button.append(...breakable(label));
   button.addEventListener('click', async () => {
     await copyText(text);
     button.classList.add('copied');

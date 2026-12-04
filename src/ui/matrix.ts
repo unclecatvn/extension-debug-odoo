@@ -3,7 +3,7 @@
 // `wide`, columns of text. Rows group under section titles (folding when asked), open a detail below them, and filter.
 // Every symbol explains itself on hover (tooltip.ts). Markup: components.tpl.html (matrix, mx-*, sym).
 import { N_, _t } from '../i18n/i18n.ts';
-import { errBox, loading, marks, tpl } from './components.ts';
+import { breakable, errBox, loading, marks, tpl } from './components.ts';
 import { WIDE, stickyAbove } from './lists.ts';
 import { tip } from './tooltip.ts';
 
@@ -126,7 +126,7 @@ function stickHead(table: HTMLTableElement) {
 function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane?: HTMLElement): HTMLTableRowElement[] {
   const x = tpl('mx-row', { row: HTMLTableRowElement, main: HTMLDivElement, sub: HTMLDivElement }).refs;
   x.main.append(...r.label);
-  if (r.sub) x.sub.textContent = r.sub;
+  if (r.sub) x.sub.append(...breakable(r.sub)); // often an identifier (a field, a technical name): it wraps after a _ or a .
   else x.sub.remove();
   if (r.kind) x.row.classList.add(r.kind);
   if (r.q) x.row.dataset.q = r.q.toLowerCase();

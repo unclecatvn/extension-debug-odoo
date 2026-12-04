@@ -6,7 +6,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
-- **Dock to the Side**: a button in the panel's header puts the panel on the window's right edge, top to bottom, and the Odoo page makes room beside it instead of lying under it: its dialogs and menus stay in the page's part. Drag the panel's edge to resize; the page keeps at least 768px. Remembered per Odoo.
+- **Dock to the Side**: a button in the panel's header puts the panel on the window's right edge, top to bottom, and the Odoo page makes room beside it instead of lying under it: its dialogs and menus stay in the page's part. Drag the panel's edge to resize; the page keeps at least 768px. Remembered per Odoo. It works on the backend and on website pages (there the page scrolls as a whole beside the panel, and a header that Odoo fixes on scroll scrolls away with it).
 
 ### Changed
 
@@ -25,7 +25,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 - **Translations › Record** no longer fails on a record with an empty translatable field (a product without a purchase description): Odoo answers `false` for it, and the view now shows no row for a field with nothing to translate.
 - **A detail pane beside a list** stays right under the bar above it when that bar takes two lines (a narrower window): it slid under the bar while scrolling.
-- **Apps › Dependency diagram**, expanded on the wide panel, no longer covers the header and the sidebar.
+- **Apps › Dependency diagram**, expanded on the wide panel, no longer covers the header and the sidebar. A module opened beside the list ends above the action bar however many picked modules that bar shows, and its Manifest shows one name and its value per line (three abreast left each value two letters wide).
 - The panel's window buttons (dock, full screen, minimize, own window) wait until the panel knows its tab: a click in the first moment was lost.
 
 ### Accessibility

@@ -296,6 +296,9 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
     if (!document.body) return;
     document.body.style.contain = width == null ? '' : 'layout';
     document.body.style.maxWidth = width == null ? '' : `calc(100vw - ${width}px)`; // a modal's body is position: fixed, as wide as the window
+    // A website page scrolls its window: the body's layout containment cuts that overflow off (the page would not scroll
+    // at all), so the body, as tall as the window, scrolls it instead. The backend scrolls inside its own boxes.
+    document.body.style.overflowY = width == null || !document.getElementById('wrapwrap') ? '' : 'auto';
   }
 
   /** Docked to the side: the panel takes the window's right edge, top to bottom, and the page the rest. Kept per Odoo. */
