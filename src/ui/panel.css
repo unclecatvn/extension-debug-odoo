@@ -62,6 +62,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; } /* only <main> scrolls
 /* Header fixed, only <main> scrolls: toolbars can then stick to its top. */
 body { --sans: var(--fs-sm)/var(--lh) var(--font); display: flex; flex-direction: column; font: var(--sans); background: var(--bg); color: var(--fg); }
 button, input, select { font: inherit; color: inherit; }
+b, strong, h1, h2, h3, h4 { font-weight: 600; } /* the browser's bold is 700: the panel has two weights, 400 and 600 */
 button { cursor: pointer; }
 /* Focus (docs/UI.md → Accessibility): one ring for everything the keyboard reaches, a 2px outline of --focus. In a list,
    a table or a box that clips, it is drawn inwards, where nothing cuts it; a field's ring sits on its border. */
@@ -72,7 +73,9 @@ button { cursor: pointer; }
 code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-height: var(--lh-code); }
 .mono { word-break: break-word; }
 /* right to left (Arabic): code and technical names stay left to right, one unit inside the sentence */
-[dir=rtl] :is(code, pre, kbd, .mono, .editor, .json, .code-line) { direction: ltr; unicode-bidi: isolate; }
+[dir=rtl] :is(code, pre, kbd, .mono, .editor, .json, .code-line, .model, .name, .perf-loc) { direction: ltr; unicode-bidi: isolate; } /* names in the code font too ("/mail/data", not "mail/data/"); the header's model cut at its end */
+[dir=rtl] :is(.val, .ms, .matrix td.c) { unicode-bidi: plaintext; } /* a value, a time, a number and its unit: in the direction of their own text ("159 ms", not "ms 159"; an Arabic value stays right to left) */
+[dir=rtl] .val { text-align: right; } /* a value filling its row (Record) stays beside its type: the row's start, whatever its own text's direction (start would follow the text's) */
 
 /* ---------- header ---------- */
 .top { flex: none; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -158,7 +161,9 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
 [data-icon=external], a[target=_blank], .opens-tab { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
-[data-icon=check], .chip[aria-pressed=true], .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
+/* a pressed chip is ticked; not Code's Snippets / History / ?, icon buttons that keep their own icon when open (as the
+   header's dock): alone on the narrow panel, a ✓ in its place said "on", not which pane */
+[data-icon=check], .chip[aria-pressed=true]:not(.aside-btn), .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
 [data-icon=chevron-down] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m6 9 6 6 6-6'/></svg>"); }
 [data-icon=chevron-right], summary, tbody.foldable .mx-section th { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m9 18 6-6-6-6'/></svg>"); }
 [data-icon=ok], .alert.ok { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m16 9-5.5 5.5L8 12'/></svg>"); }
@@ -259,9 +264,14 @@ details.card { margin-top: 0; }
 @media (min-width: 900px) { /* wide: one line, the box takes what is left */
   .toolbar:has(> input[type=search]) > input[type=search] { flex-basis: 200px; }
   .toolbar:has(> input[type=search])::after { display: none; }
+  .toolbar:has(> input[type=search]) > button:not([aria-pressed]) { order: 3; } /* the field, the filters, then the actions (RPC: Clear and New Request after All / Pending / Slow / Errors) */
 }
 input[type=search], select { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; transition: border-color .15s; }
 input { text-overflow: ellipsis; } /* a placeholder longer than its field (a narrow panel, a long language) ends in …, not mid-letter */
+/* a file to choose (Translations › Modules): the browser's grey button drawn as the panel's, the file's name muted beside it */
+input[type=file] { color: var(--muted); }
+input[type=file]::file-selector-button { margin-inline-end: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; }
+input[type=file]::file-selector-button:hover { background: var(--hover); border-color: var(--border); }
 /* selects: the browser's arrow sits against the border (and differs by OS); ours is as far from the right edge as the
    text is from the left one. A mid grey that reads on every theme (a background image can't take currentColor). */
 select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 10px center; background-size: 14px;
@@ -330,14 +340,16 @@ li.open > .detail { display: block; }
 /* Wide panel (full screen): each list row becomes a 2-column table row, main line | description, so rows stay short.
    The columns line up because every row uses the same template. The expanded detail spans both columns. */
 @container (min-width: 760px) {
-  .list > li:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+  /* 2 : 3, as a list and its pane (.master-detail): the second column starts where a pane's text does in the other tabs,
+     and a short first line is not half a screen away from its description */
+  .list > li:not([hidden]) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 12px; align-items: baseline; }
   .list > li > .row { grid-column: 1; }
   .list > li > :not(.row, .detail) { grid-column: 2; margin-top: 0; padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
   .list > li > .detail { grid-column: 1 / -1; }
   /* a list inside a pane or a row's detail has half the room: its rows stay stacked */
   :is(.pane, .detail, .groups-pane) .list > li:not([hidden]) { display: block; }
   :is(.pane, .detail, .groups-pane) .list > li > :not(.row, .detail) { padding-inline-start: 0; border-inline-start: 0; }
-  .list-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; padding: 8px 12px;
+  .list-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 12px; padding: 8px 12px;
     color: var(--muted); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--fg) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
   .list-head > span + span { padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
   /* inside a sticky filter bar: a full-width last line, so the column names stick with it */
@@ -576,7 +588,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .tab.active { padding: 0 0 32px; }
   .tab > * { min-width: 0; }
   /* a field is as wide as what is typed in it, not as the screen (docs/UI.md → Tables: within one glance) */
-  .toolbar > input[type=search], .toolbar > .searchbar { max-width: 480px; }
+  .toolbar > input[type=search], .toolbar > .searchbar, .mod-chooser .user-search { max-width: 480px; }
   .tab > .section { margin: 12px 2px 12px; }
   .tab > .section:first-child { margin-top: 0; }
 
@@ -605,8 +617,9 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .verdict .allow { background: color-mix(in srgb, var(--ok) 5%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 22%, var(--line)); }
   .verdict .deny { background: color-mix(in srgb, var(--err) 5%, var(--surface)); border-color: color-mix(in srgb, var(--err) 22%, var(--line)); }
   .module-picker .list { border-inline: 0; border-radius: 0; } /* Apps, Translations: a top and bottom line mark where it scrolls */
-  /* key / value: three pairs per line, the key a small label */
-  .kv { grid-template-columns: repeat(3, max-content minmax(0, 1fr)); gap: 8px 16px; align-items: baseline; }
+  /* key / value: as many pairs per line as fit, a value 264px at least (a name and a timestamp on one line: "OdooBot (#1)
+     · 2026-12-03 18:21:51"), a key 96px ("Last updated by"; a longer one takes what is left): two on a 1280px window */
+  .kv { grid-template-columns: repeat(auto-fill, minmax(96px, max-content) minmax(264px, 1fr)); gap: 8px 16px; align-items: baseline; }
   .kv dt { font-size: var(--fs-xs); }
   :is(.pane, .groups-pane, .detail, .mx-detail) .kv { grid-template-columns: max-content minmax(0, 1fr); } /* beside a list there is half the room: one name and its value per line (three abreast left each value two letters wide) */
 
@@ -635,6 +648,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .master-detail > .list > li:not([hidden]) { display: block; }
   .master-detail > .list > li > :not(.row, .detail) { padding-inline-start: 0; }
   .master-detail > .list > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
+  .master-detail > .list > li.open .pill.accent { background: var(--surface); } /* a tag of the accent's tint ("This page") kept a tag on the row of that tint */
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
   .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px)); overflow: auto; padding: 16px 24px; } /* under the bar above it, measured (lists.ts → stickUnder); 52px: the header, in full screen */
   .pane > .detail { display: block; margin: 0; cursor: auto; }
@@ -647,7 +661,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 [dir=rtl] .branch { border-width: 0 1.5px 1.5px 0; }
 /* View › How the view is built: a view's link to its form keeps the row's corner, whatever wraps beside it */
 .view-row { position: relative; }
-.view-row > .row:first-child { padding-inline-end: 32px; }
+.view-row > .row:first-child { padding-inline-end: 24px; } /* the link's room: 26px, 8px in from the row's edge, over the row's 12px padding; 32 sent a last tag (the lock count) alone to a second line */
 .view-row > .row:first-child > a.btn { position: absolute; inset-inline-end: 8px; top: 6px; }
 /* view.tab.ts: views of an inheritance tree that don't touch the traced field step back */
 .list > li.untouched { opacity: .6; }
@@ -677,7 +691,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .part-no { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; }
 .part-sub { font-size: var(--fs-xs); }
 .part-tools { display: flex; align-items: center; gap: 6px; }
-.part-tools .seg button { padding: 2px 8px; }
+.part-tools .seg button { min-height: 24px; padding: 2px 8px; } /* low in a title line, a target all the same */
 .part .card-body:has(> .master-detail, > .list) { padding: 0; }
 /* ① facts: what | value */
 .fact { display: contents; }
@@ -761,7 +775,8 @@ table.matrix { background: var(--surface); border: 1px solid var(--line); border
 .matrix thead th { position: sticky; top: var(--mx-sticky-top, 0px); z-index: 1; background: var(--surface); border-top: 0; color: var(--muted); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
 .matrix thead th:not(.focus) { box-shadow: inset 0 -1px var(--line); } /* its line under it, also while rows scroll beneath */
 .matrix thead th:first-child { color: var(--fg); } /* what the rows are: a word, like the other column titles */
-.matrix th.c, .matrix td.c { width: 58px; padding-inline: 4px; text-align: center; white-space: nowrap; }
+.matrix th.c, .matrix td.c { width: 58px; padding-inline: 4px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.matrix :is(th, td).c:last-child { padding-inline-end: 12px; } /* as far from the table's end as the first column from its start: a time (Perf's "At") sat 4px from the edge */
 .matrix td.c.act { width: 1%; padding-inline: 8px; }
 .matrix th.c.focus { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
 .matrix td.c.focus { background: color-mix(in srgb, var(--accent) 6%, transparent); }
@@ -806,6 +821,7 @@ ul.plain li + li { margin-top: 4px; }
 #security .subview, #translations .subview, #apps .subview { margin: 12px 8px 16px; }
 #security > .sec-bar { margin: 8px 8px 0; }
 .mx-label .row { flex-wrap: nowrap; align-items: baseline; }
+.mx-label .row > input[type=checkbox] { translate: 0 2px; } /* on the baseline its bottom sat on it, 2px over the name's middle: lowered as vertical-align: -2px does in a line (Apps) */
 .mx-label .mark { flex: none; }
 .who .chip { padding: 1px 8px; }
 
@@ -829,8 +845,10 @@ button[data-tip] { cursor: pointer; }
 /* room to spare: a table of marks is as wide as its columns need, a row's name and its marks within one glance; beside
    a pane or inside a fold it fills its column */
 @container (min-width: 760px) {
-  table.matrix:not(.wide) { width: auto; min-width: min(100%, 600px); }
+  table.matrix:not(.wide) { width: auto; min-width: min(100%, 600px); align-self: start; } /* start: in a column of flex (a view's body) it was stretched to the whole width */
+  table.matrix:not(.wide) td.c.act { width: auto; } /* a column of 1% made the table as wide as its box (This model, Languages) */
   :is(.groups-md, .master-detail, .mx-detail, .fold-body, .groups-pane) table.matrix:not(.wide) { width: 100%; min-width: 0; }
+  :is(.groups-md, .master-detail, .mx-detail, .fold-body, .groups-pane) table.matrix:not(.wide) td.c.act { width: 1%; } /* there it keeps a column of buttons narrow */
 }
 .matrix.wide th.c, .matrix.wide td.c { width: auto; text-align: start; white-space: normal; padding-inline: 8px; overflow-wrap: anywhere; vertical-align: top; }
 .matrix.wide td.c.act { width: auto; }
@@ -866,7 +884,7 @@ button[data-tip] { cursor: pointer; }
 }
 .matrix tr.selected td { background: var(--accent-soft); }
 .matrix tr.selected td:first-child { box-shadow: inset var(--stripe) 0 var(--accent); }
-.group-head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.group-head { display: flex; flex-direction: column; gap: 8px; } /* no rule of its own: its first fold's is under it (two, 16px apart, on the narrow panel) */
 .group-head h3 { margin: 0; font-size: var(--fs-md); }
 .group-status { display: flex; flex-direction: column; gap: 4px; }
 .group-status .row { align-items: center; }
@@ -1164,10 +1182,15 @@ table.compare-table { border: 0; border-radius: 0; }
   .groups-md { border-bottom: 1px solid var(--line); }
   .groups-md:has(+ .pickbar) { border-bottom: 0; }
   .perf-recorder { padding: 16px 24px; }
-  #perf .subview > :not(.subview-head, .subview-body) { padding-inline: 24px; }
+  /* A list and its pane that end the tab have nothing under them but what must be there: the pane, as tall as the window
+     under the bar, would otherwise rise under that bar by as much when the page reaches its end (a short list: after
+     one turn of the wheel). RPC: nothing. Perf: the line that deletes profiles, the pane leaving it its room. */
+  .tab.active:has(> .master-detail), #perf.active, #perf .subview-body { padding-bottom: 0; }
+  #perf .subview > :not(.subview-head, .subview-body) { padding: 16px 24px; }
+  #perf .perf-cleanup { margin-top: 0; }
+  #perf .groups-pane { max-height: calc(100vh - 52px - var(--stick-top, 0px) - 56px); } /* 56: that line, 16 + a chip's 24 + 16 */
   #security > .sec-bar { margin: 0; padding: 12px 24px; }
   #security > .sec-bar > * { max-width: 600px; } /* as wide as the table under it: Change within reach of the name */
-  .group-head { padding-bottom: 0; border-bottom: 0; } /* a pane's head: the rule of its first fold is under it, one line */
   /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */
   table.matrix { border-width: 1px 0; border-radius: 0; }
   .matrix thead th, .mx-section th { background: color-mix(in srgb, var(--fg) 3%, var(--surface)); } /* the canvas's grey is gone: a tint of the surface, lighter in the dark */
@@ -1175,18 +1198,19 @@ table.compare-table { border: 0; border-radius: 0; }
   .groups-list table.matrix { border-bottom: 0; }
   .subview-body table.matrix.wide { width: calc(100% + 48px); }
   :is(.groups-list, .subview-body table.matrix.wide) :is(th, td):first-child { padding-inline-start: 24px; }
-  .subview-body table.matrix.wide :is(th, td):last-child { padding-inline-end: 24px; }
+  .subview-body table.matrix.wide :is(th, td):last-child, .groups-list :is(th, td):last-child:not(.act) { padding-inline-end: 24px; } /* a list's last column as far from the line beside it (a row's ↗ has its own box) */
   /* Security's findings: a list of the view, a rule over and under it */
   #security .findings { border-width: 1px 0; border-radius: 0; background: none; }
   /* a section's chevron at the end of its title line, 24px in as the content. View's views indented from 24px: its code
      sets 10px, and 14px a level; 12px and the 2px of a view's lines (.view-does has its own) make the first level 24px */
   .card > summary.part-head { padding-inline-end: 48px; }
   .card > summary.part-head::after { inset-inline-end: 24px; }
+  .padded { padding: 16px 24px; } /* View › One field: the field told 24px in, as the rest of its card */
   #view li.view-row > * { margin-inline-start: 12px; }
   #view li.view-row > :not(.view-does) { padding-inline-start: 2px; }
   /* Menus: as wide as its two columns need, a screen's arrow near its name, not half a window away */
   #menus > .card { max-width: 760px; margin: 24px 24px 0; border-top: 1px solid var(--line); }
-  #menus :is(.list > li, .list-head) { padding-inline: 12px; }
+  #menus :is(.list > li, .list-head) { padding-inline: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } /* halves: a menu, its model and ↗ on one line, the action's xmlid beside */
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
   .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }

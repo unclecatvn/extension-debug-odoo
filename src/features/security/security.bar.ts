@@ -1,7 +1,7 @@
 // Security tab, the bar above every view: the user the tab is about (searched on the server, yourself by default),
 // the companies their switcher has on (record rules read them), the user compared with, the groups being tried
 // (simulated until applied), and what the last write changed.
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { marks, pill } from '../../ui/components.ts';
@@ -36,7 +36,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   void c.sim.then(async (sim) => {
     const w = await who(sim, c, out);
     const other = c.other ? await c.other.catch(() => null) : null;
-    r.summary.textContent = [sim.user.name, sim.isMe && `(${_t('me')})`, _t('%s groups', sim.groupIds.size), other && `↔ ${other.user.name}`].filter(Boolean).join(' · ');
+    r.summary.textContent = [sim.user.name, sim.isMe && `(${_t('me')})`, plural(sim.groupIds.size, N_('%s group'), N_('%s groups')), other && `↔ ${other.user.name}`].filter(Boolean).join(' · ');
     if (!sim.isMe) w.append(button(_t('My User'), () => { s.uid = null; if (s.compare === sim.user.id) s.compare = null; s.tried.clear(); s.baseline = null; s.companies = null; c.rerender(); }, 'chip'));
     user.prepend(w);
     if (sim.user.company_ids.length > 1) companies(comps, sim, c);
@@ -80,7 +80,7 @@ async function who(sim: Simulated, c: SecurityCtx, out: HTMLElement) {
   const u = sim.user;
   if (!sim.isMe && u.active) r.name.replaceWith(loginAs(u.name, u.login, (await sessionInfo()).db, c.page.url, out));
   else { r.name.textContent = u.name; r.name.classList.add('strong'); }
-  r.meta.textContent = _t('%s · #%s · %s groups', u.login, u.id, sim.groupIds.size);
+  r.meta.textContent = plural(sim.groupIds.size, N_('%s · #%s · %s group'), N_('%s · #%s · %s groups'), u.login, u.id, sim.groupIds.size);
   r.meta.title = r.meta.textContent; // one line under the name, cut when long (panel.css)
   r.root.append(...[
     sim.isMe && pill(_t('me'), 'accent'),

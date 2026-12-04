@@ -9,7 +9,7 @@
 // and speedscope (odoo/adapter.ts → profiler).
 import type { Json } from '../../contracts/json.ts';
 import { exec, isExecError } from '../../extension/run-in-tab.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
 import { takeCallToProfile, type CallToProfile } from '../../odoo/profile-call.ts';
@@ -130,7 +130,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       const q = f.input.value.trim().toLowerCase();
       const matches = rows.filter((r) => `${r.name} ${r.id}`.toLowerCase().includes(q));
       const groups = groupProfiles(matches);
-      count.textContent = _t('%s groups · %s requests', groups.length, matches.length);
+      count.textContent = `${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`;
       md.pane.replaceChildren(note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
       md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
@@ -139,7 +139,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
         open: s.group === g.key || (s.group === null && g.rows.some((r) => r.id === s.selected)),
         detail: () => {
           s.group = g.key;
-          return box(row(...nameNodes(g.name), text(_t('%s requests', g.count), 'muted')),
+          return box(row(...nameNodes(g.name), text(plural(g.count, N_('%s request'), N_('%s requests')), 'muted')),
             matrix(_t('Request'), heads, [{ rows: tableRows(g.rows) }]));
         },
       })) }], -1, false, md.pane));
@@ -149,7 +149,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   } else {
     const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane);
     md.list.append(table);
-    const apply = () => { count.textContent = _t('%s requests', filterMatrix(table, f.input.value)); };
+    const apply = () => { count.textContent = plural(filterMatrix(table, f.input.value), N_('%s request'), N_('%s requests')); };
     f.input.addEventListener('input', apply);
     apply();
   }
@@ -234,7 +234,7 @@ async function profileHanded(c: CallToProfile, s: PerfState, slot: HTMLElement, 
     s.session = r.session;
     s.selected = r.row.id;
     s.group = null;
-    s.profiled = { label: c.label, text: _t('HTTP %s · %s · %s queries · opened below', r.status, ms(r.row.duration), r.row.sql_count) };
+    s.profiled = { label: c.label, text: plural(r.row.sql_count, N_('HTTP %s · %s · %s query · opened below'), N_('HTTP %s · %s · %s queries · opened below'), r.status, ms(r.row.duration), r.row.sql_count) };
     slot.replaceChildren(profiledLine(s.profiled.label, s.profiled.text));
   };
   try {

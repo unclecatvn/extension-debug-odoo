@@ -4,7 +4,7 @@
 // the screens in it; the page reloads, "Back to …" switches back). Only the active ones show until the filter
 // searches them all. Activating and updating need Settings rights.
 import { exec } from '../../extension/run-in-tab.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { pageReload } from '../../injected/navigation.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
 import { errBox } from '../../ui/components.ts';
@@ -60,7 +60,7 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     const apply = () => {
       const q = f.input.value.trim();
       const n = filterMatrix(table, q, (r) => !!q || (r.dataset.tags ?? '') === 'active');
-      shown.textContent = q ? _t('%s languages found', n) : _t('%s active languages', n);
+      shown.textContent = q ? plural(n, N_('%s language found'), N_('%s languages found')) : plural(n, N_('%s active language'), N_('%s active languages'));
     };
     f.input.addEventListener('input', apply);
     bar.append(f.input, shown);

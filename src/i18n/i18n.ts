@@ -18,6 +18,14 @@ export function _t(msgid: string, ...args: unknown[]): string {
   let i = 0;
   return (catalog.get(msgid) || msgid).replace(/%s/g, () => String(args[i++] ?? ''));
 }
+/**
+ * `one` when n is 1, `other` otherwise, both translated; n fills their %s, or `args` do when given (all the %s, in order).
+ * Write both as N_() literals at the call site: plural(n, N_('%s group'), N_('%s groups')).
+ * ponytail: two forms only. A language with more (Arabic has six) gets "other" for every count but 1; gettext plural forms
+ * (msgid_plural, Plural-Forms in the .po header) are the upgrade.
+ */
+export const plural = (n: number, one: string, other: string, ...args: unknown[]): string =>
+  _t(n === 1 ? one : other, ...(args.length ? args : [n]));
 /** Marks a string for extraction only; translate it later with _t(value). For code that can't call _t (page functions). */
 export const N_ = <S extends string>(s: S): S => s;
 

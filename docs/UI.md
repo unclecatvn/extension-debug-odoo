@@ -238,7 +238,7 @@ Sources: WCAG 1.4.3, 1.4.11, 2.5.8, 2.4.11, 2.4.13 · ARIA APG tabs, dialog, dis
 - A button is in Title Case, as it is today; everything else in sentence case. Nothing in capitals.
 - A mark has one meaning in the whole panel: ✓ yes or allowed, ✗ no or refused, ● has it, ◐ has it through another, ○ has not, ⚠ needs a look, ★ the current one, ⟳ read again; "·" does not apply, "?" unknown. A matrix has its legend beside it. A mark stays a character in the page (copied, read aloud, written in a translated legend) and is drawn as the set's icon ([Icons](#icons-)), so the legend and the table show the same drawing.
 - Ten languages. A label can be two to three times its English length: no fixed width on a labelled control, text wraps.
-- Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right; what points (▸, →, a selection stripe) flips.
+- Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right (names in the code font too: "/mail/data", never "mail/data/"); a value, a time, a number and its unit take the direction of their own text ("159 ms", an Arabic value right to left); what points (▸, →, a selection stripe) flips.
 
 Sources: W3C text size in translation · MDN logical properties · W3C declaring direction · Codex and Spectrum bidirectionality.
 

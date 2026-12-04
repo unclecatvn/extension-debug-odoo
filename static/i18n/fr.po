@@ -243,7 +243,7 @@ msgid "Auto-installed with it"
 msgstr "Installé automatiquement avec lui"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.module.ts:228
+#: src/features/apps/apps.module.ts:230
 msgid "Not on this server"
 msgstr "Absent de ce serveur"
 
@@ -253,12 +253,12 @@ msgid "Not installed"
 msgstr "Non installé"
 
 #: src/features/apps/apps.graph.ts:38
-#: src/features/apps/apps.module.ts:128
+#: src/features/apps/apps.module.ts:130
 msgid "auto-installed: %s all installed or being installed"
 msgstr "installé automatiquement : %s tous installés ou en cours d'installation"
 
 #: src/features/apps/apps.graph.ts:39
-#: src/features/apps/apps.module.ts:128
+#: src/features/apps/apps.module.ts:130
 msgid "a dependency of %s"
 msgstr "une dépendance de %s"
 
@@ -271,7 +271,7 @@ msgid "Install brings"
 msgstr "L'installation ajoute"
 
 #: src/features/apps/apps.graph.ts:40
-#: src/features/apps/apps.module.ts:147
+#: src/features/apps/apps.module.ts:149
 msgid "Used by"
 msgstr "Utilisé par"
 
@@ -318,8 +318,15 @@ msgid "Fit the diagram to the width"
 msgstr "Ajuster le diagramme à la largeur"
 
 #: src/features/apps/apps.graph.ts:126
-#: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.module.ts:149
+#: src/features/view/view.composition.ts:55
+msgid "%s module"
+msgstr "%s module"
+
+#: src/features/apps/apps.graph.ts:126
+#: src/features/apps/apps.module.ts:149
+#: src/features/apps/apps.modules.ts:140
+#: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s modules"
 
@@ -344,7 +351,7 @@ msgid "… and %s more not drawn"
 msgstr "… et %s autres non dessinés"
 
 #: src/features/apps/apps.module.ts:45
-#: src/features/apps/apps.module.ts:167
+#: src/features/apps/apps.module.ts:169
 #: src/features/menus/menus.logic.ts:8
 msgid "Models"
 msgstr "Modèles"
@@ -499,345 +506,353 @@ msgstr "Choisir"
 msgid "Add to or remove from the picked modules"
 msgstr "Ajouter aux modules choisis ou en retirer"
 
-#: src/features/apps/apps.module.ts:102
+#: src/features/apps/apps.module.ts:101
 msgid "Install"
 msgstr "Installer"
 
-#: src/features/apps/apps.module.ts:102
+#: src/features/apps/apps.module.ts:101
 msgid "Update Apps List, then install it with its dependencies"
 msgstr "Mettre à jour la liste des Apps, puis l'installer avec ses dépendances"
 
-#: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.module.ts:105
+#: src/features/apps/apps.modules.ts:129
 msgid "Upgrade"
 msgstr "Mettre à niveau"
 
-#: src/features/apps/apps.module.ts:103
+#: src/features/apps/apps.module.ts:105
 msgid "Upgrade it now (and the modules depending on it)"
 msgstr "Le mettre à niveau maintenant (avec les modules qui en dépendent)"
 
-#: src/features/apps/apps.module.ts:104
+#: src/features/apps/apps.module.ts:106
 msgid "Uninstall…"
 msgstr "Désinstaller…"
 
-#: src/features/apps/apps.module.ts:104
+#: src/features/apps/apps.module.ts:106
 msgid "See what it would remove, then confirm"
 msgstr "Voir ce qui serait supprimé, puis confirmer"
 
-#: src/features/apps/apps.module.ts:106
+#: src/features/apps/apps.module.ts:108
 msgid "Form"
 msgstr "Formulaire"
 
-#: src/features/apps/apps.module.ts:112
+#: src/features/apps/apps.module.ts:114
 msgid "Description"
 msgstr "Description"
 
-#: src/features/apps/apps.module.ts:115
+#: src/features/apps/apps.module.ts:117
 msgid "From static/description/index.html"
 msgstr "Depuis static/description/index.html"
 
-#: src/features/apps/apps.module.ts:115
+#: src/features/apps/apps.module.ts:117
 msgid "From the manifest's description (RST) or the README"
 msgstr "Depuis la description du manifeste (RST) ou le README"
 
-#: src/features/apps/apps.module.ts:116
+#: src/features/apps/apps.module.ts:118
 msgid "Open the page"
 msgstr "Ouvrir la page"
 
-#: src/features/apps/apps.module.ts:117
+#: src/features/apps/apps.module.ts:119
 msgid "No description."
 msgstr "Aucune description."
 
-#: src/features/apps/apps.module.ts:121
+#: src/features/apps/apps.module.ts:123
 msgid "Manifest"
 msgstr "Manifeste"
 
-#: src/features/apps/apps.module.ts:124
-#: src/features/apps/apps.module.ts:250
+#: src/features/apps/apps.module.ts:126
+#: src/features/apps/apps.module.ts:252
 msgid "Depends"
 msgstr "Dépendances"
 
-#: src/features/apps/apps.module.ts:124
+#: src/features/apps/apps.module.ts:126
 msgid "%s declared"
 msgstr "%s déclarées"
 
-#: src/features/apps/apps.module.ts:130
+#: src/features/apps/apps.module.ts:132
 msgid "Declared in its manifest"
 msgstr "Déclarées dans son manifeste"
 
-#: src/features/apps/apps.module.ts:130
+#: src/features/apps/apps.module.ts:132
 msgid "It depends on no module."
 msgstr "Il ne dépend d'aucun module."
 
-#: src/features/apps/apps.module.ts:131
+#: src/features/apps/apps.module.ts:133
 msgid "Needs in all (%s)"
 msgstr "Requiert au total (%s)"
 
-#: src/features/apps/apps.module.ts:131
-#: src/features/apps/apps.module.ts:136
+#: src/features/apps/apps.module.ts:133
+#: src/features/apps/apps.module.ts:138
 msgid "Nothing."
 msgstr "Rien."
 
-#: src/features/apps/apps.module.ts:133
+#: src/features/apps/apps.module.ts:135
 msgid "Installing it also installs (%s)"
 msgstr "L'installer installe aussi (%s)"
 
-#: src/features/apps/apps.module.ts:134
+#: src/features/apps/apps.module.ts:136
 msgid "Every dependency is already installed."
 msgstr "Toutes les dépendances sont déjà installées."
 
-#: src/features/apps/apps.module.ts:135
+#: src/features/apps/apps.module.ts:137
 msgid "And auto-installs (%s)"
 msgstr "Et installe automatiquement (%s)"
 
-#: src/features/apps/apps.module.ts:137
+#: src/features/apps/apps.module.ts:139
 msgid "Odoo will refuse it: %s"
 msgstr "Odoo le refusera : %s"
 
-#: src/features/apps/apps.module.ts:137
+#: src/features/apps/apps.module.ts:139
 msgid "%s depends on %s, not on this server"
 msgstr "%s dépend de %s, absent de ce serveur"
 
-#: src/features/apps/apps.module.ts:138
+#: src/features/apps/apps.module.ts:140
 msgid "Not installable, the install will fail: %s"
 msgstr "Non installable, l'installation échouera : %s"
 
-#: src/features/apps/apps.module.ts:139
+#: src/features/apps/apps.module.ts:141
 msgid "Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country."
 msgstr "Calculé comme le button_install d'Odoo : un module auto_install s'ajoute dès que tous ses déclencheurs sont installés ; une localisation requiert aussi une société dans son pays."
 
-#: src/features/apps/apps.module.ts:143
+#: src/features/apps/apps.module.ts:145
 #: src/features/apps/apps.tpl.html:84
 msgid "Dependency diagram"
 msgstr "Diagramme des dépendances"
 
-#: src/features/apps/apps.module.ts:147
+#: src/features/apps/apps.module.ts:149
+msgid "%s installed module depends on it"
+msgstr "%s installé en dépend"
+
+#: src/features/apps/apps.module.ts:149
 msgid "%s installed depend on it"
 msgstr "%s installés en dépendent"
 
-#: src/features/apps/apps.module.ts:148
+#: src/features/apps/apps.module.ts:150
 msgid "Declaring it in their depends (%s)"
 msgstr "Le déclarent dans leur depends (%s)"
 
-#: src/features/apps/apps.module.ts:148
+#: src/features/apps/apps.module.ts:150
 msgid "No module depends on it."
 msgstr "Aucun module n'en dépend."
 
-#: src/features/apps/apps.module.ts:149
+#: src/features/apps/apps.module.ts:151
 msgid "Uninstalling it also removes (%s)"
 msgstr "Le désinstaller supprime aussi (%s)"
 
-#: src/features/apps/apps.module.ts:149
-#: src/features/apps/apps.module.ts:206
+#: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.module.ts:208
 msgid "No other module."
 msgstr "Aucun autre module."
 
-#: src/features/apps/apps.module.ts:152
+#: src/features/apps/apps.module.ts:154
 msgid "Data (xmlids)"
 msgstr "Données (xmlids)"
 
-#: src/features/apps/apps.module.ts:154
+#: src/features/apps/apps.module.ts:156
 msgid "No xmlid: the module brings no data."
 msgstr "Aucun xmlid : le module n'apporte aucune donnée."
 
-#: src/features/apps/apps.module.ts:154
+#: src/features/apps/apps.module.ts:156
 msgid "Not installed: its data shows after install."
 msgstr "Non installé : ses données s'affichent après l'installation."
 
-#: src/features/apps/apps.module.ts:160
+#: src/features/apps/apps.module.ts:162
 msgid "noupdate: an upgrade doesn't overwrite them"
 msgstr "noupdate : une mise à niveau ne les écrase pas"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
+msgid "%s xmlid. Click a kind for its records."
+msgstr "%s xmlid. Cliquez sur un type pour voir ses enregistrements."
+
+#: src/features/apps/apps.module.ts:166
 msgid "%s xmlids. Click a kind for its records."
 msgstr "%s xmlids. Cliquez sur un type pour voir ses enregistrements."
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
 msgid "Kind"
 msgstr "Type"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
 msgid "Records"
 msgstr "Enregistrements"
 
-#: src/features/apps/apps.module.ts:169
+#: src/features/apps/apps.module.ts:171
 msgid "It creates or extends no model."
 msgstr "Il ne crée ni n'étend aucun modèle."
 
-#: src/features/apps/apps.module.ts:169
+#: src/features/apps/apps.module.ts:171
 msgid "Not installed: its models show after install."
 msgstr "Non installé : ses modèles s'affichent après l'installation."
 
-#: src/features/apps/apps.module.ts:177
+#: src/features/apps/apps.module.ts:179
 msgid "Installed modules defining or extending it: %s"
 msgstr "Modules installés qui le définissent ou l'étendent : %s"
 
-#: src/features/apps/apps.module.ts:179
+#: src/features/apps/apps.module.ts:181
 msgid "%s · created by %s"
 msgstr "%s · créé par %s"
 
-#: src/features/apps/apps.module.ts:179
+#: src/features/apps/apps.module.ts:181
 msgid "%s · also in %s"
 msgstr "%s · aussi dans %s"
 
-#: src/features/apps/apps.module.ts:181
+#: src/features/apps/apps.module.ts:183
 #: src/features/security/security.groups.ts:131
-#: src/features/security/security.models.ts:81
+#: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "Modèle"
 
-#: src/features/apps/apps.module.ts:181
+#: src/features/apps/apps.module.ts:183
 #: src/features/apps/apps.tab.ts:41
 #: src/features/translations/translations.modules.ts:67
 msgid "Modules"
 msgstr "Modules"
 
-#: src/features/apps/apps.module.ts:182
+#: src/features/apps/apps.module.ts:184
 msgid "Creates (%s)"
 msgstr "Crée (%s)"
 
-#: src/features/apps/apps.module.ts:183
+#: src/features/apps/apps.module.ts:185
 msgid "Extends (%s)"
 msgstr "Étend (%s)"
 
-#: src/features/apps/apps.module.ts:191
-#: src/features/apps/apps.module.ts:200
+#: src/features/apps/apps.module.ts:193
+#: src/features/apps/apps.module.ts:202
 msgid "Uninstall"
 msgstr "Désinstaller"
 
-#: src/features/apps/apps.module.ts:196
+#: src/features/apps/apps.module.ts:198
 msgid "Uninstall %s…"
 msgstr "Désinstaller %s…"
 
-#: src/features/apps/apps.module.ts:197
+#: src/features/apps/apps.module.ts:199
 msgid "Uninstall %s?"
 msgstr "Désinstaller %s ?"
 
-#: src/features/apps/apps.module.ts:198
+#: src/features/apps/apps.module.ts:200
 msgid "Removed with it: %s"
 msgstr "Supprimés avec lui : %s"
 
-#: src/features/apps/apps.module.ts:198
+#: src/features/apps/apps.module.ts:200
 msgid "No other module is removed."
 msgstr "Aucun autre module n'est supprimé."
 
-#: src/features/apps/apps.module.ts:199
+#: src/features/apps/apps.module.ts:201
 msgid "Models whose data is deleted for good: %s"
 msgstr "Modèles dont les données sont supprimées définitivement : %s"
 
-#: src/features/apps/apps.module.ts:199
+#: src/features/apps/apps.module.ts:201
 msgid "This cannot be undone."
 msgstr "Cette action est irréversible."
 
-#: src/features/apps/apps.module.ts:200
+#: src/features/apps/apps.module.ts:202
 msgid "Type %s to uninstall it."
 msgstr "Tapez %s pour le désinstaller."
 
-#: src/features/apps/apps.module.ts:202
+#: src/features/apps/apps.module.ts:204
 msgid "Asks to confirm, then to type its name"
 msgstr "Demande une confirmation, puis de taper son nom"
 
-#: src/features/apps/apps.module.ts:205
+#: src/features/apps/apps.module.ts:207
 msgid "Per Odoo's uninstall wizard: modules depending on it are removed too; models only they define lose their table and data."
 msgstr "D'après l'assistant de désinstallation d'Odoo : les modules qui en dépendent sont aussi supprimés ; les modèles qu'ils sont seuls à définir perdent leur table et leurs données."
 
-#: src/features/apps/apps.module.ts:206
+#: src/features/apps/apps.module.ts:208
 msgid "Modules removed with it (%s)"
 msgstr "Modules supprimés avec lui (%s)"
 
-#: src/features/apps/apps.module.ts:207
+#: src/features/apps/apps.module.ts:209
 msgid "Models whose data is deleted (%s)"
 msgstr "Modèles dont les données sont supprimées (%s)"
 
-#: src/features/apps/apps.module.ts:208
+#: src/features/apps/apps.module.ts:210
 msgid "No model loses its data."
 msgstr "Aucun modèle ne perd ses données."
 
-#: src/features/apps/apps.module.ts:217
+#: src/features/apps/apps.module.ts:219
 msgid "Not installable: installable: False in its manifest, or no longer in the addons path."
 msgstr "Non installable : installable: False dans son manifeste, ou plus dans le chemin des addons."
 
-#: src/features/apps/apps.module.ts:218
+#: src/features/apps/apps.module.ts:220
 msgid "%s: waiting for Odoo's next module operation (see Pending)."
 msgstr "%s : en attente de la prochaine opération d'Odoo sur les modules (voir En attente)."
 
-#: src/features/apps/apps.module.ts:235
+#: src/features/apps/apps.module.ts:237
 msgid "● installed · ○ not installed · ✗ not on this server. Click a module to open it."
 msgstr "● installé · ○ non installé · ✗ absent de ce serveur. Cliquez sur un module pour l'ouvrir."
 
-#: src/features/apps/apps.module.ts:239
+#: src/features/apps/apps.module.ts:241
 msgid "Technical name"
 msgstr "Nom technique"
 
-#: src/features/apps/apps.module.ts:240
+#: src/features/apps/apps.module.ts:242
 msgid "Title (name)"
 msgstr "Titre (name)"
 
-#: src/features/apps/apps.module.ts:241
+#: src/features/apps/apps.module.ts:243
 msgid "Version on disk"
 msgstr "Version sur disque"
 
-#: src/features/apps/apps.module.ts:242
+#: src/features/apps/apps.module.ts:244
 msgid "Version installed"
 msgstr "Version installée"
 
-#: src/features/apps/apps.module.ts:243
+#: src/features/apps/apps.module.ts:245
 msgid "Summary"
 msgstr "Résumé"
 
-#: src/features/apps/apps.module.ts:244
+#: src/features/apps/apps.module.ts:246
 msgid "Author"
 msgstr "Auteur"
 
-#: src/features/apps/apps.module.ts:245
+#: src/features/apps/apps.module.ts:247
 msgid "Maintainer"
 msgstr "Responsable de la maintenance"
 
-#: src/features/apps/apps.module.ts:246
+#: src/features/apps/apps.module.ts:248
 msgid "Contributors"
 msgstr "Contributeurs"
 
-#: src/features/apps/apps.module.ts:247
+#: src/features/apps/apps.module.ts:249
 msgid "Website"
 msgstr "Site Web"
 
-#: src/features/apps/apps.module.ts:248
+#: src/features/apps/apps.module.ts:250
 msgid "License"
 msgstr "Licence"
 
-#: src/features/apps/apps.module.ts:249
+#: src/features/apps/apps.module.ts:251
 #: src/features/apps/apps.ui.ts:88
 #: src/features/apps/apps.ui.ts:90
 msgid "Category"
 msgstr "Catégorie"
 
-#: src/features/apps/apps.module.ts:251
+#: src/features/apps/apps.module.ts:253
 msgid "Application"
 msgstr "Application"
 
-#: src/features/apps/apps.module.ts:251
-#: src/features/apps/apps.module.ts:252
 #: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:254
+#: src/features/apps/apps.module.ts:255
 #: src/features/view/view.field.ts:133
 msgid "yes"
 msgstr "oui"
 
-#: src/features/apps/apps.module.ts:251
-#: src/features/apps/apps.module.ts:252
 #: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:254
+#: src/features/apps/apps.module.ts:255
 #: src/features/view/view.field.ts:133
 msgid "no"
 msgstr "non"
 
-#: src/features/apps/apps.module.ts:252
+#: src/features/apps/apps.module.ts:254
 msgid "Auto-install"
 msgstr "Installation auto"
 
-#: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:255
 msgid "Demo data loaded"
 msgstr "Données de démo chargées"
 
-#: src/features/apps/apps.module.ts:273
+#: src/features/apps/apps.module.ts:275
 #: src/features/code/code.result.ts:162
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
@@ -871,82 +886,86 @@ msgstr "Version"
 msgid "%s/%s modules"
 msgstr "%s/%s modules"
 
-#: src/features/apps/apps.modules.ts:118
+#: src/features/apps/apps.modules.ts:119
 msgid "Pick at least one module."
 msgstr "Choisissez au moins un module."
 
-#: src/features/apps/apps.modules.ts:124
+#: src/features/apps/apps.modules.ts:125
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "Activer"
 
-#: src/features/apps/apps.modules.ts:124
+#: src/features/apps/apps.modules.ts:125
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Mettre à jour la liste des Apps, puis installer les modules choisis avec leurs dépendances"
 
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.modules.ts:129
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Mettre à niveau les modules choisis (ils doivent être installés)"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:130
 msgid "Open Forms"
 msgstr "Ouvrir les formulaires"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:130
 msgid "Open each picked module's form in a new tab"
 msgstr "Ouvrir le formulaire de chaque module choisi dans un nouvel onglet"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Effacer"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Unpick every module"
 msgstr "Retirer tous les modules choisis"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:140
 msgid "+ This screen: %s"
 msgstr "+ Cet écran : %s"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Choisir les modules hors Odoo S.A. qui définissent ou étendent %s : %s (tous : %s)"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Mise à niveau requise (%s)"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Choisir les modules installés dont le manifeste sur disque est plus récent que la base de données : %s"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Picked:"
 msgstr "Choisis :"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Cochez des modules, ou tapez des noms puis Enter, pour agir dessus."
 
-#: src/features/apps/apps.modules.ts:155
+#: src/features/apps/apps.modules.ts:156
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Pas encore dans la liste : Activer lance d'abord Mettre à jour la liste des Apps"
 
-#: src/features/apps/apps.modules.ts:179
+#: src/features/apps/apps.modules.ts:180
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Plus récent sur disque (%s) : Mettre à niveau l'applique"
 
-#: src/features/apps/apps.modules.ts:180
+#: src/features/apps/apps.modules.ts:181
 msgid "Older on disk (%s)"
 msgstr "Plus ancien sur disque (%s)"
 
-#: src/features/apps/apps.modules.ts:185
+#: src/features/apps/apps.modules.ts:186
+msgid "%s module waits for an operation (%s): Odoo runs it at its next one."
+msgstr "%s module attend une opération (%s) : Odoo le traitera à la prochaine."
+
+#: src/features/apps/apps.modules.ts:186
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s modules attendent une opération (%s) : Odoo les traitera à la prochaine."
 
-#: src/features/apps/apps.modules.ts:186
+#: src/features/apps/apps.modules.ts:187
 msgid "Pending →"
 msgstr "En attente →"
 
@@ -1093,9 +1112,6 @@ msgid "Pending"
 msgstr "En attente"
 
 #: src/features/apps/apps.tpl.html:14
-msgid "Search, or type names then Enter: sale; stock"
-msgstr "Rechercher, ou taper des noms puis Enter : sale; stock"
-
 #: src/features/apps/apps.tpl.html:14
 msgid "Search modules"
 msgstr "Rechercher des modules"
@@ -1311,6 +1327,12 @@ msgstr "faux"
 #: src/features/code/code.result.ts:49
 #: src/features/code/code.result.ts:81
 #: src/features/code/code.result.ts:159
+msgid "%s record"
+msgstr "%s enregistrement"
+
+#: src/features/code/code.result.ts:49
+#: src/features/code/code.result.ts:81
+#: src/features/code/code.result.ts:159
 msgid "%s records"
 msgstr "%s enregistrements"
 
@@ -1360,6 +1382,10 @@ msgid "%s rows (first %s shown)"
 msgstr "%s lignes (%s premières affichées)"
 
 #: src/features/code/code.result.ts:166
+msgid "%s row"
+msgstr "%s ligne"
+
+#: src/features/code/code.result.ts:166
 msgid "%s rows"
 msgstr "%s lignes"
 
@@ -1369,12 +1395,22 @@ msgstr "liste"
 
 #: src/features/code/code.result.ts:173
 #: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s élément"
+
+#: src/features/code/code.result.ts:173
+#: src/ui/json-view.ts:57
 msgid "%s items"
 msgstr "%s éléments"
 
 #: src/features/code/code.result.ts:182
 msgid "dict"
 msgstr "dict"
+
+#: src/features/code/code.result.ts:182
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s clé"
 
 #: src/features/code/code.result.ts:182
 #: src/ui/json-view.ts:57
@@ -1415,12 +1451,20 @@ msgid "writes committed"
 msgstr "écritures validées"
 
 #: src/features/code/code.result.ts:236
+msgid "%s call"
+msgstr "%s appel"
+
+#: src/features/code/code.result.ts:236
 msgid "%s calls"
 msgstr "%s appels"
 
 #: src/features/code/code.result.ts:237
 msgid "%s writes not sent"
 msgstr "%s écritures non envoyées"
+
+#: src/features/code/code.result.ts:238
+msgid "%s write call"
+msgstr "%s appel d'écriture"
 
 #: src/features/code/code.result.ts:238
 msgid "%s write calls"
@@ -2174,8 +2218,32 @@ msgid "At"
 msgstr "Heure"
 
 #: src/features/perf/perf.tab.ts:133
-msgid "%s groups · %s requests"
-msgstr "%s groupes · %s requêtes"
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s groupe"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s groupes"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
+msgid "%s request"
+msgstr "%s requête"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
+msgid "%s requests"
+msgstr "%s requêtes"
 
 #: src/features/perf/perf.tab.ts:134
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
@@ -2196,11 +2264,6 @@ msgstr "Somme des durées"
 #: src/features/perf/perf.tab.ts:135
 msgid "Median"
 msgstr "Médiane"
-
-#: src/features/perf/perf.tab.ts:142
-#: src/features/perf/perf.tab.ts:152
-msgid "%s requests"
-msgstr "%s requêtes"
 
 #: src/features/perf/perf.tab.ts:143
 #: src/features/perf/perf.tab.ts:150
@@ -2302,6 +2365,10 @@ msgstr "Profilage"
 #: src/features/perf/perf.tab.ts:233
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Envoyée (HTTP %s), mais aucun profil n'a été trouvé."
+
+#: src/features/perf/perf.tab.ts:237
+msgid "HTTP %s · %s · %s query · opened below"
+msgstr "HTTP %s · %s · %s requête SQL · ouverte ci-dessous"
 
 #: src/features/perf/perf.tab.ts:237
 msgid "HTTP %s · %s · %s queries · opened below"
@@ -2434,18 +2501,6 @@ msgstr "Inconnu"
 msgid "(unset)"
 msgstr "(non défini)"
 
-#: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:112
-#: src/features/view/view.field.ts:202
-msgid "%s fields"
-msgstr "%s champs"
-
-#: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:112
-#: src/features/view/view.field.ts:202
-msgid "%s/%s fields"
-msgstr "%s/%s champs"
-
 #: src/features/record/record.comparison.ts:191
 msgid "Restricted / not returned"
 msgstr "Restreint / non renvoyé"
@@ -2490,6 +2545,10 @@ msgstr "mis à jour par"
 #: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "Cliquer pour copier la valeur"
+
+#: src/features/record/record.tab.ts:113
+msgid "Filter fields"
+msgstr "Filtrer les champs"
 
 #: src/features/record/record.tab.ts:113
 msgid "Filter name / label / value / type / module"
@@ -2729,12 +2788,6 @@ msgstr "Sociétés"
 msgid "me"
 msgstr "moi"
 
-#: src/features/security/security.bar.ts:39
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:72
-msgid "%s groups"
-msgstr "%s groupes"
-
 #: src/features/security/security.bar.ts:40
 msgid "My User"
 msgstr "Mon utilisateur"
@@ -2754,6 +2807,10 @@ msgstr "Un autre utilisateur, à comparer…"
 #: src/features/security/security.bar.ts:65
 msgid "Include archived users in both searches"
 msgstr "Inclure les utilisateurs archivés dans les deux recherches"
+
+#: src/features/security/security.bar.ts:83
+msgid "%s · #%s · %s group"
+msgstr "%s · #%s · %s groupe"
 
 #: src/features/security/security.bar.ts:83
 msgid "%s · #%s · %s groups"
@@ -2832,7 +2889,7 @@ msgid "Group"
 msgstr "Groupe"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.models.ts:81
+#: src/features/security/security.models.ts:80
 msgid "Rules"
 msgstr "Règles"
 
@@ -2891,7 +2948,12 @@ msgid "Brought by (groups implying it)"
 msgstr "Apporté par (groupes qui l'impliquent)"
 
 #: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
+msgid "%s model"
+msgstr "%s modèle"
+
+#: src/features/security/security.groups.ts:124
+#: src/features/security/security.models.ts:114
 msgid "%s models"
 msgstr "%s modèles"
 
@@ -2910,6 +2972,10 @@ msgstr "Ce groupe peut %s"
 #: src/features/security/security.groups.ts:130
 msgid "Not granted by this group"
 msgstr "Non accordé par ce groupe"
+
+#: src/features/security/security.groups.ts:135
+msgid "%s rule"
+msgstr "%s règle"
 
 #: src/features/security/security.groups.ts:135
 msgid "%s rules"
@@ -2936,13 +3002,17 @@ msgstr "La règle ne couvre pas cette opération"
 
 #: src/features/security/security.groups.ts:144
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:157
+#: src/features/security/security.models.ts:155
 msgid "Rule"
 msgstr "Règle"
 
 #: src/features/security/security.groups.ts:145
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "Un enregistrement doit satisfaire toutes les règles globales et l'une des règles de groupe de l'utilisateur. Cliquez sur une règle pour voir son domaine, évalué pour %s."
+
+#: src/features/security/security.groups.ts:149
+msgid "%s user"
+msgstr "%s utilisateur"
 
 #: src/features/security/security.groups.ts:149
 msgid "%s users"
@@ -3200,8 +3270,12 @@ msgid "2FA (TOTP) is not enabled."
 msgstr "La 2FA (TOTP) n'est pas activée."
 
 #: src/features/security/security.logic.ts:417
-msgid "%s API key(s): direct RPC calls with this user's rights."
-msgstr "%s clé(s) API : appels RPC directs avec les droits de cet utilisateur."
+msgid "%s API key: direct RPC calls with this user's rights."
+msgstr "%s clé API : appel RPC direct avec les droits de cet utilisateur."
+
+#: src/features/security/security.logic.ts:417
+msgid "%s API keys: direct RPC calls with this user's rights."
+msgstr "%s clés API : appels RPC directs avec les droits de cet utilisateur."
 
 #: src/features/security/security.logic.ts:418
 msgid "User is archived."
@@ -3290,162 +3364,158 @@ msgid "%s may not %s: no ACL grants it"
 msgstr "%s ne peut pas %s : aucune ACL ne l'accorde"
 
 #: src/features/security/security.models.ts:63
-msgid "1 record rule decides which records %s sees"
-msgstr "1 règle sur les enregistrements décide des enregistrements que %s voit"
+msgid "%s record rule decides which records %s sees"
+msgstr "%s règle sur les enregistrements décide des enregistrements que %s voit"
 
-#: src/features/security/security.models.ts:64
+#: src/features/security/security.models.ts:63
 msgid "%s record rules decide which records %s sees"
 msgstr "%s règles sur les enregistrements décident des enregistrements que %s voit"
 
-#: src/features/security/security.models.ts:74
+#: src/features/security/security.models.ts:73
 msgid "Custom models (no module)"
 msgstr "Modèles personnalisés (sans module)"
 
-#: src/features/security/security.models.ts:90
+#: src/features/security/security.models.ts:89
 msgid "%s of %s models"
 msgstr "%s modèles sur %s"
 
-#: src/features/security/security.models.ts:93
+#: src/features/security/security.models.ts:92
 msgid "Filter models or modules…"
 msgstr "Filtrer les modèles ou modules…"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:101
 msgid "Expand All"
 msgstr "Tout déplier"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:101
 msgid "Show the models of every module"
 msgstr "Afficher les modèles de chaque module"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:102
 msgid "Collapse All"
 msgstr "Tout replier"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:102
 msgid "Fold every module back to its line"
 msgstr "Replier chaque module sur sa ligne"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:103
 msgid "Only what the tried groups add"
 msgstr "Seulement l'apport des groupes à l'essai"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:103
 msgid "Only differences"
 msgstr "Différences seulement"
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "Chaque cellule : %s | %s. ✓ une ACL l'accorde, · aucune. Règles : nombre de règles sur les enregistrements qui limitent les enregistrements. Cliquez sur un modèle pour savoir pourquoi."
 
-#: src/features/security/security.models.ts:107
+#: src/features/security/security.models.ts:106
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ une ACL l'accorde, · aucune, +✓ ajouté par les groupes à l'essai. Règles : nombre de règles sur les enregistrements qui limitent les enregistrements. Cliquez sur un modèle pour savoir pourquoi."
 
-#: src/features/security/security.models.ts:115
-msgid "1 model"
-msgstr "1 modèle"
-
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
 msgid "%s every operation"
 msgstr "%s avec toutes les opérations"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
 msgid "%s read only"
 msgstr "%s en lecture seule"
 
-#: src/features/security/security.models.ts:116
+#: src/features/security/security.models.ts:115
 msgid "%s some operations"
 msgstr "%s avec certaines opérations"
 
-#: src/features/security/security.models.ts:116
+#: src/features/security/security.models.ts:115
 msgid "%s limited by rules"
 msgstr "%s limités par des règles"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:126
 msgid "%s can %s %s."
 msgstr "%s peut %s sur %s."
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:126
 msgid "%s has no access to %s."
 msgstr "%s n'a aucun accès à %s."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:127
 msgid "Not %s."
 msgstr "Ne peut pas %s."
 
-#: src/features/security/security.models.ts:129
-msgid "1 record rule limits the records."
-msgstr "1 règle limite les enregistrements."
+#: src/features/security/security.models.ts:128
+msgid "%s record rule limits the records."
+msgstr "%s règle limite les enregistrements."
 
-#: src/features/security/security.models.ts:130
+#: src/features/security/security.models.ts:128
 msgid "%s record rules limit the records."
 msgstr "%s règles limitent les enregistrements."
 
-#: src/features/security/security.models.ts:130
+#: src/features/security/security.models.ts:128
 msgid "No record rule: every record."
 msgstr "Aucune règle : tous les enregistrements."
 
-#: src/features/security/security.models.ts:131
+#: src/features/security/security.models.ts:129
 msgid "%s: %s."
 msgstr "%s : %s."
 
-#: src/features/security/security.models.ts:131
+#: src/features/security/security.models.ts:129
 msgid "no access"
 msgstr "aucun accès"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Every user (an ACL without a group)"
 msgstr "Tous les utilisateurs (ACL sans groupe)"
 
-#: src/features/security/security.models.ts:138
+#: src/features/security/security.models.ts:136
 msgid "being tried"
 msgstr "à l'essai"
 
-#: src/features/security/security.models.ts:139
+#: src/features/security/security.models.ts:137
 msgid "This ACL grants %s"
 msgstr "Cette ACL permet de %s"
 
-#: src/features/security/security.models.ts:139
+#: src/features/security/security.models.ts:137
 msgid "Not granted by this ACL"
 msgstr "Non accordé par cette ACL"
 
-#: src/features/security/security.models.ts:146
+#: src/features/security/security.models.ts:144
 msgid "global: applies to every user"
 msgstr "globale : s'applique à tous les utilisateurs"
 
-#: src/features/security/security.models.ts:146
+#: src/features/security/security.models.ts:144
 msgid "for the group %s"
 msgstr "pour le groupe %s"
 
-#: src/features/security/security.models.ts:147
+#: src/features/security/security.models.ts:145
 msgid "Limits the records for %s"
 msgstr "Limite les enregistrements pour %s"
 
-#: src/features/security/security.models.ts:147
+#: src/features/security/security.models.ts:145
 msgid "Doesn't apply to %s"
 msgstr "Ne s'applique pas pour %s"
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "Access rights (ACL): who grants what"
 msgstr "Droits d'accès (ACL) : qui accorde quoi"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Granted by"
 msgstr "Accordé par"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "Aucune ACL des groupes de cet utilisateur n'accorde quoi que ce soit sur ce modèle."
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "Une opération est autorisée dès qu'au moins une de ces ACL l'accorde."
 
-#: src/features/security/security.models.ts:157
+#: src/features/security/security.models.ts:155
 msgid "Record rules: which records"
 msgstr "Règles sur les enregistrements : lesquels"
 
-#: src/features/security/security.models.ts:158
+#: src/features/security/security.models.ts:156
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "Un enregistrement doit satisfaire toutes les règles globales et au moins une règle de groupe. Cliquez sur une règle pour voir son domaine."
 
@@ -3528,8 +3598,8 @@ msgstr "Aucune ACL : superutilisateur seulement"
 #: src/features/security/security.record.ts:95
 #: src/features/security/security.record.ts:121
 #: src/features/security/security.record.ts:137
-msgid "→ for the user"
-msgstr "→ pour l'utilisateur"
+msgid "Result for the user"
+msgstr "Résultat pour l'utilisateur"
 
 #: src/features/security/security.record.ts:104
 msgid "The record matches this rule"
@@ -4010,8 +4080,16 @@ msgid "Find a language to activate…"
 msgstr "Trouver une langue à activer…"
 
 #: src/features/translations/translations.langs.ts:63
+msgid "%s language found"
+msgstr "%s langue trouvée"
+
+#: src/features/translations/translations.langs.ts:63
 msgid "%s languages found"
 msgstr "%s langues trouvées"
+
+#: src/features/translations/translations.langs.ts:63
+msgid "%s active language"
+msgstr "%s langue active"
 
 #: src/features/translations/translations.langs.ts:63
 msgid "%s active languages"
@@ -4077,6 +4155,10 @@ msgstr "Importer un .po dans la base de données"
 #: src/features/translations/translations.modules.ts:76
 msgid "No module yet."
 msgstr "Aucun module pour l'instant."
+
+#: src/features/translations/translations.modules.ts:118
+msgid "%s term"
+msgstr "%s terme"
 
 #: src/features/translations/translations.modules.ts:118
 msgid "%s terms"
@@ -4156,6 +4238,10 @@ msgid "Modules (.po)"
 msgstr "Modules (.po)"
 
 #: src/features/translations/translations.tpl.html:13
+msgid "Text on the page"
+msgstr "Texte de la page"
+
+#: src/features/translations/translations.tpl.html:13
 #: src/features/translations/translations.tpl.html:13
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "Un texte affiché sur la page, p. ex. Confirmer la commande"
@@ -4211,6 +4297,10 @@ msgid "Everything is translated."
 msgstr "Tout est traduit."
 
 #: src/features/translations/translations.ui.ts:86
+msgid "%s text"
+msgstr "%s texte"
+
+#: src/features/translations/translations.ui.ts:86
 msgid "%s texts"
 msgstr "%s textes"
 
@@ -4247,6 +4337,12 @@ msgid "The views of this screen have no translatable text."
 msgstr "Les vues de cet écran n'ont aucun texte traduisible."
 
 #: src/features/translations/translations.view.ts:33
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s vue"
+
+#: src/features/translations/translations.view.ts:33
+#: src/features/view/view.composition.ts:55
 msgid "%s views"
 msgstr "%s vues"
 
@@ -4303,10 +4399,6 @@ msgstr "Construction de la vue"
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "L'arbre d'héritage nécessite les droits Paramètres (base.group_system)."
 
-#: src/features/view/view.composition.ts:55
-msgid "%s views · %s modules"
-msgstr "%s vues · %s modules"
-
 #: src/features/view/view.composition.ts:68
 msgid "primary"
 msgstr "primaire"
@@ -4342,8 +4434,16 @@ msgid "Own arch (view #%s)"
 msgstr "Arch propre (vue #%s)"
 
 #: src/features/view/view.composition.ts:151
+msgid "base view · %s field"
+msgstr "vue de base · %s champ"
+
+#: src/features/view/view.composition.ts:151
 msgid "base view · %s fields"
 msgstr "vue de base · %s champs"
+
+#: src/features/view/view.composition.ts:153
+msgid "+%s field"
+msgstr "+%s champ"
 
 #: src/features/view/view.composition.ts:153
 msgid "+%s fields"
@@ -4354,12 +4454,20 @@ msgid "%s moved"
 msgstr "%s déplacés"
 
 #: src/features/view/view.composition.ts:155
+msgid "%s attribute changed"
+msgstr "%s attribut modifié"
+
+#: src/features/view/view.composition.ts:155
 msgid "%s attributes changed"
 msgstr "%s attributs modifiés"
 
 #: src/features/view/view.composition.ts:156
 msgid "%s removed"
 msgstr "%s supprimés"
+
+#: src/features/view/view.composition.ts:157
+msgid "+%s element"
+msgstr "+%s élément"
 
 #: src/features/view/view.composition.ts:157
 msgid "+%s elements"
@@ -4617,6 +4725,18 @@ msgstr "Impossible de lire la version d'Odoo (%s)."
 msgid "not %s"
 msgstr "sauf %s"
 
+#: src/ui/cards.ts:98
+msgid "%s field"
+msgstr "%s champ"
+
+#: src/ui/cards.ts:98
+msgid "%s fields"
+msgstr "%s champs"
+
+#: src/ui/cards.ts:98
+msgid "%s/%s fields"
+msgstr "%s/%s champs"
+
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
 msgstr "Traceback"
@@ -4633,7 +4753,7 @@ msgstr "Chargement…"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/ui/components.ts:137
+#: src/ui/components.ts:139
 msgid "Open /odoo/%s"
 msgstr "Ouvrir /odoo/%s"
 

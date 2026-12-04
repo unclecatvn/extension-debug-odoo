@@ -1,7 +1,7 @@
 // View tab, part ② How the view is built: the views Odoo combines (the view on screen, or its search view), in the
 // order it applies them, each with its module and what it does in one line; opened, the list of what it does
 // (spec by spec) and its own arch. The inspected field (part ③) brings forward the views touching it.
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { groupNames } from '../../odoo/reads.ts';
 import { fill, part } from '../../ui/cards.ts';
@@ -52,7 +52,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
     if (!comp.views) return note(_t('The inheritance tree needs Settings rights (base.group_system).'));
     const active = comp.views.filter((v) => v.view.active);
     const modules = new Set(active.map((v) => moduleOf(v.view.xml_id) ?? '—'));
-    p.sub.textContent = _t('%s views · %s modules', active.length, modules.size);
+    p.sub.textContent = `${plural(active.length, N_('%s view'), N_('%s views'))} · ${plural(modules.size, N_('%s module'), N_('%s modules'))}`;
     const names = await groupNames([...new Set(comp.views.flatMap((v) => v.restricted.flatMap((r) => parseGroups(r.groups).map((g) => g.xmlid))))]);
 
     const items = comp.views.map((cv) => {
@@ -148,13 +148,13 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
 
 /** What a view does, in one line. */
 function describe(s: ViewSummary): string {
-  if (s.base) return _t('base view · %s fields', s.fields);
+  if (s.base) return plural(s.fields, N_('base view · %s field'), N_('base view · %s fields'));
   const parts = [
-    s.fields > 0 && _t('+%s fields', s.fields),
+    s.fields > 0 && plural(s.fields, N_('+%s field'), N_('+%s fields')),
     s.moved > 0 && _t('%s moved', s.moved),
-    s.attributes > 0 && _t('%s attributes changed', s.attributes),
+    s.attributes > 0 && plural(s.attributes, N_('%s attribute changed'), N_('%s attributes changed')),
     s.removed > 0 && _t('%s removed', s.removed),
-    s.others > 0 && _t('+%s elements', s.others),
+    s.others > 0 && plural(s.others, N_('+%s element'), N_('+%s elements')),
   ].filter(Boolean);
   return parts.join(' · ') || _t('changes nothing visible');
 }

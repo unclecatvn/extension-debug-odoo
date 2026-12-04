@@ -243,7 +243,7 @@ msgid "Auto-installed with it"
 msgstr "一緒に自動インストール"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.module.ts:228
+#: src/features/apps/apps.module.ts:230
 msgid "Not on this server"
 msgstr "このサーバに存在しない"
 
@@ -253,12 +253,12 @@ msgid "Not installed"
 msgstr "未インストール"
 
 #: src/features/apps/apps.graph.ts:38
-#: src/features/apps/apps.module.ts:128
+#: src/features/apps/apps.module.ts:130
 msgid "auto-installed: %s all installed or being installed"
 msgstr "自動インストール：%s がすべてインストール済またはインストール中"
 
 #: src/features/apps/apps.graph.ts:39
-#: src/features/apps/apps.module.ts:128
+#: src/features/apps/apps.module.ts:130
 msgid "a dependency of %s"
 msgstr "%s の依存先"
 
@@ -271,7 +271,7 @@ msgid "Install brings"
 msgstr "インストールで追加"
 
 #: src/features/apps/apps.graph.ts:40
-#: src/features/apps/apps.module.ts:147
+#: src/features/apps/apps.module.ts:149
 msgid "Used by"
 msgstr "依存元"
 
@@ -318,8 +318,15 @@ msgid "Fit the diagram to the width"
 msgstr "図を幅に合わせる"
 
 #: src/features/apps/apps.graph.ts:126
-#: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.module.ts:149
+#: src/features/view/view.composition.ts:55
+msgid "%s module"
+msgstr "%s 個のモジュール"
+
+#: src/features/apps/apps.graph.ts:126
+#: src/features/apps/apps.module.ts:149
+#: src/features/apps/apps.modules.ts:140
+#: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s 個のモジュール"
 
@@ -344,7 +351,7 @@ msgid "… and %s more not drawn"
 msgstr "… ほか %s 個は描画されていません"
 
 #: src/features/apps/apps.module.ts:45
-#: src/features/apps/apps.module.ts:167
+#: src/features/apps/apps.module.ts:169
 #: src/features/menus/menus.logic.ts:8
 msgid "Models"
 msgstr "モデル"
@@ -499,345 +506,353 @@ msgstr "選択"
 msgid "Add to or remove from the picked modules"
 msgstr "選択中のモジュールに追加／から除外"
 
-#: src/features/apps/apps.module.ts:102
+#: src/features/apps/apps.module.ts:101
 msgid "Install"
 msgstr "インストール"
 
-#: src/features/apps/apps.module.ts:102
+#: src/features/apps/apps.module.ts:101
 msgid "Update Apps List, then install it with its dependencies"
 msgstr "アプリリストを更新してから、依存モジュールと一緒にインストール"
 
-#: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.module.ts:105
+#: src/features/apps/apps.modules.ts:129
 msgid "Upgrade"
 msgstr "アップグレード"
 
-#: src/features/apps/apps.module.ts:103
+#: src/features/apps/apps.module.ts:105
 msgid "Upgrade it now (and the modules depending on it)"
 msgstr "今すぐアップグレード（依存しているモジュールも含む）"
 
-#: src/features/apps/apps.module.ts:104
+#: src/features/apps/apps.module.ts:106
 msgid "Uninstall…"
 msgstr "アンインストール…"
 
-#: src/features/apps/apps.module.ts:104
+#: src/features/apps/apps.module.ts:106
 msgid "See what it would remove, then confirm"
 msgstr "削除される内容を確認してから実行"
 
-#: src/features/apps/apps.module.ts:106
+#: src/features/apps/apps.module.ts:108
 msgid "Form"
 msgstr "フォーム"
 
-#: src/features/apps/apps.module.ts:112
+#: src/features/apps/apps.module.ts:114
 msgid "Description"
 msgstr "説明"
 
-#: src/features/apps/apps.module.ts:115
+#: src/features/apps/apps.module.ts:117
 msgid "From static/description/index.html"
 msgstr "static/description/index.html より"
 
-#: src/features/apps/apps.module.ts:115
+#: src/features/apps/apps.module.ts:117
 msgid "From the manifest's description (RST) or the README"
 msgstr "マニフェストの description (RST) または README より"
 
-#: src/features/apps/apps.module.ts:116
+#: src/features/apps/apps.module.ts:118
 msgid "Open the page"
 msgstr "ページを開く"
 
-#: src/features/apps/apps.module.ts:117
+#: src/features/apps/apps.module.ts:119
 msgid "No description."
 msgstr "説明はありません。"
 
-#: src/features/apps/apps.module.ts:121
+#: src/features/apps/apps.module.ts:123
 msgid "Manifest"
 msgstr "マニフェスト"
 
-#: src/features/apps/apps.module.ts:124
-#: src/features/apps/apps.module.ts:250
+#: src/features/apps/apps.module.ts:126
+#: src/features/apps/apps.module.ts:252
 msgid "Depends"
 msgstr "依存関係"
 
-#: src/features/apps/apps.module.ts:124
+#: src/features/apps/apps.module.ts:126
 msgid "%s declared"
 msgstr "%s 個を宣言"
 
-#: src/features/apps/apps.module.ts:130
+#: src/features/apps/apps.module.ts:132
 msgid "Declared in its manifest"
 msgstr "マニフェストで宣言"
 
-#: src/features/apps/apps.module.ts:130
+#: src/features/apps/apps.module.ts:132
 msgid "It depends on no module."
 msgstr "どのモジュールにも依存していません。"
 
-#: src/features/apps/apps.module.ts:131
+#: src/features/apps/apps.module.ts:133
 msgid "Needs in all (%s)"
 msgstr "すべての依存先（%s）"
 
-#: src/features/apps/apps.module.ts:131
-#: src/features/apps/apps.module.ts:136
+#: src/features/apps/apps.module.ts:133
+#: src/features/apps/apps.module.ts:138
 msgid "Nothing."
 msgstr "なし。"
 
-#: src/features/apps/apps.module.ts:133
+#: src/features/apps/apps.module.ts:135
 msgid "Installing it also installs (%s)"
 msgstr "インストール時に一緒にインストールされるモジュール（%s）"
 
-#: src/features/apps/apps.module.ts:134
+#: src/features/apps/apps.module.ts:136
 msgid "Every dependency is already installed."
 msgstr "依存モジュールはすべてインストール済です。"
 
-#: src/features/apps/apps.module.ts:135
+#: src/features/apps/apps.module.ts:137
 msgid "And auto-installs (%s)"
 msgstr "さらに自動インストールされるモジュール（%s）"
 
-#: src/features/apps/apps.module.ts:137
+#: src/features/apps/apps.module.ts:139
 msgid "Odoo will refuse it: %s"
 msgstr "Odoo はこの操作を拒否します：%s"
 
-#: src/features/apps/apps.module.ts:137
+#: src/features/apps/apps.module.ts:139
 msgid "%s depends on %s, not on this server"
 msgstr "%s が依存する %s はこのサーバにありません"
 
-#: src/features/apps/apps.module.ts:138
+#: src/features/apps/apps.module.ts:140
 msgid "Not installable, the install will fail: %s"
 msgstr "インストール不可のため、インストールは失敗します：%s"
 
-#: src/features/apps/apps.module.ts:139
+#: src/features/apps/apps.module.ts:141
 msgid "Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country."
 msgstr "Odoo の button_install と同じ方法で算出：auto_install モジュールはトリガーがすべてインストールされると加わり、ローカライゼーションはその国の会社も必要です。"
 
-#: src/features/apps/apps.module.ts:143
+#: src/features/apps/apps.module.ts:145
 #: src/features/apps/apps.tpl.html:84
 msgid "Dependency diagram"
 msgstr "依存関係図"
 
-#: src/features/apps/apps.module.ts:147
+#: src/features/apps/apps.module.ts:149
+msgid "%s installed module depends on it"
+msgstr "インストール済の %s 個が依存"
+
+#: src/features/apps/apps.module.ts:149
 msgid "%s installed depend on it"
 msgstr "インストール済の %s 個が依存"
 
-#: src/features/apps/apps.module.ts:148
+#: src/features/apps/apps.module.ts:150
 msgid "Declaring it in their depends (%s)"
 msgstr "depends で宣言しているモジュール（%s）"
 
-#: src/features/apps/apps.module.ts:148
+#: src/features/apps/apps.module.ts:150
 msgid "No module depends on it."
 msgstr "依存しているモジュールはありません。"
 
-#: src/features/apps/apps.module.ts:149
+#: src/features/apps/apps.module.ts:151
 msgid "Uninstalling it also removes (%s)"
 msgstr "アンインストール時に一緒に削除されるモジュール（%s）"
 
-#: src/features/apps/apps.module.ts:149
-#: src/features/apps/apps.module.ts:206
+#: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.module.ts:208
 msgid "No other module."
 msgstr "他のモジュールはありません。"
 
-#: src/features/apps/apps.module.ts:152
+#: src/features/apps/apps.module.ts:154
 msgid "Data (xmlids)"
 msgstr "データ (xmlid)"
 
-#: src/features/apps/apps.module.ts:154
+#: src/features/apps/apps.module.ts:156
 msgid "No xmlid: the module brings no data."
 msgstr "xmlid なし：このモジュールはデータを持ち込みません。"
 
-#: src/features/apps/apps.module.ts:154
+#: src/features/apps/apps.module.ts:156
 msgid "Not installed: its data shows after install."
 msgstr "未インストール：データはインストール後に表示されます。"
 
-#: src/features/apps/apps.module.ts:160
+#: src/features/apps/apps.module.ts:162
 msgid "noupdate: an upgrade doesn't overwrite them"
 msgstr "noupdate: アップグレードで上書きされません"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
+msgid "%s xmlid. Click a kind for its records."
+msgstr "%s 件の xmlid。種類をクリックするとそのレコードを表示します。"
+
+#: src/features/apps/apps.module.ts:166
 msgid "%s xmlids. Click a kind for its records."
 msgstr "%s 件の xmlid。種類をクリックするとそのレコードを表示します。"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
 msgid "Kind"
 msgstr "種類"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
 msgid "Records"
 msgstr "レコード"
 
-#: src/features/apps/apps.module.ts:169
+#: src/features/apps/apps.module.ts:171
 msgid "It creates or extends no model."
 msgstr "モデルを作成・拡張していません。"
 
-#: src/features/apps/apps.module.ts:169
+#: src/features/apps/apps.module.ts:171
 msgid "Not installed: its models show after install."
 msgstr "未インストール：モデルはインストール後に表示されます。"
 
-#: src/features/apps/apps.module.ts:177
+#: src/features/apps/apps.module.ts:179
 msgid "Installed modules defining or extending it: %s"
 msgstr "このモデルを定義・拡張しているインストール済モジュール：%s"
 
-#: src/features/apps/apps.module.ts:179
+#: src/features/apps/apps.module.ts:181
 msgid "%s · created by %s"
 msgstr "%s · 作成元 %s"
 
-#: src/features/apps/apps.module.ts:179
+#: src/features/apps/apps.module.ts:181
 msgid "%s · also in %s"
 msgstr "%s · %s にもあり"
 
-#: src/features/apps/apps.module.ts:181
+#: src/features/apps/apps.module.ts:183
 #: src/features/security/security.groups.ts:131
-#: src/features/security/security.models.ts:81
+#: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "モデル"
 
-#: src/features/apps/apps.module.ts:181
+#: src/features/apps/apps.module.ts:183
 #: src/features/apps/apps.tab.ts:41
 #: src/features/translations/translations.modules.ts:67
 msgid "Modules"
 msgstr "モジュール"
 
-#: src/features/apps/apps.module.ts:182
+#: src/features/apps/apps.module.ts:184
 msgid "Creates (%s)"
 msgstr "作成（%s）"
 
-#: src/features/apps/apps.module.ts:183
+#: src/features/apps/apps.module.ts:185
 msgid "Extends (%s)"
 msgstr "拡張（%s）"
 
-#: src/features/apps/apps.module.ts:191
-#: src/features/apps/apps.module.ts:200
+#: src/features/apps/apps.module.ts:193
+#: src/features/apps/apps.module.ts:202
 msgid "Uninstall"
 msgstr "アンインストール"
 
-#: src/features/apps/apps.module.ts:196
+#: src/features/apps/apps.module.ts:198
 msgid "Uninstall %s…"
 msgstr "%s をアンインストール…"
 
-#: src/features/apps/apps.module.ts:197
+#: src/features/apps/apps.module.ts:199
 msgid "Uninstall %s?"
 msgstr "%s をアンインストールしますか？"
 
-#: src/features/apps/apps.module.ts:198
+#: src/features/apps/apps.module.ts:200
 msgid "Removed with it: %s"
 msgstr "一緒に削除されるモジュール：%s"
 
-#: src/features/apps/apps.module.ts:198
+#: src/features/apps/apps.module.ts:200
 msgid "No other module is removed."
 msgstr "他のモジュールは削除されません。"
 
-#: src/features/apps/apps.module.ts:199
+#: src/features/apps/apps.module.ts:201
 msgid "Models whose data is deleted for good: %s"
 msgstr "データが完全に削除されるモデル：%s"
 
-#: src/features/apps/apps.module.ts:199
+#: src/features/apps/apps.module.ts:201
 msgid "This cannot be undone."
 msgstr "この操作は元に戻せません。"
 
-#: src/features/apps/apps.module.ts:200
+#: src/features/apps/apps.module.ts:202
 msgid "Type %s to uninstall it."
 msgstr "アンインストールするには %s と入力してください。"
 
-#: src/features/apps/apps.module.ts:202
+#: src/features/apps/apps.module.ts:204
 msgid "Asks to confirm, then to type its name"
 msgstr "確認後、モジュール名の入力を求めます"
 
-#: src/features/apps/apps.module.ts:205
+#: src/features/apps/apps.module.ts:207
 msgid "Per Odoo's uninstall wizard: modules depending on it are removed too; models only they define lose their table and data."
 msgstr "Odoo のアンインストールウィザードと同じ：依存するモジュールも削除され、それらだけが定義するモデルはテーブルとデータを失います。"
 
-#: src/features/apps/apps.module.ts:206
+#: src/features/apps/apps.module.ts:208
 msgid "Modules removed with it (%s)"
 msgstr "一緒に削除されるモジュール（%s）"
 
-#: src/features/apps/apps.module.ts:207
+#: src/features/apps/apps.module.ts:209
 msgid "Models whose data is deleted (%s)"
 msgstr "データが削除されるモデル（%s）"
 
-#: src/features/apps/apps.module.ts:208
+#: src/features/apps/apps.module.ts:210
 msgid "No model loses its data."
 msgstr "データを失うモデルはありません。"
 
-#: src/features/apps/apps.module.ts:217
+#: src/features/apps/apps.module.ts:219
 msgid "Not installable: installable: False in its manifest, or no longer in the addons path."
 msgstr "インストール不可：マニフェストが installable: False か、addons パスにもう存在しません。"
 
-#: src/features/apps/apps.module.ts:218
+#: src/features/apps/apps.module.ts:220
 msgid "%s: waiting for Odoo's next module operation (see Pending)."
 msgstr "%s：Odoo の次のモジュール操作を待っています（保留中を参照）。"
 
-#: src/features/apps/apps.module.ts:235
+#: src/features/apps/apps.module.ts:237
 msgid "● installed · ○ not installed · ✗ not on this server. Click a module to open it."
 msgstr "● インストール済 · ○ 未インストール · ✗ このサーバに存在しない。モジュールをクリックすると開きます。"
 
-#: src/features/apps/apps.module.ts:239
+#: src/features/apps/apps.module.ts:241
 msgid "Technical name"
 msgstr "技術名"
 
-#: src/features/apps/apps.module.ts:240
+#: src/features/apps/apps.module.ts:242
 msgid "Title (name)"
 msgstr "タイトル (name)"
 
-#: src/features/apps/apps.module.ts:241
+#: src/features/apps/apps.module.ts:243
 msgid "Version on disk"
 msgstr "ディスク上のバージョン"
 
-#: src/features/apps/apps.module.ts:242
+#: src/features/apps/apps.module.ts:244
 msgid "Version installed"
 msgstr "インストール済バージョン"
 
-#: src/features/apps/apps.module.ts:243
+#: src/features/apps/apps.module.ts:245
 msgid "Summary"
 msgstr "概要"
 
-#: src/features/apps/apps.module.ts:244
+#: src/features/apps/apps.module.ts:246
 msgid "Author"
 msgstr "作成者"
 
-#: src/features/apps/apps.module.ts:245
+#: src/features/apps/apps.module.ts:247
 msgid "Maintainer"
 msgstr "保守担当者"
 
-#: src/features/apps/apps.module.ts:246
+#: src/features/apps/apps.module.ts:248
 msgid "Contributors"
 msgstr "貢献者"
 
-#: src/features/apps/apps.module.ts:247
+#: src/features/apps/apps.module.ts:249
 msgid "Website"
 msgstr "ウェブサイト"
 
-#: src/features/apps/apps.module.ts:248
+#: src/features/apps/apps.module.ts:250
 msgid "License"
 msgstr "ライセンス"
 
-#: src/features/apps/apps.module.ts:249
+#: src/features/apps/apps.module.ts:251
 #: src/features/apps/apps.ui.ts:88
 #: src/features/apps/apps.ui.ts:90
 msgid "Category"
 msgstr "カテゴリ"
 
-#: src/features/apps/apps.module.ts:251
+#: src/features/apps/apps.module.ts:253
 msgid "Application"
 msgstr "アプリケーション"
 
-#: src/features/apps/apps.module.ts:251
-#: src/features/apps/apps.module.ts:252
 #: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:254
+#: src/features/apps/apps.module.ts:255
 #: src/features/view/view.field.ts:133
 msgid "yes"
 msgstr "はい"
 
-#: src/features/apps/apps.module.ts:251
-#: src/features/apps/apps.module.ts:252
 #: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:254
+#: src/features/apps/apps.module.ts:255
 #: src/features/view/view.field.ts:133
 msgid "no"
 msgstr "いいえ"
 
-#: src/features/apps/apps.module.ts:252
+#: src/features/apps/apps.module.ts:254
 msgid "Auto-install"
 msgstr "自動インストール"
 
-#: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:255
 msgid "Demo data loaded"
 msgstr "デモデータ読込済"
 
-#: src/features/apps/apps.module.ts:273
+#: src/features/apps/apps.module.ts:275
 #: src/features/code/code.result.ts:162
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
@@ -871,82 +886,86 @@ msgstr "バージョン"
 msgid "%s/%s modules"
 msgstr "%s/%s 個のモジュール"
 
-#: src/features/apps/apps.modules.ts:118
+#: src/features/apps/apps.modules.ts:119
 msgid "Pick at least one module."
 msgstr "モジュールを 1 つ以上選択してください。"
 
-#: src/features/apps/apps.modules.ts:124
+#: src/features/apps/apps.modules.ts:125
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "有効化"
 
-#: src/features/apps/apps.modules.ts:124
+#: src/features/apps/apps.modules.ts:125
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "アプリリストを更新してから、選択したモジュールを依存モジュールと一緒にインストール"
 
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.modules.ts:129
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "選択したモジュールをアップグレード（インストール済のもののみ）"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:130
 msgid "Open Forms"
 msgstr "フォームを開く"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:130
 msgid "Open each picked module's form in a new tab"
 msgstr "選択した各モジュールのフォームを新しいタブで開く"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "クリア"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Unpick every module"
 msgstr "すべてのモジュールの選択を解除"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:140
 msgid "+ This screen: %s"
 msgstr "+ この画面：%s"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "%s を定義・拡張している Odoo S.A. 以外のモジュールを選択：%s（全体：%s）"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 要アップグレード（%s）"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "ディスク上のマニフェストがデータベースより新しいインストール済モジュールを選択：%s"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Picked:"
 msgstr "選択中："
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "モジュールにチェックを入れるか、名前を入力して Enter を押すと操作対象になります。"
 
-#: src/features/apps/apps.modules.ts:155
+#: src/features/apps/apps.modules.ts:156
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "まだ一覧にありません：有効化すると最初にアプリリストを更新します"
 
-#: src/features/apps/apps.modules.ts:179
+#: src/features/apps/apps.modules.ts:180
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "ディスク上の方が新しい（%s）：アップグレードで反映されます"
 
-#: src/features/apps/apps.modules.ts:180
+#: src/features/apps/apps.modules.ts:181
 msgid "Older on disk (%s)"
 msgstr "ディスク上の方が古い（%s）"
 
-#: src/features/apps/apps.modules.ts:185
-msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
+#: src/features/apps/apps.modules.ts:186
+msgid "%s module waits for an operation (%s): Odoo runs it at its next one."
 msgstr "%s 個のモジュールが操作待ちです（%s）：Odoo は次の操作時にそれらも実行します。"
 
 #: src/features/apps/apps.modules.ts:186
+msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
+msgstr "%s 個のモジュールが操作待ちです（%s）：Odoo は次の操作時にそれらも実行します。"
+
+#: src/features/apps/apps.modules.ts:187
 msgid "Pending →"
 msgstr "保留中 →"
 
@@ -1093,9 +1112,6 @@ msgid "Pending"
 msgstr "保留中"
 
 #: src/features/apps/apps.tpl.html:14
-msgid "Search, or type names then Enter: sale; stock"
-msgstr "検索、または名前を入力して Enter：sale; stock"
-
 #: src/features/apps/apps.tpl.html:14
 msgid "Search modules"
 msgstr "モジュールを検索"
@@ -1311,6 +1327,12 @@ msgstr "偽"
 #: src/features/code/code.result.ts:49
 #: src/features/code/code.result.ts:81
 #: src/features/code/code.result.ts:159
+msgid "%s record"
+msgstr "%s 件のレコード"
+
+#: src/features/code/code.result.ts:49
+#: src/features/code/code.result.ts:81
+#: src/features/code/code.result.ts:159
 msgid "%s records"
 msgstr "%s 件のレコード"
 
@@ -1360,6 +1382,10 @@ msgid "%s rows (first %s shown)"
 msgstr "%s 行（先頭 %s 行を表示）"
 
 #: src/features/code/code.result.ts:166
+msgid "%s row"
+msgstr "%s 行"
+
+#: src/features/code/code.result.ts:166
 msgid "%s rows"
 msgstr "%s 行"
 
@@ -1369,12 +1395,22 @@ msgstr "list"
 
 #: src/features/code/code.result.ts:173
 #: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s 個の要素"
+
+#: src/features/code/code.result.ts:173
+#: src/ui/json-view.ts:57
 msgid "%s items"
 msgstr "%s 個の要素"
 
 #: src/features/code/code.result.ts:182
 msgid "dict"
 msgstr "dict"
+
+#: src/features/code/code.result.ts:182
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s 個のキー"
 
 #: src/features/code/code.result.ts:182
 #: src/ui/json-view.ts:57
@@ -1415,12 +1451,20 @@ msgid "writes committed"
 msgstr "書き込みをコミット済"
 
 #: src/features/code/code.result.ts:236
+msgid "%s call"
+msgstr "%s 回の呼び出し"
+
+#: src/features/code/code.result.ts:236
 msgid "%s calls"
 msgstr "%s 回の呼び出し"
 
 #: src/features/code/code.result.ts:237
 msgid "%s writes not sent"
 msgstr "%s 件の書き込みを未送信"
+
+#: src/features/code/code.result.ts:238
+msgid "%s write call"
+msgstr "%s 件の書き込み呼び出し"
 
 #: src/features/code/code.result.ts:238
 msgid "%s write calls"
@@ -2174,8 +2218,32 @@ msgid "At"
 msgstr "時刻"
 
 #: src/features/perf/perf.tab.ts:133
-msgid "%s groups · %s requests"
-msgstr "%s 個のグループ · %s 件のリクエスト"
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s 個のグループ"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s 個のグループ"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
+msgid "%s request"
+msgstr "%s 件のリクエスト"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
+msgid "%s requests"
+msgstr "%s 件のリクエスト"
 
 #: src/features/perf/perf.tab.ts:134
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
@@ -2196,11 +2264,6 @@ msgstr "合計時間"
 #: src/features/perf/perf.tab.ts:135
 msgid "Median"
 msgstr "中央値"
-
-#: src/features/perf/perf.tab.ts:142
-#: src/features/perf/perf.tab.ts:152
-msgid "%s requests"
-msgstr "%s 件のリクエスト"
 
 #: src/features/perf/perf.tab.ts:143
 #: src/features/perf/perf.tab.ts:150
@@ -2302,6 +2365,10 @@ msgstr "プロファイリング"
 #: src/features/perf/perf.tab.ts:233
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "送信しました（HTTP %s）が、そのプロファイルが見つかりません。"
+
+#: src/features/perf/perf.tab.ts:237
+msgid "HTTP %s · %s · %s query · opened below"
+msgstr "HTTP %s · %s · %s 件のクエリ · 下に表示"
 
 #: src/features/perf/perf.tab.ts:237
 msgid "HTTP %s · %s · %s queries · opened below"
@@ -2434,18 +2501,6 @@ msgstr "不明"
 msgid "(unset)"
 msgstr "（未設定）"
 
-#: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:112
-#: src/features/view/view.field.ts:202
-msgid "%s fields"
-msgstr "%s 個のフィールド"
-
-#: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:112
-#: src/features/view/view.field.ts:202
-msgid "%s/%s fields"
-msgstr "%s/%s 個のフィールド"
-
 #: src/features/record/record.comparison.ts:191
 msgid "Restricted / not returned"
 msgstr "制限あり／返されず"
@@ -2490,6 +2545,10 @@ msgstr "最終更新者"
 #: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "クリックで値をコピー"
+
+#: src/features/record/record.tab.ts:113
+msgid "Filter fields"
+msgstr "フィールドを絞り込み"
 
 #: src/features/record/record.tab.ts:113
 msgid "Filter name / label / value / type / module"
@@ -2729,12 +2788,6 @@ msgstr "会社"
 msgid "me"
 msgstr "自分"
 
-#: src/features/security/security.bar.ts:39
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:72
-msgid "%s groups"
-msgstr "%s 個のグループ"
-
 #: src/features/security/security.bar.ts:40
 msgid "My User"
 msgstr "自分のユーザ"
@@ -2754,6 +2807,10 @@ msgstr "比較する別のユーザ…"
 #: src/features/security/security.bar.ts:65
 msgid "Include archived users in both searches"
 msgstr "両方の検索にアーカイブ済ユーザを含める"
+
+#: src/features/security/security.bar.ts:83
+msgid "%s · #%s · %s group"
+msgstr "%s · #%s · %s 個のグループ"
 
 #: src/features/security/security.bar.ts:83
 msgid "%s · #%s · %s groups"
@@ -2832,7 +2889,7 @@ msgid "Group"
 msgstr "グループ"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.models.ts:81
+#: src/features/security/security.models.ts:80
 msgid "Rules"
 msgstr "ルール"
 
@@ -2891,7 +2948,12 @@ msgid "Brought by (groups implying it)"
 msgstr "内包元（このグループを内包するグループ）"
 
 #: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
+msgid "%s model"
+msgstr "%s 個のモデル"
+
+#: src/features/security/security.groups.ts:124
+#: src/features/security/security.models.ts:114
 msgid "%s models"
 msgstr "%s 個のモデル"
 
@@ -2910,6 +2972,10 @@ msgstr "このグループは %s が可能"
 #: src/features/security/security.groups.ts:130
 msgid "Not granted by this group"
 msgstr "このグループでは付与されていません"
+
+#: src/features/security/security.groups.ts:135
+msgid "%s rule"
+msgstr "%s 件のルール"
 
 #: src/features/security/security.groups.ts:135
 msgid "%s rules"
@@ -2936,13 +3002,17 @@ msgstr "このルールはこの操作に適用されません"
 
 #: src/features/security/security.groups.ts:144
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:157
+#: src/features/security/security.models.ts:155
 msgid "Rule"
 msgstr "ルール"
 
 #: src/features/security/security.groups.ts:145
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "レコードはすべてのグローバルルールと、ユーザのグループルールのいずれかに一致する必要があります。ルールをクリックすると、%s で評価したドメインを表示します。"
+
+#: src/features/security/security.groups.ts:149
+msgid "%s user"
+msgstr "%s 人のユーザ"
 
 #: src/features/security/security.groups.ts:149
 msgid "%s users"
@@ -3200,7 +3270,11 @@ msgid "2FA (TOTP) is not enabled."
 msgstr "2要素認証 (TOTP) が有効になっていません。"
 
 #: src/features/security/security.logic.ts:417
-msgid "%s API key(s): direct RPC calls with this user's rights."
+msgid "%s API key: direct RPC calls with this user's rights."
+msgstr "%s 個の API キー：このユーザの権限で RPC を直接呼び出せます。"
+
+#: src/features/security/security.logic.ts:417
+msgid "%s API keys: direct RPC calls with this user's rights."
 msgstr "%s 個の API キー：このユーザの権限で RPC を直接呼び出せます。"
 
 #: src/features/security/security.logic.ts:418
@@ -3290,162 +3364,158 @@ msgid "%s may not %s: no ACL grants it"
 msgstr "%s は %s 不可：付与する ACL なし"
 
 #: src/features/security/security.models.ts:63
-msgid "1 record rule decides which records %s sees"
-msgstr "%s に見えるレコードは 1 件のレコードルールで決まります"
+msgid "%s record rule decides which records %s sees"
+msgstr "%s 件のレコードルールで、%s に見えるレコードが決まります"
 
-#: src/features/security/security.models.ts:64
+#: src/features/security/security.models.ts:63
 msgid "%s record rules decide which records %s sees"
 msgstr "%s 件のレコードルールで、%s に見えるレコードが決まります"
 
-#: src/features/security/security.models.ts:74
+#: src/features/security/security.models.ts:73
 msgid "Custom models (no module)"
 msgstr "カスタムモデル（モジュールなし）"
 
-#: src/features/security/security.models.ts:90
+#: src/features/security/security.models.ts:89
 msgid "%s of %s models"
 msgstr "%s/%s 個のモデル"
 
-#: src/features/security/security.models.ts:93
+#: src/features/security/security.models.ts:92
 msgid "Filter models or modules…"
 msgstr "モデルまたはモジュールを絞り込み…"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:101
 msgid "Expand All"
 msgstr "すべて展開"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:101
 msgid "Show the models of every module"
 msgstr "全モジュールのモデルを表示"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:102
 msgid "Collapse All"
 msgstr "すべて折りたたむ"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:102
 msgid "Fold every module back to its line"
 msgstr "各モジュールを 1 行に折りたたむ"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:103
 msgid "Only what the tried groups add"
 msgstr "試行グループで増える分のみ"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:103
 msgid "Only differences"
 msgstr "差分のみ"
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "各セル：%s | %s。✓ ACL が付与、· 付与なし。ルール：レコードを制限しているレコードルールの数。モデルをクリックすると理由を表示します。"
 
-#: src/features/security/security.models.ts:107
+#: src/features/security/security.models.ts:106
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ ACL が付与、· 付与なし、+✓ 試行中のグループで追加。ルール：レコードを制限しているレコードルールの数。モデルをクリックすると理由を表示します。"
 
-#: src/features/security/security.models.ts:115
-msgid "1 model"
-msgstr "1 個のモデル"
-
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
 msgid "%s every operation"
 msgstr "全操作 %s"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
 msgid "%s read only"
 msgstr "読み取りのみ %s"
 
-#: src/features/security/security.models.ts:116
+#: src/features/security/security.models.ts:115
 msgid "%s some operations"
 msgstr "一部の操作 %s"
 
-#: src/features/security/security.models.ts:116
+#: src/features/security/security.models.ts:115
 msgid "%s limited by rules"
 msgstr "ルールで制限 %s"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:126
 msgid "%s can %s %s."
 msgstr "%s は %s 操作を %s に対して実行できます。"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:126
 msgid "%s has no access to %s."
 msgstr "%s は %s にアクセスできません。"
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:127
 msgid "Not %s."
 msgstr "%s は不可。"
 
-#: src/features/security/security.models.ts:129
-msgid "1 record rule limits the records."
-msgstr "1 件のレコードルールがレコードを制限しています。"
+#: src/features/security/security.models.ts:128
+msgid "%s record rule limits the records."
+msgstr "%s 件のレコードルールがレコードを制限しています。"
 
-#: src/features/security/security.models.ts:130
+#: src/features/security/security.models.ts:128
 msgid "%s record rules limit the records."
 msgstr "%s 件のレコードルールがレコードを制限しています。"
 
-#: src/features/security/security.models.ts:130
+#: src/features/security/security.models.ts:128
 msgid "No record rule: every record."
 msgstr "レコードルールなし：すべてのレコード。"
 
-#: src/features/security/security.models.ts:131
+#: src/features/security/security.models.ts:129
 msgid "%s: %s."
 msgstr "%s：%s。"
 
-#: src/features/security/security.models.ts:131
+#: src/features/security/security.models.ts:129
 msgid "no access"
 msgstr "アクセス不可"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Every user (an ACL without a group)"
 msgstr "全ユーザ（グループなしの ACL）"
 
-#: src/features/security/security.models.ts:138
+#: src/features/security/security.models.ts:136
 msgid "being tried"
 msgstr "試行中"
 
-#: src/features/security/security.models.ts:139
+#: src/features/security/security.models.ts:137
 msgid "This ACL grants %s"
 msgstr "この ACL は %s を付与"
 
-#: src/features/security/security.models.ts:139
+#: src/features/security/security.models.ts:137
 msgid "Not granted by this ACL"
 msgstr "この ACL では付与されない"
 
-#: src/features/security/security.models.ts:146
+#: src/features/security/security.models.ts:144
 msgid "global: applies to every user"
 msgstr "グローバル：全ユーザに適用"
 
-#: src/features/security/security.models.ts:146
+#: src/features/security/security.models.ts:144
 msgid "for the group %s"
 msgstr "グループ %s 用"
 
-#: src/features/security/security.models.ts:147
+#: src/features/security/security.models.ts:145
 msgid "Limits the records for %s"
 msgstr "%s のレコードを制限"
 
-#: src/features/security/security.models.ts:147
+#: src/features/security/security.models.ts:145
 msgid "Doesn't apply to %s"
 msgstr "%s には適用されない"
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "Access rights (ACL): who grants what"
 msgstr "アクセス権 (ACL)：どれが何を付与しているか"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Granted by"
 msgstr "付与元"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "このユーザのグループの ACL は、このモデルに対して何も付与していません。"
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "これらの ACL のうち 1 つでも付与していれば、その操作は許可されます。"
 
-#: src/features/security/security.models.ts:157
+#: src/features/security/security.models.ts:155
 msgid "Record rules: which records"
 msgstr "レコードルール：どのレコードか"
 
-#: src/features/security/security.models.ts:158
+#: src/features/security/security.models.ts:156
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "レコードはすべてのグローバルルールと、少なくとも 1 つのグループルールに一致する必要があります。ルールをクリックするとドメインを表示します。"
 
@@ -3528,8 +3598,8 @@ msgstr "ACL なし：スーパーユーザのみ"
 #: src/features/security/security.record.ts:95
 #: src/features/security/security.record.ts:121
 #: src/features/security/security.record.ts:137
-msgid "→ for the user"
-msgstr "→ ユーザへの結果"
+msgid "Result for the user"
+msgstr "ユーザへの結果"
 
 #: src/features/security/security.record.ts:104
 msgid "The record matches this rule"
@@ -4010,8 +4080,16 @@ msgid "Find a language to activate…"
 msgstr "有効化する言語を検索…"
 
 #: src/features/translations/translations.langs.ts:63
+msgid "%s language found"
+msgstr "%s 個の言語が見つかりました"
+
+#: src/features/translations/translations.langs.ts:63
 msgid "%s languages found"
 msgstr "%s 個の言語が見つかりました"
+
+#: src/features/translations/translations.langs.ts:63
+msgid "%s active language"
+msgstr "%s 個の有効な言語"
 
 #: src/features/translations/translations.langs.ts:63
 msgid "%s active languages"
@@ -4077,6 +4155,10 @@ msgstr ".po をデータベースにインポート"
 #: src/features/translations/translations.modules.ts:76
 msgid "No module yet."
 msgstr "モジュールはまだありません。"
+
+#: src/features/translations/translations.modules.ts:118
+msgid "%s term"
+msgstr "%s 件の用語"
 
 #: src/features/translations/translations.modules.ts:118
 msgid "%s terms"
@@ -4156,6 +4238,10 @@ msgid "Modules (.po)"
 msgstr "モジュール (.po)"
 
 #: src/features/translations/translations.tpl.html:13
+msgid "Text on the page"
+msgstr "ページ上のテキスト"
+
+#: src/features/translations/translations.tpl.html:13
 #: src/features/translations/translations.tpl.html:13
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "ページに表示されているテキスト（例：確定）"
@@ -4211,6 +4297,10 @@ msgid "Everything is translated."
 msgstr "すべて翻訳済です。"
 
 #: src/features/translations/translations.ui.ts:86
+msgid "%s text"
+msgstr "%s 件のテキスト"
+
+#: src/features/translations/translations.ui.ts:86
 msgid "%s texts"
 msgstr "%s 件のテキスト"
 
@@ -4247,6 +4337,12 @@ msgid "The views of this screen have no translatable text."
 msgstr "この画面のビューには翻訳可能なテキストがありません。"
 
 #: src/features/translations/translations.view.ts:33
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s 個のビュー"
+
+#: src/features/translations/translations.view.ts:33
+#: src/features/view/view.composition.ts:55
 msgid "%s views"
 msgstr "%s 個のビュー"
 
@@ -4303,10 +4399,6 @@ msgstr "ビューの構成"
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "継承ツリーの表示には管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/view/view.composition.ts:55
-msgid "%s views · %s modules"
-msgstr "%s 個のビュー · %s 個のモジュール"
-
 #: src/features/view/view.composition.ts:68
 msgid "primary"
 msgstr "プライマリ"
@@ -4342,8 +4434,16 @@ msgid "Own arch (view #%s)"
 msgstr "自身の arch（ビュー #%s）"
 
 #: src/features/view/view.composition.ts:151
+msgid "base view · %s field"
+msgstr "基本ビュー · %s 個のフィールド"
+
+#: src/features/view/view.composition.ts:151
 msgid "base view · %s fields"
 msgstr "基本ビュー · %s 個のフィールド"
+
+#: src/features/view/view.composition.ts:153
+msgid "+%s field"
+msgstr "+%s フィールド"
 
 #: src/features/view/view.composition.ts:153
 msgid "+%s fields"
@@ -4354,12 +4454,20 @@ msgid "%s moved"
 msgstr "%s 個移動"
 
 #: src/features/view/view.composition.ts:155
+msgid "%s attribute changed"
+msgstr "%s 個の属性を変更"
+
+#: src/features/view/view.composition.ts:155
 msgid "%s attributes changed"
 msgstr "%s 個の属性を変更"
 
 #: src/features/view/view.composition.ts:156
 msgid "%s removed"
 msgstr "%s 個削除"
+
+#: src/features/view/view.composition.ts:157
+msgid "+%s element"
+msgstr "+%s 要素"
 
 #: src/features/view/view.composition.ts:157
 msgid "+%s elements"
@@ -4617,6 +4725,18 @@ msgstr "Odoo のバージョンを読み取れません（%s）。"
 msgid "not %s"
 msgstr "%s 以外"
 
+#: src/ui/cards.ts:98
+msgid "%s field"
+msgstr "%s 個のフィールド"
+
+#: src/ui/cards.ts:98
+msgid "%s fields"
+msgstr "%s 個のフィールド"
+
+#: src/ui/cards.ts:98
+msgid "%s/%s fields"
+msgstr "%s/%s 個のフィールド"
+
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
 msgstr "トレースバック"
@@ -4633,7 +4753,7 @@ msgstr "読み込み中…"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/components.ts:137
+#: src/ui/components.ts:139
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s を開く"
 

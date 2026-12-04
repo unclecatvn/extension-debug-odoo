@@ -92,7 +92,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
       kind: !a.group_id || sim.groupIds.has(a.group_id[0]) ? undefined : 'off',
     })),
     ...(acls.length ? [] : [{ label: [_t('No ACL: only the superuser')], cells: MODES.map(() => ({ v: 'na' as const })), kind: 'off' as const }]),
-    { label: [_t('→ for the user')], cells: aclSum, kind: 'sum' },
+    { label: [_t('Result for the user')], cells: aclSum, kind: 'sum' },
   ] });
 
   if (resId == null) return [result(sim, x, other, ox), ...out]; // the answer first, its reasons under it (docs/UI.md → Principles)
@@ -118,7 +118,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
   if (groupRules.length) {
     out.push({ title: _t('Group rules'), note: _t('the record must match one of the user\'s'), rows: [
       ...groupRules.map((r) => ruleRow(r, has(sim, r.groups))),
-      { label: [_t('→ for the user')], kind: 'sum', cells: MODES.map((m) => {
+      { label: [_t('Result for the user')], kind: 'sum', cells: MODES.map((m) => {
         const mine = rulesFor(groupRules, input.groupIds, m);
         const v = mine.length ? groupRulesVerdict(mine, passed) : true;
         return { v, title: !mine.length ? _t('The user has no group rule for this operation: no restriction')
@@ -134,7 +134,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
     const link = rs[0]!.via!.link;
     out.push({ title: _t('Rules of %s, through %s', model, link), note: _t('counted as one global rule'), rows: [
       ...rs.map((r) => ruleRow(r, r.global || has(sim, r.groups))),
-      { label: [_t('→ for the user')], kind: 'sum', cells: MODES.map((m) => { const v = rulesVerdict(rulesFor(rs.map(({ via: _, ...r }) => r), input.groupIds, m), passed, input.groupRulesRequired);
+      { label: [_t('Result for the user')], kind: 'sum', cells: MODES.map((m) => { const v = rulesVerdict(rulesFor(rs.map(({ via: _, ...r }) => r), input.groupIds, m), passed, input.groupRulesRequired);
         return { v, title: v === true ? _t('The parent record passes its rules') : v === false ? _t('The parent record doesn\'t pass its rules: refused') : _t('Could not be checked') }; }) },
     ] });
   }

@@ -11,7 +11,7 @@
 //   Models        the models it creates and the ones it extends (and who created them)
 //   Uninstall     Odoo's own preview (base.module.uninstall): the modules removed with it, the models whose data is
 //                 dropped; then confirm, then type its name
-import { N_, _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { copyable, marks, odooLink, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, kv, note } from '../../ui/parts.ts';
@@ -98,8 +98,10 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     pickChip.replaceChildren(...marks(e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick')));
   }, 'chip', _t('Add to or remove from the picked modules'));
   const uninstallPart = installed ? uninstallFold() : null;
+  const install = m.state === 'uninstalled' ? op(_t('Install'), _t('Update Apps List, then install it with its dependencies'), (begin) => activate([m.name], c.a, e.simulate, begin)) : null;
+  install?.classList.add('primary'); // this pane's main action
   h.actions.append(...[
-    m.state === 'uninstalled' && op(_t('Install'), _t('Update Apps List, then install it with its dependencies'), (begin) => activate([m.name], c.a, e.simulate, begin)),
+    install,
     (m.state === 'installed' || m.state === 'to upgrade') && op(_t('Upgrade'), _t('Upgrade it now (and the modules depending on it)'), (begin) => upgrade([m.name], c.a, begin)),
     uninstallPart && button(_t('Uninstall…'), () => { uninstallPart.open = true; uninstallPart.scrollIntoView({ block: 'nearest' }); }, 'btn', _t('See what it would remove, then confirm')),
     pickChip,
@@ -144,7 +146,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
 
   const usedBy = graph.dependents(m.name);
   const removed = graph.downstream([m.name]).filter((n) => { const x = e.byName.get(n); return !!x && isInstalled(x); });
-  parts.push(fold('used-by', _t('Used by'), installed ? _t('%s installed depend on it', removed.length) : _t('%s modules', usedBy.length), () => box(
+  parts.push(fold('used-by', _t('Used by'), installed ? plural(removed.length, N_('%s installed module depends on it'), N_('%s installed depend on it')) : plural(usedBy.length, N_('%s module'), N_('%s modules')), () => box(
     title(_t('Declaring it in their depends (%s)', usedBy.length)), usedBy.length ? chips(usedBy, e) : note(_t('No module depends on it.')),
     installed && frag(title(_t('Uninstalling it also removes (%s)', removed.length)), removed.length ? chips(removed, e) : note(_t('No other module.'))),
     legend())));
@@ -161,7 +163,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
         detail: () => xmlidList(m.name, k.model, k.rows, origin),
       };
     });
-    return frag(note(_t('%s xmlids. Click a kind for its records.', rows.length)), matrix(_t('Kind'), [_t('Records'), 'noupdate'], [{ rows: tableRows }]));
+    return frag(note(plural(rows.length, N_('%s xmlid. Click a kind for its records.'), N_('%s xmlids. Click a kind for its records.'))), matrix(_t('Kind'), [_t('Records'), 'noupdate'], [{ rows: tableRows }]));
   }));
 
   parts.push(fold('models', _t('Models'), '', async () => {

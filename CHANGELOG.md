@@ -20,6 +20,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - **Perf**: what the profiler is and its three steps show only while nothing is profiled. **View**: the page's own view opens beside the list on the wide panel. **Code**: the Run button says the mode it runs in and turns red when it writes.
 - **Full screen**: it is the whole window now, with no gap around it, and its layout is flat: one surface, the sections edge to edge with a line between them, a list and its detail divided by one line, instead of rounded cards on a grey canvas. Every tab starts at the same left edge; a table of marks is as wide as its columns need, a row's name and its marks within one glance; a search field no longer stretches across the screen. The narrow panel keeps its cards.
 - **Tooltips**: one kind, shown at once, for every button and mark.
+- **Words**: a count of one reads as one ("1 group", "1 user", "1 row"); the three search fields whose hint was longer than the field say it in two words ("Filter fields", "Text on the page", "Search modules"), the rest in their tooltip; Security's summing rows say "Result for the user"; Install is the filled button of a module that is not installed.
 
 ### Fixed
 

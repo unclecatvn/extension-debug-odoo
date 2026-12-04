@@ -3,7 +3,7 @@
 // terms, how many are translated, missing, fuzzy; a module opens the missing ones per language. "Download" saves every
 // file to Downloads/<module>/i18n/ (<module>.pot, <lang>.po). Below, a .po imported into the database
 // (base.language.import), to try it without upgrading the module. Settings rights (base.group_system).
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { IrModule } from '../../odoo/models.ts';
 import { installedModules } from '../../odoo/reads.ts';
 import { fill } from '../../ui/cards.ts';
@@ -115,7 +115,7 @@ function coverage(files: { name: string; data: Uint8Array }[], modules: string[]
     const total = m?.get(NEW_LANG)?.stats.total ?? 0;
     return {
       label: [name],
-      cells: [total ? _t('%s terms', total) : '—', ...langs.map((l) => cell(m?.get(l)?.stats, total))],
+      cells: [total ? plural(total, N_('%s term'), N_('%s terms')) : '—', ...langs.map((l) => cell(m?.get(l)?.stats, total))],
       detail: () => missing(m, langs),
     };
   });

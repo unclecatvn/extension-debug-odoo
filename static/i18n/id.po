@@ -243,7 +243,7 @@ msgid "Auto-installed with it"
 msgstr "Ikut terpasang otomatis"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.module.ts:228
+#: src/features/apps/apps.module.ts:230
 msgid "Not on this server"
 msgstr "Tidak ada di server ini"
 
@@ -253,12 +253,12 @@ msgid "Not installed"
 msgstr "Tidak terpasang"
 
 #: src/features/apps/apps.graph.ts:38
-#: src/features/apps/apps.module.ts:128
+#: src/features/apps/apps.module.ts:130
 msgid "auto-installed: %s all installed or being installed"
 msgstr "terpasang otomatis: %s semuanya terpasang atau sedang dipasang"
 
 #: src/features/apps/apps.graph.ts:39
-#: src/features/apps/apps.module.ts:128
+#: src/features/apps/apps.module.ts:130
 msgid "a dependency of %s"
 msgstr "dependensi dari %s"
 
@@ -271,7 +271,7 @@ msgid "Install brings"
 msgstr "Ikut dipasang"
 
 #: src/features/apps/apps.graph.ts:40
-#: src/features/apps/apps.module.ts:147
+#: src/features/apps/apps.module.ts:149
 msgid "Used by"
 msgstr "Dipakai oleh"
 
@@ -318,8 +318,15 @@ msgid "Fit the diagram to the width"
 msgstr "Sesuaikan diagram dengan lebar"
 
 #: src/features/apps/apps.graph.ts:126
-#: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.module.ts:149
+#: src/features/view/view.composition.ts:55
+msgid "%s module"
+msgstr "%s modul"
+
+#: src/features/apps/apps.graph.ts:126
+#: src/features/apps/apps.module.ts:149
+#: src/features/apps/apps.modules.ts:140
+#: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s modul"
 
@@ -344,7 +351,7 @@ msgid "… and %s more not drawn"
 msgstr "… dan %s lagi tidak digambar"
 
 #: src/features/apps/apps.module.ts:45
-#: src/features/apps/apps.module.ts:167
+#: src/features/apps/apps.module.ts:169
 #: src/features/menus/menus.logic.ts:8
 msgid "Models"
 msgstr "Model"
@@ -499,345 +506,353 @@ msgstr "Pilih"
 msgid "Add to or remove from the picked modules"
 msgstr "Tambahkan ke atau hapus dari modul yang dipilih"
 
-#: src/features/apps/apps.module.ts:102
+#: src/features/apps/apps.module.ts:101
 msgid "Install"
 msgstr "Pasang"
 
-#: src/features/apps/apps.module.ts:102
+#: src/features/apps/apps.module.ts:101
 msgid "Update Apps List, then install it with its dependencies"
 msgstr "Perbarui Daftar Aplikasi, lalu pasang beserta dependensinya"
 
-#: src/features/apps/apps.module.ts:103
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.module.ts:105
+#: src/features/apps/apps.modules.ts:129
 msgid "Upgrade"
 msgstr "Upgrade"
 
-#: src/features/apps/apps.module.ts:103
+#: src/features/apps/apps.module.ts:105
 msgid "Upgrade it now (and the modules depending on it)"
 msgstr "Upgrade sekarang (beserta modul yang bergantung padanya)"
 
-#: src/features/apps/apps.module.ts:104
+#: src/features/apps/apps.module.ts:106
 msgid "Uninstall…"
 msgstr "Uninstal…"
 
-#: src/features/apps/apps.module.ts:104
+#: src/features/apps/apps.module.ts:106
 msgid "See what it would remove, then confirm"
 msgstr "Lihat apa yang akan dihapus, lalu konfirmasi"
 
-#: src/features/apps/apps.module.ts:106
+#: src/features/apps/apps.module.ts:108
 msgid "Form"
 msgstr "Form"
 
-#: src/features/apps/apps.module.ts:112
+#: src/features/apps/apps.module.ts:114
 msgid "Description"
 msgstr "Deskripsi"
 
-#: src/features/apps/apps.module.ts:115
+#: src/features/apps/apps.module.ts:117
 msgid "From static/description/index.html"
 msgstr "Dari static/description/index.html"
 
-#: src/features/apps/apps.module.ts:115
+#: src/features/apps/apps.module.ts:117
 msgid "From the manifest's description (RST) or the README"
 msgstr "Dari description (RST) di manifest atau README"
 
-#: src/features/apps/apps.module.ts:116
+#: src/features/apps/apps.module.ts:118
 msgid "Open the page"
 msgstr "Buka halaman"
 
-#: src/features/apps/apps.module.ts:117
+#: src/features/apps/apps.module.ts:119
 msgid "No description."
 msgstr "Tidak ada deskripsi."
 
-#: src/features/apps/apps.module.ts:121
+#: src/features/apps/apps.module.ts:123
 msgid "Manifest"
 msgstr "Manifest"
 
-#: src/features/apps/apps.module.ts:124
-#: src/features/apps/apps.module.ts:250
+#: src/features/apps/apps.module.ts:126
+#: src/features/apps/apps.module.ts:252
 msgid "Depends"
 msgstr "Dependensi"
 
-#: src/features/apps/apps.module.ts:124
+#: src/features/apps/apps.module.ts:126
 msgid "%s declared"
 msgstr "%s dideklarasikan"
 
-#: src/features/apps/apps.module.ts:130
+#: src/features/apps/apps.module.ts:132
 msgid "Declared in its manifest"
 msgstr "Dideklarasikan di manifest-nya"
 
-#: src/features/apps/apps.module.ts:130
+#: src/features/apps/apps.module.ts:132
 msgid "It depends on no module."
 msgstr "Tidak bergantung pada modul apa pun."
 
-#: src/features/apps/apps.module.ts:131
+#: src/features/apps/apps.module.ts:133
 msgid "Needs in all (%s)"
 msgstr "Total yang dibutuhkan (%s)"
 
-#: src/features/apps/apps.module.ts:131
-#: src/features/apps/apps.module.ts:136
+#: src/features/apps/apps.module.ts:133
+#: src/features/apps/apps.module.ts:138
 msgid "Nothing."
 msgstr "Tidak ada."
 
-#: src/features/apps/apps.module.ts:133
+#: src/features/apps/apps.module.ts:135
 msgid "Installing it also installs (%s)"
 msgstr "Memasangnya juga memasang (%s)"
 
-#: src/features/apps/apps.module.ts:134
+#: src/features/apps/apps.module.ts:136
 msgid "Every dependency is already installed."
 msgstr "Semua dependensi sudah terpasang."
 
-#: src/features/apps/apps.module.ts:135
+#: src/features/apps/apps.module.ts:137
 msgid "And auto-installs (%s)"
 msgstr "Dan memasang otomatis (%s)"
 
-#: src/features/apps/apps.module.ts:137
+#: src/features/apps/apps.module.ts:139
 msgid "Odoo will refuse it: %s"
 msgstr "Odoo akan menolaknya: %s"
 
-#: src/features/apps/apps.module.ts:137
+#: src/features/apps/apps.module.ts:139
 msgid "%s depends on %s, not on this server"
 msgstr "%s bergantung pada %s, yang tidak ada di server ini"
 
-#: src/features/apps/apps.module.ts:138
+#: src/features/apps/apps.module.ts:140
 msgid "Not installable, the install will fail: %s"
 msgstr "Tidak dapat dipasang, pemasangan akan gagal: %s"
 
-#: src/features/apps/apps.module.ts:139
+#: src/features/apps/apps.module.ts:141
 msgid "Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country."
 msgstr "Dihitung seperti button_install Odoo: modul auto_install ikut terpasang setelah semua pemicunya terpasang; modul lokalisasi juga butuh perusahaan di negaranya."
 
-#: src/features/apps/apps.module.ts:143
+#: src/features/apps/apps.module.ts:145
 #: src/features/apps/apps.tpl.html:84
 msgid "Dependency diagram"
 msgstr "Diagram dependensi"
 
-#: src/features/apps/apps.module.ts:147
+#: src/features/apps/apps.module.ts:149
+msgid "%s installed module depends on it"
+msgstr "%s terpasang bergantung padanya"
+
+#: src/features/apps/apps.module.ts:149
 msgid "%s installed depend on it"
 msgstr "%s terpasang bergantung padanya"
 
-#: src/features/apps/apps.module.ts:148
+#: src/features/apps/apps.module.ts:150
 msgid "Declaring it in their depends (%s)"
 msgstr "Mendeklarasikannya di depends mereka (%s)"
 
-#: src/features/apps/apps.module.ts:148
+#: src/features/apps/apps.module.ts:150
 msgid "No module depends on it."
 msgstr "Tidak ada modul yang bergantung padanya."
 
-#: src/features/apps/apps.module.ts:149
+#: src/features/apps/apps.module.ts:151
 msgid "Uninstalling it also removes (%s)"
 msgstr "Uninstal modul ini juga menghapus (%s)"
 
-#: src/features/apps/apps.module.ts:149
-#: src/features/apps/apps.module.ts:206
+#: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.module.ts:208
 msgid "No other module."
 msgstr "Tidak ada modul lain."
 
-#: src/features/apps/apps.module.ts:152
+#: src/features/apps/apps.module.ts:154
 msgid "Data (xmlids)"
 msgstr "Data (xmlid)"
 
-#: src/features/apps/apps.module.ts:154
+#: src/features/apps/apps.module.ts:156
 msgid "No xmlid: the module brings no data."
 msgstr "Tidak ada xmlid: modul ini tidak membawa data."
 
-#: src/features/apps/apps.module.ts:154
+#: src/features/apps/apps.module.ts:156
 msgid "Not installed: its data shows after install."
 msgstr "Tidak terpasang: datanya muncul setelah dipasang."
 
-#: src/features/apps/apps.module.ts:160
+#: src/features/apps/apps.module.ts:162
 msgid "noupdate: an upgrade doesn't overwrite them"
 msgstr "noupdate: upgrade tidak menimpanya"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
+msgid "%s xmlid. Click a kind for its records."
+msgstr "%s xmlid. Klik sebuah jenis untuk melihat record-nya."
+
+#: src/features/apps/apps.module.ts:166
 msgid "%s xmlids. Click a kind for its records."
 msgstr "%s xmlid. Klik sebuah jenis untuk melihat record-nya."
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
 msgid "Kind"
 msgstr "Jenis"
 
-#: src/features/apps/apps.module.ts:164
+#: src/features/apps/apps.module.ts:166
 msgid "Records"
 msgstr "Record"
 
-#: src/features/apps/apps.module.ts:169
+#: src/features/apps/apps.module.ts:171
 msgid "It creates or extends no model."
 msgstr "Tidak membuat atau memperluas model apa pun."
 
-#: src/features/apps/apps.module.ts:169
+#: src/features/apps/apps.module.ts:171
 msgid "Not installed: its models show after install."
 msgstr "Tidak terpasang: model-modelnya muncul setelah dipasang."
 
-#: src/features/apps/apps.module.ts:177
+#: src/features/apps/apps.module.ts:179
 msgid "Installed modules defining or extending it: %s"
 msgstr "Modul terpasang yang mendefinisikan atau memperluasnya: %s"
 
-#: src/features/apps/apps.module.ts:179
+#: src/features/apps/apps.module.ts:181
 msgid "%s · created by %s"
 msgstr "%s · dibuat oleh %s"
 
-#: src/features/apps/apps.module.ts:179
+#: src/features/apps/apps.module.ts:181
 msgid "%s · also in %s"
 msgstr "%s · juga di %s"
 
-#: src/features/apps/apps.module.ts:181
+#: src/features/apps/apps.module.ts:183
 #: src/features/security/security.groups.ts:131
-#: src/features/security/security.models.ts:81
+#: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "Model"
 
-#: src/features/apps/apps.module.ts:181
+#: src/features/apps/apps.module.ts:183
 #: src/features/apps/apps.tab.ts:41
 #: src/features/translations/translations.modules.ts:67
 msgid "Modules"
 msgstr "Modul"
 
-#: src/features/apps/apps.module.ts:182
+#: src/features/apps/apps.module.ts:184
 msgid "Creates (%s)"
 msgstr "Membuat (%s)"
 
-#: src/features/apps/apps.module.ts:183
+#: src/features/apps/apps.module.ts:185
 msgid "Extends (%s)"
 msgstr "Memperluas (%s)"
 
-#: src/features/apps/apps.module.ts:191
-#: src/features/apps/apps.module.ts:200
+#: src/features/apps/apps.module.ts:193
+#: src/features/apps/apps.module.ts:202
 msgid "Uninstall"
 msgstr "Uninstal"
 
-#: src/features/apps/apps.module.ts:196
+#: src/features/apps/apps.module.ts:198
 msgid "Uninstall %s…"
 msgstr "Uninstal %s…"
 
-#: src/features/apps/apps.module.ts:197
+#: src/features/apps/apps.module.ts:199
 msgid "Uninstall %s?"
 msgstr "Uninstal %s?"
 
-#: src/features/apps/apps.module.ts:198
+#: src/features/apps/apps.module.ts:200
 msgid "Removed with it: %s"
 msgstr "Ikut dihapus: %s"
 
-#: src/features/apps/apps.module.ts:198
+#: src/features/apps/apps.module.ts:200
 msgid "No other module is removed."
 msgstr "Tidak ada modul lain yang dihapus."
 
-#: src/features/apps/apps.module.ts:199
+#: src/features/apps/apps.module.ts:201
 msgid "Models whose data is deleted for good: %s"
 msgstr "Model yang datanya dihapus permanen: %s"
 
-#: src/features/apps/apps.module.ts:199
+#: src/features/apps/apps.module.ts:201
 msgid "This cannot be undone."
 msgstr "Ini tidak dapat dibatalkan."
 
-#: src/features/apps/apps.module.ts:200
+#: src/features/apps/apps.module.ts:202
 msgid "Type %s to uninstall it."
 msgstr "Ketik %s untuk meng-uninstal."
 
-#: src/features/apps/apps.module.ts:202
+#: src/features/apps/apps.module.ts:204
 msgid "Asks to confirm, then to type its name"
 msgstr "Meminta konfirmasi, lalu mengetik namanya"
 
-#: src/features/apps/apps.module.ts:205
+#: src/features/apps/apps.module.ts:207
 msgid "Per Odoo's uninstall wizard: modules depending on it are removed too; models only they define lose their table and data."
 msgstr "Sesuai wizard uninstal Odoo: modul yang bergantung padanya ikut dihapus; model yang hanya didefinisikan oleh modul tersebut kehilangan tabel dan datanya."
 
-#: src/features/apps/apps.module.ts:206
+#: src/features/apps/apps.module.ts:208
 msgid "Modules removed with it (%s)"
 msgstr "Modul yang ikut dihapus (%s)"
 
-#: src/features/apps/apps.module.ts:207
+#: src/features/apps/apps.module.ts:209
 msgid "Models whose data is deleted (%s)"
 msgstr "Model yang datanya dihapus (%s)"
 
-#: src/features/apps/apps.module.ts:208
+#: src/features/apps/apps.module.ts:210
 msgid "No model loses its data."
 msgstr "Tidak ada model yang kehilangan data."
 
-#: src/features/apps/apps.module.ts:217
+#: src/features/apps/apps.module.ts:219
 msgid "Not installable: installable: False in its manifest, or no longer in the addons path."
 msgstr "Tidak dapat dipasang: installable: False di manifest-nya, atau tidak lagi ada di addons path."
 
-#: src/features/apps/apps.module.ts:218
+#: src/features/apps/apps.module.ts:220
 msgid "%s: waiting for Odoo's next module operation (see Pending)."
 msgstr "%s: menunggu operasi modul Odoo berikutnya (lihat Tertunda)."
 
-#: src/features/apps/apps.module.ts:235
+#: src/features/apps/apps.module.ts:237
 msgid "● installed · ○ not installed · ✗ not on this server. Click a module to open it."
 msgstr "● terpasang · ○ tidak terpasang · ✗ tidak ada di server ini. Klik modul untuk membukanya."
 
-#: src/features/apps/apps.module.ts:239
+#: src/features/apps/apps.module.ts:241
 msgid "Technical name"
 msgstr "Nama teknis"
 
-#: src/features/apps/apps.module.ts:240
+#: src/features/apps/apps.module.ts:242
 msgid "Title (name)"
 msgstr "Judul (name)"
 
-#: src/features/apps/apps.module.ts:241
+#: src/features/apps/apps.module.ts:243
 msgid "Version on disk"
 msgstr "Versi di disk"
 
-#: src/features/apps/apps.module.ts:242
+#: src/features/apps/apps.module.ts:244
 msgid "Version installed"
 msgstr "Versi terpasang"
 
-#: src/features/apps/apps.module.ts:243
+#: src/features/apps/apps.module.ts:245
 msgid "Summary"
 msgstr "Ringkasan"
 
-#: src/features/apps/apps.module.ts:244
+#: src/features/apps/apps.module.ts:246
 msgid "Author"
 msgstr "Penulis"
 
-#: src/features/apps/apps.module.ts:245
+#: src/features/apps/apps.module.ts:247
 msgid "Maintainer"
 msgstr "Pengelola"
 
-#: src/features/apps/apps.module.ts:246
+#: src/features/apps/apps.module.ts:248
 msgid "Contributors"
 msgstr "Kontributor"
 
-#: src/features/apps/apps.module.ts:247
+#: src/features/apps/apps.module.ts:249
 msgid "Website"
 msgstr "Website"
 
-#: src/features/apps/apps.module.ts:248
+#: src/features/apps/apps.module.ts:250
 msgid "License"
 msgstr "Lisensi"
 
-#: src/features/apps/apps.module.ts:249
+#: src/features/apps/apps.module.ts:251
 #: src/features/apps/apps.ui.ts:88
 #: src/features/apps/apps.ui.ts:90
 msgid "Category"
 msgstr "Kategori"
 
-#: src/features/apps/apps.module.ts:251
+#: src/features/apps/apps.module.ts:253
 msgid "Application"
 msgstr "Aplikasi"
 
-#: src/features/apps/apps.module.ts:251
-#: src/features/apps/apps.module.ts:252
 #: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:254
+#: src/features/apps/apps.module.ts:255
 #: src/features/view/view.field.ts:133
 msgid "yes"
 msgstr "ya"
 
-#: src/features/apps/apps.module.ts:251
-#: src/features/apps/apps.module.ts:252
 #: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:254
+#: src/features/apps/apps.module.ts:255
 #: src/features/view/view.field.ts:133
 msgid "no"
 msgstr "tidak"
 
-#: src/features/apps/apps.module.ts:252
+#: src/features/apps/apps.module.ts:254
 msgid "Auto-install"
 msgstr "Pasang otomatis"
 
-#: src/features/apps/apps.module.ts:253
+#: src/features/apps/apps.module.ts:255
 msgid "Demo data loaded"
 msgstr "Data demo dimuat"
 
-#: src/features/apps/apps.module.ts:273
+#: src/features/apps/apps.module.ts:275
 #: src/features/code/code.result.ts:162
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
@@ -871,82 +886,86 @@ msgstr "Versi"
 msgid "%s/%s modules"
 msgstr "%s/%s modul"
 
-#: src/features/apps/apps.modules.ts:118
+#: src/features/apps/apps.modules.ts:119
 msgid "Pick at least one module."
 msgstr "Pilih setidaknya satu modul."
 
-#: src/features/apps/apps.modules.ts:124
+#: src/features/apps/apps.modules.ts:125
 #: src/features/translations/translations.langs.ts:53
 #: src/features/translations/translations.langs.ts:53
 msgid "Activate"
 msgstr "Aktifkan"
 
-#: src/features/apps/apps.modules.ts:124
+#: src/features/apps/apps.modules.ts:125
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Perbarui Daftar Aplikasi, lalu pasang modul yang dipilih beserta dependensinya"
 
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.modules.ts:129
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Upgrade modul yang dipilih (harus sudah terpasang)"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:130
 msgid "Open Forms"
 msgstr "Buka form"
 
-#: src/features/apps/apps.modules.ts:129
+#: src/features/apps/apps.modules.ts:130
 msgid "Open each picked module's form in a new tab"
 msgstr "Buka form setiap modul yang dipilih di tab baru"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Unpick every module"
 msgstr "Batalkan pilihan semua modul"
 
-#: src/features/apps/apps.modules.ts:139
+#: src/features/apps/apps.modules.ts:140
 msgid "+ This screen: %s"
 msgstr "+ Layar ini: %s"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Pilih modul non-Odoo S.A. yang mendefinisikan atau memperluas %s: %s (semua: %s)"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Perlu upgrade (%s)"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Pilih modul terpasang yang manifest-nya di disk lebih baru dari database: %s"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Picked:"
 msgstr "Dipilih:"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Centang modul, atau ketik nama lalu Enter, untuk memprosesnya."
 
-#: src/features/apps/apps.modules.ts:155
+#: src/features/apps/apps.modules.ts:156
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Belum ada di daftar: Aktifkan menjalankan Perbarui Daftar Aplikasi terlebih dahulu"
 
-#: src/features/apps/apps.modules.ts:179
+#: src/features/apps/apps.modules.ts:180
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Lebih baru di disk (%s): Upgrade akan menerapkannya"
 
-#: src/features/apps/apps.modules.ts:180
+#: src/features/apps/apps.modules.ts:181
 msgid "Older on disk (%s)"
 msgstr "Lebih lama di disk (%s)"
 
-#: src/features/apps/apps.modules.ts:185
-msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
+#: src/features/apps/apps.modules.ts:186
+msgid "%s module waits for an operation (%s): Odoo runs it at its next one."
 msgstr "%s modul menunggu operasi (%s): Odoo menjalankannya pada operasi berikutnya."
 
 #: src/features/apps/apps.modules.ts:186
+msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
+msgstr "%s modul menunggu operasi (%s): Odoo menjalankannya pada operasi berikutnya."
+
+#: src/features/apps/apps.modules.ts:187
 msgid "Pending →"
 msgstr "Tertunda →"
 
@@ -1093,9 +1112,6 @@ msgid "Pending"
 msgstr "Tertunda"
 
 #: src/features/apps/apps.tpl.html:14
-msgid "Search, or type names then Enter: sale; stock"
-msgstr "Cari, atau ketik nama lalu Enter: sale; stock"
-
 #: src/features/apps/apps.tpl.html:14
 msgid "Search modules"
 msgstr "Cari modul"
@@ -1311,6 +1327,12 @@ msgstr "salah"
 #: src/features/code/code.result.ts:49
 #: src/features/code/code.result.ts:81
 #: src/features/code/code.result.ts:159
+msgid "%s record"
+msgstr "%s record"
+
+#: src/features/code/code.result.ts:49
+#: src/features/code/code.result.ts:81
+#: src/features/code/code.result.ts:159
 msgid "%s records"
 msgstr "%s record"
 
@@ -1360,6 +1382,10 @@ msgid "%s rows (first %s shown)"
 msgstr "%s baris (%s pertama ditampilkan)"
 
 #: src/features/code/code.result.ts:166
+msgid "%s row"
+msgstr "%s baris"
+
+#: src/features/code/code.result.ts:166
 msgid "%s rows"
 msgstr "%s baris"
 
@@ -1369,12 +1395,22 @@ msgstr "list"
 
 #: src/features/code/code.result.ts:173
 #: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s item"
+
+#: src/features/code/code.result.ts:173
+#: src/ui/json-view.ts:57
 msgid "%s items"
 msgstr "%s item"
 
 #: src/features/code/code.result.ts:182
 msgid "dict"
 msgstr "dict"
+
+#: src/features/code/code.result.ts:182
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s kunci"
 
 #: src/features/code/code.result.ts:182
 #: src/ui/json-view.ts:57
@@ -1415,12 +1451,20 @@ msgid "writes committed"
 msgstr "penulisan di-commit"
 
 #: src/features/code/code.result.ts:236
+msgid "%s call"
+msgstr "%s panggilan"
+
+#: src/features/code/code.result.ts:236
 msgid "%s calls"
 msgstr "%s panggilan"
 
 #: src/features/code/code.result.ts:237
 msgid "%s writes not sent"
 msgstr "%s penulisan tidak dikirim"
+
+#: src/features/code/code.result.ts:238
+msgid "%s write call"
+msgstr "%s panggilan tulis"
 
 #: src/features/code/code.result.ts:238
 msgid "%s write calls"
@@ -2174,8 +2218,32 @@ msgid "At"
 msgstr "Pukul"
 
 #: src/features/perf/perf.tab.ts:133
-msgid "%s groups · %s requests"
-msgstr "%s grup · %s permintaan"
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s grup"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/security/security.bar.ts:39
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:72
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s grup"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
+msgid "%s request"
+msgstr "%s permintaan"
+
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:152
+msgid "%s requests"
+msgstr "%s permintaan"
 
 #: src/features/perf/perf.tab.ts:134
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
@@ -2196,11 +2264,6 @@ msgstr "Jumlah waktu"
 #: src/features/perf/perf.tab.ts:135
 msgid "Median"
 msgstr "Median"
-
-#: src/features/perf/perf.tab.ts:142
-#: src/features/perf/perf.tab.ts:152
-msgid "%s requests"
-msgstr "%s permintaan"
 
 #: src/features/perf/perf.tab.ts:143
 #: src/features/perf/perf.tab.ts:150
@@ -2302,6 +2365,10 @@ msgstr "Profiling"
 #: src/features/perf/perf.tab.ts:233
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Terkirim (HTTP %s), tetapi profilnya tidak ditemukan."
+
+#: src/features/perf/perf.tab.ts:237
+msgid "HTTP %s · %s · %s query · opened below"
+msgstr "HTTP %s · %s · %s query · dibuka di bawah"
 
 #: src/features/perf/perf.tab.ts:237
 msgid "HTTP %s · %s · %s queries · opened below"
@@ -2434,18 +2501,6 @@ msgstr "Tidak diketahui"
 msgid "(unset)"
 msgstr "(kosong)"
 
-#: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:112
-#: src/features/view/view.field.ts:202
-msgid "%s fields"
-msgstr "%s field"
-
-#: src/features/record/record.comparison.ts:176
-#: src/features/record/record.tab.ts:112
-#: src/features/view/view.field.ts:202
-msgid "%s/%s fields"
-msgstr "%s/%s field"
-
 #: src/features/record/record.comparison.ts:191
 msgid "Restricted / not returned"
 msgstr "Dibatasi / tidak dikembalikan"
@@ -2490,6 +2545,10 @@ msgstr "terakhir diperbarui oleh"
 #: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "Klik untuk menyalin nilainya"
+
+#: src/features/record/record.tab.ts:113
+msgid "Filter fields"
+msgstr "Filter field"
 
 #: src/features/record/record.tab.ts:113
 msgid "Filter name / label / value / type / module"
@@ -2729,12 +2788,6 @@ msgstr "Perusahaan"
 msgid "me"
 msgstr "saya"
 
-#: src/features/security/security.bar.ts:39
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:72
-msgid "%s groups"
-msgstr "%s grup"
-
 #: src/features/security/security.bar.ts:40
 msgid "My User"
 msgstr "Pengguna saya"
@@ -2754,6 +2807,10 @@ msgstr "Pengguna lain, untuk dibandingkan…"
 #: src/features/security/security.bar.ts:65
 msgid "Include archived users in both searches"
 msgstr "Sertakan pengguna yang diarsipkan di kedua pencarian"
+
+#: src/features/security/security.bar.ts:83
+msgid "%s · #%s · %s group"
+msgstr "%s · #%s · %s grup"
 
 #: src/features/security/security.bar.ts:83
 msgid "%s · #%s · %s groups"
@@ -2832,7 +2889,7 @@ msgid "Group"
 msgstr "Grup"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.models.ts:81
+#: src/features/security/security.models.ts:80
 msgid "Rules"
 msgstr "Aturan"
 
@@ -2891,7 +2948,12 @@ msgid "Brought by (groups implying it)"
 msgstr "Dibawa oleh (grup yang menyiratkannya)"
 
 #: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
+msgid "%s model"
+msgstr "%s model"
+
+#: src/features/security/security.groups.ts:124
+#: src/features/security/security.models.ts:114
 msgid "%s models"
 msgstr "%s model"
 
@@ -2910,6 +2972,10 @@ msgstr "Grup ini boleh %s"
 #: src/features/security/security.groups.ts:130
 msgid "Not granted by this group"
 msgstr "Tidak diberikan oleh grup ini"
+
+#: src/features/security/security.groups.ts:135
+msgid "%s rule"
+msgstr "%s aturan"
 
 #: src/features/security/security.groups.ts:135
 msgid "%s rules"
@@ -2936,13 +3002,17 @@ msgstr "Aturan tidak mencakup operasi ini"
 
 #: src/features/security/security.groups.ts:144
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:157
+#: src/features/security/security.models.ts:155
 msgid "Rule"
 msgstr "Aturan"
 
 #: src/features/security/security.groups.ts:145
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "Record harus cocok dengan semua aturan global dan salah satu aturan grup pengguna. Klik aturan untuk melihat domainnya, dievaluasi untuk %s."
+
+#: src/features/security/security.groups.ts:149
+msgid "%s user"
+msgstr "%s pengguna"
 
 #: src/features/security/security.groups.ts:149
 msgid "%s users"
@@ -3200,7 +3270,11 @@ msgid "2FA (TOTP) is not enabled."
 msgstr "2FA (TOTP) tidak diaktifkan."
 
 #: src/features/security/security.logic.ts:417
-msgid "%s API key(s): direct RPC calls with this user's rights."
+msgid "%s API key: direct RPC calls with this user's rights."
+msgstr "%s API key: panggilan RPC langsung dengan hak pengguna ini."
+
+#: src/features/security/security.logic.ts:417
+msgid "%s API keys: direct RPC calls with this user's rights."
 msgstr "%s API key: panggilan RPC langsung dengan hak pengguna ini."
 
 #: src/features/security/security.logic.ts:418
@@ -3290,162 +3364,158 @@ msgid "%s may not %s: no ACL grants it"
 msgstr "%s tidak boleh %s: tidak ada ACL yang mengizinkannya"
 
 #: src/features/security/security.models.ts:63
-msgid "1 record rule decides which records %s sees"
-msgstr "1 aturan record menentukan record mana yang dilihat %s"
+msgid "%s record rule decides which records %s sees"
+msgstr "%s aturan record menentukan record mana yang dilihat %s"
 
-#: src/features/security/security.models.ts:64
+#: src/features/security/security.models.ts:63
 msgid "%s record rules decide which records %s sees"
 msgstr "%s aturan record menentukan record mana yang dilihat %s"
 
-#: src/features/security/security.models.ts:74
+#: src/features/security/security.models.ts:73
 msgid "Custom models (no module)"
 msgstr "Model kustom (tanpa modul)"
 
-#: src/features/security/security.models.ts:90
+#: src/features/security/security.models.ts:89
 msgid "%s of %s models"
 msgstr "%s dari %s model"
 
-#: src/features/security/security.models.ts:93
+#: src/features/security/security.models.ts:92
 msgid "Filter models or modules…"
 msgstr "Filter model atau modul…"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:101
 msgid "Expand All"
 msgstr "Buka semua"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:101
 msgid "Show the models of every module"
 msgstr "Tampilkan model dari semua modul"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:102
 msgid "Collapse All"
 msgstr "Tutup semua"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:102
 msgid "Fold every module back to its line"
 msgstr "Lipat setiap modul kembali ke barisnya"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:103
 msgid "Only what the tried groups add"
 msgstr "Hanya yang ditambahkan grup yang dicoba"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:103
 msgid "Only differences"
 msgstr "Hanya perbedaan"
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "Setiap sel: %s | %s. ✓ ada ACL yang mengizinkan, · tidak ada. Aturan: jumlah aturan record yang membatasi record. Klik model untuk melihat alasannya."
 
-#: src/features/security/security.models.ts:107
+#: src/features/security/security.models.ts:106
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ ada ACL yang mengizinkan, · tidak ada, +✓ ditambahkan oleh grup yang dicoba. Aturan: jumlah aturan record yang membatasi record. Klik model untuk melihat alasannya."
 
-#: src/features/security/security.models.ts:115
-msgid "1 model"
-msgstr "1 model"
-
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
 msgid "%s every operation"
 msgstr "%s semua operasi"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:114
 msgid "%s read only"
 msgstr "%s hanya baca"
 
-#: src/features/security/security.models.ts:116
+#: src/features/security/security.models.ts:115
 msgid "%s some operations"
 msgstr "%s sebagian operasi"
 
-#: src/features/security/security.models.ts:116
+#: src/features/security/security.models.ts:115
 msgid "%s limited by rules"
 msgstr "%s dibatasi aturan"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:126
 msgid "%s can %s %s."
 msgstr "%s dapat %s %s."
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:126
 msgid "%s has no access to %s."
 msgstr "%s tidak memiliki akses ke %s."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:127
 msgid "Not %s."
 msgstr "Tidak %s."
 
-#: src/features/security/security.models.ts:129
-msgid "1 record rule limits the records."
-msgstr "1 aturan record membatasi record."
+#: src/features/security/security.models.ts:128
+msgid "%s record rule limits the records."
+msgstr "%s aturan record membatasi record."
 
-#: src/features/security/security.models.ts:130
+#: src/features/security/security.models.ts:128
 msgid "%s record rules limit the records."
 msgstr "%s aturan record membatasi record."
 
-#: src/features/security/security.models.ts:130
+#: src/features/security/security.models.ts:128
 msgid "No record rule: every record."
 msgstr "Tidak ada aturan record: semua record."
 
-#: src/features/security/security.models.ts:131
+#: src/features/security/security.models.ts:129
 msgid "%s: %s."
 msgstr "%s: %s."
 
-#: src/features/security/security.models.ts:131
+#: src/features/security/security.models.ts:129
 msgid "no access"
 msgstr "tanpa akses"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Every user (an ACL without a group)"
 msgstr "Semua pengguna (ACL tanpa grup)"
 
-#: src/features/security/security.models.ts:138
+#: src/features/security/security.models.ts:136
 msgid "being tried"
 msgstr "sedang dicoba"
 
-#: src/features/security/security.models.ts:139
+#: src/features/security/security.models.ts:137
 msgid "This ACL grants %s"
 msgstr "ACL ini mengizinkan %s"
 
-#: src/features/security/security.models.ts:139
+#: src/features/security/security.models.ts:137
 msgid "Not granted by this ACL"
 msgstr "Tidak diberikan oleh ACL ini"
 
-#: src/features/security/security.models.ts:146
+#: src/features/security/security.models.ts:144
 msgid "global: applies to every user"
 msgstr "global: berlaku untuk semua pengguna"
 
-#: src/features/security/security.models.ts:146
+#: src/features/security/security.models.ts:144
 msgid "for the group %s"
 msgstr "untuk grup %s"
 
-#: src/features/security/security.models.ts:147
+#: src/features/security/security.models.ts:145
 msgid "Limits the records for %s"
 msgstr "Membatasi record untuk %s"
 
-#: src/features/security/security.models.ts:147
+#: src/features/security/security.models.ts:145
 msgid "Doesn't apply to %s"
 msgstr "Tidak berlaku untuk %s"
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "Access rights (ACL): who grants what"
 msgstr "Hak akses (ACL): siapa memberikan apa"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Granted by"
 msgstr "Diberikan oleh"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "Tidak ada ACL dari grup pengguna ini yang memberikan apa pun pada model ini."
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "Operasi diizinkan jika setidaknya satu dari ACL ini mengizinkannya."
 
-#: src/features/security/security.models.ts:157
+#: src/features/security/security.models.ts:155
 msgid "Record rules: which records"
 msgstr "Aturan record: record yang mana"
 
-#: src/features/security/security.models.ts:158
+#: src/features/security/security.models.ts:156
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "Record harus cocok dengan semua aturan global dan setidaknya satu aturan grup. Klik aturan untuk melihat domainnya."
 
@@ -3528,8 +3598,8 @@ msgstr "Tidak ada ACL: hanya superuser"
 #: src/features/security/security.record.ts:95
 #: src/features/security/security.record.ts:121
 #: src/features/security/security.record.ts:137
-msgid "→ for the user"
-msgstr "→ untuk pengguna"
+msgid "Result for the user"
+msgstr "Hasil untuk pengguna"
 
 #: src/features/security/security.record.ts:104
 msgid "The record matches this rule"
@@ -4010,8 +4080,16 @@ msgid "Find a language to activate…"
 msgstr "Cari bahasa untuk diaktifkan…"
 
 #: src/features/translations/translations.langs.ts:63
+msgid "%s language found"
+msgstr "%s bahasa ditemukan"
+
+#: src/features/translations/translations.langs.ts:63
 msgid "%s languages found"
 msgstr "%s bahasa ditemukan"
+
+#: src/features/translations/translations.langs.ts:63
+msgid "%s active language"
+msgstr "%s bahasa aktif"
 
 #: src/features/translations/translations.langs.ts:63
 msgid "%s active languages"
@@ -4077,6 +4155,10 @@ msgstr "Impor .po ke database"
 #: src/features/translations/translations.modules.ts:76
 msgid "No module yet."
 msgstr "Belum ada modul."
+
+#: src/features/translations/translations.modules.ts:118
+msgid "%s term"
+msgstr "%s istilah"
 
 #: src/features/translations/translations.modules.ts:118
 msgid "%s terms"
@@ -4156,6 +4238,10 @@ msgid "Modules (.po)"
 msgstr "Modul (.po)"
 
 #: src/features/translations/translations.tpl.html:13
+msgid "Text on the page"
+msgstr "Teks di halaman"
+
+#: src/features/translations/translations.tpl.html:13
 #: src/features/translations/translations.tpl.html:13
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "Teks yang tampil di halaman, mis. Konfirmasi Order"
@@ -4211,6 +4297,10 @@ msgid "Everything is translated."
 msgstr "Semua sudah diterjemahkan."
 
 #: src/features/translations/translations.ui.ts:86
+msgid "%s text"
+msgstr "%s teks"
+
+#: src/features/translations/translations.ui.ts:86
 msgid "%s texts"
 msgstr "%s teks"
 
@@ -4247,6 +4337,12 @@ msgid "The views of this screen have no translatable text."
 msgstr "Tampilan di layar ini tidak memiliki teks yang dapat diterjemahkan."
 
 #: src/features/translations/translations.view.ts:33
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s tampilan"
+
+#: src/features/translations/translations.view.ts:33
+#: src/features/view/view.composition.ts:55
 msgid "%s views"
 msgstr "%s tampilan"
 
@@ -4303,10 +4399,6 @@ msgstr "Cara tampilan dibangun"
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "Pohon pewarisan butuh hak Pengaturan (base.group_system)."
 
-#: src/features/view/view.composition.ts:55
-msgid "%s views · %s modules"
-msgstr "%s tampilan · %s modul"
-
 #: src/features/view/view.composition.ts:68
 msgid "primary"
 msgstr "primer"
@@ -4342,8 +4434,16 @@ msgid "Own arch (view #%s)"
 msgstr "Arch sendiri (tampilan #%s)"
 
 #: src/features/view/view.composition.ts:151
+msgid "base view · %s field"
+msgstr "tampilan dasar · %s field"
+
+#: src/features/view/view.composition.ts:151
 msgid "base view · %s fields"
 msgstr "tampilan dasar · %s field"
+
+#: src/features/view/view.composition.ts:153
+msgid "+%s field"
+msgstr "+%s field"
 
 #: src/features/view/view.composition.ts:153
 msgid "+%s fields"
@@ -4354,12 +4454,20 @@ msgid "%s moved"
 msgstr "%s dipindahkan"
 
 #: src/features/view/view.composition.ts:155
+msgid "%s attribute changed"
+msgstr "%s atribut diubah"
+
+#: src/features/view/view.composition.ts:155
 msgid "%s attributes changed"
 msgstr "%s atribut diubah"
 
 #: src/features/view/view.composition.ts:156
 msgid "%s removed"
 msgstr "%s dihapus"
+
+#: src/features/view/view.composition.ts:157
+msgid "+%s element"
+msgstr "+%s elemen"
 
 #: src/features/view/view.composition.ts:157
 msgid "+%s elements"
@@ -4617,6 +4725,18 @@ msgstr "Tidak dapat membaca versi Odoo (%s)."
 msgid "not %s"
 msgstr "bukan %s"
 
+#: src/ui/cards.ts:98
+msgid "%s field"
+msgstr "%s field"
+
+#: src/ui/cards.ts:98
+msgid "%s fields"
+msgstr "%s field"
+
+#: src/ui/cards.ts:98
+msgid "%s/%s fields"
+msgstr "%s/%s field"
+
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
 msgstr "Traceback"
@@ -4633,7 +4753,7 @@ msgstr "Memuat…"
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/ui/components.ts:137
+#: src/ui/components.ts:139
 msgid "Open /odoo/%s"
 msgstr "Buka /odoo/%s"
 

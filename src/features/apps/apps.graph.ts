@@ -6,7 +6,7 @@
 //   Used by         the modules depending on it, one level or more
 // The hubs (base, web, mail…: most modules stand on them) are left out unless asked. A click on a module highlights the
 // chain linking it to the one opened and says why it is there; a double click opens it. Ctrl + wheel or − / + zoom.
-import { N_, _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { segmented } from '../../ui/parts.ts';
 import { clip, depLayout, edgeKey, edgePath, NODE_H, NODE_W, pathBetween, type GraphMode, type Layout, type NodeKind } from './apps.graph.logic.ts';
 import { isInstalled, type AppModule, type ModuleGraph } from './apps.logic.ts';
@@ -123,7 +123,7 @@ export function dependencyDiagram(m: AppModule, e: ModuleEnv): Node {
       shapes.set(n.name, g.node);
       return g.node;
     }));
-    count.textContent = _t('%s modules', layout.nodes.length);
+    count.textContent = plural(layout.nodes.length, N_('%s module'), N_('%s modules'));
     size();
     describe(null);
     if (r.root.isConnected) requestAnimationFrame(showCenter);

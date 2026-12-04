@@ -1,5 +1,5 @@
 // A tab's cards and filtered lists. Markup in components.tpl.html, styles in panel.css (.card, .card-body, .toolbar).
-import { _t } from '../i18n/i18n.ts';
+import { N_, _t, plural } from '../i18n/i18n.ts';
 import { errBox, loading, tpl } from './components.ts';
 
 /** What a card shows: built when it opens (may be async); a failure shows its error in that card only. */
@@ -80,10 +80,11 @@ export function card(parent: HTMLElement, fn: CardBuilder): HTMLElement {
 /** A search box hiding the `items` (with a data-q text) not matching it, and those `keep` rejects; `onCount(visible)`
  * after each change. `refresh()` re-applies it (when `keep` changed). */
 export function filterBox(items: readonly HTMLElement[], placeholder: string, onCount?: (visible: number) => void,
-  keep: (item: HTMLElement) => boolean = () => true): { input: HTMLInputElement; refresh: () => void } {
+  keep: (item: HTMLElement) => boolean = () => true, hint?: string): { input: HTMLInputElement; refresh: () => void } {
   const { input } = tpl('filter', { input: HTMLInputElement }).refs;
   input.placeholder = placeholder;
   input.setAttribute('aria-label', placeholder);
+  if (hint) input.title = hint; // what the placeholder is too short to say
   const refresh = () => {
     const q = input.value.toLowerCase();
     for (const li of items) li.hidden = !(li.dataset.q || '').includes(q) || !keep(li);
@@ -93,5 +94,5 @@ export function filterBox(items: readonly HTMLElement[], placeholder: string, on
   return { input, refresh };
 }
 
-export const countText = (visible: number, total: number, all: string, some: string) =>
-  visible === total ? _t(all, total) : _t(some, visible, total);
+export const countText = (visible: number, total: number) =>
+  visible === total ? plural(total, N_('%s field'), N_('%s fields')) : _t('%s/%s fields', visible, total);

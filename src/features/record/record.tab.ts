@@ -3,7 +3,7 @@
 // the whole record as JSON. Same on 18.0, 19.0 and 20.0 (get_metadata, fields_get, ir.model.fields: checked in the
 // sources) but how a binary is read without its content (adapter: orm.binaryRead). Markup: record.tpl.html; pure part:
 // record.logic.ts.
-import { _t, N_, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { cached } from '../../extension/page-cache.ts';
 import type { IrModelField } from '../../odoo/models.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
@@ -109,8 +109,8 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   // search box + quick filters (AND), one count
   const bar = tpl('fields-toolbar', { bar: HTMLDivElement, chips: HTMLSpanElement, copyJson: HTMLButtonElement, count: HTMLSpanElement }).refs;
   const on = new Set<QuickFilter>();
-  const setCount = (n: number) => { bar.count.textContent = countText(n, items.length, N_('%s fields'), N_('%s/%s fields')); };
-  const search = filterBox(items, _t('Filter name / label / value / type / module'), setCount, (li) => matchesAll(fields[li.dataset.name!]!, on));
+  const setCount = (n: number) => { bar.count.textContent = countText(n, items.length); };
+  const search = filterBox(items, _t('Filter fields'), setCount, (li) => matchesAll(fields[li.dataset.name!]!, on), _t('Filter name / label / value / type / module'));
   for (const chip of bar.chips.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
     const key = chip.dataset.filter as QuickFilter;
     if (!(key in QUICK_FILTERS)) continue;

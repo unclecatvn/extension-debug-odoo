@@ -1,7 +1,7 @@
 // Translations tab, view "View": the terms of the views building the screen (the view shown, what it inherits from,
 // its active extensions) × the active languages, one section per view. ✗: not translated. A row opens its editor
 // (update_field_translations on ir.ui.view.arch_db). Reading and writing views needs Settings (base.group_system).
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { isAccessError } from '../../odoo/rpc.ts';
 import { fill } from '../../ui/cards.ts';
 import { matrix, type MxSection } from '../../ui/matrix.ts';
@@ -30,7 +30,7 @@ export function viewView(body: HTMLElement, c: TranslationsCtx) {
     }));
     if (!sections.length) return note(_t('The views of this screen have no translatable text.'));
     const total = sections.reduce((n, s) => n + s.rows.length, 0);
-    const table = matrix(_t('%s views', views.length), langs, sections, -1, true);
+    const table = matrix(plural(views.length, N_('%s view'), N_('%s views')), langs, sections, -1, true);
     const legend = note(_t('✗ not translated: the screen shows the English text. Click a row to edit.'));
     legend.classList.add('legend');
     return frag(tableFilter(table, total), table, legend);

@@ -3,7 +3,7 @@
 // views, in the order Odoo applies them (each step links to its line in part ②); the groups it is limited to. Below,
 // the fields of the view, to pick one (or type it, or pick it on the page).
 import { exec } from '../../extension/run-in-tab.ts';
-import { _t, N_ } from '../../i18n/i18n.ts';
+import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
@@ -199,7 +199,7 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
   });
   const head = tpl('field-list-head', { bar: HTMLDivElement, chips: HTMLSpanElement, count: HTMLSpanElement }).refs;
   const on = new Set<FieldFilter>();
-  const setCount = (v: number) => { head.count.textContent = countText(v, items.length, N_('%s fields'), N_('%s/%s fields')); };
+  const setCount = (v: number) => { head.count.textContent = countText(v, items.length); };
   const search = filterBox(items, _t('Filter name / label / widget'), setCount, (li) => {
     const n = byName.get(li.dataset.name!);
     return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));

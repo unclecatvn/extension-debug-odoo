@@ -1,6 +1,6 @@
 // Translations tab: the pieces its views share. Markup: translations.tpl.html. Tables: ui/matrix.ts (wide: values in
 // the columns); a missing translation is a ✗ that says so on hover.
-import { translateDom, _t } from '../../i18n/i18n.ts';
+import { N_, translateDom, plural, _t } from '../../i18n/i18n.ts';
 import { errBox } from '../../ui/components.ts';
 import { filterBox } from '../../ui/cards.ts';
 import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
@@ -83,7 +83,7 @@ export function tableFilter(table: HTMLTableElement, total: number): HTMLElement
   let onlyMissing = false;
   const apply = () => {
     const n = filterMatrix(table, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing'));
-    count.textContent = onlyMissing && !n ? _t('Everything is translated.') : n === total ? _t('%s texts', total) : _t('%s of %s texts', n, total);
+    count.textContent = onlyMissing && !n ? _t('Everything is translated.') : n === total ? plural(total, N_('%s text'), N_('%s texts')) : _t('%s of %s texts', n, total);
   };
   const missing = button(_t('Only missing translations'), () => { onlyMissing = !onlyMissing; missing.setAttribute('aria-pressed', String(onlyMissing)); apply(); }, 'chip');
   missing.setAttribute('aria-pressed', 'false');

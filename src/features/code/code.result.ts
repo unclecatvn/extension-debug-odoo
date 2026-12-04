@@ -4,7 +4,7 @@
 // booleans as ✓ ✗, html as its text; rows without a model typed by their values; a number, a text, a date shown big
 // with their kind; a dict as key → typed value; anything else as a JSON tree. Tables copy as CSV, Markdown, JSON or
 // download as CSV. Then the prints, the error (its line, the server traceback) and the calls made (JS).
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { fieldsOf } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
@@ -46,7 +46,7 @@ function cell(v: unknown, f: Fmt, type: ColumnType, field?: FieldInfo): Node {
   }
   if (Array.isArray(v) && v.every((x) => Number.isInteger(x))) { // x2many ids
     if (!v.length) return empty();
-    return text(_t('%s records', v.length), 'chip-text', `${field?.relation ?? ''} ${v.slice(0, 50).join(', ')}${v.length > 50 ? '…' : ''}`.trim());
+    return text(plural(v.length, N_('%s record'), N_('%s records')), 'chip-text', `${field?.relation ?? ''} ${v.slice(0, 50).join(', ')}${v.length > 50 ? '…' : ''}`.trim());
   }
   if (isRecordset(v)) return recordsetChip(v, f);
   if (typeof v === 'object' && v && '$date' in v) return text(dateText(f, String((v as { $date: string }).$date), false), '', String((v as { $date: string }).$date));
@@ -78,7 +78,7 @@ function recordsetChip(v: RecordsetValue, f: Fmt): Node {
   const n = v.count ?? v.ids.length;
   if (v.ids.some((id) => id <= 0)) return text(`${v.$recordset}(${v.ids.join(', ')})`, 'mono', _t('Not created: in a dry run, create() returns a fake id'));
   if (n === 1) return link(v.names?.[0] ?? `${v.$recordset}(${v.ids[0]})`, recordUrl(f, v.$recordset, v.ids[0]!), `${v.$recordset} #${v.ids[0]}`);
-  return text(`${v.$recordset}(${v.ids.slice(0, 8).join(', ')}${n > 8 ? ', …' : ''})`, 'mono', _t('%s records', n));
+  return text(`${v.$recordset}(${v.ids.slice(0, 8).join(', ')}${n > 8 ? ', …' : ''})`, 'mono', plural(n, N_('%s record'), N_('%s records')));
 }
 
 const TYPE_LABEL: Record<ColumnType, string> = {
@@ -156,21 +156,21 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
     if (!snapshot && !names && rs.ids.length) names = (await call<{ id: number; display_name: string }[]>(rs.$recordset, 'read', [rs.ids.slice(0, MAX_ROWS), ['display_name']]).catch(() => []))
       .map((x) => x.display_name);
     const rows = rs.ids.slice(0, MAX_ROWS).map((id, i) => ({ id, display_name: names?.[i] ?? '' }));
-    head(pill(_t('recordset')), text(rs.$recordset, 'mono'), text(_t('%s records', n), 'muted'));
+    head(pill(_t('recordset')), text(rs.$recordset, 'mono'), text(plural(n, N_('%s record'), N_('%s records')), 'muted'));
     const fields = snapshot ? null : await modelFields(rs.$recordset);
     if (rows.length) { r.body.append(table(rows, f, fields)); head(exportBar(rows, v)); }
     if (n > rows.length) r.body.append(text(_t('… and %s more', n - rows.length), 'muted'));
   } else if (kind === 'rows' || kind === 'table') {
     const model = kind === 'rows' ? (v as { $rows: string }).$rows : null;
     const rows = kind === 'rows' ? (v as { rows: Record<string, unknown>[] }).rows : (v as Record<string, unknown>[]);
-    head(pill(model ? _t('rows of %s', model) : _t('table')), text(rows.length > MAX_ROWS ? _t('%s rows (first %s shown)', rows.length, MAX_ROWS) : _t('%s rows', rows.length), 'muted'));
+    head(pill(model ? _t('rows of %s', model) : _t('table')), text(rows.length > MAX_ROWS ? _t('%s rows (first %s shown)', rows.length, MAX_ROWS) : plural(rows.length, N_('%s row'), N_('%s rows')), 'muted'));
     r.body.append(table(rows, f, model && !snapshot ? await modelFields(model) : null));
     head(exportBar(rows, v));
   } else if (kind === 'number' || kind === 'string' || kind === 'boolean' || kind === 'null' || kind === 'date' || kind === 'datetime') {
     r.body.append(big(v, kind, f));
   } else if (kind === 'list') {
     const list = v as unknown[];
-    head(pill(_t('list')), text(_t('%s items', list.length), 'muted'));
+    head(pill(_t('list')), text(plural(list.length, N_('%s item'), N_('%s items')), 'muted'));
     const scalars = list.every((x) => x === null || ['string', 'number', 'boolean'].includes(typeof x));
     if (scalars && list.length) {
       const rows = list.map((x) => ({ value: x }));
@@ -179,7 +179,7 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
     } else r.body.append(jsonView(v, 2));
   } else if (kind === 'dict') {
     const obj = v as Record<string, unknown>;
-    head(pill(_t('dict')), text(_t('%s keys', Object.keys(obj).length), 'muted'));
+    head(pill(_t('dict')), text(plural(Object.keys(obj).length, N_('%s key'), N_('%s keys')), 'muted'));
     const { list, fact } = facts('value-facts');
     for (const [k, x] of Object.entries(obj)) {
       const xk = kindOf(x);
@@ -233,9 +233,9 @@ export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promis
   head.append(r.ok ? pill(_t('ok'), 'ok') : pill(_t('error'), 'err'), pill(o.lang === 'python' ? 'Python' : 'JavaScript'),
     r.mode === 'read' ? pill(_t('read-only')) : r.mode === 'dry' ? pill(_t('dry run'), 'info') : pill(_t('writes committed'), 'med'),
     text(_t('%s ms', r.ms), 'ms'));
-  if (o.lang === 'js') head.append(text(_t('%s calls', stats.total), 'ms'));
+  if (o.lang === 'js') head.append(text(plural(stats.total, N_('%s call'), N_('%s calls')), 'ms'));
   if (stats.held) head.append(pill(_t('%s writes not sent', stats.held), 'info'));
-  else if (stats.writes) head.append(pill(_t('%s write calls', stats.writes), 'med'));
+  else if (stats.writes) head.append(pill(plural(stats.writes, N_('%s write call'), N_('%s write calls')), 'med'));
   if (o.refreshed) head.append('ok' in o.refreshed ? pill(_t('page refreshed'), 'info') : tip(pill(_t('page not refreshed')), _t(o.refreshed.error)));
   const parts: Node[] = [head];
   if (r.mode === 'dry' && (o.lang === 'python' || stats.held)) {

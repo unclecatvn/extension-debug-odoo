@@ -9,7 +9,7 @@
 // Below the list: copying the compared user's groups (previewed) and the user's risks. Writing groups needs Access
 // Rights (base.group_erp_manager): asked to confirm, a refusal shows here.
 import type { Json } from '../../contracts/json.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
 import { fill, filterBox, rememberedOpen } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
@@ -44,7 +44,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     // applications folded (but the one holding the group opened): their title says how many groups, how many the user has
     const table = matrix(_t('Group'), [...people.map((u) => u.user.name), 'ACL', _t('Rules'), _t('Users')], byApp(graph.all).map(({ app, groups }) => ({
       title: app || _t('Other'),
-      note: [_t('%s groups', groups.length), ...people.map((u) => {
+      note: [plural(groups.length, N_('%s group'), N_('%s groups')), ...people.map((u) => {
         const n = groups.filter((g) => u.groupIds.has(g.id)).length;
         return n ? _t('%s has %s', u.user.name, n) : '';
       })].filter(Boolean).join(' · '),
@@ -69,7 +69,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     const apply = () => {
       const q = f.input.value.trim();
       const n = filterMatrix(table, q, (r) => c.s.allGroups || !!q || r.dataset.tags === 'held');
-      count.textContent = _t('%s groups', n);
+      count.textContent = plural(n, N_('%s group'), N_('%s groups'));
     };
     f.input.addEventListener('input', apply);
     const scope = () => segmented([['mine', other ? _t('Their groups') : _t('Groups of %s', sim.user.name)], ['all', _t('All groups')]],
@@ -121,7 +121,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
         title(_t('Brought by (groups implying it)')), box(...links(broughtBy))));
 
       // its ACLs
-      parts.push(fold('acl', _t('Access rights (ACL)'), d.acls ? _t('%s models', d.acls.length) : '', async () => {
+      parts.push(fold('acl', _t('Access rights (ACL)'), d.acls ? plural(d.acls.length, N_('%s model'), N_('%s models')) : '', async () => {
         if (!d.acls) return note(_t('Reading the ACLs needs Access Rights (base.group_erp_manager).'));
         if (!d.acls.length) return note(_t('This group grants no ACL of its own.'));
         const tech = new Map(((await readModels([...new Set(d.acls.flatMap((a) => (a.model_id ? [a.model_id[0]] : [])))])) ?? []).map((m) => [m.id, m.model]));
@@ -132,7 +132,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       }));
 
       // its record rules, their domains evaluated for the user
-      parts.push(fold('rules', _t('Record rules'), d.rules ? _t('%s rules', d.rules.length) : '', async () => {
+      parts.push(fold('rules', _t('Record rules'), d.rules ? plural(d.rules.length, N_('%s rule'), N_('%s rules')) : '', async () => {
         if (!d.rules) return note(_t('Reading the rules needs Access Rights (base.group_erp_manager).'));
         if (!d.rules.length) return note(_t('This group carries no record rule.'));
         const evaluated = await evaluateFor(sim, d.rules, c.a);
@@ -146,7 +146,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       }));
 
       // its users
-      parts.push(fold('users', _t('Users'), _t('%s users', d.users.length), () => (d.users.length ? box(
+      parts.push(fold('users', _t('Users'), plural(d.users.length, N_('%s user'), N_('%s users')), () => (d.users.length ? box(
         box(...d.users.slice(0, SHOWN_USERS).map((u) => button(u.name, () => { c.s.uid = u.id; c.s.tried.clear(); c.s.baseline = null; c.s.companies = null; c.rerender(); }, 'chip',
           _t('%s · look at this user', u.login)))),
         d.users.length > SHOWN_USERS && note(_t('… and %s more', d.users.length - SHOWN_USERS))) : note(_t('No user.')))));

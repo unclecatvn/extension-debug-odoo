@@ -5,7 +5,7 @@
 // shows beside (✓|·), "only differences" keeps the rows where they differ. A model opens what decides it: a sentence,
 // the ACLs granting each operation (group by group), the record rules limiting the records (for whom, which operations,
 // their domain). Needs Access Rights (base.group_erp_manager).
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
 import { note, toolbar } from '../../ui/parts.ts';
@@ -60,8 +60,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
               plus: !!a?.modes.has(x) && !was?.modes.has(x),
             };
           }),
-          rs.length ? tip(box(String(rs.length)), rs.length === 1 ? _t('1 record rule decides which records %s sees', sim.user.name)
-            : _t('%s record rules decide which records %s sees', rs.length, sim.user.name)) : '',
+          rs.length ? tip(box(String(rs.length)), plural(rs.length, N_('%s record rule decides which records %s sees'), N_('%s record rules decide which records %s sees'), rs.length, sim.user.name)) : '',
         ],
         detail: () => detail({ name, tech }, a, b, rs, sim, other, graph),
       };
@@ -112,7 +111,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
 
 /** "76 models · 60 every operation · 10 read only · 6 some operations · 4 limited by rules". */
 function summaryText(n: number, s: ReturnType<typeof accessSummary>): string {
-  return [n === 1 ? _t('1 model') : _t('%s models', n), s.full && _t('%s every operation', s.full), s.read && _t('%s read only', s.read),
+  return [plural(n, N_('%s model'), N_('%s models')), s.full && _t('%s every operation', s.full), s.read && _t('%s read only', s.read),
     s.partial && _t('%s some operations', s.partial), s.ruled && _t('%s limited by rules', s.ruled)].filter(Boolean).join(' · ');
 }
 
@@ -126,8 +125,7 @@ function detail(model: { name: string; tech: string }, a: ModelRights | undefine
   const sentence = [
     can.length ? _t('%s can %s %s.', sim.user.name, listModes(can), model.name) : _t('%s has no access to %s.', sim.user.name, model.name),
     can.length && cannot.length ? _t('Not %s.', listModes(cannot)) : '',
-    can.length ? (rules.length === 1 ? _t('1 record rule limits the records.')
-      : rules.length ? _t('%s record rules limit the records.', rules.length) : _t('No record rule: every record.')) : '',
+    can.length ? (rules.length ? plural(rules.length, N_('%s record rule limits the records.'), N_('%s record rules limit the records.')) : _t('No record rule: every record.')) : '',
     other ? _t('%s: %s.', other.user.name, MODES.filter((m) => b?.modes.has(m)).map((m) => modeLabel(m).toLowerCase()).join(', ') || _t('no access')) : '',
   ].filter(Boolean).join(' ');
 
