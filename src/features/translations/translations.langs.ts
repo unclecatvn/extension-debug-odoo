@@ -9,7 +9,7 @@ import { pageReload } from '../../injected/navigation.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
 import { errBox } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, note, toolbar } from '../../ui/parts.ts';
 import { installLang, myLang, setMyLang, usersPerLang, type Lang } from './translations.data.ts';
 import type { TranslationsCtx } from './translations.state.ts';
 import { box, button, row, tpl } from './translations.ui.ts';
@@ -54,7 +54,7 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
       ],
     }));
     const table = matrix(_t('Language'), [_t('Active'), _t('Yours'), _t('Users'), ''], [{ rows }]);
-    const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+    const bar = toolbar();
     const { text: shown } = tpl('count', { text: HTMLSpanElement }).refs;
     const f = filterBox([], _t('Find a language to activate…'));
     const apply = () => {

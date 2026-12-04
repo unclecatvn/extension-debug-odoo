@@ -11,7 +11,9 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | This page; `npm run check:ui`, part of `npm run check` | ✅ |
 | Foundations: the scales, contrast in the 11 themes, one focus ring, targets of 24px, arrow keys in the tabs and the segmented controls, reduced motion | ✅ |
 | Components: button / toggle chip / tag apart, one primary per view, the sub-nav, the alert, the dialog | ✅ |
-| Components still to merge: one list and detail (`.groups-md`), one facts list, one card (`part()`), one code box; `aria-expanded` on a row that unfolds; `data-tip` for `title`; the `button()` and `box()` helpers each tab redeclares | ⏳ |
+| Icons: one set as masks, one stroke, three sizes; no pictograph from a font; the marks of a text drawn from the set | ✅ |
+| The plain pieces (`button()`, `box()`, `row()`, `toolbar()`, `text()`, `link()`, `title()`, `plainList()`): one of each, in `ui/parts.ts` | ✅ |
+| Components still to merge: one list and detail (`.groups-md`), one facts list, one card (`part()`), one code box; `aria-expanded` on a row that unfolds; `data-tip` for `title` | ⏳ |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
 | Shell and skeleton still to do: the sub-nav and the toolbar sticky together, the verdict strip, tables at full width | ⏳ |
 | The nine tabs on the skeleton | ⏳ |
@@ -77,6 +79,17 @@ One scale, in px: **2 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 48** (and 1, the
 
 Sources: Atlassian spacing · Carbon spacing · Laws of UX (proximity).
 
+### Icons ✓
+
+- One set: Lucide (ISC), each icon drawn once in `src/ui/panel.css` (the `[data-icon=…]` lines). No emoji, no pictograph taken from a font: a character is drawn differently by every system, the set is not.
+- An icon is a mask: it takes the colour of the text it sits in, in every theme.
+- One stroke, 1.5px at every size (`non-scaling-stroke`): a small icon is not a thin one. Three sizes: 16px in a control (a tab, an icon button, a button with its label), 14px in a line of text and in a small button, 12px in a toggle chip, a tag and a generated mark (pressed, copied, opens a new tab, unfolds).
+- `data-icon="name"` puts an icon before an element's text; `icon()` puts one alone in the content; `marks()` draws the marks a text holds. A link that opens a new browser tab gets its arrow from the stylesheet, not from its label.
+- An icon stands alone only where its meaning needs no word (close, reload, copy, expand, open in a new tab), with a tooltip and an `aria-label`. Everywhere else it comes with its word.
+- ✓ Every icon named in `src/` exists in the set.
+
+Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vector-effect.
+
 ### Shape, motion, layers
 
 - Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (a card, the frame), 999px (a pill).
@@ -98,7 +111,7 @@ Sources: WCAG 1.4.10.
 ### Shell
 
 - **Narrow:** two rows above the content, the header line and the tab strip. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
-- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, raised background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
+- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, tinted background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
 - **Wide:** the tabs are a sidebar, icon and name; the header is one line; the content sits beside.
 - **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
 - Two levels of navigation in the whole panel: the tabs, then a tab's sub-nav. Anything deeper is a disclosure or a list and its detail.
@@ -147,7 +160,7 @@ One of each. The last column is what merges into it.
 | Component | Built with | For | Becomes this |
 |---|---|---|---|
 | Button | `.btn`, neutral; `.primary` the one main action of a view; `.danger` what destroys (with `.primary`: filled red); a `.chip` without `aria-pressed` is its small size, for a row or a filter bar | an action | every text button |
-| Icon button | `.icon-btn` + `data-tip` + `aria-label` | an action whose icon is known | `.copy-btn`, `.aside-btn` |
+| Icon button | `.icon-btn` + `data-icon` + `data-tip` + `aria-label`; in a row, a `.chip` with `data-icon` and no text | an action whose icon is known | `.copy-btn`, `.aside-btn` |
 | Toggle chip | `.chip[aria-pressed]`, a pill; pressed = tint and a ✓ | a filter, on or off; never an action | |
 | Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
 | Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | the popup's own copy |
@@ -201,7 +214,7 @@ Sources: WCAG 1.4.3, 1.4.11, 2.5.8, 2.4.11, 2.4.13 · ARIA APG tabs, dialog, dis
 ## Words, marks, languages
 
 - A button is in Title Case, as it is today; everything else in sentence case. Nothing in capitals.
-- Icons come from one set (Lucide, as masks). The text marks are ✓ yes, ✗ no, — does not apply, ↗ opens a new browser tab, ▸ unfolds. A mark has one meaning in the whole panel, and a matrix has its legend beside it.
+- A mark has one meaning in the whole panel: ✓ yes or allowed, ✗ no or refused, ● has it, ◐ has it through another, ○ has not, ⚠ needs a look, ★ the current one, ⟳ read again; "·" does not apply, "?" unknown. A matrix has its legend beside it. A mark stays a character in the page (copied, read aloud, written in a translated legend) and is drawn as the set's icon ([Icons](#icons-)), so the legend and the table show the same drawing.
 - Ten languages. A label can be two to three times its English length: no fixed width on a labelled control, text wraps.
 - Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right; what points (▸, →, a selection stripe) flips.
 
@@ -212,7 +225,8 @@ Sources: W3C text size in translation · MDN logical properties · W3C declaring
 `npm run check:ui` (`scripts/check-ui.ts`) reads `src/ui/panel.css`:
 
 - the contrast of every pair in the Colour table, in the light and dark themes and in each editor theme;
-- every `padding`, `margin`, `gap`, `border-radius`, `font-size`, `font-weight` and `line-height` against its scale, and any colour written outside `:root`.
+- every `padding`, `margin`, `gap`, `border-radius`, `font-size`, `font-weight` and `line-height` against its scale, and any colour written outside `:root`;
+- every icon named in `src/` (`data-icon`, `dataset.icon`, `icon()`, a mark's icon) against the set.
 
 It fails on a finding; `node scripts/check-ui.ts --list` prints every line and every note without failing. Not read by it: `launcher.css` (four colours, copied from the palette: it lives in the Odoo page, where the panel's variables do not reach).
 
@@ -222,6 +236,7 @@ Read on 2026-12-04. Where two disagree, this page says which it follows: row sep
 
 - Principles: [NN/g, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) · [Laws of UX](https://lawsofux.com/) · [M. Ström-Awn, UI Density](https://mattstromawn.com/writing/ui-density/)
 - Accessibility: WCAG 2.2 [1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) · [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) · [2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) · [2.4.13](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) · [2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · ARIA Authoring Practices: [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) · [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) · [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
+- Icons: [Lucide, licence](https://lucide.dev/license) · [Lucide, icon design guide](https://lucide.dev/guide/design/icon-design-guide) · [NN/g, icon usability](https://www.nngroup.com/articles/icon-usability/) · [MDN, vector-effect](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect)
 - Foundations: [Atlassian, spacing](https://atlassian.design/foundations/spacing) · [Carbon, spacing](https://carbondesignsystem.com/elements/spacing/overview/) · [Carbon, motion](https://carbondesignsystem.com/elements/motion/overview/) · [Radix Colors, the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) · [Primer, colour primitives](https://primer.style/product/primitives/color/) · [Material 2, dark theme](https://m2.material.io/design/color/dark-theme.html) · [MDN, font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) · [MDN, prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
 - Navigation and layout: [NN/g, tabs](https://www.nngroup.com/articles/tabs-used-right/) · [NN/g, progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) · [Primer, navigation](https://primer.style/product/ui-patterns/navigation/) · [Primer, UnderlineNav](https://primer.style/product/components/underline-nav/guidelines/) · [Primer, segmented control](https://primer.style/product/components/segmented-control/guidelines/) · VS Code UX guidelines: [views](https://code.visualstudio.com/api/ux-guidelines/views) · [sidebars](https://code.visualstudio.com/api/ux-guidelines/sidebars)
 - Tables and filters: [NN/g, data tables](https://www.nngroup.com/articles/data-tables/) · [Primer, data table](https://primer.style/product/components/data-table/guidelines/) · [Carbon, data table](https://carbondesignsystem.com/components/data-table/usage/) · Pencil & Paper: [data tables](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) · [filtering](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering)

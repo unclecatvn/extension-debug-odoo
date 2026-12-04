@@ -6,53 +6,11 @@ import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { stateKind, type Filters, type ModuleState } from './apps.logic.ts';
 import html from './apps.tpl.html';
+import { box, button, link, plainList, row, text, title } from '../../ui/parts.ts';
 
 export const tpl = templates(html, translateDom);
 
-export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
-  const { button: b } = tpl(kind === 'btn' ? 'button' : 'chip', { button: HTMLButtonElement }).refs;
-  b.textContent = text;
-  if (title) tip(b, title);
-  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
-  return b;
-}
-
-export function box(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { box: b } = tpl('box', { box: HTMLDivElement }).refs;
-  b.append(...nodes.filter((n): n is Node | string => !!n));
-  return b;
-}
-
-export function row(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { row: r } = tpl('row', { row: HTMLDivElement }).refs;
-  r.append(...nodes.filter((n): n is Node | string => !!n));
-  return r;
-}
-
-export const title = (text: string) => { const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs; t.textContent = text; return t; };
-
-export function text(value: string, cls = '', hint = ''): HTMLSpanElement {
-  const { text: t } = tpl('text', { text: HTMLSpanElement }).refs;
-  t.textContent = value;
-  if (cls) t.className = cls;
-  if (hint) tip(t, hint);
-  return t;
-}
-
-/** A link opening `href` (on the inspected Odoo) in a new tab. */
-export function link(label: string, href: string, hint = ''): HTMLAnchorElement {
-  const { link: a } = tpl('link', { link: HTMLAnchorElement }).refs;
-  a.href = href;
-  a.textContent = label;
-  if (hint) tip(a, hint);
-  return a;
-}
-
-export function plainList(items: readonly (string | Node)[]): HTMLUListElement {
-  const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
-  for (const x of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.append(x); list.append(item); }
-  return list;
-}
+export { box, button, link, plainList, row, text, title };
 
 /** A part of the module opened: folded unless the user left it open last time (remembered per part), built on the first
  * opening. `open`: its default. */
@@ -83,7 +41,7 @@ export function stepLog(log: HTMLUListElement) {
         fail: () => r.outcome.replaceWith(pill(_t('error'), 'err')),
       };
     },
-    error(e: unknown) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.append(errBox(e)); log.append(item); },
+    error(e: unknown) { log.append(...plainList([errBox(e)]).children); },
   };
 }
 export type StepLog = ReturnType<typeof stepLog>;

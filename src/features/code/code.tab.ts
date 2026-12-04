@@ -77,8 +77,9 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
       parts.push(text(screen.resId ? _t('record #%s', screen.resId) : _t('no record opened'), 'muted'));
       if (screen.ids.length) parts.push(text(_t('%s selected', screen.ids.length), 'muted', screen.ids.slice(0, 40).join(', ')));
     }
-    const again = button('⟳', () => { void readScreen().catch((error: unknown) => r.screen.append(errBox(error))); }, 'chip', _t('Read the selection again'));
-    again.classList.add('reload'); // an icon (panel.css)
+    const again = button('', () => { void readScreen().catch((error: unknown) => r.screen.append(errBox(error))); }, 'chip', _t('Read the selection again'));
+    again.classList.add('reload'); // an icon alone (panel.css)
+    again.dataset.icon = 'refresh';
     parts.push(again);
     r.screen.replaceChildren(...parts, who);
   };
@@ -87,8 +88,9 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
   void readScreen().catch(() => {}); // a failed initial selection read is reported if the user runs
 
   // ---------- the bar ----------
-  const run = button(`▶ ${_t('Run')}`, () => void go(), 'btn', _t('Run (⌘/Ctrl+Enter)'));
+  const run = button(_t('Run'), () => void go(), 'btn', _t('Run (⌘/Ctrl+Enter)'));
   run.classList.add('primary');
+  run.dataset.icon = 'play';
   const refreshBox = check(_t('Auto Refresh'), last.autoRefresh, keepAutoRefresh, _t('After a run that writes, reload the view\'s data (soft_reload), not the whole page'));
   const modeSlot = text('');
   const drawMode = () => {
@@ -103,7 +105,7 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
     refreshBox.hidden = !writes;
     // the button that runs says the mode it runs in, and turns red when it writes (docs/UI.md → Actions and safety)
     const mode = MODES[l].find(([v]) => v === last.mode[l])?.[1];
-    run.textContent = `▶ ${_t('Run')}${mode ? ` · ${_t(mode)}` : ''}`;
+    run.textContent = `${_t('Run')}${mode ? ` · ${_t(mode)}` : ''}`;
     run.classList.toggle('danger', writes);
   };
   const changeLanguage = (l: Lang) => {
@@ -124,6 +126,7 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
     const b = button('', () => { last.aside = last.aside === which ? null : which; drawAside(); }, 'chip', hint);
     b.classList.add('aside-btn');
     b.dataset.aside = which;
+    b.dataset.icon = { guide: 'help', snippets: 'bookmark', history: 'history' }[which];
     b.append(text(label));
     return b;
   };

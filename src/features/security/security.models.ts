@@ -8,7 +8,7 @@
 import { _t } from '../../i18n/i18n.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
-import { note } from '../../ui/parts.ts';
+import { note, toolbar } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { groupGraph, readAllRules, readDefiningModules, readModels, readModuleTitles, type GroupGraph, type Simulated } from './security.data.ts';
 import { accessLevel, accessSummary, firstModule, modelRights, type AclRow, type ModelRights } from './security.logic.ts';
@@ -82,7 +82,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     table.classList.add('by-model');
 
     // filter, fold / unfold every module, only differences / only what the tried groups add
-    const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+    const bar = toolbar();
     const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
     let only = '';
     const apply = () => {

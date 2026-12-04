@@ -50,13 +50,13 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
   h.meta.textContent = [`#${r.id}`, r.create_date ? r.create_date.slice(11, 19) : '', r.session, r.name].filter(Boolean).join(' · ');
 
   const isBase = e.s.baseline === r.id;
-  const flame = link(_t('Flame Graph ↗'), speedscopeUrl(e.origin, [r.id]),
+  const flame = link(_t('Flame Graph'), speedscopeUrl(e.origin, [r.id]),
     e.a.profiler.speedscopeNeedsEnabled && !e.allowed ? _t('Odoo 18 shows it only while profiling is allowed on the database') : _t('Odoo\'s speedscope view of this request'));
   h.actions.append(flame,
     button(isBase ? _t('Baseline ✓') : _t('Set as Baseline'), () => { e.s.baseline = isBase ? null : r.id; e.rerender(); }, 'chip',
       isBase ? _t('Stop comparing with this request') : _t('Compare the other requests with this one (before a fix)')));
   if (e.s.baseline != null && !isBase && e.a.profiler.speedscopeMany) {
-    h.actions.append(link(_t('Side by Side ↗'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
+    h.actions.append(link(_t('Side by Side'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
   }
   const del = button(_t('Delete'), async () => {
     if (!await confirmAction(_t('Delete this profile (#%s)?', r.id), _t('Delete'), { danger: true })) return;
@@ -141,7 +141,7 @@ function diagnosis(r: ProfileRow, sum: SqlSummary): HTMLElement {
       [_t('See the slowest queries below: a missing index, a large join, a search on a non-stored field…')]],
     python: ['info', _t('Most of the time is in Python (≈ %s of %s)', ms(python), ms(r.duration)),
       [_t('Not the SQL: see which code takes the time below, or the Flame Graph.')]],
-    fast: ['ok', _t('✓ Fast request (%s)', ms(r.duration)), [_t('Nothing to optimise here.')]],
+    fast: ['ok', _t('Fast request (%s)', ms(r.duration)), [_t('Nothing to optimise here.')]],
   }[kind] as [string, string, (Node | string | null)[]];
   const d = tpl('diag', { box: HTMLDivElement, title: HTMLElement, advice: HTMLDivElement }).refs;
   d.box.classList.add(tone);

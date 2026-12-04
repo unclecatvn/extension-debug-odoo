@@ -3,7 +3,7 @@
 import { N_, translateDom, _t } from '../../i18n/i18n.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
-import { errBox, pill, type PillKind } from '../../ui/components.ts';
+import { errBox, marks, pill, type PillKind } from '../../ui/components.ts';
 import { domainView, pyCode } from '../../ui/domain-view.ts';
 import { templates } from '../../ui/template.ts';
 import { symbol } from '../../ui/matrix.ts';
@@ -11,8 +11,11 @@ import { tip } from '../../ui/tooltip.ts';
 import { keyGroups, searchUsers } from './security.data.ts';
 import { shortError, type Finding, type Level } from './security.logic.ts';
 import html from './security.tpl.html';
+import { box, button, plainList, title } from '../../ui/parts.ts';
 
 export const tpl = templates(html, translateDom);
+
+export { box, button, plainList, title };
 
 const MODE_LABEL: Record<Mode, string> = { read: N_('Read'), write: N_('Write'), create: N_('Create'), unlink: N_('Delete') };
 export const modeLabel = (m: Mode) => _t(MODE_LABEL[m]);
@@ -33,28 +36,6 @@ export function findings(list: readonly Finding[]): HTMLElement {
   return ul;
 }
 
-export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
-  const { button: b } = tpl(kind === 'btn' ? 'button' : 'chip', { button: HTMLButtonElement }).refs;
-  b.textContent = text;
-  if (title) b.title = title;
-  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
-  return b;
-}
-
-export function box(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { box: b } = tpl('box', { box: HTMLDivElement }).refs;
-  b.append(...nodes.filter((n): n is Node | string => !!n));
-  return b;
-}
-
-export const title = (text: string) => { const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs; t.textContent = text; return t; };
-
-export function plainList(items: readonly string[]): HTMLUListElement {
-  const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
-  for (const text of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.textContent = text; list.append(item); }
-  return list;
-}
-
 /** Shows an error in `out` (a refused write: Access Rights needed). */
 export const errBoxTo = (out: HTMLElement, e: unknown) => out.replaceChildren(errBox(e));
 
@@ -69,7 +50,7 @@ const MARK_TIP = {
  * a more precise one). */
 export function mark(kind: 'has' | 'implied' | 'no' | 'tried', text = ''): HTMLSpanElement {
   const { mark: m } = tpl('mark', { mark: HTMLSpanElement }).refs;
-  m.textContent = { has: '●', implied: '◐', no: '○', tried: '+' }[kind];
+  m.append(...marks({ has: '●', implied: '◐', no: '○', tried: '+' }[kind]));
   m.classList.add(kind);
   return tip(m, text || _t(MARK_TIP[kind]));
 }

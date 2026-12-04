@@ -4,7 +4,7 @@
 import { _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { pill } from '../../ui/components.ts';
+import { marks, pill } from '../../ui/components.ts';
 import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
 import { afterWrite, stopTrying, type SecurityCtx } from './security.state.ts';
 import { box, button, errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
@@ -51,7 +51,9 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   if (c.other) {
     void c.other.then(async (o) => {
       const w = await who(o, c, out);
-      w.append(button('×', () => { s.compare = null; c.rerender(); }, 'chip', _t('Stop comparing')));
+      const stop = button('', () => { s.compare = null; c.rerender(); }, 'chip', _t('Stop comparing'));
+      stop.dataset.icon = 'close';
+      w.append(stop);
       cmp.append(w);
     }, () => {});
   } else {
@@ -132,8 +134,8 @@ function appliedLine(c: SecurityCtx, sim: Simulated) {
     const now = x.verdicts.length ? x.verdicts.map((v) => v.ok) : x.server ?? [];
     const sym = (v: boolean | null | undefined) => (v === true ? '✓' : v === false ? '✗' : '?');
     const changes = MODES.flatMap((m, i) => (before.verdicts[i] !== now[i] ? [`${modeLabel(m)} ${sym(before.verdicts[i])} → ${sym(now[i])}`] : []));
-    r.text.textContent = changes.length ? _t('Applied on %s: %s', `${before.model}${before.resId ? ` #${before.resId}` : ''}`, changes.join(' · '))
-      : _t('Applied: access to this record didn\'t change.');
+    r.text.replaceChildren(...marks(changes.length ? _t('Applied on %s: %s', `${before.model}${before.resId ? ` #${before.resId}` : ''}`, changes.join(' · '))
+      : _t('Applied: access to this record didn\'t change.')));
   });
   r.close.addEventListener('click', () => r.text.parentElement!.remove());
   return r.text.parentElement!;

@@ -61,7 +61,7 @@ export function dependencyDiagram(m: AppModule, e: ModuleEnv): Node {
     scale = f === 'fit' ? Math.min(1, (r.scroll.clientWidth - 2) / layout.width) : Math.min(2, Math.max(0.2, scale * f));
     size();
   };
-  /** The diagram over the whole tab (Esc or ⤢ again: back in its part). */
+  /** The diagram over the whole tab (Esc or its button again: back in its part). */
   const expand = (on: boolean) => {
     r.root.classList.toggle('full', on);
     full.setAttribute('aria-pressed', String(on));
@@ -69,7 +69,8 @@ export function dependencyDiagram(m: AppModule, e: ModuleEnv): Node {
     requestAnimationFrame(showCenter);
   };
   const onEsc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); expand(false); } };
-  const full = button('⤢', () => expand(!r.root.classList.contains('full')), 'chip', _t('Expand to the whole tab (Esc to exit)'));
+  const full = button('', () => expand(!r.root.classList.contains('full')), 'chip', _t('Expand to the whole tab (Esc to exit)'));
+  full.dataset.icon = 'expand';
   const count = text('', 'muted');
   r.bar.append(segmented(modes, mode, (v) => { mode = v; draw(); }), depthSeg, instLabel, hubLabel,
     button('−', () => zoom(1 / 1.25), 'chip', _t('Zoom out (Ctrl + wheel)')), button('+', () => zoom(1.25), 'chip', _t('Zoom in (Ctrl + wheel)')),

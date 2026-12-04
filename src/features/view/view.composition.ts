@@ -66,7 +66,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       touches.hidden = true;
       r.head.append(pill(moduleOf(view.xml_id) ?? '—'), view.xml_id ? copyable(view.xml_id, 'name', shortName(view.xml_id, view.id)) : `#${view.id}`,
         ...(view.mode === 'primary' ? [pill(_t('primary'), 'accent')] : []),
-        ...(cv.restricted.length ? [lock(`🔒 ${cv.restricted.length}`, _t('%s elements restricted to groups', cv.restricted.length))] : []),
+        ...(cv.restricted.length ? [lock(String(cv.restricted.length), _t('%s elements restricted to groups', cv.restricted.length))] : []),
         ...(view.active ? [] : [pill(_t('inactive'))]), touches);
       r.does.textContent = describe(cv.summary);
       r.meta.textContent = [view.name, `#${view.id}`, view.arch_fs, `prio ${view.priority}`].filter(Boolean).join(' · ');

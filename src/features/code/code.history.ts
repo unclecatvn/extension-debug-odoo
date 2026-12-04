@@ -1,7 +1,7 @@
 // Automatic run history: inspect a saved result, restore its code without running, or save it as a named snippet.
 // Historical rendering makes no server calls: older values must not be mixed with today's records or metadata.
 import { _t } from '../../i18n/i18n.ts';
-import { errBox, loading } from '../../ui/components.ts';
+import { errBox, loading, marks } from '../../ui/components.ts';
 import type { HistoryEntry } from './code.history.logic.ts';
 import { resultView } from './code.result.ts';
 import { button, text, tpl } from './code.ui.ts';
@@ -32,7 +32,7 @@ export function historyPane(entries: readonly HistoryEntry[], selected: number |
   for (const entry of entries) {
     // one line: ✓ / ✗, the time, the code's first line (cut to the room left), how it ran
     const line = tpl('history-entry', { pick: HTMLButtonElement, mark: HTMLSpanElement, time: HTMLSpanElement, code: HTMLElement, meta: HTMLSpanElement }).refs;
-    line.mark.textContent = ok(entry) ? '✓' : '✗';
+    line.mark.append(...marks(ok(entry) ? '✓' : '✗'));
     line.mark.className = ok(entry) ? 'ok-text' : 'err-text';
     line.time.textContent = when(entry, false);
     line.code.textContent = entry.code.split('\n')[0]!.slice(0, 80);

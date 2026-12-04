@@ -77,7 +77,7 @@ msgid "Translations"
 msgstr "Terjemahan"
 
 #: src/entrypoints/panel/index.html:33
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:59
 msgid "Apps"
 msgstr "Aplikasi"
 
@@ -97,32 +97,32 @@ msgstr "Perf"
 msgid "Code"
 msgstr "Kode"
 
-#: src/entrypoints/panel/index.ts:56
 #: src/entrypoints/panel/index.ts:57
+#: src/entrypoints/panel/index.ts:58
 msgid "Cannot read this page: %s"
 msgstr "Tidak dapat membaca halaman ini: %s"
 
-#: src/entrypoints/panel/index.ts:56
+#: src/entrypoints/panel/index.ts:57
 msgid "The current tab is not an Odoo page."
 msgstr "Tab saat ini bukan halaman Odoo."
 
-#: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Not available on Odoo %s: %s"
 msgstr "Tidak tersedia di Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:107
+#: src/entrypoints/panel/index.ts:108
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s belum diuji: memakai dukungan Odoo %s, beberapa kartu mungkin gagal."
 
-#: src/entrypoints/panel/index.ts:108
+#: src/entrypoints/panel/index.ts:109
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s lebih lama dari semua versi yang didukung: beberapa kartu mungkin gagal."
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "Database ini tidak memiliki field yang dibutuhkan panel untuk Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:114
+#: src/entrypoints/panel/index.ts:117
 msgid "Odoo %s, supported"
 msgstr "Odoo %s, didukung"
 
@@ -160,7 +160,7 @@ msgid "Shortcuts"
 msgstr "Pintasan"
 
 #: src/entrypoints/popup/index.html:33
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 #: src/features/security/security.groups.ts:264
 #: src/features/security/security.tpl.html:10
 msgid "Change"
@@ -220,8 +220,8 @@ msgid "The module opened"
 msgstr "Modul yang dibuka"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:100
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:58
+#: src/features/apps/apps.ui.ts:112
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -239,7 +239,7 @@ msgid "Not on this server"
 msgstr "Tidak ada di server ini"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:112
 msgid "Not installed"
 msgstr "Tidak terpasang"
 
@@ -283,7 +283,7 @@ msgid "2 levels"
 msgstr "2 tingkat"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "Semua"
@@ -292,45 +292,45 @@ msgstr "Semua"
 msgid "Expand to the whole tab (Esc to exit)"
 msgstr "Perluas ke seluruh tab (Esc untuk keluar)"
 
-#: src/features/apps/apps.graph.ts:75
+#: src/features/apps/apps.graph.ts:76
 msgid "Zoom out (Ctrl + wheel)"
 msgstr "Perkecil (Ctrl + roda mouse)"
 
-#: src/features/apps/apps.graph.ts:75
+#: src/features/apps/apps.graph.ts:76
 msgid "Zoom in (Ctrl + wheel)"
 msgstr "Perbesar (Ctrl + roda mouse)"
 
-#: src/features/apps/apps.graph.ts:76
+#: src/features/apps/apps.graph.ts:77
 msgid "Fit"
 msgstr "Pas"
 
-#: src/features/apps/apps.graph.ts:76
+#: src/features/apps/apps.graph.ts:77
 msgid "Fit the diagram to the width"
 msgstr "Sesuaikan diagram dengan lebar"
 
-#: src/features/apps/apps.graph.ts:125
+#: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:138
+#: src/features/apps/apps.modules.ts:139
 msgid "%s modules"
 msgstr "%s modul"
 
-#: src/features/apps/apps.graph.ts:154
+#: src/features/apps/apps.graph.ts:155
 msgid "Open"
 msgstr "Buka"
 
-#: src/features/apps/apps.graph.ts:154
+#: src/features/apps/apps.graph.ts:155
 msgid "Open this module"
 msgstr "Buka modul ini"
 
-#: src/features/apps/apps.graph.ts:156
+#: src/features/apps/apps.graph.ts:157
 msgid "Arrows point to dependencies. Click a module for its chain to %s; double-click to open it."
 msgstr "Panah menunjuk ke dependensi. Klik modul untuk melihat rantainya ke %s; klik ganda untuk membukanya."
 
-#: src/features/apps/apps.graph.ts:158
+#: src/features/apps/apps.graph.ts:159
 msgid "Hidden hubs: %s"
 msgstr "Hub disembunyikan: %s"
 
-#: src/features/apps/apps.graph.ts:159
+#: src/features/apps/apps.graph.ts:160
 msgid "… and %s more not drawn"
 msgstr "… dan %s lagi tidak digambar"
 
@@ -516,8 +516,8 @@ msgid "See what it would remove, then confirm"
 msgstr "Lihat apa yang akan dihapus, lalu konfirmasi"
 
 #: src/features/apps/apps.module.ts:106
-msgid "Form ↗"
-msgstr "Form ↗"
+msgid "Form"
+msgstr "Form"
 
 #: src/features/apps/apps.module.ts:112
 msgid "Description"
@@ -532,8 +532,8 @@ msgid "From the manifest's description (RST) or the README"
 msgstr "Dari description (RST) di manifest atau README"
 
 #: src/features/apps/apps.module.ts:116
-msgid "Open the page ↗"
-msgstr "Buka halaman ↗"
+msgid "Open the page"
+msgstr "Buka halaman"
 
 #: src/features/apps/apps.module.ts:117
 msgid "No description."
@@ -797,8 +797,8 @@ msgid "License"
 msgstr "Lisensi"
 
 #: src/features/apps/apps.module.ts:249
-#: src/features/apps/apps.ui.ts:130
-#: src/features/apps/apps.ui.ts:132
+#: src/features/apps/apps.ui.ts:88
+#: src/features/apps/apps.ui.ts:90
 msgid "Category"
 msgstr "Kategori"
 
@@ -881,63 +881,63 @@ msgid "Upgrade the picked modules (must be installed)"
 msgstr "Upgrade modul yang dipilih (harus sudah terpasang)"
 
 #: src/features/apps/apps.modules.ts:129
-msgid "Open Forms ↗"
-msgstr "Buka form ↗"
+msgid "Open Forms"
+msgstr "Buka form"
 
 #: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "Buka form setiap modul yang dipilih di tab baru"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Unpick every module"
 msgstr "Batalkan pilihan semua modul"
 
-#: src/features/apps/apps.modules.ts:138
+#: src/features/apps/apps.modules.ts:139
 msgid "+ This screen: %s"
 msgstr "+ Layar ini: %s"
 
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Pilih modul non-Odoo S.A. yang mendefinisikan atau memperluas %s: %s (semua: %s)"
 
-#: src/features/apps/apps.modules.ts:144
+#: src/features/apps/apps.modules.ts:145
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Perlu upgrade (%s)"
 
-#: src/features/apps/apps.modules.ts:147
+#: src/features/apps/apps.modules.ts:148
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Pilih modul terpasang yang manifest-nya di disk lebih baru dari database: %s"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Picked:"
 msgstr "Dipilih:"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Centang modul, atau ketik nama lalu Enter, untuk memprosesnya."
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Belum ada di daftar: Aktifkan menjalankan Perbarui Daftar Aplikasi terlebih dahulu"
 
-#: src/features/apps/apps.modules.ts:177
+#: src/features/apps/apps.modules.ts:179
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Lebih baru di disk (%s): Upgrade akan menerapkannya"
 
-#: src/features/apps/apps.modules.ts:178
+#: src/features/apps/apps.modules.ts:180
 msgid "Older on disk (%s)"
 msgstr "Lebih lama di disk (%s)"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:185
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s modul menunggu operasi (%s): Odoo menjalankannya pada operasi berikutnya."
 
-#: src/features/apps/apps.modules.ts:184
+#: src/features/apps/apps.modules.ts:186
 msgid "Pending →"
 msgstr "Tertunda →"
 
@@ -1078,8 +1078,8 @@ msgstr "Tertunda (%s)"
 
 #: src/features/apps/apps.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:44
-#: src/features/rpc/rpc.tab.ts:146
-#: src/features/rpc/rpc.tab.ts:180
+#: src/features/rpc/rpc.tab.ts:152
+#: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "Tertunda"
 
@@ -1093,7 +1093,7 @@ msgstr "Cari modul"
 
 #: src/features/apps/apps.tpl.html:16
 #: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.ui.ts:136
+#: src/features/apps/apps.ui.ts:94
 msgid "Filters"
 msgstr "Filter"
 
@@ -1114,44 +1114,44 @@ msgstr "Menjalankan…"
 msgid "Module description"
 msgstr "Deskripsi modul"
 
-#: src/features/apps/apps.ui.ts:83
+#: src/features/apps/apps.ui.ts:41
 #: src/features/code/code.result.ts:234
 #: src/features/code/code.result.ts:272
-#: src/features/rpc/rpc.tab.ts:147
-#: src/features/rpc/rpc.tab.ts:181
-#: src/features/rpc/rpc.tab.ts:253
+#: src/features/rpc/rpc.tab.ts:132
+#: src/features/rpc/rpc.tab.ts:187
+#: src/features/rpc/rpc.tab.ts:259
 msgid "error"
 msgstr "error"
 
-#: src/features/apps/apps.ui.ts:100
+#: src/features/apps/apps.ui.ts:58
 msgid "Not Installed"
 msgstr "Tidak terpasang"
 
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:59
 msgid "Extra"
 msgstr "Ekstra"
 
-#: src/features/apps/apps.ui.ts:129
+#: src/features/apps/apps.ui.ts:87
 msgid " or "
 msgstr " atau "
 
-#: src/features/apps/apps.ui.ts:132
+#: src/features/apps/apps.ui.ts:90
 msgid "All Categories"
 msgstr "Semua kategori"
 
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:112
 msgid "Not installable"
 msgstr "Tidak dapat dipasang"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To upgrade"
 msgstr "Akan di-upgrade"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To uninstall"
 msgstr "Akan di-uninstal"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To install"
 msgstr "Akan dipasang"
 
@@ -1160,7 +1160,7 @@ msgstr "Akan dipasang"
 #: src/features/code/code.data.ts:89
 #: src/features/menus/menus.tab.ts:42
 #: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:250
+#: src/features/rpc/rpc.tab.ts:256
 #: src/odoo/rpc.ts:30
 msgid "No response — is this an Odoo page?"
 msgstr "Tidak ada respons — apakah ini halaman Odoo?"
@@ -1168,7 +1168,7 @@ msgstr "Tidak ada respons — apakah ini halaman Odoo?"
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
 #: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:213
+#: src/features/code/code.tab.ts:216
 msgid "The screen changed before the run. Run again."
 msgstr "Layar berubah sebelum eksekusi. Jalankan lagi."
 
@@ -1187,7 +1187,7 @@ msgid "Read-only"
 msgstr "Hanya baca"
 
 #: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:110
+#: src/features/code/code.snippets.ts:114
 #: src/features/code/code.tab.ts:33
 #: src/features/code/code.tab.ts:34
 msgid "Dry run"
@@ -1541,121 +1541,121 @@ msgstr "Ukur waktu sepotong kode"
 msgid "how long a call takes on the server"
 msgstr "berapa lama sebuah panggilan di server"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 msgid "Delete the snippet \"%s\"?"
 msgstr "Hapus snippet \"%s\"?"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:256
-#: src/features/security/security.ui.ts:17
+#: src/features/perf/perf.tab.ts:257
+#: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Hapus"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 msgid "Delete this snippet"
 msgstr "Hapus snippet ini"
 
-#: src/features/code/code.snippets.ts:74
+#: src/features/code/code.snippets.ts:78
 msgid "+ Save the code as a snippet…"
 msgstr "+ Simpan kode sebagai snippet…"
 
-#: src/features/code/code.snippets.ts:85
+#: src/features/code/code.snippets.ts:89
 msgid "Available variables:"
 msgstr "Variabel yang tersedia:"
 
-#: src/features/code/code.snippets.ts:86
+#: src/features/code/code.snippets.ts:90
 msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
 msgstr "environment dan hak pengguna yang login; env['res.partner'] adalah recordset kosong"
 
-#: src/features/code/code.snippets.ts:87
+#: src/features/code/code.snippets.ts:91
 msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
 msgstr "record yang dibuka, record yang dipilih (atau yang dibuka), model layar, seperti di action server"
 
-#: src/features/code/code.snippets.ts:88
+#: src/features/code/code.snippets.ts:92
 msgid "current user, current company, active companies"
 msgstr "pengguna saat ini, perusahaan saat ini, perusahaan aktif"
 
-#: src/features/code/code.snippets.ts:89
+#: src/features/code/code.snippets.ts:93
 msgid "record of an external id, if you can read it"
 msgstr "record dari ID eksternal, jika Anda dapat membacanya"
 
-#: src/features/code/code.snippets.ts:90
-#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:94
+#: src/features/code/code.snippets.ts:109
 msgid "shows values above the result"
 msgstr "menampilkan nilai di atas hasil"
 
-#: src/features/code/code.snippets.ts:91
+#: src/features/code/code.snippets.ts:95
 msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
 msgstr "perintah x2many: Command.create(vals), link(id), set(ids)…"
 
-#: src/features/code/code.snippets.ts:93
+#: src/features/code/code.snippets.ts:97
 msgid "Recordsets:"
 msgstr "Recordset:"
 
-#: src/features/code/code.snippets.ts:94
+#: src/features/code/code.snippets.ts:98
 msgid "read from the server"
 msgstr "membaca dari server"
 
-#: src/features/code/code.snippets.ts:95
+#: src/features/code/code.snippets.ts:99
 msgid "work like in Python"
 msgstr "bekerja seperti di Python"
 
-#: src/features/code/code.snippets.ts:96
+#: src/features/code/code.snippets.ts:100
 msgid "field value of a single record, as in Python; await it inside an expression"
 msgstr "nilai field dari satu record, seperti di Python; gunakan await di dalam ekspresi"
 
-#: src/features/code/code.snippets.ts:97
+#: src/features/code/code.snippets.ts:101
 msgid "writes the field, like in Python"
 msgstr "menulis field, seperti di Python"
 
-#: src/features/code/code.snippets.ts:98
+#: src/features/code/code.snippets.ts:102
 msgid "write: refused in read-only, listed but not sent in a dry run"
 msgstr "penulisan: ditolak saat hanya baca, dicatat tapi tidak dikirim saat dry run"
 
-#: src/features/code/code.snippets.ts:102
+#: src/features/code/code.snippets.ts:106
 msgid "Available variables (as in a server action):"
 msgstr "Variabel yang tersedia (seperti di action server):"
 
-#: src/features/code/code.snippets.ts:103
+#: src/features/code/code.snippets.ts:107
 msgid "the logged-in user's environment and rights (call sudo() yourself)"
 msgstr "environment dan hak pengguna yang login (panggil sudo() sendiri)"
 
-#: src/features/code/code.snippets.ts:104
+#: src/features/code/code.snippets.ts:108
 msgid "opened record, selected records (or the opened one), screen's model"
 msgstr "record yang dibuka, record yang dipilih (atau yang dibuka), model layar"
 
-#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:110
 msgid "the value to show"
 msgstr "nilai yang akan ditampilkan"
 
-#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:111
 msgid "as in a server action"
 msgstr "seperti di action server"
 
-#: src/features/code/code.snippets.ts:109
+#: src/features/code/code.snippets.ts:113
 msgid "Runs:"
 msgstr "Eksekusi:"
 
-#: src/features/code/code.snippets.ts:110
+#: src/features/code/code.snippets.ts:114
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "berjalan sungguhan, lalu semuanya di-rollback: coba tulis sesuatu dan lihat"
 
-#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:115
 #: src/features/code/code.tab.ts:34
 msgid "Commit"
 msgstr "Commit"
 
-#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:115
 msgid "saved at once; an error rolls back all changes"
 msgstr "langsung disimpan; error akan me-rollback semua perubahan"
 
-#: src/features/code/code.snippets.ts:112
+#: src/features/code/code.snippets.ts:116
 msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
 msgstr "Sandbox Odoo: tanpa import, tanpa nama dunder (__x__); butuh hak Pengaturan"
 
-#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.snippets.ts:136
 msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
 msgstr "Saran: env[' (model), '… (field), . (metode dan field); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter menjalankan."
 
@@ -1679,54 +1679,54 @@ msgstr "Berjalan pada:"
 msgid "Read the selection again"
 msgstr "Baca ulang pilihan"
 
-#: src/features/code/code.tab.ts:90
-#: src/features/code/code.tab.ts:106
+#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:108
 msgid "Run"
 msgstr "Jalankan"
 
-#: src/features/code/code.tab.ts:90
+#: src/features/code/code.tab.ts:91
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "Jalankan (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:94
 msgid "Auto Refresh"
 msgstr "Muat ulang otomatis"
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:94
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "Setelah eksekusi yang menulis, muat ulang data tampilan (soft_reload), bukan seluruh halaman"
 
-#: src/features/code/code.tab.ts:130
+#: src/features/code/code.tab.ts:133
 msgid "Snippets"
 msgstr "Snippet"
 
-#: src/features/code/code.tab.ts:130
+#: src/features/code/code.tab.ts:133
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "Snippet bawaan dan yang Anda simpan untuk Odoo ini"
 
-#: src/features/code/code.tab.ts:131
+#: src/features/code/code.tab.ts:134
 msgid "History"
 msgstr "Riwayat"
 
-#: src/features/code/code.tab.ts:131
+#: src/features/code/code.tab.ts:134
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "Periksa eksekusi terbaru, pulihkan kode, atau simpan eksekusi sebagai snippet"
 
-#: src/features/code/code.tab.ts:132
+#: src/features/code/code.tab.ts:135
 msgid "Guide: available variables, recordset API, examples"
 msgstr "Panduan: variabel yang tersedia, API recordset, contoh"
 
-#: src/features/code/code.tab.ts:157
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:160
+#: src/features/code/code.tab.ts:171
 msgid "Name of the snippet:"
 msgstr "Nama snippet:"
 
-#: src/features/code/code.tab.ts:157
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:160
+#: src/features/code/code.tab.ts:171
 msgid "Save Snippet"
 msgstr "Simpan snippet"
 
-#: src/features/code/code.tab.ts:214
+#: src/features/code/code.tab.ts:217
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python berjalan sebagai action server: butuh hak Pengaturan (base.group_system)."
 
@@ -1734,23 +1734,23 @@ msgstr "Python berjalan sebagai action server: butuh hak Pengaturan (base.group_
 msgid "Suggestions"
 msgstr "Saran"
 
-#: src/features/code/code.tpl.html:115
+#: src/features/code/code.tpl.html:97
 msgid "Last 20 completed runs for this database and user; lost when the panel closes."
 msgstr "20 eksekusi terakhir yang selesai untuk database dan pengguna ini; hilang saat panel ditutup."
 
-#: src/features/code/code.tpl.html:115
+#: src/features/code/code.tpl.html:97
 msgid "Clear history"
 msgstr "Hapus riwayat"
 
-#: src/features/code/code.tpl.html:127
+#: src/features/code/code.tpl.html:109
 msgid "Executed code"
 msgstr "Kode yang dijalankan"
 
-#: src/features/code/code.tpl.html:129
+#: src/features/code/code.tpl.html:111
 msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
 msgstr "Pulihkan hanya mengisi editor, dengan penulisan nonaktif. Tidak ada yang berjalan sampai Anda mengklik Jalankan."
 
-#: src/features/code/code.tpl.html:130
+#: src/features/code/code.tpl.html:112
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "Nilai sesuai yang disimpan; label field dan nama record tidak dibaca ulang."
 
@@ -1814,8 +1814,8 @@ msgid "Cannot call /web/set_profiling"
 msgstr "Tidak dapat memanggil /web/set_profiling"
 
 #: src/features/perf/perf.request.ts:53
-msgid "Flame Graph ↗"
-msgstr "Flame graph ↗"
+msgid "Flame Graph"
+msgstr "Flame graph"
 
 #: src/features/perf/perf.request.ts:54
 msgid "Odoo 18 shows it only while profiling is allowed on the database"
@@ -1842,8 +1842,8 @@ msgid "Compare the other requests with this one (before a fix)"
 msgstr "Bandingkan permintaan lain dengan yang ini (sebelum perbaikan)"
 
 #: src/features/perf/perf.request.ts:59
-msgid "Side by Side ↗"
-msgstr "Berdampingan ↗"
+msgid "Side by Side"
+msgstr "Berdampingan"
 
 #: src/features/perf/perf.request.ts:59
 msgid "Both flame graphs in speedscope"
@@ -1857,251 +1857,251 @@ msgstr "Hapus profil ini (#%s)?"
 msgid "Delete this ir.profile record"
 msgstr "Hapus record ir.profile ini"
 
-#: src/features/perf/perf.request.ts:68
+#: src/features/perf/perf.request.ts:70
 msgid "queries"
 msgstr "query"
 
-#: src/features/perf/perf.request.ts:68
+#: src/features/perf/perf.request.ts:70
 msgid "SQL queries of the request"
 msgstr "Query SQL dari permintaan ini"
 
-#: src/features/perf/perf.request.ts:69
+#: src/features/perf/perf.request.ts:71
 msgid "in SQL"
 msgstr "di SQL"
 
-#: src/features/perf/perf.request.ts:69
+#: src/features/perf/perf.request.ts:71
 msgid "Time spent in the database"
 msgstr "Waktu yang dihabiskan di database"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:72
 msgid "total"
 msgstr "total"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:72
 msgid "Real time of the request on the server"
 msgstr "Waktu nyata permintaan di server"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:73
 msgid "Python"
 msgstr "Python"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:73
 msgid "The rest: Python, waiting, and the profiler itself"
 msgstr "Sisanya: Python, menunggu, dan profiler itu sendiri"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:74
 msgid "CPU time of the server process (Odoo 19)"
 msgstr "Waktu CPU proses server (Odoo 19)"
 
-#: src/features/perf/perf.request.ts:76
+#: src/features/perf/perf.request.ts:78
 msgid "By code: where the time goes"
 msgstr "Per kode: ke mana waktunya"
 
-#: src/features/perf/perf.request.ts:77
+#: src/features/perf/perf.request.ts:79
 msgid "No SQL recorded for this request (the SQL collector was off?)."
 msgstr "Tidak ada SQL yang direkam untuk permintaan ini (kolektor SQL mati?)."
 
-#: src/features/perf/perf.request.ts:79
+#: src/features/perf/perf.request.ts:81
 msgid "Lines of code sending queries"
 msgstr "Baris kode yang mengirim query"
 
-#: src/features/perf/perf.request.ts:80
+#: src/features/perf/perf.request.ts:82
 msgid "Repeated queries: N+1 suspects"
 msgstr "Query berulang: dugaan N+1"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:87
-#: src/features/perf/perf.request.ts:203
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:205
 msgid "Statement"
 msgstr "Statement"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:203
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:205
 msgid "Runs"
 msgstr "Eksekusi"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:87
-#: src/features/perf/perf.request.ts:173
-#: src/features/perf/perf.request.ts:196
-#: src/features/perf/perf.tab.ts:125
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:198
+#: src/features/perf/perf.tab.ts:126
 msgid "Time"
 msgstr "Waktu"
 
-#: src/features/perf/perf.request.ts:82
+#: src/features/perf/perf.request.ts:84
 msgid "Odoo itself"
 msgstr "Odoo sendiri"
 
-#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:86
 msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
 msgstr "SQL yang sama dikirim beberapa kali. Jika jumlahnya sama dengan record yang ditampilkan (10 record → 10×), itu N+1: satu query bisa membaca semuanya."
 
-#: src/features/perf/perf.request.ts:85
+#: src/features/perf/perf.request.ts:87
 msgid "✓ No statement runs twice."
 msgstr "✓ Tidak ada statement yang berjalan dua kali."
 
-#: src/features/perf/perf.request.ts:87
+#: src/features/perf/perf.request.ts:89
 msgid "Slowest queries"
 msgstr "Query paling lambat"
 
-#: src/features/perf/perf.request.ts:90
+#: src/features/perf/perf.request.ts:92
 msgid "✓ No slow query (the slowest took %s): the database is not the problem here."
 msgstr "✓ Tidak ada query lambat (yang paling lambat %s): database bukan masalahnya di sini."
 
-#: src/features/perf/perf.request.ts:91
+#: src/features/perf/perf.request.ts:93
 msgid "The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed."
 msgstr "Yang paling lambat %s. Periksa apakah kolom filter dan join-nya terindeks dan tidak membaca baris lebih dari yang diperlukan."
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Reads %s"
 msgstr "Membaca %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Creates in %s"
 msgstr "Membuat di %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Updates %s"
 msgstr "Memperbarui %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Deletes from %s"
 msgstr "Menghapus dari %s"
 
-#: src/features/perf/perf.request.ts:121
+#: src/features/perf/perf.request.ts:123
 msgid "Runs a SQL query"
 msgstr "Menjalankan query SQL"
 
-#: src/features/perf/perf.request.ts:136
+#: src/features/perf/perf.request.ts:138
 msgid "N+1: one query runs %s× in this request"
 msgstr "N+1: satu query berjalan %s× dalam permintaan ini"
 
-#: src/features/perf/perf.request.ts:137
+#: src/features/perf/perf.request.ts:139
 msgid "%s runs it once per record: read them all at once (recordset, mapped(), read_group…)."
 msgstr "%s menjalankannya sekali per record: baca semuanya sekaligus (recordset, mapped(), read_group…)."
 
-#: src/features/perf/perf.request.ts:138
+#: src/features/perf/perf.request.ts:140
 msgid "Most of the time is in the database (%s of %s)"
 msgstr "Sebagian besar waktu ada di database (%s dari %s)"
 
-#: src/features/perf/perf.request.ts:139
+#: src/features/perf/perf.request.ts:141
 msgid "See the slowest queries below: a missing index, a large join, a search on a non-stored field…"
 msgstr "Lihat query paling lambat di bawah: index yang hilang, join besar, pencarian pada field yang tidak disimpan…"
 
-#: src/features/perf/perf.request.ts:140
+#: src/features/perf/perf.request.ts:142
 msgid "Most of the time is in Python (≈ %s of %s)"
 msgstr "Sebagian besar waktu ada di Python (≈ %s dari %s)"
 
-#: src/features/perf/perf.request.ts:141
+#: src/features/perf/perf.request.ts:143
 msgid "Not the SQL: see which code takes the time below, or the Flame Graph."
 msgstr "Bukan SQL: lihat kode mana yang memakan waktu di bawah, atau flame graph."
 
-#: src/features/perf/perf.request.ts:142
-msgid "✓ Fast request (%s)"
-msgstr "✓ Permintaan cepat (%s)"
+#: src/features/perf/perf.request.ts:144
+msgid "Fast request (%s)"
+msgstr "Permintaan cepat (%s)"
 
-#: src/features/perf/perf.request.ts:142
+#: src/features/perf/perf.request.ts:144
 msgid "Nothing to optimise here."
 msgstr "Tidak ada yang perlu dioptimalkan di sini."
 
-#: src/features/perf/perf.request.ts:156
+#: src/features/perf/perf.request.ts:158
 msgid "SQL %s"
 msgstr "SQL %s"
 
-#: src/features/perf/perf.request.ts:157
+#: src/features/perf/perf.request.ts:159
 msgid "Python ≈ %s"
 msgstr "Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:160
+#: src/features/perf/perf.request.ts:162
 msgid "SQL %s, Python ≈ %s"
 msgstr "SQL %s, Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:169
+#: src/features/perf/perf.request.ts:171
 msgid "Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate."
 msgstr "Fungsi modul (di luar ORM dan server) yang memakan waktu, termasuk SQL-nya. Disampel setiap ~10 ms: perkiraan."
 
-#: src/features/perf/perf.request.ts:170
+#: src/features/perf/perf.request.ts:172
 msgid "No time in the modules' code: the server itself (routing, ORM) took it."
 msgstr "Tidak ada waktu di kode modul: server sendiri (routing, ORM) yang memakainya."
 
-#: src/features/perf/perf.request.ts:171
+#: src/features/perf/perf.request.ts:173
 msgid "No Python samples: turn on Python stacks (Collect) and record it again."
 msgstr "Tidak ada sampel Python: aktifkan Stack Python (Kumpulkan) dan rekam lagi."
 
-#: src/features/perf/perf.request.ts:173
+#: src/features/perf/perf.request.ts:175
 msgid "Function"
 msgstr "Fungsi"
 
-#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:177
 msgid "≈ %s in Python, %s in %s SQL queries"
 msgstr "≈ %s di Python, %s di %s query SQL"
 
-#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:177
 msgid "≈ %s in Python, no SQL"
 msgstr "≈ %s di Python, tanpa SQL"
 
-#: src/features/perf/perf.request.ts:188
+#: src/features/perf/perf.request.ts:190
 msgid "Called by"
 msgstr "Dipanggil oleh"
 
-#: src/features/perf/perf.request.ts:196
+#: src/features/perf/perf.request.ts:198
 msgid "Line of code"
 msgstr "Baris kode"
 
-#: src/features/perf/perf.request.ts:196
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:198
+#: src/features/perf/perf.request.ts:231
 msgid "Queries"
 msgstr "Query"
 
-#: src/features/perf/perf.request.ts:196
+#: src/features/perf/perf.request.ts:198
 msgid "Statements"
 msgstr "Statement"
 
-#: src/features/perf/perf.request.ts:197
+#: src/features/perf/perf.request.ts:199
 msgid "Odoo itself (no addon line in the stack)"
 msgstr "Odoo sendiri (tidak ada baris addon di stack)"
 
-#: src/features/perf/perf.request.ts:208
+#: src/features/perf/perf.request.ts:210
 msgid "The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1)."
 msgstr "Baris addon (tepat di bawah ORM) yang mengirim query. Banyak query, satu statement berulang: loop record per record (N+1)."
 
-#: src/features/perf/perf.request.ts:215
+#: src/features/perf/perf.request.ts:217
 msgid "The baseline was deleted."
 msgstr "Acuan telah dihapus."
 
-#: src/features/perf/perf.request.ts:222
+#: src/features/perf/perf.request.ts:224
 msgid "✓ Gone: %s"
 msgstr "✓ Hilang: %s"
 
-#: src/features/perf/perf.request.ts:223
+#: src/features/perf/perf.request.ts:225
 msgid "✗ New: %s"
 msgstr "✗ Baru: %s"
 
-#: src/features/perf/perf.request.ts:224
+#: src/features/perf/perf.request.ts:226
 msgid "%s× → %s×: %s"
 msgstr "%s× → %s×: %s"
 
-#: src/features/perf/perf.request.ts:225
+#: src/features/perf/perf.request.ts:227
 msgid "Against the baseline #%s"
 msgstr "Dibandingkan acuan #%s"
 
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 msgid "Baseline"
 msgstr "Acuan"
 
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 msgid "This one"
 msgstr "Yang ini"
 
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:231
 msgid "Total"
 msgstr "Total"
 
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:231
 msgid "In SQL"
 msgstr "Di SQL"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:233
 msgid "Same repeated statements as the baseline."
 msgstr "Statement berulang sama dengan acuan."
 
@@ -2110,7 +2110,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "Tab Perf butuh hak Pengaturan (base.group_system) untuk membaca ir.profile."
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 msgid "Every session"
 msgstr "Semua sesi"
 
@@ -2126,217 +2126,217 @@ msgstr "Filter permintaan…"
 msgid "Read the profiles again"
 msgstr "Baca ulang profil"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:94
 msgid "Group by method"
 msgstr "Kelompokkan per metode"
 
-#: src/features/perf/perf.tab.ts:94
+#: src/features/perf/perf.tab.ts:95
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Kelompokkan permintaan per model dan metode, atau per rute jika tidak ada"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "Static Files (%s)"
 msgstr "File statis (%s)"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Skrip, gambar, manifest…: tidak ada yang perlu dioptimalkan di modul"
 
-#: src/features/perf/perf.tab.ts:105
+#: src/features/perf/perf.tab.ts:106
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Merekam: lakukan aksi yang lambat di halaman Odoo, lalu ⟳."
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:107
 msgid "No request in this session."
 msgstr "Tidak ada permintaan di sesi ini."
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:107
 msgid "No profile yet: Start Profiling, use the Odoo page, then come back."
 msgstr "Belum ada profil: Mulai profiling, gunakan halaman Odoo, lalu kembali."
 
-#: src/features/perf/perf.tab.ts:112
+#: src/features/perf/perf.tab.ts:113
 msgid "Click a request to see where its time goes."
 msgstr "Klik permintaan untuk melihat ke mana waktunya."
 
-#: src/features/perf/perf.tab.ts:116
+#: src/features/perf/perf.tab.ts:117
 msgid "baseline"
 msgstr "acuan"
 
-#: src/features/perf/perf.tab.ts:125
+#: src/features/perf/perf.tab.ts:126
 msgid "At"
 msgstr "Pukul"
 
-#: src/features/perf/perf.tab.ts:131
+#: src/features/perf/perf.tab.ts:132
 msgid "%s groups · %s requests"
 msgstr "%s grup · %s permintaan"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "Buka grup, lalu permintaan untuk memeriksa SQL, acuan, dan flame graph-nya."
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Method / route"
 msgstr "Metode / rute"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Calls"
 msgstr "Panggilan"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Sum of times"
 msgstr "Jumlah waktu"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Median"
 msgstr "Median"
 
-#: src/features/perf/perf.tab.ts:140
-#: src/features/perf/perf.tab.ts:150
+#: src/features/perf/perf.tab.ts:141
+#: src/features/perf/perf.tab.ts:151
 msgid "%s requests"
 msgstr "%s permintaan"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:148
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:149
 msgid "Request"
 msgstr "Permintaan"
 
-#: src/features/perf/perf.tab.ts:155
+#: src/features/perf/perf.tab.ts:156
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "%s profil terbaru dimuat (batas %s), tanpa permintaan panel atau file statis yang disembunyikan. Jumlah waktu bukan waktu muat halaman."
 
-#: src/features/perf/perf.tab.ts:156
+#: src/features/perf/perf.tab.ts:157
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "Rute tanpa model dan metode di URL-nya dikelompokkan per path."
 
-#: src/features/perf/perf.tab.ts:170
+#: src/features/perf/perf.tab.ts:171
 msgid "RECORDING"
 msgstr "MEREKAM"
 
-#: src/features/perf/perf.tab.ts:170
+#: src/features/perf/perf.tab.ts:171
 msgid "off"
 msgstr "mati"
 
-#: src/features/perf/perf.tab.ts:171
+#: src/features/perf/perf.tab.ts:172
 msgid "since %s"
 msgstr "sejak %s"
 
-#: src/features/perf/perf.tab.ts:178
+#: src/features/perf/perf.tab.ts:179
 msgid "Stop Profiling"
 msgstr "Hentikan profiling"
 
-#: src/features/perf/perf.tab.ts:178
+#: src/features/perf/perf.tab.ts:179
 msgid "Start Profiling"
 msgstr "Mulai profiling"
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Collect:"
 msgstr "Kumpulkan:"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Every query, its time and stack: always"
 msgstr "Setiap query, waktu dan stack-nya: selalu"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Python stacks"
 msgstr "Stack Python"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Mengambil sampel stack Python setiap beberapa ms, untuk flame graph"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "Direktif QWeb yang dirender dan waktunya (laporan, halaman website)"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Setiap permintaan di sesi ini menulis sebuah ir.profile; milik panel sendiri tidak ditampilkan."
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "Profiler bawaan Odoo: SQL dan Python dari setiap permintaan di sesi ini (hak Pengaturan)."
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:207
 msgid "Allowed on this database until %s."
 msgstr "Diizinkan di database ini sampai %s."
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:207
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "Belum diizinkan di database ini: Mulai profiling akan menanyakan berapa lama."
 
-#: src/features/perf/perf.tab.ts:214
+#: src/features/perf/perf.tab.ts:215
 msgid "Cannot change what the profiler collects."
 msgstr "Tidak dapat mengubah apa yang dikumpulkan profiler."
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "Profiling tidak diizinkan di database ini. Izinkan selama:"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "5 minutes"
 msgstr "5 menit"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "1 hour"
 msgstr "1 jam"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "1 day"
 msgstr "1 hari"
 
-#: src/features/perf/perf.tab.ts:222
+#: src/features/perf/perf.tab.ts:223
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(menulis base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:227
+#: src/features/perf/perf.tab.ts:228
 msgid "Profiling"
 msgstr "Profiling"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:233
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Terkirim (HTTP %s), tetapi profilnya tidak ditemukan."
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:237
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s query · dibuka di bawah"
 
-#: src/features/perf/perf.tab.ts:248
+#: src/features/perf/perf.tab.ts:249
 msgid "Profiled"
 msgstr "Diprofil"
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "Nothing to delete."
 msgstr "Tidak ada yang perlu dihapus."
 
-#: src/features/perf/perf.tab.ts:256
+#: src/features/perf/perf.tab.ts:257
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: hapus %s profil (ir.profile)? Termasuk milik panel sendiri, yang tidak ditampilkan."
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "Clean up:"
 msgstr "Bersihkan:"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "This session (%s)"
 msgstr "Sesi ini (%s)"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "This session"
 msgstr "Sesi ini"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Mine"
 msgstr "Milik saya"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Your sessions"
 msgstr "Sesi Anda"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session of %s"
 msgstr "Semua sesi %s"
 
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Semua profil di database (Odoo tetap menghapusnya setelah 30 hari)"
 
@@ -2352,7 +2352,7 @@ msgstr "Lakukan aksi yang lambat di halaman Odoo: buka record, simpan, konfirmas
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "Kembali dan muat ulang (⟳): permintaan paling lambat di atas; klik salah satu untuk melihat penyebabnya."
 
-#: src/features/perf/perf.ui.ts:78
+#: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
 msgstr "Salin query"
 
@@ -2604,48 +2604,48 @@ msgstr "Waktu · rute"
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "Pilih panggilan untuk mengedit, mengirim ulang, dan melihat hasilnya."
 
-#: src/features/rpc/rpc.tab.ts:146
-#: src/features/rpc/rpc.tab.ts:180
+#: src/features/rpc/rpc.tab.ts:152
+#: src/features/rpc/rpc.tab.ts:186
 msgid "Response unavailable"
 msgstr "Respons tidak tersedia"
 
-#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:168
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "Body dipotong di 200 KB oleh perekam: tidak dapat diprofil."
 
-#: src/features/rpc/rpc.tab.ts:186
+#: src/features/rpc/rpc.tab.ts:192
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "Halaman berubah sebelum respons tiba; hasil di server tidak diketahui."
 
-#: src/features/rpc/rpc.tab.ts:191
+#: src/features/rpc/rpc.tab.ts:197
 msgid "Waiting for response · %s ms"
 msgstr "Menunggu respons · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "Observed wait · %s ms"
 msgstr "Waktu tunggu teramati · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "Recorded at %s · %s ms"
 msgstr "Direkam pukul %s · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:202
+#: src/features/rpc/rpc.tab.ts:208
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "Dipotong di 200 KB oleh perekam: hanya bagian awalnya yang disimpan."
 
-#: src/features/rpc/rpc.tab.ts:234
+#: src/features/rpc/rpc.tab.ts:240
 msgid "Body (JSON)"
 msgstr "Body (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:245
+#: src/features/rpc/rpc.tab.ts:251
 msgid "Invalid JSON: %s"
 msgstr "JSON tidak valid: %s"
 
-#: src/features/rpc/rpc.tab.ts:269
+#: src/features/rpc/rpc.tab.ts:275
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API JSON-2 (/json/2), API key pengguna ini di $ODOO_API_KEY. Rute lain: cookie session_id di $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tab.ts:270
+#: src/features/rpc/rpc.tab.ts:276
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API eksternal (execute_kw), API key pengguna ini di $ODOO_API_KEY. Rute lain: cookie session_id di $ODOO_SESSION."
 
@@ -2668,6 +2668,8 @@ msgstr "Panggilan yang dijawab Odoo dari cache-nya (tampilan, action…) tidak d
 
 #: src/features/rpc/rpc.tpl.html:35
 #: src/features/rpc/rpc.tpl.html:35
+#: src/features/security/security.tpl.html:49
+#: src/features/security/security.tpl.html:49
 msgid "Close"
 msgstr "Tutup"
 
@@ -2676,8 +2678,8 @@ msgid "Why was it blocked? → Security"
 msgstr "Mengapa diblokir? → Keamanan"
 
 #: src/features/rpc/rpc.tpl.html:60
-msgid "⏱ Profile → Perf"
-msgstr "⏱ Profiling → Perf"
+msgid "Profile → Perf"
+msgstr "Profiling → Perf"
 
 #: src/features/rpc/rpc.tpl.html:60
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
@@ -2716,7 +2718,7 @@ msgid "Companies"
 msgstr "Perusahaan"
 
 #: src/features/security/security.bar.ts:42
-#: src/features/security/security.bar.ts:87
+#: src/features/security/security.bar.ts:89
 msgid "me"
 msgstr "saya"
 
@@ -2738,65 +2740,65 @@ msgstr "Bandingkan dengan"
 msgid "Stop comparing"
 msgstr "Berhenti membandingkan"
 
-#: src/features/security/security.bar.ts:58
+#: src/features/security/security.bar.ts:60
 msgid "Another user, to compare…"
 msgstr "Pengguna lain, untuk dibandingkan…"
 
-#: src/features/security/security.bar.ts:66
+#: src/features/security/security.bar.ts:68
 msgid "Include archived users in both searches"
 msgstr "Sertakan pengguna yang diarsipkan di kedua pencarian"
 
-#: src/features/security/security.bar.ts:84
+#: src/features/security/security.bar.ts:86
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s grup"
 
-#: src/features/security/security.bar.ts:88
+#: src/features/security/security.bar.ts:90
 msgid "superuser"
 msgstr "superuser"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:91
+#: src/features/security/security.ui.ts:116
 msgid "public"
 msgstr "publik"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:91
+#: src/features/security/security.ui.ts:116
 msgid "portal"
 msgstr "portal"
 
-#: src/features/security/security.bar.ts:90
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:92
+#: src/features/security/security.ui.ts:116
 msgid "archived"
 msgstr "diarsipkan"
 
-#: src/features/security/security.bar.ts:104
+#: src/features/security/security.bar.ts:106
 msgid "The current company (the first one on)"
 msgstr "Perusahaan saat ini (yang pertama aktif)"
 
-#: src/features/security/security.bar.ts:114
+#: src/features/security/security.bar.ts:116
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Mencoba %s di setiap tampilan: disimulasikan, tidak ada yang ditulis."
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:118
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "Tambahkan %s ke %s?"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:118
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "Tambahkan ke %s"
 
-#: src/features/security/security.bar.ts:130
+#: src/features/security/security.bar.ts:132
 msgid "Applied…"
 msgstr "Diterapkan…"
 
-#: src/features/security/security.bar.ts:135
+#: src/features/security/security.bar.ts:137
 msgid "Applied on %s: %s"
 msgstr "Diterapkan pada %s: %s"
 
-#: src/features/security/security.bar.ts:136
+#: src/features/security/security.bar.ts:138
 msgid "Applied: access to this record didn't change."
 msgstr "Diterapkan: akses ke record ini tidak berubah."
 
@@ -3809,59 +3811,59 @@ msgstr "Sesuai tertulis"
 msgid "For the user"
 msgstr "Untuk pengguna"
 
-#: src/features/security/security.tpl.html:117
+#: src/features/security/security.tpl.html:96
 msgid "No issue found."
 msgstr "Tidak ditemukan masalah."
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Read"
 msgstr "Baca"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Write"
 msgstr "Tulis"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Create"
 msgstr "Buat"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "HIGH"
 msgstr "TINGGI"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "MEDIUM"
 msgstr "SEDANG"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "LOW"
 msgstr "RENDAH"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "INFO"
 msgstr "INFO"
 
-#: src/features/security/security.ui.ts:62
+#: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"
 msgstr "Memiliki grup ini: diset pada pengguna"
 
-#: src/features/security/security.ui.ts:63
+#: src/features/security/security.ui.ts:44
 msgid "Has this group through another one (implied)"
 msgstr "Memiliki grup ini melalui grup lain (tersirat)"
 
-#: src/features/security/security.ui.ts:64
+#: src/features/security/security.ui.ts:45
 msgid "Doesn't have this group"
 msgstr "Tidak memiliki grup ini"
 
-#: src/features/security/security.ui.ts:65
+#: src/features/security/security.ui.ts:46
 msgid "Being tried: simulated, nothing written"
 msgstr "Sedang dicoba: disimulasikan, tidak ada yang ditulis"
 
-#: src/features/security/security.ui.ts:83
+#: src/features/security/security.ui.ts:64
 msgid "cannot evaluate: %s"
 msgstr "tidak dapat dievaluasi: %s"
 
-#: src/features/security/security.ui.ts:163
+#: src/features/security/security.ui.ts:144
 msgid "Log in as %s in an incognito window"
 msgstr "Login sebagai %s di jendela samaran"
 
@@ -3876,8 +3878,8 @@ msgstr "Klik teks di halaman… (Esc untuk batal)"
 #: src/features/translations/translations.find.ts:38
 #: src/features/translations/translations.tpl.html:15
 #: src/features/view/view.tpl.html:50
-msgid "⌖ Pick on Page"
-msgstr "⌖ Pilih di halaman"
+msgid "Pick on Page"
+msgstr "Pilih di halaman"
 
 #: src/features/translations/translations.find.ts:59
 msgid "contains the text"
@@ -4159,7 +4161,7 @@ msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Klik teks di halaman Odoo (Esc untuk batal)"
 
 #: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:79
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "Simpan terjemahan"
 
@@ -4180,35 +4182,35 @@ msgstr "Bahasa file"
 msgid "Replace the existing translations"
 msgstr "Ganti terjemahan yang ada"
 
-#: src/features/translations/translations.ui.ts:55
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "Belum diterjemahkan dalam %s"
 
-#: src/features/translations/translations.ui.ts:78
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "Tidak ada yang berubah."
 
-#: src/features/translations/translations.ui.ts:79
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "Simpan terjemahan dalam %s?"
 
-#: src/features/translations/translations.ui.ts:111
+#: src/features/translations/translations.ui.ts:82
 msgid "Filter the texts…"
 msgstr "Filter teks…"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "Everything is translated."
 msgstr "Semua sudah diterjemahkan."
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "%s texts"
 msgstr "%s teks"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "%s of %s texts"
 msgstr "%s dari %s teks"
 
-#: src/features/translations/translations.ui.ts:117
+#: src/features/translations/translations.ui.ts:88
 msgid "Only missing translations"
 msgstr "Hanya terjemahan yang belum ada"
 
@@ -4257,8 +4259,8 @@ msgid "menu"
 msgstr "menu"
 
 #: src/features/view/view.action.ts:23
-msgid "Open Action Record ↗"
-msgstr "Buka record action ↗"
+msgid "Open Action Record"
+msgstr "Buka record action"
 
 #: src/features/view/view.action.ts:24
 msgid "Context"
@@ -4607,23 +4609,23 @@ msgstr "Tidak dapat membaca versi Odoo (%s)."
 msgid "not %s"
 msgstr "bukan %s"
 
-#: src/ui/components.tpl.html:28
+#: src/ui/components.tpl.html:33
 msgid "Traceback"
 msgstr "Traceback"
 
-#: src/ui/components.tpl.html:42
+#: src/ui/components.tpl.html:47
 msgid "Click to copy"
 msgstr "Klik untuk menyalin"
 
-#: src/ui/components.tpl.html:47
+#: src/ui/components.tpl.html:52
 msgid "Loading…"
 msgstr "Memuat…"
 
-#: src/ui/components.tpl.html:163
+#: src/ui/components.tpl.html:168
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/ui/components.ts:132
+#: src/ui/components.ts:147
 msgid "Open /odoo/%s"
 msgstr "Buka /odoo/%s"
 

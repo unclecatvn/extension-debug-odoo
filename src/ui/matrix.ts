@@ -3,7 +3,7 @@
 // `wide`, columns of text. Rows group under section titles (folding when asked), open a detail below them, and filter.
 // Every symbol explains itself on hover (tooltip.ts). Markup: components.tpl.html (matrix, mx-*, sym).
 import { N_, _t } from '../i18n/i18n.ts';
-import { errBox, loading, tpl } from './components.ts';
+import { errBox, loading, marks, tpl } from './components.ts';
 import { WIDE } from './lists.ts';
 import { tip } from './tooltip.ts';
 
@@ -40,7 +40,7 @@ const SYMBOL_TIP = { yes: N_('Allowed / matches'), no: N_('Refused / doesn\'t ma
 export function symbol(v: Tri | 'na', plus = false, text = ''): HTMLSpanElement {
   const { sym: s } = tpl('sym', { sym: HTMLSpanElement }).refs;
   s.className = `sym ${CLASS(v)}${plus ? ' plus' : ''}`;
-  s.textContent = `${plus && v === true ? '+' : ''}${SYMBOL(v)}`;
+  s.append(...marks(`${plus && v === true ? '+' : ''}${SYMBOL(v)}`));
   return tip(s, text || (plus && v === true ? _t('Added by the groups being tried') : _t(SYMBOL_TIP[CLASS(v)])));
 }
 

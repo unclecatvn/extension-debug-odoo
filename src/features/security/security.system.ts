@@ -12,7 +12,7 @@ import { call } from '../../odoo/rpc.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
 import { copyable, details, empty, odooLink, pre } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, note, toolbar } from '../../ui/parts.ts';
 import { pageCompanies, pageProbe } from './security.injected.ts';
 import { checkInstance, companyTree, managerState, type UserCompanies } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
@@ -90,7 +90,7 @@ async function params(origin: string): Promise<Node> {
       };
     }),
   }]);
-  const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+  const bar = toolbar();
   const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
   const f = filterBox([], _t('Filter key / value'));
   const apply = () => { count.textContent = _t('%s of %s parameters', filterMatrix(table, f.input.value), rows.length); };

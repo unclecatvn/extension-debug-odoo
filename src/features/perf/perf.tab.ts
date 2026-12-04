@@ -17,7 +17,7 @@ import { sessionInfo } from '../../odoo/reads.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, note, toolbar } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import {
   allowProfiling, deleteProfiles, NotAllowedError, enabledUntil, PROFILE_LIMIT, profileCall, profileIdsOf, profilingState, readProfiles, readSessions, setProfiling, type Collector,
@@ -35,7 +35,7 @@ export const perfTab: TabModule = {
     const handed = takeCallToProfile();
     const draw = (call: CallToProfile | null = null) => {
       section.replaceChildren();
-      const { box: root } = tpl('box', { box: HTMLDivElement }).refs;
+      const root = box();
       root.className = 'subview';
       section.append(root);
       fill(root, () => build(page, odoo, s, call, () => draw()));
@@ -83,12 +83,13 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const byId = new Map(rows.map((r) => [r.id, r]));
   const env: RequestEnv = { s, a, origin: page.origin, allowed: !!until, rows: byId, rerender: redraw };
 
-  const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+  const bar = toolbar();
   const count = text('', 'muted');
   if (options.length > 1) bar.append(select(options, chosen ?? 'all', (v) => { s.session = v; s.selected = null; s.group = null; redraw(); }, _t('Profile session')));
   const f = filterBox([], _t('Filter requests…'));
-  const again = button('⟳', redraw, 'chip', _t('Read the profiles again'));
-  again.classList.add('reload'); // an icon (panel.css)
+  const again = button('', redraw, 'chip', _t('Read the profiles again'));
+  again.classList.add('reload'); // an icon alone (panel.css)
+  again.dataset.icon = 'refresh';
   bar.append(f.input, count, again);
   const grouped = button(_t('Group by method'), () => { s.grouped = !s.grouped; redraw(); }, 'chip',
     _t('Group requests by model and method, or by route when there is none'));

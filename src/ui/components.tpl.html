@@ -6,6 +6,11 @@
   <span class="pill" data-ref="pill"></span>
 </template>
 
+<!-- An icon of the set, alone in the content (components.ts → icon, marks); its name and character set by the code. -->
+<template data-tpl="icon">
+  <span class="ic" data-ref="ic"></span>
+</template>
+
 <!-- Nothing to show, and why. -->
 <template data-tpl="empty">
   <div class="empty" data-ref="text"></div>
@@ -79,7 +84,7 @@
 
 <!-- Opens /odoo/<path> of the inspected Odoo in a new tab (components.ts → odooLink). -->
 <template data-tpl="odoo-link">
-  <a class="btn" target="_blank" rel="noopener" data-ref="link">↗</a>
+  <a class="btn" target="_blank" rel="noopener" data-ref="link"></a>
 </template>
 
 <!-- A block of code to read (code.ts → xmlCode): one code-line per line, its number then its tokens. -->
@@ -106,9 +111,9 @@
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
 </template>
-<!-- An icon copying a block of text (components.ts → copyButton); the check shows once copied. -->
+<!-- An icon copying a block of text (components.ts → copyButton); it turns into the check once copied (panel.css). -->
 <template data-tpl="copy-btn">
-  <button type="button" class="copy-btn" data-ref="button"><span class="copy-icons" aria-hidden="true"><svg class="i-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+  <button type="button" class="copy-btn" data-icon="copy" data-ref="button"></button>
 </template>
 <!-- One coloured token (tok-* classes: panel.css, they follow the theme). -->
 <template data-tpl="tok">
@@ -183,7 +188,40 @@
   <button type="button" role="radio" aria-checked="false" data-ref="button"></button>
 </template>
 
-<!-- Why something is missing (rights), or a hint (parts.ts → note). -->
+<!-- The plain pieces every tab builds with (parts.ts): a button and its small size, a block, a wrapping row, a toolbar,
+     a piece of text, a link opening a new tab, a block's title, a plain list. -->
+<template data-tpl="btn">
+  <button type="button" class="btn" data-ref="button"></button>
+</template>
+<template data-tpl="chip">
+  <button type="button" class="chip" data-ref="button"></button>
+</template>
+<template data-tpl="box">
+  <div data-ref="box"></div>
+</template>
+<template data-tpl="row">
+  <div class="row" data-ref="row"></div>
+</template>
+<template data-tpl="toolbar">
+  <div class="toolbar" data-ref="bar"></div>
+</template>
+<template data-tpl="text">
+  <span data-ref="text"></span>
+</template>
+<template data-tpl="link">
+  <a target="_blank" rel="noreferrer" data-ref="link"></a>
+</template>
+<template data-tpl="sub-title">
+  <h4 class="story-title" data-ref="title"></h4>
+</template>
+<template data-tpl="plain-list">
+  <ul class="plain" data-ref="list"></ul>
+</template>
+<template data-tpl="plain-item">
+  <li data-ref="item"></li>
+</template>
+
+<!-- Why something is missing (rights), a hint, or a table's legend (parts.ts → note). -->
 <template data-tpl="note">
   <div class="note" data-ref="text"></div>
 </template>

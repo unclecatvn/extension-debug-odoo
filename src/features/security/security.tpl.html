@@ -46,7 +46,7 @@
   </div>
 </template>
 <template data-tpl="applied">
-  <div class="alert ok" data-ref="bar"><span class="grow" data-ref="text"></span><button type="button" class="chip" data-ref="close">×</button></div>
+  <div class="alert ok" data-ref="bar"><span class="grow" data-ref="text"></span><button type="button" class="chip" data-icon="close" data-ref="close" title="Close" aria-label="Close" data-i18n="title,aria-label"></button></div>
 </template>
 
 <!-- A view: its heading line (what it is about, its tools), then its tables. -->
@@ -81,29 +81,8 @@
 </template>
 
 <!-- Lists and boxes. -->
-<template data-tpl="plain-list">
-  <ul class="plain" data-ref="list"></ul>
-</template>
-<template data-tpl="plain-item">
-  <li data-ref="item"></li>
-</template>
-<template data-tpl="toolbar">
-  <div class="toolbar" data-ref="bar"></div>
-</template>
 <template data-tpl="count">
   <span class="muted" data-ref="text"></span>
-</template>
-<template data-tpl="box">
-  <div data-ref="box"></div>
-</template>
-<template data-tpl="button">
-  <button type="button" class="btn" data-ref="button"></button>
-</template>
-<template data-tpl="chip">
-  <button type="button" class="chip" data-ref="button"></button>
-</template>
-<template data-tpl="sub-title">
-  <h4 class="story-title" data-ref="title"></h4>
 </template>
 
 <!-- Findings: one per line, by level. -->

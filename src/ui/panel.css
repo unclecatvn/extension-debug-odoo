@@ -87,7 +87,6 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .seg button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
 .icon-btn { display: grid; place-items: center; border: 0; background: none; border-radius: var(--r); width: 28px; height: 28px; padding: 0; font-size: 0; color: var(--muted); }
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
-.icon-btn::before { content: ''; width: 16px; height: 16px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
 .icon-btn.spin::before { animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
@@ -97,9 +96,8 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .tabs button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 30px; padding: 0 6px;
   border: 0; border-radius: 4px; background: none; color: var(--muted); font-size: 0; white-space: nowrap; transition: flex-grow .15s, color .15s; }
 .tabs button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } /* no room left: "Transl…", never out of the button */
-.tabs button::before { content: ''; flex: none; width: 16px; height: 16px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
 .tabs button:hover:not(.active) { color: var(--fg); background: var(--hover); }
-.tabs button.active { flex: 0 1 auto; min-width: 28px; padding: 0 8px; color: var(--fg); font-size: var(--fs-sm); font-weight: 600; background: var(--surface); box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
+.tabs button.active { flex: 0 1 auto; min-width: 28px; padding: 0 8px; color: var(--fg); font-size: var(--fs-sm); font-weight: 600; background: var(--accent-soft); } /* selected, as a row is: the tint, and the icon in the accent */
 .tabs button.active::before { background: var(--accent); }
 /* Narrow panel (docs/UI.md → Shell): two rows above the content. The header line: the mark, the context (model, id, view
    type; a long model ellipsises, the action's name gives way first), the Odoo version, the window buttons. The tab strip:
@@ -116,22 +114,67 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
   .tabs button.active > span { position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; max-width: calc(100% - 320px);
     font-size: var(--fs-sm); font-weight: 600; color: var(--fg); white-space: nowrap; pointer-events: none; }
 }
-/* line icons (Lucide, ISC): masks, so they take the text color */
-[data-tab=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8'/></svg>"); }
-[data-tab=view] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 9h18M9 21V9'/></svg>"); }
-[data-tab=rpc] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4'/></svg>"); }
-[data-tab=code] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m4 17 6-6-6-6M12 19h8'/></svg>"); }
-[data-tab=security] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/></svg>"); }
-[data-tab=translations] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6'/></svg>"); }
-[data-tab=apps] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='7' height='7' x='3' y='3' rx='1'/><rect width='7' height='7' x='14' y='3' rx='1'/><rect width='7' height='7' x='14' y='14' rx='1'/><rect width='7' height='7' x='3' y='14' rx='1'/></svg>"); }
-[data-tab=menus] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h16M4 6h16M4 18h16'/></svg>"); }
-[data-tab=perf] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg>"); }
-#refresh, .chip.reload { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8'/><path d='M21 3v5h-5'/></svg>"); }
-#minimize { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/></svg>"); }
-#full { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/></svg>"); }
-#full[aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m14 10 7-7M20 10h-6V4M3 21l7-7M4 14h6v6'/></svg>"); }
-#detach { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3'/></svg>"); }
-#attach { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6M3 3l9 9M3 9V3h6'/></svg>"); }
+/* Icons (docs/UI.md → Icons): one set, Lucide (ISC), each drawn once here on its 24px grid, its stroke 1.5px at every
+   size (non-scaling-stroke: a small icon is not a thin one), painted as a mask: an icon takes the colour of the text it
+   sits in. data-icon="name" puts one before an element's text (a button, a tab, a tag); icon() and marks()
+   (ui/components.ts) put one in the content. A selector beside a name takes that icon without the attribute (a state:
+   pressed, copied; a kind of alert). Three sizes: 16px in a control, 14px in a line of text, 12px in a chip, a tag or a
+   small mark. npm run check:ui: every name used exists. */
+[data-icon]::before, .pill.lock::before, .alert:is(.ok, .err, .warn, .med, .info)::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, .facet-x::before,
+.json-branch > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after {
+  content: ''; display: inline-block; flex: none; width: var(--ic, 16px); height: var(--ic, 16px); background: currentColor; mask: var(--icon) center / contain no-repeat; vertical-align: middle; }
+.ic { display: inline-flex; vertical-align: middle; font-size: 0; } /* a mark alone in the content: its character stays in the page, unseen (copied, read aloud) */
+.chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, .json-branch > summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .popup .info { --ic: 12px; }
+.ic, .chip[data-icon], .copy-btn, a[target=_blank]:empty { --ic: 14px; } /* a small button's icon is a control's, one size down */
+.btn[data-icon]:not(:empty)::before { margin-inline-end: 6px; }
+:is(.chip, .pill)[data-icon]:not(:empty)::before, .pill.lock::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, tbody.foldable .mx-section th::before { margin-inline-end: 4px; }
+.copied::after, a[target=_blank]:not(:empty)::after { margin-inline-start: 4px; }
+.copied::after { color: var(--ok); }
+.tabs button::before, .icon-btn::before, .aside-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
+.popup .info::before { color: var(--muted); }
+[data-icon=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"); }
+[data-icon=view] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 9h18'/><path d='M9 21V9'/></svg>"); }
+[data-icon=rpc] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M8 3 4 7l4 4'/><path d='M4 7h16'/><path d='m16 21 4-4-4-4'/><path d='M20 17H4'/></svg>"); }
+[data-icon=security] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/></svg>"); }
+[data-icon=translations] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m5 8 6 6'/><path d='m4 14 6-6 2-3'/><path d='M2 5h12'/><path d='M7 2h1'/><path d='m22 22-5-10-5 10'/><path d='M14 18h6'/></svg>"); }
+[data-icon=apps] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='7' height='7' x='3' y='3' rx='1'/><rect width='7' height='7' x='14' y='3' rx='1'/><rect width='7' height='7' x='14' y='14' rx='1'/><rect width='7' height='7' x='3' y='14' rx='1'/></svg>"); }
+[data-icon=menus] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M4 5h16'/><path d='M4 12h16'/><path d='M4 19h16'/></svg>"); }
+[data-icon=perf] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2'/></svg>"); }
+[data-icon=code] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M12 19h8'/><path d='m4 17 6-6-6-6'/></svg>"); }
+[data-icon=refresh] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8'/><path d='M21 3v5h-5'/></svg>"); }
+[data-icon=minimize] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 12h14'/></svg>"); }
+[data-icon=expand] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='m21 3-7 7'/><path d='m3 21 7-7'/><path d='M9 21H3v-6'/></svg>"); }
+[data-icon=shrink], #full[aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m14 10 7-7'/><path d='M20 10h-6V4'/><path d='m3 21 7-7'/><path d='M4 14h6v6'/></svg>"); }
+[data-icon=detach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
+[data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
+[data-icon=external], a[target=_blank] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
+[data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
+[data-icon=check], .chip[aria-pressed=true], .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
+[data-icon=chevron-down] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m6 9 6 6 6-6'/></svg>"); }
+[data-icon=chevron-right], .json-branch > summary, tbody.foldable .mx-section th { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m9 18 6-6-6-6'/></svg>"); }
+[data-icon=ok], .alert.ok { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m16 9-5.5 5.5L8 12'/></svg>"); }
+[data-icon=error], .alert.err { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m15 9-6 6'/><path d='m9 9 6 6'/></svg>"); }
+[data-icon=warning], .alert:is(.warn, .med) { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/><path d='M12 9v4'/><path d='M12 17h.01'/></svg>"); }
+[data-icon=info], .alert.info { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>"); }
+[data-icon=dot] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='6' fill='black' stroke='none'/></svg>"); }
+[data-icon=half] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='M12 18a6 6 0 0 0 0-12z'/></svg>"); }
+[data-icon=ring] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='5.5'/></svg>"); }
+[data-icon=plus] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 12h14'/><path d='M12 5v14'/></svg>"); }
+[data-icon=lock], .pill.lock { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"); }
+[data-icon=users] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><path d='M16 3.128a4 4 0 0 1 0 7.744'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><circle cx='9' cy='7' r='4'/></svg>"); }
+[data-icon=star] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/></svg>"); }
+[data-icon=play] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/></svg>"); }
+[data-icon=pick] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><line x1='22' x2='18' y1='12' y2='12'/><line x1='6' x2='2' y1='12' y2='12'/><line x1='12' x2='12' y1='6' y2='2'/><line x1='12' x2='12' y1='22' y2='18'/></svg>"); }
+[data-icon=download] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M12 15V3'/><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><path d='m7 10 5 5 5-5'/></svg>"); }
+[data-icon=timer] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/></svg>"); }
+[data-icon=copy] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='14' height='14' x='8' y='8' rx='2' ry='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/></svg>"); }
+[data-icon=trash] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M10 11v6'/><path d='M14 11v6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6'/><path d='M3 6h18'/><path d='M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/></svg>"); }
+[data-icon=globe] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/><path d='M2 12h20'/></svg>"); }
+[data-icon=tag] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/><circle cx='7.5' cy='7.5' r='.5' fill='currentColor'/></svg>"); }
+[data-icon=database] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5v14a9 3 0 0 0 18 0V5'/><path d='M3 12a9 3 0 0 0 18 0'/></svg>"); }
+[data-icon=bookmark] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z'/></svg>"); }
+[data-icon=history] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/><path d='M3 3v5h5'/><path d='M12 7v5l4 2'/></svg>"); }
+[data-icon=help] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5'/><path d='M12 17h.01'/></svg>"); }
 
 /* ---------- content ---------- */
 main { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; } /* container: lists turn into tables when wide */
@@ -158,17 +201,17 @@ details.card { margin-top: 0; }
 /* Alert (docs/UI.md → Components): what happened or what is wrong, where it happened: a mark, the text, an action or
    two. Tinted by its kind, and never by colour alone (the mark). errBox() is the .err one, with Odoo's traceback folded. */
 .alert { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 8px 12px; border-radius: var(--r); background: var(--hover); white-space: pre-wrap; overflow-wrap: anywhere; }
-.alert::before { flex: none; font-weight: 600; }
+.alert::before { align-self: flex-start; margin-top: 1px; } /* level with the first line */
 .alert > :is(span, strong):first-child { flex: 1 1 0; min-width: 0; }
 .alert > details { flex-basis: 100%; }
 .alert.ok { background: var(--ok-soft); }
-.alert.ok::before { content: '✓'; color: var(--ok); }
+.alert.ok::before { color: var(--ok); }
 .alert.err { background: var(--err-soft); }
-.alert.err::before { content: '✗'; color: var(--err); }
+.alert.err::before { color: var(--err); }
 .alert:is(.warn, .med) { background: var(--warn-soft); }
-.alert:is(.warn, .med)::before { content: '⚠'; color: var(--warn); }
+.alert:is(.warn, .med)::before { color: var(--warn); }
 .alert.info { background: var(--info-soft); }
-.alert.info::before { content: 'ℹ'; color: var(--info); }
+.alert.info::before { color: var(--info); }
 .muted { color: var(--muted); }
 .note { color: var(--muted); font-size: var(--fs-xs); margin: 8px 0 0; }
 /* spacing inside a padding-less .card-body (lists, tables…) */
@@ -186,7 +229,6 @@ details.card { margin-top: 0; }
 .rpc-draft { margin: 0 8px 8px; padding: 8px 12px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .rpc-draft > .row { align-items: center; }
 .rpc-draft h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; }
-.rpc-draft .close { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M18 6 6 18M6 6l12 12'/></svg>"); width: 24px; height: 24px; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
 /* Filters stay on top while the list scrolls. */
@@ -224,7 +266,6 @@ select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; ba
    a third size is needed. */
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); min-height: 24px; padding: 2px 8px; white-space: nowrap; font-weight: 600; } /* 24px: the least a target is */
 .chip[aria-pressed] { border-radius: 999px; font-weight: 400; }
-.chip[aria-pressed=true]::before { content: '✓'; margin-inline-end: 4px; } /* on: never by colour alone */
 .btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: var(--r); padding: 4px 8px; text-decoration: none; font-weight: 600; }
 .btn:hover, .chip:not([aria-pressed]):hover { background: var(--hover); border-color: var(--border); }
 
@@ -356,7 +397,6 @@ summary:hover { color: var(--fg); }
 /* copy a name with one click (the row's own click still expands it) */
 .copy { border: 0; background: none; padding: 0; color: inherit; cursor: copy; text-align: start; overflow-wrap: anywhere; }
 .copy:hover { text-decoration: underline dotted; }
-.copied::after { content: ' ✓'; color: var(--ok); }
 
 /* toolbar popup + options page (src/popup/) */
 body.popup { width: 320px; height: auto; display: block; padding-bottom: 12px; background: var(--surface); }
@@ -370,10 +410,6 @@ body.popup { width: 320px; height: auto; display: block; padding-bottom: 12px; b
 .popup .info { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: none; }
 .popup .info:first-child { flex: 0 1 auto; }
 .popup .info > span { overflow: hidden; text-overflow: ellipsis; }
-.popup .info::before { content: ''; flex: none; width: 12px; height: 12px; background: var(--muted); mask: var(--icon) center / contain no-repeat; }
-[data-info=host] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20'/></svg>"); }
-[data-info=version] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z'/><circle cx='7.5' cy='7.5' r='1'/></svg>"); }
-[data-info=db] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0'/></svg>"); }
 .pop-select { width: 100%; padding: 6px 8px; padding-inline-end: 32px; font-size: var(--fs-sm); }
 .pop-check { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-top: 8px; font-size: var(--fs-sm); cursor: pointer; }
 #shortcuts { color: var(--muted); font-size: var(--fs-sm); }
@@ -439,10 +475,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .copy-btn { position: absolute; top: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
   border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
 .copy-btn:hover, .copy-btn:focus-visible { background: var(--line); color: var(--fg); text-decoration: none; }
-.copy-btn .copy-icons { display: grid; }
-.copy-btn .i-check, .copy-btn.copied .i-copy { display: none; }
-.copy-btn.copied .i-check { display: block; color: var(--ok); }
-.copy-btn.copied::after { content: none; } /* the check icon replaces the ✓ text of other copy buttons */
+.copy-btn.copied { color: var(--ok); }
+.copy-btn.copied::after { content: none; } /* its own icon turns into the check */
 .table-wrap td { font-family: var(--mono); font-size: var(--fs-xs); white-space: pre-wrap; }
 /* Code tab: suggestions under the caret (left / top set by suggest.js) */
 .suggest { font: var(--sans); /* not the editor's monospace, which it sits in */ position: absolute; z-index: 5; min-width: 220px; max-width: 100%; list-style: none; margin: 0; padding: 2px 0; max-height: 180px; overflow: auto;
@@ -471,7 +505,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .searchbar:focus-within { outline: 2px solid var(--focus); border-color: var(--focus); }
 .searchbar .facets { display: contents; }
 .facet { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px; padding-inline-start: 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
-.facet-x { border: 0; background: none; color: inherit; min-width: 24px; min-height: 24px; padding: 0 4px; line-height: 1; cursor: pointer; }
+.facet-x { display: inline-grid; place-items: center; border: 0; background: none; color: inherit; min-width: 24px; min-height: 24px; padding: 0; cursor: pointer; }
 .form .searchbar input[type=text] { flex: 1; min-width: 90px; border: 0; background: none; outline: none; padding: 4px 2px; }
 .search-toggle { align-self: stretch; min-height: 26px; border: 0; border-inline-start: 1px solid var(--line); background: none; color: var(--muted); padding: 0 8px; cursor: pointer; } /* ▾: easy to hit */
 .search-toggle[aria-expanded=true] { color: var(--accent); background: var(--accent-soft); }
@@ -485,7 +519,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .search-item { flex: none; border: 0; background: none; text-align: start; padding: 4px 6px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search-item:hover { background: var(--hover); }
 .search-item[aria-pressed=true] { color: var(--accent); font-weight: 600; }
-.search-item[aria-pressed=true]::before { content: '✓ '; }
 .picker-head > input { flex: 1; min-width: 0; }
 .count-note { font-weight: normal; }
 .searchbar .count-note { font-size: var(--fs-xs); white-space: nowrap; }
@@ -577,8 +610,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 }
 .btn.warn { color: var(--warn); } /* rpc.tab.ts: Copy as cURL wrote warnings (unnamed JSON-2 arguments); its title lists them */
 .pill.lock { white-space: normal; text-align: start; } /* record.tab.ts: a field's groups=, by name: long names wrap */
-.pill.lock::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-inline-end: 4px; vertical-align: -1px; background: currentColor;
-  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>") center / contain no-repeat; }
 /* view.tab.ts: views of an inheritance tree that don't touch the traced field step back */
 .list > li.untouched { opacity: .6; }
 .list > li.untouched:hover, .list > li.untouched.open { opacity: 1; }
@@ -638,8 +669,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .json { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; padding-inline-start: 24px; max-height: 60vh; overflow: auto; }
 .json-branch > summary { display: block; list-style: none; cursor: pointer; position: relative; }
 .json-branch > summary::-webkit-details-marker { display: none; }
-.json-branch > summary::before { content: '▸'; position: absolute; inset-inline-start: -14px; color: var(--muted); font-size: var(--fs-xs); }
-.json-branch[open] > summary::before { content: '▾'; }
+.json-branch > summary::before { position: absolute; inset-inline-start: -16px; top: 3px; color: var(--muted); transition: rotate .15s; }
+.json-branch[open] > summary::before { rotate: 90deg; }
 .json-branch > summary:hover { background: var(--hover); }
 .json-count { color: var(--muted); font: var(--fs-xs) var(--font); margin: 0 6px; }
 .json-branch[open] > summary .json-folded { display: none; }
@@ -701,9 +732,9 @@ table.matrix { background: var(--surface); border: 1px solid var(--line); border
 .mx-section th { background: var(--bg); color: var(--fg); font-size: var(--fs-xs); font-weight: 600; text-align: start; }
 .mx-note { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
 tbody.foldable .mx-section { cursor: pointer; }
-tbody.foldable .mx-section th::before { content: '▾'; display: inline-block; width: 14px; color: var(--muted); }
-tbody.foldable.folded .mx-section th::before { content: '▸'; }
-[dir=rtl] tbody.foldable.folded .mx-section th::before { content: '◂'; }
+tbody.foldable .mx-section th::before { color: var(--muted); rotate: 90deg; transition: rotate .15s; }
+tbody.foldable.folded .mx-section th::before { rotate: none; }
+[dir=rtl] tbody.foldable.folded .mx-section th::before { scale: -1 1; }
 tbody.folded tr:not(.mx-section) { display: none; }
 .mx-label .row { align-items: center; }
 .mx-label .meta { margin-top: 2px; }
@@ -965,21 +996,16 @@ textarea.code { max-height: none; }
 
 /* ⟳ in a line (Code: Runs on, Perf: the requests): the reload icon of the header, as a round chip */
 .chip.reload { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; font-size: 0; line-height: 0; }
-.chip.reload::before { content: ''; width: 13px; height: 13px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
 
 /* Code: Snippets, History, Guide open the pane beside the editor. An icon, its name too when the panel has room (the
    tooltip and aria-label name it either way): the bar keeps two lines on the narrow panel */
 .aside-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 26px; }
-.aside-btn::before { content: ''; flex: none; width: 14px; height: 14px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
 .aside-btn[data-aside=guide] { width: 26px; padding: 0; }
 .aside-btn[data-aside=guide] > span { display: none; } /* "?": the icon says it */
 @container (max-width: 599.98px) {
   .aside-btn { width: 26px; padding: 0; }
   .aside-btn > span { display: none; }
 }
-[data-aside=snippets] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z'/></svg>"); }
-[data-aside=history] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/><path d='M3 3v5h5M12 7v5l4 2'/></svg>"); }
-[data-aside=guide] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01'/></svg>"); }
 
 /* Code › History (code.history.ts): a note and Clear, the runs one line each (scrolling past six), the one picked */
 .history { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }

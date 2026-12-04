@@ -4,10 +4,11 @@
 //   ring must pass like everyone's, the palette's own colours (accent, status, keyword) are listed as notes.
 // - scales: spacing, corner radius, font size, weight and line height take their values from the scales, and no colour
 //   is written outside the :root palettes.
+// - icons: every icon named in src/ (data-icon="…", dataset.icon = '…', icon('…'), a mark's icon) is drawn in the set.
 // --strict (what `npm run check:ui` runs) exits 1 on a finding; without it the script only reports. --list prints
 // every line off a scale and every note.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { glob, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const FILE = 'src/ui/panel.css';
@@ -134,6 +135,18 @@ for (const [name, vars, dark, own] of themes) {
   }
 }
 
+// icons: the names the source uses against the ones the stylesheet draws
+const drawn = new Set([...css.matchAll(/\[data-icon=([\w-]+)\]/g)].map((m) => m[1]!));
+const unknown: string[] = [];
+for await (const file of glob('src/**/*.{ts,html}', { cwd: join(import.meta.dirname, '..') })) {
+  const text = await readFile(join(import.meta.dirname, '..', file), 'utf8');
+  const used = [...text.matchAll(/data-icon="([\w-]+)"|dataset\.icon = '([\w-]+)'|\bicon\('([\w-]+)'|'[✓✗●◐○⚠★⟳]': '([\w-]+)'/g)].map((m) => m[1] ?? m[2] ?? m[3] ?? m[4]!);
+  // a name chosen among several: { guide: 'help', … }[which]
+  for (const m of text.matchAll(/dataset\.icon = \{([^}]*)\}/g)) used.push(...[...m[1]!.matchAll(/: '([\w-]+)'/g)].map((x) => x[1]!));
+  for (const name of new Set(used)) if (!drawn.has(name)) unknown.push(`${file}: ${name}`);
+}
+assert.ok(drawn.size, `${FILE}: no icon found`);
+
 const listing = process.argv.includes('--list');
 console.log(`Contrast, ${themes.length} themes: ${fails.length} below the minimum`);
 for (const f of fails) console.log(`  ${f}`);
@@ -148,6 +161,9 @@ for (const rule of new Set(offs.map((o) => o.rule))) {
 }
 if (listing) for (const o of offs) console.log(`    ${o.where}`);
 
-const findings = fails.length + offs.length;
+console.log(`Icons: ${drawn.size} in the set, ${unknown.length} named in src/ and not drawn`);
+for (const u of unknown) console.log(`  ${u}`);
+
+const findings = fails.length + offs.length + unknown.length;
 if (findings && process.argv.includes('--strict')) process.exit(1);
-console.log(findings ? `${findings} findings (--list prints every line)` : '✓ the stylesheet follows docs/UI.md: contrast and scales');
+console.log(findings ? `${findings} findings (--list prints every line)` : '✓ the stylesheet follows docs/UI.md: contrast, scales and icons');

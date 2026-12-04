@@ -14,26 +14,26 @@
       <div id="status" class="context" data-i18n="text">Connecting…</div>
       <span id="odoo-version"></span>
       <span class="spacer"></span>
-      <button id="refresh" class="icon-btn" title="Reload Data" aria-label="Reload Data" data-i18n="title,aria-label">⟳</button>
-      <!-- the panel's own place, apart from ⟳: its window, full screen, then − at the end, where a window's close sits.
+      <button id="refresh" class="icon-btn" data-icon="refresh" title="Reload Data" aria-label="Reload Data" data-i18n="title,aria-label"></button>
+      <!-- the panel's own place, apart from Reload: its window, full screen, then − at the end, where a window's close sits.
            In the page: open in its own window; in its own window: back into the page, alone (index.ts removes the rest). -->
       <span class="win-btns">
-        <button id="detach" class="icon-btn" title="Open in Its Own Window (for a second screen)" aria-label="Open in Its Own Window" data-i18n="title,aria-label">⧉</button>
-        <button id="attach" class="icon-btn" title="Back into the Odoo Page" aria-label="Back into the Odoo Page" data-i18n="title,aria-label">⧈</button>
-        <button id="full" class="icon-btn" title="Full Screen (Esc to exit)" aria-label="Full Screen" aria-pressed="false" data-i18n="title,aria-label">⤢</button>
-        <button id="minimize" class="icon-btn" title="Minimize (the Odoo Debug button reopens it)" aria-label="Minimize" data-i18n="title,aria-label">−</button>
+        <button id="detach" class="icon-btn" data-icon="detach" title="Open in Its Own Window (for a second screen)" aria-label="Open in Its Own Window" data-i18n="title,aria-label"></button>
+        <button id="attach" class="icon-btn" data-icon="attach" title="Back into the Odoo Page" aria-label="Back into the Odoo Page" data-i18n="title,aria-label"></button>
+        <button id="full" class="icon-btn" data-icon="expand" title="Full Screen (Esc to exit)" aria-label="Full Screen" aria-pressed="false" data-i18n="title,aria-label"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" title="Minimize (the Odoo Debug button reopens it)" aria-label="Minimize" data-i18n="title,aria-label"></button>
       </span>
     </div>
     <nav class="tabs" role="tablist">
-      <button role="tab" id="tab-record" data-tab="record" aria-controls="record" tabindex="0" class="active" aria-selected="true"><span data-i18n="text">Record</span></button>
-      <button role="tab" id="tab-view" data-tab="view" aria-controls="view" tabindex="-1" aria-selected="false"><span data-i18n="text">View</span></button>
-      <button role="tab" id="tab-rpc" data-tab="rpc" aria-controls="rpc" tabindex="-1" aria-selected="false"><span data-i18n="text">RPC</span></button>
-      <button role="tab" id="tab-security" data-tab="security" aria-controls="security" tabindex="-1" aria-selected="false"><span data-i18n="text">Security</span></button>
-      <button role="tab" id="tab-translations" data-tab="translations" aria-controls="translations" tabindex="-1" aria-selected="false"><span data-i18n="text">Translations</span></button>
-      <button role="tab" id="tab-apps" data-tab="apps" aria-controls="apps" tabindex="-1" aria-selected="false"><span data-i18n="text">Apps</span></button>
-      <button role="tab" id="tab-menus" data-tab="menus" aria-controls="menus" tabindex="-1" aria-selected="false"><span data-i18n="text">Menus</span></button>
-      <button role="tab" id="tab-perf" data-tab="perf" aria-controls="perf" tabindex="-1" aria-selected="false"><span data-i18n="text">Perf</span></button>
-      <button role="tab" id="tab-code" data-tab="code" aria-controls="code" tabindex="-1" aria-selected="false"><span data-i18n="text">Code</span></button>
+      <button role="tab" id="tab-record" data-tab="record" data-icon="record" aria-controls="record" tabindex="0" class="active" aria-selected="true"><span data-i18n="text">Record</span></button>
+      <button role="tab" id="tab-view" data-tab="view" data-icon="view" aria-controls="view" tabindex="-1" aria-selected="false"><span data-i18n="text">View</span></button>
+      <button role="tab" id="tab-rpc" data-tab="rpc" data-icon="rpc" aria-controls="rpc" tabindex="-1" aria-selected="false"><span data-i18n="text">RPC</span></button>
+      <button role="tab" id="tab-security" data-tab="security" data-icon="security" aria-controls="security" tabindex="-1" aria-selected="false"><span data-i18n="text">Security</span></button>
+      <button role="tab" id="tab-translations" data-tab="translations" data-icon="translations" aria-controls="translations" tabindex="-1" aria-selected="false"><span data-i18n="text">Translations</span></button>
+      <button role="tab" id="tab-apps" data-tab="apps" data-icon="apps" aria-controls="apps" tabindex="-1" aria-selected="false"><span data-i18n="text">Apps</span></button>
+      <button role="tab" id="tab-menus" data-tab="menus" data-icon="menus" aria-controls="menus" tabindex="-1" aria-selected="false"><span data-i18n="text">Menus</span></button>
+      <button role="tab" id="tab-perf" data-tab="perf" data-icon="perf" aria-controls="perf" tabindex="-1" aria-selected="false"><span data-i18n="text">Perf</span></button>
+      <button role="tab" id="tab-code" data-tab="code" data-icon="code" aria-controls="code" tabindex="-1" aria-selected="false"><span data-i18n="text">Code</span></button>
     </nav>
   </header>
   <main>

@@ -1,6 +1,7 @@
 // The panel's small components: markup in components.tpl.html, styles in panel.css. Odoo data only ever goes through
 // textContent. List widgets: lists.ts.
 import { _t, translateDom } from '../i18n/i18n.ts';
+import { markPieces } from './dom.ts';
 import { templates } from './template.ts';
 import html from './components.tpl.html';
 
@@ -9,9 +10,22 @@ export const tpl = templates(html, translateDom);
 
 export type PillKind = '' | 'ok' | 'err' | 'med' | 'low' | 'high' | 'info' | 'accent';
 
+/** An icon of the panel's set (panel.css → Icons), alone in the content. `char`: the character it stands for, kept in
+ * the page unseen (what is copied and read aloud). An icon before a button's or a tag's text is its data-icon. */
+export function icon(name: string, char = ''): HTMLSpanElement {
+  const { ic } = tpl('icon', { ic: HTMLSpanElement }).refs;
+  ic.dataset.icon = name;
+  ic.textContent = char;
+  return ic;
+}
+
+/** `text` as nodes, the marks in it (✓ ✗ ● ◐ ○ ⚠ ★ ⟳) drawn as icons of the set: a legend, a table's cell, a sentence
+ * starting with one. The same mark is the same drawing everywhere, whatever the system's fonts. */
+export const marks = (text: string): (string | HTMLSpanElement)[] => markPieces(text).map(([piece, name]) => (name ? icon(name, piece) : piece));
+
 export function pill(text: string, kind: PillKind = ''): HTMLSpanElement {
   const { pill: p } = tpl('pill', { pill: HTMLSpanElement }).refs;
-  p.textContent = text;
+  p.append(...marks(text));
   if (kind) p.classList.add(kind);
   return p;
 }
@@ -125,11 +139,13 @@ export function listHead(main: string, desc: string): HTMLElement {
   return root;
 }
 
-/** Opens /odoo/<path> (e.g. res.partner/7) of the inspected Odoo in a new tab (the inspected tab stays put). */
-export function odooLink(origin: string, path: string, text = '↗'): HTMLAnchorElement {
+/** Opens /odoo/<path> (e.g. res.partner/7) of the inspected Odoo in a new tab (the inspected tab stays put): `text`,
+ * or the new-tab arrow alone (panel.css draws it after every link that opens a tab). */
+export function odooLink(origin: string, path: string, text = ''): HTMLAnchorElement {
   const { link } = tpl('odoo-link', { link: HTMLAnchorElement }).refs;
   link.href = `${origin}/odoo/${path}`;
   link.title = _t('Open /odoo/%s', path);
+  if (!text) link.setAttribute('aria-label', link.title);
   link.textContent = text;
   return link;
 }

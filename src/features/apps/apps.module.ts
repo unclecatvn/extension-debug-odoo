@@ -12,7 +12,7 @@
 //   Uninstall     Odoo's own preview (base.module.uninstall): the modules removed with it, the models whose data is
 //                 dropped; then confirm, then type its name
 import { N_, _t } from '../../i18n/i18n.ts';
-import { copyable, kv, odooLink, pill } from '../../ui/components.ts';
+import { copyable, kv, marks, odooLink, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
@@ -95,7 +95,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
   };
   const pickChip = button(e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick'), () => {
     e.togglePick(m.name);
-    pickChip.textContent = e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick');
+    pickChip.replaceChildren(...marks(e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick')));
   }, 'chip', _t('Add to or remove from the picked modules'));
   const uninstallPart = installed ? uninstallFold() : null;
   h.actions.append(...[
@@ -103,7 +103,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     (m.state === 'installed' || m.state === 'to upgrade') && op(_t('Upgrade'), _t('Upgrade it now (and the modules depending on it)'), (begin) => upgrade([m.name], c.a, begin)),
     uninstallPart && button(_t('Uninstall…'), () => { uninstallPart.open = true; uninstallPart.scrollIntoView({ block: 'nearest' }); }, 'btn', _t('See what it would remove, then confirm')),
     pickChip,
-    odooLink(origin, formPath(m.id), _t('Form ↗')),
+    odooLink(origin, formPath(m.id), _t('Form')),
   ].filter((x): x is HTMLButtonElement | HTMLAnchorElement => !!x));
   h.box.append(ul);
 
@@ -113,7 +113,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     const [d, own] = await Promise.all([detail, hasIndexHtml(m.name)]);
     const page = `${origin}/${m.name}/static/description/index.html`;
     const source = row(text(own ? _t('From static/description/index.html') : _t('From the manifest\'s description (RST) or the README'), 'muted'),
-      own && link(_t('Open the page ↗'), page));
+      own && link(_t('Open the page'), page));
     if (!d.description_html) return box(source, note(_t('No description.')));
     return box(source, descriptionFrame(origin, d.description_html));
   }, true));

@@ -8,7 +8,7 @@ import { _t } from '../../i18n/i18n.ts';
 import { fieldsOf } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
-import { copyText, details, errBox, pill, pre } from '../../ui/components.ts';
+import { copyText, details, errBox, marks, pill, pre } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { RunResult } from './code.injected.ts';
@@ -129,7 +129,7 @@ function exportBar(rows: readonly Record<string, unknown>[], value: unknown): HT
     const b = button(label, () => { void copyText(make()).then(() => { b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1000); }); }, 'chip', hint);
     return b;
   };
-  const download = button('⤓ CSV', () => {
+  const download = button('CSV', () => {
     const url = URL.createObjectURL(new Blob([`﻿${toCsv(rows)}`], { type: 'text/csv;charset=utf-8' }));
     const a = link('', url);
     a.download = `odoo-debug-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`;
@@ -201,7 +201,7 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
 function big(v: unknown, kind: string, f: Fmt): HTMLElement {
   const r = tpl('big', { box: HTMLDivElement, value: HTMLSpanElement, kind: HTMLSpanElement }).refs;
   if (kind === 'number') { r.value.textContent = num(f, v as number); r.kind.textContent = Number.isInteger(v) ? 'int' : 'float'; }
-  else if (kind === 'boolean') { r.value.textContent = v ? '✓ true' : '✗ false'; r.value.className = v ? 'sym yes' : 'sym no'; r.kind.textContent = 'bool'; }
+  else if (kind === 'boolean') { r.value.append(...marks(v ? '✓ true' : '✗ false')); r.value.className = v ? 'sym yes' : 'sym no'; r.kind.textContent = 'bool'; }
   else if (kind === 'null') { r.value.textContent = 'null'; r.value.className = 'muted'; r.kind.textContent = _t('nothing'); }
   else if (kind === 'date') { const iso = (v as { $date: string }).$date; r.value.textContent = dateText(f, iso, false); r.kind.textContent = `date · ${iso}`; }
   else if (kind === 'datetime') { const iso = (v as { $datetime: string }).$datetime; r.value.textContent = dateText(f, iso, true); r.kind.textContent = `datetime · ${iso} UTC`; }

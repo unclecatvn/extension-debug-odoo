@@ -6,7 +6,7 @@ import { _t } from '../../i18n/i18n.ts';
 import { fill } from '../../ui/cards.ts';
 import { odooLink } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { note } from '../../ui/parts.ts';
+import { note, toolbar } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { modulesOfModel } from './apps.data.ts';
 import { isInstalled, moduleFilter, moduleGraph, pendingOf, searchText, simulateInstall, splitNames, versionDrift, type AppModule } from './apps.logic.ts';
@@ -126,8 +126,9 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     p.actions.append(
       activateBtn,
       op(_t('Upgrade'), _t('Upgrade the picked modules (must be installed)'), (list, begin) => upgrade(list, c.a, begin)),
-      op(_t('Open Forms ↗'), _t('Open each picked module\'s form in a new tab'), (list, begin) => openModuleForms(list, c.page.origin, begin)),
+      op(_t('Open Forms'), _t('Open each picked module\'s form in a new tab'), (list, begin) => openModuleForms(list, c.page.origin, begin)),
     );
+    ops.at(-1)!.dataset.icon = 'external';
     const clear = button(_t('Clear'), () => { for (const n of [...picked]) setPicked(n, false, false); save(); drawPicked(); apply(); }, 'chip', _t('Unpick every module'));
     p.actions.append(clear);
     // the modules defining or extending the screen's model not by Odoo S.A.: the ones being worked on, usually
@@ -163,7 +164,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
 
     const pending = pendingOf(mods);
     const warn = pending.length ? waitingLine(pending, c) : null;
-    const { bar: tools } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+    const tools = toolbar();
     tools.append(bar.root);
     return box(tools, warn, md.root, p.bar);
   });

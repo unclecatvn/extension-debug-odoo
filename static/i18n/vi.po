@@ -77,7 +77,7 @@ msgid "Translations"
 msgstr "Translations"
 
 #: src/entrypoints/panel/index.html:33
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:59
 msgid "Apps"
 msgstr "Apps"
 
@@ -97,32 +97,32 @@ msgstr "Perf"
 msgid "Code"
 msgstr "Code"
 
-#: src/entrypoints/panel/index.ts:56
 #: src/entrypoints/panel/index.ts:57
+#: src/entrypoints/panel/index.ts:58
 msgid "Cannot read this page: %s"
 msgstr "Không đọc được trang này: %s"
 
-#: src/entrypoints/panel/index.ts:56
+#: src/entrypoints/panel/index.ts:57
 msgid "The current tab is not an Odoo page."
 msgstr "Tab hiện tại không phải trang Odoo."
 
-#: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Not available on Odoo %s: %s"
 msgstr "Không dùng được trên Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:107
+#: src/entrypoints/panel/index.ts:108
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s chưa được kiểm thử: dùng phần hỗ trợ Odoo %s, một số card có thể lỗi."
 
-#: src/entrypoints/panel/index.ts:108
+#: src/entrypoints/panel/index.ts:109
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s cũ hơn mọi phiên bản được hỗ trợ: một số card có thể lỗi."
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "Database này thiếu các field panel cần cho Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:114
+#: src/entrypoints/panel/index.ts:117
 msgid "Odoo %s, supported"
 msgstr "Odoo %s, được hỗ trợ"
 
@@ -160,7 +160,7 @@ msgid "Shortcuts"
 msgstr "Phím tắt"
 
 #: src/entrypoints/popup/index.html:33
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 #: src/features/security/security.groups.ts:264
 #: src/features/security/security.tpl.html:10
 msgid "Change"
@@ -220,8 +220,8 @@ msgid "The module opened"
 msgstr "Module đang mở"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:100
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:58
+#: src/features/apps/apps.ui.ts:112
 msgid "Installed"
 msgstr "Đã cài"
 
@@ -239,7 +239,7 @@ msgid "Not on this server"
 msgstr "Không có trên server này"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:112
 msgid "Not installed"
 msgstr "Chưa cài"
 
@@ -283,7 +283,7 @@ msgid "2 levels"
 msgstr "2 cấp"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "Tất cả"
@@ -292,45 +292,45 @@ msgstr "Tất cả"
 msgid "Expand to the whole tab (Esc to exit)"
 msgstr "Phóng to cả tab (Esc để thoát)"
 
-#: src/features/apps/apps.graph.ts:75
+#: src/features/apps/apps.graph.ts:76
 msgid "Zoom out (Ctrl + wheel)"
 msgstr "Thu nhỏ (Ctrl + cuộn)"
 
-#: src/features/apps/apps.graph.ts:75
+#: src/features/apps/apps.graph.ts:76
 msgid "Zoom in (Ctrl + wheel)"
 msgstr "Phóng to (Ctrl + cuộn)"
 
-#: src/features/apps/apps.graph.ts:76
+#: src/features/apps/apps.graph.ts:77
 msgid "Fit"
 msgstr "Vừa khung"
 
-#: src/features/apps/apps.graph.ts:76
+#: src/features/apps/apps.graph.ts:77
 msgid "Fit the diagram to the width"
 msgstr "Thu sơ đồ vừa chiều ngang"
 
-#: src/features/apps/apps.graph.ts:125
+#: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:138
+#: src/features/apps/apps.modules.ts:139
 msgid "%s modules"
 msgstr "%s module"
 
-#: src/features/apps/apps.graph.ts:154
+#: src/features/apps/apps.graph.ts:155
 msgid "Open"
 msgstr "Mở"
 
-#: src/features/apps/apps.graph.ts:154
+#: src/features/apps/apps.graph.ts:155
 msgid "Open this module"
 msgstr "Mở module này"
 
-#: src/features/apps/apps.graph.ts:156
+#: src/features/apps/apps.graph.ts:157
 msgid "Arrows point to dependencies. Click a module for its chain to %s; double-click to open it."
 msgstr "Mũi tên chỉ tới module được phụ thuộc. Bấm một module để xem chuỗi tới %s; bấm đúp để mở."
 
-#: src/features/apps/apps.graph.ts:158
+#: src/features/apps/apps.graph.ts:159
 msgid "Hidden hubs: %s"
 msgstr "Module nền đã ẩn: %s"
 
-#: src/features/apps/apps.graph.ts:159
+#: src/features/apps/apps.graph.ts:160
 msgid "… and %s more not drawn"
 msgstr "… và %s module nữa không vẽ"
 
@@ -516,8 +516,8 @@ msgid "See what it would remove, then confirm"
 msgstr "Xem những gì sẽ bị gỡ, rồi xác nhận"
 
 #: src/features/apps/apps.module.ts:106
-msgid "Form ↗"
-msgstr "Form ↗"
+msgid "Form"
+msgstr "Form"
 
 #: src/features/apps/apps.module.ts:112
 msgid "Description"
@@ -532,8 +532,8 @@ msgid "From the manifest's description (RST) or the README"
 msgstr "Lấy từ description (RST) trong manifest hoặc README"
 
 #: src/features/apps/apps.module.ts:116
-msgid "Open the page ↗"
-msgstr "Mở trang ↗"
+msgid "Open the page"
+msgstr "Mở trang"
 
 #: src/features/apps/apps.module.ts:117
 msgid "No description."
@@ -797,8 +797,8 @@ msgid "License"
 msgstr "Giấy phép"
 
 #: src/features/apps/apps.module.ts:249
-#: src/features/apps/apps.ui.ts:130
-#: src/features/apps/apps.ui.ts:132
+#: src/features/apps/apps.ui.ts:88
+#: src/features/apps/apps.ui.ts:90
 msgid "Category"
 msgstr "Danh mục"
 
@@ -881,63 +881,63 @@ msgid "Upgrade the picked modules (must be installed)"
 msgstr "Nâng cấp các module đã chọn (phải được cài sẵn)"
 
 #: src/features/apps/apps.modules.ts:129
-msgid "Open Forms ↗"
-msgstr "Mở form ↗"
+msgid "Open Forms"
+msgstr "Mở form"
 
 #: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "Mở form của từng module đã chọn trong tab mới"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "Xoá"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Unpick every module"
 msgstr "Bỏ chọn mọi module"
 
-#: src/features/apps/apps.modules.ts:138
+#: src/features/apps/apps.modules.ts:139
 msgid "+ This screen: %s"
 msgstr "+ Màn hình này: %s"
 
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Chọn các module định nghĩa hoặc mở rộng %s, trừ của Odoo S.A.: %s (tất cả: %s)"
 
-#: src/features/apps/apps.modules.ts:144
+#: src/features/apps/apps.modules.ts:145
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Cần nâng cấp (%s)"
 
-#: src/features/apps/apps.modules.ts:147
+#: src/features/apps/apps.modules.ts:148
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Chọn các module đã cài có manifest trên đĩa mới hơn database: %s"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Picked:"
 msgstr "Đã chọn:"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Tick module, hoặc gõ tên rồi Enter, để thao tác."
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Chưa có trong danh sách: Kích hoạt sẽ chạy Cập nhật danh sách ứng dụng trước"
 
-#: src/features/apps/apps.modules.ts:177
+#: src/features/apps/apps.modules.ts:179
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Trên đĩa mới hơn (%s): Nâng cấp để áp dụng"
 
-#: src/features/apps/apps.modules.ts:178
+#: src/features/apps/apps.modules.ts:180
 msgid "Older on disk (%s)"
 msgstr "Trên đĩa cũ hơn (%s)"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:185
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s module đang chờ thao tác (%s): Odoo sẽ chạy chúng ở thao tác module kế tiếp."
 
-#: src/features/apps/apps.modules.ts:184
+#: src/features/apps/apps.modules.ts:186
 msgid "Pending →"
 msgstr "Đang chờ →"
 
@@ -1078,8 +1078,8 @@ msgstr "Đang chờ (%s)"
 
 #: src/features/apps/apps.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:44
-#: src/features/rpc/rpc.tab.ts:146
-#: src/features/rpc/rpc.tab.ts:180
+#: src/features/rpc/rpc.tab.ts:152
+#: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "Đang chờ"
 
@@ -1093,7 +1093,7 @@ msgstr "Tìm module"
 
 #: src/features/apps/apps.tpl.html:16
 #: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.ui.ts:136
+#: src/features/apps/apps.ui.ts:94
 msgid "Filters"
 msgstr "Bộ lọc"
 
@@ -1114,44 +1114,44 @@ msgstr "Đang chạy…"
 msgid "Module description"
 msgstr "Mô tả module"
 
-#: src/features/apps/apps.ui.ts:83
+#: src/features/apps/apps.ui.ts:41
 #: src/features/code/code.result.ts:234
 #: src/features/code/code.result.ts:272
-#: src/features/rpc/rpc.tab.ts:147
-#: src/features/rpc/rpc.tab.ts:181
-#: src/features/rpc/rpc.tab.ts:253
+#: src/features/rpc/rpc.tab.ts:132
+#: src/features/rpc/rpc.tab.ts:187
+#: src/features/rpc/rpc.tab.ts:259
 msgid "error"
 msgstr "lỗi"
 
-#: src/features/apps/apps.ui.ts:100
+#: src/features/apps/apps.ui.ts:58
 msgid "Not Installed"
 msgstr "Chưa cài"
 
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:59
 msgid "Extra"
 msgstr "Bổ sung"
 
-#: src/features/apps/apps.ui.ts:129
+#: src/features/apps/apps.ui.ts:87
 msgid " or "
 msgstr " hoặc "
 
-#: src/features/apps/apps.ui.ts:132
+#: src/features/apps/apps.ui.ts:90
 msgid "All Categories"
 msgstr "Mọi danh mục"
 
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:112
 msgid "Not installable"
 msgstr "Không cài được"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To upgrade"
 msgstr "Chờ nâng cấp"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To uninstall"
 msgstr "Chờ gỡ"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To install"
 msgstr "Chờ cài"
 
@@ -1160,7 +1160,7 @@ msgstr "Chờ cài"
 #: src/features/code/code.data.ts:89
 #: src/features/menus/menus.tab.ts:42
 #: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:250
+#: src/features/rpc/rpc.tab.ts:256
 #: src/odoo/rpc.ts:30
 msgid "No response — is this an Odoo page?"
 msgstr "Không có phản hồi — đây có phải trang Odoo?"
@@ -1168,7 +1168,7 @@ msgstr "Không có phản hồi — đây có phải trang Odoo?"
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
 #: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:213
+#: src/features/code/code.tab.ts:216
 msgid "The screen changed before the run. Run again."
 msgstr "Màn hình đã đổi trước khi chạy. Hãy chạy lại."
 
@@ -1187,7 +1187,7 @@ msgid "Read-only"
 msgstr "Chỉ đọc"
 
 #: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:110
+#: src/features/code/code.snippets.ts:114
 #: src/features/code/code.tab.ts:33
 #: src/features/code/code.tab.ts:34
 msgid "Dry run"
@@ -1541,121 +1541,121 @@ msgstr "Đo thời gian một đoạn code"
 msgid "how long a call takes on the server"
 msgstr "một lời gọi mất bao lâu trên server"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 msgid "Delete the snippet \"%s\"?"
 msgstr "Xoá snippet \"%s\"?"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:256
-#: src/features/security/security.ui.ts:17
+#: src/features/perf/perf.tab.ts:257
+#: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Xoá"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 msgid "Delete this snippet"
 msgstr "Xoá snippet này"
 
-#: src/features/code/code.snippets.ts:74
+#: src/features/code/code.snippets.ts:78
 msgid "+ Save the code as a snippet…"
 msgstr "+ Lưu code thành snippet…"
 
-#: src/features/code/code.snippets.ts:85
+#: src/features/code/code.snippets.ts:89
 msgid "Available variables:"
 msgstr "Các biến có sẵn:"
 
-#: src/features/code/code.snippets.ts:86
+#: src/features/code/code.snippets.ts:90
 msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
 msgstr "môi trường và quyền của user đang đăng nhập; env['res.partner'] là recordset rỗng"
 
-#: src/features/code/code.snippets.ts:87
+#: src/features/code/code.snippets.ts:91
 msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
 msgstr "bản ghi đang mở, các bản ghi đang chọn (hoặc bản ghi đang mở), model của màn hình, như trong server action"
 
-#: src/features/code/code.snippets.ts:88
+#: src/features/code/code.snippets.ts:92
 msgid "current user, current company, active companies"
 msgstr "user hiện tại, công ty hiện tại, các công ty đang bật"
 
-#: src/features/code/code.snippets.ts:89
+#: src/features/code/code.snippets.ts:93
 msgid "record of an external id, if you can read it"
 msgstr "bản ghi của một external id, nếu bạn có quyền đọc"
 
-#: src/features/code/code.snippets.ts:90
-#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:94
+#: src/features/code/code.snippets.ts:109
 msgid "shows values above the result"
 msgstr "hiển thị giá trị phía trên kết quả"
 
-#: src/features/code/code.snippets.ts:91
+#: src/features/code/code.snippets.ts:95
 msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
 msgstr "lệnh x2many: Command.create(vals), link(id), set(ids)…"
 
-#: src/features/code/code.snippets.ts:93
+#: src/features/code/code.snippets.ts:97
 msgid "Recordsets:"
 msgstr "Recordset:"
 
-#: src/features/code/code.snippets.ts:94
+#: src/features/code/code.snippets.ts:98
 msgid "read from the server"
 msgstr "đọc dữ liệu từ server"
 
-#: src/features/code/code.snippets.ts:95
+#: src/features/code/code.snippets.ts:99
 msgid "work like in Python"
 msgstr "dùng như trong Python"
 
-#: src/features/code/code.snippets.ts:96
+#: src/features/code/code.snippets.ts:100
 msgid "field value of a single record, as in Python; await it inside an expression"
 msgstr "giá trị field của một bản ghi, như trong Python; cần await khi dùng trong biểu thức"
 
-#: src/features/code/code.snippets.ts:97
+#: src/features/code/code.snippets.ts:101
 msgid "writes the field, like in Python"
 msgstr "ghi field đó, như trong Python"
 
-#: src/features/code/code.snippets.ts:98
+#: src/features/code/code.snippets.ts:102
 msgid "write: refused in read-only, listed but not sent in a dry run"
 msgstr "ghi dữ liệu: bị chặn khi chỉ đọc, chỉ liệt kê mà không gửi khi chạy thử"
 
-#: src/features/code/code.snippets.ts:102
+#: src/features/code/code.snippets.ts:106
 msgid "Available variables (as in a server action):"
 msgstr "Biến có sẵn (như trong server action):"
 
-#: src/features/code/code.snippets.ts:103
+#: src/features/code/code.snippets.ts:107
 msgid "the logged-in user's environment and rights (call sudo() yourself)"
 msgstr "môi trường và quyền của user đang đăng nhập (sudo() thì tự gọi)"
 
-#: src/features/code/code.snippets.ts:104
+#: src/features/code/code.snippets.ts:108
 msgid "opened record, selected records (or the opened one), screen's model"
 msgstr "bản ghi đang mở, các bản ghi đang chọn (hoặc bản ghi đang mở), model của màn hình"
 
-#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:110
 msgid "the value to show"
 msgstr "giá trị cần hiển thị"
 
-#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:111
 msgid "as in a server action"
 msgstr "như trong server action"
 
-#: src/features/code/code.snippets.ts:109
+#: src/features/code/code.snippets.ts:113
 msgid "Runs:"
 msgstr "Cách chạy:"
 
-#: src/features/code/code.snippets.ts:110
+#: src/features/code/code.snippets.ts:114
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "chạy thật, rồi mọi thứ được rollback: cứ thử ghi để xem"
 
-#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:115
 #: src/features/code/code.tab.ts:34
 msgid "Commit"
 msgstr "Ghi thật"
 
-#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:115
 msgid "saved at once; an error rolls back all changes"
 msgstr "lưu ngay; nếu lỗi thì rollback mọi thay đổi"
 
-#: src/features/code/code.snippets.ts:112
+#: src/features/code/code.snippets.ts:116
 msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
 msgstr "sandbox của Odoo: không import, không dùng tên dunder (__x__); cần quyền Settings"
 
-#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.snippets.ts:136
 msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
 msgstr "Gợi ý: env[' (model), '… (field), . (method và field); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter để chạy."
 
@@ -1679,54 +1679,54 @@ msgstr "Chạy trên:"
 msgid "Read the selection again"
 msgstr "Đọc lại các bản ghi đang chọn"
 
-#: src/features/code/code.tab.ts:90
-#: src/features/code/code.tab.ts:106
+#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:108
 msgid "Run"
 msgstr "Chạy"
 
-#: src/features/code/code.tab.ts:90
+#: src/features/code/code.tab.ts:91
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "Chạy (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:94
 msgid "Auto Refresh"
 msgstr "Tự làm mới"
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:94
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "Sau lần chạy có ghi, tải lại dữ liệu của view (soft_reload), không tải lại cả trang"
 
-#: src/features/code/code.tab.ts:130
+#: src/features/code/code.tab.ts:133
 msgid "Snippets"
 msgstr "Snippet"
 
-#: src/features/code/code.tab.ts:130
+#: src/features/code/code.tab.ts:133
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "Snippet có sẵn và snippet bạn đã lưu cho Odoo này"
 
-#: src/features/code/code.tab.ts:131
+#: src/features/code/code.tab.ts:134
 msgid "History"
 msgstr "Lịch sử"
 
-#: src/features/code/code.tab.ts:131
+#: src/features/code/code.tab.ts:134
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "Xem các lần chạy gần đây, khôi phục code hoặc lưu thành snippet"
 
-#: src/features/code/code.tab.ts:132
+#: src/features/code/code.tab.ts:135
 msgid "Guide: available variables, recordset API, examples"
 msgstr "Hướng dẫn: biến có sẵn, API recordset, ví dụ"
 
-#: src/features/code/code.tab.ts:157
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:160
+#: src/features/code/code.tab.ts:171
 msgid "Name of the snippet:"
 msgstr "Tên snippet:"
 
-#: src/features/code/code.tab.ts:157
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:160
+#: src/features/code/code.tab.ts:171
 msgid "Save Snippet"
 msgstr "Lưu snippet"
 
-#: src/features/code/code.tab.ts:214
+#: src/features/code/code.tab.ts:217
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python chạy dưới dạng server action: cần quyền Settings (base.group_system)."
 
@@ -1734,23 +1734,23 @@ msgstr "Python chạy dưới dạng server action: cần quyền Settings (base
 msgid "Suggestions"
 msgstr "Gợi ý"
 
-#: src/features/code/code.tpl.html:115
+#: src/features/code/code.tpl.html:97
 msgid "Last 20 completed runs for this database and user; lost when the panel closes."
 msgstr "20 lần chạy hoàn tất gần nhất của database và user này; mất khi đóng panel."
 
-#: src/features/code/code.tpl.html:115
+#: src/features/code/code.tpl.html:97
 msgid "Clear history"
 msgstr "Xoá lịch sử"
 
-#: src/features/code/code.tpl.html:127
+#: src/features/code/code.tpl.html:109
 msgid "Executed code"
 msgstr "Code đã chạy"
 
-#: src/features/code/code.tpl.html:129
+#: src/features/code/code.tpl.html:111
 msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
 msgstr "Khôi phục chỉ điền code vào trình soạn thảo và tắt ghi. Code chỉ chạy khi bạn bấm Chạy."
 
-#: src/features/code/code.tpl.html:130
+#: src/features/code/code.tpl.html:112
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "Giá trị như lúc lưu; nhãn field và tên bản ghi không được đọc lại."
 
@@ -1814,8 +1814,8 @@ msgid "Cannot call /web/set_profiling"
 msgstr "Không gọi được /web/set_profiling"
 
 #: src/features/perf/perf.request.ts:53
-msgid "Flame Graph ↗"
-msgstr "Flame graph ↗"
+msgid "Flame Graph"
+msgstr "Flame graph"
 
 #: src/features/perf/perf.request.ts:54
 msgid "Odoo 18 shows it only while profiling is allowed on the database"
@@ -1842,8 +1842,8 @@ msgid "Compare the other requests with this one (before a fix)"
 msgstr "So sánh các request khác với request này (trước khi sửa)"
 
 #: src/features/perf/perf.request.ts:59
-msgid "Side by Side ↗"
-msgstr "Đặt cạnh nhau ↗"
+msgid "Side by Side"
+msgstr "Đặt cạnh nhau"
 
 #: src/features/perf/perf.request.ts:59
 msgid "Both flame graphs in speedscope"
@@ -1857,251 +1857,251 @@ msgstr "Xoá profile này (#%s)?"
 msgid "Delete this ir.profile record"
 msgstr "Xoá bản ghi ir.profile này"
 
-#: src/features/perf/perf.request.ts:68
+#: src/features/perf/perf.request.ts:70
 msgid "queries"
 msgstr "câu SQL"
 
-#: src/features/perf/perf.request.ts:68
+#: src/features/perf/perf.request.ts:70
 msgid "SQL queries of the request"
 msgstr "Số câu SQL của request"
 
-#: src/features/perf/perf.request.ts:69
+#: src/features/perf/perf.request.ts:71
 msgid "in SQL"
 msgstr "trong SQL"
 
-#: src/features/perf/perf.request.ts:69
+#: src/features/perf/perf.request.ts:71
 msgid "Time spent in the database"
 msgstr "Thời gian ở database"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:72
 msgid "total"
 msgstr "tổng"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:72
 msgid "Real time of the request on the server"
 msgstr "Thời gian thực của request trên server"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:73
 msgid "Python"
 msgstr "Python"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:73
 msgid "The rest: Python, waiting, and the profiler itself"
 msgstr "Phần còn lại: Python, chờ đợi, và chính profiler"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:74
 msgid "CPU time of the server process (Odoo 19)"
 msgstr "Thời gian CPU của tiến trình server (Odoo 19)"
 
-#: src/features/perf/perf.request.ts:76
+#: src/features/perf/perf.request.ts:78
 msgid "By code: where the time goes"
 msgstr "Theo code: thời gian tiêu vào đâu"
 
-#: src/features/perf/perf.request.ts:77
+#: src/features/perf/perf.request.ts:79
 msgid "No SQL recorded for this request (the SQL collector was off?)."
 msgstr "Request này không có SQL nào được ghi (collector SQL bị tắt?)."
 
-#: src/features/perf/perf.request.ts:79
+#: src/features/perf/perf.request.ts:81
 msgid "Lines of code sending queries"
 msgstr "Dòng code gửi SQL"
 
-#: src/features/perf/perf.request.ts:80
+#: src/features/perf/perf.request.ts:82
 msgid "Repeated queries: N+1 suspects"
 msgstr "Câu SQL lặp lại: nghi vấn N+1"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:87
-#: src/features/perf/perf.request.ts:203
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:205
 msgid "Statement"
 msgstr "Câu lệnh"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:203
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:205
 msgid "Runs"
 msgstr "Số lần"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:87
-#: src/features/perf/perf.request.ts:173
-#: src/features/perf/perf.request.ts:196
-#: src/features/perf/perf.tab.ts:125
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:198
+#: src/features/perf/perf.tab.ts:126
 msgid "Time"
 msgstr "Thời gian"
 
-#: src/features/perf/perf.request.ts:82
+#: src/features/perf/perf.request.ts:84
 msgid "Odoo itself"
 msgstr "Chính Odoo"
 
-#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:86
 msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
 msgstr "Cùng một câu SQL gửi nhiều lần. Nếu số lần bằng số bản ghi đang hiện (10 bản ghi → 10×), đó là N+1: một câu SQL có thể đọc hết."
 
-#: src/features/perf/perf.request.ts:85
+#: src/features/perf/perf.request.ts:87
 msgid "✓ No statement runs twice."
 msgstr "✓ Không câu lệnh nào chạy hai lần."
 
-#: src/features/perf/perf.request.ts:87
+#: src/features/perf/perf.request.ts:89
 msgid "Slowest queries"
 msgstr "Câu SQL chậm nhất"
 
-#: src/features/perf/perf.request.ts:90
+#: src/features/perf/perf.request.ts:92
 msgid "✓ No slow query (the slowest took %s): the database is not the problem here."
 msgstr "✓ Không có truy vấn chậm (chậm nhất %s): database không phải vấn đề ở đây."
 
-#: src/features/perf/perf.request.ts:91
+#: src/features/perf/perf.request.ts:93
 msgid "The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed."
 msgstr "Truy vấn chậm nhất mất %s. Kiểm tra cột lọc và join đã có index, và nó không đọc thừa dòng."
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Reads %s"
 msgstr "Đọc bảng %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Creates in %s"
 msgstr "Tạo bản ghi trong %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Updates %s"
 msgstr "Cập nhật bảng %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Deletes from %s"
 msgstr "Xoá khỏi bảng %s"
 
-#: src/features/perf/perf.request.ts:121
+#: src/features/perf/perf.request.ts:123
 msgid "Runs a SQL query"
 msgstr "Chạy một câu SQL"
 
-#: src/features/perf/perf.request.ts:136
+#: src/features/perf/perf.request.ts:138
 msgid "N+1: one query runs %s× in this request"
 msgstr "N+1: một câu truy vấn chạy %s lần trong request này"
 
-#: src/features/perf/perf.request.ts:137
+#: src/features/perf/perf.request.ts:139
 msgid "%s runs it once per record: read them all at once (recordset, mapped(), read_group…)."
 msgstr "%s chạy nó một lần cho mỗi bản ghi: hãy đọc tất cả một lần (recordset, mapped(), read_group…)."
 
-#: src/features/perf/perf.request.ts:138
+#: src/features/perf/perf.request.ts:140
 msgid "Most of the time is in the database (%s of %s)"
 msgstr "Phần lớn thời gian nằm ở database (%s trên %s)"
 
-#: src/features/perf/perf.request.ts:139
+#: src/features/perf/perf.request.ts:141
 msgid "See the slowest queries below: a missing index, a large join, a search on a non-stored field…"
 msgstr "Xem các câu truy vấn chậm nhất bên dưới: thiếu index, join lớn, tìm kiếm trên field không lưu (non-stored)…"
 
-#: src/features/perf/perf.request.ts:140
+#: src/features/perf/perf.request.ts:142
 msgid "Most of the time is in Python (≈ %s of %s)"
 msgstr "Phần lớn thời gian nằm ở Python (≈ %s trên %s)"
 
-#: src/features/perf/perf.request.ts:141
+#: src/features/perf/perf.request.ts:143
 msgid "Not the SQL: see which code takes the time below, or the Flame Graph."
 msgstr "Không phải do SQL: xem code nào tốn thời gian bên dưới, hoặc Flame Graph."
 
-#: src/features/perf/perf.request.ts:142
-msgid "✓ Fast request (%s)"
-msgstr "✓ Request nhanh (%s)"
+#: src/features/perf/perf.request.ts:144
+msgid "Fast request (%s)"
+msgstr "Request nhanh (%s)"
 
-#: src/features/perf/perf.request.ts:142
+#: src/features/perf/perf.request.ts:144
 msgid "Nothing to optimise here."
 msgstr "Không cần tối ưu gì ở đây."
 
-#: src/features/perf/perf.request.ts:156
+#: src/features/perf/perf.request.ts:158
 msgid "SQL %s"
 msgstr "SQL %s"
 
-#: src/features/perf/perf.request.ts:157
+#: src/features/perf/perf.request.ts:159
 msgid "Python ≈ %s"
 msgstr "Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:160
+#: src/features/perf/perf.request.ts:162
 msgid "SQL %s, Python ≈ %s"
 msgstr "SQL %s, Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:169
+#: src/features/perf/perf.request.ts:171
 msgid "Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate."
 msgstr "Các hàm của module (ngoài ORM và server) tốn thời gian, tính cả SQL chúng chạy. Lấy mẫu khoảng 10 ms một lần: chỉ ước lượng."
 
-#: src/features/perf/perf.request.ts:170
+#: src/features/perf/perf.request.ts:172
 msgid "No time in the modules' code: the server itself (routing, ORM) took it."
 msgstr "Không tốn thời gian trong code của module: thời gian nằm ở chính server (routing, ORM)."
 
-#: src/features/perf/perf.request.ts:171
+#: src/features/perf/perf.request.ts:173
 msgid "No Python samples: turn on Python stacks (Collect) and record it again."
 msgstr "Không có mẫu Python: bật Stack Python (Thu thập) rồi ghi lại request."
 
-#: src/features/perf/perf.request.ts:173
+#: src/features/perf/perf.request.ts:175
 msgid "Function"
 msgstr "Hàm"
 
-#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:177
 msgid "≈ %s in Python, %s in %s SQL queries"
 msgstr "≈ %s ở Python, %s cho %s câu SQL"
 
-#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:177
 msgid "≈ %s in Python, no SQL"
 msgstr "≈ %s ở Python, không có SQL"
 
-#: src/features/perf/perf.request.ts:188
+#: src/features/perf/perf.request.ts:190
 msgid "Called by"
 msgstr "Được gọi từ"
 
-#: src/features/perf/perf.request.ts:196
+#: src/features/perf/perf.request.ts:198
 msgid "Line of code"
 msgstr "Dòng code"
 
-#: src/features/perf/perf.request.ts:196
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:198
+#: src/features/perf/perf.request.ts:231
 msgid "Queries"
 msgstr "Số câu"
 
-#: src/features/perf/perf.request.ts:196
+#: src/features/perf/perf.request.ts:198
 msgid "Statements"
 msgstr "Câu lệnh khác nhau"
 
-#: src/features/perf/perf.request.ts:197
+#: src/features/perf/perf.request.ts:199
 msgid "Odoo itself (no addon line in the stack)"
 msgstr "Chính Odoo (stack không đi qua dòng nào của addon)"
 
-#: src/features/perf/perf.request.ts:208
+#: src/features/perf/perf.request.ts:210
 msgid "The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1)."
 msgstr "Dòng code của addon (ngay dưới ORM) đã gửi SQL. Nhiều câu SQL, một câu lệnh lặp lại: vòng lặp đọc từng bản ghi (N+1)."
 
-#: src/features/perf/perf.request.ts:215
+#: src/features/perf/perf.request.ts:217
 msgid "The baseline was deleted."
 msgstr "Mốc đã bị xoá."
 
-#: src/features/perf/perf.request.ts:222
+#: src/features/perf/perf.request.ts:224
 msgid "✓ Gone: %s"
 msgstr "✓ Đã hết: %s"
 
-#: src/features/perf/perf.request.ts:223
+#: src/features/perf/perf.request.ts:225
 msgid "✗ New: %s"
 msgstr "✗ Mới xuất hiện: %s"
 
-#: src/features/perf/perf.request.ts:224
+#: src/features/perf/perf.request.ts:226
 msgid "%s× → %s×: %s"
 msgstr "%s× → %s×: %s"
 
-#: src/features/perf/perf.request.ts:225
+#: src/features/perf/perf.request.ts:227
 msgid "Against the baseline #%s"
 msgstr "So với mốc #%s"
 
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 msgid "Baseline"
 msgstr "Mốc"
 
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 msgid "This one"
 msgstr "Request này"
 
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:231
 msgid "Total"
 msgstr "Tổng"
 
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:231
 msgid "In SQL"
 msgstr "Trong SQL"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:233
 msgid "Same repeated statements as the baseline."
 msgstr "Câu lệnh lặp lại giống hệt mốc."
 
@@ -2110,7 +2110,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "Tab Perf cần quyền Settings (base.group_system) để đọc ir.profile."
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 msgid "Every session"
 msgstr "Mọi phiên"
 
@@ -2126,217 +2126,217 @@ msgstr "Lọc request…"
 msgid "Read the profiles again"
 msgstr "Đọc lại các profile"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:94
 msgid "Group by method"
 msgstr "Nhóm theo phương thức"
 
-#: src/features/perf/perf.tab.ts:94
+#: src/features/perf/perf.tab.ts:95
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Nhóm request theo model và phương thức, hoặc theo route nếu không có"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "Static Files (%s)"
 msgstr "File tĩnh (%s)"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Script, ảnh, manifest…: không có gì để tối ưu trong module"
 
-#: src/features/perf/perf.tab.ts:105
+#: src/features/perf/perf.tab.ts:106
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Đang ghi: làm thao tác bị chậm trên trang Odoo, rồi bấm ⟳."
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:107
 msgid "No request in this session."
 msgstr "Phiên này chưa có request nào."
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:107
 msgid "No profile yet: Start Profiling, use the Odoo page, then come back."
 msgstr "Chưa có profile: bấm Bật profiling, thao tác trên trang Odoo, rồi quay lại."
 
-#: src/features/perf/perf.tab.ts:112
+#: src/features/perf/perf.tab.ts:113
 msgid "Click a request to see where its time goes."
 msgstr "Bấm vào một request để xem thời gian của nó tiêu vào đâu."
 
-#: src/features/perf/perf.tab.ts:116
+#: src/features/perf/perf.tab.ts:117
 msgid "baseline"
 msgstr "mốc"
 
-#: src/features/perf/perf.tab.ts:125
+#: src/features/perf/perf.tab.ts:126
 msgid "At"
 msgstr "Lúc"
 
-#: src/features/perf/perf.tab.ts:131
+#: src/features/perf/perf.tab.ts:132
 msgid "%s groups · %s requests"
 msgstr "%s nhóm · %s request"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "Mở một nhóm, rồi chọn request để xem SQL, mốc so sánh và flame graph."
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Method / route"
 msgstr "Phương thức / route"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Calls"
 msgstr "Số lần gọi"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Sum of times"
 msgstr "Tổng thời gian"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Median"
 msgstr "Trung vị"
 
-#: src/features/perf/perf.tab.ts:140
-#: src/features/perf/perf.tab.ts:150
+#: src/features/perf/perf.tab.ts:141
+#: src/features/perf/perf.tab.ts:151
 msgid "%s requests"
 msgstr "%s request"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:148
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:149
 msgid "Request"
 msgstr "Request"
 
-#: src/features/perf/perf.tab.ts:155
+#: src/features/perf/perf.tab.ts:156
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "Đã tải %s profile mới nhất (giới hạn %s), không tính request của panel và file tĩnh đang ẩn. Tổng thời gian không phải thời gian tải trang."
 
-#: src/features/perf/perf.tab.ts:156
+#: src/features/perf/perf.tab.ts:157
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "Route không có model và phương thức trong URL được nhóm theo đường dẫn."
 
-#: src/features/perf/perf.tab.ts:170
+#: src/features/perf/perf.tab.ts:171
 msgid "RECORDING"
 msgstr "ĐANG GHI"
 
-#: src/features/perf/perf.tab.ts:170
+#: src/features/perf/perf.tab.ts:171
 msgid "off"
 msgstr "tắt"
 
-#: src/features/perf/perf.tab.ts:171
+#: src/features/perf/perf.tab.ts:172
 msgid "since %s"
 msgstr "từ %s"
 
-#: src/features/perf/perf.tab.ts:178
+#: src/features/perf/perf.tab.ts:179
 msgid "Stop Profiling"
 msgstr "Tắt profiling"
 
-#: src/features/perf/perf.tab.ts:178
+#: src/features/perf/perf.tab.ts:179
 msgid "Start Profiling"
 msgstr "Bật profiling"
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Collect:"
 msgstr "Thu thập:"
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Every query, its time and stack: always"
 msgstr "Mọi câu SQL, thời gian và stack: luôn bật"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Python stacks"
 msgstr "Stack Python"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Lấy mẫu stack Python vài ms một lần, cho flame graph"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "Các directive QWeb được render và thời gian (báo cáo, trang website)"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Mỗi request của phiên này ghi một ir.profile; request của panel không được liệt kê."
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "Profiler có sẵn của Odoo: SQL và Python của từng request trong phiên này (quyền Settings)."
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:207
 msgid "Allowed on this database until %s."
 msgstr "Database cho phép profiling tới %s."
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:207
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "Database chưa cho phép profiling: Bật profiling sẽ hỏi cho phép bao lâu."
 
-#: src/features/perf/perf.tab.ts:214
+#: src/features/perf/perf.tab.ts:215
 msgid "Cannot change what the profiler collects."
 msgstr "Không đổi được các collector của profiler."
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "Database chưa cho phép profiling. Cho phép trong:"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "5 minutes"
 msgstr "5 phút"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "1 hour"
 msgstr "1 giờ"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "1 day"
 msgstr "1 ngày"
 
-#: src/features/perf/perf.tab.ts:222
+#: src/features/perf/perf.tab.ts:223
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(ghi base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:227
+#: src/features/perf/perf.tab.ts:228
 msgid "Profiling"
 msgstr "Đang profile"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:233
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Đã gửi (HTTP %s), nhưng không tìm thấy profile của nó."
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:237
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s câu SQL · đã mở bên dưới"
 
-#: src/features/perf/perf.tab.ts:248
+#: src/features/perf/perf.tab.ts:249
 msgid "Profiled"
 msgstr "Đã profile"
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "Nothing to delete."
 msgstr "Không có gì để xoá."
 
-#: src/features/perf/perf.tab.ts:256
+#: src/features/perf/perf.tab.ts:257
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: xoá %s profile (ir.profile)? Gồm cả profile của panel, vốn không hiện trong danh sách."
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "Clean up:"
 msgstr "Dọn dẹp:"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "This session (%s)"
 msgstr "Phiên này (%s)"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "This session"
 msgstr "Phiên này"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Mine"
 msgstr "Của tôi"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Your sessions"
 msgstr "Các phiên của bạn"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session of %s"
 msgstr "Mọi phiên của %s"
 
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Mọi profile trong database (dù sao Odoo cũng tự xoá sau 30 ngày)"
 
@@ -2352,7 +2352,7 @@ msgstr "Làm thao tác bị chậm trên trang Odoo: mở bản ghi, lưu, xác 
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "Quay lại và làm mới (⟳): request chậm nhất ở trên cùng; bấm vào một request để xem vì sao."
 
-#: src/features/perf/perf.ui.ts:78
+#: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
 msgstr "Copy câu SQL"
 
@@ -2604,48 +2604,48 @@ msgstr "Giờ · route"
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "Chọn một lời gọi để sửa, gửi lại và xem kết quả."
 
-#: src/features/rpc/rpc.tab.ts:146
-#: src/features/rpc/rpc.tab.ts:180
+#: src/features/rpc/rpc.tab.ts:152
+#: src/features/rpc/rpc.tab.ts:186
 msgid "Response unavailable"
 msgstr "Không ghi được phản hồi"
 
-#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:168
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "Body bị bộ ghi cắt ở 200 KB: không profile được."
 
-#: src/features/rpc/rpc.tab.ts:186
+#: src/features/rpc/rpc.tab.ts:192
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "Trang đã đổi trước khi có phản hồi; chưa rõ kết quả trên server."
 
-#: src/features/rpc/rpc.tab.ts:191
+#: src/features/rpc/rpc.tab.ts:197
 msgid "Waiting for response · %s ms"
 msgstr "Đang chờ phản hồi · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "Observed wait · %s ms"
 msgstr "Đã chờ · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "Recorded at %s · %s ms"
 msgstr "Ghi lúc %s · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:202
+#: src/features/rpc/rpc.tab.ts:208
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "Bộ ghi đã cắt ở 200 KB: chỉ giữ phần đầu."
 
-#: src/features/rpc/rpc.tab.ts:234
+#: src/features/rpc/rpc.tab.ts:240
 msgid "Body (JSON)"
 msgstr "Body (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:245
+#: src/features/rpc/rpc.tab.ts:251
 msgid "Invalid JSON: %s"
 msgstr "JSON không hợp lệ: %s"
 
-#: src/features/rpc/rpc.tab.ts:269
+#: src/features/rpc/rpc.tab.ts:275
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API JSON-2 (/json/2), API key của user này trong $ODOO_API_KEY. Route khác: cookie session_id trong $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tab.ts:270
+#: src/features/rpc/rpc.tab.ts:276
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API ngoài (execute_kw), API key của user này trong $ODOO_API_KEY. Route khác: cookie session_id trong $ODOO_SESSION."
 
@@ -2668,6 +2668,8 @@ msgstr "Lời gọi Odoo trả lời từ cache (view, action…) không đượ
 
 #: src/features/rpc/rpc.tpl.html:35
 #: src/features/rpc/rpc.tpl.html:35
+#: src/features/security/security.tpl.html:49
+#: src/features/security/security.tpl.html:49
 msgid "Close"
 msgstr "Đóng"
 
@@ -2676,8 +2678,8 @@ msgid "Why was it blocked? → Security"
 msgstr "Vì sao bị chặn? → Security"
 
 #: src/features/rpc/rpc.tpl.html:60
-msgid "⏱ Profile → Perf"
-msgstr "⏱ Profile → Perf"
+msgid "Profile → Perf"
+msgstr "Profile → Perf"
 
 #: src/features/rpc/rpc.tpl.html:60
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
@@ -2716,7 +2718,7 @@ msgid "Companies"
 msgstr "Công ty"
 
 #: src/features/security/security.bar.ts:42
-#: src/features/security/security.bar.ts:87
+#: src/features/security/security.bar.ts:89
 msgid "me"
 msgstr "tôi"
 
@@ -2738,65 +2740,65 @@ msgstr "So sánh với"
 msgid "Stop comparing"
 msgstr "Thôi so sánh"
 
-#: src/features/security/security.bar.ts:58
+#: src/features/security/security.bar.ts:60
 msgid "Another user, to compare…"
 msgstr "User khác để so sánh…"
 
-#: src/features/security/security.bar.ts:66
+#: src/features/security/security.bar.ts:68
 msgid "Include archived users in both searches"
 msgstr "Tìm cả user đã lưu trữ ở cả hai ô tìm kiếm"
 
-#: src/features/security/security.bar.ts:84
+#: src/features/security/security.bar.ts:86
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s nhóm"
 
-#: src/features/security/security.bar.ts:88
+#: src/features/security/security.bar.ts:90
 msgid "superuser"
 msgstr "superuser"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:91
+#: src/features/security/security.ui.ts:116
 msgid "public"
 msgstr "public"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:91
+#: src/features/security/security.ui.ts:116
 msgid "portal"
 msgstr "portal"
 
-#: src/features/security/security.bar.ts:90
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:92
+#: src/features/security/security.ui.ts:116
 msgid "archived"
 msgstr "đã lưu trữ"
 
-#: src/features/security/security.bar.ts:104
+#: src/features/security/security.bar.ts:106
 msgid "The current company (the first one on)"
 msgstr "Công ty hiện tại (công ty bật đầu tiên)"
 
-#: src/features/security/security.bar.ts:114
+#: src/features/security/security.bar.ts:116
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Đang thử %s ở mọi view của tab: chỉ mô phỏng, chưa ghi gì."
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:118
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "Thêm %s cho %s?"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:118
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "Thêm cho %s"
 
-#: src/features/security/security.bar.ts:130
+#: src/features/security/security.bar.ts:132
 msgid "Applied…"
 msgstr "Đã áp dụng…"
 
-#: src/features/security/security.bar.ts:135
+#: src/features/security/security.bar.ts:137
 msgid "Applied on %s: %s"
 msgstr "Đã áp dụng trên %s: %s"
 
-#: src/features/security/security.bar.ts:136
+#: src/features/security/security.bar.ts:138
 msgid "Applied: access to this record didn't change."
 msgstr "Đã áp dụng: quyền trên bản ghi này không đổi."
 
@@ -3809,59 +3811,59 @@ msgstr "Domain gốc"
 msgid "For the user"
 msgstr "Với user"
 
-#: src/features/security/security.tpl.html:117
+#: src/features/security/security.tpl.html:96
 msgid "No issue found."
 msgstr "Không phát hiện vấn đề."
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Read"
 msgstr "Đọc"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Write"
 msgstr "Ghi"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Create"
 msgstr "Tạo"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "HIGH"
 msgstr "CAO"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "MEDIUM"
 msgstr "TRUNG BÌNH"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "LOW"
 msgstr "THẤP"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "INFO"
 msgstr "THÔNG TIN"
 
-#: src/features/security/security.ui.ts:62
+#: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"
 msgstr "Có nhóm này: đặt trực tiếp cho user"
 
-#: src/features/security/security.ui.ts:63
+#: src/features/security/security.ui.ts:44
 msgid "Has this group through another one (implied)"
 msgstr "Có nhóm này qua một nhóm khác (ngầm định)"
 
-#: src/features/security/security.ui.ts:64
+#: src/features/security/security.ui.ts:45
 msgid "Doesn't have this group"
 msgstr "Không có nhóm này"
 
-#: src/features/security/security.ui.ts:65
+#: src/features/security/security.ui.ts:46
 msgid "Being tried: simulated, nothing written"
 msgstr "Đang thử: chỉ mô phỏng, chưa ghi gì"
 
-#: src/features/security/security.ui.ts:83
+#: src/features/security/security.ui.ts:64
 msgid "cannot evaluate: %s"
 msgstr "không đánh giá được: %s"
 
-#: src/features/security/security.ui.ts:163
+#: src/features/security/security.ui.ts:144
 msgid "Log in as %s in an incognito window"
 msgstr "Đăng nhập thành %s trong cửa sổ ẩn danh"
 
@@ -3876,8 +3878,8 @@ msgstr "Bấm vào một chữ trên trang… (Esc để huỷ)"
 #: src/features/translations/translations.find.ts:38
 #: src/features/translations/translations.tpl.html:15
 #: src/features/view/view.tpl.html:50
-msgid "⌖ Pick on Page"
-msgstr "⌖ Chọn trên trang"
+msgid "Pick on Page"
+msgstr "Chọn trên trang"
 
 #: src/features/translations/translations.find.ts:59
 msgid "contains the text"
@@ -4159,7 +4161,7 @@ msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Bấm vào một chữ trên trang Odoo (Esc để huỷ)"
 
 #: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:79
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "Lưu bản dịch"
 
@@ -4180,35 +4182,35 @@ msgstr "Ngôn ngữ của file"
 msgid "Replace the existing translations"
 msgstr "Ghi đè bản dịch hiện có"
 
-#: src/features/translations/translations.ui.ts:55
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "Chưa dịch sang %s"
 
-#: src/features/translations/translations.ui.ts:78
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "Chưa có gì thay đổi."
 
-#: src/features/translations/translations.ui.ts:79
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "Lưu bản dịch cho %s?"
 
-#: src/features/translations/translations.ui.ts:111
+#: src/features/translations/translations.ui.ts:82
 msgid "Filter the texts…"
 msgstr "Lọc chữ…"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "Everything is translated."
 msgstr "Đã dịch đủ."
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "%s texts"
 msgstr "%s chữ"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "%s of %s texts"
 msgstr "%s / %s chữ"
 
-#: src/features/translations/translations.ui.ts:117
+#: src/features/translations/translations.ui.ts:88
 msgid "Only missing translations"
 msgstr "Chỉ bản dịch còn thiếu"
 
@@ -4257,8 +4259,8 @@ msgid "menu"
 msgstr "menu"
 
 #: src/features/view/view.action.ts:23
-msgid "Open Action Record ↗"
-msgstr "Mở bản ghi action ↗"
+msgid "Open Action Record"
+msgstr "Mở bản ghi action"
 
 #: src/features/view/view.action.ts:24
 msgid "Context"
@@ -4607,23 +4609,23 @@ msgstr "Không đọc được phiên bản Odoo (%s)."
 msgid "not %s"
 msgstr "trừ %s"
 
-#: src/ui/components.tpl.html:28
+#: src/ui/components.tpl.html:33
 msgid "Traceback"
 msgstr "Traceback"
 
-#: src/ui/components.tpl.html:42
+#: src/ui/components.tpl.html:47
 msgid "Click to copy"
 msgstr "Bấm để copy"
 
-#: src/ui/components.tpl.html:47
+#: src/ui/components.tpl.html:52
 msgid "Loading…"
 msgstr "Đang tải…"
 
-#: src/ui/components.tpl.html:163
+#: src/ui/components.tpl.html:168
 msgid "Cancel"
 msgstr "Huỷ"
 
-#: src/ui/components.ts:132
+#: src/ui/components.ts:147
 msgid "Open /odoo/%s"
 msgstr "Mở /odoo/%s"
 

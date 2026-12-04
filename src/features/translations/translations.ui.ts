@@ -7,48 +7,19 @@ import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
+import { box, button, plainList, row, text as plain, title, toolbar } from '../../ui/parts.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 export const tpl = templates(html, translateDom);
 
-export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
-  const { button: b } = tpl(kind === 'btn' ? 'button' : 'chip', { button: HTMLButtonElement }).refs;
-  b.textContent = text;
-  if (title) tip(b, title);
-  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
-  return b;
-}
-
-export function box(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { box: b } = tpl('box', { box: HTMLDivElement }).refs;
-  b.append(...nodes.filter((n): n is Node | string => !!n));
-  return b;
-}
-
-export function row(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { row: r } = tpl('row', { row: HTMLDivElement }).refs;
-  r.append(...nodes.filter((n): n is Node | string => !!n));
-  return r;
-}
-
-export const title = (text: string) => { const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs; t.textContent = text; return t; };
-
-export function plainList(items: readonly string[]): HTMLUListElement {
-  const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
-  for (const text of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.textContent = text; list.append(item); }
-  return list;
-}
+export { box, button, plainList, row, title };
 
 const CLIP = 90;
 
 /** A text in a cell: clipped, the whole of it on hover. */
 export function text(value: string, cls = ''): HTMLSpanElement {
-  const { text: t } = tpl('text', { text: HTMLSpanElement }).refs;
   const flat = value.replace(/\s+/g, ' ').trim();
-  t.textContent = flat.length > CLIP ? `${flat.slice(0, CLIP)}…` : flat;
-  if (cls) t.className = cls;
-  if (flat.length > CLIP) tip(t, flat.slice(0, 600));
-  return t;
+  return flat.length > CLIP ? plain(`${flat.slice(0, CLIP)}…`, cls, flat.slice(0, 600)) : plain(flat, cls);
 }
 
 /** A translation in a table: its text, or ✗ when missing. */
@@ -106,7 +77,7 @@ export function translationMxRows(rows: { source: string; values: Map<string, st
 
 /** The filter of a translations table: a text, and "only missing". → the toolbar. */
 export function tableFilter(table: HTMLTableElement, total: number): HTMLElement {
-  const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+  const bar = toolbar();
   const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
   const f = filterBox([], _t('Filter the texts…'));
   let onlyMissing = false;

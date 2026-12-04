@@ -35,7 +35,7 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
     r.pick.textContent = _t('Click a text on the page… (Esc to cancel)');
     const got = await exec(pagePickText);
     r.pick.disabled = false;
-    r.pick.textContent = _t('⌖ Pick on Page');
+    r.pick.textContent = _t('Pick on Page');
     if (typeof got === 'string' && got) { r.input.value = got; run(got); }
   });
   body.append(r.form, results);

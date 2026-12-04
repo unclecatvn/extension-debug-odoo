@@ -14,7 +14,7 @@ import { MODES } from '../../odoo/models.ts';
 import { fill, filterBox, rememberedOpen } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
-import { frag, note, segmented } from '../../ui/parts.ts';
+import { frag, note, segmented, toolbar } from '../../ui/parts.ts';
 import {
   aclRows, evaluateFor, groupDetail, groupGraph, readAllRules, readModels, usersPerGroup, writeGroups, type GroupGraph, type Simulated,
 } from './security.data.ts';
@@ -63,7 +63,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     md.list.append(table);
 
     // filter: the users' groups, or all of them
-    const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+    const bar = toolbar();
     const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
     const f = filterBox([], _t('Filter groups…'));
     const apply = () => {

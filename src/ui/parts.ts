@@ -1,8 +1,57 @@
-// A tab told as a story (View, Security): numbered parts that fold, notes, segmented controls. Markup in
-// components.tpl.html, styles in panel.css (.part, .seg, .note).
+// What the tabs are built with: buttons, boxes and rows, text, links, numbered parts that fold, notes, segmented
+// controls, the sub-nav. Markup in components.tpl.html, styles in panel.css.
 import { rememberedOpen } from './cards.ts';
-import { tpl } from './components.ts';
+import { marks, tpl } from './components.ts';
 import { roving } from './dom.ts';
+import { tip } from './tooltip.ts';
+
+type Child = Node | string | null | undefined | false;
+const fill = <E extends HTMLElement>(el: E, nodes: Child[]): E => { el.append(...nodes.filter((n): n is Node | string => !!n)); return el; };
+
+/** A button (docs/UI.md → Components): `btn`, or `chip`, its small size for a row or a filter bar. Its click does not
+ * reach the row it sits in. An icon before its text is its `dataset.icon`. */
+export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
+  const { button: b } = tpl(kind, { button: HTMLButtonElement }).refs;
+  b.append(...marks(text));
+  tip(b, title);
+  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+  return b;
+}
+
+/** A plain block, a wrapping row and a toolbar, each holding `nodes` (the missing ones left out). */
+export const box = (...nodes: Child[]) => fill(tpl('box', { box: HTMLDivElement }).refs.box, nodes);
+export const row = (...nodes: Child[]) => fill(tpl('row', { row: HTMLDivElement }).refs.row, nodes);
+export const toolbar = (...nodes: Child[]) => fill(tpl('toolbar', { bar: HTMLDivElement }).refs.bar, nodes);
+
+/** A piece of text with a class and a tooltip, its marks drawn (components.ts → marks). */
+export function text(value: string, cls = '', hint = ''): HTMLSpanElement {
+  const { text: t } = tpl('text', { text: HTMLSpanElement }).refs;
+  t.append(...marks(value));
+  if (cls) t.className = cls;
+  return tip(t, hint);
+}
+
+/** A link opening `href` (on the inspected Odoo, or a tool's page) in a new tab. */
+export function link(label: string, href: string, hint = '', cls = ''): HTMLAnchorElement {
+  const { link: a } = tpl('link', { link: HTMLAnchorElement }).refs;
+  a.href = href;
+  a.textContent = label;
+  if (cls) a.className = cls;
+  return tip(a, hint);
+}
+
+/** The title of a block inside a card. */
+export function title(value: string): HTMLHeadingElement {
+  const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs;
+  t.textContent = value;
+  return t;
+}
+
+export function plainList(items: readonly (string | Node)[]): HTMLUListElement {
+  const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
+  for (const x of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.append(x); list.append(item); }
+  return list;
+}
 
 /**
  * A part of a tab told as a story, appended to `parent`: open unless the user folded it (remembered as `<tab>:<key>`). Its body is
@@ -30,9 +79,10 @@ export function part(parent: HTMLElement, key: string, no: string, title: string
   };
 }
 
+/** Why something is missing, a hint, or a table's legend: its marks drawn as the table draws them. */
 export function note(text: string): HTMLElement {
   const { root, refs } = tpl('note', { text: HTMLDivElement });
-  refs.text.textContent = text;
+  refs.text.append(...marks(text));
   return root;
 }
 

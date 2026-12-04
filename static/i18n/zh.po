@@ -77,7 +77,7 @@ msgid "Translations"
 msgstr "翻译"
 
 #: src/entrypoints/panel/index.html:33
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:59
 msgid "Apps"
 msgstr "应用"
 
@@ -97,32 +97,32 @@ msgstr "性能"
 msgid "Code"
 msgstr "代码"
 
-#: src/entrypoints/panel/index.ts:56
 #: src/entrypoints/panel/index.ts:57
+#: src/entrypoints/panel/index.ts:58
 msgid "Cannot read this page: %s"
 msgstr "无法读取此页面：%s"
 
-#: src/entrypoints/panel/index.ts:56
+#: src/entrypoints/panel/index.ts:57
 msgid "The current tab is not an Odoo page."
 msgstr "当前标签页不是 Odoo 页面。"
 
-#: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Not available on Odoo %s: %s"
 msgstr "在 Odoo %s 上不可用：%s"
 
-#: src/entrypoints/panel/index.ts:107
+#: src/entrypoints/panel/index.ts:108
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s 未经测试：将使用 Odoo %s 的适配，部分卡片可能出错。"
 
-#: src/entrypoints/panel/index.ts:108
+#: src/entrypoints/panel/index.ts:109
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s 早于所有受支持的版本：部分卡片可能出错。"
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "此数据库缺少面板在 Odoo %s 上所需的字段：%s"
 
-#: src/entrypoints/panel/index.ts:114
+#: src/entrypoints/panel/index.ts:117
 msgid "Odoo %s, supported"
 msgstr "Odoo %s，受支持"
 
@@ -160,7 +160,7 @@ msgid "Shortcuts"
 msgstr "快捷键"
 
 #: src/entrypoints/popup/index.html:33
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 #: src/features/security/security.groups.ts:264
 #: src/features/security/security.tpl.html:10
 msgid "Change"
@@ -220,8 +220,8 @@ msgid "The module opened"
 msgstr "当前打开的模块"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:100
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:58
+#: src/features/apps/apps.ui.ts:112
 msgid "Installed"
 msgstr "已安装"
 
@@ -239,7 +239,7 @@ msgid "Not on this server"
 msgstr "此服务器上没有"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:112
 msgid "Not installed"
 msgstr "未安装"
 
@@ -283,7 +283,7 @@ msgid "2 levels"
 msgstr "2 层"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 #: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "全部"
@@ -292,45 +292,45 @@ msgstr "全部"
 msgid "Expand to the whole tab (Esc to exit)"
 msgstr "铺满整个标签页（按 Esc 退出）"
 
-#: src/features/apps/apps.graph.ts:75
+#: src/features/apps/apps.graph.ts:76
 msgid "Zoom out (Ctrl + wheel)"
 msgstr "缩小（Ctrl + 滚轮）"
 
-#: src/features/apps/apps.graph.ts:75
+#: src/features/apps/apps.graph.ts:76
 msgid "Zoom in (Ctrl + wheel)"
 msgstr "放大（Ctrl + 滚轮）"
 
-#: src/features/apps/apps.graph.ts:76
+#: src/features/apps/apps.graph.ts:77
 msgid "Fit"
 msgstr "适应"
 
-#: src/features/apps/apps.graph.ts:76
+#: src/features/apps/apps.graph.ts:77
 msgid "Fit the diagram to the width"
 msgstr "让图适应宽度"
 
-#: src/features/apps/apps.graph.ts:125
+#: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.modules.ts:138
+#: src/features/apps/apps.modules.ts:139
 msgid "%s modules"
 msgstr "%s 个模块"
 
-#: src/features/apps/apps.graph.ts:154
+#: src/features/apps/apps.graph.ts:155
 msgid "Open"
 msgstr "打开"
 
-#: src/features/apps/apps.graph.ts:154
+#: src/features/apps/apps.graph.ts:155
 msgid "Open this module"
 msgstr "打开此模块"
 
-#: src/features/apps/apps.graph.ts:156
+#: src/features/apps/apps.graph.ts:157
 msgid "Arrows point to dependencies. Click a module for its chain to %s; double-click to open it."
 msgstr "箭头指向被依赖的模块。单击模块查看它到 %s 的依赖链；双击打开。"
 
-#: src/features/apps/apps.graph.ts:158
+#: src/features/apps/apps.graph.ts:159
 msgid "Hidden hubs: %s"
 msgstr "已隐藏的枢纽模块：%s"
 
-#: src/features/apps/apps.graph.ts:159
+#: src/features/apps/apps.graph.ts:160
 msgid "… and %s more not drawn"
 msgstr "… 另有 %s 个未绘制"
 
@@ -516,8 +516,8 @@ msgid "See what it would remove, then confirm"
 msgstr "先查看将移除的内容，再确认"
 
 #: src/features/apps/apps.module.ts:106
-msgid "Form ↗"
-msgstr "表单 ↗"
+msgid "Form"
+msgstr "表单"
 
 #: src/features/apps/apps.module.ts:112
 msgid "Description"
@@ -532,8 +532,8 @@ msgid "From the manifest's description (RST) or the README"
 msgstr "来自 manifest 的 description (RST) 或 README"
 
 #: src/features/apps/apps.module.ts:116
-msgid "Open the page ↗"
-msgstr "打开页面 ↗"
+msgid "Open the page"
+msgstr "打开页面"
 
 #: src/features/apps/apps.module.ts:117
 msgid "No description."
@@ -797,8 +797,8 @@ msgid "License"
 msgstr "许可证"
 
 #: src/features/apps/apps.module.ts:249
-#: src/features/apps/apps.ui.ts:130
-#: src/features/apps/apps.ui.ts:132
+#: src/features/apps/apps.ui.ts:88
+#: src/features/apps/apps.ui.ts:90
 msgid "Category"
 msgstr "类别"
 
@@ -881,63 +881,63 @@ msgid "Upgrade the picked modules (must be installed)"
 msgstr "升级已选模块（须已安装）"
 
 #: src/features/apps/apps.modules.ts:129
-msgid "Open Forms ↗"
-msgstr "打开表单 ↗"
+msgid "Open Forms"
+msgstr "打开表单"
 
 #: src/features/apps/apps.modules.ts:129
 msgid "Open each picked module's form in a new tab"
 msgstr "在新标签页中分别打开每个已选模块的表单"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 #: src/features/rpc/rpc.tpl.html:7
 msgid "Clear"
 msgstr "清除"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Unpick every module"
 msgstr "取消选取所有模块"
 
-#: src/features/apps/apps.modules.ts:138
+#: src/features/apps/apps.modules.ts:139
 msgid "+ This screen: %s"
 msgstr "+ 当前界面：%s"
 
-#: src/features/apps/apps.modules.ts:141
+#: src/features/apps/apps.modules.ts:142
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "选取定义或扩展 %s 的非 Odoo S.A. 模块：%s（全部：%s）"
 
-#: src/features/apps/apps.modules.ts:144
+#: src/features/apps/apps.modules.ts:145
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 需要升级 (%s)"
 
-#: src/features/apps/apps.modules.ts:147
+#: src/features/apps/apps.modules.ts:148
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "选取磁盘上 manifest 比数据库新的已安装模块：%s"
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Picked:"
 msgstr "已选："
 
-#: src/features/apps/apps.modules.ts:150
+#: src/features/apps/apps.modules.ts:151
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "勾选模块，或输入名称后按 Enter，再对其执行操作。"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "尚不在列表中：“启用”会先执行“更新应用程序列表”"
 
-#: src/features/apps/apps.modules.ts:177
+#: src/features/apps/apps.modules.ts:179
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "磁盘上较新 (%s)：执行“升级”即可应用"
 
-#: src/features/apps/apps.modules.ts:178
+#: src/features/apps/apps.modules.ts:180
 msgid "Older on disk (%s)"
 msgstr "磁盘上较旧 (%s)"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:185
 msgid "%s modules wait for an operation (%s): Odoo runs them at its next one."
 msgstr "%s 个模块在等待操作 (%s)：Odoo 会在下一次模块操作时执行它们。"
 
-#: src/features/apps/apps.modules.ts:184
+#: src/features/apps/apps.modules.ts:186
 msgid "Pending →"
 msgstr "待处理 →"
 
@@ -1078,8 +1078,8 @@ msgstr "待处理 (%s)"
 
 #: src/features/apps/apps.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:44
-#: src/features/rpc/rpc.tab.ts:146
-#: src/features/rpc/rpc.tab.ts:180
+#: src/features/rpc/rpc.tab.ts:152
+#: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "待处理"
 
@@ -1093,7 +1093,7 @@ msgstr "搜索模块"
 
 #: src/features/apps/apps.tpl.html:16
 #: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.ui.ts:136
+#: src/features/apps/apps.ui.ts:94
 msgid "Filters"
 msgstr "筛选"
 
@@ -1114,44 +1114,44 @@ msgstr "正在运行…"
 msgid "Module description"
 msgstr "模块描述"
 
-#: src/features/apps/apps.ui.ts:83
+#: src/features/apps/apps.ui.ts:41
 #: src/features/code/code.result.ts:234
 #: src/features/code/code.result.ts:272
-#: src/features/rpc/rpc.tab.ts:147
-#: src/features/rpc/rpc.tab.ts:181
-#: src/features/rpc/rpc.tab.ts:253
+#: src/features/rpc/rpc.tab.ts:132
+#: src/features/rpc/rpc.tab.ts:187
+#: src/features/rpc/rpc.tab.ts:259
 msgid "error"
 msgstr "错误"
 
-#: src/features/apps/apps.ui.ts:100
+#: src/features/apps/apps.ui.ts:58
 msgid "Not Installed"
 msgstr "未安装"
 
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:59
 msgid "Extra"
 msgstr "额外"
 
-#: src/features/apps/apps.ui.ts:129
+#: src/features/apps/apps.ui.ts:87
 msgid " or "
 msgstr " 或 "
 
-#: src/features/apps/apps.ui.ts:132
+#: src/features/apps/apps.ui.ts:90
 msgid "All Categories"
 msgstr "所有类别"
 
-#: src/features/apps/apps.ui.ts:154
+#: src/features/apps/apps.ui.ts:112
 msgid "Not installable"
 msgstr "不可安装"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To upgrade"
 msgstr "待升级"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To uninstall"
 msgstr "待移除"
 
-#: src/features/apps/apps.ui.ts:155
+#: src/features/apps/apps.ui.ts:113
 msgid "To install"
 msgstr "待安装"
 
@@ -1160,7 +1160,7 @@ msgstr "待安装"
 #: src/features/code/code.data.ts:89
 #: src/features/menus/menus.tab.ts:42
 #: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:250
+#: src/features/rpc/rpc.tab.ts:256
 #: src/odoo/rpc.ts:30
 msgid "No response — is this an Odoo page?"
 msgstr "无响应 — 这是 Odoo 页面吗？"
@@ -1168,7 +1168,7 @@ msgstr "无响应 — 这是 Odoo 页面吗？"
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
 #: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:213
+#: src/features/code/code.tab.ts:216
 msgid "The screen changed before the run. Run again."
 msgstr "运行前界面已变化。请重新运行。"
 
@@ -1187,7 +1187,7 @@ msgid "Read-only"
 msgstr "只读"
 
 #: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:110
+#: src/features/code/code.snippets.ts:114
 #: src/features/code/code.tab.ts:33
 #: src/features/code/code.tab.ts:34
 msgid "Dry run"
@@ -1541,121 +1541,121 @@ msgstr "为一段代码计时"
 msgid "how long a call takes on the server"
 msgstr "一次调用在服务器上耗时多久"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 msgid "Delete the snippet \"%s\"?"
 msgstr "删除代码片段“%s”？"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:256
-#: src/features/security/security.ui.ts:17
+#: src/features/perf/perf.tab.ts:257
+#: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "删除"
 
-#: src/features/code/code.snippets.ts:70
+#: src/features/code/code.snippets.ts:71
 msgid "Delete this snippet"
 msgstr "删除此代码片段"
 
-#: src/features/code/code.snippets.ts:74
+#: src/features/code/code.snippets.ts:78
 msgid "+ Save the code as a snippet…"
 msgstr "+ 将代码保存为代码片段…"
 
-#: src/features/code/code.snippets.ts:85
+#: src/features/code/code.snippets.ts:89
 msgid "Available variables:"
 msgstr "可用变量："
 
-#: src/features/code/code.snippets.ts:86
+#: src/features/code/code.snippets.ts:90
 msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
 msgstr "当前登录用户的环境和权限；env['res.partner'] 是一个空记录集"
 
-#: src/features/code/code.snippets.ts:87
+#: src/features/code/code.snippets.ts:91
 msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
 msgstr "已打开的记录、所选记录（或已打开的记录）、界面的模型，与服务器动作中一样"
 
-#: src/features/code/code.snippets.ts:88
+#: src/features/code/code.snippets.ts:92
 msgid "current user, current company, active companies"
 msgstr "当前用户、当前公司、已启用的公司"
 
-#: src/features/code/code.snippets.ts:89
+#: src/features/code/code.snippets.ts:93
 msgid "record of an external id, if you can read it"
 msgstr "外部 ID 对应的记录（前提是你有读取权限）"
 
-#: src/features/code/code.snippets.ts:90
-#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:94
+#: src/features/code/code.snippets.ts:109
 msgid "shows values above the result"
 msgstr "在结果上方显示值"
 
-#: src/features/code/code.snippets.ts:91
+#: src/features/code/code.snippets.ts:95
 msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
 msgstr "x2many 命令：Command.create(vals), link(id), set(ids)…"
 
-#: src/features/code/code.snippets.ts:93
+#: src/features/code/code.snippets.ts:97
 msgid "Recordsets:"
 msgstr "记录集："
 
-#: src/features/code/code.snippets.ts:94
+#: src/features/code/code.snippets.ts:98
 msgid "read from the server"
 msgstr "从服务器读取"
 
-#: src/features/code/code.snippets.ts:95
+#: src/features/code/code.snippets.ts:99
 msgid "work like in Python"
 msgstr "用法与 Python 相同"
 
-#: src/features/code/code.snippets.ts:96
+#: src/features/code/code.snippets.ts:100
 msgid "field value of a single record, as in Python; await it inside an expression"
 msgstr "单条记录的字段值，与 Python 相同；在表达式中需先 await"
 
-#: src/features/code/code.snippets.ts:97
+#: src/features/code/code.snippets.ts:101
 msgid "writes the field, like in Python"
 msgstr "写入该字段，与 Python 相同"
 
-#: src/features/code/code.snippets.ts:98
+#: src/features/code/code.snippets.ts:102
 msgid "write: refused in read-only, listed but not sent in a dry run"
 msgstr "写入：只读模式下被拒绝，试运行时只列出而不发送"
 
-#: src/features/code/code.snippets.ts:102
+#: src/features/code/code.snippets.ts:106
 msgid "Available variables (as in a server action):"
 msgstr "可用变量（与服务器动作中相同）："
 
-#: src/features/code/code.snippets.ts:103
+#: src/features/code/code.snippets.ts:107
 msgid "the logged-in user's environment and rights (call sudo() yourself)"
 msgstr "当前登录用户的环境和权限（需要时自行调用 sudo()）"
 
-#: src/features/code/code.snippets.ts:104
+#: src/features/code/code.snippets.ts:108
 msgid "opened record, selected records (or the opened one), screen's model"
 msgstr "已打开的记录、所选记录（或已打开的记录）、界面的模型"
 
-#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:110
 msgid "the value to show"
 msgstr "要显示的值"
 
-#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:111
 msgid "as in a server action"
 msgstr "与服务器动作中相同"
 
-#: src/features/code/code.snippets.ts:109
+#: src/features/code/code.snippets.ts:113
 msgid "Runs:"
 msgstr "运行方式："
 
-#: src/features/code/code.snippets.ts:110
+#: src/features/code/code.snippets.ts:114
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "真实执行，随后全部回滚：可以放心试试写入"
 
-#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:115
 #: src/features/code/code.tab.ts:34
 msgid "Commit"
 msgstr "提交"
 
-#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:115
 msgid "saved at once; an error rolls back all changes"
 msgstr "立即保存；出错则回滚所有更改"
 
-#: src/features/code/code.snippets.ts:112
+#: src/features/code/code.snippets.ts:116
 msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
 msgstr "Odoo 沙箱：不能 import，不能用双下划线 (__x__) 名称；需要“设置”权限"
 
-#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.snippets.ts:136
 msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
 msgstr "建议：env[' 补全模型，'… 补全字段，. 补全方法和字段；↑ ↓ Enter / Tab、Esc、Ctrl+Space。⌘/Ctrl+Enter 运行。"
 
@@ -1679,54 +1679,54 @@ msgstr "运行对象："
 msgid "Read the selection again"
 msgstr "重新读取所选记录"
 
-#: src/features/code/code.tab.ts:90
-#: src/features/code/code.tab.ts:106
+#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:108
 msgid "Run"
 msgstr "运行"
 
-#: src/features/code/code.tab.ts:90
+#: src/features/code/code.tab.ts:91
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "运行 (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:94
 msgid "Auto Refresh"
 msgstr "自动刷新"
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:94
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "运行中有写入时，只重新加载视图数据 (soft_reload)，而不是整个页面"
 
-#: src/features/code/code.tab.ts:130
+#: src/features/code/code.tab.ts:133
 msgid "Snippets"
 msgstr "代码片段"
 
-#: src/features/code/code.tab.ts:130
+#: src/features/code/code.tab.ts:133
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "内置代码片段，以及你为此 Odoo 保存的片段"
 
-#: src/features/code/code.tab.ts:131
+#: src/features/code/code.tab.ts:134
 msgid "History"
 msgstr "历史"
 
-#: src/features/code/code.tab.ts:131
+#: src/features/code/code.tab.ts:134
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "查看最近的运行、恢复代码，或将某次运行保存为代码片段"
 
-#: src/features/code/code.tab.ts:132
+#: src/features/code/code.tab.ts:135
 msgid "Guide: available variables, recordset API, examples"
 msgstr "指南：可用变量、记录集 API、示例"
 
-#: src/features/code/code.tab.ts:157
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:160
+#: src/features/code/code.tab.ts:171
 msgid "Name of the snippet:"
 msgstr "代码片段名称："
 
-#: src/features/code/code.tab.ts:157
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:160
+#: src/features/code/code.tab.ts:171
 msgid "Save Snippet"
 msgstr "保存代码片段"
 
-#: src/features/code/code.tab.ts:214
+#: src/features/code/code.tab.ts:217
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python 以服务器动作的方式运行：需要“设置”权限 (base.group_system)。"
 
@@ -1734,23 +1734,23 @@ msgstr "Python 以服务器动作的方式运行：需要“设置”权限 (bas
 msgid "Suggestions"
 msgstr "建议"
 
-#: src/features/code/code.tpl.html:115
+#: src/features/code/code.tpl.html:97
 msgid "Last 20 completed runs for this database and user; lost when the panel closes."
 msgstr "此数据库和用户最近 20 次已完成的运行；关闭面板后丢失。"
 
-#: src/features/code/code.tpl.html:115
+#: src/features/code/code.tpl.html:97
 msgid "Clear history"
 msgstr "清除历史"
 
-#: src/features/code/code.tpl.html:127
+#: src/features/code/code.tpl.html:109
 msgid "Executed code"
 msgstr "执行的代码"
 
-#: src/features/code/code.tpl.html:129
+#: src/features/code/code.tpl.html:111
 msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
 msgstr "“恢复代码”只会填入编辑器并关闭写入。点击“运行”之前不会执行任何代码。"
 
-#: src/features/code/code.tpl.html:130
+#: src/features/code/code.tpl.html:112
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "值为保存时的值；字段标签和记录名称不会重新读取。"
 
@@ -1814,8 +1814,8 @@ msgid "Cannot call /web/set_profiling"
 msgstr "无法调用 /web/set_profiling"
 
 #: src/features/perf/perf.request.ts:53
-msgid "Flame Graph ↗"
-msgstr "火焰图 ↗"
+msgid "Flame Graph"
+msgstr "火焰图"
 
 #: src/features/perf/perf.request.ts:54
 msgid "Odoo 18 shows it only while profiling is allowed on the database"
@@ -1842,8 +1842,8 @@ msgid "Compare the other requests with this one (before a fix)"
 msgstr "将其他请求与此请求比较（修复前）"
 
 #: src/features/perf/perf.request.ts:59
-msgid "Side by Side ↗"
-msgstr "并排比较 ↗"
+msgid "Side by Side"
+msgstr "并排比较"
 
 #: src/features/perf/perf.request.ts:59
 msgid "Both flame graphs in speedscope"
@@ -1857,251 +1857,251 @@ msgstr "删除此性能记录 (#%s)？"
 msgid "Delete this ir.profile record"
 msgstr "删除此 ir.profile 记录"
 
-#: src/features/perf/perf.request.ts:68
+#: src/features/perf/perf.request.ts:70
 msgid "queries"
 msgstr "查询"
 
-#: src/features/perf/perf.request.ts:68
+#: src/features/perf/perf.request.ts:70
 msgid "SQL queries of the request"
 msgstr "该请求的 SQL 查询数"
 
-#: src/features/perf/perf.request.ts:69
+#: src/features/perf/perf.request.ts:71
 msgid "in SQL"
 msgstr "SQL 耗时"
 
-#: src/features/perf/perf.request.ts:69
+#: src/features/perf/perf.request.ts:71
 msgid "Time spent in the database"
 msgstr "在数据库中花费的时间"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:72
 msgid "total"
 msgstr "总耗时"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:72
 msgid "Real time of the request on the server"
 msgstr "该请求在服务器上的实际耗时"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:73
 msgid "Python"
 msgstr "Python"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:73
 msgid "The rest: Python, waiting, and the profiler itself"
 msgstr "其余部分：Python、等待以及性能分析器自身"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:74
 msgid "CPU time of the server process (Odoo 19)"
 msgstr "服务器进程的 CPU 时间 (Odoo 19)"
 
-#: src/features/perf/perf.request.ts:76
+#: src/features/perf/perf.request.ts:78
 msgid "By code: where the time goes"
 msgstr "按代码：时间花在哪里"
 
-#: src/features/perf/perf.request.ts:77
+#: src/features/perf/perf.request.ts:79
 msgid "No SQL recorded for this request (the SQL collector was off?)."
 msgstr "此请求没有记录 SQL（SQL 收集器是否已关闭？）。"
 
-#: src/features/perf/perf.request.ts:79
+#: src/features/perf/perf.request.ts:81
 msgid "Lines of code sending queries"
 msgstr "发出查询的代码行"
 
-#: src/features/perf/perf.request.ts:80
+#: src/features/perf/perf.request.ts:82
 msgid "Repeated queries: N+1 suspects"
 msgstr "重复查询：疑似 N+1"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:87
-#: src/features/perf/perf.request.ts:203
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:205
 msgid "Statement"
 msgstr "语句"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:203
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:205
 msgid "Runs"
 msgstr "次数"
 
-#: src/features/perf/perf.request.ts:81
-#: src/features/perf/perf.request.ts:87
-#: src/features/perf/perf.request.ts:173
-#: src/features/perf/perf.request.ts:196
-#: src/features/perf/perf.tab.ts:125
+#: src/features/perf/perf.request.ts:83
+#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:198
+#: src/features/perf/perf.tab.ts:126
 msgid "Time"
 msgstr "耗时"
 
-#: src/features/perf/perf.request.ts:82
+#: src/features/perf/perf.request.ts:84
 msgid "Odoo itself"
 msgstr "Odoo 自身"
 
-#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:86
 msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
 msgstr "同一条 SQL 被多次发送。如果次数与显示的记录数相符（10 条记录 → 10×），就是 N+1：一次查询即可全部读取。"
 
-#: src/features/perf/perf.request.ts:85
+#: src/features/perf/perf.request.ts:87
 msgid "✓ No statement runs twice."
 msgstr "✓ 没有语句被执行两次。"
 
-#: src/features/perf/perf.request.ts:87
+#: src/features/perf/perf.request.ts:89
 msgid "Slowest queries"
 msgstr "最慢的查询"
 
-#: src/features/perf/perf.request.ts:90
+#: src/features/perf/perf.request.ts:92
 msgid "✓ No slow query (the slowest took %s): the database is not the problem here."
 msgstr "✓ 没有慢查询（最慢的耗时 %s）：问题不在数据库。"
 
-#: src/features/perf/perf.request.ts:91
+#: src/features/perf/perf.request.ts:93
 msgid "The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed."
 msgstr "最慢的耗时 %s。请检查其过滤列和连接列是否有索引，以及是否读取了多余的行。"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Reads %s"
 msgstr "读取 %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Creates in %s"
 msgstr "在 %s 中创建"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Updates %s"
 msgstr "更新 %s"
 
-#: src/features/perf/perf.request.ts:117
+#: src/features/perf/perf.request.ts:119
 msgid "Deletes from %s"
 msgstr "从 %s 中删除"
 
-#: src/features/perf/perf.request.ts:121
+#: src/features/perf/perf.request.ts:123
 msgid "Runs a SQL query"
 msgstr "执行一条 SQL 查询"
 
-#: src/features/perf/perf.request.ts:136
+#: src/features/perf/perf.request.ts:138
 msgid "N+1: one query runs %s× in this request"
 msgstr "N+1：同一条查询在此请求中执行了 %s 次"
 
-#: src/features/perf/perf.request.ts:137
+#: src/features/perf/perf.request.ts:139
 msgid "%s runs it once per record: read them all at once (recordset, mapped(), read_group…)."
 msgstr "%s 对每条记录各执行一次：请一次性全部读取（记录集、mapped()、read_group…）。"
 
-#: src/features/perf/perf.request.ts:138
+#: src/features/perf/perf.request.ts:140
 msgid "Most of the time is in the database (%s of %s)"
 msgstr "大部分时间花在数据库中（%s，总计 %s）"
 
-#: src/features/perf/perf.request.ts:139
+#: src/features/perf/perf.request.ts:141
 msgid "See the slowest queries below: a missing index, a large join, a search on a non-stored field…"
 msgstr "请看下方最慢的查询：缺少索引、大型连接、对非存储字段的搜索…"
 
-#: src/features/perf/perf.request.ts:140
+#: src/features/perf/perf.request.ts:142
 msgid "Most of the time is in Python (≈ %s of %s)"
 msgstr "大部分时间花在 Python 中（≈ %s，总计 %s）"
 
-#: src/features/perf/perf.request.ts:141
+#: src/features/perf/perf.request.ts:143
 msgid "Not the SQL: see which code takes the time below, or the Flame Graph."
 msgstr "不是 SQL 的问题：请在下方查看哪段代码耗时，或查看火焰图。"
 
-#: src/features/perf/perf.request.ts:142
-msgid "✓ Fast request (%s)"
-msgstr "✓ 快速请求 (%s)"
+#: src/features/perf/perf.request.ts:144
+msgid "Fast request (%s)"
+msgstr "快速请求 (%s)"
 
-#: src/features/perf/perf.request.ts:142
+#: src/features/perf/perf.request.ts:144
 msgid "Nothing to optimise here."
 msgstr "这里无需优化。"
 
-#: src/features/perf/perf.request.ts:156
+#: src/features/perf/perf.request.ts:158
 msgid "SQL %s"
 msgstr "SQL %s"
 
-#: src/features/perf/perf.request.ts:157
+#: src/features/perf/perf.request.ts:159
 msgid "Python ≈ %s"
 msgstr "Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:160
+#: src/features/perf/perf.request.ts:162
 msgid "SQL %s, Python ≈ %s"
 msgstr "SQL %s，Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:169
+#: src/features/perf/perf.request.ts:171
 msgid "Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate."
 msgstr "耗时的模块函数（ORM 和服务器之外），包括其 SQL。每 ~10 ms 采样一次：结果为近似值。"
 
-#: src/features/perf/perf.request.ts:170
+#: src/features/perf/perf.request.ts:172
 msgid "No time in the modules' code: the server itself (routing, ORM) took it."
 msgstr "模块代码中没有耗时：时间花在服务器自身（路由、ORM）。"
 
-#: src/features/perf/perf.request.ts:171
+#: src/features/perf/perf.request.ts:173
 msgid "No Python samples: turn on Python stacks (Collect) and record it again."
 msgstr "没有 Python 采样：请开启“Python 调用栈”（收集），再重新录制。"
 
-#: src/features/perf/perf.request.ts:173
+#: src/features/perf/perf.request.ts:175
 msgid "Function"
 msgstr "函数"
 
-#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:177
 msgid "≈ %s in Python, %s in %s SQL queries"
 msgstr "Python 中 ≈ %s，%s 花在 %s 条 SQL 查询上"
 
-#: src/features/perf/perf.request.ts:175
+#: src/features/perf/perf.request.ts:177
 msgid "≈ %s in Python, no SQL"
 msgstr "Python 中 ≈ %s，无 SQL"
 
-#: src/features/perf/perf.request.ts:188
+#: src/features/perf/perf.request.ts:190
 msgid "Called by"
 msgstr "调用者"
 
-#: src/features/perf/perf.request.ts:196
+#: src/features/perf/perf.request.ts:198
 msgid "Line of code"
 msgstr "代码行"
 
-#: src/features/perf/perf.request.ts:196
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:198
+#: src/features/perf/perf.request.ts:231
 msgid "Queries"
 msgstr "查询"
 
-#: src/features/perf/perf.request.ts:196
+#: src/features/perf/perf.request.ts:198
 msgid "Statements"
 msgstr "语句"
 
-#: src/features/perf/perf.request.ts:197
+#: src/features/perf/perf.request.ts:199
 msgid "Odoo itself (no addon line in the stack)"
 msgstr "Odoo 自身（调用栈中没有模块代码行）"
 
-#: src/features/perf/perf.request.ts:208
+#: src/features/perf/perf.request.ts:210
 msgid "The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1)."
 msgstr "发出这些查询的模块代码行（紧挨在 ORM 之下）。查询很多而只有一条语句在重复：说明是逐条记录的循环 (N+1)。"
 
-#: src/features/perf/perf.request.ts:215
+#: src/features/perf/perf.request.ts:217
 msgid "The baseline was deleted."
 msgstr "基准已被删除。"
 
-#: src/features/perf/perf.request.ts:222
+#: src/features/perf/perf.request.ts:224
 msgid "✓ Gone: %s"
 msgstr "✓ 已消失：%s"
 
-#: src/features/perf/perf.request.ts:223
+#: src/features/perf/perf.request.ts:225
 msgid "✗ New: %s"
 msgstr "✗ 新增：%s"
 
-#: src/features/perf/perf.request.ts:224
+#: src/features/perf/perf.request.ts:226
 msgid "%s× → %s×: %s"
 msgstr "%s× → %s×：%s"
 
-#: src/features/perf/perf.request.ts:225
+#: src/features/perf/perf.request.ts:227
 msgid "Against the baseline #%s"
 msgstr "与基准 #%s 比较"
 
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 msgid "Baseline"
 msgstr "基准"
 
-#: src/features/perf/perf.request.ts:228
+#: src/features/perf/perf.request.ts:230
 msgid "This one"
 msgstr "本次"
 
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:231
 msgid "Total"
 msgstr "总耗时"
 
-#: src/features/perf/perf.request.ts:229
+#: src/features/perf/perf.request.ts:231
 msgid "In SQL"
 msgstr "SQL 耗时"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:233
 msgid "Same repeated statements as the baseline."
 msgstr "重复语句与基准相同。"
 
@@ -2110,7 +2110,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "“性能”标签页需要“设置”权限 (base.group_system) 才能读取 ir.profile。"
 
 #: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 msgid "Every session"
 msgstr "所有会话"
 
@@ -2126,217 +2126,217 @@ msgstr "筛选请求…"
 msgid "Read the profiles again"
 msgstr "重新读取性能记录"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:94
 msgid "Group by method"
 msgstr "按方法分组"
 
-#: src/features/perf/perf.tab.ts:94
+#: src/features/perf/perf.tab.ts:95
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "按模型和方法对请求分组，没有时按路由分组"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "Static Files (%s)"
 msgstr "静态文件 (%s)"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "脚本、图片、manifest…：在模块中无可优化"
 
-#: src/features/perf/perf.tab.ts:105
+#: src/features/perf/perf.tab.ts:106
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "录制中：在 Odoo 页面上执行慢操作，然后点击 ⟳。"
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:107
 msgid "No request in this session."
 msgstr "此会话中没有请求。"
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:107
 msgid "No profile yet: Start Profiling, use the Odoo page, then come back."
 msgstr "尚无性能记录：点击“开始性能分析”，操作 Odoo 页面，然后回到这里。"
 
-#: src/features/perf/perf.tab.ts:112
+#: src/features/perf/perf.tab.ts:113
 msgid "Click a request to see where its time goes."
 msgstr "单击请求，查看其时间花在哪里。"
 
-#: src/features/perf/perf.tab.ts:116
+#: src/features/perf/perf.tab.ts:117
 msgid "baseline"
 msgstr "基准"
 
-#: src/features/perf/perf.tab.ts:125
+#: src/features/perf/perf.tab.ts:126
 msgid "At"
 msgstr "时间"
 
-#: src/features/perf/perf.tab.ts:131
+#: src/features/perf/perf.tab.ts:132
 msgid "%s groups · %s requests"
 msgstr "%s 组 · %s 个请求"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "先打开一个分组，再打开一个请求，查看其 SQL、基准比较和火焰图。"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Method / route"
 msgstr "方法 / 路由"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Calls"
 msgstr "调用数"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Sum of times"
 msgstr "耗时总和"
 
-#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:134
 msgid "Median"
 msgstr "中位数"
 
-#: src/features/perf/perf.tab.ts:140
-#: src/features/perf/perf.tab.ts:150
+#: src/features/perf/perf.tab.ts:141
+#: src/features/perf/perf.tab.ts:151
 msgid "%s requests"
 msgstr "%s 个请求"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:148
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:149
 msgid "Request"
 msgstr "请求"
 
-#: src/features/perf/perf.tab.ts:155
+#: src/features/perf/perf.tab.ts:156
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "已加载最近 %s 条性能记录（上限 %s），不含面板自身的请求和隐藏的静态文件。耗时总和并非页面加载时间。"
 
-#: src/features/perf/perf.tab.ts:156
+#: src/features/perf/perf.tab.ts:157
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "URL 中没有模型和方法的路由按路径分组。"
 
-#: src/features/perf/perf.tab.ts:170
+#: src/features/perf/perf.tab.ts:171
 msgid "RECORDING"
 msgstr "录制中"
 
-#: src/features/perf/perf.tab.ts:170
+#: src/features/perf/perf.tab.ts:171
 msgid "off"
 msgstr "已关闭"
 
-#: src/features/perf/perf.tab.ts:171
+#: src/features/perf/perf.tab.ts:172
 msgid "since %s"
 msgstr "自 %s 起"
 
-#: src/features/perf/perf.tab.ts:178
+#: src/features/perf/perf.tab.ts:179
 msgid "Stop Profiling"
 msgstr "停止性能分析"
 
-#: src/features/perf/perf.tab.ts:178
+#: src/features/perf/perf.tab.ts:179
 msgid "Start Profiling"
 msgstr "开始性能分析"
 
-#: src/features/perf/perf.tab.ts:199
+#: src/features/perf/perf.tab.ts:200
 msgid "Collect:"
 msgstr "收集："
 
-#: src/features/perf/perf.tab.ts:200
+#: src/features/perf/perf.tab.ts:201
 msgid "Every query, its time and stack: always"
 msgstr "每条查询及其耗时和调用栈：始终收集"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Python stacks"
 msgstr "Python 调用栈"
 
-#: src/features/perf/perf.tab.ts:201
+#: src/features/perf/perf.tab.ts:202
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "每隔几毫秒采样一次 Python 调用栈，用于火焰图"
 
-#: src/features/perf/perf.tab.ts:202
+#: src/features/perf/perf.tab.ts:203
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "渲染的 QWeb 指令及其耗时（报表、网站页面）"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:205
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "此会话的每个请求都会写入一条 ir.profile；面板自身的请求不列出。"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
 msgstr "Odoo 内置性能分析器：记录此会话中每个请求的 SQL 和 Python（需“设置”权限）。"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:207
 msgid "Allowed on this database until %s."
 msgstr "此数据库允许至 %s。"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:207
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "此数据库尚未允许：“开始性能分析”时会询问允许多久。"
 
-#: src/features/perf/perf.tab.ts:214
+#: src/features/perf/perf.tab.ts:215
 msgid "Cannot change what the profiler collects."
 msgstr "无法更改性能分析器的收集项。"
 
-#: src/features/perf/perf.tab.ts:220
+#: src/features/perf/perf.tab.ts:221
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "此数据库不允许性能分析。允许时长："
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "5 minutes"
 msgstr "5 分钟"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "1 hour"
 msgstr "1 小时"
 
-#: src/features/perf/perf.tab.ts:221
+#: src/features/perf/perf.tab.ts:222
 msgid "1 day"
 msgstr "1 天"
 
-#: src/features/perf/perf.tab.ts:222
+#: src/features/perf/perf.tab.ts:223
 msgid "(writes base.profiling_enabled_until)"
 msgstr "（写入 base.profiling_enabled_until）"
 
-#: src/features/perf/perf.tab.ts:227
+#: src/features/perf/perf.tab.ts:228
 msgid "Profiling"
 msgstr "正在分析"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:233
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "已发送 (HTTP %s)，但未找到其性能记录。"
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:237
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s 条查询 · 已在下方打开"
 
-#: src/features/perf/perf.tab.ts:248
+#: src/features/perf/perf.tab.ts:249
 msgid "Profiled"
 msgstr "已分析"
 
-#: src/features/perf/perf.tab.ts:255
+#: src/features/perf/perf.tab.ts:256
 msgid "Nothing to delete."
 msgstr "没有可删除的内容。"
 
-#: src/features/perf/perf.tab.ts:256
+#: src/features/perf/perf.tab.ts:257
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s：删除 %s 条性能记录 (ir.profile)？其中包括未列出的面板自身记录。"
 
-#: src/features/perf/perf.tab.ts:263
+#: src/features/perf/perf.tab.ts:264
 msgid "Clean up:"
 msgstr "清理："
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "This session (%s)"
 msgstr "此会话 (%s)"
 
-#: src/features/perf/perf.tab.ts:264
+#: src/features/perf/perf.tab.ts:265
 msgid "This session"
 msgstr "此会话"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Mine"
 msgstr "我的"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Your sessions"
 msgstr "你的会话"
 
-#: src/features/perf/perf.tab.ts:265
+#: src/features/perf/perf.tab.ts:266
 msgid "Every session of %s"
 msgstr "%s 的所有会话"
 
-#: src/features/perf/perf.tab.ts:266
+#: src/features/perf/perf.tab.ts:267
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "数据库中的所有性能记录（Odoo 本来也会在 30 天后删除它们）"
 
@@ -2352,7 +2352,7 @@ msgstr "在 Odoo 页面上执行慢操作：打开记录、保存、确认…"
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "回来刷新 (⟳)：最慢的请求排在最前；单击即可查看原因。"
 
-#: src/features/perf/perf.ui.ts:78
+#: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
 msgstr "复制查询"
 
@@ -2604,48 +2604,48 @@ msgstr "时间 · 路由"
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "选择一个调用，即可编辑、重新发送并查看结果。"
 
-#: src/features/rpc/rpc.tab.ts:146
-#: src/features/rpc/rpc.tab.ts:180
+#: src/features/rpc/rpc.tab.ts:152
+#: src/features/rpc/rpc.tab.ts:186
 msgid "Response unavailable"
 msgstr "响应不可用"
 
-#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:168
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "请求体已被记录器截断在 200 KB：无法进行性能分析。"
 
-#: src/features/rpc/rpc.tab.ts:186
+#: src/features/rpc/rpc.tab.ts:192
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "响应到达前页面已变化；服务器结果未知。"
 
-#: src/features/rpc/rpc.tab.ts:191
+#: src/features/rpc/rpc.tab.ts:197
 msgid "Waiting for response · %s ms"
 msgstr "等待响应 · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "Observed wait · %s ms"
 msgstr "观察到的等待 · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "Recorded at %s · %s ms"
 msgstr "记录于 %s · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:202
+#: src/features/rpc/rpc.tab.ts:208
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "已被记录器截断在 200 KB：仅保留开头部分。"
 
-#: src/features/rpc/rpc.tab.ts:234
+#: src/features/rpc/rpc.tab.ts:240
 msgid "Body (JSON)"
 msgstr "请求体 (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:245
+#: src/features/rpc/rpc.tab.ts:251
 msgid "Invalid JSON: %s"
 msgstr "无效的 JSON：%s"
 
-#: src/features/rpc/rpc.tab.ts:269
+#: src/features/rpc/rpc.tab.ts:275
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw：JSON-2 API (/json/2)，此用户的 API 密钥放在 $ODOO_API_KEY 中。其他路由：session_id cookie 放在 $ODOO_SESSION 中。"
 
-#: src/features/rpc/rpc.tab.ts:270
+#: src/features/rpc/rpc.tab.ts:276
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw：外部 API (execute_kw)，此用户的 API 密钥放在 $ODOO_API_KEY 中。其他路由：session_id cookie 放在 $ODOO_SESSION 中。"
 
@@ -2668,6 +2668,8 @@ msgstr "Odoo 从缓存中响应的调用（视图、动作…）不会被记录�
 
 #: src/features/rpc/rpc.tpl.html:35
 #: src/features/rpc/rpc.tpl.html:35
+#: src/features/security/security.tpl.html:49
+#: src/features/security/security.tpl.html:49
 msgid "Close"
 msgstr "关闭"
 
@@ -2676,8 +2678,8 @@ msgid "Why was it blocked? → Security"
 msgstr "为什么被拦截？→ 安全"
 
 #: src/features/rpc/rpc.tpl.html:60
-msgid "⏱ Profile → Perf"
-msgstr "⏱ 性能分析 → 性能"
+msgid "Profile → Perf"
+msgstr "性能分析 → 性能"
 
 #: src/features/rpc/rpc.tpl.html:60
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
@@ -2716,7 +2718,7 @@ msgid "Companies"
 msgstr "公司"
 
 #: src/features/security/security.bar.ts:42
-#: src/features/security/security.bar.ts:87
+#: src/features/security/security.bar.ts:89
 msgid "me"
 msgstr "我"
 
@@ -2738,65 +2740,65 @@ msgstr "比较对象"
 msgid "Stop comparing"
 msgstr "停止比较"
 
-#: src/features/security/security.bar.ts:58
+#: src/features/security/security.bar.ts:60
 msgid "Another user, to compare…"
 msgstr "选择另一个用户进行比较…"
 
-#: src/features/security/security.bar.ts:66
+#: src/features/security/security.bar.ts:68
 msgid "Include archived users in both searches"
 msgstr "两个搜索中都包含已归档用户"
 
-#: src/features/security/security.bar.ts:84
+#: src/features/security/security.bar.ts:86
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s 个群组"
 
-#: src/features/security/security.bar.ts:88
+#: src/features/security/security.bar.ts:90
 msgid "superuser"
 msgstr "超级用户"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:91
+#: src/features/security/security.ui.ts:116
 msgid "public"
 msgstr "公共"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:91
+#: src/features/security/security.ui.ts:116
 msgid "portal"
 msgstr "门户"
 
-#: src/features/security/security.bar.ts:90
-#: src/features/security/security.ui.ts:135
+#: src/features/security/security.bar.ts:92
+#: src/features/security/security.ui.ts:116
 msgid "archived"
 msgstr "已归档"
 
-#: src/features/security/security.bar.ts:104
+#: src/features/security/security.bar.ts:106
 msgid "The current company (the first one on)"
 msgstr "当前公司（第一个启用的公司）"
 
-#: src/features/security/security.bar.ts:114
+#: src/features/security/security.bar.ts:116
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "正在所有视图中试用 %s：仅为模拟，不会写入任何内容。"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:118
 #: src/features/security/security.groups.ts:230
 msgid "Add %s to %s?"
 msgstr "将 %s 添加给 %s？"
 
-#: src/features/security/security.bar.ts:116
+#: src/features/security/security.bar.ts:118
 #: src/features/security/security.groups.ts:230
 #: src/features/security/security.groups.ts:230
 msgid "Add to %s"
 msgstr "添加给 %s"
 
-#: src/features/security/security.bar.ts:130
+#: src/features/security/security.bar.ts:132
 msgid "Applied…"
 msgstr "已应用…"
 
-#: src/features/security/security.bar.ts:135
+#: src/features/security/security.bar.ts:137
 msgid "Applied on %s: %s"
 msgstr "已应用于 %s：%s"
 
-#: src/features/security/security.bar.ts:136
+#: src/features/security/security.bar.ts:138
 msgid "Applied: access to this record didn't change."
 msgstr "已应用：对此记录的访问权限没有变化。"
 
@@ -3809,59 +3811,59 @@ msgstr "原始写法"
 msgid "For the user"
 msgstr "对该用户求值"
 
-#: src/features/security/security.tpl.html:117
+#: src/features/security/security.tpl.html:96
 msgid "No issue found."
 msgstr "未发现问题。"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Read"
 msgstr "读取"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Write"
 msgstr "写入"
 
-#: src/features/security/security.ui.ts:17
+#: src/features/security/security.ui.ts:20
 msgid "Create"
 msgstr "创建"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "HIGH"
 msgstr "高"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "MEDIUM"
 msgstr "中"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "LOW"
 msgstr "低"
 
-#: src/features/security/security.ui.ts:21
+#: src/features/security/security.ui.ts:24
 msgid "INFO"
 msgstr "信息"
 
-#: src/features/security/security.ui.ts:62
+#: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"
 msgstr "拥有此群组：直接设置在用户上"
 
-#: src/features/security/security.ui.ts:63
+#: src/features/security/security.ui.ts:44
 msgid "Has this group through another one (implied)"
 msgstr "通过其他群组拥有此群组（隐含）"
 
-#: src/features/security/security.ui.ts:64
+#: src/features/security/security.ui.ts:45
 msgid "Doesn't have this group"
 msgstr "没有此群组"
 
-#: src/features/security/security.ui.ts:65
+#: src/features/security/security.ui.ts:46
 msgid "Being tried: simulated, nothing written"
 msgstr "试用中：仅为模拟，不写入任何内容"
 
-#: src/features/security/security.ui.ts:83
+#: src/features/security/security.ui.ts:64
 msgid "cannot evaluate: %s"
 msgstr "无法求值：%s"
 
-#: src/features/security/security.ui.ts:163
+#: src/features/security/security.ui.ts:144
 msgid "Log in as %s in an incognito window"
 msgstr "在无痕窗口中以 %s 的身份登录"
 
@@ -3876,8 +3878,8 @@ msgstr "单击页面上的文本…（按 Esc 取消）"
 #: src/features/translations/translations.find.ts:38
 #: src/features/translations/translations.tpl.html:15
 #: src/features/view/view.tpl.html:50
-msgid "⌖ Pick on Page"
-msgstr "⌖ 在页面上选取"
+msgid "Pick on Page"
+msgstr "在页面上选取"
 
 #: src/features/translations/translations.find.ts:59
 msgid "contains the text"
@@ -4159,7 +4161,7 @@ msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "单击 Odoo 页面上的文本（按 Esc 取消）"
 
 #: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:79
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "保存翻译"
 
@@ -4180,35 +4182,35 @@ msgstr "文件的语言"
 msgid "Replace the existing translations"
 msgstr "替换现有翻译"
 
-#: src/features/translations/translations.ui.ts:55
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "%s 中未翻译"
 
-#: src/features/translations/translations.ui.ts:78
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "没有任何更改。"
 
-#: src/features/translations/translations.ui.ts:79
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "保存 %s 的翻译？"
 
-#: src/features/translations/translations.ui.ts:111
+#: src/features/translations/translations.ui.ts:82
 msgid "Filter the texts…"
 msgstr "筛选文本…"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "Everything is translated."
 msgstr "全部已翻译。"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "%s texts"
 msgstr "%s 条文本"
 
-#: src/features/translations/translations.ui.ts:115
+#: src/features/translations/translations.ui.ts:86
 msgid "%s of %s texts"
 msgstr "%s / %s 条文本"
 
-#: src/features/translations/translations.ui.ts:117
+#: src/features/translations/translations.ui.ts:88
 msgid "Only missing translations"
 msgstr "仅缺失的翻译"
 
@@ -4257,8 +4259,8 @@ msgid "menu"
 msgstr "菜单"
 
 #: src/features/view/view.action.ts:23
-msgid "Open Action Record ↗"
-msgstr "打开动作记录 ↗"
+msgid "Open Action Record"
+msgstr "打开动作记录"
 
 #: src/features/view/view.action.ts:24
 msgid "Context"
@@ -4607,23 +4609,23 @@ msgstr "无法读取 Odoo 版本 (%s)。"
 msgid "not %s"
 msgstr "非 %s"
 
-#: src/ui/components.tpl.html:28
+#: src/ui/components.tpl.html:33
 msgid "Traceback"
 msgstr "Traceback"
 
-#: src/ui/components.tpl.html:42
+#: src/ui/components.tpl.html:47
 msgid "Click to copy"
 msgstr "单击复制"
 
-#: src/ui/components.tpl.html:47
+#: src/ui/components.tpl.html:52
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: src/ui/components.tpl.html:163
+#: src/ui/components.tpl.html:168
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/components.ts:132
+#: src/ui/components.ts:147
 msgid "Open /odoo/%s"
 msgstr "打开 /odoo/%s"
 

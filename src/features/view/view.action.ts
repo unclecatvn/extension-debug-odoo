@@ -20,7 +20,7 @@ export function actionPart(parent: HTMLElement, state: PageState) {
         target: action.target ?? '—', ...(action.path ? { path: `/odoo/${String(action.path)}` } : {}), views: views || '—',
         ...(menus.length ? { [_t('menu')]: menus.map((m) => m.split('/').join(' › ')).join(' · ') } : {}),
       }),
-      ref && odooLink(state.origin, `${ref.type}/${ref.id}`, _t('Open Action Record ↗')),
+      ref && odooLink(state.origin, `${ref.type}/${ref.id}`, _t('Open Action Record')),
       details(_t('Context'), pre(state.context ?? {})),
       details(_t('Domain'), pre(state.domain ?? [])),
       action && details(_t('Full action (JSON)'), pre(action)),

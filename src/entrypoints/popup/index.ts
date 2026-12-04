@@ -76,15 +76,15 @@ if (tab?.id != null) {
   setTab(tab); // sessionInfo() / rpc() below run in this tab, with its session
   // one line: host, version, database, each after its icon, the full value on hover
   const host = tab.url ? new URL(tab.url).host : '';
-  const info = (kind: string, text: string, title: string) => {
+  const info = (icon: string, text: string, title: string) => {
     const r = tpl('info', { info: HTMLSpanElement, text: HTMLSpanElement }).refs;
-    r.info.dataset.info = kind;
+    r.info.dataset.icon = icon;
     r.info.title = `${title}: ${text}`;
     r.text.textContent = text;
     return r.info;
   };
-  const show = (version?: string, db?: string) => $('#page-info').replaceChildren(info('host', host, _t('Host')),
-    ...(version ? [info('version', version, _t('Odoo version'))] : []), ...(db ? [info('db', db, _t('Database'))] : []));
+  const show = (version?: string, db?: string) => $('#page-info').replaceChildren(info('globe', host, _t('Host')),
+    ...(version ? [info('tag', version, _t('Odoo version'))] : []), ...(db ? [info('database', db, _t('Database'))] : []));
   show('…');
   // Logged in: the session info has both. Logged out (login page): the version only, the database comes with a session.
   sessionInfo().then((i) => show(i.server_version, i.db),

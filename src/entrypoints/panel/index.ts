@@ -112,7 +112,8 @@ function showVersion() {
   ].filter((w): w is string => !!w);
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
   // narrow: the number alone, the header line is short of room (its tooltip says Odoo)
-  const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}${warnings.length ? ' ⚠' : ''}`, warnings.length ? 'med' : '');
+  const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
+  if (warnings.length) p.dataset.icon = 'warning';
   p.title = warnings.join('\n') || _t('Odoo %s, supported', version.label);
   box.replaceChildren(p);
 }
@@ -216,8 +217,7 @@ const isFull = () => fullBtn.getAttribute('aria-pressed') === 'true';
 const setFull = (on?: boolean) => {
   if (tabId == null) return;
   chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => {
-    fullBtn.setAttribute('aria-pressed', String(!!now));
-    fullBtn.textContent = now ? '⤡' : '⤢';
+    fullBtn.setAttribute('aria-pressed', String(!!now)); // its icon follows (panel.css)
   }, () => {});
 };
 fullBtn.addEventListener('click', () => setFull(!isFull()));

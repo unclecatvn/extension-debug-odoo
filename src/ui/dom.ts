@@ -7,6 +7,13 @@ export function $<E extends Element = HTMLElement>(selector: string): E {
   return n;
 }
 
+/** The marks a text may hold, and the icon of the set (panel.css → Icons) that draws each. */
+const MARKS: Record<string, string> = { '✓': 'check', '✗': 'close', '●': 'dot', '◐': 'half', '○': 'ring', '⚠': 'warning', '★': 'star', '⟳': 'refresh' };
+
+/** `text` cut at its marks: each piece with the icon drawing it ('' for plain text). */
+export const markPieces = (text: string): [piece: string, icon: string][] =>
+  text.split(/([✓✗●◐○⚠★⟳])/).filter(Boolean).map((piece) => [piece, MARKS[piece] ?? '']);
+
 /** Where an arrow key (Home, End) moves the focus among `count` options from the one at `at`; -1 for any other key.
  * `axis`: the keys that count, a row's (x), a column's (y) or both. Right to left, the row's arrows swap. */
 export function arrowTarget(key: string, at: number, count: number, axis: 'x' | 'y' | 'xy', rtl = false): number {
