@@ -3,9 +3,10 @@
 // kept inside the window. Started once by the panel (entrypoints/panel). Text only (textContent).
 import { tpl } from './components.ts';
 
-/** Gives `el` a tooltip (and an accessible name for what it explains). */
+/** Gives `el` a tooltip. It is also its accessible name, unless it is a button or a link with a label of its own: the
+ * label stays the name (what is seen is what is read and said), the tooltip its description. */
 export function tip<E extends HTMLElement>(el: E, text: string): E {
-  if (text) { el.dataset.tip = text; el.setAttribute('aria-label', text); }
+  if (text) { el.dataset.tip = text; el.setAttribute(el.matches('button, a') && el.textContent?.trim() ? 'aria-description' : 'aria-label', text); }
   return el;
 }
 

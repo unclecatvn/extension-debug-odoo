@@ -121,10 +121,10 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
    pressed, copied; a kind of alert). Three sizes: 16px in a control, 14px in a line of text, 12px in a chip, a tag or a
    small mark. npm run check:ui: every name used exists. */
 [data-icon]::before, .pill.lock::before, .alert:is(.ok, .err, .warn, .med, .info)::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, .facet-x::before,
-.json-branch > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after {
+.json-branch > summary::before, details:not(.card, .sec-who, .json-branch) > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after {
   content: ''; display: inline-block; flex: none; width: var(--ic, 16px); height: var(--ic, 16px); background: currentColor; mask: var(--icon) center / contain no-repeat; vertical-align: middle; }
 .ic { display: inline-flex; vertical-align: middle; font-size: 0; } /* a mark alone in the content: its character stays in the page, unseen (copied, read aloud) */
-.chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, .json-branch > summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .popup .info { --ic: 12px; }
+.chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .popup .info { --ic: 12px; }
 .ic, .chip[data-icon], .copy-btn, a[target=_blank]:empty { --ic: 14px; } /* a small button's icon is a control's, one size down */
 .btn[data-icon]:not(:empty)::before { margin-inline-end: 6px; }
 :is(.chip, .pill)[data-icon]:not(:empty)::before, .pill.lock::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, tbody.foldable .mx-section th::before { margin-inline-end: 4px; }
@@ -151,13 +151,13 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
 [data-icon=check], .chip[aria-pressed=true], .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
 [data-icon=chevron-down] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m6 9 6 6 6-6'/></svg>"); }
-[data-icon=chevron-right], .json-branch > summary, tbody.foldable .mx-section th { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m9 18 6-6-6-6'/></svg>"); }
+[data-icon=chevron-right], summary, tbody.foldable .mx-section th { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m9 18 6-6-6-6'/></svg>"); }
 [data-icon=ok], .alert.ok { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m16 9-5.5 5.5L8 12'/></svg>"); }
 [data-icon=error], .alert.err { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m15 9-6 6'/><path d='m9 9 6 6'/></svg>"); }
 [data-icon=warning], .alert:is(.warn, .med) { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/><path d='M12 9v4'/><path d='M12 17h.01'/></svg>"); }
 [data-icon=info], .alert.info { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>"); }
 [data-icon=dot] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='6' fill='black' stroke='none'/></svg>"); }
-[data-icon=half] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='M12 18a6 6 0 0 0 0-12z'/></svg>"); }
+[data-icon=half] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='5.5'/><path d='M12 6.5a5.5 5.5 0 0 0 0 11z' fill='black' stroke='none'/></svg>"); }
 [data-icon=ring] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='5.5'/></svg>"); }
 [data-icon=plus] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 12h14'/><path d='M12 5v14'/></svg>"); }
 [data-icon=lock], .pill.lock { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>"); }
@@ -269,6 +269,9 @@ select { appearance: none; padding-inline-end: 32px; text-overflow: ellipsis; ba
 .chip[aria-pressed] { border-radius: 999px; font-weight: 400; }
 .btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: var(--r); padding: 4px 8px; text-decoration: none; font-weight: 600; }
 .btn:hover, .chip:not([aria-pressed]):hover { background: var(--hover); border-color: var(--border); }
+/* a link that is its arrow alone, at the end of a row: quiet like the header's icon buttons, a row of them is no column of boxes */
+a.btn:empty { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; border-color: transparent; background: none; color: var(--muted); }
+a.btn:empty:hover { background: var(--hover); border-color: transparent; color: var(--fg); }
 
 /* key/value */
 /* names and their values (docs/UI.md → Components, Facts): one grid and one label for kv() and the tabs' own lists */
@@ -370,7 +373,12 @@ tr.mine td { background: var(--ok-soft); }
 
 pre { margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); white-space: pre-wrap; word-break: break-word; max-height: 50vh; overflow: auto; }
 details { margin-top: 6px; }
-summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
+summary { cursor: pointer; color: var(--muted); padding: 4px 0; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+/* a disclosure's marker is the set's chevron, at the start, turning when open (a card has its own at the end) */
+details:not(.card, .sec-who, .json-branch) > summary::before { margin-inline-end: 4px; transition: rotate .15s; }
+details[open]:not(.card, .sec-who, .json-branch) > summary::before { rotate: 90deg; }
+[dir=rtl] details:not(.card, .sec-who, .json-branch, [open]) > summary::before { scale: -1 1; }
 summary:hover { color: var(--fg); }
 .card-body > details:first-child { margin-top: 0; }
 /* forms (Translations tab) */
