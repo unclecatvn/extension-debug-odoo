@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
+  callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, jsonToRead, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
   pythonSyntaxError, rankSuggestions, shownType, smartEdit, summaryFit, tokenize, toCsv, toJson, toMarkdown,
 } from '../../../../src/features/code/code.logic.ts';
+import { jsonTokens } from '../../../../src/ui/json.ts';
 
 test('codeKey: one code per Odoo and language', () => {
   assert.equal(codeKey('http://a:8069', 'js'), 'odoo-debug-orm-code:http://a:8069');
@@ -130,6 +131,19 @@ test('columnsOf: the first row\'s key order (not alphabetical), id first, keys m
   assert.deepEqual(columnsOf([{ id: 1, name: 'A', login: 'a', login_date: false }]), ['id', 'name', 'login', 'login_date']);
   assert.deepEqual(columnsOf([{ name: 'A', login: 'a', id: 1 }]), ['id', 'name', 'login']);
   assert.deepEqual(columnsOf([{ id: 1, z: 1, b: 2 }, { id: 2, b: 3, a: 4, y: 5 }]), ['id', 'z', 'b', 'a', 'y']);
+});
+
+test('jsonToRead: the result\'s JSON view, a long text cut; painted a page at a time, coloured as painted whole', () => {
+  const rows = Array.from({ length: 50 }, (_, i) => ({ id: i, name: `Partner ${i}`, tags: [1, i], ok: i % 2 === 0, note: null, image: i === 7 ? 'A'.repeat(5000) : false }));
+  const text = jsonToRead(rows);
+  assert.equal(text.split('\n').length, toJson(rows).split('\n').length, 'one line for one line: the numbers are Copy\'s');
+  assert.ok(text.includes(`"image": "${'A'.repeat(1000)}…"`) && !text.includes('A'.repeat(1001)), 'cut to 1000 characters and …');
+  assert.equal(jsonToRead({ a: 'short' }), toJson({ a: 'short' }));
+  // ui/editor.ts → codeView tokenizes each page apart: a JSON token never spans lines, so the pages' colours are the whole's
+  const typed = (tokens: readonly (readonly [string, string])[]) => tokens.filter(([type]) => type).map(([type, t]) => `${type}:${t}`);
+  const lines = text.split('\n');
+  const paged = Array.from({ length: Math.ceil(lines.length / 7) }, (_, p) => typed(jsonTokens(lines.slice(p * 7, p * 7 + 7).join('\n')))).flat();
+  assert.deepEqual(paged, typed(jsonTokens(text)));
 });
 
 test('summaryFit: one line, else the tabs with the tools, else the tabs alone', () => {

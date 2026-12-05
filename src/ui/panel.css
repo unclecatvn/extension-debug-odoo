@@ -1363,6 +1363,24 @@ textarea.code { max-height: none; }
 #code .code-view .editor-body pre.hl > div { width: auto; min-width: 0; padding-inline: var(--gut) 16px; }
 #code .code-view .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
   box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
+/* a result's JSON (code.result.ts): the same code, edge to edge as the table, as long as it is: its pane scrolls it
+   (editor.ts → codeView paints it a page at a time); under the lines painted, while more are left, how many on the code's edge */
+#code .value-box .code-view { margin-inline: calc(-1 * var(--in)); }
+#code .value-box .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + 32px); max-height: none; overflow: visible; } /* the numbers 8px in (the widest's), then 24px for a fold's chevron */
+#code .value-box .code-view pre.hl > div[style*='--ind'] { padding-inline-start: calc(var(--gut) + var(--ind) * 1ch); text-indent: calc(var(--ind) * -1ch); } /* a long text wrapped: its rows under its key, not under the braces */
+#code .value-box .code-view pre.hl > div::before { text-indent: 0; padding-inline-end: 24px; }
+@media (max-width: 899.98px) { #code .value-box .code-view { border-block: 0; } } /* the block's own rules, as the table */
+.code-more { margin: 0; padding-block: 0 8px; padding-inline: var(--gut) 16px; color: var(--muted); font: var(--fs-xs)/var(--lh) var(--font); }
+/* its folds (editor.ts → codeView with fold): a chevron between the number and the code of a line opening a non-empty
+   array or object, always in sight; folded, the line ends with
+   " … ]," and how many entries it holds, drawn (not copied with the text); the numbers are the lines' own (data-n) */
+.code-view .code-fold { position: absolute; inset-block-start: 0; inset-inline-start: calc(var(--gut) - 20px); display: grid; place-items: center; width: 16px; height: 1lh;
+  padding: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); text-indent: 0; z-index: 1; --ic: 12px; } /* over the number's box (wide: z-index 1) */
+.code-view .code-fold:hover { background: var(--hover); color: var(--fg); }
+.code-view .code-fold[aria-expanded=false]::before { rotate: -90deg; }
+.folded::before { content: attr(data-close); color: var(--muted); }
+.folded::after { content: attr(data-count); margin-inline-start: 8px; color: var(--muted); font-family: var(--font); font-size: var(--fs-xs); }
+.editor-body pre.hl > div[data-n]::before { content: attr(data-n); }
 
 /* Record › Compare saved records (record.comparison.ts): the actions, what it does until a first comparison, then the
    field × record table edge to edge in the card, the field names kept in sight while it scrolls sideways */

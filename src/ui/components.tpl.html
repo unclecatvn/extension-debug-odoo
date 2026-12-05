@@ -124,14 +124,20 @@
     </div>
   </div>
 </template>
-<!-- Code to read, painted as the editor paints it (editor.ts → codeView): no textarea, the <pre> itself is read. -->
+<!-- Code to read, painted as the editor paints it (editor.ts → codeView): no textarea, the <pre> itself is read; a
+     long one, a page at a time, the note under it saying how many lines are painted. -->
 <template data-tpl="code-view">
   <div class="editor code-view" data-ref="root">
-    <div class="editor-body" role="region" tabindex="0" data-ref="body"><pre class="hl" data-ref="paint"></pre></div>
+    <div class="editor-body" role="region" tabindex="0" data-ref="body"><pre class="hl" data-ref="paint"></pre><p class="code-more" hidden data-ref="more"></p></div>
   </div>
 </template>
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
+</template>
+<!-- A fold's chevron, in the gutter of the line opening it (editor.ts → codeView with fold): aria-expanded, its name
+     (Fold, Unfold) set with its tooltip. -->
+<template data-tpl="fold">
+  <button type="button" class="code-fold" data-icon="chevron-down" data-ref="button"></button>
 </template>
 <!-- An icon copying a block of text (components.ts → copyButton); it turns into the check once copied (panel.css). -->
 <template data-tpl="copy-btn">

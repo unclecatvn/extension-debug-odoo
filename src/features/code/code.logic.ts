@@ -113,6 +113,11 @@ export function toMarkdown(rows: readonly Record<string, unknown>[], cols = colu
 
 /** A value as JSON, the typed markers kept (what Copy JSON gives). */
 export const toJson = (v: unknown) => JSON.stringify(v, null, 2) ?? 'null';
+/** A value's JSON to read (the result's JSON view): toJson's, a text over `max` characters cut to its start and "…" (a
+ * base64 image or attachment: rows and rows of nothing to read). ponytail: no "show the rest" in this view (the tree has
+ * one): Copy ▸ JSON gives the text whole. */
+export const jsonToRead = (v: unknown, max = 1000) =>
+  JSON.stringify(v, (_, x: unknown) => (typeof x === 'string' && x.length > max ? `${x.slice(0, max)}…` : x), 2) ?? 'null';
 
 /** Calls summary: how many, how many write, failed, wrote and succeeded (the page then shows stale data), were held
  * back by a dry run. */

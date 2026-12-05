@@ -11,11 +11,13 @@ import { call } from '../../odoo/rpc.ts';
 import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
 import { copyText, errBox, icon, marks, pill, pre } from '../../ui/components.ts';
 import { menu, menuButton } from '../../ui/menu.ts';
+import { codeView } from '../../ui/editor.ts';
+import { jsonTokens } from '../../ui/json.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { RunResult } from './code.injected.ts';
 import {
-  callStats, columnType, columnsOf, shownType, isRecordset, kindOf, summaryFit, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
+  callStats, columnType, columnsOf, shownType, isRecordset, jsonToRead, kindOf, summaryFit, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
 } from './code.logic.ts';
 import { box, button, link, row, text, tpl } from './code.ui.ts';
 import { facts, segmented, subnav } from '../../ui/parts.ts';
@@ -213,10 +215,16 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<V
   } else {
     r.body.append(pre(String((v as { $repr?: string }).$repr ?? JSON.stringify(v))));
   }
-  const json = pre(toJson(v));
+  const json = jsonCode(v);
   r.box.append(json);
   return { body: r.box, what, model, tools: valueTools(v, r.body, json, rows) };
 }
+
+/** The value's JSON as code to read (ui/editor.ts → codeView): numbered, coloured as the editor colours code (a key as
+ * a property), its indent guides, its arrays and objects folding; painted PAGE lines at a time as the pane scrolls
+ * down, so a big value opens at once. */
+const jsonCode = (v: unknown) => codeView(jsonToRead(v), 'JSON', (t) => jsonTokens(t).map(([type, s]) => [type === 'fn' ? 'prop' : type, s] as const), null, { page: PAGE, fold: true });
+const PAGE = 400;
 
 /** A single value, big, with its kind under it. */
 function big(v: unknown, kind: string, f: Fmt): HTMLElement {

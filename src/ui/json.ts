@@ -1,5 +1,5 @@
 // JSON for reading: how a value shows in the JSON viewer (json-view.ts), how JSON text is coloured in an editor
-// (editor.ts). Pure: tested by tests/unit/ui/json.test.ts.
+// (editor.ts) and where it folds in code to read (editor.ts → codeView). Pure: tested by tests/unit/ui/json.test.ts.
 
 export type JsonKind = 'string' | 'number' | 'boolean' | 'null' | 'array' | 'object' | 'other';
 
@@ -71,3 +71,33 @@ export function jsonTokens(text: string): [string, string][] {
   return out;
 }
 
+
+/** JSON.stringify(…, 2)'s lines → for each line opening a non-empty array or object (it ends with [ or {), the line
+ * closing it (the next one at its depth starting with ] or }); -1 for any other line. One pass, a stack: a text value
+ * never holds a line break, so every bracket ending or starting a line is the JSON's own. */
+export function jsonFolds(lines: readonly string[]): Int32Array {
+  const close = new Int32Array(lines.length).fill(-1);
+  const open: number[] = [];
+  lines.forEach((line, i) => {
+    const first = line.trimStart()[0];
+    if (first === ']' || first === '}') { const at = open.pop(); if (at !== undefined) close[at] = i; }
+    if (line.endsWith('[') || line.endsWith('{')) open.push(i);
+  });
+  return close;
+}
+
+/** The lines shown from line `from` on, `count` at most: a folded line is shown (its close written on it), its inside
+ * skipped. `next`: where the lines after them start. */
+export function shownLines(from: number, count: number, close: ArrayLike<number>, folded: ReadonlySet<number>): { lines: number[]; next: number } {
+  const lines: number[] = [];
+  let i = from;
+  for (; i < close.length && lines.length < count; i = folded.has(i) ? close[i]! + 1 : i + 1) lines.push(i);
+  return { lines, next: i };
+}
+
+/** How many entries the array or object opened on line `i` holds: its inside's lines, a nested one jumped over. */
+export function jsonEntryCount(i: number, close: ArrayLike<number>): number {
+  let n = 0;
+  for (let j = i + 1; j < close[i]!; j = close[j]! >= 0 ? close[j]! + 1 : j + 1) n++;
+  return n;
+}

@@ -43,3 +43,19 @@ test('JSON text coloured: keys apart from string values, the whole text covered,
   assert.deepEqual(tokens.filter(([type]) => type === 'kw').map(([, t]) => t), ['true', 'null']);
 });
 
+
+test('folds: each opening line\'s close, the lines shown with nested folds, the entries a fold holds', async () => {
+  const { jsonFolds, shownLines, jsonEntryCount } = await import('../../../src/ui/json.ts');
+  const value = { rows: [{ id: 1, tags: [1, 2] }, { id: 2, tags: [] }], ok: true, empty: {} };
+  const lines = JSON.stringify(value, null, 2).split('\n');
+  // 0 {  1 "rows": [  2 {  3 "id": 1,  4 "tags": [  5 1,  6 2  7 ]  8 },  9 {  10 "id": 2,  11 "tags": []  12 }  13 ],  14 "ok": true,  15 "empty": {}  16 }
+  const close = jsonFolds(lines);
+  assert.deepEqual([...close].map((c, i) => (c >= 0 ? `${i}→${c}` : '')).filter(Boolean), ['0→16', '1→13', '2→8', '4→7', '9→12'], 'an empty [] or {} does not fold');
+  assert.deepEqual([0, 1, 2, 4, 9].map((i) => jsonEntryCount(i, close)), [3, 2, 2, 2, 2]);
+  const all = (folded: number[], from = 0, count = 99) => shownLines(from, count, close, new Set(folded));
+  assert.deepEqual(all([]).lines, lines.map((_, i) => i));
+  assert.deepEqual(all([4, 1]).lines, [0, 1, 14, 15, 16], 'rows folded, the fold inside it kept and not shown');
+  assert.deepEqual(all([4]).lines, [0, 1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+  assert.deepEqual(all([4], 2, 4), { lines: [2, 3, 4, 8], next: 9 }, 'a page counts the lines shown: a fold is one');
+  assert.deepEqual(all([0]), { lines: [0], next: 17 }, 'the whole value folded: one line, nothing left to paint');
+});
