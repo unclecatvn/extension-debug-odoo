@@ -828,9 +828,9 @@
       </div>
     </section>
 
-    <section id="code" class="tab" role="tabpanel"><div class="ide">
+    <section id="code" class="tab" role="tabpanel"><div class="ide" data-dock="side">
     <div class="ide-editor">
-      <div class="ide-strip"><div class="ide-tabs" role="tablist" aria-label="Language"><button tabindex="-1" type="button" role="tab" aria-selected="true" data-tip="Python: on the server, as a server action" aria-description="Python: on the server, as a server action">console.py</button><button tabindex="-1" type="button" role="tab" aria-selected="false" data-tip="JavaScript: in the page, over call_kw" aria-description="JavaScript: in the page, over call_kw">console.js</button></div><div class="ide-acts"><button tabindex="-1" type="button" class="icon-btn" data-icon="snippets" data-tip="Built-in snippets and the ones you saved for this Odoo" aria-label="Snippets" data-aside="snippets" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="history" data-tip="Inspect recent runs, restore code, or save a run as a snippet" aria-label="History" data-aside="history" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="help" data-tip="Guide: an example to try, what your code has, modes, keys" aria-label="Guide" data-aside="guide" aria-pressed="false"></button></div></div>
+      <div class="ide-strip"><div class="ide-tabs" role="tablist" aria-label="Language"><button tabindex="-1" type="button" role="tab" aria-selected="true" data-tip="Python: on the server, as a server action" aria-description="Python: on the server, as a server action">console.py</button><button tabindex="-1" type="button" role="tab" aria-selected="false" data-tip="JavaScript: in the page, over call_kw" aria-description="JavaScript: in the page, over call_kw">console.js</button></div><div class="ide-acts"><button tabindex="-1" type="button" class="icon-btn" data-icon="snippets" data-tip="Built-in snippets and the ones you saved for this Odoo" aria-label="Snippets" data-aside="snippets" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="history" data-tip="Inspect recent runs, restore code, or save a run as a snippet" aria-label="History" data-aside="history" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="help" data-tip="Guide: an example to try, what your code has, modes, keys" aria-label="Guide" data-aside="guide" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn ide-dock" data-icon="panel-bottom" data-tip="Below the code when pressed, beside it when not. Or drag the result by its tab bar." aria-label="Result below the code" aria-pressed="false"></button></div></div>
       <div class="editor">
     <div class="editor-body" data-lang="python" style="--digits: 2;">
       <pre class="hl" aria-hidden="true"><div><span class="tok-builtin">record</span>.<span class="tok-prop">order_line</span>.<span class="tok-fn">write</span>({<span class="tok-string">'discount'</span>: <span class="tok-number">10</span>})</div><div class="cur"><span class="tok-kw">return</span> <span class="tok-builtin">record</span>.<span class="tok-fn">read</span>([<span class="tok-string">'amount_untaxed'</span>, <span class="tok-string">'amount_total'</span>])</div></pre>
@@ -855,6 +855,7 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
   </div></div>
     <div tabindex="-1" class="splitter ide-sash-ed" role="separator" aria-orientation="vertical" aria-label="Resize the editor"></div>
     <div tabindex="-1" class="splitter ide-sash-aside" role="separator" aria-orientation="vertical" aria-label="Resize the pane"></div>
+    <div tabindex="-1" class="splitter ide-sash-b" role="separator" aria-orientation="horizontal" aria-label="Resize the editor"></div>
   </div></section>
   </main>
   <script>

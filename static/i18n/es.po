@@ -102,7 +102,7 @@ msgid "Perf"
 msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
-#: src/features/code/code.tab.ts:76
+#: src/features/code/code.tab.ts:77
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "Código"
@@ -161,7 +161,7 @@ msgstr "Mantenerlo activo para este Odoo"
 
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
-#: src/features/code/code.tab.ts:166
+#: src/features/code/code.tab.ts:167
 #: src/features/translations/translations.langs.ts:56
 msgid "Language"
 msgstr "Idioma"
@@ -1205,7 +1205,7 @@ msgstr "Sin respuesta — ¿es una página de Odoo?"
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
 #: src/features/code/code.injected.ts:64
-#: src/features/code/code.tab.ts:271
+#: src/features/code/code.tab.ts:272
 msgid "The screen changed before the run. Run again."
 msgstr "La pantalla cambió antes de la ejecución. Vuelva a ejecutar."
 
@@ -1216,6 +1216,14 @@ msgstr "Modelo desconocido: %s"
 #: src/features/code/code.data.ts:74
 msgid "The server action returned nothing: was it run as code?"
 msgstr "La acción de servidor no devolvió nada: ¿se ejecutó como código?"
+
+#: src/features/code/code.dock.ts:22
+msgid "Below the code when pressed, beside it when not. Or drag the result by its tab bar."
+msgstr "Debajo del código si está pulsado, al lado si no. O arrastre el resultado por su barra de pestañas."
+
+#: src/features/code/code.dock.ts:23
+msgid "Result below the code"
+msgstr "Resultado debajo del código"
 
 #: src/features/code/code.history.ts:21
 #: src/features/code/code.result.ts:293
@@ -1247,23 +1255,23 @@ msgid "Choose a run to inspect its code and result."
 msgstr "Elija una ejecución para ver su código y su resultado."
 
 #: src/features/code/code.history.ts:64
-#: src/features/code/code.tab.ts:100
+#: src/features/code/code.tab.ts:101
 msgid "record #%s"
 msgstr "registro #%s"
 
 #: src/features/code/code.history.ts:64
-#: src/features/code/code.tab.ts:100
+#: src/features/code/code.tab.ts:101
 msgid "no record opened"
 msgstr "ningún registro abierto"
 
 #: src/features/code/code.history.ts:64
-#: src/features/code/code.tab.ts:97
+#: src/features/code/code.tab.ts:98
 msgid "%s selected"
 msgstr "%s seleccionados"
 
 #: src/features/code/code.history.ts:65
-#: src/features/code/code.tab.ts:98
-#: src/features/code/code.tab.ts:101
+#: src/features/code/code.tab.ts:99
+#: src/features/code/code.tab.ts:102
 msgid "no model on this screen"
 msgstr "ningún modelo en esta pantalla"
 
@@ -1678,7 +1686,7 @@ msgid "Odoo's sandbox: no `import`, no `__dunder__` names"
 msgstr "sandbox de Odoo: sin `import` ni nombres `__dunder__`"
 
 #: src/features/code/code.snippets.ts:127
-#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
 #: src/features/view/view.tpl.html:86
 msgid "Read-only"
 msgstr "Solo lectura"
@@ -1689,8 +1697,8 @@ msgstr "una llamada que escribe se rechaza antes de enviarse"
 
 #: src/features/code/code.snippets.ts:128
 #: src/features/code/code.snippets.ts:132
-#: src/features/code/code.tab.ts:38
 #: src/features/code/code.tab.ts:39
+#: src/features/code/code.tab.ts:40
 msgid "Dry run"
 msgstr "Simulacro"
 
@@ -1699,7 +1707,7 @@ msgid "writes are listed under Calls, not sent: later reads show the old values"
 msgstr "las escrituras se listan en Llamadas, sin enviarse: las lecturas posteriores muestran los valores antiguos"
 
 #: src/features/code/code.snippets.ts:129
-#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
 msgid "Allow writes"
 msgstr "Permitir escrituras"
 
@@ -1712,7 +1720,7 @@ msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "se ejecuta de verdad y luego se revierte todo: pruebe una escritura y compruébelo"
 
 #: src/features/code/code.snippets.ts:133
-#: src/features/code/code.tab.ts:39
+#: src/features/code/code.tab.ts:40
 msgid "Commit"
 msgstr "Confirmar"
 
@@ -1768,143 +1776,144 @@ msgstr "Modos"
 msgid "Keys"
 msgstr "Teclas"
 
-#: src/features/code/code.tab.ts:34
+#: src/features/code/code.tab.ts:35
 msgid "// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it."
 msgstr "// JavaScript con env, record, records, model, print, Command. ⌘/Ctrl+Enter lo ejecuta."
 
-#: src/features/code/code.tab.ts:35
+#: src/features/code/code.tab.ts:36
 msgid "# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it."
 msgstr "# Python con env, record, records, model, print, Command; devuelva un valor con return. ⌘/Ctrl+Enter lo ejecuta."
 
-#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:92
 msgid "Runs as %s (uid %s): their access rights, record rules and companies apply."
 msgstr "Se ejecuta como %s (uid %s): se aplican sus permisos de acceso, reglas de registro y compañías."
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:93
 msgid "Writes are saved"
 msgstr "Las escrituras se guardan"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:95
 msgid "Line and column of the caret"
 msgstr "Línea y columna del cursor"
 
-#: src/features/code/code.tab.ts:102
+#: src/features/code/code.tab.ts:103
 msgid "Runs on:"
 msgstr "Se ejecuta sobre:"
 
-#: src/features/code/code.tab.ts:105
-#: src/features/code/code.tab.ts:105
+#: src/features/code/code.tab.ts:106
+#: src/features/code/code.tab.ts:106
 msgid "Read the selection again"
 msgstr "Volver a leer la selección"
 
-#: src/features/code/code.tab.ts:108
+#: src/features/code/code.tab.ts:109
 msgid "Ln %s, Col %s"
 msgstr "Ln %s, Col %s"
 
-#: src/features/code/code.tab.ts:119
+#: src/features/code/code.tab.ts:120
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "Ejecutar (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:120
+#: src/features/code/code.tab.ts:121
 msgid "Mode"
 msgstr "Modo"
 
-#: src/features/code/code.tab.ts:125
+#: src/features/code/code.tab.ts:126
 msgid "Auto Refresh"
 msgstr "Autoactualizar"
 
-#: src/features/code/code.tab.ts:126
+#: src/features/code/code.tab.ts:127
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "Tras una ejecución que escribe, recargar los datos de la vista (soft_reload), no toda la página"
 
-#: src/features/code/code.tab.ts:137
+#: src/features/code/code.tab.ts:138
 msgid "%s: what the code writes is saved"
 msgstr "%s: lo que escribe el código se guarda"
 
-#: src/features/code/code.tab.ts:138
+#: src/features/code/code.tab.ts:139
 msgid "Run"
 msgstr "Ejecutar"
 
-#: src/features/code/code.tab.ts:140
+#: src/features/code/code.tab.ts:141
 msgid "Mode: %s"
 msgstr "Modo: %s"
 
-#: src/features/code/code.tab.ts:167
+#: src/features/code/code.tab.ts:168
 msgid "Python: on the server, as a server action"
 msgstr "Python: en el servidor, como acción de servidor"
 
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:169
 msgid "JavaScript: in the page, over call_kw"
 msgstr "JavaScript: en la página, mediante call_kw"
 
-#: src/features/code/code.tab.ts:176
-#: src/features/code/code.tab.ts:195
+#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:196
 msgid "Snippets"
 msgstr "Fragmentos"
 
-#: src/features/code/code.tab.ts:176
+#: src/features/code/code.tab.ts:177
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "Fragmentos integrados y los guardados para este Odoo"
 
-#: src/features/code/code.tab.ts:177
-#: src/features/code/code.tab.ts:195
+#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:196
 msgid "History"
 msgstr "Historial"
 
-#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:178
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "Ver las ejecuciones recientes, restaurar código o guardar una ejecución como fragmento"
 
-#: src/features/code/code.tab.ts:178
-#: src/features/code/code.tab.ts:195
+#: src/features/code/code.tab.ts:179
+#: src/features/code/code.tab.ts:196
 msgid "Guide"
 msgstr "Guía"
 
-#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:179
 msgid "Guide: an example to try, what your code has, modes, keys"
 msgstr "Guía: un ejemplo para probar, qué tiene su código, modos, teclas"
 
-#: src/features/code/code.tab.ts:185
-#: src/features/code/code.tab.ts:185
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:186
 msgid "Save the code as a snippet…"
 msgstr "Guardar el código como fragmento…"
 
-#: src/features/code/code.tab.ts:186
-#: src/features/code/code.tab.ts:208
+#: src/features/code/code.tab.ts:187
+#: src/features/code/code.tab.ts:209
 msgid "Name of the snippet:"
 msgstr "Nombre del fragmento:"
 
-#: src/features/code/code.tab.ts:186
-#: src/features/code/code.tab.ts:208
+#: src/features/code/code.tab.ts:187
+#: src/features/code/code.tab.ts:209
 msgid "Save Snippet"
 msgstr "Guardar fragmento"
 
-#: src/features/code/code.tab.ts:272
+#: src/features/code/code.tab.ts:273
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python se ejecuta como acción de servidor: requiere permisos de Ajustes (base.group_system)."
 
-#: src/features/code/code.tab.ts:354
-#: src/features/code/code.tab.ts:365
+#: src/features/code/code.tab.ts:363
+#: src/features/code/code.tab.ts:374
+#: src/features/code/code.tab.ts:395
 msgid "Resize the editor"
 msgstr "Cambiar el tamaño del editor"
 
-#: src/features/code/code.tab.ts:375
+#: src/features/code/code.tab.ts:384
 msgid "Resize the pane"
 msgstr "Cambiar el tamaño del panel"
 
-#: src/features/code/code.tpl.html:33
+#: src/features/code/code.tpl.html:40
 msgid "Suggestions"
 msgstr "Sugerencias"
 
-#: src/features/code/code.tpl.html:52
+#: src/features/code/code.tpl.html:59
 msgid "Try it"
 msgstr "Pruébelo"
 
-#: src/features/code/code.tpl.html:57
+#: src/features/code/code.tpl.html:64
 msgid "then ⌘/Ctrl+Enter to run"
 msgstr "después ⌘/Ctrl+Enter para ejecutar"
 
-#: src/features/code/code.tpl.html:111
+#: src/features/code/code.tpl.html:118
 msgid "Clear history"
 msgstr "Borrar historial"
 

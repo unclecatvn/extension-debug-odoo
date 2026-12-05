@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, jsonToRead, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
+  callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, dockTarget, jsonToRead, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
   pythonSyntaxError, rankSuggestions, shownType, smartEdit, summaryFit, tokenize, toCsv, toJson, toMarkdown,
 } from '../../../../src/features/code/code.logic.ts';
 import { jsonTokens } from '../../../../src/ui/json.ts';
@@ -151,4 +151,15 @@ test('summaryFit: one line, else the tabs with the tools, else the tabs alone', 
   assert.equal(summaryFit(80, 150, 190, 400), 'bar'); // 80 + 150 + 190 + 24 > 400, 80 + 190 + 12 fits
   assert.equal(summaryFit(230, 150, 290, 400), 'stack'); // the tabs and the tools alone do not fit
   assert.equal(summaryFit(80, 150, 0, 300), 'line'); // no tools (a run without a value)
+});
+
+test('dockTarget: the edge nearer the pointer, nothing over the code or outside', () => {
+  assert.equal(dockTarget(0.9, 0.1), 'side'); // the top of the end half: beside the code
+  assert.equal(dockTarget(0.1, 0.9), 'bottom'); // the start of the bottom half: under it
+  assert.equal(dockTarget(0.9, 0.7), 'side'); // the end corner: the nearer edge, the inline end…
+  assert.equal(dockTarget(0.7, 0.9), 'bottom'); // …or the bottom
+  assert.equal(dockTarget(0.2, 0.3), null); // over the code: a drop there cancels
+  assert.equal(dockTarget(1.2, 0.5), null); // outside the console
+  assert.equal(dockTarget(0.5, -0.1), null);
+  assert.equal(dockTarget(Number.NaN, 0.5), null); // no room measured
 });

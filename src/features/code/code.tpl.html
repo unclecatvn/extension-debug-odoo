@@ -2,9 +2,10 @@
      The editor's side: its strip (a file tab per language; Snippets, History, Guide; Run on the wide panel), the editor,
      the status bar (where the caret is, what it runs on and as whom, ⟳; Run on the narrow panel). Then the pane Snippets,
      History or Guide opens, and the result's panel. Narrow: blocks one under the other, as Menus' groups; wide: the editor, the result and
-     the pane side by side, the status bar across the bottom (panel.css). The splitters (ui/splitter.ts): narrow, one under
-     the editor (its height); wide, one at the editor's end (its width) and one at the pane's start when it is a third
-     column (its width), last so that they lie over the panes' sticky bars.
+     the pane side by side, or the result under the editor (code.dock.ts), the status bar across the bottom (panel.css). The
+     splitters (ui/splitter.ts): narrow, one under the editor (its height); wide, one at the editor's end (its width), one
+     at the pane's start when it is a third column (its width) and one over the result under the editor (the editor's
+     height), last so that they lie over the panes' sticky bars.
      data-ref: filled by the code, text only. -->
 
 <template data-tpl="console">
@@ -19,7 +20,13 @@
     <div class="ide-panel" aria-live="polite" data-ref="output"></div>
     <div data-ref="width"></div>
     <div data-ref="asideWidth"></div>
+    <div data-ref="below"></div>
   </div>
+</template>
+<!-- Dragging the result by its tab bar (code.dock.ts): a layer over the panel (the grabbing hand); over the console the
+     place under the pointer, where the result will land, and a guide for each place. -->
+<template data-tpl="dock-drop">
+  <div class="ide-drop" aria-hidden="true" data-ref="root"><div class="ide-drop-area" data-ref="area"><div class="ide-drop-zone" data-ref="zone" hidden></div><span class="ide-drop-guide" data-icon="dock" data-ref="side"></span><span class="ide-drop-guide" data-icon="panel-bottom" data-ref="bottom"></span></div></div>
 </template>
 <!-- Run: one split button, its label the mode it runs in; ▾ opens the modes (ui/menu.ts). -->
 <template data-tpl="run-split">

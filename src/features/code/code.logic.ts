@@ -473,3 +473,17 @@ export function summaryFit(tabsW: number, factsW: number, toolsW: number, room: 
   if (tabsW + toolsW + gap <= room) return 'bar';
   return 'stack';
 }
+
+// ---------- where the result is (code.dock.ts) ----------
+
+/** The result's place on the wide panel: `side` beside the code, at its inline end (the default); `bottom` under it. */
+export type Dock = 'side' | 'bottom';
+
+/** Where the result dragged by its tab bar lands, the pointer at (`u`, `v`) in the room the code and the result share:
+ * fractions of its width from its inline start and of its height from its top. Over the code's own quarter (the start
+ * half of the top half) or outside: nowhere, the drop moves nothing. Else the edge the pointer is nearer to, each
+ * measured in its own axis: the inline end (`side`) or the bottom. */
+export function dockTarget(u: number, v: number): Dock | null {
+  if (!(u >= 0 && u <= 1 && v >= 0 && v <= 1) || (u < 0.5 && v < 0.5)) return null;
+  return v > u ? 'bottom' : 'side';
+}

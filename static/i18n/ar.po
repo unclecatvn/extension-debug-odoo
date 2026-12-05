@@ -102,7 +102,7 @@ msgid "Perf"
 msgstr "الأداء"
 
 #: src/entrypoints/panel/index.html:43
-#: src/features/code/code.tab.ts:76
+#: src/features/code/code.tab.ts:77
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "الكود"
@@ -161,7 +161,7 @@ msgstr "إبقاؤه مفعّلًا على Odoo هذا"
 
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
-#: src/features/code/code.tab.ts:166
+#: src/features/code/code.tab.ts:167
 #: src/features/translations/translations.langs.ts:56
 msgid "Language"
 msgstr "اللغة"
@@ -1205,7 +1205,7 @@ msgstr "لا توجد استجابة — هل هذه صفحة Odoo؟"
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
 #: src/features/code/code.injected.ts:64
-#: src/features/code/code.tab.ts:271
+#: src/features/code/code.tab.ts:272
 msgid "The screen changed before the run. Run again."
 msgstr "تغيّرت الشاشة قبل التشغيل. شغّل مجددًا."
 
@@ -1216,6 +1216,14 @@ msgstr "نموذج غير معروف: %s"
 #: src/features/code/code.data.ts:74
 msgid "The server action returned nothing: was it run as code?"
 msgstr "لم يُرجع إجراء الخادم شيئًا: هل شُغّل ككود؟"
+
+#: src/features/code/code.dock.ts:22
+msgid "Below the code when pressed, beside it when not. Or drag the result by its tab bar."
+msgstr "أسفل الكود عند الضغط، وبجانبه عند عدمه. أو اسحب النتيجة من شريط علاماتها."
+
+#: src/features/code/code.dock.ts:23
+msgid "Result below the code"
+msgstr "النتيجة أسفل الكود"
 
 #: src/features/code/code.history.ts:21
 #: src/features/code/code.result.ts:293
@@ -1247,23 +1255,23 @@ msgid "Choose a run to inspect its code and result."
 msgstr "اختر عملية تشغيل لفحص الكود والنتيجة."
 
 #: src/features/code/code.history.ts:64
-#: src/features/code/code.tab.ts:100
+#: src/features/code/code.tab.ts:101
 msgid "record #%s"
 msgstr "السجل #%s"
 
 #: src/features/code/code.history.ts:64
-#: src/features/code/code.tab.ts:100
+#: src/features/code/code.tab.ts:101
 msgid "no record opened"
 msgstr "لا يوجد سجل مفتوح"
 
 #: src/features/code/code.history.ts:64
-#: src/features/code/code.tab.ts:97
+#: src/features/code/code.tab.ts:98
 msgid "%s selected"
 msgstr "%s محدَّدة"
 
 #: src/features/code/code.history.ts:65
-#: src/features/code/code.tab.ts:98
-#: src/features/code/code.tab.ts:101
+#: src/features/code/code.tab.ts:99
+#: src/features/code/code.tab.ts:102
 msgid "no model on this screen"
 msgstr "لا يوجد نموذج على هذه الشاشة"
 
@@ -1678,7 +1686,7 @@ msgid "Odoo's sandbox: no `import`, no `__dunder__` names"
 msgstr "بيئة Odoo المعزولة: بلا `import` وبلا أسماء `__dunder__`"
 
 #: src/features/code/code.snippets.ts:127
-#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
 #: src/features/view/view.tpl.html:86
 msgid "Read-only"
 msgstr "للقراءة فقط"
@@ -1689,8 +1697,8 @@ msgstr "يُرفض الاستدعاء الذي يكتب قبل إرساله"
 
 #: src/features/code/code.snippets.ts:128
 #: src/features/code/code.snippets.ts:132
-#: src/features/code/code.tab.ts:38
 #: src/features/code/code.tab.ts:39
+#: src/features/code/code.tab.ts:40
 msgid "Dry run"
 msgstr "تشغيل تجريبي"
 
@@ -1699,7 +1707,7 @@ msgid "writes are listed under Calls, not sent: later reads show the old values"
 msgstr "تُدرج عمليات الكتابة في الاستدعاءات دون إرسالها: القراءات اللاحقة تُظهر القيم القديمة"
 
 #: src/features/code/code.snippets.ts:129
-#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
 msgid "Allow writes"
 msgstr "السماح بالكتابة"
 
@@ -1712,7 +1720,7 @@ msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "يُنفَّذ فعلًا، ثم يتم التراجع عن كل شيء: جرّب عملية كتابة وشاهد"
 
 #: src/features/code/code.snippets.ts:133
-#: src/features/code/code.tab.ts:39
+#: src/features/code/code.tab.ts:40
 msgid "Commit"
 msgstr "اعتماد"
 
@@ -1768,143 +1776,144 @@ msgstr "الأوضاع"
 msgid "Keys"
 msgstr "المفاتيح"
 
-#: src/features/code/code.tab.ts:34
+#: src/features/code/code.tab.ts:35
 msgid "// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it."
 msgstr "// JavaScript مع env، record، records، model، print، Command. ⌘/Ctrl+Enter للتشغيل."
 
-#: src/features/code/code.tab.ts:35
+#: src/features/code/code.tab.ts:36
 msgid "# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it."
 msgstr "# Python مع env، record، records، model، print، Command؛ أرجِع قيمة بـ return. ⌘/Ctrl+Enter للتشغيل."
 
-#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:92
 msgid "Runs as %s (uid %s): their access rights, record rules and companies apply."
 msgstr "يعمل بصفة %s (uid %s): تُطبَّق صلاحيات الوصول وقواعد السجلات والشركات الخاصة به."
 
-#: src/features/code/code.tab.ts:92
+#: src/features/code/code.tab.ts:93
 msgid "Writes are saved"
 msgstr "الكتابة معتمدة"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:95
 msgid "Line and column of the caret"
 msgstr "سطر ومكان المؤشر"
 
-#: src/features/code/code.tab.ts:102
+#: src/features/code/code.tab.ts:103
 msgid "Runs on:"
 msgstr "يعمل على:"
 
-#: src/features/code/code.tab.ts:105
-#: src/features/code/code.tab.ts:105
+#: src/features/code/code.tab.ts:106
+#: src/features/code/code.tab.ts:106
 msgid "Read the selection again"
 msgstr "إعادة قراءة التحديد"
 
-#: src/features/code/code.tab.ts:108
+#: src/features/code/code.tab.ts:109
 msgid "Ln %s, Col %s"
 msgstr "سطر %s، عمود %s"
 
-#: src/features/code/code.tab.ts:119
+#: src/features/code/code.tab.ts:120
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "تشغيل (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:120
+#: src/features/code/code.tab.ts:121
 msgid "Mode"
 msgstr "الوضع"
 
-#: src/features/code/code.tab.ts:125
+#: src/features/code/code.tab.ts:126
 msgid "Auto Refresh"
 msgstr "تحديث تلقائي"
 
-#: src/features/code/code.tab.ts:126
+#: src/features/code/code.tab.ts:127
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "بعد تشغيل يكتب بيانات، أعِد تحميل بيانات أداة العرض (soft_reload)، لا الصفحة كلها"
 
-#: src/features/code/code.tab.ts:137
+#: src/features/code/code.tab.ts:138
 msgid "%s: what the code writes is saved"
 msgstr "%s: ما تكتبه الشيفرة يُحفظ"
 
-#: src/features/code/code.tab.ts:138
+#: src/features/code/code.tab.ts:139
 msgid "Run"
 msgstr "تشغيل"
 
-#: src/features/code/code.tab.ts:140
+#: src/features/code/code.tab.ts:141
 msgid "Mode: %s"
 msgstr "الوضع: %s"
 
-#: src/features/code/code.tab.ts:167
+#: src/features/code/code.tab.ts:168
 msgid "Python: on the server, as a server action"
 msgstr "Python: على الخادم، كإجراء خادم"
 
-#: src/features/code/code.tab.ts:168
+#: src/features/code/code.tab.ts:169
 msgid "JavaScript: in the page, over call_kw"
 msgstr "JavaScript: في الصفحة، عبر call_kw"
 
-#: src/features/code/code.tab.ts:176
-#: src/features/code/code.tab.ts:195
+#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:196
 msgid "Snippets"
 msgstr "المقتطفات"
 
-#: src/features/code/code.tab.ts:176
+#: src/features/code/code.tab.ts:177
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "المقتطفات المدمجة وتلك التي حفظتها لـ Odoo هذا"
 
-#: src/features/code/code.tab.ts:177
-#: src/features/code/code.tab.ts:195
+#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:196
 msgid "History"
 msgstr "سجل التشغيل"
 
-#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:178
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "فحص عمليات التشغيل الأخيرة، أو استعادة الكود، أو حفظ عملية تشغيل كمقتطف"
 
-#: src/features/code/code.tab.ts:178
-#: src/features/code/code.tab.ts:195
+#: src/features/code/code.tab.ts:179
+#: src/features/code/code.tab.ts:196
 msgid "Guide"
 msgstr "الدليل"
 
-#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:179
 msgid "Guide: an example to try, what your code has, modes, keys"
 msgstr "الدليل: مثال للتجربة، ما يتاح لكودك، الأوضاع، المفاتيح"
 
-#: src/features/code/code.tab.ts:185
-#: src/features/code/code.tab.ts:185
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:186
 msgid "Save the code as a snippet…"
 msgstr "حفظ الكود كمقتطف…"
 
-#: src/features/code/code.tab.ts:186
-#: src/features/code/code.tab.ts:208
+#: src/features/code/code.tab.ts:187
+#: src/features/code/code.tab.ts:209
 msgid "Name of the snippet:"
 msgstr "اسم المقتطف:"
 
-#: src/features/code/code.tab.ts:186
-#: src/features/code/code.tab.ts:208
+#: src/features/code/code.tab.ts:187
+#: src/features/code/code.tab.ts:209
 msgid "Save Snippet"
 msgstr "حفظ المقتطف"
 
-#: src/features/code/code.tab.ts:272
+#: src/features/code/code.tab.ts:273
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "يعمل Python كإجراء خادم: يتطلب صلاحيات الإعدادات (base.group_system)."
 
-#: src/features/code/code.tab.ts:354
-#: src/features/code/code.tab.ts:365
+#: src/features/code/code.tab.ts:363
+#: src/features/code/code.tab.ts:374
+#: src/features/code/code.tab.ts:395
 msgid "Resize the editor"
 msgstr "تغيير حجم المحرر"
 
-#: src/features/code/code.tab.ts:375
+#: src/features/code/code.tab.ts:384
 msgid "Resize the pane"
 msgstr "تغيير حجم اللوحة"
 
-#: src/features/code/code.tpl.html:33
+#: src/features/code/code.tpl.html:40
 msgid "Suggestions"
 msgstr "الاقتراحات"
 
-#: src/features/code/code.tpl.html:52
+#: src/features/code/code.tpl.html:59
 msgid "Try it"
 msgstr "جرّبه"
 
-#: src/features/code/code.tpl.html:57
+#: src/features/code/code.tpl.html:64
 msgid "then ⌘/Ctrl+Enter to run"
 msgstr "ثم ⌘/Ctrl+Enter للتشغيل"
 
-#: src/features/code/code.tpl.html:111
+#: src/features/code/code.tpl.html:118
 msgid "Clear history"
 msgstr "مسح سجل التشغيل"
 

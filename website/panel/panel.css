@@ -29,6 +29,7 @@
   --row-y: 8px; /* vertical padding of a list or table row */
   --hover: color-mix(in srgb, var(--fg) 5%, transparent); /* neutral hover, every theme */
   --skel: color-mix(in srgb, var(--fg) 12%, transparent); /* a skeleton's bars (loading()): on the surface and the canvas alike, every theme */
+  --drop: color-mix(in srgb, var(--accent) 16%, transparent); /* where a dragged pane lands (Code: the result), over what is there */
   /* docs/UI.md → Colour. --line is decoration (separators, card edges); the edge of a field and the focus ring must show:
      3:1 on both backgrounds, in every theme (npm run check:ui measures them). */
   --border: color-mix(in srgb, var(--muted) 80%, var(--surface));
@@ -206,6 +207,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=detach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
 [data-icon=floating] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4'/><rect width='10' height='7' x='12' y='13' rx='2'/></svg>"); }
 [data-icon=dock] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M15 3v18'/></svg>"); }
+[data-icon=panel-bottom] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 15h18'/></svg>"); } /* panel-bottom: Code's result under the editor */
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
 [data-icon=external], a[target=_blank], .opens-tab { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
@@ -1256,7 +1258,7 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   /* as tall as its code, 5 lines to 50vh; its splitter, in the gap under the block, sets a height (--ed-h: 5 lines to 70vh) */
   #code textarea.code { field-sizing: content; height: var(--ed-h, auto); min-height: calc(5lh + 16px); max-height: max(50vh, var(--ed-h, 0px)); }
   #code .ide-sash-h { height: 12px; margin-block: -12px; --split-at: -1px; } /* the gap under the editor's block, its line the block's rule */
-  #code :is(.ide-sash-ed, .ide-sash-aside) { display: none; }
+  #code :is(.ide-sash-ed, .ide-sash-aside, .ide-sash-b, .ide-dock) { display: none; } /* one place for the result: under the editor */
   /* the status bar holds Run: who it runs as moves into the tooltip of what it runs on; writing, the warning comes
      before the caret's place; under 380px that place gives way (340px: what it runs on, ⟳, Run) */
   #code .ide-editor { container-type: inline-size; }
@@ -1268,19 +1270,19 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   /* the editor first and roomier: 55% of the room it shares with the result (--ed-f, its splitter's), never narrower than
      its strip (one line, never wrapped), the result keeping 320px. The pane open, it takes the result's place, unless the
      tab has room for three (code.tab.ts → THREE_PANES: a run then closes it): then 320px (--aside-w, its splitter's), 280px
-     at least and at most what leaves the editor's strip (460px in English) and the result theirs. A window that changes keeps these
+     at least and at most what leaves the editor's strip (490px in English) and the result theirs. A window that changes keeps these
      bounds: the splitters set shares, the tracks below clamp them. */
-  #code .ide { --aside: clamp(280px, var(--aside-w, 320px), 100% - 780px);
+  #code .ide { --aside: clamp(280px, var(--aside-w, 320px), 100% - 810px);
     flex: 1; min-height: 0; display: grid; grid-template: "strip panel" auto "editor panel" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
   #code .ide:has(> .ide-panel:empty) { grid-template: "strip" auto "editor" minmax(0, 1fr) "status" auto / minmax(0, 1fr); } /* nothing run yet: the editor takes it all */
   #code .ide:has(> .ide-aside:not([hidden])) { grid-template: "strip aside" auto "editor aside" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
   #code .ide:has(> .ide-aside:not([hidden])) > .ide-panel { display: none; }
   /* the splitters (ui/splitter.ts) lie over the rule at a column's start, 2px before it and 6px into the pane (whose
      content is 16px or more in): the editor's while it has a neighbour, the pane's while it is a third column */
-  #code :is(.ide-sash-ed, .ide-sash-aside) { grid-row: 1 / 3; justify-self: start; margin-inline-start: -2px; --split-at: 1px; }
+  #code :is(.ide-sash-ed, .ide-sash-aside) { grid-row: 1 / -2; justify-self: start; margin-inline-start: -2px; --split-at: 1px; } /* down to the status bar */
   #code .ide-sash-ed { grid-column: 2; }
   #code .ide-sash-aside { grid-column: -2; display: none; }
-  #code .ide-sash-h, #code .ide:has(> .ide-panel:empty):has(> .ide-aside[hidden]) > .ide-sash-ed { display: none; }
+  #code :is(.ide-sash-h, .ide-sash-b), #code .ide:has(> .ide-panel:empty):has(> .ide-aside[hidden]) > .ide-sash-ed { display: none; }
   @container (min-width: 1180px) {
     #code .ide:has(> .ide-aside:not([hidden])):not(:has(> .ide-panel:empty)) { grid-template: "strip panel aside" auto "editor panel aside" minmax(0, 1fr) "status status status" auto / minmax(min-content, min(var(--ed-f, .55) * (100% - var(--aside)), 100% - var(--aside) - 320px)) minmax(0, 1fr) var(--aside); }
     #code .ide:has(> .ide-aside:not([hidden])) > .ide-panel:not(:empty) { display: block; }
@@ -1288,6 +1290,27 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
     #code .ide:has(> .ide-aside:not([hidden])) > .ide-sash-aside { display: block; }
     #code .ide:has(> .ide-aside:not([hidden])):has(> .ide-panel:empty) > .ide-sash-ed { display: none; }
   }
+  /* the result under the editor (data-dock=bottom, code.dock.ts): the strip, the editor, the result, the status bar across
+     the bottom; the editor 55% of the height they share (--ed-r and --res-r, its splitter's), each 120px at least. The pane
+     open takes the result's place under the editor, or with room for three it is a column at the end, the whole height.
+     ponytail: under the code two columns would do (the pane beside from about 810px of tab); it keeps the three panes'
+     1180px, so one number (code.tab.ts → THREE_PANES, a run closing the pane) rules both places. */
+  #code .ide[data-dock=bottom]:not(:has(> .ide-panel:empty)) { grid-template: "strip" auto "editor" minmax(120px, var(--ed-r, 55fr)) "panel" minmax(120px, var(--res-r, 45fr)) "status" auto / minmax(0, 1fr); }
+  #code .ide[data-dock=bottom] > :is(.ide-panel, .ide-aside) { border-inline-start: 0; border-block-start: 1px solid var(--line); } /* one line over it */
+  #code .ide[data-dock=bottom] > .ide-sash-ed { display: none; }
+  #code .ide-sash-b { grid-row: 3; grid-column: 1; align-self: start; margin-block-start: -2px; --split-at: 1px; } /* over the rule at the result's top */
+  #code .ide[data-dock=bottom]:not(:has(> .ide-panel:empty)) > .ide-sash-b { display: block; }
+  @container (max-width: 1179.98px) {
+    #code .ide[data-dock=bottom]:has(> .ide-aside:not([hidden])) { grid-template: "strip" auto "editor" minmax(120px, var(--ed-r, 55fr)) "aside" minmax(120px, var(--res-r, 45fr)) "status" auto / minmax(0, 1fr); }
+    #code .ide[data-dock=bottom]:has(> .ide-aside:not([hidden])) > .ide-sash-b { display: block; }
+  }
+  @container (min-width: 1180px) {
+    #code .ide[data-dock=bottom]:has(> .ide-aside:not([hidden])):not(:has(> .ide-panel:empty)) { grid-template: "strip aside" auto "editor aside" minmax(120px, var(--ed-r, 55fr)) "panel aside" minmax(120px, var(--res-r, 45fr)) "status status" auto / minmax(min-content, 1fr) var(--aside); }
+    #code .ide[data-dock=bottom] > .ide-aside { border-inline-start: 1px solid var(--line); border-block-start: 0; }
+  }
+  /* the result's tab bar is the handle that moves it: grabbed (code.dock.ts); its tools stay buttons */
+  #code .ide-panel > .ide-result > .ide-summary { cursor: grab; user-select: none; touch-action: none; }
+  #code .ide-panel > .ide-result > .ide-summary .value-tools { cursor: auto; }
   #code .ide-editor { display: contents; }
   #code .ide-strip { grid-area: strip; }
   #code .ide-editor > .editor { grid-area: editor; min-height: 0; }
@@ -1312,6 +1335,18 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
 /* The editor's textarea has the class "code" too, as the code blocks of ui/code.ts (.code: max-height 60vh):
    it fills the editor whatever its height. Its focus ring is the editor's (.editor:focus-within): textarea.code has no outline. */
 textarea.code { max-height: none; }
+/* Code: the result dragged by its tab bar (code.dock.ts). A layer over the panel holds the grabbing hand; over the
+   console, the place under the pointer filled where the result will land, and a guide for each place, the one under the
+   pointer in --accent: beside the code at the inline end, under it at the bottom */
+.ide-drop { position: fixed; inset: 0; z-index: 20; cursor: grabbing; }
+.ide-drop-area, .ide-drop-zone { position: absolute; }
+.ide-drop-zone { background: var(--drop); box-shadow: inset 0 0 0 2px var(--accent); }
+.ide-drop-guide { position: absolute; display: grid; place-items: center; width: 32px; height: 32px; margin: auto; border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--surface); color: var(--muted); box-shadow: var(--shadow-2); }
+.ide-drop-guide[data-icon=dock] { inset-block: 0; inset-inline-end: 16px; }
+.ide-drop-guide[data-icon=panel-bottom] { inset-inline: 0; inset-block-end: 16px; }
+.ide-drop-guide.on { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+[dir=rtl] .ide-drop-guide[data-icon=dock]::before { scale: -1 1; } /* beside the code is to the left there */
 /* Security › By model: a module's title stays in sight while its models scroll by (under the sticky filter bar) */
 #security table.by-model tbody.foldable:not(.folded) .mx-section th { position: sticky; top: calc(var(--mx-sticky-top, 0px) + var(--mx-head-h, 0px)); z-index: 1; } /* under the column names (matrix.ts) */
 #security table.by-model .mx-section th { padding-block: 8px; }

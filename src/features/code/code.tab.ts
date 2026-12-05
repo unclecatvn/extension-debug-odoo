@@ -18,6 +18,7 @@ import { splitter } from '../../ui/splitter.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
 import { runJs, runPython, screenOf, softReload, type Screen } from './code.data.ts';
+import { docking } from './code.dock.ts';
 import { codeEditor, replaceRange, smartKey, type Editor } from './code.editor.ts';
 import { historyPane } from './code.history.ts';
 import { captureRun, historyScope, restoreMode, sameRunPage } from './code.history.logic.ts';
@@ -69,7 +70,7 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
   selectScope(scope);
   const cloned = tpl('console', { root: HTMLDivElement, strip: HTMLDivElement, acts: HTMLDivElement, editor: HTMLDivElement, status: HTMLDivElement,
     aside: HTMLDivElement, head: HTMLDivElement, pane: HTMLDivElement, output: HTMLDivElement, height: HTMLDivElement, width: HTMLDivElement,
-    asideWidth: HTMLDivElement });
+    asideWidth: HTMLDivElement, below: HTMLDivElement });
   const r = cloned.refs;
   const lang = () => last.lang;
   const key = () => codeKey(page.origin, lang());
@@ -147,7 +148,7 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
   WIDE.addEventListener('change', placeRun);
   placeRun();
 
-  // ---------- the strip: a file tab per language, then Snippets, History, Guide ----------
+  // ---------- the strip: a file tab per language, then Snippets, History, Guide, and (wide) Result below the code ----------
   const changeLanguage = (l: Lang) => {
     saveCode(key(), ed.ta.value);
     keepLang(l);
@@ -178,7 +179,7 @@ async function build(section: HTMLElement, page: PageState, odoo: OdooContext, v
     guide: iconButton('help', _t('Guide'), _t('Guide: an example to try, what your code has, modes, keys'), toggle('guide')),
   };
   for (const [which, b] of Object.entries(asides)) b.dataset.aside = which;
-  r.acts.append(asides.snippets, asides.history, asides.guide);
+  r.acts.append(asides.snippets, asides.history, asides.guide, docking(r, ed.root));
   flag();
 
   // ---------- the pane: the snippets, the history or the guide ----------
@@ -325,22 +326,30 @@ async function paint() {
 const RESULT_MIN = 320;
 const ASIDE_MIN = 280;
 
+/** The least the editor and the result under it keep, in px (panel.css: the same). */
+const ROW_MIN = 120;
+
 /** The splitters (ui/splitter.ts, docs/UI.md → The Code console): narrow, the editor's height; wide, its width and the
- * pane's when it is a third column. Each sets a custom property of the console's grid (panel.css does the layout and
- * keeps the bounds when the window changes) and keeps its share (code.state.ts → split). */
-function splitters(r: { root: HTMLElement; strip: HTMLElement; acts: HTMLElement; aside: HTMLElement; output: HTMLElement; height: HTMLElement;
-  width: HTMLElement; asideWidth: HTMLElement }, ed: Editor) {
+ * pane's when it is a third column, or its height when the result is under it. Each sets a custom property of the
+ * console's grid (panel.css does the layout and keeps the bounds when the window changes) and keeps its share
+ * (code.state.ts → split). */
+function splitters(r: { root: HTMLElement; strip: HTMLElement; acts: HTMLElement; status: HTMLElement; aside: HTMLElement; output: HTMLElement;
+  height: HTMLElement; width: HTMLElement; asideWidth: HTMLElement; below: HTMLElement }, ed: Editor) {
   const ide = r.root;
   const draw = () => {
     const set = (name: string, v: string | null) => (v === null ? ide.style.removeProperty(name) : ide.style.setProperty(name, v));
     set('--ed-f', split.ed === null ? null : String(split.ed));
     set('--aside-w', split.aside === null ? null : `${split.aside * 100}%`);
     set('--ed-h', split.height === null ? null : `${split.height * 100}vh`);
+    // the rows of the editor and the result under it, shares of the room between the strip and the status bar
+    set('--ed-r', split.below === null ? null : `${split.below * 100}fr`);
+    set('--res-r', split.below === null ? null : `${(1 - split.below) * 100}fr`);
   };
   draw();
   const rtl = () => getComputedStyle(ide).direction === 'rtl';
   const shown = (el: HTMLElement) => el.getBoundingClientRect().width > 0;
   const width = (el: Element) => el.getBoundingClientRect().width;
+  const height = (el: Element) => el.getBoundingClientRect().height;
   // the editor's column is never narrower than its strip, which never wraps (its label changes with the language and the mode)
   const stripMin = () => [...r.strip.children].reduce((w, c) => {
     const s = getComputedStyle(c);
@@ -381,6 +390,14 @@ function splitters(r: { root: HTMLElement; strip: HTMLElement; acts: HTMLElement
     resize: (px, done) => keep({ aside: px / width(ide) }, done),
     reset: () => keep({ aside: null }, true),
   }), { className: 'splitter ide-sash-aside' }));
+  const rows = () => height(ide) - height(r.strip) - height(r.status); // what the editor shares with the result (or the pane) under it
+  r.below.replaceWith(Object.assign(splitter({
+    label: _t('Resize the editor'), axis: 'y',
+    measure: () => ({ size: height(ed.root), min: ROW_MIN, max: rows() - ROW_MIN, total: rows() }),
+    sign: () => 1,
+    resize: (px, done) => keep({ below: px / rows() }, done),
+    reset: () => keep({ below: null }, true),
+  }), { className: 'splitter ide-sash-b' }));
 }
 
 /** Selects line `n` (1-based) of the editor. */

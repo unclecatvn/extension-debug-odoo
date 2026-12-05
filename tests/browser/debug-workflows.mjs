@@ -258,6 +258,30 @@ try {
   await panel.waitForFunction((w) => Math.round(document.querySelector('#code .ide-editor > .editor').getBoundingClientRect().width) === w, {}, width0);
   console.log('PASS Code: the editor\'s splitter dragged, moved with ←, reset with Enter');
 
+  // The result under the code (code.dock.ts): the strip's toggle moves it there, its splitter sets the editor's height;
+  // dragged by its tab bar to the top of the end half, it goes back beside the code, the tab pressed not opened.
+  const box = (sel) => panel.$eval(sel, (n) => { const r = n.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+  const dockIs = (d) => panel.waitForFunction((d) => document.querySelector('#code .ide').dataset.dock === d && !document.querySelector('.ide-drop'), {}, d);
+  await click('#code .ide-dock');
+  await dockIs('bottom');
+  const [edBox, resBox] = [await box('#code .ide-editor > .editor'), await box('#code .ide-panel')];
+  assert.ok(resBox.y >= edBox.y + edBox.h - 1 && Math.abs(resBox.x - edBox.x) < 1 && Math.abs(resBox.w - edBox.w) < 1, 'the result under the editor, as wide');
+  assert.equal(await panel.$eval('#code .ide-dock', (n) => n.getAttribute('aria-pressed')), 'true');
+  await panel.$eval('#code .ide-sash-b', (n) => n.focus());
+  await page.keyboard.press('ArrowUp');
+  assert.equal(Math.round((await box('#code .ide-editor > .editor')).h), Math.round(edBox.h) - 16, '↑ moves the splitter over the result one step');
+  await page.keyboard.press('Enter');
+  const opened = await panel.$eval('#code .ide-panel .ide-ptabs [aria-selected=true]', (n) => n.textContent);
+  const [tabBox, ideBox] = [await box('#code .ide-panel .ide-ptabs button:last-child'), await box('#code .ide')];
+  await page.mouse.move(frameBox.x + tabBox.x + 8, frameBox.y + tabBox.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(frameBox.x + ideBox.x + ideBox.w * 0.9, frameBox.y + ideBox.y + ideBox.h * 0.2, { steps: 6 });
+  assert.ok(await panel.$('.ide-drop .ide-drop-zone:not([hidden])'), 'dragging: where the result will land is shown');
+  await page.mouse.up();
+  await dockIs('side');
+  assert.equal(await panel.$eval('#code .ide-panel .ide-ptabs [aria-selected=true]', (n) => n.textContent), opened, 'the drag opened no tab');
+  console.log('PASS Code: the result moved under the code (toggle), its splitter, dragged back beside it by its tab bar');
+
   // Docked to the side: the page makes room (its root's right margin is the frame's width) and gives it back when undocked.
   const dockState = async () => ({ mode: await panel.$eval('#win-mode', (n) => n.dataset.mode), margin: await page.evaluate(() => document.documentElement.style.marginRight), width: (await (await panel.frameElement()).boundingBox()).width });
   await pickMode('docked');
