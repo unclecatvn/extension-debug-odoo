@@ -12,10 +12,13 @@ import { RTL, _t, lang, loadLang, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
-import { $ } from '../../ui/dom.ts';
+import { $, roving } from '../../ui/dom.ts';
 import { clearForms } from '../../ui/form-state.ts';
+import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
-import { startTooltips } from '../../ui/tooltip.ts';
+import { startTooltips, tip } from '../../ui/tooltip.ts';
+import { menuButton } from '../../ui/menu.ts';
+import { onLeaveFullScreen } from '../../ui/window-mode.ts';
 import html from './panel.tpl.html';
 
 const settings = await loadSettings();
@@ -27,6 +30,13 @@ const tpl = templates(html, translateDom);
 /** In its own window: the tab it inspects (?tab=), else null (in the page; a page framing it never picks the tab: web-accessible). */
 const ownWindowOf = (window.top === window && Number(new URLSearchParams(location.search).get('tab'))) || null;
 for (const b of document.querySelectorAll<HTMLButtonElement>('.tabs button')) b.title = b.firstChild?.textContent?.trim() || ''; // narrow panel: icons only, the name on hover
+// a row of tabs on the narrow panel (← →), a sidebar on the wide one (↑ ↓); Enter opens the tab the focus is on
+const tablist = $('.tabs');
+const orient = () => tablist.setAttribute('aria-orientation', WIDE.matches ? 'vertical' : 'horizontal');
+orient();
+WIDE.addEventListener('change', orient);
+WIDE.addEventListener('change', showVersion);
+roving(tablist, '[role=tab]', () => (WIDE.matches ? 'y' : 'x'));
 
 let state: PageState = { url: '', origin: '', loadedAt: 0, odoo: false, debug: '' };
 let ctx: OdooContext | null = null;
@@ -84,6 +94,7 @@ function showTab(name: TabName, render = true) {
   for (const b of document.querySelectorAll<HTMLElement>('.tabs button')) {
     b.classList.toggle('active', b.dataset.tab === name);
     b.setAttribute('aria-selected', String(b.dataset.tab === name));
+    b.tabIndex = b.dataset.tab === name ? 0 : -1; // one Tab stop: the open tab (arrow keys reach the others, roving())
   }
   for (const s of document.querySelectorAll('.tab')) s.classList.toggle('active', s.id === name);
   restoreScroll(name);
@@ -102,7 +113,9 @@ function showVersion() {
       mismatches.map((m) => `${m.model}.${m.field} (${m.usedBy})`).join(', ')),
   ].filter((w): w is string => !!w);
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
-  const p = pill(`Odoo ${short}${warnings.length ? ' ⚠' : ''}`, warnings.length ? 'med' : '');
+  // narrow: the number alone, the header line is short of room (its tooltip says Odoo)
+  const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
+  if (warnings.length) p.dataset.icon = 'warning';
   p.title = warnings.join('\n') || _t('Odoo %s, supported', version.label);
   box.replaceChildren(p);
 }
@@ -112,6 +125,7 @@ function statusParts(): HTMLElement[] {
   if (!state.odoo) return [tpl('status-not-odoo').root];
   const { model, resId, viewType, action } = state;
   const parts: HTMLElement[] = [model ? copyable(model, 'model') : tpl('status-no-model').root];
+  if (model) parts[0]!.title = `${model} · ${parts[0]!.title}`; // a long name is cut on the narrow panel: whole here, and when copied
   if (resId) parts.push(pill(`#${resId}`, 'accent'));
   if (viewType) parts.push(pill(viewType));
   if (typeof action?.name === 'string') {
@@ -199,29 +213,58 @@ $('#minimize').addEventListener('click', () => {
   if (tabId != null) chrome.tabs.sendMessage(tabId, { type: 'odoo-toggle', open: false } satisfies ExtMessage).catch(() => {});
 });
 
-// ---------- full screen: the frame belongs to the launcher, which answers with the resulting state ----------
-const fullBtn = $('#full');
-const isFull = () => fullBtn.getAttribute('aria-pressed') === 'true';
+// ---------- the window mode: one button, its icon where the panel is, its menu where it can go ----------
+// Floating, docked to the side and full screen are the launcher's (it owns the frame and answers each change with the
+// resulting state); its own window is the background's. The launcher keeps docked under full screen (full screen is
+// per tab, docked per Odoo): what is seen is full screen, and leaving it goes back to docked.
+const modeBtn = $<HTMLButtonElement>('#win-mode');
+const menu = $('#win-menu');
+const attachBtn = $<HTMLButtonElement>('#attach');
+let full = false;
+let docked = false;
+function showMode() {
+  const mode = full ? 'full' : docked ? 'docked' : 'floating';
+  modeBtn.dataset.mode = mode;
+  modeBtn.dataset.icon = { floating: 'floating', docked: 'dock', full: 'expand' }[mode];
+  for (const item of menu.querySelectorAll<HTMLElement>('[role=menuitemradio]')) item.setAttribute('aria-checked', String(item.dataset.mode === mode));
+  tip(modeBtn, _t('Window Mode: %s', menu.querySelector(`[data-mode=${mode}] > span`)?.textContent?.trim() ?? ''));
+}
 const setFull = (on?: boolean) => {
   if (tabId == null) return;
-  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => {
-    fullBtn.setAttribute('aria-pressed', String(!!now));
-    fullBtn.textContent = now ? '⤡' : '⤢';
+  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => { full = !!now; showMode(); }, () => {});
+};
+const setDock = (on?: boolean) => {
+  if (tabId == null) return;
+  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-dock', on }).then((now) => {
+    docked = !!now;
+    if (now && on) full = false; // docking leaves full screen
+    showMode();
   }, () => {});
 };
-fullBtn.addEventListener('click', () => setFull(!isFull()));
-addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is clearing a search box
-  if (e.key === 'Escape' && isFull() && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+onLeaveFullScreen(() => { if (full) setFull(false); });
+addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is clearing a search box or closing the menu
+  if (e.key === 'Escape' && full && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
 
-// ---------- its own window: open it (from the page), back into the page (from the window) ----------
-const detachBtn = $('#detach');
-const attachBtn = $('#attach');
+menuButton(modeBtn, menu); // ui/menu.ts: opens on the mode chosen, Esc closes the menu only (full screen stays)
+menu.addEventListener('click', (e) => {
+  const mode = (e.target as Element).closest<HTMLElement>('[data-mode]')?.dataset.mode;
+  if (!mode) return;
+  if (menu.matches(':popover-open')) menu.hidePopover();
+  if (mode === 'floating') { setDock(false); setFull(false); } // undocked first: full screen does not come down onto the docked panel
+  else if (mode === 'docked') setDock(true);
+  else if (mode === 'full') setFull(true);
+  else if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {});
+});
+showMode();
+
+// ---------- its own window: back into the page ----------
+// disabled in the markup: a click before the tab is known would do nothing, silently
+if (tabId != null) for (const b of [modeBtn, attachBtn, $<HTMLButtonElement>('#minimize')]) b.disabled = false;
 // removed, not hidden: .icon-btn's display would win over [hidden]
-if (ownWindowOf != null) { detachBtn.remove(); $('#full').remove(); $('#minimize').remove(); } else attachBtn.remove();
-detachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {}); });
+if (ownWindowOf != null) { modeBtn.remove(); menu.remove(); $('#minimize').remove(); } else attachBtn.remove();
 attachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-attach', tabId } satisfies ExtMessage).catch(() => {}); });
 if (ownWindowOf != null) chrome.tabs.onRemoved.addListener((id) => { if (id === ownWindowOf) window.close(); }); // nothing left to inspect
 
-if (ownWindowOf == null) setFull(); // no argument: just read the state (full screen survives a reload)
+if (ownWindowOf == null) { setFull(); setDock(); } // no argument: just read the state (full screen survives a reload, docked is kept per Odoo)
 void refresh();

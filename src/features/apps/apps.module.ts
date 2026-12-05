@@ -11,10 +11,10 @@
 //   Models        the models it creates and the ones it extends (and who created them)
 //   Uninstall     Odoo's own preview (base.module.uninstall): the modules removed with it, the models whose data is
 //                 dropped; then confirm, then type its name
-import { N_, _t } from '../../i18n/i18n.ts';
-import { copyable, kv, odooLink, pill } from '../../ui/components.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
+import { copyable, marks, odooLink, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, kv, note } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { dependencyDiagram } from './apps.graph.ts';
 import { hasIndexHtml, readDetail, readModels, readXmlIds, uninstallPreview, type ModuleDetail } from './apps.data.ts';
@@ -22,6 +22,7 @@ import { byKind, definingModule, descriptionDoc, isInstalled, versionDrift, type
 import { activate, formPath, run, uninstall, upgrade } from './apps.ops.ts';
 import type { AppsCtx } from './apps.state.ts';
 import { box, button, fold, link, plainList, row, stateLabel, statePill, stepLog, text, title, tpl } from './apps.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const SHOWN_XMLIDS = 300;
 
@@ -63,7 +64,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
   h.icon.hidden = true;
   h.icon.addEventListener('load', () => { h.icon.hidden = false; });
   void detail.then((d) => { if (d.icon) h.icon.src = new URL(d.icon, origin).href; }, () => {});
-  h.meta.append(...[copyable(m.name), statePill(m.state), m.application && pill(_t('App'), 'accent'), m.category_id && pill(m.category_id[1]),
+  h.meta.append(...[copyable(m.name), statePill(m.state), m.application && pill(_t('App')), m.category_id && pill(m.category_id[1]),
     m.auto_install && tip(pill(_t('auto-install')), _t('Installs itself once all its dependencies are installed')),
     m.to_buy && pill(_t('Enterprise'), 'info')].filter((x): x is HTMLElement => !!x));
   if (m.summary) h.summary.textContent = m.summary;
@@ -94,15 +95,19 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
   };
   const pickChip = button(e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick'), () => {
     e.togglePick(m.name);
-    pickChip.textContent = e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick');
+    pickChip.replaceChildren(...marks(e.isPicked(m.name) ? _t('Picked ✓') : _t('Pick')));
   }, 'chip', _t('Add to or remove from the picked modules'));
+  let wantsUninstall = false; // Uninstall… was clicked: show the preview once it is built, where the click can't see it
+  const showUninstall = () => uninstallPart?.scrollIntoView({ block: 'start' });
   const uninstallPart = installed ? uninstallFold() : null;
+  const install = m.state === 'uninstalled' ? op(_t('Install'), _t('Update Apps List, then install it with its dependencies'), (begin) => activate([m.name], c.a, e.simulate, begin)) : null;
+  install?.classList.add('primary'); // this pane's main action
   h.actions.append(...[
-    m.state === 'uninstalled' && op(_t('Install'), _t('Update Apps List, then install it with its dependencies'), (begin) => activate([m.name], c.a, e.simulate, begin)),
+    install,
     (m.state === 'installed' || m.state === 'to upgrade') && op(_t('Upgrade'), _t('Upgrade it now (and the modules depending on it)'), (begin) => upgrade([m.name], c.a, begin)),
-    uninstallPart && button(_t('Uninstall…'), () => { uninstallPart.open = true; uninstallPart.scrollIntoView({ block: 'nearest' }); }, 'btn', _t('See what it would remove, then confirm')),
+    uninstallPart && button(_t('Uninstall…'), () => { wantsUninstall = true; uninstallPart.open = true; showUninstall(); }, 'btn', _t('See what it would remove, then confirm')),
     pickChip,
-    odooLink(origin, formPath(m.id), _t('Form ↗')),
+    odooLink(origin, formPath(m.id), _t('Form')),
   ].filter((x): x is HTMLButtonElement | HTMLAnchorElement => !!x));
   h.box.append(ul);
 
@@ -112,7 +117,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     const [d, own] = await Promise.all([detail, hasIndexHtml(m.name)]);
     const page = `${origin}/${m.name}/static/description/index.html`;
     const source = row(text(own ? _t('From static/description/index.html') : _t('From the manifest\'s description (RST) or the README'), 'muted'),
-      own && link(_t('Open the page ↗'), page));
+      own && link(_t('Open the page'), page));
     if (!d.description_html) return box(source, note(_t('No description.')));
     return box(source, descriptionFrame(origin, d.description_html));
   }, true));
@@ -143,7 +148,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
 
   const usedBy = graph.dependents(m.name);
   const removed = graph.downstream([m.name]).filter((n) => { const x = e.byName.get(n); return !!x && isInstalled(x); });
-  parts.push(fold('used-by', _t('Used by'), installed ? _t('%s installed depend on it', removed.length) : _t('%s modules', usedBy.length), () => box(
+  parts.push(fold('used-by', _t('Used by'), installed ? plural(removed.length, N_('%s installed module depends on it'), N_('%s installed depend on it')) : plural(usedBy.length, N_('%s module'), N_('%s modules')), () => box(
     title(_t('Declaring it in their depends (%s)', usedBy.length)), usedBy.length ? chips(usedBy, e) : note(_t('No module depends on it.')),
     installed && frag(title(_t('Uninstalling it also removes (%s)', removed.length)), removed.length ? chips(removed, e) : note(_t('No other module.'))),
     legend())));
@@ -160,7 +165,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
         detail: () => xmlidList(m.name, k.model, k.rows, origin),
       };
     });
-    return frag(note(_t('%s xmlids. Click a kind for its records.', rows.length)), matrix(_t('Kind'), [_t('Records'), 'noupdate'], [{ rows: tableRows }]));
+    return frag(note(plural(rows.length, N_('%s xmlid. Click a kind for its records.'), N_('%s xmlids. Click a kind for its records.'))), matrix(_t('Kind'), [_t('Records'), 'noupdate'], [{ rows: tableRows }], -1, false, undefined, [0, 1]));
   }));
 
   parts.push(fold('models', _t('Models'), '', async () => {
@@ -180,7 +185,7 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
     return matrix(_t('Model'), [_t('Modules')], [
       { title: _t('Creates (%s)', creates.length), rows: creates },
       { title: _t('Extends (%s)', extendsRows.length), rows: extendsRows },
-    ].filter((s) => s.rows.length));
+    ].filter((s) => s.rows.length), -1, false, undefined, [0]);
   }));
 
   if (uninstallPart) parts.push(uninstallPart);
@@ -192,17 +197,15 @@ export async function moduleDetail(m: AppModule, e: ModuleEnv): Promise<Node> {
       const names = p.modules.map((id) => e.byId.get(id)?.name ?? `#${id}`).filter((n) => n !== m.name).sort();
       const { log: out } = tpl('steps', { log: HTMLUListElement }).refs;
       const ulog = stepLog(out);
-      const go = button(_t('Uninstall %s…', m.name), () => {
+      const go = button(_t('Uninstall %s…', m.name), async () => {
         const lines = [_t('Uninstall %s?', m.name), '',
           names.length ? _t('Removed with it: %s', names.join(', ')) : _t('No other module is removed.'),
           _t('Models whose data is deleted for good: %s', p.models.length), '', _t('This cannot be undone.')];
-        if (!confirm(lines.join('\n'))) return;
-        const typed = prompt(_t('Type %s to uninstall it.', m.name));
-        if (typed == null) return;
-        if (typed.trim() !== m.name) { ulog.clear(); ulog.error(new Error(_t('The name doesn\'t match: nothing was uninstalled.'))); return; }
+        if (!await confirmAction(lines.join('\n'), _t('Uninstall'), { danger: true, typed: m.name, typedLabel: _t('Type %s to uninstall it.', m.name) })) return;
         void run(ulog, [go, ...ops], (begin) => uninstall(m, c.a, begin));
       }, 'btn', _t('Asks to confirm, then to type its name'));
       go.classList.add('danger');
+      if (wantsUninstall) setTimeout(showUninstall); // after the fold put the preview in its body
       return box(
         note(_t('Per Odoo\'s uninstall wizard: modules depending on it are removed too; models only they define lose their table and data.')),
         title(_t('Modules removed with it (%s)', names.length)), names.length ? chips(names, e) : note(_t('No other module.')),

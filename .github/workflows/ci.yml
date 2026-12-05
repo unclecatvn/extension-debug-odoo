@@ -29,5 +29,7 @@ jobs:
         run: npm run check:markup
       - name: Imports follow the dependency direction
         run: npm run check:imports
+      - name: The stylesheet follows docs/UI.md (contrast, scales)
+        run: npm run check:ui
       - name: i18n up to date
         run: npm run i18n && git diff --exit-code static/i18n/

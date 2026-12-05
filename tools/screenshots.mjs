@@ -38,10 +38,14 @@ async function show(tab, keys = null, ready = null) {
   await panel.$eval('main', (m) => { m.scrollTop = 0; });
 }
 
+/** Full screen (on) or back to the floating panel (off), from the window mode's menu. */
 async function full(on) {
-  const now = await panel.$eval('#full', (b) => b.getAttribute('aria-pressed') === 'true');
-  if (now !== on) await click('#full');
-  await panel.waitForFunction((on) => document.querySelector('#full').getAttribute('aria-pressed') === String(on), {}, on);
+  const mode = on ? 'full' : 'floating';
+  if (await panel.$eval('#win-mode', (b) => b.dataset.mode) === mode) return;
+  await click('#win-mode');
+  await click(`#win-menu [data-mode="${mode}"]`);
+  await panel.waitForFunction((mode) => document.querySelector('#win-mode').dataset.mode === mode, {}, mode);
+  await panel.$eval('#win-mode', (b) => b.blur()); // the menu gives the focus back: no ring or tooltip left in the shots
 }
 
 async function shot(name) {
@@ -75,7 +79,7 @@ console.log('overview');
 
 // View: the customer picked on the page, why it is read-only and which views it goes through
 await show('view', ['overview', 'composition', 'field']);
-await clickText('#view details.card[data-key=field] button', '⌖ Pick on Page');
+await clickText('#view details.card[data-key=field] button', 'Pick on Page');
 await sleep(400);
 await pickOnPage(await page.$eval('.o_field_widget[name=partner_id]', (n) => { const b = n.getBoundingClientRect(); return [b.x + 30, b.y + b.height / 2]; }));
 await panel.waitForFunction(() => /state in \['cancel', 'sale'\]/.test(document.querySelector('#view details.card[data-key=field]')?.textContent || ''), { timeout: 15_000 });
@@ -86,16 +90,16 @@ await card('view', await shot('side-view'), '#view details.card[data-key=field]'
 
 // i18n: "Order Date" picked on the page: where it comes from, where to change it (shown full screen below)
 await show('translations', null, '#translations .subview-body');
-await clickText('#translations button', '⌖ Pick on Page');
+await clickText('#translations button', 'Pick on Page');
 await sleep(400);
 await pickOnPage(await page.$$eval('.o_form_view label', (ls) => { const b = ls.find((x) => x.textContent.trim().startsWith('Order Date')).getBoundingClientRect(); return [b.x + 30, b.y + b.height / 2]; }));
 await panel.waitForFunction(() => /date_order/.test(document.querySelector('#translations .subview-body')?.textContent || ''), { timeout: 15_000 });
 
 await show('menus', null, '#menus .list.menus li');
-await card('menus', await shot('side-menus'), '#menus .list.menus', { maxH: 250 });
+await card('menus', await shot('side-menus'), '#menus .menu-groups', { maxH: 250 });
 
 await show('rpc'); // the form's web_read, edited and sent again right in its detail: its answer under the editor
-await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.dataset.q === 'sale.order web_read').click());
+await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'web_read' && /sale\.order/.test(li.textContent)).click());
 await panel.waitForSelector('#rpc .detail form.composer textarea'); // editable right away
 await panel.$eval('#rpc .detail form.composer textarea', (t) => { // a smaller specification: the answer fits beside it
   const body = JSON.parse(t.value);
@@ -108,15 +112,18 @@ await panel.$eval('#rpc .detail form.composer textarea', (t) => { t.rows = 8; })
 await card('rpc', await shot('side-rpc'), '#rpc .detail form.composer', { maxH: 420 });
 
 await show('code'); // a change tried in a Python dry run: the new totals, then everything rolled back
-await clickText('#code .seg button', 'Python');
-await clickText('#code .seg button', 'Dry run');
+await clickText('#code .ide-tabs button', 'console.py');
+await click('#code .run-mode'); // the mode: a menu under Run's ▾
+await clickText('#code .menu [role=menuitemradio]', 'Dry run');
 await panel.$eval('#code textarea.code', (t) => {
   t.value = "record.order_line.write({'discount': 10})\nreturn record.read(['amount_untaxed', 'amount_total'])";
   t.dispatchEvent(new Event('input')); // the editor paints on input
 });
-await click('#code .console-acts .btn.primary');
-await panel.waitForFunction(() => document.querySelector('#code .output table'), { timeout: 15_000 });
-await card('code', await shot('side-code'), '#code .output', { maxH: 300 });
+await click('#code .run-split > .btn.primary');
+await panel.waitForFunction(() => document.querySelector('#code .ide-panel table'), { timeout: 15_000 });
+await panel.$eval('#code .run-mode', (b) => b.blur()); // no focus ring or tooltip left on the mode button
+await sleep(300);
+await card('code', await shot('side-code'), '#code .ide', { maxH: 430 });
 
 await settings({ theme: 'dark' });
 await sleep(1200);
@@ -126,6 +133,7 @@ await settings({ theme: 'light' });
 await sleep(1200);
 
 // Security: why Marc Demo can't open this order (the rule refusing), and the group that would let him
+await panel.$eval('#security .sec-who', (d) => { d.open = true; }); // who the tab is about folds to one line: its searches are under Change
 await panel.$eval('#security .user-search input', (i) => i.focus());
 await page.keyboard.type('marc', { delay: 40 });
 await panel.waitForSelector('#security .user-search .suggest:not([hidden]) li', { timeout: 15_000 });
@@ -169,13 +177,13 @@ await show('perf', null, '#perf .perf-recorder');
 await clickText('#perf .perf-recorder .btn', 'Start Profiling');
 await sleep(800);
 await clickText('#perf .perf-recorder .chip', '5 minutes'); // not allowed on the database yet: for 5 minutes
-await panel.waitForFunction(() => /RECORDING/.test(document.querySelector('#perf .perf-recorder')?.textContent || ''), { timeout: 15_000 });
+await panel.waitForFunction(() => /Recording/.test(document.querySelector('#perf .perf-recorder')?.textContent || ''), { timeout: 15_000 });
 await page.reload();
 await page.waitForSelector('.o_form_view');
 panel = await page.waitForFrame(isPanel, { timeout: 15_000 });
 await panel.waitForFunction(() => document.querySelector('#status')?.textContent.includes('sale.order'), { timeout: 15_000 });
 await sleep(1500); // the chatter's requests
-await clickText('#perf .toolbar .chip', '⟳');
+await click('#perf .toolbar .chip.reload');
 await panel.waitForFunction(() => document.querySelectorAll('#perf table.matrix tr[data-id]').length > 3, { timeout: 20_000 });
 await panel.$$eval('#perf table.matrix tr[data-id]', (rs) => (rs.find((r) => /web_read/.test(r.textContent)) ?? rs[0]).click());
 await panel.waitForSelector('#perf .groups-pane .perf-diag', { timeout: 15_000 });

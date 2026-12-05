@@ -2,6 +2,43 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Semantic Versioning](https://semver.org/). Each release on GitHub uses its section below as release notes.
 
+## [3.0.0] - 2026-12-04
+
+### Added
+
+- **Dock to the Side**: a button in the panel's header puts the panel on the window's right edge, top to bottom, and the Odoo page makes room beside it instead of lying under it: its dialogs and menus stay in the page's part. Drag the panel's edge to resize; the page keeps at least 768px. Remembered per Odoo. It works on the backend and on website pages (there the page scrolls as a whole beside the panel, and a header that Odoo fixes on scroll scrolls away with it).
+
+### Changed
+
+- **One look for the whole panel**: its interface now follows a written standard, [docs/UI.md](docs/UI.md) (colour roles, type, one spacing scale, one of each component, risky actions, states, accessibility), each rule with the published guidance it rests on. `npm run check:ui`, part of `npm run check`, measures the stylesheet against it.
+- **Icons**: one set, drawn the same on every system. The characters that stood for icons (● ○ ✓ ✗ ⚠ ▶ ↗ and an emoji lock among them) were drawn by whatever font the system had; every icon is now the set's, in the text's colour, with one stroke at every size. A legend and its table show the same drawing.
+- **Narrow panel**: two rows above the content instead of three. The tab strip is nine icon slots that never move; the open tab is tinted and its name is written at the end of the strip.
+- **Buttons, filters and tags no longer look alike**: a button is a rectangle and each view has one main button; a filter that is on or off is a pill, ticked when on; a tag is a small grey label. What deletes is red and stands apart.
+- **Confirming**: the panel asks in its own dialog, not the browser's: it names what will happen, its button says the outcome ("Uninstall", "Delete"), Cancel has the focus. Uninstalling a module asks for its name to be typed.
+- **A row's detail on the narrow panel**: a module, a profiled request, a call, a view or a group opened takes the list's place, under a Back button that returns to the same row at the same place, instead of unfolding in the middle of the list (View, RPC, Apps, Perf, Security › Groups). Rows with a few short facts (a field, a rule) still unfold in place.
+- **Record, full screen**: the fields are a table: Field, Type, Value and Definition are columns that line up down the list under titles that stick, a restricted field's groups under its name, so a value or a type is found by looking down a column. The narrow panel keeps its rows.
+- **Views of a tab**: Security, Translations and Apps show their views as a line of names under the tabs, which stays in sight while the view scrolls, its filter bar under it.
+- **Security**: the result comes first, the reasons under it; who the tab is about is one line, its searches under Change.
+- **Perf**: what the profiler is and its three steps show only while nothing is profiled. **View**: the page's own view opens beside the list on the wide panel. **Code**: the Run button says the mode it runs in and turns red when it writes.
+- **Full screen**: it is the whole window now, with no gap around it, and its layout is flat: one surface, the sections edge to edge with a line between them, a list and its detail divided by one line, instead of rounded cards on a grey canvas. Every tab starts at the same left edge; a table of marks is as wide as its columns need, a row's name and its marks within one glance; a search field no longer stretches across the screen. The narrow panel keeps its cards.
+- **Tooltips**: one kind, shown at once, for every button and mark.
+- **Words**: a count of one reads as one ("1 group", "1 user", "1 row"); the three search fields whose hint was longer than the field say it in two words ("Filter fields", "Text on the page", "Search modules"), the rest in their tooltip; Security's summing rows say "Result for the user"; Install is the filled button of a module that is not installed.
+
+### Fixed
+
+- **Apps, on the narrow panel**: "Uninstall…" opened its preview below what was in sight, behind the bar of actions, so the click seemed to do nothing; and once confirmed, the steps ran hidden behind that bar. The preview is scrolled to when it has loaded, and each step comes into sight as it starts. The steps are read out as they arrive (a live region).
+- **Apps › Pending**: with modules waiting, the warning is a warning (its mark, how many wait, what Odoo will do), Cancel All is red and stands apart from Apply Now, and the dialog before applying uses the table's words and a red button when a module is to be uninstalled. The Modules view said on Odoo 19 that Odoo would run the waiting modules at its next operation: 19 refuses, and the line now says so.
+- **Tables**: a column of numbers is aligned to the end, in tabular figures, its title over its numbers (Perf, Security › Groups, Apps); in Translations a long text is shown whole on the wide panel and on four lines on the narrow one, where it was cut at 90 characters.
+- **Perf**: a request opened said its time twice. **Translations › Modules**: the import form is not shown when English is the only language (there is none to import into). **Apps**: a row's checkbox is a 24px target.
+- **Translations › Record** no longer fails on a record with an empty translatable field (a product without a purchase description): Odoo answers `false` for it, and the view now shows no row for a field with nothing to translate.
+- **A detail pane beside a list** stays right under the bar above it when that bar takes two lines (a narrower window): it slid under the bar while scrolling.
+- **Apps › Dependency diagram**, expanded on the wide panel, no longer covers the header and the sidebar. A module opened beside the list ends above the action bar however many picked modules that bar shows, and its Manifest shows one name and its value per line (three abreast left each value two letters wide).
+- The panel's window buttons (dock, full screen, minimize, own window) wait until the panel knows its tab: a click in the first moment was lost.
+
+### Accessibility
+
+- Text, field borders and the focus ring meet WCAG 2.2 AA contrast in the eleven themes; one visible focus ring for everything the keyboard reaches; the tabs, a tab's views and the segmented controls move with the arrow keys; chips and checkboxes are 24px targets; nothing moves under "reduce motion".
+
 ## [2.3.1] - 2026-11-26
 
 ### Changed

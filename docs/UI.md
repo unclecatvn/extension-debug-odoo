@@ -1,0 +1,302 @@
+# Odoo Debug — UI standard
+
+What the panel's interface must do, for whoever changes it. How the panel is built: [ARCHITECTURE](ARCHITECTURE.md).
+
+A rule marked ✓ is checked by `npm run check:ui`; the others are checked by reading the change against this page, with `npm run screenshots`. Each section ends with the published guidance it rests on ([Sources](#sources)). Where the panel does not follow a rule yet, [Status](#status) says so: a change never moves a part further from this page.
+
+## Status
+
+| Part | State |
+|---|---|
+| This page; `npm run check:ui`, part of `npm run check` | ✅ |
+| Foundations: the scales, contrast in the 11 themes, one focus ring, targets of 24px, arrow keys in the tabs and the segmented controls, reduced motion | ✅ |
+| Components: button / toggle chip / tag apart, one primary per view, the sub-nav, the alert, the dialog | ✅ |
+| Icons: one set as masks, one stroke, three sizes; no pictograph from a font; the marks of a text drawn from the set | ✅ |
+| The plain pieces (`button()`, `box()`, `row()`, `toolbar()`, `text()`, `link()`, `title()`, `plainList()`): one of each, in `ui/parts.ts` | ✅ |
+| One tooltip (a `title` is taken over by the panel's own), one table and pane (`tablePane()`), one look for names and values, one short code box (`.code-plain`), `aria-expanded` on a table's row that opens | ✅ |
+| One card (`part()`, and `block()` its use with a body built on opening), one facts list (`facts()`, and `kv()` its use for plain values), `aria-expanded` on a list's row that opens | ✅ |
+| One pane for a list's detail and a table's (`ui/lists.ts`: beside the list when wide, in its place under a Back bar when narrow); a list's row and a table's row both say `aria-expanded` | ✅ |
+| Left as it is, on purpose: two kinds of rows open a pane (a `<ul>`'s through `masterDetail()`, a `<table>`'s through `tablePane()`), and a list's row carries `aria-expanded` itself where the strict pattern is a button of its own in each row | — |
+| Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
+| Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks as wide as its columns need | ✅ |
+| The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |
+| The tabs on the skeleton: Security (the result first, the record said once), Perf (the how-to only while nothing is profiled, deleting in red), View (the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
+| Record's fields a table on the wide panel (field, type, value, definition; the head in the filter bar); RPC's log two lines a row beside its pane, the call at the start and the duration at the end | ✅ |
+| No toolbar has more than five actions (four at most: Apps' action bar), so none has a "⋯" yet: the rule waits in [A tab's skeleton](#a-tabs-skeleton) | ✅ |
+| The Code console as an IDE: a strip of file tabs (console.py, console.js) with icon-only Snippets, History and Guide, Run a split button whose label says the mode, a status bar under the editor, the result a panel (Result · Output, a summary, Copy, download) beside the code or under it (wide: the strip's toggle, or the result dragged by its tab bar); one menu button (`ui/menu.ts`) for the window mode, the run mode and Copy | ✅ |
+| Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
+| The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
+
+## Principles
+
+1. **The answer first.** What the user came for (allowed or refused, the slow query, the field's value) is at the top of the tab. Setup that is already set folds to one line.
+2. **Say it once.** The header says which record and view; a tab does not repeat it, and a value is not shown twice.
+3. **One concept, one treatment.** An action, a filter and a tag never look alike, and the same concept looks the same in every tab.
+4. **Nothing risky looks routine.** Writing to the database, deleting and uninstalling differ from reading in look and in place.
+5. **Recognition over recall.** A name beside a glyph, a legend beside the table it explains, the subject of a block in its title.
+6. **Dense, not crowded.** Density is what the user gets for the space and time spent. Decoration that says nothing goes; separators and spacing that show what belongs together stay.
+
+Sources: NN/g heuristics · Laws of UX · UI Density.
+
+## Foundations
+
+Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no token file: CSS custom properties are the tokens.
+
+### Colour ✓
+
+| Token | Role | Must |
+|---|---|---|
+| `--bg` · `--surface` | the canvas (the wide panel's sidebar) · cards, fields, the raised option, the wide panel's content | |
+| `--fg` · `--muted` | text · secondary text (still text) | 4.5:1 on `--bg` and `--surface` |
+| `--line` | separators, card edges: decoration | no minimum |
+| `--border` | the edge of a field: input, select, textarea, editor | 3:1 on `--bg` and `--surface` |
+| `--focus` | the focus ring | 3:1 on `--bg` and `--surface` |
+| `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection, links · text on it · the selected row, a pressed chip | 4.5:1 as text, and for `--on-accent` on `--accent` |
+| `--ok` `--warn` `--err` `--info`, each with `-soft` | an outcome, and its tint behind | 4.5:1 on `--bg`, `--surface` and its own tint |
+| `--kw` | code only | 4.5:1 on `--surface` |
+| `--tint` | a faint step from `--surface` (`--fg` 3%): a table's head, the caret's line in the editor | `--fg` and `--muted` 4.5:1 on it |
+| `--skel` | a skeleton's bars (`--fg` 9%, see-through: the same on `--surface` and `--bg`) | no minimum: decoration |
+| `--drop` | where a dragged pane lands (Code: the result), over what is there (`--accent` 16%, see-through) | no minimum: decoration |
+| `--code-kw` `-var` `-type` `-fn` `-str` `-num` `-comment` | the syntax colours of the Code editor and nothing else: VS Code's Light+ and Dark+ palettes, nudged the least that passes (number, comment, type) | 4.5:1 on `--surface`, on `--tint` and on `--err-soft` (the caret's line, an error's line) |
+| `--shadow-1` · `--shadow-2` | raised (the active tab, the chosen option) · over the content (suggestions, tooltip, dialog) | |
+| `--paper` | the white page a module's own description is written for (Apps) | |
+
+- A status colour says an outcome (allowed / refused, passed / failed, slow) and nothing else. A category (a field's type, a module, a kind of term) is a neutral tag.
+- Never colour alone: an outcome also has a mark or a word.
+- No colour is written outside `:root` ✓: a shadow, a tint, a mix is a token.
+- The dark theme is not the light one inverted: a surface gets lighter as it rises, accents are less saturated.
+- An editor theme (GitHub, Solarized, Nord…) reproduces a published palette. Its text, borders and focus ring must pass like everyone's; the palette's own accent, status and keyword colours are kept as published, and listed by the check as notes with the secondary text on a selected row's tint. In an editor theme the `--code-*` colours fall back to the theme's own tokens (`--kw`, `--info`, `--ok`, `--warn`, `--muted`), so the editor reads in the theme's palette.
+
+Sources: WCAG 1.4.3, 1.4.11, 1.4.1 · Radix Colors · Primer primitives · Material dark theme.
+
+### Type ✓
+
+- Three sizes, `--fs-xs` 11px (meta, tags, column titles), `--fs-sm` 12px (text and code), `--fs-md` 13px (titles). Nothing else sets a size.
+- Two weights: 400 and 600.
+- Two line heights: `--lh` for text, `--lh-code` for code. No line height in px: text must survive the user's own spacing.
+- Monospace is for code and identifiers (model, field, method, xmlid, technical module name, a value). Never for a title or a column of prose.
+- A section title is `--fs-sm`, 600, `--fg`, sentence case. A column title is `--fs-xs`, 600, `--muted`. No uppercase labels.
+- Numbers in a column: `font-variant-numeric: tabular-nums`, aligned to the end.
+
+Sources: MDN font-variant-numeric · WCAG 1.4.12.
+
+### Spacing ✓
+
+One scale, in px: **2 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 48** (and 1, the hairline, to sit on a border or cancel one). `padding`, `margin` and `gap` take no other value. Written as plain px: the check holds the scale, a variable per step would add nothing.
+
+- 2 to 8: inside a control, between an icon and its label, a cell's padding. A row has 8px above and below (`--row-y`).
+- 12 and 16: a card's padding, the gap between two blocks.
+- 24 and more: an empty state, the wide panel's gutters.
+- What belongs together is closer than what does not.
+
+Sources: Atlassian spacing · Carbon spacing · Laws of UX (proximity).
+
+### Icons ✓
+
+- One set: Lucide (ISC), each icon drawn once in `src/ui/panel.css` (the `[data-icon=…]` lines). No emoji, no pictograph taken from a font: a character is drawn differently by every system, the set is not.
+- An icon is a mask: it takes the colour of the text it sits in, in every theme.
+- One stroke, 1.5px at every size (`non-scaling-stroke`): a small icon is not a thin one. Three sizes: 16px in a control (a tab, an icon button, a button with its label), 14px in a line of text and in a small button, 12px in a toggle chip, a tag and a generated mark (pressed, copied, opens a new tab, unfolds).
+- `data-icon="name"` puts an icon before an element's text; `icon()` puts one alone in the content; `marks()` draws the marks a text holds. A link that opens a new browser tab gets its arrow from the stylesheet, not from its label.
+- An icon stands alone only where its meaning needs no word (close, reload, copy, expand, open in a new tab), with a tooltip and an `aria-label`. Everywhere else it comes with its word.
+- ✓ Every icon named in `src/` exists in the set.
+
+Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vector-effect.
+
+### Shape, motion, layers
+
+- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the narrow panel's cards, the floating frame, the dialog), 999px (a pill). On the wide panel no section, bar, table or pane is rounded ([The wide panel](#the-wide-panel)).
+- One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner, the flash and a skeleton's pulse stop; the text beside them already says what is happening, and a skeleton still waits its 0.3 s, then appears at once.
+- Three layers: 1–2 a sticky bar (and what sticks inside it), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
+
+Sources: Carbon motion · MDN prefers-reduced-motion.
+
+## Layout
+
+### Widths
+
+The panel is used docked (420px by default, 340px at least) and wide (full screen or its own window). Everything works at 340px without scrolling sideways; code, JSON and tables scroll inside their own box.
+
+Two breakpoints, no more: the shell reads the viewport (900px: the tab strip becomes the sidebar), a component reads its container (`@container`, 760px: a list gains columns, a list and its detail sit side by side).
+
+Sources: WCAG 1.4.10.
+
+### Shell
+
+- **Narrow:** two rows above the content, the header line and the tab strip. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
+- **Window mode:** one button, then −. Its icon is where the panel is (floating, docked to the side, full screen), its tooltip and name say it; it opens a menu of those three (the one in use ticked) and, apart, Open in Its Own Window. Esc closes the menu and nothing else; a second Esc leaves full screen. Full screen covers the panel docked or not: leaving it goes back to where it was. In its own window the header has only Back into the Odoo Page.
+- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, tinted background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
+- **Wide:** the tabs are a sidebar, icon and name, under the brand: one column of `--bg`, a rule at its end. The header is one line, a rule under it, the context 24px in as the content. The content sits beside, on one surface ([The wide panel](#the-wide-panel)).
+- **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
+- Two levels of navigation in the whole panel: the tabs, then a tab's sub-nav. Anything deeper is a disclosure or a list and its detail.
+
+Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA APG tabs · VS Code sidebars.
+
+### The wide panel
+
+One surface, as in an editor: no cards on a canvas. Rules and spacing separate the parts.
+
+- A band runs edge to edge, its content 24px in, a 1px `--line` under it. A band draws no rule over itself: where two bands meet, one line.
+- A section (`part()`, `block()`) is a band: its title line (`--fs-md`, 600; its number, its tools, the chevron at its end), a rule, its body. No radius, no shadow, no gap between two sections.
+- The sub-nav, a filter bar, Security's user bar and Perf's recorder are bands, their rule under them; the action bar (Apps) has its rule over it. A bar that sticks has the surface's colour.
+- A list, a table of texts, a list and its detail run the width of the tab, their first column 24px in. A table's head row is tinted (`--fg` 3% on `--surface`), as its section rows; its rows are separated by `--line`.
+- A list and its detail are two panes and one line between them, the whole height. The detail sticks under the bars while the list scrolls.
+- A table of marks is as wide as its columns need ([Tables](#tables)): 24px in, a rule over and under it, no side.
+- Menus is an index, not a table: its screens in four groups (database structure, views and actions, security, automation and settings), each a block on the colour the tab is not (`--bg` on the wide panel's surface, `--surface` on the narrow panel's canvas, so its text keeps the measured contrast), a rule over and under it, no side, no radius, its title in `--accent` over its rows. The groups flow down as many columns of 256px as fit, four at most (1376px), 24px in, never split; a row is the screen's icon and name and ↗, its model under the name, its action's xmlid under that. Narrow, the groups stand one under the other and a row is one line.
+- Translations is in blocks as Menus' groups (their colours, rules and accent title, no fold), a table in each: Find a text, a block per kind of source (code, field label, selection, menu, action, record, view, in that order; no tag of the kind left in a row); Record, the fields translated whole, then a block per field translated term by term; View, a block per view (its xmlid, "view · N terms" muted beside it); Modules (.po), the modules, the languages with their actions and results, the import; Languages, the active ones, and the ones not active while the filter searches. A table runs to its block's sides, no radius, its rows on the block's colour, its first column on the content's edge; the tables of a view have the same columns, lined up from block to block, each its own head, which sticks under the filter band. A view's filter band stays a band over all its blocks: its count sums them, a block left without a row hides. Wide, the blocks sit 24px in and 24px apart (a block of a table of marks as wide as its table needs, 600px at least); narrow, edge to edge and 12px apart; their content 12px in.
+- What a view holds besides its bands (a title, a table of marks, a legend, a form) sits 24px in, 16px under the band over it.
+- A radius is for a control (button, field, chip, tag), a box of code or of a document (`.code`, `.json`, a module's description and diagram; the Code editor and its result are not boxes), an alert, and what opens over the content (suggestions, the tooltip, a menu, the dialog). No section, bar, table or pane is rounded or raised.
+
+The narrow panel keeps its cards: 8px from the panel's edges, a hairline border, 12px corners. Menus and Code have none: their groups, and Code's editor, pane and result, are blocks as above.
+
+Sources: VS Code views · Primer data table · Carbon data table.
+
+### A tab's skeleton
+
+Top to bottom. A tab takes the parts it needs, always in this order:
+
+1. **Sub-nav** (`subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). A band of 36px a line, as the Code console's strip and its result's tabs: the names centred in it, 16px apart, the first on the content's edge, the band as far under the tab bar as Code's strip; the open one in 600 over an accent line as wide as its name, one pointed at in the text's colour, no fill. It wraps when narrow, 36px each line: every view stays in sight. It sticks, the view's filter bar under it.
+2. **Toolbar**: the search or filter field first, then the filters (toggle chips), then the actions at the end: five at most, one of them primary, the rest under "⋯". Sticky under the sub-nav.
+3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › One field: the field and what it is now; Perf: the diagnosis).
+4. **Content**: a list, a table or matrix, a list and its detail, or the console (Code: [the Code console](#the-code-console)).
+5. **Action bar**, at the bottom, sticky: only for actions on a selection (Apps: the ticked modules). It says how many are selected and is disabled when none is.
+
+Sources: Carbon data table (toolbar) · VS Code views · Pencil & Paper filtering.
+
+### The Code console
+
+Laid out as an IDE, not as a form.
+
+- **Strip:** the file tabs (console.py, console.js) at the start, then Snippets, History and Guide as icon buttons; on the wide panel Result below the code (a toggle, pressed while it is) and Run at the end. The strip is the chrome's colour, the open tab the editor's.
+- **Run:** a split button. Its label names the mode ("Run · Dry run", "Run · Commit") and it turns red in a writing mode; its menu holds the modes and, in a writing mode, a check item Auto Refresh.
+- **Editor:** the surface, no frame and no focus ring (one only when reached with Tab, until a click or a key); small dim numbers (the caret's line bright), the caret's line tinted (`--tint`) while it has focus, an indent guide per level, the line an error names marked. A long line wraps on the narrow panel (its tint and guide cover all its rows, the number sits on the first) and scrolls sideways inside the editor on the wide one. Colours are the `--code-*` tokens.
+- **Status bar:** one line under the editor: Ln/Col, what it runs on, as whom, and ⟳ to read the selection again. In a writing mode it takes `--warn-soft` and says "Writes are saved" first. On the narrow panel Run sits at its end and who it runs as moves into a tooltip.
+- **Result:** a panel whose first line is one: the tabs (Result, Output (n) when something was printed, Calls) first, the summary after them (✓ rows, how long; a JS dry run says so, a Python one says nothing of it, nor of a failed write), and at the line's end the tools, Table | JSON for a list or Value | JSON for the rest, a Copy menu (its icon and a chevron: the tooltip says what it copies) and a download. On the wide panel that line is sticky over the scrolling result. A dict's keys are shown as returned.
+- **The result's place:** wide, beside the code (the default) or under it, as VS Code's panel. The strip's toggle Result below the code moves it (the keyboard's way, the focus staying on it); so does dragging the result by its tab bar (its tabs and facts, not its tools; a grab cursor). A press that moves less than 6px is a click (a tab opens); past it a layer over the console shows a guide for each place and fills with `--drop` the place under the pointer where the result will land: the edge the pointer is nearer to, the inline end or the bottom, nothing over the code's own quarter. A drop there moves it; Esc or a drop elsewhere moves nothing, and the tab the drag started on does not open. Under the code: the strip, the editor, the result, the status bar across the bottom. Kept per user (`code.state.ts`). Narrow, the result is under the editor: no toggle, no drag.
+- **JSON view:** Table | JSON → JSON paints the value's JSON as History paints code: numbered (the numbers 8px in, a compact gutter: no `--in` before them), in the `--code-*` colours, an indent guide per level, long lines wrapped (a wrapped text's rows under its key), edge to edge as the table; a text over 1,000 characters is cut with "…" (Copy ▸ JSON still gives it whole). It paints 400 lines at a time, the next page as the pane scrolls near its end, and a muted "Lines 1–N of M" under the lines while more remain. An array or object of more than one line folds as in an IDE: a chevron button (Fold / Unfold, `aria-expanded`) between the number and the code, always in sight; folded, its line ends with " … ]," and a muted "3 items" (drawn, not copied), the numbers jump past its inside, which is not painted (a page counts the lines shown); Alt+click folds or unfolds everything inside it too; the line clicked stays where it was.
+- **One edge:** in the result the tabs' labels and their underline (on the line's bottom rule), the facts and the table's first column start on one edge (`--in`: 12px narrow; wide, 24px in the result, 16px in the pane), and so do History's runs, its line, its code's numbers. The row's layout follows what it holds, measured by the parts' own widths (`data-fit`, code.result.ts → `summaryFit`): `line` when the tabs, the facts and the tools fit one row (the facts never wrap there), else `bar` when the tabs and the tools do (tabs at the start, tools at the end, the facts a status line under a rule, wrapping inside it), else `stack` (the tabs alone, then the facts at the start and the tools at the end). It changes live with the pane's width. The facts are set apart by 16px, no separator between them.
+- **History:** the runs, one line each (✓ ✗, the time, the code's first line). The run opened: one line saying its file (so its language) and what it ran on, Restore code and Save as snippet… at its end (under it with no room); its code, read-only, painted as the editor paints it (numbered, coloured, wrapped, 12 lines then it scrolls, the line an error names marked); then its result as the result's panel shows it, whose summary says how long and how it ran. Nothing is said twice.
+- **Guide:** task first. Try it: an example that only reads and runs on any database for any internal user (five users from `res.users`, rows that come out as a table), where the language runs, its code painted as History's, Insert into editor (one undo step) and "then ⌘/Ctrl+Enter to run". Then What your code has, Modes and Keys: a part's title `--fs-sm` 600 `--fg` with room above it, a rule between the parts; under it a term (code in the code font, `--fg`, not bold; a mode in words) beside its description (`--muted`, the text font), any code inside a description (`env.user`, `sudo()`) in the code font (backticks in the msgid, split in `quoted()`).
+- **Aside:** Snippets, History and Guide open in an aside. Under about 1180px of tab it takes the result's place (beside the code or under it); wider it stands beside editor and result, 320px, the whole height when the result is under the code. Narrow, the editor, the aside and the result are blocks one under the other, as Menus' groups: the surface edge to edge, its bars too, a rule over and under, no side, no radius, 12px apart, their content 12px in.
+- **Proportions and splitters:** wide, the editor comes first and roomier: 55% of the room it shares with the result (about 80 columns of code at 1400px, 115 at 1920px; the result's table scrolls in its own box), never narrower than its strip (490px in English, more in German), the result 320px at least; under the code, 55% of the height it shares with the result, each 120px at least; the aside 320px, 280px at least. Narrow, the editor grows with its code, 5 lines to 50vh. A splitter (`splitter()`) lies on the rule at the editor's end and at the aside's start when it is a third column, on the rule over the result under the code (the editor's height), and under the editor's block on the narrow panel (its height, 5 lines to 70vh); each keeps its share of the room per user (`code.state.ts`), so a size follows the window and the bounds hold when it changes. Enter or a double click puts the default back.
+
+Sources: VS Code status bar · VS Code editor (sashes) · DataGrip console · ARIA APG window splitter.
+
+### A list and its detail
+
+One implementation (`masterDetail()`), in every tab that has one.
+
+- 760px and more: the list and the detail side by side, the detail staying in sight while the list scrolls.
+- Narrower: one pane at a time. The detail takes the list's place (`.showing-detail` on the wrapper), under a sticky Back bar that returns to the list as it was: same scroll, the row focused. Typing in the tab's filter also returns. A row the user opened stays opened when the tab is drawn again; a row only opened by default (View's own view, Security's first group) never replaces the list. The detail lives in the pane in both layouts, so a change of width keeps the row opened.
+- A row unfolds in place only for a few short facts (a field's definition). Anything with its own actions or its own scrolling opens as the detail.
+- Beside its pane a list has two fifths of the width: a row keeps two lines, not columns (RPC: the call at the start of the first and its duration at the end, the time and the route under them), which would cut the call's name.
+
+Sources: Primer navigation (narrow viewports) · NN/g data tables.
+
+### Tables
+
+- Text aligned to the start, numbers to the end, nothing centred, except a matrix cell that holds one mark, under its column title. A column of values of every type (Record's) is text: a number starts where the others do.
+- The header row sticks. The first column is the readable name. Columns in order of importance.
+- A list that is a table when wide (Record's fields) has the same tracks in every row and in its head, which sticks in the filter bar: a filter that hides rows moves no column. A column empty in every row (no record, no value) is not drawn.
+- Text wraps. An identifier or a path the user must read is never cut; where a cut is unavoidable, the full text is on hover and on focus.
+- Rows are separated by a 1px `--line` and tinted on hover. No stripes.
+- A row shows its one or two actions always, not only on hover; more go under "⋯".
+- An empty cell is empty. "Does not apply" is "·" among marks, "—" among values.
+- Narrow: the least important columns move into the row's detail before the table scrolls sideways.
+- Wide: a table is as wide as its columns need, not as the screen. A row's label and its marks stay within one glance.
+  - Exception: the Code console's result table (and History's) fills its pane, as an IDE's result grid: the head row tinted across, the rules across the whole pane, the first column on the pane's content edge, numbers to the end in tabular figures, text to the start; with many columns it scrolls sideways in its box.
+
+Sources: Primer data table · NN/g data tables · Pencil & Paper data tables · Carbon data table.
+
+## Components
+
+One of each. The last column is what merges into it.
+
+| Component | Built with | For | Becomes this |
+|---|---|---|---|
+| Button | `.btn`, neutral; `.primary` the one main action of a view; `.danger` what destroys (with `.primary`: filled red); a `.chip` without `aria-pressed` is its small size, for a row or a filter bar | an action | every text button |
+| Icon button | `.icon-btn` + `data-icon` + `data-tip` + `aria-label`; in a row, a `.chip` with `data-icon` and no text | an action whose icon is known | `.copy-btn`, `.aside-btn` |
+| Toggle chip | `.chip[aria-pressed]`, a pill; pressed = tint and a ✓ | a filter, on or off; never an action | |
+| Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
+| Menu button | `menuButton()` (`ui/menu.ts`), a button and a popover `role=menu`; items are built from entries (radio or check items, a note, a separator) | a menu of choices (the window mode, Copy), or the options of a split button | |
+| Split button | a `.btn` and a menu button side by side, `Run · mode ▾`: the button does, the arrow picks how | one action with a few ways to do it, the way named on the button | |
+| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit) |
+| Sub-nav | `subnav()`, a tab list: arrow keys move, Enter opens | the views of a tab | |
+| Alert | `.alert` + `.ok` `.warn` `.err` `.info`: mark, text, an action or two; `errBox()` is the `.err` one | what happened, what is wrong | `.error` stays for a short error beside its field |
+| Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
+| Loading | `loading()`, a skeleton: grey bars in the shape of what is coming, lines of text; `loading('rows')` the rows of a list or table (`fill(body, fn, 'rows')`, `block(…, 'rows')`); the last one of its scrolling area goes on down to the panel's visible bottom, into the room left only | a wait: nothing for 0.3 s, then the bars fade in and pulse | the "Loading…" text |
+| Facts | `facts()`; `kv()` for plain values in the code font | names and their values | `.kv-line` |
+| Card | `part()`; `block()` when one function builds its body on first opening | a titled section that folds: what a tab is for is open the first time | |
+| List and detail | `masterDetail()` for a list, `tablePane()` for a table | see above | one of the two |
+| Dialog | `confirmAction()`, `askText()` (`ui/dialog.ts`), a native `<dialog>` | confirming what cannot be undone; asking for a name | |
+| Tooltip | `data-tip`, on hover and on focus; a `title` becomes one on first hover (`ui/tooltip.ts`) | the name of an icon, the full text of a cut one | |
+| Disclosure | `details()`, the chevron at the start | more of the same thing, on demand | the chevron at the end |
+| Code | `.code` to read (numbered lines), `.code-plain` a short expression (`.boxed`: quoted in a text), `.editor` to write (`ui/editor.ts`: numbers, indent guides, the caret's line; wraps on the narrow panel, scrolls sideways on the wide one), `.json` a tree | | |
+| Splitter | `splitter()` (`ui/splitter.ts`), `role=separator`: an 8px hit area over the panes' 1px rule, which turns `--accent` under the pointer and while dragged, `--focus` from the keyboard; ← → (↑ ↓) a step, Home End the bounds, Enter or a double click the default | two panes whose share the user sets (Code: editor, result, aside) | |
+| File tabs | the Code console's strip: one tab per language (console.py, console.js), each keeping its own code; the open one the editor's colour, merged into it | the files of one editor; not a navigation (that is the sub-nav) | |
+
+A component that is missing is added to `src/ui/` and to this table, not to a tab.
+
+Sources: Primer segmented control · Primer UnderlineNav · VS Code views.
+
+## Actions and safety
+
+- One primary action per view, at the end of the toolbar or of the form it sends.
+- A destructive action is `.btn.danger` and stands apart from the safe ones: a gap, or under "⋯".
+- A mode that writes says so on the button that runs it: its label and colour change with the mode (Code: Run is a split button whose label names the mode and turns red when it writes; the status bar under the editor takes `--warn-soft` and says "Writes are saved", so a dry run and a commit do not share a look).
+- Confirm only what the server cannot undo. The dialog names the thing and the outcome, its buttons say the outcome ("Uninstall sale_crm", "Cancel"), focus starts on Cancel, Esc cancels. The gravest (uninstalling) asks to type the name.
+- Everything else is done at once: a confirmation asked every time is clicked through without reading.
+- The same action has the same verb everywhere; where Odoo has a word for it, Odoo's word.
+
+Sources: NN/g confirmation dialogs · ARIA APG dialog · NN/g heuristics (error prevention).
+
+## States and feedback
+
+- **Waiting:** under 0.3 s, nothing (a quick answer flashes nothing). Then a skeleton where the answer will be, in its shape (lines of text, or the rows of a list or table), the bars `aria-hidden` and pulsing gently; a screen reader hears "Loading…" (`role=status`). It is only drawn in the region that waits: the rest of the tab stays usable. Over 10 s, the steps or the progress, and a way to stop waiting. Never "nothing here" while loading.
+- **Empty:** why ("No call recorded yet"), and one action or one instruction. Missing rights is an empty state too: it says which right is needed.
+- **Error:** beside its cause, in words: what happened, what to do. What the user typed stays. Odoo's own message and traceback fold under it as the technical detail: this is a developer's tool, they are wanted there.
+- **Result of an action:** an alert where the action was. No toasts: nothing to dismiss, nothing lost when it goes.
+
+Sources: NN/g response times · NN/g empty states · NN/g error messages · JetBrains empty state · Primer loading · Carbon notification.
+
+## Accessibility
+
+- **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1.
+- **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement, or in the Code editor, whose focus shows as the caret's line tinted and its number bright (the ring only when reached with Tab), or on a splitter, whose line turns 2px `--focus` (a ring around 8px would hide the rule). A sticky bar never covers the focused element.
+- **Targets:** 24 × 24px at least, chips, segmented options, ✕ and a checkbox with its label included (padding counts). Two exceptions, as WCAG has them: a link or a value to copy inside a line of text is as tall as the line, and so is a line of a JSON tree or of code.
+- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog, menu button (the window mode, the run mode, Copy), combobox (a search with suggestions), window splitter (Code's splitters).
+- **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
+- **Motion:** see Foundations.
+
+Sources: WCAG 1.4.3, 1.4.11, 2.5.8, 2.4.11, 2.4.13 · ARIA APG tabs, dialog, disclosure, combobox, window splitter.
+
+## Words, marks, languages
+
+- A button is in Title Case, as it is today; everything else in sentence case. Nothing in capitals.
+- A mark has one meaning in the whole panel: ✓ yes or allowed, ✗ no or refused, ● has it, ◐ has it through another, ○ has not, ⚠ needs a look, ★ the current one, ⟳ read again; "·" does not apply, "?" unknown. A matrix has its legend beside it. A mark stays a character in the page (copied, read aloud, written in a translated legend) and is drawn as the set's icon ([Icons](#icons-)), so the legend and the table show the same drawing.
+- Ten languages. A label can be two to three times its English length: no fixed width on a labelled control, text wraps.
+- Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right (names in the code font too: "/mail/data", never "mail/data/"); a value, a time, a number and its unit take the direction of their own text ("159 ms", an Arabic value right to left); what points (▸, →, a selection stripe) flips.
+
+Sources: W3C text size in translation · MDN logical properties · W3C declaring direction · Codex and Spectrum bidirectionality.
+
+## The check
+
+`npm run check:ui` (`scripts/check-ui.ts`) reads `src/ui/panel.css`:
+
+- the contrast of every pair in the Colour table, in the light and dark themes and in each editor theme;
+- every `padding`, `margin`, `gap`, `border-radius`, `font-size`, `font-weight` and `line-height` against its scale, and any colour written outside `:root`;
+- every icon named in `src/` (`data-icon`, `dataset.icon`, `icon()`, a mark's icon) against the set.
+
+It fails on a finding; `node scripts/check-ui.ts --list` prints every line and every note without failing. Not read by it: `launcher.css` (four colours, copied from the palette: it lives in the Odoo page, where the panel's variables do not reach).
+
+## Sources
+
+Read on 2026-12-04. Where two disagree, this page says which it follows: row separators over stripes (Pencil & Paper, against NN/g), row actions always in sight (NN/g and Carbon, against Pencil & Paper), a loading indicator by 1 s (NN/g; Primer agrees: the skeleton fades in from 0.3 s, so it is there by then), wrapping over cutting (Primer).
+
+- Principles: [NN/g, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) · [Laws of UX](https://lawsofux.com/) · [M. Ström-Awn, UI Density](https://mattstromawn.com/writing/ui-density/)
+- Accessibility: WCAG 2.2 [1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) · [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) · [2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) · [2.4.13](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) · [2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · ARIA Authoring Practices: [tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) · [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) · [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) · [window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)
+- Icons: [Lucide, licence](https://lucide.dev/license) · [Lucide, icon design guide](https://lucide.dev/guide/design/icon-design-guide) · [NN/g, icon usability](https://www.nngroup.com/articles/icon-usability/) · [MDN, vector-effect](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/vector-effect)
+- Foundations: [Atlassian, spacing](https://atlassian.design/foundations/spacing) · [Carbon, spacing](https://carbondesignsystem.com/elements/spacing/overview/) · [Carbon, motion](https://carbondesignsystem.com/elements/motion/overview/) · [Radix Colors, the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) · [Primer, colour primitives](https://primer.style/product/primitives/color/) · [Material 2, dark theme](https://m2.material.io/design/color/dark-theme.html) · [MDN, font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric) · [MDN, prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+- Navigation and layout: [NN/g, tabs](https://www.nngroup.com/articles/tabs-used-right/) · [NN/g, progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) · [Primer, navigation](https://primer.style/product/ui-patterns/navigation/) · [Primer, UnderlineNav](https://primer.style/product/components/underline-nav/guidelines/) · [Primer, segmented control](https://primer.style/product/components/segmented-control/guidelines/) · VS Code UX guidelines: [views](https://code.visualstudio.com/api/ux-guidelines/views) · [sidebars](https://code.visualstudio.com/api/ux-guidelines/sidebars)
+- Tables and filters: [NN/g, data tables](https://www.nngroup.com/articles/data-tables/) · [Primer, data table](https://primer.style/product/components/data-table/guidelines/) · [Carbon, data table](https://carbondesignsystem.com/components/data-table/usage/) · Pencil & Paper: [data tables](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) · [filtering](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering)
+- Actions, states: [NN/g, confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/) · [NN/g, error messages](https://www.nngroup.com/articles/error-message-guidelines/) · [NN/g, empty states](https://www.nngroup.com/articles/empty-state-interface-design/) · [NN/g, response times](https://www.nngroup.com/articles/response-times-3-important-limits/) · [JetBrains, empty state](https://plugins.jetbrains.com/docs/intellij/empty-state.html) · [Primer, loading](https://primer.style/product/ui-patterns/loading/) · [Carbon, notification](https://carbondesignsystem.com/components/notification/usage/)
+- Languages: [W3C, text size in translation](https://www.w3.org/International/articles/article-text-size.en.html) · [W3C, declaring direction](https://www.w3.org/International/questions/qa-html-dir) · [MDN, logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) · [Wikimedia Codex, bidirectionality](https://doc.wikimedia.org/codex/main/style-guide/bidirectionality.html) · [Adobe Spectrum, bidirectionality](https://spectrum.adobe.com/page/bi-directionality)

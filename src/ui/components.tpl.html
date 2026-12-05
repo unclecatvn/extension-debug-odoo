@@ -6,6 +6,11 @@
   <span class="pill" data-ref="pill"></span>
 </template>
 
+<!-- An icon of the set, alone in the content (components.ts → icon, marks); its name and character set by the code. -->
+<template data-tpl="icon">
+  <span class="ic" data-ref="ic"></span>
+</template>
+
 <!-- Nothing to show, and why. -->
 <template data-tpl="empty">
   <div class="empty" data-ref="text"></div>
@@ -23,18 +28,18 @@
 
 <!-- An error: its message, and the server traceback when there is one (removed otherwise). -->
 <template data-tpl="error">
-  <div class="error">
+  <div class="alert err">
     <span data-ref="message"></span>
     <details data-ref="trace"><summary data-i18n="text">Traceback</summary><pre data-ref="traceback"></pre></details>
   </div>
 </template>
 
-<!-- Key / value list; one kv-row per entry. -->
-<template data-tpl="kv">
-  <dl class="kv" data-ref="list"></dl>
+<!-- Names and their values (parts.ts → facts, kv): one fact per line. -->
+<template data-tpl="facts">
+  <dl class="facts" data-ref="list"></dl>
 </template>
-<template data-tpl="kv-row">
-  <div class="kv-row"><dt data-ref="key"></dt><dd data-ref="value"></dd></div>
+<template data-tpl="fact">
+  <div class="fact"><dt data-ref="label"></dt><dd data-ref="value"></dd></div>
 </template>
 
 <!-- A field name, model, xmlid…: clicking copies it (✓ for a second). Extra classes added by the code. -->
@@ -42,14 +47,25 @@
   <button type="button" class="copy" data-ref="button" title="Click to copy" data-i18n="title"></button>
 </template>
 
-<!-- Waiting for an answer. -->
-<template data-tpl="loading">
-  <div class="loading" data-i18n="text">Loading…</div>
+<!-- Where a long identifier may break (components.ts → copyable): after a _ or a . -->
+<template data-tpl="wbr">
+  <wbr data-ref="wbr">
 </template>
 
-<!-- Column names of a .list, shown only when the list is laid out as a table (wide panel, see panel.css). -->
+<!-- Waiting for an answer (components.ts → loading): grey bars in the shape of what is coming, faded in after 0.3 s
+     (panel.css, Skeleton), "Loading…" read out to a screen reader and not shown. The bars are one element drawn by
+     panel.css: lines of text, or with .rows the rows of a list or table. -->
+<template data-tpl="loading">
+  <div class="loading" role="status"><span class="visually-hidden" data-i18n="text">Loading…</span><div class="skel" aria-hidden="true"></div></div>
+</template>
+
+<!-- Column names of a .list, shown only when the list is laid out as a table (wide panel, see panel.css): a "list-col"
+     per column, added by the code. -->
 <template data-tpl="list-head">
-  <div class="list-head" aria-hidden="true"><span data-ref="main"></span><span data-ref="desc"></span></div>
+  <div class="list-head" aria-hidden="true" data-ref="head"></div>
+</template>
+<template data-tpl="list-col">
+  <span data-ref="col"></span>
 </template>
 
 <!-- What an expandable row shows when opened (lists.ts → expandable), built the first time. -->
@@ -62,9 +78,14 @@
   <div class="master-detail" data-ref="wrap"><aside class="pane" data-ref="pane"></aside></div>
 </template>
 
-<!-- A tab's collapsible card (cards.ts → block): closed until its title is clicked, its body built on first opening. -->
-<template data-tpl="block">
-  <details class="card" data-ref="card"><summary><span class="part-no" data-ref="no" hidden></span><h3 data-ref="title"></h3></summary><div class="card-body" data-ref="body"></div></details>
+<!-- The bar over a pane's detail on the narrow panel, holding its Back button (lists.ts → initPane). -->
+<template data-tpl="pane-back">
+  <div class="pane-back" data-ref="bar"></div>
+</template>
+
+<!-- A table with a pane beside it (lists.ts → tablePane): on the wide panel a row's detail shows in the pane (matrix.ts). -->
+<template data-tpl="table-pane">
+  <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
 </template>
 
 <!-- A tab's only card (cards.ts → card): no title, its body built right away. -->
@@ -79,7 +100,7 @@
 
 <!-- Opens /odoo/<path> of the inspected Odoo in a new tab (components.ts → odooLink). -->
 <template data-tpl="odoo-link">
-  <a class="btn" target="_blank" rel="noopener" data-ref="link">↗</a>
+  <a class="btn" target="_blank" rel="noopener" data-ref="link"></a>
 </template>
 
 <!-- A block of code to read (code.ts → xmlCode): one code-line per line, its number then its tokens. -->
@@ -103,12 +124,24 @@
     </div>
   </div>
 </template>
+<!-- Code to read, painted as the editor paints it (editor.ts → codeView): no textarea, the <pre> itself is read; a
+     long one, a page at a time, the note under it saying how many lines are painted. -->
+<template data-tpl="code-view">
+  <div class="editor code-view" data-ref="root">
+    <div class="editor-body" role="region" tabindex="0" data-ref="body"><pre class="hl" data-ref="paint"></pre><p class="code-more" hidden data-ref="more"></p></div>
+  </div>
+</template>
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
 </template>
-<!-- An icon copying a block of text (components.ts → copyButton); the check shows once copied. -->
+<!-- A fold's chevron, in the gutter of the line opening it (editor.ts → codeView with fold): aria-expanded, its name
+     (Fold, Unfold) set with its tooltip. -->
+<template data-tpl="fold">
+  <button type="button" class="code-fold" data-icon="chevron-down" data-ref="button"></button>
+</template>
+<!-- An icon copying a block of text (components.ts → copyButton); it turns into the check once copied (panel.css). -->
 <template data-tpl="copy-btn">
-  <button type="button" class="copy-btn" data-ref="button"><span class="copy-icons" aria-hidden="true"><svg class="i-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+  <button type="button" class="copy-btn" data-icon="copy" data-ref="button"></button>
 </template>
 <!-- One coloured token (tok-* classes: panel.css, they follow the theme). -->
 <template data-tpl="tok">
@@ -136,8 +169,8 @@
   <button type="button" class="chip json-more" data-ref="button"></button>
 </template>
 
-<!-- A part of a tab told as a story (parts.ts → part), folded by its title: number, title, a one-line summary, its tools (segmented control,
-     search), which work folded too and don't fold it. -->
+<!-- A tab's card (cards.ts → part, block), folded by its title: its number (a tab told as numbered parts), title, a
+     one-line summary, its tools (segmented control, search), which work folded too and don't fold it. -->
 <template data-tpl="part">
   <details class="card part" data-ref="part">
     <summary class="part-head">
@@ -151,7 +184,45 @@
   </details>
 </template>
 
-<!-- Segmented control (parts.ts → segmented): one button per option. -->
+<!-- Asking before what cannot be undone (dialog.ts): what will happen, an optional field (a name to type), then Cancel and
+     the button that says the outcome. Cancel is not a submit button: Enter in the field goes on, when the button allows. -->
+<template data-tpl="dialog">
+  <dialog class="dialog" data-ref="dialog">
+    <form method="dialog">
+      <h2 data-ref="title"></h2>
+      <p class="dialog-detail" data-ref="detail"></p>
+      <label class="dialog-field" data-ref="field"><span data-ref="label"></span><input type="text" autocomplete="off" spellcheck="false" data-ref="input"></label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-ref="cancel" data-i18n="text">Cancel</button>
+        <button type="submit" value="ok" class="btn primary" data-ref="ok"></button>
+      </div>
+    </form>
+  </dialog>
+</template>
+
+<!-- Sub-nav (parts.ts → subnav): the views of a tab, one shown. -->
+<template data-tpl="subnav">
+  <div class="subnav" role="tablist" data-ref="nav"></div>
+</template>
+<template data-tpl="subnav-item">
+  <button type="button" role="tab" aria-selected="false" data-ref="button"></button>
+</template>
+
+<!-- A menu (menu.ts → menu): a popover under the button that opens it, filled from its entries on each opening. -->
+<template data-tpl="menu">
+  <div class="menu" popover role="menu" data-ref="menu"></div>
+</template>
+<template data-tpl="menu-item">
+  <button type="button" role="menuitem" tabindex="-1" data-ref="item"><span data-ref="label"></span></button>
+</template>
+<template data-tpl="menu-separator">
+  <div role="separator"></div>
+</template>
+<template data-tpl="menu-note">
+  <div class="menu-note" aria-hidden="true" data-ref="note"></div>
+</template>
+
+<!-- Segmented control (parts.ts → segmented): a mode or a format, one button per option. -->
 <template data-tpl="seg">
   <div class="seg" role="radiogroup" data-ref="seg"></div>
 </template>
@@ -159,7 +230,40 @@
   <button type="button" role="radio" aria-checked="false" data-ref="button"></button>
 </template>
 
-<!-- Why something is missing (rights), or a hint (parts.ts → note). -->
+<!-- The plain pieces every tab builds with (parts.ts): a button and its small size, a block, a wrapping row, a toolbar,
+     a piece of text, a link opening a new tab, a block's title, a plain list. -->
+<template data-tpl="btn">
+  <button type="button" class="btn" data-ref="button"></button>
+</template>
+<template data-tpl="chip">
+  <button type="button" class="chip" data-ref="button"></button>
+</template>
+<template data-tpl="box">
+  <div data-ref="box"></div>
+</template>
+<template data-tpl="row">
+  <div class="row" data-ref="row"></div>
+</template>
+<template data-tpl="toolbar">
+  <div class="toolbar" data-ref="bar"></div>
+</template>
+<template data-tpl="text">
+  <span data-ref="text"></span>
+</template>
+<template data-tpl="link">
+  <a target="_blank" rel="noreferrer" data-ref="link"></a>
+</template>
+<template data-tpl="sub-title">
+  <h4 class="story-title" data-ref="title"></h4>
+</template>
+<template data-tpl="plain-list">
+  <ul class="plain" data-ref="list"></ul>
+</template>
+<template data-tpl="plain-item">
+  <li data-ref="item"></li>
+</template>
+
+<!-- Why something is missing (rights), a hint, or a table's legend (parts.ts → note). -->
 <template data-tpl="note">
   <div class="note" data-ref="text"></div>
 </template>
@@ -204,4 +308,9 @@
 </template>
 <template data-tpl="sym">
   <span class="sym" data-ref="sym"></span>
+</template>
+
+<!-- A splitter (splitter.ts): the line between two panes, dragged or moved with the keys; its orientation, name and values set by the code. -->
+<template data-tpl="splitter">
+  <div class="splitter" role="separator" tabindex="0" data-ref="bar"></div>
 </template>

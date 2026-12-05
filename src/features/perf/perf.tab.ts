@@ -9,15 +9,15 @@
 // and speedscope (odoo/adapter.ts → profiler).
 import type { Json } from '../../contracts/json.ts';
 import { exec, isExecError } from '../../extension/run-in-tab.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
 import { takeCallToProfile, type CallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
-import { errBox, pill } from '../../ui/components.ts';
+import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, note, toolbar } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import {
   allowProfiling, deleteProfiles, NotAllowedError, enabledUntil, PROFILE_LIMIT, profileCall, profileIdsOf, profilingState, readProfiles, readSessions, setProfiling, type Collector,
@@ -27,6 +27,8 @@ import { groupProfiles, isAsset, isOwnRequest, isSessionOf, ms, requestName, ses
 import { MANY_SQL, nameNodes, requestDetail, type RequestEnv } from './perf.request.ts';
 import { collectors, forgetAll, keepCollectors, stateOf, type PerfState } from './perf.state.ts';
 import { box, button, row, select, text, tpl } from './perf.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
+import { setHint, tablePane } from '../../ui/lists.ts';
 
 export const perfTab: TabModule = {
   render(section, page, odoo) {
@@ -34,10 +36,10 @@ export const perfTab: TabModule = {
     const handed = takeCallToProfile();
     const draw = (call: CallToProfile | null = null) => {
       section.replaceChildren();
-      const { box: root } = tpl('box', { box: HTMLDivElement }).refs;
+      const root = box();
       root.className = 'subview';
       section.append(root);
-      fill(root, () => build(page, odoo, s, call, () => draw()));
+      fill(root, () => build(page, odoo, s, call, () => draw()), 'rows');
     };
     draw(handed);
   },
@@ -51,7 +53,8 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const [recording, until] = await Promise.all([profilingState(), enabledUntil(a).catch(() => null)]);
   const out = box();
   out.className = 'subview-body';
-  out.append(recorder(recording, until, redraw));
+  const rec = recorder(recording, until, redraw);
+  out.append(rec.root);
 
   if (handed) {
     const slot = box();
@@ -66,6 +69,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const sessions = await readSessions(a).catch(() => []);
   const today = new Date().toISOString().slice(0, 10);
   const mine = sessions.filter((x) => isSessionOf(x.session, info.name));
+  rec.howto.hidden = !!recording || sessions.length > 0; // nothing profiled yet: what this is and how to go about it
   const chosen = s.session === 'all' ? 'all'
     : s.session && sessions.some((x) => x.session === s.session) ? s.session
       : recording ?? mine[0]?.session ?? sessions[0]?.session ?? null;
@@ -82,33 +86,32 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const byId = new Map(rows.map((r) => [r.id, r]));
   const env: RequestEnv = { s, a, origin: page.origin, allowed: !!until, rows: byId, rerender: redraw };
 
-  const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+  const bar = toolbar();
   const count = text('', 'muted');
   if (options.length > 1) bar.append(select(options, chosen ?? 'all', (v) => { s.session = v; s.selected = null; s.group = null; redraw(); }, _t('Profile session')));
   const f = filterBox([], _t('Filter requests…'));
-  const again = button('⟳', redraw, 'chip', _t('Read the profiles again'));
-  again.classList.add('reload'); // an icon (panel.css)
+  const again = button('', redraw, 'chip', _t('Read the profiles again'));
+  again.classList.add('reload'); // an icon alone (panel.css)
+  again.dataset.icon = 'refresh';
   bar.append(f.input, count, again);
   const grouped = button(_t('Group by method'), () => { s.grouped = !s.grouped; redraw(); }, 'chip',
     _t('Group requests by model and method, or by route when there is none'));
   grouped.setAttribute('aria-pressed', String(s.grouped));
   bar.append(grouped);
   if (assets) {
-    const toggle = button(_t('Static Files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module'));
+    const toggle = button(_t('Static files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module'));
     toggle.setAttribute('aria-pressed', String(s.assets));
     bar.append(toggle);
   }
 
   if (!rows.length) {
-    out.append(bar, note(recording
-      ? _t('Recording: do the slow action on the Odoo page, then ⟳.')
-      : chosen ? _t('No request in this session.') : _t('No profile yet: Start Profiling, use the Odoo page, then come back.')));
-    return frag(out, cleanup(chosen, info.name, rows, s, redraw));
+    // nothing profiled at all: the recorder's steps are the empty state, with nothing to filter or to delete
+    if (recording || sessions.length) out.append(bar, note(recording ? _t('Recording: do the slow action on the Odoo page, then ⟳.') : _t('No request in this session.')));
+    return frag(out, sessions.length ? cleanup(chosen, info.name, rows, s, redraw) : null);
   }
 
   // ---------- the requests, the one opened beside them ----------
-  const md = tpl('perf-md', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-  md.pane.append(note(_t('Click a request to see where its time goes.')));
+  const md = tablePane(_t('Click a request to see where its time goes.'));
   const cpu = rows.some((r) => r.cpu_duration !== undefined);
   const tableRows = (requests: readonly ProfileRow[]): MxRow[] => requests.map((r) => ({
     id: String(r.id),
@@ -120,33 +123,36 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       ...(cpu ? [ms(r.cpu_duration)] : []), r.create_date ? r.create_date.slice(11, 19) : ''],
     open: r.id === s.selected,
     detail: () => { s.selected = r.id; return requestDetail(r, env); },
+    choose: (on) => { if (!on) s.selected = null; }, // Back to the list: nothing is opened any more
   }));
   const heads = ['SQL', _t('Time'), ...(cpu ? ['CPU'] : []), _t('At')];
+  const numeric = heads.map((_, i) => i); // all of them: counts, durations, a time of day
   if (s.grouped) {
     const apply = () => {
       const q = f.input.value.trim().toLowerCase();
       const matches = rows.filter((r) => `${r.name} ${r.id}`.toLowerCase().includes(q));
       const groups = groupProfiles(matches);
-      count.textContent = _t('%s groups · %s requests', groups.length, matches.length);
-      md.pane.replaceChildren(note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
+      count.textContent = `${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`;
+      setHint(md.pane, note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
       md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
         ...groupLabel(g.name),
         cells: [String(g.count), ms(g.duration), ms(g.median), String(g.sql)],
         open: s.group === g.key || (s.group === null && g.rows.some((r) => r.id === s.selected)),
+        choose: (on) => { if (!on) { s.group = null; s.selected = null; } },
         detail: () => {
           s.group = g.key;
-          return box(row(...nameNodes(g.name), text(_t('%s requests', g.count), 'muted')),
-            matrix(_t('Request'), heads, [{ rows: tableRows(g.rows) }]));
+          return box(row(...nameNodes(g.name), text(plural(g.count, N_('%s request'), N_('%s requests')), 'muted')),
+            matrix(_t('Request'), heads, [{ rows: tableRows(g.rows) }], -1, false, undefined, numeric));
         },
-      })) }], -1, false, md.pane));
+      })) }], -1, false, md.pane, [0, 1, 2, 3]));
     };
     f.input.addEventListener('input', apply);
     apply();
   } else {
-    const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane);
+    const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane, numeric);
     md.list.append(table);
-    const apply = () => { count.textContent = _t('%s requests', filterMatrix(table, f.input.value)); };
+    const apply = () => { count.textContent = plural(filterMatrix(table, f.input.value), N_('%s request'), N_('%s requests')); };
     f.input.addEventListener('input', apply);
     apply();
   }
@@ -163,10 +169,10 @@ function groupLabel(name: string): Pick<MxRow, 'label' | 'sub'> {
 }
 
 /** On / off, what it collects, until when the database allows it. */
-function recorder(recording: string | null, until: string | null, redraw: () => void): HTMLElement {
-  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, note: HTMLDivElement, steps: HTMLOListElement, out: HTMLDivElement }).refs;
-  r.steps.hidden = !!recording; // off: how to find out why a screen is slow
-  r.pill.replaceWith(pill(recording ? _t('RECORDING') : _t('off'), recording ? 'ok' : ''));
+function recorder(recording: string | null, until: string | null, redraw: () => void) {
+  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, note: HTMLDivElement, howto: HTMLDivElement, last: HTMLLIElement, out: HTMLDivElement }).refs;
+  r.last.append(...marks(_t('Come back and refresh (⟳): slowest requests first; click one to see why.'))); // ⟳ drawn as the button is
+  r.pill.replaceWith(pill(recording ? _t('Recording') : _t('Off'), recording ? 'ok' : ''));
   r.since.textContent = recording ? _t('since %s', recording.slice(11, 19)) : '';
   const fail = (e: unknown) => r.out.replaceChildren(errBox(e));
   const start = async () => {
@@ -178,6 +184,7 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     toggle.disabled = true;
     (recording ? setProfiling(false).then(redraw) : start()).catch((e: unknown) => { toggle.disabled = false; fail(e); });
   });
+  toggle.classList.add('primary'); // the main action of the tab (docs/UI.md → Actions and safety)
   r.actions.append(toggle);
 
   // what it collects: SQL always; the rest saved, and applied at once while recording
@@ -199,11 +206,10 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     chip('traces_async', _t('Python stacks'), _t('Samples the Python stack every few ms, for the flame graph')),
     chip('qweb', 'QWeb', _t('The QWeb directives rendered and their time (reports, website pages)')));
   r.note.textContent = [
-    recording ? _t('Each request of this session writes an ir.profile; the panel\'s own are not listed.')
-      : _t('Odoo\'s built-in profiler: the SQL and Python of each request in this session (Settings rights).'),
+    recording && _t('Each request of this session writes an ir.profile; the panel\'s own are not listed.'),
     until ? _t('Allowed on this database until %s.', until) : _t('Not allowed on this database yet: Start Profiling asks for how long.'),
-  ].join(' ');
-  return r.root;
+  ].filter(Boolean).join(' ');
+  return r;
 }
 
 /** The collectors of the session recording, changed without stopping it. */
@@ -231,7 +237,7 @@ async function profileHanded(c: CallToProfile, s: PerfState, slot: HTMLElement, 
     s.session = r.session;
     s.selected = r.row.id;
     s.group = null;
-    s.profiled = { label: c.label, text: _t('HTTP %s · %s · %s queries · opened below', r.status, ms(r.row.duration), r.row.sql_count) };
+    s.profiled = { label: c.label, text: plural(r.row.sql_count, N_('HTTP %s · %s · %s query · opened below'), N_('HTTP %s · %s · %s queries · opened below'), r.status, ms(r.row.duration), r.row.sql_count) };
     slot.replaceChildren(profiledLine(s.profiled.label, s.profiled.text));
   };
   try {
@@ -251,17 +257,18 @@ function cleanup(chosen: string | null, userName: string, rows: readonly Profile
   const del = (label: string, domain: Json[]) => async () => {
     const ids = await profileIdsOf(domain);
     if (!ids.length) { out.replaceChildren(note(_t('Nothing to delete.'))); return; }
-    if (!confirm(_t('%s: delete %s profiles (ir.profile)? This includes the panel\'s own, which are not listed.', label, ids.length))) return;
+    if (!await confirmAction(_t('%s: delete %s profiles (ir.profile)? This includes the panel\'s own, which are not listed.', label, ids.length), _t('Delete'), { danger: true })) return;
     await deleteProfiles(ids);
     if (s.selected && ids.includes(s.selected)) s.selected = null;
     if (s.baseline && ids.includes(s.baseline)) s.baseline = null;
     redraw();
   };
   const wrap = (fn: () => Promise<void>) => () => { void fn().catch((e: unknown) => out.replaceChildren(errBox(e))); };
-  const r = row(text(_t('Clean up:'), 'muted'),
+  const r = row(text(_t('Delete profiles:'), 'muted'),
     chosen && chosen !== 'all' && rows.length > 0 && button(_t('This session (%s)', rows.length), wrap(del(_t('This session'), [['session', '=', chosen]])), 'chip'),
     button(_t('Mine'), wrap(del(_t('Your sessions'), [['session', '=like', `% ${userName}`]])), 'chip', _t('Every session of %s', userName)),
     button(_t('All'), wrap(del(_t('Every session'), [])), 'chip', _t('Every profile of the database (Odoo deletes them after 30 days anyway)')));
   r.classList.add('perf-cleanup');
+  for (const b of r.querySelectorAll('button')) b.classList.add('danger'); // each deletes (docs/UI.md → Actions and safety)
   return box(r, out);
 }

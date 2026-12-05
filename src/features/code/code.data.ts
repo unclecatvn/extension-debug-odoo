@@ -34,7 +34,7 @@ export async function runJs(code: string, mode: RunMode, a: OdooAdapter, screen:
   const r = await exec(pageRunCode, code, opts as never);
   if (!r) throw new Error(_t('No response — is this an Odoo page?'));
   if (isExecError(r)) throw new Error(_t(r.error));
-  return r as RunResult;
+  return JSON.parse(r as string) as RunResult;
 }
 
 /** The name of the temporary server actions: one left behind by a run that couldn't delete it is deleted by the next. */

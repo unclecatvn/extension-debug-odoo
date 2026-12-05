@@ -127,6 +127,12 @@ function clock() {
 }
 
 const isAccessDenied = (e: RpcEntry) => !!e.errorType?.endsWith('AccessError');
+/** A failed call's error type; a refused access shows the lock. */
+function errorPill(e: RpcEntry): HTMLSpanElement {
+  const p = pill(e.errorType?.split('.').pop() || _t('error'), 'err');
+  if (isAccessDenied(e)) p.dataset.icon = 'lock';
+  return p;
+}
 
 function row(e: RpcEntry) {
   const { row: li, method, model, ms, meta, state } = tpl('call', {
@@ -144,7 +150,7 @@ function row(e: RpcEntry) {
       lastPhase = e.phase;
       li.classList.toggle('is-err', e.error !== undefined);
       state.replaceChildren(...(e.phase !== 'complete' ? [pill(e.phase === 'pending' ? _t('Pending') : _t('Response unavailable'), 'med')] : e.error !== undefined
-        ? [pill(isAccessDenied(e) ? '🔒 AccessError' : e.errorType?.split('.').pop() || _t('error'), 'err')] : []));
+        ? [errorPill(e)] : []));
     }
     opened?.update(now);
     applyFilter(e, li, now);
@@ -220,7 +226,7 @@ function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
     slot.replaceChildren(root);
     slot.querySelector('textarea')?.focus();
   } else slot.replaceChildren();
-  button.setAttribute('aria-pressed', String(on));
+  button.setAttribute('aria-expanded', String(on)); // it opens the card under the bar: a button, not a filter
 }
 
 /** A request as sent, editable (route, JSON body): Send (or Ctrl/⌘ + Enter) posts it with the page's session, the answer

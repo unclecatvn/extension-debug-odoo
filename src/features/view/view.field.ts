@@ -3,18 +3,18 @@
 // views, in the order Odoo applies them (each step links to its line in part ②); the groups it is limited to. Below,
 // the fields of the view, to pick one (or type it, or pick it on the page).
 import { exec } from '../../extension/run-in-tab.ts';
-import { _t, N_ } from '../../i18n/i18n.ts';
+import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
-import { countText, fill, filterBox } from '../../ui/cards.ts';
+import { countText, fill, filterBox, part } from '../../ui/cards.ts';
 import { xmlInline } from '../../ui/code.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { archFields, fieldSteps, moduleOf, type Step } from './arch.logic.ts';
 import type { Composition } from './view.data.ts';
 import { pagePick, type FormField, type FormFields, type Modifier } from './view.injected.ts';
 import { inspect, inspectedField, onInspect, revealLine } from './view.state.ts';
-import { frag, note, part } from '../../ui/parts.ts';
+import { frag, note, text } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 const MODIFIERS = ['invisible', 'readonly', 'required'] as const;
@@ -63,7 +63,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
       return option;
     }));
     return fieldList(nodes, names, fields);
-  });
+  }, 'rows');
   p.lazy(() => { show(inspectedField()); fieldsList(); }); // last: show and fieldsList are defined by now
 }
 
@@ -72,8 +72,8 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
   const r = tpl('inspection', { id: HTMLDivElement, nowTitle: HTMLElement, now: HTMLDivElement, story: HTMLOListElement, groupsTitle: HTMLElement, groups: HTMLDivElement }).refs;
   const def = fields[field];
   const node = nodes?.find((n) => n.name === field) ?? null;
-  r.id.append(copyable(field), ...(def ? [pill(def.type), def.string] : [pill(_t('not a field of this model'), 'med')]),
-    ...(def?.relation ? [`→ ${def.relation}`] : []), ...(node?.widget ? [pill(node.widget)] : []));
+  r.id.append(copyable(field), ...(def ? [pill(def.type), text(def.string)] : [pill(_t('not a field of this model'), 'med')]),
+    ...(def?.relation ? [text(`→ ${def.relation}`)] : []), ...(node?.widget ? [pill(node.widget)] : []));
 
   // now: the modifiers as the webclient evaluates them, on this record
   if (node) {
@@ -199,7 +199,7 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
   });
   const head = tpl('field-list-head', { bar: HTMLDivElement, chips: HTMLSpanElement, count: HTMLSpanElement }).refs;
   const on = new Set<FieldFilter>();
-  const setCount = (v: number) => { head.count.textContent = countText(v, items.length, N_('%s fields'), N_('%s/%s fields')); };
+  const setCount = (v: number) => { head.count.textContent = countText(v, items.length); };
   const search = filterBox(items, _t('Filter name / label / widget'), setCount, (li) => {
     const n = byName.get(li.dataset.name!);
     return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));

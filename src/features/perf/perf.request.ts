@@ -16,11 +16,12 @@ import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { deleteProfiles, speedscopeUrl } from './perf.data.ts';
 import {
-  appFrame, callerOf, compare, delta, describeQuery, diagnose, FRAMEWORK_CALLER, frameText, hotspots, ms, normalizeQuery, requestName, shortFile, sqlSummary,
+  appFrame, callerOf, compare, delta, describeQuery, diagnose, FRAMEWORK_CALLER, frameText, hotspots, ms, normalizeQuery, requestMeta, requestName, shortFile, sqlSummary,
   type Frame, type Hotspot, type ProfileRow, type SqlEntry, type SqlSummary,
 } from './perf.logic.ts';
 import { samplesOf, sqlOf, type PerfState } from './perf.state.ts';
 import { box, button, fold, link, queryDetail, text, total, tpl } from './perf.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 /** Over this many queries a request is worth a look (the RPC tab and the list mark it). */
 export const MANY_SQL = 50;
@@ -46,21 +47,23 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
   const sum = sqlSummary(entries);
   const h = tpl('req-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, actions: HTMLDivElement, totals: HTMLDivElement }).refs;
   h.name.append(...nameNodes(r.name));
-  h.meta.textContent = [`#${r.id}`, r.create_date ? r.create_date.slice(11, 19) : '', r.session, r.name].filter(Boolean).join(' · ');
+  h.meta.textContent = requestMeta(r);
 
   const isBase = e.s.baseline === r.id;
-  const flame = link(_t('Flame Graph ↗'), speedscopeUrl(e.origin, [r.id]),
+  const flame = link(_t('Flame Graph'), speedscopeUrl(e.origin, [r.id]),
     e.a.profiler.speedscopeNeedsEnabled && !e.allowed ? _t('Odoo 18 shows it only while profiling is allowed on the database') : _t('Odoo\'s speedscope view of this request'));
   h.actions.append(flame,
     button(isBase ? _t('Baseline ✓') : _t('Set as Baseline'), () => { e.s.baseline = isBase ? null : r.id; e.rerender(); }, 'chip',
       isBase ? _t('Stop comparing with this request') : _t('Compare the other requests with this one (before a fix)')));
   if (e.s.baseline != null && !isBase && e.a.profiler.speedscopeMany) {
-    h.actions.append(link(_t('Side by Side ↗'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
+    h.actions.append(link(_t('Side by Side'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
   }
-  h.actions.append(button(_t('Delete'), () => {
-    if (!confirm(_t('Delete this profile (#%s)?', r.id))) return;
+  const del = button(_t('Delete'), async () => {
+    if (!await confirmAction(_t('Delete this profile (#%s)?', r.id), _t('Delete'), { danger: true })) return;
     void deleteProfiles([r.id]).then(() => { if (e.s.selected === r.id) e.s.selected = null; if (isBase) e.s.baseline = null; e.rerender(); });
-  }, 'chip', _t('Delete this ir.profile record')));
+  }, 'chip', _t('Delete this ir.profile record'));
+  del.classList.add('danger'); // apart from the safe actions beside it, and red (docs/UI.md → Actions and safety)
+  h.actions.append(del);
 
   const python = Math.max(0, r.duration - sum.time);
   h.totals.append(
@@ -80,12 +83,12 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
       ? frag(matrix(_t('Statement'), [_t('Runs'), _t('Time')], [{ rows: sum.repeated.map((g): MxRow => ({
         label: [querySays(g.query)], sub: g.callers.map((x) => (x === FRAMEWORK_CALLER ? _t('Odoo itself') : x)).join(' · '), q: g.query,
         cells: [pill(`${g.count}×`, g.count >= 5 ? 'err' : 'med'), ms(g.time)], detail: () => queryDetail(g.first),
-      })) }], -1), note(_t('The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.')))
+      })) }], -1, false, undefined, [0, 1]), note(_t('The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.')))
       : note(_t('✓ No statement runs twice.'))), true));
     const slowest = sum.slowest[0]?.time ?? 0;
     parts.push(fold('slowest', _t('Slowest queries'), String(sum.slowest.length), () => frag(matrix(_t('Statement'), [_t('Time')], [{
       rows: sum.slowest.map((x): MxRow => ({ label: [querySays(x.query)], sub: frameText(appFrame(x.stack)), q: normalizeQuery(x.query), cells: [ms(x.time)], detail: () => queryDetail(x) })),
-    }], -1), note(slowest < 0.01
+    }], -1, false, undefined, [0]), note(slowest < 0.01
       ? _t('✓ No slow query (the slowest took %s): the database is not the problem here.', ms(slowest))
       : _t('The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed.', ms(slowest))))));
   }
@@ -138,7 +141,7 @@ function diagnosis(r: ProfileRow, sum: SqlSummary): HTMLElement {
       [_t('See the slowest queries below: a missing index, a large join, a search on a non-stored field…')]],
     python: ['info', _t('Most of the time is in Python (≈ %s of %s)', ms(python), ms(r.duration)),
       [_t('Not the SQL: see which code takes the time below, or the Flame Graph.')]],
-    fast: ['ok', _t('✓ Fast request (%s)', ms(r.duration)), [_t('Nothing to optimise here.')]],
+    fast: ['ok', _t('Fast request (%s)', ms(r.duration)), [_t('Nothing to optimise here.')]],
   }[kind] as [string, string, (Node | string | null)[]];
   const d = tpl('diag', { box: HTMLDivElement, title: HTMLElement, advice: HTMLDivElement }).refs;
   d.box.classList.add(tone);
@@ -175,7 +178,7 @@ async function byCode(r: ProfileRow, entries: readonly SqlEntry[], e: RequestEnv
     q: frameText(h.frame),
     cells: [ms(h.time), h.count ? `${h.count}×` : '—'],
     detail: () => hotDetail(h),
-  })) }], -1), intro);
+  })) }], -1, false, undefined, [0, 1]), intro);
 }
 
 /** A function opened: its line of code, the module functions that called it (innermost first). */
@@ -201,9 +204,9 @@ function callersTable(entries: readonly SqlEntry[], sum: SqlSummary): Node {
         for (const x of mine) { const k = normalizeQuery(x.query); const g = groups.get(k); if (g) g.n++; else groups.set(k, { n: 1, first: x }); }
         return matrix(_t('Statement'), [_t('Runs')], [{ rows: [...groups].sort((a, b) => b[1].n - a[1].n).map(([q, g]): MxRow => ({
           label: [querySays(q)], q, cells: [`${g.n}×`], detail: () => queryDetail(g.first),
-        })) }], -1);
+        })) }], -1, false, undefined, [0]);
       },
-    })) }], -1),
+    })) }], -1, false, undefined, [0, 1, 2]),
     note(_t('The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1).')));
 }
 
@@ -226,6 +229,6 @@ async function comparison(r: ProfileRow, sum: SqlSummary, e: RequestEnv): Promis
   return box(head,
     matrix('', [_t('Baseline'), _t('This one'), _t('Change')], [{ rows: [
       line(_t('Queries'), c.sql, String), line(_t('Total'), c.duration, ms), line(_t('In SQL'), c.sqlTime, ms),
-    ] }], -1),
+    ] }], -1, false, undefined, [0, 1, 2]),
     ...(groups.length ? groups : [note(_t('Same repeated statements as the baseline.'))]));
 }

@@ -9,7 +9,7 @@ import { isExtMessage, type ExtMessage } from '../../contracts/messages.ts';
 import { templates } from '../../ui/template.ts';
 import html from './launcher.tpl.html';
 import css from './launcher.css';
-import { DEFAULT_SIZE, maxSize, placeFrame, readSize, resized, type Anchor, type Grip, type Side, type Size } from './geometry.ts';
+import { DEFAULT_SIZE, MIN_SIZE, maxSize, placeFrame, readSize, resized, type Anchor, type Grip, type Side, type Size } from './geometry.ts';
 
 const tpl = templates(html); // no translation: the page is not in the panel's language
 
@@ -24,12 +24,15 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
   const OPEN_KEY = 'odoo-debug-open'; // sessionStorage: the panel reopens after a reload (debug switch, /web/become)
   const FULL_KEY = 'odoo-debug-full'; // sessionStorage too: full screen survives a reload
   const SIZE_KEY = 'odoo-debug-size'; // localStorage of the site, like the position: { w, h } of the frame
+  const DOCK_KEY = 'odoo-debug-dock'; // localStorage of the site too: docked to the side is how this Odoo is worked on
+  const PAGE_MIN = 768; // docked: what is left to the page, at least (Odoo lays itself out for the window's width, not the page's: narrower, its navbar overlaps)
   const store = (s: Storage, k: string, v: string | null) => { try { if (v == null) s.removeItem(k); else s.setItem(k, v); } catch { /* storage blocked */ } };
   const load = (s: Storage, k: string) => { try { return s.getItem(k); } catch { return null; } };
 
   let mounted: { root: ShadowRoot; btn: HTMLButtonElement; frame: HTMLDivElement; title: string } | null = null;
   let pos: Pos | null = null;
   let full = false;
+  let docked = load(localStorage, DOCK_KEY) === '1';
   let size: Size = readSize(load(localStorage, SIZE_KEY));
   let detached = false; // the panel is in its own window
   const ask = <R>(msg: ExtMessage) => chrome.runtime.sendMessage<ExtMessage, R>(msg);
@@ -115,7 +118,8 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
       el.setPointerCapture(e.pointerId);
       frame.classList.add('resizing'); // the iframe would swallow the pointer otherwise
       const move = (ev: PointerEvent) => {
-        size = resized(start.size, ev.clientX - start.x, ev.clientY - start.y, grip, side, anchor, maxSize({ w: innerWidth, h: innerHeight }, GAP));
+        const max = maxSize({ w: innerWidth, h: innerHeight }, GAP);
+        size = resized(start.size, ev.clientX - start.x, ev.clientY - start.y, grip, side, anchor, docked ? { ...max, w: Math.max(MIN_SIZE.w, innerWidth - PAGE_MIN) } : max);
         applySize();
         place();
       };
@@ -152,10 +156,19 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
     if (p.bottom) Object.assign(btn.style, { left: `${p.x}px`, top: '', bottom: `${GAP}px` }); // follows the edge on resize
     else Object.assign(btn.style, { left: `${p.x}px`, top: `${clamp(p.y, GAP, innerHeight - SIZE - GAP)}px`, bottom: '' });
     btn.hidden = false;
+    const beside = docked && !full && !frame.hidden;
+    frame.classList.toggle('docked', beside);
+    makeRoom(beside ? frame.offsetWidth : null);
     if (frame.hidden) return;
-    btn.hidden = full; // full screen: the button would cover the panel's corner (its − and Esc bring the button back)
+    btn.hidden = full || docked; // the button would cover the panel's corner (its − brings the button back)
+    if (beside) { // launcher.css puts it on the window's right edge; its one free edge is its left
+      Object.assign(frame.style, { left: '', top: '', bottom: '' });
+      frame.dataset.side = 'left';
+      frame.dataset.anchor = 'top';
+      return;
+    }
     if (full) {
-      Object.assign(frame.style, { left: `${GAP}px`, top: `${GAP}px`, bottom: '' });
+      Object.assign(frame.style, { left: '0', top: '0', bottom: '' }); // the whole window (launcher.css)
       return;
     }
     // follows the button (also while dragging it): beside it, its top edge on the button's top in the upper half of the
@@ -271,6 +284,31 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
     place();
   }
 
+  /**
+   * Docked: the page makes room for the panel instead of lying under it. The root gives up the panel's width on its
+   * right (the right in every language: the body keeps the window's origin, where Odoo's popovers measure from), and
+   * the body becomes the box its fixed children are placed in, so a dialog or a notification stays beside the panel
+   * too. `width` null: the page gets its room back.
+   */
+  function makeRoom(width: number | null) {
+    document.documentElement.style.marginRight = width == null ? '' : `${width}px`;
+    document.documentElement.style.width = width == null ? '' : 'auto'; // Odoo's html { width: 100% } would ignore the margin
+    if (!document.body) return;
+    document.body.style.contain = width == null ? '' : 'layout';
+    document.body.style.maxWidth = width == null ? '' : `calc(100vw - ${width}px)`; // a modal's body is position: fixed, as wide as the window
+    // A website page scrolls its window: the body's layout containment cuts that overflow off (the page would not scroll
+    // at all), so the body, as tall as the window, scrolls it instead. The backend scrolls inside its own boxes.
+    document.body.style.overflowY = width == null || !document.getElementById('wrapwrap') ? '' : 'auto';
+  }
+
+  /** Docked to the side: the panel takes the window's right edge, top to bottom, and the page the rest. Kept per Odoo. */
+  function setDocked(on: boolean) {
+    docked = on;
+    if (on && full) setFull(false);
+    store(localStorage, DOCK_KEY, on ? '1' : null);
+    place();
+  }
+
   /** Full screen: the panel covers the page, the button hides until it is minimized. */
   function setFull(on: boolean) {
     full = on;
@@ -302,6 +340,9 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
     if (msg.type === 'odoo-full') { // from the panel: { on } sets it, no `on` just asks; the answer is the current state
       if (mounted && typeof msg.on === 'boolean') setFull(msg.on);
       reply(full);
+    } else if (msg.type === 'odoo-dock') { // from the panel, as full screen: { on } sets it, none asks
+      if (mounted && typeof msg.on === 'boolean') setDocked(msg.on);
+      reply(docked);
     } else if (msg.type === 'odoo-toggle') { // { open }: from the panel's minimize button; none: the toolbar popup / shortcut
       toggle(msg.open);
       if (msg.open === false) mounted?.btn.focus(); // keyboard users land on the button that reopens it

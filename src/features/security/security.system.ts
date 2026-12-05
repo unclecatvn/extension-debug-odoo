@@ -12,12 +12,13 @@ import { call } from '../../odoo/rpc.ts';
 import { fill, filterBox } from '../../ui/cards.ts';
 import { copyable, details, empty, odooLink, pre } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, note, toolbar } from '../../ui/parts.ts';
 import { pageCompanies, pageProbe } from './security.injected.ts';
 import { checkInstance, companyTree, managerState, type UserCompanies } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, facts, findings, title, tpl } from './security.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuristic: the value still shows when the row opens
 
@@ -48,8 +49,8 @@ async function session(): Promise<Node> {
     ]),
     title('user_context'), jsonView(i.user_context, 1),
     await companies(i.user_companies),
-    i.is_system && button(_t('Become Superuser'), () => {
-      if (confirm(_t('Switch the current session to superuser (bypasses every rule)?'))) void exec(pageGo, '/web/become');
+    i.is_system && button(_t('Become Superuser'), async () => {
+      if (await confirmAction(_t('Switch the current session to superuser (bypasses every rule)?'), _t('Become Superuser'))) void exec(pageGo, '/web/become');
     }, 'btn', _t('Odoo\'s built-in /web/become route, base.group_system only')),
   );
 }
@@ -69,7 +70,7 @@ async function companies(uc: unknown): Promise<Node> {
   }));
   const legend = note(_t('Default: the company the user starts in. On: enabled in the page\'s switcher, read by record rules.'));
   legend.classList.add('legend');
-  return frag(title(_t('Companies')), matrix(_t('Company'), ['ID', _t('Default'), _t('On')], [{ rows }]), legend);
+  return frag(title(_t('Companies')), matrix(_t('Company'), ['ID', _t('Default'), _t('On')], [{ rows }], -1, false, undefined, [0]), legend);
 }
 
 /** base.group_system only: said instead of an AccessError. Not cached: edited while debugging. */
@@ -89,7 +90,7 @@ async function params(origin: string): Promise<Node> {
       };
     }),
   }]);
-  const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
+  const bar = toolbar();
   const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
   const f = filterBox([], _t('Filter key / value'));
   const apply = () => { count.textContent = _t('%s of %s parameters', filterMatrix(table, f.input.value), rows.length); };

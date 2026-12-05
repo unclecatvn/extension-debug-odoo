@@ -32,7 +32,7 @@ export async function rpc<T = unknown>(route: string, params: { [key: string]: J
     const { traceback, errorType } = r as { traceback?: string; errorType?: string }; // absent when exec() itself failed
     throw new RpcError(r.error, traceback, errorType);
   }
-  return r.result as T;
+  return JSON.parse(r.json) as T;
 }
 
 export const call = <T = unknown>(model: string, method: string, args: Json[] = [], kwargs: { [key: string]: Json | undefined } = {}) =>

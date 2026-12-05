@@ -1,6 +1,6 @@
 // Saved-record comparison UI. Pinning keeps an ID (not stale values) for this panel's session; comparison rereads it.
 import { exec, isExecError } from '../../extension/run-in-tab.ts';
-import { _t, N_, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageRecordSelection } from '../../injected/record-selection.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
@@ -97,7 +97,7 @@ export function comparisonPanel(state: PageState, context: OdooContext, current:
     busy = true;
     sync();
     refs.status.replaceChildren();
-    refs.output.replaceChildren(loading());
+    refs.output.replaceChildren(loading('rows')); // a table of the records' fields
     try {
       const snapshot = await screen();
       if (!fresh()) return;
@@ -173,7 +173,7 @@ function comparisonMatrix(fields: FieldsGet, records: ComparedRecord[], origin: 
       }
       return row;
     }));
-    refs.count.textContent = countText(rows.length, Object.keys(fields).length, N_('%s fields'), N_('%s/%s fields'));
+    refs.count.textContent = countText(rows.length, Object.keys(fields).length);
     refs.empty.hidden = rows.length > 0;
   };
   refs.search.addEventListener('input', render);

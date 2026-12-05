@@ -3,7 +3,7 @@
 // terms, how many are translated, missing, fuzzy; a module opens the missing ones per language. "Download" saves every
 // file to Downloads/<module>/i18n/ (<module>.pot, <lang>.po). Below, a .po imported into the database
 // (base.language.import), to try it without upgrading the module. Settings rights (base.group_system).
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { IrModule } from '../../odoo/models.ts';
 import { installedModules } from '../../odoo/reads.ts';
 import { fill } from '../../ui/cards.ts';
@@ -15,7 +15,8 @@ import { tip } from '../../ui/tooltip.ts';
 import { download, exportPo, importPo, type Lang } from './translations.data.ts';
 import { bytesToB64, NEW_LANG, parsePo, poPath, poStats, type PoEntry, type PoStats } from './translations.logic.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
+import { block, box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const FORM = 'translations';
 const SHOWN_MISSING = 40;
@@ -35,7 +36,7 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
 
     const results = box();
     const picker = modulePicker(mods, chosen, () => { save(); results.replaceChildren(); });
-    const langChips = row(tip(pill(_t('Template (.pot)'), 'accent'), _t('Always exported: the empty template, <module>.pot')),
+    const langChips = row(tip(pill(_t('Template (.pot)')), _t('Always exported: the empty template, <module>.pot')),
       ...active.map((l) => {
         const b = button(l.code, () => {
           if (picked.has(l.code)) picked.delete(l.code); else picked.add(l.code);
@@ -63,8 +64,10 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
     });
     const actions = row(button(_t('Check Coverage'), () => run('check')), button(_t('Download .pot / .po'), () => run('download')),
       tip(pill(_t('Odoo\'s export wizard: one run per language'), ''), _t('base.language.export, tgz')));
-    return frag(title(_t('Modules')), picker, title(_t('Languages')), langChips, actions, results,
-      title(_t('Import a .po into the database')), importForm(active));
+    // the results under the actions that made them, in the same block: what was checked or saved, for these languages
+    return frag(block(_t('Modules'), [picker]), block(_t('Languages'), [langChips, actions, results]),
+      // English alone: no language to import into, a dropdown with nothing to choose, so no form
+      active.length ? block(_t('Import a .po into the database'), [importForm(active)]) : null);
   });
 }
 
@@ -114,7 +117,7 @@ function coverage(files: { name: string; data: Uint8Array }[], modules: string[]
     const total = m?.get(NEW_LANG)?.stats.total ?? 0;
     return {
       label: [name],
-      cells: [total ? _t('%s terms', total) : '—', ...langs.map((l) => cell(m?.get(l)?.stats, total))],
+      cells: [total ? plural(total, N_('%s term'), N_('%s terms')) : '—', ...langs.map((l) => cell(m?.get(l)?.stats, total))],
       detail: () => missing(m, langs),
     };
   });
@@ -160,7 +163,7 @@ function importForm(active: Lang[]): HTMLElement {
     const file = r.file.files?.[0];
     const lang = active.find((l) => l.code === r.lang.value);
     if (!file || !lang) { r.out.replaceChildren(note(_t('Choose a .po file and its language.'))); return; }
-    if (!confirm(_t('Import %s into %s%s?', file.name, lang.name, r.overwrite.checked ? _t(', replacing the existing translations') : ''))) return;
+    if (!await confirmAction(_t('Import %s into %s%s?', file.name, lang.name, r.overwrite.checked ? _t(', replacing the existing translations') : ''), _t('Import'))) return;
     r.go.disabled = true;
     try {
       const terms = parsePo(await file.text()).length;

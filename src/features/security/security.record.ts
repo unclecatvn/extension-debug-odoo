@@ -24,7 +24,7 @@ const SHOWN_MODELS = 40;
 
 export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
-  body.append(subjectLine(c, subject));
+  if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
   const tables = box();
   body.append(tables, paste(c));
   fill(tables, async () => {
@@ -36,9 +36,11 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
         note(x.server ? _t('Only the server\'s answer for you: the reasons need Access Rights (base.group_erp_manager).')
           : _t('Simulating another user or tried groups needs Access Rights (base.group_erp_manager).')));
     }
-    return frag(matrix(subject.resId ? `${subject.model} #${subject.resId}` : subject.model, modeHeads(), sections(sim, x, graph, other, ox), focus),
+    // this page's record: the header names it; another one (from an error) is named here
+    const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
+    return frag(matrix(what, modeHeads(), sections(sim, x, graph, other, ox), focus),
       legend(sim, other), fixList(sim, x, graph, c));
-  });
+  }, 'rows');
 }
 
 function subjectLine(c: SecurityCtx, subject: Subject) {
@@ -90,10 +92,10 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
       kind: !a.group_id || sim.groupIds.has(a.group_id[0]) ? undefined : 'off',
     })),
     ...(acls.length ? [] : [{ label: [_t('No ACL: only the superuser')], cells: MODES.map(() => ({ v: 'na' as const })), kind: 'off' as const }]),
-    { label: [_t('→ for the user')], cells: aclSum, kind: 'sum' },
+    { label: [_t('Result for the user')], cells: aclSum, kind: 'sum' },
   ] });
 
-  if (resId == null) return [...out, result(sim, x, other, ox)];
+  if (resId == null) return [result(sim, x, other, ox), ...out]; // the answer first, its reasons under it (docs/UI.md → Principles)
 
   const own = input.rules.filter((r) => !r.via);
   const cellsOf = (r: Rule): Cell[] => MODES.map((m) => {
@@ -116,7 +118,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
   if (groupRules.length) {
     out.push({ title: _t('Group rules'), note: _t('the record must match one of the user\'s'), rows: [
       ...groupRules.map((r) => ruleRow(r, has(sim, r.groups))),
-      { label: [_t('→ for the user')], kind: 'sum', cells: MODES.map((m) => {
+      { label: [_t('Result for the user')], kind: 'sum', cells: MODES.map((m) => {
         const mine = rulesFor(groupRules, input.groupIds, m);
         const v = mine.length ? groupRulesVerdict(mine, passed) : true;
         return { v, title: !mine.length ? _t('The user has no group rule for this operation: no restriction')
@@ -132,11 +134,11 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
     const link = rs[0]!.via!.link;
     out.push({ title: _t('Rules of %s, through %s', model, link), note: _t('counted as one global rule'), rows: [
       ...rs.map((r) => ruleRow(r, r.global || has(sim, r.groups))),
-      { label: [_t('→ for the user')], kind: 'sum', cells: MODES.map((m) => { const v = rulesVerdict(rulesFor(rs.map(({ via: _, ...r }) => r), input.groupIds, m), passed, input.groupRulesRequired);
+      { label: [_t('Result for the user')], kind: 'sum', cells: MODES.map((m) => { const v = rulesVerdict(rulesFor(rs.map(({ via: _, ...r }) => r), input.groupIds, m), passed, input.groupRulesRequired);
         return { v, title: v === true ? _t('The parent record passes its rules') : v === false ? _t('The parent record doesn\'t pass its rules: refused') : _t('Could not be checked') }; }) },
     ] });
   }
-  return [...out, result(sim, x, other, ox)];
+  return [result(sim, x, other, ox), ...out];
 }
 
 function result(sim: Simulated, x: Assessment, other: Simulated | null, ox: Assessment | null): MxSection {
@@ -145,7 +147,7 @@ function result(sim: Simulated, x: Assessment, other: Simulated | null, ox: Asse
   if (other && ox?.verdicts.length) rows.push({ label: [_t('Result'), `(${other.user.name})`], cells: ox.verdicts.map((v) => res(v.ok, other.user.name)), kind: 'result' });
   if (x.server) rows.push({ label: [_t('Server (has_access)')], sub: _t('Odoo\'s own answer for you, same companies'), kind: 'sum',
     cells: x.server.map((v, i) => ({ v, title: v !== x.verdicts[i]?.ok ? _t('The server disagrees with the simulation') : v ? _t('Odoo says: allowed') : _t('Odoo says: refused') })) });
-  return { title: _t('Result'), rows };
+  return { rows }; // no section title: its rows are named Result
 }
 
 function legend(sim: Simulated, other: Simulated | null) {

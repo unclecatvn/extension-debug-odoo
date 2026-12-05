@@ -4,7 +4,7 @@
 // ir.access is read as ACLs and rules: odoo/access.ts); what differs comes from the adapter (implied groups, `time`,
 // parents through a non-stored link, no group rule refusing in 20). Tested by
 // tests/unit/features/security/security.logic.test.ts.
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { parseGroups } from '../../odoo/groups.ts';
 import { MODES, type FieldsGet, type IrModelAccess, type IrRule, type Many2one, type Mode } from '../../odoo/models.ts';
 
@@ -414,7 +414,7 @@ export function userRisks(u: RiskUser, has: (xmlid: string) => boolean): Finding
   if (u.login === 'admin') add('med', _t('Login "admin" is the default, easy to guess.'));
   if (u.totp_enabled === undefined) add('info', _t('auth_totp is not installed → no 2FA.'));
   else if (!u.totp_enabled && !u.share) add(has('base.group_system') ? 'high' : 'med', _t('2FA (TOTP) is not enabled.'));
-  if (u.api_key_ids?.length) add('med', _t('%s API key(s): direct RPC calls with this user\'s rights.', u.api_key_ids.length));
+  if (u.api_key_ids?.length) add('med', plural(u.api_key_ids.length, N_('%s API key: direct RPC calls with this user\'s rights.'), N_('%s API keys: direct RPC calls with this user\'s rights.')));
   if (!u.active) add('info', _t('User is archived.'));
   return out;
 }

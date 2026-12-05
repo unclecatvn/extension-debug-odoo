@@ -3,7 +3,7 @@
 // the whole record as JSON. Same on 18.0, 19.0 and 20.0 (get_metadata, fields_get, ir.model.fields: checked in the
 // sources) but how a binary is read without its content (adapter: orm.binaryRead). Markup: record.tpl.html; pure part:
 // record.logic.ts.
-import { _t, N_, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { cached } from '../../extension/page-cache.ts';
 import type { IrModelField } from '../../odoo/models.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
@@ -11,7 +11,7 @@ import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
 import { block, countText, filterBox } from '../../ui/cards.ts';
-import { copyable, copyText, empty, errBox, kv, listHead, odooLink, pill, pre } from '../../ui/components.ts';
+import { breakable, copyable, copyText, empty, errBox, listHead, odooLink, pill, pre } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { expandable } from '../../ui/lists.ts';
@@ -21,6 +21,7 @@ import { copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJso
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
 import { readValues } from './record.data.ts';
+import { kv } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
 let panel: PanelContext | null = null;
@@ -34,8 +35,8 @@ export const recordTab: TabModule = {
     const current = () => view === generation && (!panel || panel.state() === state);
     const { model, resId, origin } = state;
     if (!model) { section.append(empty(_t('No model on this screen.'))); return; }
-    block(section, 'identity', _t('Identity & metadata'), () => identity(model, resId ?? null));
-    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin));
+    block(section, 'identity', _t('Identity & metadata'), () => identity(model, resId ?? null), undefined, true);
+    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin), undefined, true, 'rows');
     block(section, 'compare', _t('Compare saved records'), () => comparisonPanel(state, context, current)); // an occasional task: last
   },
 };
@@ -98,7 +99,11 @@ async function fieldList(model: string, resId: number | null, origin: string) {
     // groups=: on the main line (the description only shows once the row is open), by group name; the spec as written on hover
     const lock = f.groups ? pill(groupsLabel(f.groups, names), 'info') : null;
     if (lock && f.groups) { lock.classList.add('lock'); lock.title = `groups ${f.groups}`; }
-    line.append(copyable(name), pill(f.type), ...(lock ? [lock] : []), value, ...(target ? [odooLink(origin, target)] : []));
+    const type = pill('');
+    type.replaceChildren(...breakable(f.type)); // many2one_reference: two lines in the wide panel's type column, not over the value
+    const { cell } = tpl('value', { cell: HTMLSpanElement }).refs;
+    cell.append(value, ...(target ? [odooLink(origin, target)] : []));
+    line.append(copyable(name), type, ...(lock ? [lock] : []), cell);
     meta.textContent = describeField(f, irByName.get(name), recompute.get(name));
     li.dataset.q = [name, f.string, f.type, irByName.get(name)?.modules || '', shown].join(' ').toLowerCase();
     li.dataset.name = name;
@@ -108,8 +113,8 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   // search box + quick filters (AND), one count
   const bar = tpl('fields-toolbar', { bar: HTMLDivElement, chips: HTMLSpanElement, copyJson: HTMLButtonElement, count: HTMLSpanElement }).refs;
   const on = new Set<QuickFilter>();
-  const setCount = (n: number) => { bar.count.textContent = countText(n, items.length, N_('%s fields'), N_('%s/%s fields')); };
-  const search = filterBox(items, _t('Filter name / label / value / type / module'), setCount, (li) => matchesAll(fields[li.dataset.name!]!, on));
+  const setCount = (n: number) => { bar.count.textContent = countText(n, items.length); };
+  const search = filterBox(items, _t('Filter fields'), setCount, (li) => matchesAll(fields[li.dataset.name!]!, on), _t('Filter name / label / value / type / module'));
   for (const chip of bar.chips.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
     const key = chip.dataset.filter as QuickFilter;
     if (!(key in QUICK_FILTERS)) continue;
@@ -120,7 +125,7 @@ async function fieldList(model: string, resId: number | null, origin: string) {
     });
   }
   bar.bar.prepend(search.input);
-  bar.bar.append(listHead(_t('Field · type · value'), _t('Label · storage · compute · module')));
+  bar.bar.append(resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')));
   setCount(items.length);
   if (resId) {
     bar.copyJson.addEventListener('click', async () => {
@@ -141,6 +146,7 @@ async function fieldList(model: string, resId: number | null, origin: string) {
       : _t('Modules and indexes unavailable: %s', (ir.error as Error)?.message ?? ir.error)));
   }
   const { list } = tpl('fields', { list: HTMLUListElement }).refs;
+  list.classList.toggle('no-values', !resId); // a list or kanban: no column of values
   list.append(...items);
   const out = document.createDocumentFragment();
   out.append(bar.bar, ...notes, list);

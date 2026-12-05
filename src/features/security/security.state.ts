@@ -38,6 +38,8 @@ export interface SecurityState {
   /** an error being diagnosed; null: the page's record */
   subject: Subject | null;
   archived: boolean;
+  /** the bar's settings unfolded (the user being changed) */
+  barOpen?: boolean;
   /** the verdicts with the real groups when trying started: what Apply is compared with */
   baseline: Tri[] | null;
   /** the verdicts before a write, to say what it changed after */

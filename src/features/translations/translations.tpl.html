@@ -1,18 +1,28 @@
 <!-- features/translations/translations.*.ts: the Translations tab (styles: ui/panel.css, "Translations tab").
-     Five views as tables: find a text's source · this record · this view · modules (.po) · languages.
-     data-ref: filled by the code, text only. -->
+     Five views, each in blocks as Menus' groups, tables in them: find a text's source · this record · this view ·
+     modules (.po) · languages. data-ref: filled by the code, text only. -->
 
 <!-- A view: the view switch, then its content. -->
 <template data-tpl="view">
   <div class="subview" data-ref="view"><div class="row subview-head" data-ref="head"></div><div class="subview-body" data-ref="body"></div></div>
 </template>
 
+<!-- A part of a view (a kind of source, a field, a view, the modules, the active languages…): a block as Menus' groups,
+     its title (a note beside it, muted) over what it holds. -->
+<template data-tpl="block">
+  <section class="tr-block" data-ref="block"><h3><span data-ref="title"></span><span class="tr-note" data-ref="note"></span></h3><div class="tr-block-body" data-ref="body"></div></section>
+</template>
+<!-- Blocks drawn again as a whole (Find's results): one under the other, as in a view. -->
+<template data-tpl="blocks">
+  <div class="tr-blocks" data-ref="box"></div>
+</template>
+
 <!-- ① A text to find: typed, or clicked on the page. -->
 <template data-tpl="find-bar">
   <form class="row find-bar" data-ref="form">
-    <input type="search" data-ref="input" placeholder="A text shown on the page, e.g. Confirm Order" aria-label="A text shown on the page, e.g. Confirm Order" data-i18n="placeholder,aria-label" spellcheck="false">
-    <button type="submit" class="btn" data-ref="go" data-i18n="text">Find</button>
-    <button type="button" class="chip" data-ref="pick" title="Click a text on the Odoo page (Esc to cancel)" data-i18n="text,title">⌖ Pick on Page</button>
+    <input type="search" data-ref="input" placeholder="Text on the page" title="A text shown on the page, e.g. Confirm Order" aria-label="A text shown on the page, e.g. Confirm Order" data-i18n="placeholder,title,aria-label" spellcheck="false">
+    <button type="submit" class="btn primary" data-ref="go" data-i18n="text">Find</button>
+    <button type="button" class="chip" data-ref="pick" title="Click a text on the Odoo page (Esc to cancel)" data-icon="pick" data-i18n="text,title">Pick on Page</button>
   </form>
 </template>
 
@@ -21,7 +31,7 @@
   <form class="editor-form" data-ref="form">
     <div class="editor-source" data-ref="source"></div>
     <div class="editor-fields" data-ref="fields"></div>
-    <div class="row"><button type="submit" class="btn" data-ref="save" data-i18n="text">Save Translations</button><span class="error" data-ref="error"></span></div>
+    <div class="row"><button type="submit" class="btn primary" data-ref="save" data-i18n="text">Save Translations</button><span class="error" data-ref="error"></span></div>
   </form>
 </template>
 <template data-tpl="editor-field">
@@ -46,7 +56,7 @@
       <input type="file" accept=".po,.pot" data-ref="file" aria-label=".po file" data-i18n="aria-label">
       <select data-ref="lang" aria-label="Language of the file" data-i18n="aria-label"></select>
       <label class="check"><input type="checkbox" data-ref="overwrite"> <span data-i18n="text">Replace the existing translations</span></label>
-      <button type="submit" class="btn" data-ref="go" data-i18n="text">Import</button>
+      <button type="submit" class="btn primary" data-ref="go" data-i18n="text">Import</button>
     </div>
     <div data-ref="out"></div>
   </form>
@@ -56,33 +66,6 @@
 </template>
 
 <!-- Small pieces. -->
-<template data-tpl="toolbar">
-  <div class="toolbar" data-ref="bar"></div>
-</template>
 <template data-tpl="count">
   <span class="muted" data-ref="text"></span>
-</template>
-<template data-tpl="box">
-  <div data-ref="box"></div>
-</template>
-<template data-tpl="row">
-  <div class="row" data-ref="row"></div>
-</template>
-<template data-tpl="button">
-  <button type="button" class="btn" data-ref="button"></button>
-</template>
-<template data-tpl="chip">
-  <button type="button" class="chip" data-ref="button"></button>
-</template>
-<template data-tpl="sub-title">
-  <h4 class="story-title" data-ref="title"></h4>
-</template>
-<template data-tpl="text">
-  <span data-ref="text"></span>
-</template>
-<template data-tpl="plain-list">
-  <ul class="plain" data-ref="list"></ul>
-</template>
-<template data-tpl="plain-item">
-  <li data-ref="item"></li>
 </template>

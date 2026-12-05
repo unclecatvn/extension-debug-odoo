@@ -3,9 +3,9 @@
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import { block } from '../../ui/cards.ts';
-import { details, kv, odooLink, pre } from '../../ui/components.ts';
+import { details, odooLink, pre } from '../../ui/components.ts';
 import { actionRef, actionXmlId, menusOf } from './view.data.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, kv, note } from '../../ui/parts.ts';
 
 export function actionPart(parent: HTMLElement, state: PageState) {
   block(parent, 'action', _t('Action & context'), async () => {
@@ -20,7 +20,7 @@ export function actionPart(parent: HTMLElement, state: PageState) {
         target: action.target ?? '—', ...(action.path ? { path: `/odoo/${String(action.path)}` } : {}), views: views || '—',
         ...(menus.length ? { [_t('menu')]: menus.map((m) => m.split('/').join(' › ')).join(' · ') } : {}),
       }),
-      ref && odooLink(state.origin, `${ref.type}/${ref.id}`, _t('Open Action Record ↗')),
+      ref && odooLink(state.origin, `${ref.type}/${ref.id}`, _t('Open Action Record')),
       details(_t('Context'), pre(state.context ?? {})),
       details(_t('Domain'), pre(state.domain ?? [])),
       action && details(_t('Full action (JSON)'), pre(action)),

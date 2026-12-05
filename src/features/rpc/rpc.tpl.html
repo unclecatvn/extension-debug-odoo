@@ -5,7 +5,7 @@
   <div class="toolbar" data-ref="bar">
     <input type="search" data-ref="filter" placeholder="Filter model / method" data-i18n="placeholder">
     <button type="button" class="chip" data-ref="clear" data-i18n="text">Clear</button>
-    <button type="button" class="chip" aria-pressed="false" data-ref="compose" data-i18n="text">New Request</button>
+    <button type="button" class="chip" aria-expanded="false" data-ref="compose" data-i18n="text">New Request</button>
   </div>
 </template>
 
@@ -32,7 +32,7 @@
   <div class="rpc-draft">
     <div class="row">
       <h3 class="grow" data-i18n="text">New Request</h3>
-      <button type="button" class="icon-btn close" data-ref="close" title="Close" aria-label="Close" data-i18n="title,aria-label"></button>
+      <button type="button" class="icon-btn close" data-icon="close" data-ref="close" title="Close" aria-label="Close" data-i18n="title,aria-label"></button>
     </div>
     <div data-ref="body"></div>
   </div>
@@ -57,7 +57,7 @@
   <button type="button" class="btn" data-ref="button" data-i18n="text">Why was it blocked? → Security</button>
 </template>
 <template data-tpl="profile">
-  <button type="button" class="btn" data-ref="button" title="Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects" data-i18n="text,title">⏱ Profile → Perf</button>
+  <button type="button" class="btn" data-ref="button" title="Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects" data-icon="timer" data-i18n="text,title">Profile → Perf</button>
 </template>
 
 <!-- A request as sent, editable: Send (or Ctrl/⌘ + Enter) posts it with the page's session; the answer shows below, in

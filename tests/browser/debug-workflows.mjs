@@ -79,7 +79,6 @@ try {
   const errors = [];
   const page = await browser.newPage();
   page.on('pageerror', (e) => { errors.push(String(e)); console.error('PAGE ERROR', String(e)); });
-  page.on('dialog', (d) => d.accept('Fixture snippet'));
   const settings = await settingsOf(browser);
   await settings({ lang: 'en', theme: 'light' });
   await page.goto(`http://127.0.0.1:${server.address().port}/odoo/fixture.record/1`);
@@ -93,7 +92,15 @@ try {
   };
   const includes = (selector, value) => panel.waitForFunction((selector, value) => document.querySelector(selector)?.textContent.includes(value), {}, selector, value);
   await includes('#status', 'fixture.record');
-  await click('#full');
+  // The window mode: one button, its menu picks floating, docked, full screen (or its own window); the button says the mode.
+  const pickMode = async (mode) => {
+    await panel.waitForFunction(() => !document.querySelector('#win-mode').disabled); // enabled once the panel knows its tab
+    await click('#win-mode');
+    await panel.waitForFunction(() => document.querySelector('#win-menu').matches(':popover-open') && document.activeElement?.closest('#win-menu'));
+    await click(`#win-menu [data-mode="${mode}"]`);
+    if (mode !== 'window') await panel.waitForFunction((mode) => document.querySelector('#win-mode').dataset.mode === mode, {}, mode);
+  };
+  await pickMode('full');
 
   // Aggregates and drilldown use the existing request details, including the baseline action.
   await click('[data-tab="perf"]');
@@ -171,31 +178,130 @@ try {
   await panel.waitForSelector('#code textarea.code');
   const setCode = (code) => panel.$eval('#code textarea.code', (n, code) => { n.value = code; n.dispatchEvent(new Event('input', {bubbles:true})); }, code);
   await setCode('return 11');
-  await clickText('#code button', '▶ Run');
-  await includes('#code .output', '11');
+  await click('#code .run-split > .btn.primary'); // Run: its label also says the mode it runs in
+  await includes('#code .ide-panel', '11');
   await setCode('return 22');
-  await clickText('#code button', '▶ Run');
-  await includes('#code .output', '22');
-  await clickText('#code button', 'History');
-  await panel.waitForSelector('#code [data-ref="pick"]');
-  const picks = await panel.$$('#code [data-ref="pick"]');
+  await click('#code .run-split > .btn.primary');
+  await includes('#code .ide-panel', '22');
+  await click('#code [data-aside="history"]');
+  await panel.waitForSelector('#code .history [data-ref="pick"]');
+  const picks = await panel.$$('#code .history [data-ref="pick"]');
   assert.equal(picks.length, 2);
   await picks[1].evaluate((n) => n.click());
   await includes('#code [data-ref="detail"]', '11');
+  // the run's code always in sight, painted as the editor paints it (numbered lines), no fold to open
+  assert.equal(await panel.$eval('#code .history .code-view pre.hl', (n) => [...n.children].map((l) => l.textContent).join('\n')), 'return 11');
+  assert.equal(await panel.$$eval('#code .history details', (ns) => ns.length), 0);
   await clickText('#code button', 'Restore code');
   assert.equal(await panel.$eval('#code textarea.code', (n) => n.value), 'return 11');
-  await includes('#code .output', '22');
-  assert.equal(await panel.$$eval('#code [data-ref="pick"]', (ns) => ns.length), 2, 'Restore does not run code');
+  await includes('#code .ide-panel', '22');
+  assert.equal(await panel.$$eval('#code .history [data-ref="pick"]', (ns) => ns.length), 2, 'Restore does not run code');
   await clickText('#code button', 'Save as snippet…');
-  await clickText('#code button', 'Snippets');
+  // the panel's own dialog (ui/dialog.ts), not the browser's prompt(): the button works once a name is typed
+  await panel.waitForSelector('dialog[open] input');
+  assert.equal(await panel.$eval('dialog[open] button[value=ok]', (n) => n.disabled), true, 'Save Snippet waits for a name');
+  await panel.$eval('dialog[open] input', (n) => { n.value = 'Fixture snippet'; n.dispatchEvent(new Event('input', { bubbles: true })); });
+  await panel.$eval('dialog[open] button[value=ok]', (n) => n.click());
+  await click('#code [data-aside="snippets"]');
   await includes('#code .snippets', 'Fixture snippet');
-  await clickText('#code button', 'History');
+  await click('#code [data-aside="history"]');
   await clickText('#code button', 'Clear history');
   await includes('#code', 'No completed runs yet.');
-  console.log('PASS Code: snapshots, inspect/restore without rerun, save snippet, clear');
+  // the guide: Try it first, its example painted as the editor paints it; Insert into editor replaces the code in one
+  // undo step
+  await click('#code [data-aside="guide"]');
+  await includes('#code .guide', 'Try it');
+  const example = await panel.$eval('#code .guide .code-view pre.hl', (n) => [...n.children].map((l) => l.textContent).join('\n'));
+  assert.match(example, /^return env\['res\.users'\]\.search_read\(/);
+  const before = await panel.$eval('#code textarea.code', (n) => n.value);
+  await clickText('#code .guide button', 'Insert into editor');
+  assert.equal(await panel.$eval('#code textarea.code', (n) => n.value), example);
+  assert.equal(await panel.$eval('#code textarea.code', (n) => { n.focus(); document.execCommand('undo'); return n.value; }), before, 'one undo step brings the code back');
+  // The mode is a menu under Run's ▾ (ui/menu.ts, as the window mode's): picking Allow writes turns Run red and the
+  // status bar says it; Esc closes the menu alone, its button focused again.
+  await click('#code .run-mode');
+  await panel.waitForFunction(() => document.activeElement?.closest('#code .menu') && document.activeElement.getAttribute('aria-checked') === 'true');
+  await clickText('#code .menu [role=menuitemradio]', 'Allow writes');
+  await panel.waitForFunction(() => document.querySelector('#code .run-split > .btn').textContent === 'Run · Allow writes'
+    && document.querySelector('#code .run-split > .btn').classList.contains('danger') && !document.querySelector('#code .ide-status > .writes').hidden);
+  await click('#code .run-mode');
+  await panel.waitForFunction(() => document.activeElement?.closest('#code .menu'));
+  assert.ok(await panel.$('#code .menu [role=menuitemcheckbox]'), 'Auto Refresh is offered in a writing mode');
+  await page.keyboard.press('Escape');
+  await panel.waitForFunction(() => !document.querySelector('#code .menu:popover-open') && document.activeElement?.classList.contains('run-mode'));
+  assert.equal(await panel.$eval('#win-mode', (n) => n.dataset.mode), 'full', 'Esc in the mode menu leaves full screen alone');
+  await click('#code .run-mode');
+  await clickText('#code .menu [role=menuitemradio]', 'Read-only');
+  // the file tabs: each language keeps its own code
+  await clickText('#code .ide-tabs button', 'console.py');
+  await panel.waitForFunction(() => document.querySelector('#code .ide-tabs [aria-selected=true]').textContent === 'console.py');
+  await clickText('#code .ide-tabs button', 'console.js');
+  assert.equal(await panel.$eval('#code textarea.code', (n) => n.value), 'return 11');
+  console.log('PASS Code: snapshots, inspect/restore without rerun, save snippet, clear, the guide example inserted');
 
-  // Narrow mode still drills into the same grouped request UI.
-  await click('#full');
+  // The editor's splitter (ui/splitter.ts): dragged, the editor is as much wider; ← moves it a step back; Enter resets it.
+  if (await panel.$eval('#code .ide-aside', (n) => !n.hidden)) await click('#code [data-aside][aria-pressed=true]');
+  const edWidth = () => panel.$eval('#code .ide-editor > .editor', (n) => Math.round(n.getBoundingClientRect().width));
+  assert.equal(await panel.$eval('#code .ide-sash-ed', (n) => `${n.getAttribute('role')} ${n.getAttribute('aria-orientation')} ${n.tabIndex}`), 'separator vertical 0');
+  const sash = await panel.$eval('#code .ide-sash-ed', (n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const frameBox = await (await panel.frameElement()).boundingBox();
+  const width0 = await edWidth();
+  await page.mouse.move(frameBox.x + sash.x, frameBox.y + sash.y);
+  await page.mouse.down();
+  await page.mouse.move(frameBox.x + sash.x + 120, frameBox.y + sash.y, { steps: 4 });
+  await page.mouse.up();
+  assert.equal(await edWidth(), width0 + 120, 'dragging the splitter widens the editor');
+  await panel.$eval('#code .ide-sash-ed', (n) => n.focus());
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await edWidth(), width0 + 104, '← moves the splitter one step');
+  await page.keyboard.press('Enter');
+  await panel.waitForFunction((w) => Math.round(document.querySelector('#code .ide-editor > .editor').getBoundingClientRect().width) === w, {}, width0);
+  console.log('PASS Code: the editor\'s splitter dragged, moved with ←, reset with Enter');
+
+  // The result under the code (code.dock.ts): the strip's toggle moves it there, its splitter sets the editor's height;
+  // dragged by its tab bar to the top of the end half, it goes back beside the code, the tab pressed not opened.
+  const box = (sel) => panel.$eval(sel, (n) => { const r = n.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+  const dockIs = (d) => panel.waitForFunction((d) => document.querySelector('#code .ide').dataset.dock === d && !document.querySelector('.ide-drop'), {}, d);
+  await click('#code .ide-dock');
+  await dockIs('bottom');
+  const [edBox, resBox] = [await box('#code .ide-editor > .editor'), await box('#code .ide-panel')];
+  assert.ok(resBox.y >= edBox.y + edBox.h - 1 && Math.abs(resBox.x - edBox.x) < 1 && Math.abs(resBox.w - edBox.w) < 1, 'the result under the editor, as wide');
+  assert.equal(await panel.$eval('#code .ide-dock', (n) => n.getAttribute('aria-pressed')), 'true');
+  await panel.$eval('#code .ide-sash-b', (n) => n.focus());
+  await page.keyboard.press('ArrowUp');
+  assert.equal(Math.round((await box('#code .ide-editor > .editor')).h), Math.round(edBox.h) - 16, '↑ moves the splitter over the result one step');
+  await page.keyboard.press('Enter');
+  const opened = await panel.$eval('#code .ide-panel .ide-ptabs [aria-selected=true]', (n) => n.textContent);
+  const [tabBox, ideBox] = [await box('#code .ide-panel .ide-ptabs button:last-child'), await box('#code .ide')];
+  await page.mouse.move(frameBox.x + tabBox.x + 8, frameBox.y + tabBox.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(frameBox.x + ideBox.x + ideBox.w * 0.9, frameBox.y + ideBox.y + ideBox.h * 0.2, { steps: 6 });
+  assert.ok(await panel.$('.ide-drop .ide-drop-zone:not([hidden])'), 'dragging: where the result will land is shown');
+  await page.mouse.up();
+  await dockIs('side');
+  assert.equal(await panel.$eval('#code .ide-panel .ide-ptabs [aria-selected=true]', (n) => n.textContent), opened, 'the drag opened no tab');
+  console.log('PASS Code: the result moved under the code (toggle), its splitter, dragged back beside it by its tab bar');
+
+  // Docked to the side: the page makes room (its root's right margin is the frame's width) and gives it back when undocked.
+  const dockState = async () => ({ mode: await panel.$eval('#win-mode', (n) => n.dataset.mode), margin: await page.evaluate(() => document.documentElement.style.marginRight), width: (await (await panel.frameElement()).boundingBox()).width });
+  await pickMode('docked');
+  const docked = await dockState();
+  assert.equal(docked.margin, `${docked.width}px`);
+  assert.equal(await panel.$eval('#win-menu [data-mode="docked"]', (n) => n.getAttribute('aria-checked')), 'true');
+  // Esc closes the menu alone, its button focused again: full screen is left by a second Esc only.
+  await pickMode('full');
+  await click('#win-mode');
+  await panel.waitForFunction(() => document.activeElement?.closest('#win-menu'));
+  await page.keyboard.press('Escape');
+  await panel.waitForFunction(() => !document.querySelector('#win-menu').matches(':popover-open') && document.activeElement?.id === 'win-mode');
+  assert.equal(await panel.$eval('#win-mode', (n) => n.dataset.mode), 'full');
+  await page.keyboard.press('Escape');
+  await panel.waitForFunction(() => document.querySelector('#win-mode').dataset.mode === 'docked'); // back to where it was
+  await pickMode('floating');
+  assert.deepEqual({ ...(await dockState()), width: 0 }, { mode: 'floating', margin: '', width: 0 });
+  console.log('PASS window mode: docked (page margin = frame width), full screen, Esc closes the menu only, floating');
+  // Drills into the grouped request UI (the panel full screen here, narrow below).
+  await pickMode('full');
   await click('[data-tab="perf"]');
   await includes('#perf', '2 groups · 3 requests');
   await panel.waitForSelector('#perf tr[data-id="method:fixture.record/search"]');
@@ -203,6 +309,13 @@ try {
   await panel.waitForSelector('#perf tr[data-id="1"]');
   await click('#perf tr[data-id="1"]');
   await includes('#perf', 'Set as Baseline');
+  // The panel made narrow again: the group opened stays opened, in place of the list under a back bar; Back returns to the list, its row focused.
+  await pickMode('floating');
+  await panel.waitForFunction(() => !matchMedia('(min-width: 900px)').matches);
+  assert.deepEqual(await panel.$eval('#perf .groups-md', (n) => [n.classList.contains('showing-detail'), n.querySelector('.groups-list').getBoundingClientRect().height, n.querySelector('.pane-back button').textContent]), [true, 0, 'Back']);
+  await click('#perf .pane-back button');
+  assert.deepEqual(await panel.evaluate(() => [document.querySelector('#perf .groups-md').classList.contains('showing-detail'), document.querySelector('#perf .groups-list').getBoundingClientRect().height > 0, document.activeElement.dataset.id]), [false, true, 'method:fixture.record/search']);
+  await pickMode('full'); // and full screen again for what follows
   if (process.env.SMOKE_SCREENSHOT) await page.screenshot({path: process.env.SMOKE_SCREENSHOT});
   console.log('PASS narrow-panel Perf drilldown');
   // The newly added template labels and dynamic strings also render in Vietnamese.
@@ -211,8 +324,10 @@ try {
   await clickText('#perf button', 'Nhóm theo phương thức');
   await includes('#perf', '2 nhóm · 3 request');
   await click('[data-tab="code"]');
-  await clickText('#code button', 'Lịch sử');
-  await includes('#code', '20 lần chạy hoàn tất');
+  await panel.waitForSelector('#code [data-aside="history"]');
+  assert.equal(await panel.$eval('#code [data-aside="history"]', (n) => n.getAttribute('aria-label')), 'Lịch sử');
+  await click('#code [data-aside="history"]');
+  await includes('#code .aside-head', 'Xoá lịch sử');
   await includes('#code', 'Chưa có lần chạy nào hoàn tất.');
   console.log('PASS Vietnamese labels and memory-only history after panel reload');
   // The detached panel survives document replacement: old pending calls become unknown/interrupted,
@@ -220,7 +335,7 @@ try {
   await settings({lang:'en'});
   await panel.waitForFunction(() => document.documentElement.lang === 'en');
   const detachedTarget = browser.waitForTarget((t) => t.type() === 'page' && /\/panel\/index.html\?tab=/.test(t.url()));
-  await click('#detach');
+  await pickMode('window'); // once the (reloaded) panel knows its tab
   const detached = await (await detachedTarget).page();
   detached.on('pageerror', (e) => errors.push(String(e)));
   await detached.waitForSelector('#rpc .seg');

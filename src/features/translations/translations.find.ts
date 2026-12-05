@@ -1,7 +1,8 @@
-// Translations tab, view "Find a text": a text typed or clicked on the page, and where it comes from, as a table —
-// what it is, its English source, where to change it. Looked for in your language among:
+// Translations tab, view "Find a text": a text typed or clicked on the page, and where it comes from: a block per kind
+// of source (as Menus groups its screens by kind), in this order, each a table — what it is, its English source, where
+// to change it. Looked for in your language among:
 //   code       the webclient's code translations (_t), per module      → <module>/i18n/<lang>.po
-//   field      the labels and selection values of the screen's model     → ir.model.fields (the module's .po)
+//   field      the labels and selection values of the screen's model     → ir.model.fields (the module's .po); a block each
 //   menu       menus named so                                            → the menu's translated name
 //   action     the action the screen was opened with
 //   record     the translated fields of the page's record                → view "Record"
@@ -11,22 +12,22 @@ import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { call } from '../../odoo/rpc.ts';
 import { fill } from '../../ui/cards.ts';
-import { pill } from '../../ui/components.ts';
+import { empty } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { fieldLabels, menusNamed, myLang, translatableFields, viewsOf, viewTerms, webTerms } from './translations.data.ts';
 import { pagePickText } from './translations.injected.ts';
 import { findWebTerms, normalize } from './translations.logic.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { box, text, tpl } from './translations.ui.ts';
+import { block, text, tpl } from './translations.ui.ts';
 
 export function findView(body: HTMLElement, c: TranslationsCtx) {
   const r = tpl('find-bar', { form: HTMLFormElement, input: HTMLInputElement, pick: HTMLButtonElement }).refs;
-  const results = box();
+  const results = tpl('blocks', { box: HTMLDivElement }).refs.box;
   const run = (q: string) => {
     c.s.query = q;
-    if (!normalize(q)) { results.replaceChildren(note(_t('Type or pick a text on the page to find its source and where to change it.'))); return; }
-    fill(results, () => search(normalize(q), c));
+    if (!normalize(q)) { results.replaceChildren(empty(_t('Type or pick a text on the page to find its source and where to change it.'))); return; }
+    fill(results, () => search(normalize(q), c), 'rows');
   };
   r.input.value = c.s.query;
   r.form.addEventListener('submit', (e) => { e.preventDefault(); run(r.input.value); });
@@ -35,14 +36,12 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
     r.pick.textContent = _t('Click a text on the page… (Esc to cancel)');
     const got = await exec(pagePickText);
     r.pick.disabled = false;
-    r.pick.textContent = _t('⌖ Pick on Page');
+    r.pick.textContent = _t('Pick on Page');
     if (typeof got === 'string' && got) { r.input.value = got; run(got); }
   });
   body.append(r.form, results);
   run(c.s.query);
 }
-
-const kind = (label: string, k: '' | 'ok' | 'info' | 'accent' | 'med' = 'accent') => pill(label, k);
 
 async function search(q: string, c: TranslationsCtx): Promise<Node> {
   const lang = await myLang();
@@ -55,23 +54,30 @@ async function search(q: string, c: TranslationsCtx): Promise<Node> {
     model && resId ? safe(recordMatching(model, resId, lang, q), []) : [],
     model && viewType ? safe(viewsMatching(model, viewType, viewId || false, lang, q), null) : [],
   ]);
-  const rows: MxRow[] = [];
-  for (const t of code) rows.push({ label: [kind(_t('Code')), t.module], sub: t.exact ? undefined : _t('contains the text'),
-    cells: [text(t.msgid, 'mono'), text(`${t.module}/i18n/${lang}.po`, 'mono')] });
-  for (const l of labels) rows.push({ label: [kind(l.selection ? _t('Selection') : _t('Field label'), 'info'), `${model}.${l.field}`],
+  const labelRow = (l: { field: string; en: string }): MxRow => ({ label: [`${model}.${l.field}`],
     cells: [text(l.en), text(_t('Field %s: its module\'s .po (model:ir.model.fields…), or Settings › Technical › Fields', l.field))] });
-  for (const m of menus) rows.push({ label: [kind(_t('Menu'), 'info'), m.complete_name], cells: [text(m.en), text(_t('Translate the menu\'s name in Odoo or in the module\'s .po'))] });
+  let actionRows: MxRow[] = [];
   if (action && typeof action.name === 'string' && normalize(action.name) === q) {
     const en = typeof action.id === 'number' && typeof action.type === 'string'
       ? await call<{ name: string }[]>(action.type, 'read', [[action.id], ['name']], { context: { lang: 'en_US' } }).then((r) => r[0]?.name ?? '', () => '') : '';
-    rows.push({ label: [kind(_t('Action'), 'info'), String(action.xml_id || action.id || '')], cells: [text(en || '—'), text(_t('Translate the action\'s name in Odoo or in the module\'s .po'))] });
+    actionRows = [{ label: [String(action.xml_id || action.id || '')], cells: [text(en || '—'), text(_t('Translate the action\'s name in Odoo or in the module\'s .po'))] }];
   }
-  for (const f of record) rows.push({ label: [kind(_t('Record'), 'ok'), `${model} #${resId}`], sub: f.field, cells: [text(f.en || '—'), text(_t('Edit it in Translations › Record'))] });
-  for (const v of views ?? []) rows.push({ label: [kind(_t('View'), 'ok'), v.view], cells: [text(v.source), text(_t('Edit it in Translations › View'))] });
+  // a block per kind, its title saying what the rows are (no tag of the kind in a row): the same columns in each, lined up
+  const kinds: [string, MxRow[]][] = [
+    [_t('Code'), code.map((t) => ({ label: [t.module], sub: t.exact ? undefined : _t('contains the text'),
+      cells: [text(t.msgid, 'mono'), text(`${t.module}/i18n/${lang}.po`, 'mono')] }))],
+    [_t('Field label'), labels.filter((l) => !l.selection).map(labelRow)],
+    [_t('Selection'), labels.filter((l) => l.selection).map(labelRow)],
+    [_t('Menu'), menus.map((m) => ({ label: [m.complete_name], cells: [text(m.en), text(_t('Translate the menu\'s name in Odoo or in the module\'s .po'))] }))],
+    [_t('Action'), actionRows],
+    [_t('Record'), record.map((f) => ({ label: [`${model} #${resId}`], sub: f.field, cells: [text(f.en || '—'), text(_t('Edit it in Translations › Record'))] }))],
+    [_t('View'), (views ?? []).map((v) => ({ label: [v.view], cells: [text(v.source), text(_t('Edit it in Translations › View'))] }))],
+  ];
+  const found = kinds.filter(([, rows]) => rows.length);
 
-  const out: (Node | null)[] = [];
-  out.push(rows.length ? matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true)
-    : note(_t('Not found in %s: maybe untranslated code text, another record\'s data, or joined texts (pick a smaller piece).', lang)));
+  const out: (Node | null)[] = found.length
+    ? found.map(([title, rows]) => block(title, [matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true)]))
+    : [note(_t('Not found in %s: maybe untranslated code text, another record\'s data, or joined texts (pick a smaller piece).', lang))];
   if (views === null) out.push(note(_t('Views not searched: reading them needs Settings rights (base.group_system).')));
   if (lang === 'en_US') out.push(note(_t('Your language is English: code texts have no translation. Switch it in Translations › Languages.')));
   return frag(...out);
@@ -105,7 +111,7 @@ async function viewsMatching(model: string, viewType: string, viewId: number | f
   const found: { view: string; source: string }[] = [];
   await Promise.all(views.map(async (v) => {
     for (const t of await viewTerms(v.id, [lang])) {
-      if (normalize(String(t.value || '')) === q || normalize(t.source) === q) found.push({ view: v.xml_id || v.name, source: t.source });
+      if (t.source !== false && (normalize(String(t.value || '')) === q || normalize(t.source) === q)) found.push({ view: v.xml_id || v.name, source: t.source });
     }
   }));
   return found;

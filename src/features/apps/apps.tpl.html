@@ -11,9 +11,9 @@
 <template data-tpl="searchbar">
   <div class="searchbar" data-ref="root">
     <span class="facets" data-ref="facets"></span>
-    <input type="text" data-ref="input" placeholder="Search, or type names then Enter: sale; stock" aria-label="Search modules" data-i18n="placeholder,aria-label" spellcheck="false" autocomplete="off">
+    <input type="text" data-ref="input" placeholder="Search modules" aria-label="Search modules" data-i18n="placeholder,aria-label" spellcheck="false" autocomplete="off">
     <span class="muted count-note" data-ref="count"></span>
-    <button type="button" class="search-toggle" data-ref="toggle" title="Filters" aria-label="Filters" aria-expanded="false" data-i18n="title,aria-label">▾</button>
+    <button type="button" class="search-toggle" data-icon="chevron-down" data-ref="toggle" title="Filters" aria-label="Filters" aria-expanded="false" data-i18n="title,aria-label"></button>
     <div class="search-panel" data-ref="panel" hidden></div>
   </div>
 </template>
@@ -27,7 +27,7 @@
   <hr data-ref="sep">
 </template>
 <template data-tpl="facet">
-  <span class="facet" data-ref="facet"><span data-ref="label"></span><button type="button" class="facet-x" data-ref="x" title="Remove" aria-label="Remove" data-i18n="title,aria-label">×</button></span>
+  <span class="facet" data-ref="facet"><span data-ref="label"></span><button type="button" class="facet-x" data-ref="x" title="Remove" aria-label="Remove" data-i18n="title,aria-label"></button></span>
 </template>
 
 <!-- The modules picked for an action, and the actions. -->
@@ -35,31 +35,27 @@
   <div class="pickbar" data-ref="bar">
     <div class="row chips" data-ref="chips"></div>
     <div class="row" data-ref="actions"></div>
-    <ul class="steps" data-ref="log"></ul>
+    <ul class="steps" data-ref="log" aria-live="polite"></ul>
   </div>
 </template>
 <template data-tpl="picked">
-  <span class="facet" data-ref="chip"><span data-ref="label"></span><button type="button" class="facet-x" data-ref="x" title="Remove" aria-label="Remove" data-i18n="title,aria-label">×</button></span>
+  <span class="facet" data-ref="chip"><span data-ref="label"></span><button type="button" class="facet-x" data-ref="x" title="Remove" aria-label="Remove" data-i18n="title,aria-label"></button></span>
 </template>
 <template data-tpl="steps">
-  <ul class="steps" data-ref="log"></ul>
+  <ul class="steps" data-ref="log" aria-live="polite"></ul>
 </template>
 <template data-tpl="step">
   <li class="row" data-ref="item"><span class="grow" data-ref="text"></span><span class="muted" data-ref="outcome" data-i18n="text">Running…</span></li>
 </template>
 <template data-tpl="pick">
-  <input type="checkbox" class="pick-box" data-ref="box">
+  <label class="pick-label" data-ref="label"><input type="checkbox" class="pick-box" data-ref="box"></label>
 </template>
 
 <!-- Operations waiting: a line above the list, leading to the Pending view. -->
 <template data-tpl="warn">
-  <div class="trybar warn" data-ref="bar"><span class="grow" data-ref="text"></span></div>
+  <div class="alert warn" data-ref="bar"><span class="grow" data-ref="text"></span></div>
 </template>
 
-<!-- The modules and the module opened beside them (wide panel) or under its row. -->
-<template data-tpl="apps-md">
-  <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
-</template>
 <!-- A module opened: icon, title, technical name and labels, summary, versions, what to do. -->
 <template data-tpl="module-head">
   <div class="group-head module-head" data-ref="box">
@@ -104,36 +100,6 @@
 </template>
 
 <!-- Small pieces. -->
-<template data-tpl="toolbar">
-  <div class="toolbar" data-ref="bar"></div>
-</template>
-<template data-tpl="box">
-  <div data-ref="box"></div>
-</template>
-<template data-tpl="row">
-  <div class="row" data-ref="row"></div>
-</template>
 <template data-tpl="line">
   <div class="row" data-ref="line"></div>
-</template>
-<template data-tpl="button">
-  <button type="button" class="btn" data-ref="button"></button>
-</template>
-<template data-tpl="chip">
-  <button type="button" class="chip" data-ref="button"></button>
-</template>
-<template data-tpl="sub-title">
-  <h4 class="story-title" data-ref="title"></h4>
-</template>
-<template data-tpl="text">
-  <span data-ref="text"></span>
-</template>
-<template data-tpl="link">
-  <a target="_blank" rel="noreferrer" data-ref="link"></a>
-</template>
-<template data-tpl="plain-list">
-  <ul class="plain" data-ref="list"></ul>
-</template>
-<template data-tpl="plain-item">
-  <li data-ref="item"></li>
 </template>

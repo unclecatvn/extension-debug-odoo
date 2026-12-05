@@ -1,67 +1,206 @@
 // List widgets of the panel: rows that unfold (expandable), and a list with a detail pane beside it on a wide panel
-// (masterDetail), like the Network tab of the devtools. Markup in components.tpl.html, layout in panel.css (.list,
-// .detail, .master-detail, .pane).
+// (masterDetail), like the Network tab of the devtools; narrow, the detail takes the list's place under a back bar.
+// Markup in components.tpl.html, layout in panel.css (.list, .detail, .master-detail, .pane, .showing-detail).
+import { _t } from '../i18n/i18n.ts';
 import { empty, errBox, loading, tpl } from './components.ts';
+import { button } from './parts.ts';
 
 /** The full-screen layout of panel.css: wide enough for a pane beside the list. */
 export const WIDE = matchMedia('(min-width: 900px)');
 
 const details = new WeakMap<HTMLElement, HTMLElement>(); // row → its detail, once built
-const panes = new WeakMap<Element, { pane: HTMLElement; hint: HTMLElement }>(); // list → the pane beside it
+const panes = new WeakMap<Element, HTMLElement>(); // list → the pane beside it
+
+/** What a pane holds: the row it shows (null: its hint), the hint, its back bar and how to close that row (Back). */
+interface Slot { row: HTMLElement | null; hint: Node; bar: HTMLElement; back: () => void }
+const slots = new WeakMap<HTMLElement, Slot>();
+const tops = new WeakMap<Element, number>(); // tab → where its list was scrolled to when a row was opened (Back returns there), kept while the tab is drawn again
 
 /** What a row shows when opened: built on the first opening; may be async; a failure shows its error there. */
 export type DetailBuilder = () => Node | null | undefined | Promise<Node | null | undefined>;
 
+const showing = (pane: HTMLElement) => !!pane.parentElement?.classList.contains('showing-detail');
+const labelOf = (row: HTMLElement) => (row.querySelector('.row, td')?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+/** A pane's slot: `hint` shows until a row is opened. The pane sits beside its list (wide) or, with the class
+ * `showing-detail` on its wrapper, in its place under a back bar (narrow, panel.css). */
+function initPane(pane: HTMLElement, hint: Node) {
+  const bar = tpl('pane-back', { bar: HTMLDivElement }).refs.bar;
+  const back = button(_t('Back'), () => {
+    const s = slots.get(pane)!, row = s.row;
+    s.back();
+    if (row?.isConnected) row.focus({ preventScroll: true }); // the row it came from
+  });
+  back.dataset.icon = 'back';
+  bar.append(back);
+  slots.set(pane, { row: null, hint, bar, back: () => {} });
+  pane.setAttribute('role', 'region');
+  pane.replaceChildren(bar, hint);
+}
+
+/** Replaces the pane's content, its back bar kept; `label` names what it shows. */
+export function setPane(pane: HTMLElement, node: Node, label?: string) {
+  const s = slots.get(pane)!;
+  while (s.bar.nextSibling) s.bar.nextSibling.remove(); // the bar stays: it may hold the focus
+  pane.append(node);
+  pane.setAttribute('aria-label', label ?? ((s.hint as HTMLElement).textContent || ''));
+}
+
+/** Does a click on a row (open if `isOpen`) open it? An open row closes when clicked, except on the narrow panel
+ * with the list in sight: a row opened there by default (not by the user) shows its detail. */
+export const opensOn = (pane: HTMLElement, isOpen: boolean) => !isOpen || (!WIDE.matches && !showing(pane));
+
+/** `row` opens in `pane` with `node`; `back` closes the row. `user`: the user chose it (not a default): narrow, the
+ * detail then replaces the list, `scroll` brings its top in sight. */
+export function openIn(pane: HTMLElement, node: Node, row: HTMLElement, back: () => void, user = true, scroll = user) {
+  const s = slots.get(pane)!;
+  const wrap = pane.parentElement!, main = pane.closest('main');
+  const tab = pane.closest('.tab');
+  if (scroll && tab && main && (WIDE.matches || !showing(pane))) tops.set(tab, main.scrollTop); // by a click, in the list
+  setPane(pane, node, labelOf(row));
+  Object.assign(s, { row, back });
+  if (!user) return;
+  wrap.classList.add('showing-detail');
+  if (!WIDE.matches) {
+    reveal(pane);
+    s.bar.querySelector('button')?.focus({ preventScroll: true });
+  }
+  if (tab && !pane.dataset.typing) { // typing in a filter (outside the pane) shows the list again, with the result
+    pane.dataset.typing = '1';
+    const typed = (ev: Event) => {
+      if (!pane.isConnected) { tab.removeEventListener('input', typed); return; }
+      const t = ev.target as Element;
+      if (showing(pane) && t.closest('input[type=search], .searchbar') && !pane.parentElement!.contains(t)) slots.get(pane)?.back();
+    };
+    tab.addEventListener('input', typed);
+  }
+}
+
+/** Narrow, the detail shown: its top comes in sight under the sticky bars (again once it is built: it grows). */
+export function reveal(pane: HTMLElement) {
+  if (WIDE.matches || !showing(pane)) return;
+  if (pane.style.getPropertyValue('--stick-top')) pane.scrollIntoView({ block: 'start' }); // its margin: the bars' height, measured by stickUnder()
+  else new ResizeObserver((_, ro) => { if (pane.style.getPropertyValue('--stick-top')) { ro.disconnect(); reveal(pane); } }).observe(pane); // not on screen yet (the tab was drawn again)
+}
+
+/** The pane shows its hint again; narrow, the list comes back as it was (its scroll). */
+export function closePane(pane: HTMLElement) {
+  const s = slots.get(pane)!;
+  const wrap = pane.parentElement!;
+  setPane(pane, s.hint);
+  s.row = null;
+  if (!wrap.classList.contains('showing-detail')) return;
+  wrap.classList.remove('showing-detail');
+  const main = pane.closest('main'), tab = pane.closest('.tab'), top = tab ? tops.get(tab) : undefined;
+  if (tab) tops.delete(tab);
+  if (!WIDE.matches && main && top !== undefined) main.scrollTop = top;
+}
+
+/** A new hint (a note about what the pane will show), shown at once. */
+export function setHint(pane: HTMLElement, hint: Node) {
+  slots.get(pane)!.hint = hint;
+  closePane(pane);
+}
+
+const toggles = new WeakMap<HTMLElement, (user: boolean) => void>(); // row → its opening, for a default
+
+/** A row opened by default, not by the user: in the pane (it is there when wide, and never replaces the list). */
+export const openByDefault = (li: HTMLElement) => toggles.get(li)?.(false);
+
 /**
  * `li` toggles open on click / Enter / Space (open shows everything below its .row, see panel.css) and builds its
- * detail the first time. In a masterDetail() list on a wide panel the detail shows in the pane instead, one row at a time.
+ * detail the first time. In a masterDetail() list the detail shows in the pane instead, one row at a time.
  */
 export function expandable<E extends HTMLElement>(li: E, detail?: DetailBuilder): E {
   li.tabIndex = 0;
+  // ponytail: the row itself says whether it is open. A list item is not among the roles aria-expanded is defined
+  // for (screen readers read it on what has the focus all the same); a button of its own in each row when one is added.
+  li.setAttribute('aria-expanded', 'false');
   li.addEventListener('keydown', (ev) => {
     if (ev.target === li && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); li.click(); }
   });
-  li.addEventListener('click', (ev) => {
-    const own = (ev.target as Element | null)?.closest('.detail, details, a, button, input, select, textarea');
-    if (own && li.contains(own)) return; // not an ancestor: a row nested in another row's .detail still toggles
+  const shut = (o: Element) => { o.classList.remove('open'); o.setAttribute('aria-expanded', 'false'); };
+  const toggle = (user: boolean) => {
     const list = li.parentElement;
-    const md = WIDE.matches && list ? panes.get(list) : undefined;
-    if (md && list) for (const o of list.children) if (o !== li) o.classList.remove('open');
-    const open = li.classList.toggle('open');
-    if (detail && !details.has(li)) {
+    const pane = list && panes.get(list);
+    const open = pane ? opensOn(pane, li.classList.contains('open')) : !li.classList.contains('open');
+    if (pane && list) for (const o of list.children) if (o !== li) shut(o);
+    li.classList.toggle('open', open);
+    li.setAttribute('aria-expanded', String(open));
+    if (detail && open && !details.has(li)) {
       const { detail: d } = tpl('row-detail', { detail: HTMLDivElement }).refs;
       d.append(loading());
       details.set(li, d);
-      Promise.resolve().then(detail).then((x) => d.replaceChildren(...(x ? [x] : [])), (e: unknown) => d.replaceChildren(errBox(e)));
+      const built = () => { const p = list && panes.get(list); if (p && user && li.classList.contains('open')) reveal(p); };
+      Promise.resolve().then(detail).then((x) => d.replaceChildren(...(x ? [x] : [])), (e: unknown) => d.replaceChildren(errBox(e))).then(built);
     }
     const d = details.get(li);
-    if (md) md.pane.replaceChildren(open && d ? d : md.hint);
-    else if (d && d.parentNode !== li) li.append(d);
+    if (pane) {
+      if (open && d) openIn(pane, d, li, () => { shut(li); closePane(pane); }, user);
+      else if (!open) closePane(pane);
+    } else if (d && d.parentNode !== li) li.append(d);
+  };
+  toggles.set(li, toggle);
+  li.addEventListener('click', (ev) => {
+    const own = (ev.target as Element | null)?.closest('.detail, details, a, button, input, select, textarea');
+    if (own && li.contains(own)) return; // not an ancestor: a row nested in another row's .detail still toggles
+    toggle(true);
   });
   return li;
 }
 
-/** `list` (of expandable rows) with a pane beside it, showing `hint` until a row is selected. Narrow panel: the pane
- * hides and rows unfold in place. → the wrapper to put where `list` was. */
+/** The nearest element sticking above `el`: a sticky earlier sibling of it or of one of its ancestors, within its tab
+ * and its scrolling box (a bar outside a pane that scrolls by itself does not cover the pane's top). */
+export function stickyAbove(el: Element): HTMLElement | null {
+  for (let n: Element | null = el; n && !n.classList.contains('tab'); n = n.parentElement) {
+    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
+      if (s instanceof HTMLElement && getComputedStyle(s).position === 'sticky') return s;
+    }
+    if (n.parentElement && /auto|scroll/.test(getComputedStyle(n.parentElement).overflowY)) return null;
+  }
+  return null;
+}
+
+/** A pane that stays in sight under the sticky bar above it, whatever that bar's height (a filter bar wraps): sets
+ * --stick-top on the pane (the bar's height plus its own top; panel.css turns it into the pane's top and max-height),
+ * measured when the pane is laid out and again whenever the bar changes height. Also --after-h, how far the page still
+ * scrolls past the pane's block (a legend, a line of actions under it; 0 when nothing follows): at the end of the scroll
+ * the pane rests on the block's end, so it is that much shorter, else its top would slide under the bar. */
+export function stickUnder(pane: HTMLElement) {
+  let bar: HTMLElement | null = null, tab: Element | null = null;
+  const ro = new ResizeObserver(() => {
+    if (!pane.isConnected) return;
+    if (!bar && (bar = stickyAbove(pane))) ro.observe(bar); // looked for again until found: it may turn sticky after the pane
+    if (!tab && (tab = pane.closest('.tab'))) ro.observe(tab); // what follows the block loads, folds and unfolds: the tab's height says so
+    const top = bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 0) : 0;
+    pane.style.setProperty('--stick-top', `${top}px`);
+    const main = pane.closest('main'), block = pane.parentElement;
+    const after = main && block ? main.scrollHeight - (block.getBoundingClientRect().bottom - main.getBoundingClientRect().top + main.scrollTop) : 0;
+    pane.style.setProperty('--after-h', `${Math.max(0, Math.round(after))}px`);
+  });
+  ro.observe(pane);
+  if (pane.parentElement) ro.observe(pane.parentElement);
+}
+
+/** `list` (of expandable rows) with a pane for the row opened: beside the list on a wide panel, in its place (under a
+ * back bar) on a narrow one. → the wrapper to put where `list` was. */
 export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
   const { wrap, pane } = tpl('master-detail', { wrap: HTMLDivElement, pane: HTMLElement }).refs;
-  const md = { pane, hint: empty(hint) };
-  panes.set(list, md);
+  initPane(pane, empty(hint));
+  stickUnder(pane);
+  panes.set(list, pane);
   wrap.prepend(list);
-  const sync = () => { // the layout changed (full screen on / off): the open detail moves between its row and the pane
-    if (!wrap.isConnected && ran) { WIDE.removeEventListener('change', sync); return; } // re-rendered away
-    ran = true;
-    const open = [...list.children].filter((li) => li.classList.contains('open')) as HTMLElement[];
-    if (WIDE.matches) {
-      for (const li of open.slice(1)) li.classList.remove('open');
-      pane.replaceChildren((open[0] && details.get(open[0])) || md.hint);
-    } else for (const li of open) { const d = details.get(li); if (d) li.append(d); }
-  };
-  let ran = false;
-  WIDE.addEventListener('change', sync);
-  sync();
   return wrap;
 }
 
+/** A table (matrix.ts) and the pane its opened row shows in: `list` takes the table, `pane` goes to matrix() and shows
+ * `hint` until a row is opened. */
+export function tablePane(hint: string) {
+  const r = tpl('table-pane', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
+  initPane(r.pane, empty(hint));
+  stickUnder(r.pane);
+  return r;
+}
+
 /** The pane's hint of the masterDetail() list `list` (to show again after the list is cleared). */
-export const resetPane = (list: HTMLElement) => { const md = panes.get(list); md?.pane.replaceChildren(md.hint); };
+export const resetPane = (list: HTMLElement) => { const pane = panes.get(list); if (pane) closePane(pane); };

@@ -1,6 +1,6 @@
 // A tab's cards and filtered lists. Markup in components.tpl.html, styles in panel.css (.card, .card-body, .toolbar).
-import { _t } from '../i18n/i18n.ts';
-import { errBox, loading, tpl } from './components.ts';
+import { N_, _t, plural } from '../i18n/i18n.ts';
+import { errBox, loading, tpl, type Wait } from './components.ts';
 
 /** What a card shows: built when it opens (may be async); a failure shows its error in that card only. */
 export type CardBuilder = () => Node | null | undefined | Promise<Node | null | undefined>;
@@ -26,28 +26,48 @@ export function rememberedOpen(id: string, openByDefault: boolean): { open: bool
   };
 }
 
-/** `body` shows Loading…, then what `fn` builds, or its error (a failure stays in `body`). */
-export function fill(body: HTMLElement, fn: CardBuilder) {
-  body.replaceChildren(loading());
+/** `body` shows a skeleton in the shape `wait` (lines of text, or the rows of a list or table), then what `fn` builds,
+ * or its error (a failure stays in `body`). */
+export function fill(body: HTMLElement, fn: CardBuilder, wait: Wait = 'text') {
+  body.replaceChildren(loading(wait));
   Promise.resolve().then(fn).then((n) => body.replaceChildren(...(n ? [n] : [])), (e: unknown) => body.replaceChildren(errBox(e)));
 }
 
-/** A collapsible card of the tab `parent`, remembered as `<tab>:<key>` (key: stable; the title is translated).
- * `no`: its number in a tab told as numbered parts (View). */
-export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no?: string): HTMLDetailsElement {
-  const id = `${parent.id}:${key}`;
-  const { card, no: badge, title: h, body } = tpl('block', { card: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, body: HTMLDivElement }).refs;
-  card.dataset.key = key; // the full-screen layout places some side by side (panel.css)
-  h.textContent = title;
-  if (no) { badge.textContent = no; badge.hidden = false; }
-  let loaded = false;
-  const load = () => { if (!loaded) { loaded = true; fill(body, fn); } };
-  const state = rememberedOpen(id, false);
-  card.addEventListener('toggle', () => { state.remember(card.open); if (card.open) load(); });
-  card.open = state.open;
-  if (card.open) load();
-  parent.append(card);
-  return card;
+/**
+ * A card of the tab `parent` (docs/UI.md → Components, Card): its title folds it, the state the user leaves it in is
+ * remembered as `<tab>:<key>` (key: stable; the title is translated). `no`: its number in a tab told as numbered parts
+ * (View). Its body is built by `lazy(build)` when first open, so a folded card costs nothing; `open()` unfolds it from
+ * code (a link from another card). Its tools (a segmented control, a search) stay usable folded, and using them
+ * doesn't fold or unfold it.
+ */
+export function part(parent: HTMLElement, key: string, no: string, title: string, openAtFirst = true) {
+  const r = tpl('part', { part: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, sub: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
+  r.no.textContent = no;
+  r.no.hidden = !no;
+  r.title.textContent = title;
+  r.part.dataset.key = key; // found again by it (a link from another card, the screenshots)
+  r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
+  const state = rememberedOpen(`${parent.id}:${key}`, openAtFirst);
+  let build: (() => void) | null = null;
+  let built = false;
+  const ensure = () => { if (!built && build && r.part.open) { built = true; build(); } };
+  r.part.addEventListener('toggle', () => { state.remember(r.part.open); ensure(); });
+  r.part.open = state.open;
+  parent.append(r.part);
+  return {
+    ...r,
+    /** what fills the body, on first opening */
+    lazy(fn: () => void) { build = fn; ensure(); },
+    open() { r.part.open = true; ensure(); },
+  };
+}
+
+/** A card whose body `fn` builds when it first opens (may be async; a failure shows in that card only). Closed the
+ * first time unless `openAtFirst`: what a tab is for is open, what the user folds stays folded. */
+export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no = '', openAtFirst = false, wait: Wait = 'text'): HTMLDetailsElement {
+  const p = part(parent, key, no, title, openAtFirst);
+  p.lazy(() => fill(p.body, fn, wait));
+  return p.part;
 }
 
 /** A tab's only card: no title to open it by, its body built right away. */
@@ -61,10 +81,11 @@ export function card(parent: HTMLElement, fn: CardBuilder): HTMLElement {
 /** A search box hiding the `items` (with a data-q text) not matching it, and those `keep` rejects; `onCount(visible)`
  * after each change. `refresh()` re-applies it (when `keep` changed). */
 export function filterBox(items: readonly HTMLElement[], placeholder: string, onCount?: (visible: number) => void,
-  keep: (item: HTMLElement) => boolean = () => true): { input: HTMLInputElement; refresh: () => void } {
+  keep: (item: HTMLElement) => boolean = () => true, hint?: string): { input: HTMLInputElement; refresh: () => void } {
   const { input } = tpl('filter', { input: HTMLInputElement }).refs;
   input.placeholder = placeholder;
   input.setAttribute('aria-label', placeholder);
+  if (hint) input.title = hint; // what the placeholder is too short to say
   const refresh = () => {
     const q = input.value.toLowerCase();
     for (const li of items) li.hidden = !(li.dataset.q || '').includes(q) || !keep(li);
@@ -74,5 +95,5 @@ export function filterBox(items: readonly HTMLElement[], placeholder: string, on
   return { input, refresh };
 }
 
-export const countText = (visible: number, total: number, all: string, some: string) =>
-  visible === total ? _t(all, total) : _t(some, visible, total);
+export const countText = (visible: number, total: number) =>
+  visible === total ? plural(total, N_('%s field'), N_('%s fields')) : _t('%s/%s fields', visible, total);

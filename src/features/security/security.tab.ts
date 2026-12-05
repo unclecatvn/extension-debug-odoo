@@ -10,7 +10,7 @@
 import { _t } from '../../i18n/i18n.ts';
 import { takeAccessProblem } from '../../odoo/access-error.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { segmented } from '../../ui/parts.ts';
+import { subnav } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { securityBar } from './security.bar.ts';
 import { assess, modelSecurity, readAllAcls, simulate, type ModelSecurity, type Simulated } from './security.data.ts';
@@ -58,9 +58,9 @@ export const securityTab: TabModule = {
       securityBar(section, c);
 
       const views: [View, string][] = [
-        ...(subject ? [['record', subject.resId ? _t('Record #%s', subject.resId) : _t('Record')] as [View, string]] : []),
+        ...(subject ? [['record', _t('Record')] as [View, string]] : []), // a view is named by its role: which record, the header says
         ['models', _t('By model')],
-        ...(subject ? [['model', subject.model] as [View, string]] : []),
+        ...(subject ? [['model', _t('This model')] as [View, string]] : []),
         ['groups', _t('Groups')],
         ['system', _t('System')],
       ];
@@ -68,7 +68,7 @@ export const securityTab: TabModule = {
       const shown = views.some(([v]) => v === s.view) ? s.view! : fallback;
       const r = tpl('view', { view: HTMLDivElement, head: HTMLDivElement, body: HTMLDivElement }).refs;
       const show = (v: View) => { s.view = v; r.body.replaceChildren(); RENDER[v](r.body, c); };
-      r.head.append(segmented(views, shown, show));
+      r.head.append(subnav(views, shown, show));
       section.append(r.view);
       show(shown);
     };

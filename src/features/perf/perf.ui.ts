@@ -6,46 +6,14 @@ import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { frameText, type Frame, type SqlEntry } from './perf.logic.ts';
 import html from './perf.tpl.html';
+import { box, button, link as newTab, row, text, title } from '../../ui/parts.ts';
 
 export const tpl = templates(html, translateDom);
 
-export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
-  const { button: b } = tpl(kind === 'btn' ? 'button' : 'chip', { button: HTMLButtonElement }).refs;
-  b.textContent = text;
-  if (title) tip(b, title);
-  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
-  return b;
-}
+export { box, button, row, text, title };
 
-export function box(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { box: b } = tpl('box', { box: HTMLDivElement }).refs;
-  b.append(...nodes.filter((n): n is Node | string => !!n));
-  return b;
-}
-
-export function row(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { row: r } = tpl('row', { row: HTMLDivElement }).refs;
-  r.append(...nodes.filter((n): n is Node | string => !!n));
-  return r;
-}
-
-export function text(value: string, cls = '', hint = ''): HTMLSpanElement {
-  const { text: t } = tpl('text', { text: HTMLSpanElement }).refs;
-  t.textContent = value;
-  if (cls) t.className = cls;
-  if (hint) tip(t, hint);
-  return t;
-}
-
-export function link(label: string, href: string, hint = ''): HTMLAnchorElement {
-  const { link: a } = tpl('link', { link: HTMLAnchorElement }).refs;
-  a.href = href;
-  a.textContent = label;
-  if (hint) tip(a, hint);
-  return a;
-}
-
-export const title = (value: string) => { const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs; t.textContent = value; return t; };
+/** A link opening `href` in a new tab, as a button. */
+export const link = (label: string, href: string, hint = '') => newTab(label, href, hint, 'btn');
 
 /** A total of a request: its value, what it is. */
 export function total(value: string, label: string, hint = ''): HTMLSpanElement {

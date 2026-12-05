@@ -8,7 +8,7 @@
 import { _t } from '../../i18n/i18n.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { fill } from '../../ui/cards.ts';
-import { note, segmented } from '../../ui/parts.ts';
+import { note, subnav } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { readCompanyCountries, readDependencies, readDiskVersions, readModules } from './apps.data.ts';
 import { isInstalled, pendingOf } from './apps.logic.ts';
@@ -42,10 +42,10 @@ export const appsTab: TabModule = {
         const out = box();
         out.className = 'subview-body';
         const show = (v: View) => { s.view = v; out.replaceChildren(); RENDER[v](out, c); };
-        r.head.append(segmented(views, s.view ?? 'modules', show));
+        r.head.append(subnav(views, s.view ?? 'modules', show));
         show(s.view ?? 'modules');
         return out;
-      });
+      }, 'rows');
     };
     draw();
   },

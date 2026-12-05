@@ -1,7 +1,7 @@
 // A JSON value to read in the panel: a tree, coloured by JSON type like the code blocks (tok-* classes of panel.css,
 // they follow the theme), its arrays and objects folding (open down to `openDepth`, the deeper ones built when opened),
 // long arrays shown 200 entries at a time. Markup: components.tpl.html (json, json-branch, json-leaf, json-more).
-import { _t } from '../i18n/i18n.ts';
+import { N_, plural, _t } from '../i18n/i18n.ts';
 import { tpl } from './components.ts';
 import { clipString, jsonCount, jsonEntries, jsonKind, jsonPreview, jsonScalar, type JsonKind } from './json.ts';
 
@@ -54,7 +54,7 @@ function node(key: string | null, value: unknown, depth: number, last: boolean, 
   if (kind === 'object') r.preview.textContent = jsonPreview(v as Record<string, unknown>); // folded: tells it apart (id, name…)
   r.key.append(...keyOf(key));
   r.open.textContent = open;
-  r.count.textContent = unit === 'items' ? _t('%s items', n) : _t('%s keys', n);
+  r.count.textContent = unit === 'items' ? plural(n, N_('%s item'), N_('%s items')) : plural(n, N_('%s key'), N_('%s keys'));
   r.folded.textContent = `…${close}${comma}`;
   r.close.textContent = `${close}${comma}`;
 

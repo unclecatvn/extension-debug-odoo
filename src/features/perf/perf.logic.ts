@@ -83,6 +83,13 @@ export function sessionLabel(session: string, today: string): string {
   return day === today ? time ?? session : `${day} ${time ?? ''}`.trim();
 }
 
+/** The head of an opened request: "#id · time · session · name". The session is named by its own date and time ("2026-10-02
+ * 09:14:03 Mitchell Admin"): when it carries one, the request's time (the row's "At" has it) is not said a second time. */
+export function requestMeta(r: Pick<ProfileRow, 'id' | 'create_date' | 'session' | 'name'>): string {
+  const sessionHasTime = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(r.session);
+  return [`#${r.id}`, r.create_date && !sessionHasTime ? r.create_date.slice(11, 19) : '', r.session, r.name].filter(Boolean).join(' · ');
+}
+
 /** The same statement, whatever the spacing: what groups the queries of one loop. */
 export const normalizeQuery = (q: string) => q.replace(/\s+/g, ' ').trim();
 

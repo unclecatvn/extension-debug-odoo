@@ -20,17 +20,23 @@
   <div class="note pad-x" data-ref="text"></div>
 </template>
 
-<!-- The field list. -->
+<!-- The field list; on the wide panel a table (panel.css, "Record › Fields"). -->
 <template data-tpl="fields">
-  <ul class="list" data-ref="list"></ul>
+  <ul class="list field-table" data-ref="list"></ul>
 </template>
 
-<!-- One field: name (click: copy), type, value (click: copy it), ↗ to the record it points to; its description below. -->
+<!-- One field: name (click: copy), type, its groups when restricted, value (click: copy it), ↗ to the record it points
+     to; its definition below. Wide, each is a column. -->
 <template data-tpl="field">
   <li data-ref="row">
     <div class="row" data-ref="line"></div>
     <div class="meta" data-ref="meta"></div>
   </li>
+</template>
+
+<!-- Its value and the ↗: one cell of the wide panel's table, the ↗ right after the value (narrow: no box of its own). -->
+<template data-tpl="value">
+  <span class="value-cell" data-ref="cell"></span>
 </template>
 
 <!-- A field with no value read (no record, or not readable). -->
@@ -47,7 +53,7 @@
       <button type="button" class="btn primary" data-ref="selected" data-i18n="text">Compare selected</button>
       <button type="button" class="btn primary" data-ref="compare" data-i18n="text">Compare with pinned</button>
       <button type="button" class="chip" data-ref="pin" data-i18n="text">Pin current record</button>
-      <span class="facet" data-ref="pinbox"><span data-ref="pinned"></span><button type="button" class="facet-x" data-ref="clear" title="Clear pin" aria-label="Clear pin" data-i18n="title,aria-label">×</button></span>
+      <span class="facet" data-ref="pinbox"><span data-ref="pinned"></span><button type="button" class="facet-x" data-ref="clear" title="Clear pin" aria-label="Clear pin" data-i18n="title,aria-label"></button></span>
     </div>
     <p class="note compare-intro pad-x" data-i18n="text">Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin.</p>
     <div class="compare-status pad-x" data-ref="status" role="status" aria-live="polite"></div>
