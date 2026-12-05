@@ -1151,9 +1151,9 @@ msgid "Module description"
 msgstr "モジュールの説明"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:265
-#: src/features/code/code.result.ts:304
-#: src/features/code/code.result.ts:331
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:324
+#: src/features/code/code.result.ts:352
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1218,30 +1218,23 @@ msgid "The server action returned nothing: was it run as code?"
 msgstr "サーバアクションが何も返しませんでした：コードとして実行されましたか？"
 
 #: src/features/code/code.history.ts:21
-#: src/features/code/code.result.ts:268
+#: src/features/code/code.result.ts:285
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "読み取り専用"
 
 #: src/features/code/code.history.ts:22
-#: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:269
-#: src/features/code/code.result.ts:271
-msgid "rolled back"
-msgstr "ロールバック済"
-
-#: src/features/code/code.history.ts:22
-#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:286
 msgid "dry run"
 msgstr "ドライラン"
 
 #: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:288
 msgid "saved"
 msgstr "保存済"
 
 #: src/features/code/code.history.ts:24
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:287
 msgid "writes committed"
 msgstr "書き込みをコミット済"
 
@@ -1287,8 +1280,8 @@ msgid "Executed code"
 msgstr "実行したコード"
 
 #: src/features/code/code.history.ts:69
-#: src/features/code/code.result.ts:267
-#: src/features/code/code.result.ts:331
+#: src/features/code/code.result.ts:284
+#: src/features/code/code.result.ts:352
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1390,7 +1383,6 @@ msgstr "CSV、Markdown、JSON としてコピー"
 msgid "Copy JSON"
 msgstr "JSON をコピー"
 
-#: src/features/code/code.result.ts:141
 #: src/features/code/code.result.ts:143
 #: src/features/view/view.tpl.html:36
 msgid "Copy"
@@ -1445,92 +1437,87 @@ msgstr "値なし"
 msgid "text · %s characters"
 msgstr "テキスト · %s 文字"
 
-#: src/features/code/code.result.ts:263
+#: src/features/code/code.result.ts:280
 msgid "No return value: end with return … to see one."
 msgstr "戻り値がありません：値を表示するには return … で終えてください。"
 
-#: src/features/code/code.result.ts:264
-#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:281
+#: src/features/code/code.result.ts:324
 msgid "ok"
 msgstr "成功"
 
-#: src/features/code/code.result.ts:269
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "ドライラン：コードは実際に実行され、その後すべての変更がロールバックされました。"
-
-#: src/features/code/code.result.ts:271
-#: src/features/code/code.result.ts:324
-msgid "Nothing was saved: the error rolled back all changes."
-msgstr "何も保存されていません：エラーによりすべての変更がロールバックされました。"
-
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:289
 msgid "%s call"
 msgstr "%s 回の呼び出し"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:289
 msgid "%s calls"
 msgstr "%s 回の呼び出し"
 
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:290
 msgid "%s writes not sent"
 msgstr "%s 件の書き込みを未送信"
 
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:290
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "ドライラン：以下の書き込みは送信されていないため、その後の読み取りでは古い値が返ります。"
 
-#: src/features/code/code.result.ts:274
+#: src/features/code/code.result.ts:291
 msgid "%s write call"
 msgstr "%s 件の書き込み呼び出し"
 
-#: src/features/code/code.result.ts:274
+#: src/features/code/code.result.ts:291
 msgid "%s write calls"
 msgstr "%s 件の書き込み呼び出し"
 
-#: src/features/code/code.result.ts:275
+#: src/features/code/code.result.ts:292
 msgid "page refreshed"
 msgstr "ページ更新済"
 
-#: src/features/code/code.result.ts:275
+#: src/features/code/code.result.ts:292
 msgid "page not refreshed"
 msgstr "ページ未更新"
 
-#: src/features/code/code.result.ts:282
-#: src/features/code/code.result.ts:289
-#: src/features/code/code.result.ts:301
-#: src/features/code/code.result.ts:303
+#: src/features/code/code.result.ts:299
+#: src/features/code/code.result.ts:307
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:323
 #: src/features/security/security.record.ts:146
 #: src/features/security/security.record.ts:147
 msgid "Result"
 msgstr "結果"
 
-#: src/features/code/code.result.ts:283
+#: src/features/code/code.result.ts:300
 msgid "Output"
 msgstr "出力"
 
-#: src/features/code/code.result.ts:284
+#: src/features/code/code.result.ts:301
 #: src/features/perf/perf.tab.ts:137
 msgid "Calls"
 msgstr "呼び出し数"
 
-#: src/features/code/code.result.ts:321
-#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:342
+#: src/features/code/code.result.ts:342
 msgid "Line %s"
 msgstr "%s 行目"
 
-#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:342
 msgid "Go to Line"
 msgstr "行へ移動"
 
-#: src/features/code/code.result.ts:323
+#: src/features/code/code.result.ts:344
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "このページの Content-Security-Policy によりブロックされました：Odoo の前段にあるプロキシの script-src を確認してください。"
 
-#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:345
+msgid "Nothing was saved: the error rolled back all changes."
+msgstr "何も保存されていません：エラーによりすべての変更がロールバックされました。"
+
+#: src/features/code/code.result.ts:351
 msgid "not sent"
 msgstr "未送信"
 
-#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:351
 msgid "write"
 msgstr "書き込み"
 

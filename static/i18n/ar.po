@@ -1151,9 +1151,9 @@ msgid "Module description"
 msgstr "وصف التطبيق"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:265
-#: src/features/code/code.result.ts:304
-#: src/features/code/code.result.ts:331
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:324
+#: src/features/code/code.result.ts:352
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1218,30 +1218,23 @@ msgid "The server action returned nothing: was it run as code?"
 msgstr "لم يُرجع إجراء الخادم شيئًا: هل شُغّل ككود؟"
 
 #: src/features/code/code.history.ts:21
-#: src/features/code/code.result.ts:268
+#: src/features/code/code.result.ts:285
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "للقراءة فقط"
 
 #: src/features/code/code.history.ts:22
-#: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:269
-#: src/features/code/code.result.ts:271
-msgid "rolled back"
-msgstr "تم التراجع"
-
-#: src/features/code/code.history.ts:22
-#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:286
 msgid "dry run"
 msgstr "تشغيل تجريبي"
 
 #: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:288
 msgid "saved"
 msgstr "محفوظ"
 
 #: src/features/code/code.history.ts:24
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:287
 msgid "writes committed"
 msgstr "الكتابة معتمدة"
 
@@ -1287,8 +1280,8 @@ msgid "Executed code"
 msgstr "الكود المنفَّذ"
 
 #: src/features/code/code.history.ts:69
-#: src/features/code/code.result.ts:267
-#: src/features/code/code.result.ts:331
+#: src/features/code/code.result.ts:284
+#: src/features/code/code.result.ts:352
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1390,7 +1383,6 @@ msgstr "نسخ كـ CSV أو Markdown أو JSON"
 msgid "Copy JSON"
 msgstr "نسخ JSON"
 
-#: src/features/code/code.result.ts:141
 #: src/features/code/code.result.ts:143
 #: src/features/view/view.tpl.html:36
 msgid "Copy"
@@ -1445,92 +1437,87 @@ msgstr "لا شيء"
 msgid "text · %s characters"
 msgstr "نص · %s حرف"
 
-#: src/features/code/code.result.ts:263
+#: src/features/code/code.result.ts:280
 msgid "No return value: end with return … to see one."
 msgstr "لا توجد قيمة مُرجعة: اختم بـ return … لرؤية قيمة."
 
-#: src/features/code/code.result.ts:264
-#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:281
+#: src/features/code/code.result.ts:324
 msgid "ok"
 msgstr "نجاح"
 
-#: src/features/code/code.result.ts:269
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "تشغيل تجريبي: نُفّذ الكود فعلًا، ثم تم التراجع عن كل تغييراته."
-
-#: src/features/code/code.result.ts:271
-#: src/features/code/code.result.ts:324
-msgid "Nothing was saved: the error rolled back all changes."
-msgstr "لم يُحفظ شيء: أدى الخطأ إلى التراجع عن كل التغييرات."
-
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:289
 msgid "%s call"
 msgstr "%s استدعاء"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:289
 msgid "%s calls"
 msgstr "%s استدعاءات"
 
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:290
 msgid "%s writes not sent"
 msgstr "%s عمليات كتابة لم تُرسل"
 
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:290
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "تشغيل تجريبي: لم تُرسل عمليات الكتابة أدناه؛ والقراءات اللاحقة تُظهر القيم القديمة."
 
-#: src/features/code/code.result.ts:274
+#: src/features/code/code.result.ts:291
 msgid "%s write call"
 msgstr "%s استدعاء كتابة"
 
-#: src/features/code/code.result.ts:274
+#: src/features/code/code.result.ts:291
 msgid "%s write calls"
 msgstr "%s استدعاءات كتابة"
 
-#: src/features/code/code.result.ts:275
+#: src/features/code/code.result.ts:292
 msgid "page refreshed"
 msgstr "تم تحديث الصفحة"
 
-#: src/features/code/code.result.ts:275
+#: src/features/code/code.result.ts:292
 msgid "page not refreshed"
 msgstr "لم تُحدَّث الصفحة"
 
-#: src/features/code/code.result.ts:282
-#: src/features/code/code.result.ts:289
-#: src/features/code/code.result.ts:301
-#: src/features/code/code.result.ts:303
+#: src/features/code/code.result.ts:299
+#: src/features/code/code.result.ts:307
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:323
 #: src/features/security/security.record.ts:146
 #: src/features/security/security.record.ts:147
 msgid "Result"
 msgstr "النتيجة"
 
-#: src/features/code/code.result.ts:283
+#: src/features/code/code.result.ts:300
 msgid "Output"
 msgstr "المخرجات"
 
-#: src/features/code/code.result.ts:284
+#: src/features/code/code.result.ts:301
 #: src/features/perf/perf.tab.ts:137
 msgid "Calls"
 msgstr "الاستدعاءات"
 
-#: src/features/code/code.result.ts:321
-#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:342
+#: src/features/code/code.result.ts:342
 msgid "Line %s"
 msgstr "السطر %s"
 
-#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:342
 msgid "Go to Line"
 msgstr "الانتقال إلى السطر"
 
-#: src/features/code/code.result.ts:323
+#: src/features/code/code.result.ts:344
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "محظور بسبب Content-Security-Policy لهذه الصفحة: تحقق من script-src على الوكيل (proxy) أمام Odoo."
 
-#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:345
+msgid "Nothing was saved: the error rolled back all changes."
+msgstr "لم يُحفظ شيء: أدى الخطأ إلى التراجع عن كل التغييرات."
+
+#: src/features/code/code.result.ts:351
 msgid "not sent"
 msgstr "لم يُرسل"
 
-#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:351
 msgid "write"
 msgstr "كتابة"
 

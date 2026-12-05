@@ -1189,24 +1189,35 @@ button[data-tip] { cursor: pointer; }
 .snippet-name { justify-self: start; border: 0; background: none; color: var(--accent); font-weight: 600; padding: 2px 0; text-align: start; cursor: pointer; }
 .snippet-name:hover { text-decoration: underline; }
 /* the result: its summary line (✓ what came back · how long · what became of the writes), the value's tools at its end */
-#code .ide-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 40px; padding: 6px var(--in); border-bottom: 1px solid var(--line); }
-#code .ide-sums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; max-width: 100%; }
+#code .ide-summary { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px var(--in); border-bottom: 1px solid var(--line); }
+#code .ide-summary > .ide-ptabs { flex: none; align-self: stretch; min-height: 0; margin-block: -6px; margin-inline-end: 4px; padding-inline: 0; background: none; box-shadow: none; } /* the tabs first on the line, their underline on its rule */
+/* the facts take the room between the tabs and the tools, the tools (nowrap, at the end) after them; the layout is the
+   row's data-fit (code.result.ts → fitSummary): `line` all on one row, `bar` the tabs and the tools on the first row and the
+   facts a status line under a rule, `stack` the tabs alone on the first row, the facts and the tools under it */
+#code .ide-facts { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+#code .ide-facts > .ide-sums { flex: 1; min-width: 0; }
+#code .ide-facts > .value-tools { flex: none; }
+#code .ide-summary[data-fit=line] .ide-sums { flex-wrap: nowrap; }
+#code .ide-sums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; max-width: 100%; } /* the facts set apart by room alone, no separator */
 #code .ide-sums > .sum { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
 #code .ide-sums > .sum[data-icon] { --ic: 14px; font-weight: 600; }
 #code .ide-sums > .sum.ok { color: var(--fg); }
 #code .ide-sums > .sum.ok::before { color: var(--ok); }
 #code .ide-sums > .sum.err { color: var(--err); }
-#code .ide-sums > .sum:has(+ .sum)::after { content: '·'; } /* the item's own: a wrapped line never starts with it */
-.value-tools { flex-wrap: nowrap; align-items: center; gap: 4px; order: 2; }
-/* a spring between the facts and the tools: it takes the room left, so the tools sit at the line's end; when the facts
-   need the whole line (they wrap as one block) the tools go under them, from its start (the spring, 0 wide, stays above) */
-#code .ide-summary::after { content: ''; flex: 1 0 0; order: 1; margin-inline-start: -16px; } /* its gap taken back: it always fits on the facts' line */
+.value-tools { flex-wrap: nowrap; align-items: center; gap: 4px; }
 .value-tools .seg button { min-height: 24px; padding: 2px 8px; }
 .value-tools .chip { padding: 1px 8px; font-size: var(--fs-xs); }
 .value-tools .chip.icon { display: inline-grid; place-items: center; width: 24px; padding: 0; }
 .value-tools .chip.icon::before { margin: 0; }
 #code .result-body { padding: 12px var(--in); }
 #code .ide-result { container-type: inline-size; }
+#code .ide-summary:not([data-fit=line]) { flex-wrap: wrap; gap: 0 12px; padding-top: 0; }
+#code .ide-summary:not([data-fit=line]) > .ide-ptabs { min-height: 36px; margin-block: 0; margin-inline-end: 0; }
+#code .ide-summary[data-fit=bar] > .ide-facts { display: contents; }
+#code .ide-summary[data-fit=bar] .value-tools { order: 1; margin-inline-start: auto; }
+#code .ide-summary[data-fit=bar] .ide-sums { order: 2; flex: 1 0 calc(100% + 2 * var(--in)); max-width: none; margin-inline: calc(-1 * var(--in)); padding: 6px var(--in) 0; border-top: 1px solid var(--line); }
+#code .ide-summary[data-fit=stack] > .ide-ptabs { flex: 1 0 calc(100% + 2 * var(--in)); margin-inline: calc(-1 * var(--in)); padding-inline: var(--in); box-shadow: inset 0 -1px var(--line); }
+#code .ide-summary[data-fit=stack] > .ide-facts { flex: 1 0 100%; padding-top: 6px; }
 .value-box { display: flex; flex-direction: column; gap: 6px; }
 #code .value-box .table-wrap { max-height: none; margin: 0 calc(-1 * var(--in)); border: 0; border-radius: 0; }
 #code .value-box .result-table :is(th, td):first-child { padding-inline-start: var(--in); } /* the first column on the content's edge, the rules out to the block's */
@@ -1285,7 +1296,8 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   #code .ide-panel { grid-area: panel; }
   #code .ide-panel:empty { display: none; }
   #code .ide-aside { grid-area: aside; }
-  #code :is(.ide-panel > .ide-result > .ide-ptabs, .aside-head) { position: sticky; top: 0; z-index: 2; }
+  #code :is(.ide-panel > .ide-result > .ide-summary, .aside-head) { position: sticky; top: 0; z-index: 2; }
+  #code .ide-panel > .ide-result > .ide-summary { background: var(--bg); }
   #code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 28px); } /* the numbers 16px in */
   #code .editor-body pre.hl, #code textarea.code { padding-block: 12px; }
   #code .ide-strip > .run-split { margin-inline: 4px 12px; }
@@ -1333,7 +1345,7 @@ textarea.code { max-height: none; }
 .history-run { display: flex; flex-direction: column; }
 .history-run > .loading { padding: 12px var(--in); }
 .history-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 0 var(--in) 8px; }
-.history-head::after { content: ''; flex: 1 0 0; order: 1; margin-inline-start: -16px; } /* a spring, as the summary's: the actions at the end, or under it from its start */
+.history-head::after { content: ''; flex: 1 0 0; order: 1; margin-inline-start: -16px; } /* a spring: the actions at the end, or under it from its start */
 .history-ran { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; max-width: 100%; font-size: var(--fs-xs); }
 .history-ran > code { font-size: var(--fs-xs); }
 .history-ran > .muted { overflow-wrap: anywhere; }

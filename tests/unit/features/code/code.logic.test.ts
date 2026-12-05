@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
-  pythonSyntaxError, rankSuggestions, shownType, smartEdit, tokenize, toCsv, toMarkdown,
+  pythonSyntaxError, rankSuggestions, shownType, smartEdit, summaryFit, tokenize, toCsv, toJson, toMarkdown,
 } from '../../../../src/features/code/code.logic.ts';
 
 test('codeKey: one code per Odoo and language', () => {
@@ -130,4 +130,11 @@ test('columnsOf: the first row\'s key order (not alphabetical), id first, keys m
   assert.deepEqual(columnsOf([{ id: 1, name: 'A', login: 'a', login_date: false }]), ['id', 'name', 'login', 'login_date']);
   assert.deepEqual(columnsOf([{ name: 'A', login: 'a', id: 1 }]), ['id', 'name', 'login']);
   assert.deepEqual(columnsOf([{ id: 1, z: 1, b: 2 }, { id: 2, b: 3, a: 4, y: 5 }]), ['id', 'z', 'b', 'a', 'y']);
+});
+
+test('summaryFit: one line, else the tabs with the tools, else the tabs alone', () => {
+  assert.equal(summaryFit(80, 150, 190, 500), 'line');
+  assert.equal(summaryFit(80, 150, 190, 400), 'bar'); // 80 + 150 + 190 + 24 > 400, 80 + 190 + 12 fits
+  assert.equal(summaryFit(230, 150, 290, 400), 'stack'); // the tabs and the tools alone do not fit
+  assert.equal(summaryFit(80, 150, 0, 300), 'line'); // no tools (a run without a value)
 });

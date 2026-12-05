@@ -1151,9 +1151,9 @@ msgid "Module description"
 msgstr "Deskripsi modul"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:265
-#: src/features/code/code.result.ts:304
-#: src/features/code/code.result.ts:331
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:324
+#: src/features/code/code.result.ts:352
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1218,30 +1218,23 @@ msgid "The server action returned nothing: was it run as code?"
 msgstr "Action server tidak mengembalikan apa pun: apakah dijalankan sebagai kode?"
 
 #: src/features/code/code.history.ts:21
-#: src/features/code/code.result.ts:268
+#: src/features/code/code.result.ts:285
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "hanya baca"
 
 #: src/features/code/code.history.ts:22
-#: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:269
-#: src/features/code/code.result.ts:271
-msgid "rolled back"
-msgstr "di-rollback"
-
-#: src/features/code/code.history.ts:22
-#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:286
 msgid "dry run"
 msgstr "dry run"
 
 #: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:288
 msgid "saved"
 msgstr "disimpan"
 
 #: src/features/code/code.history.ts:24
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:287
 msgid "writes committed"
 msgstr "penulisan di-commit"
 
@@ -1287,8 +1280,8 @@ msgid "Executed code"
 msgstr "Kode yang dijalankan"
 
 #: src/features/code/code.history.ts:69
-#: src/features/code/code.result.ts:267
-#: src/features/code/code.result.ts:331
+#: src/features/code/code.result.ts:284
+#: src/features/code/code.result.ts:352
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1390,7 +1383,6 @@ msgstr "Salin sebagai CSV, Markdown, atau JSON"
 msgid "Copy JSON"
 msgstr "Salin JSON"
 
-#: src/features/code/code.result.ts:141
 #: src/features/code/code.result.ts:143
 #: src/features/view/view.tpl.html:36
 msgid "Copy"
@@ -1445,92 +1437,87 @@ msgstr "kosong"
 msgid "text · %s characters"
 msgstr "teks · %s karakter"
 
-#: src/features/code/code.result.ts:263
+#: src/features/code/code.result.ts:280
 msgid "No return value: end with return … to see one."
 msgstr "Tidak ada nilai kembalian: akhiri dengan return … untuk melihatnya."
 
-#: src/features/code/code.result.ts:264
-#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:281
+#: src/features/code/code.result.ts:324
 msgid "ok"
 msgstr "ok"
 
-#: src/features/code/code.result.ts:269
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "Dry run: kode benar-benar dijalankan, lalu semua perubahannya di-rollback."
-
-#: src/features/code/code.result.ts:271
-#: src/features/code/code.result.ts:324
-msgid "Nothing was saved: the error rolled back all changes."
-msgstr "Tidak ada yang disimpan: error ini me-rollback semua perubahan."
-
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:289
 msgid "%s call"
 msgstr "%s panggilan"
 
-#: src/features/code/code.result.ts:272
+#: src/features/code/code.result.ts:289
 msgid "%s calls"
 msgstr "%s panggilan"
 
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:290
 msgid "%s writes not sent"
 msgstr "%s penulisan tidak dikirim"
 
-#: src/features/code/code.result.ts:273
+#: src/features/code/code.result.ts:290
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "Dry run: penulisan di bawah tidak dikirim; pembacaan berikutnya menampilkan nilai lama."
 
-#: src/features/code/code.result.ts:274
+#: src/features/code/code.result.ts:291
 msgid "%s write call"
 msgstr "%s panggilan tulis"
 
-#: src/features/code/code.result.ts:274
+#: src/features/code/code.result.ts:291
 msgid "%s write calls"
 msgstr "%s panggilan tulis"
 
-#: src/features/code/code.result.ts:275
+#: src/features/code/code.result.ts:292
 msgid "page refreshed"
 msgstr "halaman dimuat ulang"
 
-#: src/features/code/code.result.ts:275
+#: src/features/code/code.result.ts:292
 msgid "page not refreshed"
 msgstr "halaman tidak dimuat ulang"
 
-#: src/features/code/code.result.ts:282
-#: src/features/code/code.result.ts:289
-#: src/features/code/code.result.ts:301
-#: src/features/code/code.result.ts:303
+#: src/features/code/code.result.ts:299
+#: src/features/code/code.result.ts:307
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:323
 #: src/features/security/security.record.ts:146
 #: src/features/security/security.record.ts:147
 msgid "Result"
 msgstr "Hasil"
 
-#: src/features/code/code.result.ts:283
+#: src/features/code/code.result.ts:300
 msgid "Output"
 msgstr "Output"
 
-#: src/features/code/code.result.ts:284
+#: src/features/code/code.result.ts:301
 #: src/features/perf/perf.tab.ts:137
 msgid "Calls"
 msgstr "Panggilan"
 
-#: src/features/code/code.result.ts:321
-#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:342
+#: src/features/code/code.result.ts:342
 msgid "Line %s"
 msgstr "Baris %s"
 
-#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:342
 msgid "Go to Line"
 msgstr "Ke baris"
 
-#: src/features/code/code.result.ts:323
+#: src/features/code/code.result.ts:344
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "Diblokir oleh Content-Security-Policy halaman ini: periksa script-src di proxy di depan Odoo."
 
-#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:345
+msgid "Nothing was saved: the error rolled back all changes."
+msgstr "Tidak ada yang disimpan: error ini me-rollback semua perubahan."
+
+#: src/features/code/code.result.ts:351
 msgid "not sent"
 msgstr "tidak dikirim"
 
-#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:351
 msgid "write"
 msgstr "tulis"
 

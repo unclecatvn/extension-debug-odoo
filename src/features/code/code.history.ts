@@ -19,8 +19,8 @@ const file = (entry: HistoryEntry) => entry.lang === 'python' ? 'console.py' : '
 /** How it ran, in the words of a result's summary (code.result.ts → resultView): what became of its writes. */
 function ran(entry: HistoryEntry, ok: boolean): string {
   if (entry.mode === 'read') return _t('read-only');
-  if (entry.mode === 'dry') return entry.lang === 'python' ? _t('rolled back') : _t('dry run');
-  if (entry.lang === 'python') return ok ? _t('saved') : _t('rolled back');
+  if (entry.mode === 'dry') return entry.lang === 'python' ? '' : _t('dry run'); // Python's rollback is not said, as in the summary
+  if (entry.lang === 'python') return ok ? _t('saved') : '';
   return ok ? _t('writes committed') : ''; // JavaScript that failed: what it sent before is not known here
 }
 const ok = (entry: HistoryEntry) => entry.outcome.kind === 'error' ? false : entry.outcome.kind === 'result' ? entry.outcome.result.ok : entry.outcome.ok;

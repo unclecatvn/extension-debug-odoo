@@ -15,7 +15,7 @@ import { jsonView } from '../../ui/json-view.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { RunResult } from './code.injected.ts';
 import {
-  callStats, columnType, columnsOf, shownType, isRecordset, kindOf, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
+  callStats, columnType, columnsOf, shownType, isRecordset, kindOf, summaryFit, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
 } from './code.logic.ts';
 import { box, button, link, row, text, tpl } from './code.ui.ts';
 import { facts, segmented, subnav } from '../../ui/parts.ts';
@@ -138,7 +138,7 @@ function valueTools(value: unknown, typed: HTMLElement, json: HTMLElement, rows:
   const seg = segmented<typeof showAs>([['value', rows ? _t('Table') : _t('Value')], ['json', 'JSON']], showAs, show);
   seg.setAttribute('aria-label', _t('Show as'));
   const copy = button('', () => {}, 'chip', rows ? _t('Copy as CSV, Markdown or JSON') : _t('Copy JSON'));
-  copy.append(_t('Copy'), icon('chevron-down'));
+  copy.append(icon('copy'), icon('chevron-down')); // icon only: the tooltip and the name say what it copies
   const copied = (make: () => string) => () => { void copyText(make()).then(() => { copy.classList.add('copied'); setTimeout(() => copy.classList.remove('copied'), 1000); }); };
   const list = menu(_t('Copy'));
   menuButton(copy, list, () => [
@@ -250,12 +250,29 @@ export interface ResultOptions { lang: Lang; refreshed?: { ok: true } | { error:
 
 type View = 'result' | 'output' | 'calls';
 
-/** The whole result of a run, as a panel: its tabs (Result; Output when it printed; Calls when it called the server, in
- * JavaScript), a summary line (✓ what came back · how long · what became of its writes) ending with the value's tools,
- * then the tab open. */
+/** The row's layout from what it holds (panel.css `[data-fit]`): measured by the parts' own widths, which the layout does
+ * not change, so it never flips back and forth; again whenever the row's width does, and when a tab shows or hides the tools. */
+function fitSummary(summary: HTMLElement, nav: HTMLElement, sums: HTMLElement, tools?: HTMLElement): () => void {
+  const fit = () => {
+    if (!summary.isConnected) return;
+    const w = (e: Element) => (e as HTMLElement).offsetWidth;
+    const style = getComputedStyle(summary);
+    const room = summary.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd);
+    const tabs = [...nav.children].reduce((n, b) => n + w(b), 0) + 16 * (nav.childElementCount - 1) + 4;
+    const facts = [...sums.children].reduce((n, b) => n + w(b), 0) + parseFloat(getComputedStyle(sums).columnGap) * (sums.childElementCount - 1);
+    summary.dataset.fit = summaryFit(tabs, facts, tools && !tools.hidden ? w(tools) : 0, room);
+  };
+  summary.dataset.fit = 'line';
+  new ResizeObserver(fit).observe(summary); // fires when it is first shown too, before it is painted
+  return fit;
+}
+
+/** The whole result of a run, as a panel: one line of its tabs (Result; Output when it printed; Calls when it called the
+ * server, in JavaScript), its summary (✓ what came back · how long · what became of its writes) and the value's tools at
+ * its end, then the tab open. */
 export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promise<HTMLElement> {
   const stats = callStats(r.calls);
-  const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
+  const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, facts: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
   const sum = (value: string, cls = '', hint = '') => { const s = text(value, `sum${cls ? ` ${cls}` : ''}`, hint); t.sums.append(s); return s; };
   let value: ValueView | null = null;
   if (!r.ok && r.error) t.value.append(errorView(r, o));
@@ -266,23 +283,24 @@ export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promis
   if (value?.model) sum(value.model, 'mono');
   sum(_t('%s ms', r.ms));
   if (r.mode === 'read') sum(_t('read-only'));
-  else if (r.mode === 'dry') sum(o.lang === 'python' ? _t('rolled back') : _t('dry run'), '', o.lang === 'python' ? _t('Dry run: the code really ran, then all its changes were rolled back.') : '');
+  else if (r.mode === 'dry') { if (o.lang === 'js') sum(_t('dry run')); } // Python's rollback is not said: the run's mode says it
   else if (o.lang === 'js') sum(_t('writes committed'));
-  else sum(r.ok ? _t('saved') : _t('rolled back'), '', r.ok ? '' : _t('Nothing was saved: the error rolled back all changes.'));
+  else if (r.ok) sum(_t('saved')); // failed: the error's box says nothing was saved
   if (o.lang === 'js') sum(plural(stats.total, N_('%s call'), N_('%s calls')));
   if (stats.held) sum(_t('%s writes not sent', stats.held), '', _t('Dry run: the writes below were not sent; later reads show the old values.'));
   else if (stats.writes) sum(plural(stats.writes, N_('%s write call'), N_('%s write calls')));
   if (o.refreshed) sum('ok' in o.refreshed ? _t('page refreshed') : _t('page not refreshed'), '', 'ok' in o.refreshed ? '' : _t(o.refreshed.error));
   const tools = row(...value?.tools ?? []);
   tools.classList.add('value-tools');
-  if (value) t.summary.append(tools);
+  if (value) t.facts.append(tools);
   for (const line of r.out) t.prints.append(printLine(line, f));
   t.calls.append(...callList(r.calls));
   // the tabs: Output and Calls only when there is something in them, a count beside each
   const views: [View, string][] = [['result', _t('Result')]];
   if (r.out.length) views.push(['output', _t('Output')]);
   if (r.calls.length) views.push(['calls', _t('Calls')]);
-  const open = (v: View) => { t.value.hidden = v !== 'result'; t.prints.hidden = v !== 'output'; t.calls.hidden = v !== 'calls'; tools.hidden = v !== 'result'; };
+  let refit = () => {};
+  const open = (v: View) => { t.value.hidden = v !== 'result'; t.prints.hidden = v !== 'output'; t.calls.hidden = v !== 'calls'; tools.hidden = v !== 'result'; refit(); };
   const first: View = r.ok && !r.hasValue && r.out.length ? 'output' : 'result'; // nothing returned: what it printed
   const nav = subnav(views, first, open);
   nav.className = 'ide-ptabs';
@@ -290,14 +308,16 @@ export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promis
   const counts: Record<View, number> = { result: 0, output: r.out.length, calls: r.calls.length };
   views.forEach(([v], i) => { if (counts[v]) nav.children[i]!.append(pill(String(counts[v]))); });
   open(first);
-  t.root.prepend(nav);
+  t.summary.prepend(nav); // the tabs and the summary: one line
+  refit = fitSummary(t.summary, nav, t.sums, value ? tools : undefined);
+  refit();
   return t.root;
 }
 
 /** A run with no value to show (it failed before giving one, or its value was not kept), as a result's panel all the
  * same: the tab Result, a summary line (✓ ok or ✗ error, then `facts`: how long, how it ran), then `body`. */
 export function plainView(ok: boolean, facts: readonly string[], body: readonly Node[]): HTMLElement {
-  const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
+  const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, facts: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
   const nav = subnav<View>([['result', _t('Result')]], 'result', () => {});
   nav.className = 'ide-ptabs';
   nav.setAttribute('aria-label', _t('Result'));
@@ -306,7 +326,8 @@ export function plainView(ok: boolean, facts: readonly string[], body: readonly 
   t.sums.append(head, ...facts.map((f) => text(f, 'sum')));
   t.value.append(...body);
   t.prints.hidden = t.calls.hidden = true;
-  t.root.prepend(nav);
+  t.summary.prepend(nav); // the tabs and the summary: one line
+  fitSummary(t.summary, nav, t.sums)();
   return t.root;
 }
 

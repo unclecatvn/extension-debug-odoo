@@ -452,3 +452,19 @@ export function smartEdit(value: string, start: number, end: number, key: string
   if (next && !/[\s)\]}.,;:]/.test(next)) return null;
   return { from: start, to: end, text: key + close, select: [start + 1, start + 1] };
 }
+
+// ---------- the result's summary row ----------
+
+/** How the result's first row is laid out (code.result.ts, panel.css `[data-fit]`): `line` the tabs, the facts and the tools
+ * on one row; `bar` the tabs and the tools on the first row, the facts a status line under it; `stack` the tabs alone on the
+ * first row, the facts and the tools under it. */
+export type SummaryFit = 'line' | 'bar' | 'stack';
+
+/** The widest layout the row's `room` allows, from the widths of its parts (each one's own, whatever the layout): the
+ * facts never wrap on a `line`; the tabs and the tools share a `bar`'s row; else they have a row each. `gap` is the space
+ * between two parts of a row. */
+export function summaryFit(tabsW: number, factsW: number, toolsW: number, room: number, gap = 12): SummaryFit {
+  if (tabsW + factsW + toolsW + 2 * gap <= room) return 'line';
+  if (tabsW + toolsW + gap <= room) return 'bar';
+  return 'stack';
+}
