@@ -38,10 +38,13 @@ async function show(tab, keys = null, ready = null) {
   await panel.$eval('main', (m) => { m.scrollTop = 0; });
 }
 
+/** Full screen (on) or back to the floating panel (off), from the window mode's menu. */
 async function full(on) {
-  const now = await panel.$eval('#full', (b) => b.getAttribute('aria-pressed') === 'true');
-  if (now !== on) await click('#full');
-  await panel.waitForFunction((on) => document.querySelector('#full').getAttribute('aria-pressed') === String(on), {}, on);
+  const mode = on ? 'full' : 'floating';
+  if (await panel.$eval('#win-mode', (b) => b.dataset.mode) === mode) return;
+  await click('#win-mode');
+  await click(`#win-menu [data-mode="${mode}"]`);
+  await panel.waitForFunction((mode) => document.querySelector('#win-mode').dataset.mode === mode, {}, mode);
 }
 
 async function shot(name) {

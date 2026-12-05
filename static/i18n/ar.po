@@ -19,44 +19,45 @@ msgstr "جارٍ الاتصال…"
 msgid "Reload Data"
 msgstr "إعادة تحميل البيانات"
 
-#: src/entrypoints/panel/index.html:21
-msgid "Open in Its Own Window (for a second screen)"
-msgstr "فتح في نافذة مستقلة (لشاشة ثانية)"
-
-#: src/entrypoints/panel/index.html:21
-msgid "Open in Its Own Window"
-msgstr "فتح في نافذة مستقلة"
-
 #: src/entrypoints/panel/index.html:22
-#: src/entrypoints/panel/index.html:22
-msgid "Back into the Odoo Page"
-msgstr "إعادة إلى صفحة Odoo"
-
 #: src/entrypoints/panel/index.html:23
-msgid "Dock to the Side (the page makes room beside the panel)"
-msgstr "تثبيت على الجانب (تُفسح الصفحة مكانًا بجانب اللوحة)"
-
-#: src/entrypoints/panel/index.html:23
-msgid "Dock to the Side"
-msgstr "تثبيت على الجانب"
+msgid "Window Mode"
+msgstr "وضع النافذة"
 
 #: src/entrypoints/panel/index.html:24
-msgid "Full Screen (Esc to exit)"
-msgstr "ملء الشاشة (Esc للخروج)"
+msgid "Floating"
+msgstr "عائمة"
 
-#: src/entrypoints/panel/index.html:24
+#: src/entrypoints/panel/index.html:25
+msgid "Docked to the Side"
+msgstr "مثبتة على الجانب"
+
+#: src/entrypoints/panel/index.html:26
 msgid "Full Screen"
 msgstr "ملء الشاشة"
 
-#: src/entrypoints/panel/index.html:25
+#: src/entrypoints/panel/index.html:28
+msgid "Open in Its Own Window (for a second screen)"
+msgstr "فتح في نافذة مستقلة (لشاشة ثانية)"
+
+#: src/entrypoints/panel/index.html:28
+msgid "Open in Its Own Window"
+msgstr "فتح في نافذة مستقلة"
+
+#: src/entrypoints/panel/index.html:30
+#: src/entrypoints/panel/index.html:30
+msgid "Back into the Odoo Page"
+msgstr "إعادة إلى صفحة Odoo"
+
+#: src/entrypoints/panel/index.html:31
 msgid "Minimize (the Odoo Debug button reopens it)"
 msgstr "تصغير (زر Odoo Debug يعيد فتحها)"
 
-#: src/entrypoints/panel/index.html:25
+#: src/entrypoints/panel/index.html:31
 msgid "Minimize"
 msgstr "تصغير"
 
-#: src/entrypoints/panel/index.html:29
+#: src/entrypoints/panel/index.html:35
 #: src/features/security/security.tab.ts:61
 #: src/features/translations/translations.find.ts:69
 #: src/features/translations/translations.tab.ts:36
@@ -64,7 +65,7 @@ msgstr "تصغير"
 msgid "Record"
 msgstr "السجل"
 
-#: src/entrypoints/panel/index.html:30
+#: src/entrypoints/panel/index.html:36
 #: src/features/translations/translations.find.ts:70
 #: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:28
@@ -72,67 +73,71 @@ msgstr "السجل"
 msgid "View"
 msgstr "العرض"
 
-#: src/entrypoints/panel/index.html:31
+#: src/entrypoints/panel/index.html:37
 msgid "RPC"
 msgstr "RPC"
 
-#: src/entrypoints/panel/index.html:32
+#: src/entrypoints/panel/index.html:38
 msgid "Security"
 msgstr "الأمن"
 
-#: src/entrypoints/panel/index.html:33
+#: src/entrypoints/panel/index.html:39
 msgid "Translations"
 msgstr "الترجمات"
 
-#: src/entrypoints/panel/index.html:34
+#: src/entrypoints/panel/index.html:40
 #: src/features/apps/apps.ui.ts:61
 msgid "Apps"
 msgstr "التطبيقات"
 
-#: src/entrypoints/panel/index.html:35
+#: src/entrypoints/panel/index.html:41
 #: src/features/apps/apps.module.ts:46
 #: src/features/menus/menus.logic.ts:13
 msgid "Menus"
 msgstr "القوائم"
 
-#: src/entrypoints/panel/index.html:36
+#: src/entrypoints/panel/index.html:42
 msgid "Perf"
 msgstr "الأداء"
 
-#: src/entrypoints/panel/index.html:37
+#: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:65
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "الكود"
 
-#: src/entrypoints/panel/index.ts:57
 #: src/entrypoints/panel/index.ts:58
+#: src/entrypoints/panel/index.ts:59
 msgid "Cannot read this page: %s"
 msgstr "تعذّرت قراءة هذه الصفحة: %s"
 
-#: src/entrypoints/panel/index.ts:57
+#: src/entrypoints/panel/index.ts:58
 msgid "The current tab is not an Odoo page."
 msgstr "علامة التبويب الحالية ليست صفحة Odoo."
 
-#: src/entrypoints/panel/index.ts:60
+#: src/entrypoints/panel/index.ts:61
 msgid "Not available on Odoo %s: %s"
 msgstr "غير متاح على Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:108
+#: src/entrypoints/panel/index.ts:109
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s غير مُختبَر: يُستخدم دعم Odoo %s، وقد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s أقدم من كل الإصدارات المدعومة: قد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:110
+#: src/entrypoints/panel/index.ts:111
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "تفتقد قاعدة البيانات هذه حقولًا تتوقعها اللوحة في Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:117
+#: src/entrypoints/panel/index.ts:118
 msgid "Odoo %s, supported"
 msgstr "Odoo %s، مدعوم"
+
+#: src/entrypoints/panel/index.ts:229
+msgid "Window Mode: %s"
+msgstr "وضع النافذة: %s"
 
 #: src/entrypoints/panel/panel.tpl.html:5
 msgid "Not an Odoo page"
@@ -1187,7 +1192,7 @@ msgstr "بانتظار التثبيت"
 #: src/features/code/code.data.ts:24
 #: src/features/code/code.data.ts:35
 #: src/features/code/code.data.ts:89
-#: src/features/menus/menus.tab.ts:42
+#: src/features/menus/menus.tab.ts:43
 #: src/features/perf/perf.data.ts:95
 #: src/features/rpc/rpc.tab.ts:256
 #: src/odoo/rpc.ts:30
@@ -1849,15 +1854,15 @@ msgstr "التسلسلات"
 msgid "Mail Templates"
 msgstr "قوالب البريد"
 
-#: src/features/menus/menus.tab.ts:24
+#: src/features/menus/menus.tab.ts:25
 msgid "Needs Access Rights (base.group_erp_manager)."
 msgstr "يتطلب صلاحيات الوصول (base.group_erp_manager)."
 
-#: src/features/menus/menus.tab.ts:51
+#: src/features/menus/menus.tab.ts:52
 msgid "Menu · model"
 msgstr "القائمة · النموذج"
 
-#: src/features/menus/menus.tab.ts:51
+#: src/features/menus/menus.tab.ts:52
 #: src/features/translations/translations.find.ts:67
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53

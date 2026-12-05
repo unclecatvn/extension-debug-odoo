@@ -100,7 +100,23 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .icon-btn:disabled { opacity: .4; pointer-events: none; } /* the window buttons, until the panel knows its tab */
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
 .icon-btn.spin::before { animation: spin .8s linear infinite; }
-.icon-btn[aria-pressed=true]:not(#full) { color: var(--accent); background: var(--accent-soft); } /* on: docked to the side (full screen changes its icon instead) */
+/* the window mode: one button, its icon the mode the panel is in, a chevron for its menu (docs/UI.md → Shell) */
+#win-mode { anchor-name: --win-mode; grid-auto-flow: column; gap: 1px; width: auto; padding-inline: 4px 2px; }
+#win-mode::after { content: ''; width: 12px; height: 12px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+#win-mode[aria-expanded=true] { background: var(--hover); color: var(--fg); }
+/* a menu: what opens over the content, under the button that opens it (a popover: the top layer, Esc and a click outside close it) */
+.menu { position-anchor: --win-mode; position-area: block-end span-inline-start; position-try-fallbacks: flip-inline; inset: auto; margin: 4px 0 0;
+  min-width: 200px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }
+.menu:popover-open { display: flex; flex-direction: column; }
+.menu [role^=menuitem] { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 4px 8px; border: 0; border-radius: 4px; background: none; color: var(--fg);
+  font-size: var(--fs-sm); font-weight: 400; text-align: start; white-space: nowrap; }
+.menu [role^=menuitem] > span { flex: 1; }
+.menu [role^=menuitem]::before { color: var(--muted); }
+.menu [role^=menuitem]:is(:hover, :focus-visible) { background: var(--hover); }
+.menu [role=menuitemradio]::after { content: ''; flex: none; width: 14px; height: 14px; } /* the column of the tick, the same in every row */
+.menu [aria-checked=true]::after { background: var(--accent); mask: var(--icon) center / contain no-repeat; }
+.menu kbd { font: var(--fs-xs) var(--mono); color: var(--muted); }
+.menu [role=separator] { height: 1px; margin: 4px 0; background: var(--line); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
@@ -122,7 +138,6 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
   .context { order: 0; flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
   .context > * { flex: none; }
   .context > .model { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .brand-row .icon-btn { width: 26px; height: 26px; } /* five of them now: each gives 2px back to the model's name */
   .brand-row, .context { gap: 4px; }
   .context > .model wbr { display: none; } /* one line here: a long name is cut with …, not broken after a dot (a <wbr> breaks even where nothing wraps) */
   .context > .status-text { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -162,16 +177,17 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=refresh] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8'/><path d='M21 3v5h-5'/></svg>"); }
 [data-icon=minimize] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M5 12h14'/></svg>"); }
 [data-icon=expand] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='m21 3-7 7'/><path d='m3 21 7-7'/><path d='M9 21H3v-6'/></svg>"); }
-[data-icon=shrink], #full[aria-pressed=true], .graph-bar .chip[data-icon=expand][aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m14 10 7-7'/><path d='M20 10h-6V4'/><path d='m3 21 7-7'/><path d='M4 14h6v6'/></svg>"); }
+[data-icon=shrink], .graph-bar .chip[data-icon=expand][aria-pressed=true] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m14 10 7-7'/><path d='M20 10h-6V4'/><path d='m3 21 7-7'/><path d='M4 14h6v6'/></svg>"); }
 [data-icon=detach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>"); }
+[data-icon=floating] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4'/><rect width='10' height='7' x='12' y='13' rx='2'/></svg>"); }
 [data-icon=dock] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M15 3v18'/></svg>"); }
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
 [data-icon=external], a[target=_blank], .opens-tab { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
 /* a pressed chip is ticked; not Code's Snippets / History / ?, icon buttons that keep their own icon when open (as the
    header's dock): alone on the narrow panel, a ✓ in its place said "on", not which pane */
-[data-icon=check], .chip[aria-pressed=true]:not(.aside-btn), .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
-[data-icon=chevron-down] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m6 9 6 6 6-6'/></svg>"); }
+[data-icon=check], .menu [aria-checked=true]::after, .chip[aria-pressed=true]:not(.aside-btn), .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
+[data-icon=chevron-down], #win-mode::after { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m6 9 6 6 6-6'/></svg>"); }
 [data-icon=chevron-right], summary, tbody.foldable .mx-section th { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m9 18 6-6-6-6'/></svg>"); }
 [data-icon=ok], .alert.ok { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m16 9-5.5 5.5L8 12'/></svg>"); }
 [data-icon=error], .alert.err { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m15 9-6 6'/><path d='m9 9 6 6'/></svg>"); }
@@ -951,6 +967,7 @@ button[data-tip] { cursor: pointer; }
 .pending .steps:empty { display: none; }
 .pickbar .steps:empty, .module-head .steps:empty { display: none; }
 .menus .row { align-items: center; } /* Menus: a one-line label, ↗ level with it */
+#menus > div { border-bottom: 1px solid var(--line); } /* Menus: no card, the list on the tab, a rule under its last row */
 .pick-box { margin: 0; vertical-align: middle; cursor: pointer; }
 .pick-label { display: inline-flex; padding: 6px; margin: -6px; cursor: pointer; } /* the box's target is 25px, its padding clickable; the negative margin keeps the row as high and as wide as the bare box was */
 .drift { color: var(--warn); font-weight: 600; }
@@ -1253,7 +1270,7 @@ table.compare-table { border: 0; border-radius: 0; }
   #view li.view-row > * { margin-inline-start: 12px; }
   #view li.view-row > :not(.view-does) { padding-inline-start: 2px; }
   /* Menus: as wide as its two columns need, a screen's arrow near its name, not half a window away */
-  #menus > .card { max-width: 760px; margin: 24px 24px 0; border-top: 1px solid var(--line); }
+  #menus > div { max-width: 760px; margin: 24px 24px 0; border-top: 1px solid var(--line); }
   #menus :is(.list > li, .list-head) { padding-inline: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } /* halves: a menu, its model and ↗ on one line, the action's xmlid beside */
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */

@@ -1,4 +1,4 @@
-// Menus tab, one card: the technical screens a developer opens all day (models, views, record rules, crons…), without
+// Menus tab, a list without a card: the technical screens a developer opens all day (models, views, record rules, crons…), without
 // debug mode nor the Technical menu: what OCA's developer_menu adds to Settings, with nothing to install. A click opens
 // the action in the Odoo page, as its menu would; ↗ in a new tab. Same on 18.0 and 19.0 (the xmlids, doAction).
 // Markup: menus.tpl.html; pure part: menus.logic.ts.
@@ -7,9 +7,10 @@ import { cached } from '../../extension/page-cache.ts';
 import { exec, isExecError } from '../../extension/run-in-tab.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
-import { card } from '../../ui/cards.ts';
+import { fill } from '../../ui/cards.ts';
 import { copyable, empty, errBox, listHead, odooLink } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
+import { leaveFullScreen } from '../../ui/window-mode.ts';
 import type { TabModule } from '../registry.ts';
 import { pageOpenAction } from './menus.injected.ts';
 import { MENUS, actionDomain, actionPath, availableMenus } from './menus.logic.ts';
@@ -19,7 +20,7 @@ const tpl = templates(html, translateDom);
 
 export const menusTab: TabModule = {
   render(section, state) {
-    card(section, async () => {
+    fill(section, async () => { // no card: the list is the tab
       // as developer_menu's groups=: these screens are for Access Rights managers, who can also read ir.model.data
       if (!(await sessionInfo()).is_admin) return empty(_t('Needs Access Rights (base.group_erp_manager).'));
       const rows = await cached('menu actions', () =>
@@ -36,7 +37,7 @@ export const menusTab: TabModule = {
           const res = await exec(pageOpenAction, m.action);
           if (res && !isExecError(res)) {
             // full screen covers the page: back beside it, the screen just opened in sight
-            document.querySelector<HTMLButtonElement>('#full[aria-pressed=true]')?.click();
+            leaveFullScreen();
             return;
           }
           r.error.replaceChildren(errBox(new Error(res?.error || _t('No response — is this an Odoo page?'))));

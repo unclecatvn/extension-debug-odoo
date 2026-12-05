@@ -92,7 +92,15 @@ try {
   };
   const includes = (selector, value) => panel.waitForFunction((selector, value) => document.querySelector(selector)?.textContent.includes(value), {}, selector, value);
   await includes('#status', 'fixture.record');
-  await click('#full');
+  // The window mode: one button, its menu picks floating, docked, full screen (or its own window); the button says the mode.
+  const pickMode = async (mode) => {
+    await panel.waitForFunction(() => !document.querySelector('#win-mode').disabled); // enabled once the panel knows its tab
+    await click('#win-mode');
+    await panel.waitForFunction(() => document.querySelector('#win-menu').matches(':popover-open') && document.activeElement?.closest('#win-menu'));
+    await click(`#win-menu [data-mode="${mode}"]`);
+    if (mode !== 'window') await panel.waitForFunction((mode) => document.querySelector('#win-mode').dataset.mode === mode, {}, mode);
+  };
+  await pickMode('full');
 
   // Aggregates and drilldown use the existing request details, including the baseline action.
   await click('[data-tab="perf"]');
@@ -199,19 +207,25 @@ try {
   console.log('PASS Code: snapshots, inspect/restore without rerun, save snippet, clear');
 
   // Docked to the side: the page makes room (its root's right margin is the frame's width) and gives it back when undocked.
-  const dockState = async () => ({ pressed: await panel.$eval('#dock', (n) => n.getAttribute('aria-pressed')), margin: await page.evaluate(() => document.documentElement.style.marginRight), width: (await (await panel.frameElement()).boundingBox()).width });
-  await panel.waitForFunction(() => !document.querySelector('#dock').disabled); // enabled once the panel knows its tab
-  await click('#dock');
-  await panel.waitForFunction(() => document.querySelector('#dock').getAttribute('aria-pressed') === 'true');
+  const dockState = async () => ({ mode: await panel.$eval('#win-mode', (n) => n.dataset.mode), margin: await page.evaluate(() => document.documentElement.style.marginRight), width: (await (await panel.frameElement()).boundingBox()).width });
+  await pickMode('docked');
   const docked = await dockState();
-  assert.equal(docked.pressed, 'true');
   assert.equal(docked.margin, `${docked.width}px`);
-  await click('#dock');
-  await panel.waitForFunction(() => document.querySelector('#dock').getAttribute('aria-pressed') === 'false');
-  assert.deepEqual({ ...(await dockState()), width: 0 }, { pressed: 'false', margin: '', width: 0 });
-  console.log('PASS dock to the side: page margin = frame width, gone on undock');
+  assert.equal(await panel.$eval('#win-menu [data-mode="docked"]', (n) => n.getAttribute('aria-checked')), 'true');
+  // Esc closes the menu alone, its button focused again: full screen is left by a second Esc only.
+  await pickMode('full');
+  await click('#win-mode');
+  await panel.waitForFunction(() => document.activeElement?.closest('#win-menu'));
+  await page.keyboard.press('Escape');
+  await panel.waitForFunction(() => !document.querySelector('#win-menu').matches(':popover-open') && document.activeElement?.id === 'win-mode');
+  assert.equal(await panel.$eval('#win-mode', (n) => n.dataset.mode), 'full');
+  await page.keyboard.press('Escape');
+  await panel.waitForFunction(() => document.querySelector('#win-mode').dataset.mode === 'docked'); // back to where it was
+  await pickMode('floating');
+  assert.deepEqual({ ...(await dockState()), width: 0 }, { mode: 'floating', margin: '', width: 0 });
+  console.log('PASS window mode: docked (page margin = frame width), full screen, Esc closes the menu only, floating');
   // Drills into the grouped request UI (the panel full screen here, narrow below).
-  await click('#full');
+  await pickMode('full');
   await click('[data-tab="perf"]');
   await includes('#perf', '2 groups · 3 requests');
   await panel.waitForSelector('#perf tr[data-id="method:fixture.record/search"]');
@@ -220,12 +234,12 @@ try {
   await click('#perf tr[data-id="1"]');
   await includes('#perf', 'Set as Baseline');
   // The panel made narrow again: the group opened stays opened, in place of the list under a back bar; Back returns to the list, its row focused.
-  await click('#full');
+  await pickMode('floating');
   await panel.waitForFunction(() => !matchMedia('(min-width: 900px)').matches);
   assert.deepEqual(await panel.$eval('#perf .groups-md', (n) => [n.classList.contains('showing-detail'), n.querySelector('.groups-list').getBoundingClientRect().height, n.querySelector('.pane-back button').textContent]), [true, 0, 'Back']);
   await click('#perf .pane-back button');
   assert.deepEqual(await panel.evaluate(() => [document.querySelector('#perf .groups-md').classList.contains('showing-detail'), document.querySelector('#perf .groups-list').getBoundingClientRect().height > 0, document.activeElement.dataset.id]), [false, true, 'method:fixture.record/search']);
-  await click('#full'); // and full screen again for what follows
+  await pickMode('full'); // and full screen again for what follows
   if (process.env.SMOKE_SCREENSHOT) await page.screenshot({path: process.env.SMOKE_SCREENSHOT});
   console.log('PASS narrow-panel Perf drilldown');
   // The newly added template labels and dynamic strings also render in Vietnamese.
@@ -243,8 +257,7 @@ try {
   await settings({lang:'en'});
   await panel.waitForFunction(() => document.documentElement.lang === 'en');
   const detachedTarget = browser.waitForTarget((t) => t.type() === 'page' && /\/panel\/index.html\?tab=/.test(t.url()));
-  await panel.waitForFunction(() => !document.querySelector('#detach').disabled); // enabled once the (reloaded) panel knows its tab
-  await click('#detach');
+  await pickMode('window'); // once the (reloaded) panel knows its tab
   const detached = await (await detachedTarget).page();
   detached.on('pageerror', (e) => errors.push(String(e)));
   await detached.waitForSelector('#rpc .seg');

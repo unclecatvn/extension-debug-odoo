@@ -16,7 +16,8 @@ import { $, roving } from '../../ui/dom.ts';
 import { clearForms } from '../../ui/form-state.ts';
 import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
-import { startTooltips } from '../../ui/tooltip.ts';
+import { startTooltips, tip } from '../../ui/tooltip.ts';
+import { onLeaveFullScreen } from '../../ui/window-mode.ts';
 import html from './panel.tpl.html';
 
 const settings = await loadSettings();
@@ -211,39 +212,69 @@ $('#minimize').addEventListener('click', () => {
   if (tabId != null) chrome.tabs.sendMessage(tabId, { type: 'odoo-toggle', open: false } satisfies ExtMessage).catch(() => {});
 });
 
-// ---------- full screen: the frame belongs to the launcher, which answers with the resulting state ----------
-const fullBtn = $('#full');
-const isFull = () => fullBtn.getAttribute('aria-pressed') === 'true';
+// ---------- the window mode: one button, its icon where the panel is, its menu where it can go ----------
+// Floating, docked to the side and full screen are the launcher's (it owns the frame and answers each change with the
+// resulting state); its own window is the background's. The launcher keeps docked under full screen (full screen is
+// per tab, docked per Odoo): what is seen is full screen, and leaving it goes back to docked.
+const modeBtn = $<HTMLButtonElement>('#win-mode');
+const menu = $('#win-menu');
+const attachBtn = $<HTMLButtonElement>('#attach');
+let full = false;
+let docked = false;
+function showMode() {
+  const mode = full ? 'full' : docked ? 'docked' : 'floating';
+  modeBtn.dataset.mode = mode;
+  modeBtn.dataset.icon = { floating: 'floating', docked: 'dock', full: 'expand' }[mode];
+  for (const item of menu.querySelectorAll<HTMLElement>('[role=menuitemradio]')) item.setAttribute('aria-checked', String(item.dataset.mode === mode));
+  tip(modeBtn, _t('Window Mode: %s', menu.querySelector(`[data-mode=${mode}] > span`)?.textContent?.trim() ?? ''));
+}
 const setFull = (on?: boolean) => {
   if (tabId == null) return;
-  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => {
-    fullBtn.setAttribute('aria-pressed', String(!!now)); // its icon follows (panel.css)
-  }, () => {});
+  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => { full = !!now; showMode(); }, () => {});
 };
-fullBtn.addEventListener('click', () => setFull(!isFull()));
-addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is clearing a search box
-  if (e.key === 'Escape' && isFull() && !(e.target as HTMLInputElement | null)?.value) setFull(false);
-});
-
-// ---------- docked to the side: the frame is the launcher's here too; the page makes room beside it ----------
-const dockBtn = $('#dock');
 const setDock = (on?: boolean) => {
   if (tabId == null) return;
   chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-dock', on }).then((now) => {
-    dockBtn.setAttribute('aria-pressed', String(!!now));
-    if (now && on) fullBtn.setAttribute('aria-pressed', 'false'); // docking leaves full screen
+    docked = !!now;
+    if (now && on) full = false; // docking leaves full screen
+    showMode();
   }, () => {});
 };
-dockBtn.addEventListener('click', () => setDock(dockBtn.getAttribute('aria-pressed') !== 'true'));
+onLeaveFullScreen(() => { if (full) setFull(false); });
+addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is clearing a search box or closing the menu
+  if (e.key === 'Escape' && full && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+});
 
-// ---------- its own window: open it (from the page), back into the page (from the window) ----------
-const detachBtn = $('#detach');
-const attachBtn = $('#attach');
+// the menu (ARIA APG menu button): opens on the mode chosen, ↑ ↓ Home End move, Enter or Space picks, Esc and Tab close it
+roving(menu, '[role^=menuitem]', () => 'y');
+menu.addEventListener('beforetoggle', (e) => {
+  const open = (e as ToggleEvent).newState === 'open';
+  modeBtn.setAttribute('aria-expanded', String(open));
+  if (!open && menu.contains(document.activeElement)) modeBtn.focus(); // closed from inside: back on its button
+});
+menu.addEventListener('toggle', (e) => {
+  if ((e as ToggleEvent).newState === 'open') menu.querySelector<HTMLElement>('[aria-checked=true]')?.focus();
+});
+menu.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); menu.hidePopover(); } // the menu only: full screen stays
+  else if (e.key === 'Tab') menu.hidePopover(); // and the focus moves on from its button
+});
+menu.addEventListener('click', (e) => {
+  const mode = (e.target as Element).closest<HTMLElement>('[data-mode]')?.dataset.mode;
+  if (!mode) return;
+  if (menu.matches(':popover-open')) menu.hidePopover();
+  if (mode === 'floating') { setDock(false); setFull(false); } // undocked first: full screen does not come down onto the docked panel
+  else if (mode === 'docked') setDock(true);
+  else if (mode === 'full') setFull(true);
+  else if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {});
+});
+showMode();
+
+// ---------- its own window: back into the page ----------
 // disabled in the markup: a click before the tab is known would do nothing, silently
-if (tabId != null) for (const b of [detachBtn, attachBtn, dockBtn, fullBtn, $('#minimize')]) (b as HTMLButtonElement).disabled = false;
+if (tabId != null) for (const b of [modeBtn, attachBtn, $<HTMLButtonElement>('#minimize')]) b.disabled = false;
 // removed, not hidden: .icon-btn's display would win over [hidden]
-if (ownWindowOf != null) { detachBtn.remove(); dockBtn.remove(); $('#full').remove(); $('#minimize').remove(); } else attachBtn.remove();
-detachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {}); });
+if (ownWindowOf != null) { modeBtn.remove(); menu.remove(); $('#minimize').remove(); } else attachBtn.remove();
 attachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-attach', tabId } satisfies ExtMessage).catch(() => {}); });
 if (ownWindowOf != null) chrome.tabs.onRemoved.addListener((id) => { if (id === ownWindowOf) window.close(); }); // nothing left to inspect
 

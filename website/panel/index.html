@@ -26,9 +26,7 @@
       <span class="spacer"></span>
       <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Reload Data" tabindex="-1"></button>
       <span class="win-btns">
-        <button id="detach" class="icon-btn" data-icon="detach" aria-label="Open in Its Own Window" tabindex="-1"></button>
-        <button id="dock" class="icon-btn" data-icon="dock" aria-label="Dock to the Side" aria-pressed="false" tabindex="-1"></button>
-        <button id="full" class="icon-btn" data-icon="expand" aria-label="Full Screen" aria-pressed="false" tabindex="-1"></button>
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating" tabindex="-1"></button>
         <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Minimize" tabindex="-1"></button>
       </span>
     </div>
@@ -651,9 +649,7 @@
     </section>
 
     <section id="menus" class="tab" role="tabpanel">
-      <div class="card">
-        <div class="card-body">
-          <div>
+      <div>
             <div class="list-head" aria-hidden="true"><span>Menu · model</span><span>Action</span></div>
             <ul class="list menus">
               <li tabindex="-1">
@@ -709,8 +705,6 @@
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">mail.<wbr>action_<wbr>email_<wbr>template_<wbr>tree_<wbr>all</button></div>
               </li>
             </ul>
-          </div>
-        </div>
       </div>
     </section>
 

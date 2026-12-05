@@ -118,6 +118,7 @@ Sources: WCAG 1.4.10.
 ### Shell
 
 - **Narrow:** two rows above the content, the header line and the tab strip. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
+- **Window mode:** one button, then −. Its icon is where the panel is (floating, docked to the side, full screen), its tooltip and name say it; it opens a menu of those three (the one in use ticked) and, apart, Open in Its Own Window. Esc closes the menu and nothing else; a second Esc leaves full screen. Full screen covers the panel docked or not: leaving it goes back to where it was. In its own window the header has only Back into the Odoo Page.
 - **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, tinted background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
 - **Wide:** the tabs are a sidebar, icon and name, under the brand: one column of `--bg`, a rule at its end. The header is one line, a rule under it, the context 24px in as the content. The content sits beside, on one surface ([The wide panel](#the-wide-panel)).
 - **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
@@ -136,7 +137,7 @@ One surface, as in an editor: no cards on a canvas. Rules and spacing separate t
 - A list and its detail are two panes and one line between them, the whole height. The detail sticks under the bars while the list scrolls.
 - A table of marks and the Menus list are as wide as their columns need ([Tables](#tables)): 24px in, a rule over and under them, no side.
 - What a view holds besides its bands (a title, a table of marks, a legend, a form) sits 24px in, 16px under the band over it.
-- A radius is for a control (button, field, chip, tag), a box of code or of a document (`.code`, `.editor`, `.json`, the console's guide and result, a module's description and diagram), an alert, and what opens over the content (suggestions, the tooltip, the dialog). No section, bar, table or pane is rounded or raised.
+- A radius is for a control (button, field, chip, tag), a box of code or of a document (`.code`, `.editor`, `.json`, the console's guide and result, a module's description and diagram), an alert, and what opens over the content (suggestions, the tooltip, a menu, the dialog). No section, bar, table or pane is rounded or raised.
 
 The narrow panel keeps its cards: 8px from the panel's edges, a hairline border, 12px corners.
 
@@ -231,7 +232,7 @@ Sources: NN/g response times · NN/g empty states · NN/g error messages · JetB
 - **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1.
 - **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement. A sticky bar never covers the focused element.
 - **Targets:** 24 × 24px at least, chips, segmented options, ✕ and a checkbox with its label included (padding counts). Two exceptions, as WCAG has them: a link or a value to copy inside a line of text is as tall as the line, and so is a line of a JSON tree or of code.
-- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog, combobox (a search with suggestions).
+- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog, menu button (the window mode), combobox (a search with suggestions).
 - **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
 - **Motion:** see Foundations.
 
