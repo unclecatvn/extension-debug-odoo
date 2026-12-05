@@ -821,11 +821,14 @@ label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--
 .subview { margin-top: 12px; }
 .subview-head { position: sticky; top: 0; z-index: 2; margin-bottom: 12px; background: var(--bg); } /* the sub-nav stays in sight; a view's filter bar sticks under it (--subnav-h: parts.ts → subnav) */
 .subview .toolbar:has(input[type=search]), #apps .subview .toolbar:has(> .searchbar) { top: var(--subnav-h, 0px); }
-/* Sub-nav (parts.ts → subnav): the views of a tab, a line of names under the tabs. The open one has two cues, its weight
-   and the accent line under it. Every view in sight: a second line when narrow, nothing scrolls away. */
-.subnav { flex: 1; display: flex; flex-wrap: wrap; gap: 0 4px; box-shadow: inset 0 -1px var(--line); }
-.subnav button { border: 0; border-radius: 4px 4px 0 0; background: none; padding: 6px 8px; color: var(--muted); white-space: nowrap; }
-.subnav button:hover { background: var(--hover); color: var(--fg); }
+/* Sub-nav (parts.ts → subnav): the views of a tab, a line of names under the tabs, a band of 36px as the Code tab's
+   strip and its result's tabs (.ide-ptabs): the names centred in it, 16px apart, the first on the content's edge, the
+   open one's line as wide as its name. The open one has two cues, its weight and the accent line under it; a name
+   pointed at takes the text's colour, no fill (as the result's tabs). Every view in sight: a second line of 36px when
+   narrow, nothing scrolls away. */
+.subnav { flex: 1; display: flex; flex-wrap: wrap; gap: 0 16px; box-shadow: inset 0 -1px var(--line); }
+.subnav button { display: inline-flex; align-items: center; min-height: 36px; padding: 0; border: 0; background: none; color: var(--muted); white-space: nowrap; }
+.subnav button:hover { color: var(--fg); }
 .subnav button[aria-selected=true] { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
 .subview-body { display: flex; flex-direction: column; gap: 12px; }
 .subview-body > * { margin: 0; }
@@ -884,7 +887,10 @@ ul.plain li + li { margin-top: 4px; }
 #security .findings { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
 .paste > summary { font-size: var(--fs-xs); }
 .paste .composer { margin-top: 8px; }
-#security .subview, #translations .subview, #apps .subview { margin: 12px 8px 16px; }
+/* the sub-nav as far under the tab bar as the Code tab's strip (its block's rule, 1px); under Security's user bar, 12px
+   as two blocks apart */
+#security .subview, #translations .subview, #apps .subview { margin: 1px 8px 16px; }
+#security > .sec-bar + .subview { margin-top: 12px; }
 #security > .sec-bar { margin: 8px 8px 0; }
 .mx-label .row { flex-wrap: nowrap; align-items: baseline; }
 .mx-label .row > :is(input[type=checkbox], .pick-label) { translate: 0 2px; } /* on the baseline its bottom sat on it, 2px over the name's middle: lowered as vertical-align: -2px does in a line (Apps) */
@@ -935,6 +941,22 @@ button[data-tip] { cursor: pointer; }
 .mod-chooser .user-search { position: relative; display: flex; }
 .mod-chooser input { flex: 1; min-width: 0; }
 .chips { gap: 6px; }
+/* Every view's parts (Find: a kind of source; Record: a field; View: a view; Modules: the modules, the languages, the
+   import; Languages: active or not) are blocks as Menus' groups (.tr-block, with Menus' rules): narrow, edge to edge out
+   of the view's 8px as Menus' and Code's blocks, 12px apart (the view's gap), their content 12px in, a title's note
+   muted beside it. A table runs to its block's sides at both widths (not out to the tab's as a band's), no radius, its
+   rows on the block's colour as a group's rows are, its first column on the content's edge; last in its block, the
+   block's rule is the one under its last row. A view's filter band stays a band, over all its blocks */
+#translations .tr-block { margin-inline: -8px; }
+.tr-note { margin-inline-start: 8px; color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
+.tr-note:empty { display: none; }
+.tr-blocks, .tr-block-body { display: flex; flex-direction: column; gap: 12px; }
+.tr-blocks > * { margin: 0; } /* Find's results: its blocks and notes spaced as a view's parts */
+.tr-block-body { padding: 0 12px 12px; }
+.tr-block-body > :empty { display: none; } /* Modules: the results' box before a first run, no gap kept for it */
+.tr-block-body:has(> table.matrix:last-child) { padding-bottom: 0; }
+#translations .tr-block table.matrix { width: calc(100% + 24px); margin-inline: -12px; border-width: 1px 0; border-radius: 0; background: none; }
+#translations .tr-block-body > table.matrix:last-child { border-bottom-width: 0; }
 .import-form .row { align-items: center; }
 .import-form select { background-color: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; padding-inline-end: 32px; }
 .cov-full { color: var(--ok); font-weight: 600; }
@@ -982,9 +1004,9 @@ button[data-tip] { cursor: pointer; }
    pairs check:ui measures, so the muted model and xmlid keep 4.5:1 in every theme (a tint of the surface did not: 4.2
    in Solarized dark, One Dark). A rule over and under a block, its title in the accent over its rows. Narrow: the blocks one under the other, a row one line (icon, label, model, ↗).
    Wide: the blocks are columns (below). No radius: a section of the wide panel is not rounded (docs/UI.md) */
-.menu-group { background: var(--surface); border-block: 1px solid var(--line); }
+.menu-group, .tr-block { background: var(--surface); border-block: 1px solid var(--line); } /* Translations' parts too (.tr-block, below) */
 .menu-group + .menu-group { margin-top: 12px; }
-.menu-group > h3 { margin: 0; padding: 12px 12px 8px; font-size: var(--fs-sm); color: var(--accent); }
+.menu-group > h3, .tr-block > h3 { margin: 0; padding: 12px 12px 8px; font-size: var(--fs-sm); color: var(--accent); }
 .menu-group > .list { border-top: 1px solid var(--line); }
 .menus .row { align-items: center; } /* a one-line label, ↗ level with it */
 .menu-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } /* the screen's name, what the eye looks for down a group */
@@ -1493,9 +1515,9 @@ table.compare-table { border: 0; border-radius: 0; }
    table of texts, Perf's recorder, Apps' action bar) runs edge to edge again; first in the view or under another band, it
    sits against it. */
 @media (min-width: 900px) {
-  #security .subview, #translations .subview, #apps .subview, #perf .subview { margin: 0; }
-  .subview-head { margin: 0; padding-inline: 16px; background: var(--surface); box-shadow: inset 0 -1px var(--line); }
-  .subnav { padding-top: 8px; box-shadow: none; }
+  #security .subview, #translations .subview, #apps .subview, #perf .subview, #security > .sec-bar + .subview { margin: 0; }
+  .subview-head { margin: 0; padding-inline: 24px; background: var(--surface); box-shadow: inset 0 -1px var(--line); }
+  .subnav { box-shadow: none; }
   .subview-body { padding: 16px 24px 24px; }
   .subview-body .subview-body { padding: 0; }
   .subview-body :is(.toolbar:has(input[type=search]), .groups-md, .perf-recorder, table.matrix.wide), #apps .pickbar { margin-inline: -24px; }
@@ -1539,6 +1561,18 @@ table.compare-table { border: 0; border-radius: 0; }
   /* Menus: the groups' columns 24px in, a row's text 12px into its column (its tint on hover reaches the column's edges) */
   #menus .menu-groups { max-width: 1376px; margin: 24px 24px 0; } /* four columns of 320px at most: a screen's ↗ near its name, not half a window away */
   #menus .list > li { padding: 8px 12px; }
+  /* Translations: its blocks 24px in as Menus' columns, on the colour the tab is not (--bg), 24px apart (one under a
+     hidden one keeps the view's gap); a table's columns 12px in as the block's content (not a band's 24px), its head of
+     the block's colour */
+  #translations .tr-block { margin-inline: 0; background: var(--bg); }
+  #translations .tr-block > h3 { font-size: var(--fs-md); }
+  #translations .tr-block:not([hidden]) ~ .tr-block { margin-top: 12px; }
+  /* a block of a table of marks (Languages) as wide as its table needs, 600px at least, as such a table on its own: a
+     language's name and its marks within one glance, not a window apart */
+  #translations .tr-block:has(table.matrix:not(.wide)) { width: fit-content; min-width: min(100%, 600px); max-width: 100%; }
+  #translations .tr-block .matrix thead th { background: var(--bg); }
+  #translations .tr-block table.matrix :is(th, td):first-child { padding-inline-start: 12px; }
+  #translations .tr-block table.matrix :is(th, td):last-child { padding-inline-end: 12px; }
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
   .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }

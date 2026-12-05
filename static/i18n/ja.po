@@ -59,14 +59,14 @@ msgstr "最小化"
 
 #: src/entrypoints/panel/index.html:35
 #: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 #: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "レコード"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 #: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
@@ -103,7 +103,7 @@ msgstr "性能"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:59
+#: src/features/translations/translations.find.ts:67
 msgid "Code"
 msgstr "コード"
 
@@ -162,7 +162,8 @@ msgstr "この Odoo では常に有効にする"
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
 #: src/features/code/code.tab.ts:167
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:52
 msgid "Language"
 msgstr "言語"
 
@@ -710,7 +711,7 @@ msgstr "モデル"
 
 #: src/features/apps/apps.module.ts:185
 #: src/features/apps/apps.tab.ts:41
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "モジュール"
 
@@ -863,7 +864,7 @@ msgstr "デモデータ読込済"
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
-#: src/features/translations/translations.modules.ts:141
+#: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… ほか %s 件"
 
@@ -877,7 +878,7 @@ msgstr "%s を選択"
 
 #: src/features/apps/apps.modules.ts:65
 #: src/features/apps/apps.pending.ts:61
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "モジュール"
 
@@ -898,8 +899,8 @@ msgid "Pick at least one module."
 msgstr "モジュールを 1 つ以上選択してください。"
 
 #: src/features/apps/apps.modules.ts:127
-#: src/features/translations/translations.langs.ts:53
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "有効化"
 
@@ -1138,7 +1139,7 @@ msgstr "フィルタ"
 #: src/features/apps/apps.tpl.html:42
 #: src/features/apps/apps.tpl.html:42
 #: src/features/security/security.groups.ts:225
-#: src/features/translations/translations.modules.ts:76
+#: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "削除"
 
@@ -1536,7 +1537,6 @@ msgstr "書き込み"
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
-#: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "このレコード"
 
@@ -2663,6 +2663,7 @@ msgstr "名前 / ラベル / 値 / タイプ / モジュールで絞り込み"
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tpl.html:74
 #: src/features/security/security.model.ts:75
+#: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "フィールド"
 
@@ -3004,7 +3005,7 @@ msgstr "ルール"
 
 #: src/features/security/security.groups.ts:45
 #: src/features/security/security.groups.ts:149
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "ユーザ"
 
@@ -4049,84 +4050,86 @@ msgstr "評価できません：%s"
 msgid "Log in as %s in an incognito window"
 msgstr "シークレットウィンドウで %s としてログイン"
 
-#: src/features/translations/translations.find.ts:28
+#: src/features/translations/translations.find.ts:29
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "ページ上のテキストを入力または選択すると、その出所と変更場所を探します。"
 
-#: src/features/translations/translations.find.ts:35
+#: src/features/translations/translations.find.ts:36
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "ページ上のテキストをクリック…（Esc でキャンセル）"
 
-#: src/features/translations/translations.find.ts:38
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.find.ts:39
+#: src/features/translations/translations.tpl.html:25
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "ページで選択"
 
-#: src/features/translations/translations.find.ts:59
-msgid "contains the text"
-msgstr "テキストを含む"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Selection"
-msgstr "選択肢"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Field label"
-msgstr "フィールドラベル"
-
-#: src/features/translations/translations.find.ts:62
+#: src/features/translations/translations.find.ts:58
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "フィールド %s：そのモジュールの .po (model:ir.model.fields…)、または 管理設定 › 技術設定 › フィールド"
 
 #: src/features/translations/translations.find.ts:63
+msgid "Translate the action's name in Odoo or in the module's .po"
+msgstr "アクション名を Odoo 上またはモジュールの .po で翻訳"
+
+#: src/features/translations/translations.find.ts:67
+msgid "contains the text"
+msgstr "テキストを含む"
+
+#: src/features/translations/translations.find.ts:69
+msgid "Field label"
+msgstr "フィールドラベル"
+
+#: src/features/translations/translations.find.ts:70
+msgid "Selection"
+msgstr "選択肢"
+
+#: src/features/translations/translations.find.ts:71
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "メニュー"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:71
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "メニュー名を Odoo 上またはモジュールの .po で翻訳"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:72
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "アクション"
 
-#: src/features/translations/translations.find.ts:67
-msgid "Translate the action's name in Odoo or in the module's .po"
-msgstr "アクション名を Odoo 上またはモジュールの .po で翻訳"
-
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Edit it in Translations › Record"
 msgstr "翻訳 › レコード で編集"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Edit it in Translations › View"
 msgstr "翻訳 › ビュー で編集"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "出所"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "English (source)"
 msgstr "英語（原文）"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "Where to change it"
 msgstr "変更場所"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:80
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "%s では見つかりません：翻訳されていないコードのテキスト、別レコードのデータ、または連結されたテキストの可能性があります（より短い部分を選択してください）。"
 
-#: src/features/translations/translations.find.ts:75
+#: src/features/translations/translations.find.ts:81
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "ビューは検索していません：読み取りには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/translations/translations.find.ts:76
+#: src/features/translations/translations.find.ts:82
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "あなたの言語は英語です：コードのテキストには翻訳がありません。翻訳 › 言語 で切り替えてください。"
 
@@ -4139,83 +4142,82 @@ msgid "Switch your language to %s? The page reloads."
 msgstr "言語を %s に切り替えますか？ページが再読み込みされます。"
 
 #: src/features/translations/translations.langs.ts:35
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Use"
 msgstr "使用"
 
-#: src/features/translations/translations.langs.ts:46
-#: src/features/translations/translations.langs.ts:56
-msgid "Active"
-msgstr "有効"
-
-#: src/features/translations/translations.langs.ts:46
-msgid "Not active"
-msgstr "無効"
-
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Your language"
 msgstr "あなたの言語"
 
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Not your language"
 msgstr "あなたの言語ではありません"
 
-#: src/features/translations/translations.langs.ts:50
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
+#: src/features/translations/translations.langs.ts:44
 msgid "Update"
 msgstr "更新"
 
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
 msgid "Reload the translations of %s from the modules' .po, replacing the ones changed in the database?"
 msgstr "%s の翻訳をモジュールの .po から再読み込みし、データベースで変更された翻訳を置き換えますか？"
 
-#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:45
 msgid "Load the modules' translations again, replacing the ones changed in the database"
 msgstr "モジュールの翻訳を再読み込みし、データベースで変更された翻訳を置き換える"
 
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Make it your language and reload the page"
 msgstr "自分の言語に設定してページを再読み込み"
 
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate %s and load its translations for every installed module?"
 msgstr "%s を有効化し、インストール済の全モジュールの翻訳を読み込みますか？"
 
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Yours"
 msgstr "自分"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:55
 msgid "Find a language to activate…"
 msgstr "有効化する言語を検索…"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s language found"
 msgstr "%s 個の言語が見つかりました"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s languages found"
 msgstr "%s 個の言語が見つかりました"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active language"
 msgstr "%s 個の有効な言語"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active languages"
 msgstr "%s 個の有効な言語"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "You are seeing Odoo in %s."
 msgstr "Odoo を %s で表示しています。"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "Back to %s"
 msgstr "%s に戻す"
 
-#: src/features/translations/translations.langs.ts:76
+#: src/features/translations/translations.langs.ts:71
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "ユーザ：この言語を使う内部ユーザ。更新は、モジュールのアップグレードと同様にモジュールから用語を再読み込みします。"
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Active"
+msgstr "有効"
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Not active"
+msgstr "無効"
 
 #: src/features/translations/translations.modules.ts:30
 msgid "Exporting translations needs Settings rights (base.group_system)."
@@ -4253,89 +4255,89 @@ msgstr "Odoo のエクスポートウィザード：言語ごとに 1 回実行"
 msgid "base.language.export, tgz"
 msgstr "base.language.export、tgz"
 
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 #: src/features/translations/translations.tab.ts:39
 msgid "Languages"
 msgstr "言語"
 
-#: src/features/translations/translations.modules.ts:69
+#: src/features/translations/translations.modules.ts:70
 msgid "Import a .po into the database"
 msgstr ".po をデータベースにインポート"
 
-#: src/features/translations/translations.modules.ts:77
+#: src/features/translations/translations.modules.ts:78
 msgid "No module yet."
 msgstr "モジュールはまだありません。"
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s term"
 msgstr "%s 件の用語"
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s terms"
 msgstr "%s 件の用語"
 
-#: src/features/translations/translations.modules.ts:123
+#: src/features/translations/translations.modules.ts:124
 msgid "Share of template terms translated (fuzzy = not translated). Click a module to list the missing ones."
 msgstr "テンプレートの用語のうち翻訳済の割合（fuzzy は未翻訳扱い）。モジュールをクリックすると未翻訳の用語を一覧表示します。"
 
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Template"
 msgstr "テンプレート"
 
-#: src/features/translations/translations.modules.ts:130
+#: src/features/translations/translations.modules.ts:131
 msgid "no file"
 msgstr "ファイルなし"
 
-#: src/features/translations/translations.modules.ts:133
+#: src/features/translations/translations.modules.ts:134
 msgid "%s translated, %s missing, %s fuzzy, of %s"
 msgstr "翻訳済 %s、未翻訳 %s、fuzzy %s／全 %s"
 
-#: src/features/translations/translations.modules.ts:142
+#: src/features/translations/translations.modules.ts:143
 msgid "Missing in %s (%s)"
 msgstr "%s で未翻訳（%s）"
 
-#: src/features/translations/translations.modules.ts:144
+#: src/features/translations/translations.modules.ts:145
 msgid "Nothing missing."
 msgstr "未翻訳はありません。"
 
-#: src/features/translations/translations.modules.ts:164
+#: src/features/translations/translations.modules.ts:165
 msgid "Choose a .po file and its language."
 msgstr ".po ファイルとその言語を選択してください。"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid "Import %s into %s%s?"
 msgstr "%s を %s にインポートしますか？%s"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid ", replacing the existing translations"
 msgstr "（既存の翻訳を置き換えます）"
 
-#: src/features/translations/translations.modules.ts:165
-#: src/features/translations/translations.tpl.html:49
+#: src/features/translations/translations.modules.ts:166
+#: src/features/translations/translations.tpl.html:59
 msgid "Import"
 msgstr "インポート"
 
-#: src/features/translations/translations.modules.ts:170
+#: src/features/translations/translations.modules.ts:171
 msgid "Imported: %s terms in %s. Reload the page to see them."
 msgstr "インポート完了：%s 件の用語（%s）。表示するにはページを再読み込みしてください。"
 
-#: src/features/translations/translations.record.ts:17
+#: src/features/translations/translations.record.ts:18
 msgid "Open a record to see its translations."
 msgstr "レコードを開くと、その翻訳を表示します。"
 
-#: src/features/translations/translations.record.ts:20
+#: src/features/translations/translations.record.ts:21
 msgid "%s has no translatable field."
 msgstr "%s には翻訳可能なフィールドがありません。"
 
-#: src/features/translations/translations.record.ts:30
+#: src/features/translations/translations.record.ts:32
 msgid "Fields translated whole"
 msgstr "全体として翻訳するフィールド"
 
-#: src/features/translations/translations.record.ts:35
+#: src/features/translations/translations.record.ts:37
 msgid "%s · translated term by term (%s terms)"
 msgstr "%s · 用語ごとに翻訳（%s 件の用語）"
 
-#: src/features/translations/translations.record.ts:40
+#: src/features/translations/translations.record.ts:43
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ 未翻訳：Odoo は英語の値を表示します。行をクリックすると編集できます。"
 
@@ -4347,116 +4349,106 @@ msgstr "テキスト検索"
 msgid "Modules (.po)"
 msgstr "モジュール (.po)"
 
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
 msgid "Text on the page"
 msgstr "ページ上のテキスト"
 
-#: src/features/translations/translations.tpl.html:13
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
+#: src/features/translations/translations.tpl.html:23
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "ページに表示されているテキスト（例：確定）"
 
-#: src/features/translations/translations.tpl.html:14
+#: src/features/translations/translations.tpl.html:24
 msgid "Find"
 msgstr "検索"
 
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.tpl.html:25
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Odoo ページ上のテキストをクリック（Esc でキャンセル）"
 
-#: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.tpl.html:34
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "翻訳を保存"
 
-#: src/features/translations/translations.tpl.html:35
-#: src/features/translations/translations.tpl.html:35
+#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:45
 msgid "Add a module: name or title…"
 msgstr "モジュールを追加：名前またはタイトル…"
 
-#: src/features/translations/translations.tpl.html:46
+#: src/features/translations/translations.tpl.html:56
 msgid ".po file"
 msgstr ".po ファイル"
 
-#: src/features/translations/translations.tpl.html:47
+#: src/features/translations/translations.tpl.html:57
 msgid "Language of the file"
 msgstr "ファイルの言語"
 
-#: src/features/translations/translations.tpl.html:48
+#: src/features/translations/translations.tpl.html:58
 msgid "Replace the existing translations"
 msgstr "既存の翻訳を置き換える"
 
-#: src/features/translations/translations.ui.ts:25
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "%s で未翻訳"
 
-#: src/features/translations/translations.ui.ts:48
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "変更はありません。"
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "%s の翻訳を保存しますか？"
 
-#: src/features/translations/translations.ui.ts:81
+#: src/features/translations/translations.ui.ts:103
 msgid "Filter the texts…"
 msgstr "テキストを絞り込み…"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "すべて翻訳済です。"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s text"
 msgstr "%s 件のテキスト"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s texts"
 msgstr "%s 件のテキスト"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s / %s 件のテキスト"
 
-#: src/features/translations/translations.ui.ts:87
+#: src/features/translations/translations.ui.ts:109
 msgid "Only missing translations"
 msgstr "未翻訳のみ"
 
-#: src/features/translations/translations.view.ts:16
+#: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
 msgstr "この画面にはビューがありません。"
 
-#: src/features/translations/translations.view.ts:20
+#: src/features/translations/translations.view.ts:21
 msgid "Reading the views needs Settings rights (base.group_system)."
 msgstr "ビューの読み取りには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "%s · %s terms"
 msgstr "%s · %s 件の用語"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "view"
 msgstr "ビュー"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "extension"
 msgstr "拡張"
 
-#: src/features/translations/translations.view.ts:31
+#: src/features/translations/translations.view.ts:32
 msgid "The views of this screen have no translatable text."
 msgstr "この画面のビューには翻訳可能なテキストがありません。"
 
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s view"
-msgstr "%s 個のビュー"
-
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s views"
-msgstr "%s 個のビュー"
-
-#: src/features/translations/translations.view.ts:34
+#: src/features/translations/translations.view.ts:36
 msgid "✗ not translated: the screen shows the English text. Click a row to edit."
 msgstr "✗ 未翻訳：画面には英語のテキストが表示されます。行をクリックすると編集できます。"
 
@@ -4508,6 +4500,14 @@ msgstr "ビューの構成"
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "継承ツリーの表示には管理設定権限 (base.group_system) が必要です。"
+
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s 個のビュー"
+
+#: src/features/view/view.composition.ts:55
+msgid "%s views"
+msgstr "%s 個のビュー"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"

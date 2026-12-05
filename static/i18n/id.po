@@ -59,14 +59,14 @@ msgstr "Minimalkan"
 
 #: src/entrypoints/panel/index.html:35
 #: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 #: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "Record"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 #: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
@@ -103,7 +103,7 @@ msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:59
+#: src/features/translations/translations.find.ts:67
 msgid "Code"
 msgstr "Kode"
 
@@ -162,7 +162,8 @@ msgstr "Tetap aktif untuk Odoo ini"
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
 #: src/features/code/code.tab.ts:167
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:52
 msgid "Language"
 msgstr "Bahasa"
 
@@ -710,7 +711,7 @@ msgstr "Model"
 
 #: src/features/apps/apps.module.ts:185
 #: src/features/apps/apps.tab.ts:41
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "Modul"
 
@@ -863,7 +864,7 @@ msgstr "Data demo dimuat"
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
-#: src/features/translations/translations.modules.ts:141
+#: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… dan %s lagi"
 
@@ -877,7 +878,7 @@ msgstr "Pilih %s"
 
 #: src/features/apps/apps.modules.ts:65
 #: src/features/apps/apps.pending.ts:61
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "Modul"
 
@@ -898,8 +899,8 @@ msgid "Pick at least one module."
 msgstr "Pilih setidaknya satu modul."
 
 #: src/features/apps/apps.modules.ts:127
-#: src/features/translations/translations.langs.ts:53
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "Aktifkan"
 
@@ -1138,7 +1139,7 @@ msgstr "Filter"
 #: src/features/apps/apps.tpl.html:42
 #: src/features/apps/apps.tpl.html:42
 #: src/features/security/security.groups.ts:225
-#: src/features/translations/translations.modules.ts:76
+#: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "Hapus"
 
@@ -1536,7 +1537,6 @@ msgstr "tulis"
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
-#: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "Record ini"
 
@@ -2663,6 +2663,7 @@ msgstr "Filter nama / label / nilai / tipe / modul"
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tpl.html:74
 #: src/features/security/security.model.ts:75
+#: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Field"
 
@@ -3004,7 +3005,7 @@ msgstr "Aturan"
 
 #: src/features/security/security.groups.ts:45
 #: src/features/security/security.groups.ts:149
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "Pengguna"
 
@@ -4049,84 +4050,86 @@ msgstr "tidak dapat dievaluasi: %s"
 msgid "Log in as %s in an incognito window"
 msgstr "Login sebagai %s di jendela samaran"
 
-#: src/features/translations/translations.find.ts:28
+#: src/features/translations/translations.find.ts:29
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "Ketik atau pilih teks di halaman untuk menemukan sumbernya dan tempat mengubahnya."
 
-#: src/features/translations/translations.find.ts:35
+#: src/features/translations/translations.find.ts:36
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "Klik teks di halaman… (Esc untuk batal)"
 
-#: src/features/translations/translations.find.ts:38
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.find.ts:39
+#: src/features/translations/translations.tpl.html:25
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "Pilih di halaman"
 
-#: src/features/translations/translations.find.ts:59
-msgid "contains the text"
-msgstr "mengandung teks tersebut"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Selection"
-msgstr "Seleksi"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Field label"
-msgstr "Label field"
-
-#: src/features/translations/translations.find.ts:62
+#: src/features/translations/translations.find.ts:58
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "Field %s: .po modulnya (model:ir.model.fields…), atau Pengaturan › Teknis › Kolom"
 
 #: src/features/translations/translations.find.ts:63
+msgid "Translate the action's name in Odoo or in the module's .po"
+msgstr "Terjemahkan nama action di Odoo atau di .po modul"
+
+#: src/features/translations/translations.find.ts:67
+msgid "contains the text"
+msgstr "mengandung teks tersebut"
+
+#: src/features/translations/translations.find.ts:69
+msgid "Field label"
+msgstr "Label field"
+
+#: src/features/translations/translations.find.ts:70
+msgid "Selection"
+msgstr "Seleksi"
+
+#: src/features/translations/translations.find.ts:71
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "Menu"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:71
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "Terjemahkan nama menu di Odoo atau di .po modul"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:72
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "Action"
 
-#: src/features/translations/translations.find.ts:67
-msgid "Translate the action's name in Odoo or in the module's .po"
-msgstr "Terjemahkan nama action di Odoo atau di .po modul"
-
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Edit it in Translations › Record"
 msgstr "Edit di Terjemahan › Record"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Edit it in Translations › View"
 msgstr "Edit di Terjemahan › Tampilan"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "Sumber"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "English (source)"
 msgstr "Inggris (sumber)"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "Where to change it"
 msgstr "Tempat mengubahnya"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:80
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "Tidak ditemukan di %s: mungkin teks kode yang belum diterjemahkan, data record lain, atau teks gabungan (pilih bagian yang lebih kecil)."
 
-#: src/features/translations/translations.find.ts:75
+#: src/features/translations/translations.find.ts:81
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "Tampilan tidak dicari: membacanya butuh hak Pengaturan (base.group_system)."
 
-#: src/features/translations/translations.find.ts:76
+#: src/features/translations/translations.find.ts:82
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "Bahasa Anda adalah Inggris: teks kode tidak memiliki terjemahan. Ganti di Terjemahan › Bahasa."
 
@@ -4139,83 +4142,82 @@ msgid "Switch your language to %s? The page reloads."
 msgstr "Ganti bahasa Anda ke %s? Halaman akan dimuat ulang."
 
 #: src/features/translations/translations.langs.ts:35
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Use"
 msgstr "Gunakan"
 
-#: src/features/translations/translations.langs.ts:46
-#: src/features/translations/translations.langs.ts:56
-msgid "Active"
-msgstr "Aktif"
-
-#: src/features/translations/translations.langs.ts:46
-msgid "Not active"
-msgstr "Tidak aktif"
-
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Your language"
 msgstr "Bahasa Anda"
 
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Not your language"
 msgstr "Bukan bahasa Anda"
 
-#: src/features/translations/translations.langs.ts:50
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
+#: src/features/translations/translations.langs.ts:44
 msgid "Update"
 msgstr "Perbarui"
 
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
 msgid "Reload the translations of %s from the modules' .po, replacing the ones changed in the database?"
 msgstr "Muat ulang terjemahan %s dari .po modul, menggantikan yang diubah di database?"
 
-#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:45
 msgid "Load the modules' translations again, replacing the ones changed in the database"
 msgstr "Muat lagi terjemahan modul, menggantikan yang diubah di database"
 
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Make it your language and reload the page"
 msgstr "Jadikan bahasa Anda dan muat ulang halaman"
 
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate %s and load its translations for every installed module?"
 msgstr "Aktifkan %s dan muat terjemahannya untuk semua modul terpasang?"
 
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Yours"
 msgstr "Milik Anda"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:55
 msgid "Find a language to activate…"
 msgstr "Cari bahasa untuk diaktifkan…"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s language found"
 msgstr "%s bahasa ditemukan"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s languages found"
 msgstr "%s bahasa ditemukan"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active language"
 msgstr "%s bahasa aktif"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active languages"
 msgstr "%s bahasa aktif"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "You are seeing Odoo in %s."
 msgstr "Anda melihat Odoo dalam bahasa %s."
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "Back to %s"
 msgstr "Kembali ke %s"
 
-#: src/features/translations/translations.langs.ts:76
+#: src/features/translations/translations.langs.ts:71
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "Pengguna: pengguna internal dengan bahasa ini. Perbarui memuat ulang istilah dari modul, seperti upgrade modul."
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Active"
+msgstr "Aktif"
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Not active"
+msgstr "Tidak aktif"
 
 #: src/features/translations/translations.modules.ts:30
 msgid "Exporting translations needs Settings rights (base.group_system)."
@@ -4253,89 +4255,89 @@ msgstr "Wizard ekspor Odoo: satu eksekusi per bahasa"
 msgid "base.language.export, tgz"
 msgstr "base.language.export, tgz"
 
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 #: src/features/translations/translations.tab.ts:39
 msgid "Languages"
 msgstr "Bahasa"
 
-#: src/features/translations/translations.modules.ts:69
+#: src/features/translations/translations.modules.ts:70
 msgid "Import a .po into the database"
 msgstr "Impor .po ke database"
 
-#: src/features/translations/translations.modules.ts:77
+#: src/features/translations/translations.modules.ts:78
 msgid "No module yet."
 msgstr "Belum ada modul."
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s term"
 msgstr "%s istilah"
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s terms"
 msgstr "%s istilah"
 
-#: src/features/translations/translations.modules.ts:123
+#: src/features/translations/translations.modules.ts:124
 msgid "Share of template terms translated (fuzzy = not translated). Click a module to list the missing ones."
 msgstr "Persentase istilah templat yang diterjemahkan (fuzzy = belum diterjemahkan). Klik modul untuk melihat yang belum ada."
 
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Template"
 msgstr "Templat"
 
-#: src/features/translations/translations.modules.ts:130
+#: src/features/translations/translations.modules.ts:131
 msgid "no file"
 msgstr "tidak ada file"
 
-#: src/features/translations/translations.modules.ts:133
+#: src/features/translations/translations.modules.ts:134
 msgid "%s translated, %s missing, %s fuzzy, of %s"
 msgstr "%s diterjemahkan, %s belum ada, %s fuzzy, dari %s"
 
-#: src/features/translations/translations.modules.ts:142
+#: src/features/translations/translations.modules.ts:143
 msgid "Missing in %s (%s)"
 msgstr "Belum ada di %s (%s)"
 
-#: src/features/translations/translations.modules.ts:144
+#: src/features/translations/translations.modules.ts:145
 msgid "Nothing missing."
 msgstr "Tidak ada yang kurang."
 
-#: src/features/translations/translations.modules.ts:164
+#: src/features/translations/translations.modules.ts:165
 msgid "Choose a .po file and its language."
 msgstr "Pilih file .po dan bahasanya."
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid "Import %s into %s%s?"
 msgstr "Impor %s ke %s%s?"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid ", replacing the existing translations"
 msgstr ", menggantikan terjemahan yang ada"
 
-#: src/features/translations/translations.modules.ts:165
-#: src/features/translations/translations.tpl.html:49
+#: src/features/translations/translations.modules.ts:166
+#: src/features/translations/translations.tpl.html:59
 msgid "Import"
 msgstr "Impor"
 
-#: src/features/translations/translations.modules.ts:170
+#: src/features/translations/translations.modules.ts:171
 msgid "Imported: %s terms in %s. Reload the page to see them."
 msgstr "Diimpor: %s istilah dalam %s. Muat ulang halaman untuk melihatnya."
 
-#: src/features/translations/translations.record.ts:17
+#: src/features/translations/translations.record.ts:18
 msgid "Open a record to see its translations."
 msgstr "Buka record untuk melihat terjemahannya."
 
-#: src/features/translations/translations.record.ts:20
+#: src/features/translations/translations.record.ts:21
 msgid "%s has no translatable field."
 msgstr "%s tidak memiliki field yang dapat diterjemahkan."
 
-#: src/features/translations/translations.record.ts:30
+#: src/features/translations/translations.record.ts:32
 msgid "Fields translated whole"
 msgstr "Field yang diterjemahkan utuh"
 
-#: src/features/translations/translations.record.ts:35
+#: src/features/translations/translations.record.ts:37
 msgid "%s · translated term by term (%s terms)"
 msgstr "%s · diterjemahkan per istilah (%s istilah)"
 
-#: src/features/translations/translations.record.ts:40
+#: src/features/translations/translations.record.ts:43
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ belum diterjemahkan: Odoo menampilkan nilai bahasa Inggris. Klik baris untuk mengedit."
 
@@ -4347,116 +4349,106 @@ msgstr "Cari teks"
 msgid "Modules (.po)"
 msgstr "Modul (.po)"
 
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
 msgid "Text on the page"
 msgstr "Teks di halaman"
 
-#: src/features/translations/translations.tpl.html:13
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
+#: src/features/translations/translations.tpl.html:23
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "Teks yang tampil di halaman, mis. Konfirmasi Order"
 
-#: src/features/translations/translations.tpl.html:14
+#: src/features/translations/translations.tpl.html:24
 msgid "Find"
 msgstr "Cari"
 
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.tpl.html:25
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Klik teks di halaman Odoo (Esc untuk batal)"
 
-#: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.tpl.html:34
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "Simpan terjemahan"
 
-#: src/features/translations/translations.tpl.html:35
-#: src/features/translations/translations.tpl.html:35
+#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:45
 msgid "Add a module: name or title…"
 msgstr "Tambah modul: nama atau judul…"
 
-#: src/features/translations/translations.tpl.html:46
+#: src/features/translations/translations.tpl.html:56
 msgid ".po file"
 msgstr "File .po"
 
-#: src/features/translations/translations.tpl.html:47
+#: src/features/translations/translations.tpl.html:57
 msgid "Language of the file"
 msgstr "Bahasa file"
 
-#: src/features/translations/translations.tpl.html:48
+#: src/features/translations/translations.tpl.html:58
 msgid "Replace the existing translations"
 msgstr "Ganti terjemahan yang ada"
 
-#: src/features/translations/translations.ui.ts:25
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "Belum diterjemahkan dalam %s"
 
-#: src/features/translations/translations.ui.ts:48
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "Tidak ada yang berubah."
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "Simpan terjemahan dalam %s?"
 
-#: src/features/translations/translations.ui.ts:81
+#: src/features/translations/translations.ui.ts:103
 msgid "Filter the texts…"
 msgstr "Filter teks…"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "Semua sudah diterjemahkan."
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s text"
 msgstr "%s teks"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s texts"
 msgstr "%s teks"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s dari %s teks"
 
-#: src/features/translations/translations.ui.ts:87
+#: src/features/translations/translations.ui.ts:109
 msgid "Only missing translations"
 msgstr "Hanya terjemahan yang belum ada"
 
-#: src/features/translations/translations.view.ts:16
+#: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
 msgstr "Layar ini tidak memiliki tampilan."
 
-#: src/features/translations/translations.view.ts:20
+#: src/features/translations/translations.view.ts:21
 msgid "Reading the views needs Settings rights (base.group_system)."
 msgstr "Membaca tampilan butuh hak Pengaturan (base.group_system)."
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "%s · %s terms"
 msgstr "%s · %s istilah"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "view"
 msgstr "tampilan"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "extension"
 msgstr "ekstensi"
 
-#: src/features/translations/translations.view.ts:31
+#: src/features/translations/translations.view.ts:32
 msgid "The views of this screen have no translatable text."
 msgstr "Tampilan di layar ini tidak memiliki teks yang dapat diterjemahkan."
 
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s view"
-msgstr "%s tampilan"
-
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s views"
-msgstr "%s tampilan"
-
-#: src/features/translations/translations.view.ts:34
+#: src/features/translations/translations.view.ts:36
 msgid "✗ not translated: the screen shows the English text. Click a row to edit."
 msgstr "✗ belum diterjemahkan: layar menampilkan teks bahasa Inggris. Klik baris untuk mengedit."
 
@@ -4508,6 +4500,14 @@ msgstr "Cara tampilan dibangun"
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "Pohon pewarisan butuh hak Pengaturan (base.group_system)."
+
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s tampilan"
+
+#: src/features/view/view.composition.ts:55
+msgid "%s views"
+msgstr "%s tampilan"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"

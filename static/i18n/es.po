@@ -59,14 +59,14 @@ msgstr "Minimizar"
 
 #: src/entrypoints/panel/index.html:35
 #: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 #: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "Registro"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 #: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
@@ -103,7 +103,7 @@ msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:59
+#: src/features/translations/translations.find.ts:67
 msgid "Code"
 msgstr "Código"
 
@@ -162,7 +162,8 @@ msgstr "Mantenerlo activo para este Odoo"
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
 #: src/features/code/code.tab.ts:167
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:52
 msgid "Language"
 msgstr "Idioma"
 
@@ -710,7 +711,7 @@ msgstr "Modelo"
 
 #: src/features/apps/apps.module.ts:185
 #: src/features/apps/apps.tab.ts:41
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "Módulos"
 
@@ -863,7 +864,7 @@ msgstr "Datos de demostración cargados"
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
-#: src/features/translations/translations.modules.ts:141
+#: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… y %s más"
 
@@ -877,7 +878,7 @@ msgstr "Elegir %s"
 
 #: src/features/apps/apps.modules.ts:65
 #: src/features/apps/apps.pending.ts:61
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "Módulo"
 
@@ -898,8 +899,8 @@ msgid "Pick at least one module."
 msgstr "Elija al menos un módulo."
 
 #: src/features/apps/apps.modules.ts:127
-#: src/features/translations/translations.langs.ts:53
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "Activar"
 
@@ -1138,7 +1139,7 @@ msgstr "Filtros"
 #: src/features/apps/apps.tpl.html:42
 #: src/features/apps/apps.tpl.html:42
 #: src/features/security/security.groups.ts:225
-#: src/features/translations/translations.modules.ts:76
+#: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "Quitar"
 
@@ -1536,7 +1537,6 @@ msgstr "escritura"
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
-#: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "Este registro"
 
@@ -2663,6 +2663,7 @@ msgstr "Filtrar nombre / etiqueta / valor / tipo / módulo"
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tpl.html:74
 #: src/features/security/security.model.ts:75
+#: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Campo"
 
@@ -3004,7 +3005,7 @@ msgstr "Reglas"
 
 #: src/features/security/security.groups.ts:45
 #: src/features/security/security.groups.ts:149
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "Usuarios"
 
@@ -4049,84 +4050,86 @@ msgstr "no se puede evaluar: %s"
 msgid "Log in as %s in an incognito window"
 msgstr "Iniciar sesión como %s en una ventana de incógnito"
 
-#: src/features/translations/translations.find.ts:28
+#: src/features/translations/translations.find.ts:29
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "Escriba o señale un texto de la página para encontrar su origen y dónde cambiarlo."
 
-#: src/features/translations/translations.find.ts:35
+#: src/features/translations/translations.find.ts:36
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "Haga clic en un texto de la página… (Esc para cancelar)"
 
-#: src/features/translations/translations.find.ts:38
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.find.ts:39
+#: src/features/translations/translations.tpl.html:25
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "Señalar en la página"
 
-#: src/features/translations/translations.find.ts:59
-msgid "contains the text"
-msgstr "contiene el texto"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Selection"
-msgstr "Selección"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Field label"
-msgstr "Etiqueta de campo"
-
-#: src/features/translations/translations.find.ts:62
+#: src/features/translations/translations.find.ts:58
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "Campo %s: el .po de su módulo (model:ir.model.fields…), o Ajustes › Técnico › Campos"
 
 #: src/features/translations/translations.find.ts:63
+msgid "Translate the action's name in Odoo or in the module's .po"
+msgstr "Traducir el nombre de la acción en Odoo o en el .po del módulo"
+
+#: src/features/translations/translations.find.ts:67
+msgid "contains the text"
+msgstr "contiene el texto"
+
+#: src/features/translations/translations.find.ts:69
+msgid "Field label"
+msgstr "Etiqueta de campo"
+
+#: src/features/translations/translations.find.ts:70
+msgid "Selection"
+msgstr "Selección"
+
+#: src/features/translations/translations.find.ts:71
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "Menú"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:71
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "Traducir el nombre del menú en Odoo o en el .po del módulo"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:72
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "Acción"
 
-#: src/features/translations/translations.find.ts:67
-msgid "Translate the action's name in Odoo or in the module's .po"
-msgstr "Traducir el nombre de la acción en Odoo o en el .po del módulo"
-
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Edit it in Translations › Record"
 msgstr "Editarlo en Traducciones › Registro"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Edit it in Translations › View"
 msgstr "Editarlo en Traducciones › Vista"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "Origen"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "English (source)"
 msgstr "Inglés (origen)"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "Where to change it"
 msgstr "Dónde cambiarlo"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:80
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "No encontrado en %s: quizá un texto de código sin traducir, datos de otro registro o textos unidos (señale un fragmento más pequeño)."
 
-#: src/features/translations/translations.find.ts:75
+#: src/features/translations/translations.find.ts:81
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "Vistas no buscadas: leerlas requiere permisos de Ajustes (base.group_system)."
 
-#: src/features/translations/translations.find.ts:76
+#: src/features/translations/translations.find.ts:82
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "Su idioma es el inglés: los textos del código no tienen traducción. Cámbielo en Traducciones › Idiomas."
 
@@ -4139,83 +4142,82 @@ msgid "Switch your language to %s? The page reloads."
 msgstr "¿Cambiar su idioma a %s? La página se recargará."
 
 #: src/features/translations/translations.langs.ts:35
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Use"
 msgstr "Usar"
 
-#: src/features/translations/translations.langs.ts:46
-#: src/features/translations/translations.langs.ts:56
-msgid "Active"
-msgstr "Activo"
-
-#: src/features/translations/translations.langs.ts:46
-msgid "Not active"
-msgstr "No activo"
-
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Your language"
 msgstr "Mi idioma"
 
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Not your language"
 msgstr "No es mi idioma"
 
-#: src/features/translations/translations.langs.ts:50
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
+#: src/features/translations/translations.langs.ts:44
 msgid "Update"
 msgstr "Actualizar"
 
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
 msgid "Reload the translations of %s from the modules' .po, replacing the ones changed in the database?"
 msgstr "¿Volver a cargar las traducciones de %s desde los .po de los módulos, reemplazando las modificadas en la base de datos?"
 
-#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:45
 msgid "Load the modules' translations again, replacing the ones changed in the database"
 msgstr "Volver a cargar las traducciones de los módulos, reemplazando las modificadas en la base de datos"
 
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Make it your language and reload the page"
 msgstr "Usarlo como idioma propio y recargar la página"
 
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate %s and load its translations for every installed module?"
 msgstr "¿Activar %s y cargar sus traducciones para todos los módulos instalados?"
 
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Yours"
 msgstr "Mío"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:55
 msgid "Find a language to activate…"
 msgstr "Buscar un idioma para activar…"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s language found"
 msgstr "%s idioma encontrado"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s languages found"
 msgstr "%s idiomas encontrados"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active language"
 msgstr "%s idioma activo"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active languages"
 msgstr "%s idiomas activos"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "You are seeing Odoo in %s."
 msgstr "Está viendo Odoo en %s."
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "Back to %s"
 msgstr "Volver a %s"
 
-#: src/features/translations/translations.langs.ts:76
+#: src/features/translations/translations.langs.ts:71
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "Usuarios: usuarios internos con este idioma. Actualizar vuelve a cargar los términos desde los módulos, como una actualización de módulo."
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Active"
+msgstr "Activo"
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Not active"
+msgstr "No activo"
 
 #: src/features/translations/translations.modules.ts:30
 msgid "Exporting translations needs Settings rights (base.group_system)."
@@ -4253,89 +4255,89 @@ msgstr "Asistente de exportación de Odoo: una ejecución por idioma"
 msgid "base.language.export, tgz"
 msgstr "base.language.export, tgz"
 
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 #: src/features/translations/translations.tab.ts:39
 msgid "Languages"
 msgstr "Idiomas"
 
-#: src/features/translations/translations.modules.ts:69
+#: src/features/translations/translations.modules.ts:70
 msgid "Import a .po into the database"
 msgstr "Importar un .po a la base de datos"
 
-#: src/features/translations/translations.modules.ts:77
+#: src/features/translations/translations.modules.ts:78
 msgid "No module yet."
 msgstr "Aún no hay módulos."
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s term"
 msgstr "%s término"
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s terms"
 msgstr "%s términos"
 
-#: src/features/translations/translations.modules.ts:123
+#: src/features/translations/translations.modules.ts:124
 msgid "Share of template terms translated (fuzzy = not translated). Click a module to list the missing ones."
 msgstr "Proporción de términos de la plantilla traducidos (fuzzy = sin traducir). Haga clic en un módulo para ver los que faltan."
 
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Template"
 msgstr "Plantilla"
 
-#: src/features/translations/translations.modules.ts:130
+#: src/features/translations/translations.modules.ts:131
 msgid "no file"
 msgstr "sin archivo"
 
-#: src/features/translations/translations.modules.ts:133
+#: src/features/translations/translations.modules.ts:134
 msgid "%s translated, %s missing, %s fuzzy, of %s"
 msgstr "%s traducidos, %s faltan, %s fuzzy, de %s"
 
-#: src/features/translations/translations.modules.ts:142
+#: src/features/translations/translations.modules.ts:143
 msgid "Missing in %s (%s)"
 msgstr "Faltan en %s (%s)"
 
-#: src/features/translations/translations.modules.ts:144
+#: src/features/translations/translations.modules.ts:145
 msgid "Nothing missing."
 msgstr "No falta nada."
 
-#: src/features/translations/translations.modules.ts:164
+#: src/features/translations/translations.modules.ts:165
 msgid "Choose a .po file and its language."
 msgstr "Elija un archivo .po y su idioma."
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid "Import %s into %s%s?"
 msgstr "¿Importar %s en %s%s?"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid ", replacing the existing translations"
 msgstr ", reemplazando las traducciones existentes"
 
-#: src/features/translations/translations.modules.ts:165
-#: src/features/translations/translations.tpl.html:49
+#: src/features/translations/translations.modules.ts:166
+#: src/features/translations/translations.tpl.html:59
 msgid "Import"
 msgstr "Importar"
 
-#: src/features/translations/translations.modules.ts:170
+#: src/features/translations/translations.modules.ts:171
 msgid "Imported: %s terms in %s. Reload the page to see them."
 msgstr "Importados: %s términos en %s. Recargue la página para verlos."
 
-#: src/features/translations/translations.record.ts:17
+#: src/features/translations/translations.record.ts:18
 msgid "Open a record to see its translations."
 msgstr "Abra un registro para ver sus traducciones."
 
-#: src/features/translations/translations.record.ts:20
+#: src/features/translations/translations.record.ts:21
 msgid "%s has no translatable field."
 msgstr "%s no tiene ningún campo traducible."
 
-#: src/features/translations/translations.record.ts:30
+#: src/features/translations/translations.record.ts:32
 msgid "Fields translated whole"
 msgstr "Campos traducidos enteros"
 
-#: src/features/translations/translations.record.ts:35
+#: src/features/translations/translations.record.ts:37
 msgid "%s · translated term by term (%s terms)"
 msgstr "%s · traducido término a término (%s términos)"
 
-#: src/features/translations/translations.record.ts:40
+#: src/features/translations/translations.record.ts:43
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ sin traducir: Odoo muestra el valor en inglés. Haga clic en una fila para editarla."
 
@@ -4347,116 +4349,106 @@ msgstr "Buscar un texto"
 msgid "Modules (.po)"
 msgstr "Módulos (.po)"
 
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
 msgid "Text on the page"
 msgstr "Texto de la página"
 
-#: src/features/translations/translations.tpl.html:13
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
+#: src/features/translations/translations.tpl.html:23
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "Un texto que se muestra en la página, p. ej. Confirmar pedido"
 
-#: src/features/translations/translations.tpl.html:14
+#: src/features/translations/translations.tpl.html:24
 msgid "Find"
 msgstr "Buscar"
 
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.tpl.html:25
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Haga clic en un texto de la página de Odoo (Esc para cancelar)"
 
-#: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.tpl.html:34
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "Guardar traducciones"
 
-#: src/features/translations/translations.tpl.html:35
-#: src/features/translations/translations.tpl.html:35
+#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:45
 msgid "Add a module: name or title…"
 msgstr "Añadir un módulo: nombre o título…"
 
-#: src/features/translations/translations.tpl.html:46
+#: src/features/translations/translations.tpl.html:56
 msgid ".po file"
 msgstr "Archivo .po"
 
-#: src/features/translations/translations.tpl.html:47
+#: src/features/translations/translations.tpl.html:57
 msgid "Language of the file"
 msgstr "Idioma del archivo"
 
-#: src/features/translations/translations.tpl.html:48
+#: src/features/translations/translations.tpl.html:58
 msgid "Replace the existing translations"
 msgstr "Reemplazar las traducciones existentes"
 
-#: src/features/translations/translations.ui.ts:25
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "Sin traducir en %s"
 
-#: src/features/translations/translations.ui.ts:48
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "No hay cambios."
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "¿Guardar las traducciones en %s?"
 
-#: src/features/translations/translations.ui.ts:81
+#: src/features/translations/translations.ui.ts:103
 msgid "Filter the texts…"
 msgstr "Filtrar los textos…"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "Todo está traducido."
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s text"
 msgstr "%s texto"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s texts"
 msgstr "%s textos"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s de %s textos"
 
-#: src/features/translations/translations.ui.ts:87
+#: src/features/translations/translations.ui.ts:109
 msgid "Only missing translations"
 msgstr "Solo traducciones que faltan"
 
-#: src/features/translations/translations.view.ts:16
+#: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
 msgstr "Esta pantalla no tiene vista."
 
-#: src/features/translations/translations.view.ts:20
+#: src/features/translations/translations.view.ts:21
 msgid "Reading the views needs Settings rights (base.group_system)."
 msgstr "Leer las vistas requiere permisos de Ajustes (base.group_system)."
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "%s · %s terms"
 msgstr "%s · %s términos"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "view"
 msgstr "vista"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "extension"
 msgstr "extensión"
 
-#: src/features/translations/translations.view.ts:31
+#: src/features/translations/translations.view.ts:32
 msgid "The views of this screen have no translatable text."
 msgstr "Las vistas de esta pantalla no tienen texto traducible."
 
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s view"
-msgstr "%s vista"
-
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s views"
-msgstr "%s vistas"
-
-#: src/features/translations/translations.view.ts:34
+#: src/features/translations/translations.view.ts:36
 msgid "✗ not translated: the screen shows the English text. Click a row to edit."
 msgstr "✗ sin traducir: la pantalla muestra el texto en inglés. Haga clic en una fila para editarla."
 
@@ -4508,6 +4500,14 @@ msgstr "Cómo se construye la vista"
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "El árbol de herencia requiere permisos de Ajustes (base.group_system)."
+
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s vista"
+
+#: src/features/view/view.composition.ts:55
+msgid "%s views"
+msgstr "%s vistas"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"

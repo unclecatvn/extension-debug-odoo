@@ -1,10 +1,20 @@
 <!-- features/translations/translations.*.ts: the Translations tab (styles: ui/panel.css, "Translations tab").
-     Five views as tables: find a text's source · this record · this view · modules (.po) · languages.
-     data-ref: filled by the code, text only. -->
+     Five views, each in blocks as Menus' groups, tables in them: find a text's source · this record · this view ·
+     modules (.po) · languages. data-ref: filled by the code, text only. -->
 
 <!-- A view: the view switch, then its content. -->
 <template data-tpl="view">
   <div class="subview" data-ref="view"><div class="row subview-head" data-ref="head"></div><div class="subview-body" data-ref="body"></div></div>
+</template>
+
+<!-- A part of a view (a kind of source, a field, a view, the modules, the active languages…): a block as Menus' groups,
+     its title (a note beside it, muted) over what it holds. -->
+<template data-tpl="block">
+  <section class="tr-block" data-ref="block"><h3><span data-ref="title"></span><span class="tr-note" data-ref="note"></span></h3><div class="tr-block-body" data-ref="body"></div></section>
+</template>
+<!-- Blocks drawn again as a whole (Find's results): one under the other, as in a view. -->
+<template data-tpl="blocks">
+  <div class="tr-blocks" data-ref="box"></div>
 </template>
 
 <!-- ① A text to find: typed, or clicked on the page. -->

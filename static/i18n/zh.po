@@ -59,14 +59,14 @@ msgstr "最小化"
 
 #: src/entrypoints/panel/index.html:35
 #: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 #: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "记录"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 #: src/features/translations/translations.tab.ts:37
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
@@ -103,7 +103,7 @@ msgstr "性能"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:59
+#: src/features/translations/translations.find.ts:67
 msgid "Code"
 msgstr "代码"
 
@@ -162,7 +162,8 @@ msgstr "对此 Odoo 保持开启"
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
 #: src/features/code/code.tab.ts:167
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:52
 msgid "Language"
 msgstr "语言"
 
@@ -710,7 +711,7 @@ msgstr "模型"
 
 #: src/features/apps/apps.module.ts:185
 #: src/features/apps/apps.tab.ts:41
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "模块"
 
@@ -863,7 +864,7 @@ msgstr "已加载演示数据"
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
-#: src/features/translations/translations.modules.ts:141
+#: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… 另有 %s 个"
 
@@ -877,7 +878,7 @@ msgstr "选取 %s"
 
 #: src/features/apps/apps.modules.ts:65
 #: src/features/apps/apps.pending.ts:61
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "模块"
 
@@ -898,8 +899,8 @@ msgid "Pick at least one module."
 msgstr "请至少选取一个模块。"
 
 #: src/features/apps/apps.modules.ts:127
-#: src/features/translations/translations.langs.ts:53
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "启用"
 
@@ -1138,7 +1139,7 @@ msgstr "筛选"
 #: src/features/apps/apps.tpl.html:42
 #: src/features/apps/apps.tpl.html:42
 #: src/features/security/security.groups.ts:225
-#: src/features/translations/translations.modules.ts:76
+#: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "移除"
 
@@ -1536,7 +1537,6 @@ msgstr "写入"
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
-#: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "此记录"
 
@@ -2663,6 +2663,7 @@ msgstr "筛选 名称 / 标签 / 值 / 类型 / 模块"
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tpl.html:74
 #: src/features/security/security.model.ts:75
+#: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "字段"
 
@@ -3004,7 +3005,7 @@ msgstr "规则"
 
 #: src/features/security/security.groups.ts:45
 #: src/features/security/security.groups.ts:149
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "用户"
 
@@ -4049,84 +4050,86 @@ msgstr "无法求值：%s"
 msgid "Log in as %s in an incognito window"
 msgstr "在无痕窗口中以 %s 的身份登录"
 
-#: src/features/translations/translations.find.ts:28
+#: src/features/translations/translations.find.ts:29
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "输入或在页面上选取一段文本，查找其来源以及修改位置。"
 
-#: src/features/translations/translations.find.ts:35
+#: src/features/translations/translations.find.ts:36
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "单击页面上的文本…（按 Esc 取消）"
 
-#: src/features/translations/translations.find.ts:38
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.find.ts:39
+#: src/features/translations/translations.tpl.html:25
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "在页面上选取"
 
-#: src/features/translations/translations.find.ts:59
-msgid "contains the text"
-msgstr "包含该文本"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Selection"
-msgstr "选择值"
-
-#: src/features/translations/translations.find.ts:61
-msgid "Field label"
-msgstr "字段标签"
-
-#: src/features/translations/translations.find.ts:62
+#: src/features/translations/translations.find.ts:58
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "字段 %s：其模块的 .po (model:ir.model.fields…)，或 设置 › 技术 › 字段"
 
 #: src/features/translations/translations.find.ts:63
+msgid "Translate the action's name in Odoo or in the module's .po"
+msgstr "在 Odoo 中或模块的 .po 中翻译动作名称"
+
+#: src/features/translations/translations.find.ts:67
+msgid "contains the text"
+msgstr "包含该文本"
+
+#: src/features/translations/translations.find.ts:69
+msgid "Field label"
+msgstr "字段标签"
+
+#: src/features/translations/translations.find.ts:70
+msgid "Selection"
+msgstr "选择值"
+
+#: src/features/translations/translations.find.ts:71
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "菜单"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:71
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "在 Odoo 中或模块的 .po 中翻译菜单名称"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:72
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "动作"
 
-#: src/features/translations/translations.find.ts:67
-msgid "Translate the action's name in Odoo or in the module's .po"
-msgstr "在 Odoo 中或模块的 .po 中翻译动作名称"
-
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Edit it in Translations › Record"
 msgstr "在 翻译 › 记录 中编辑"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Edit it in Translations › View"
 msgstr "在 翻译 › 视图 中编辑"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "来源"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "English (source)"
 msgstr "英文（源文本）"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:79
 msgid "Where to change it"
 msgstr "修改位置"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:80
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "在 %s 中未找到：可能是未翻译的代码文本、其他记录的数据，或拼接而成的文本（请选取更小的片段）。"
 
-#: src/features/translations/translations.find.ts:75
+#: src/features/translations/translations.find.ts:81
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "未搜索视图：读取视图需要“设置”权限 (base.group_system)。"
 
-#: src/features/translations/translations.find.ts:76
+#: src/features/translations/translations.find.ts:82
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "你的语言是英语：代码文本没有翻译。请在 翻译 › 语言 中切换。"
 
@@ -4139,83 +4142,82 @@ msgid "Switch your language to %s? The page reloads."
 msgstr "将你的语言切换为 %s？页面将重新加载。"
 
 #: src/features/translations/translations.langs.ts:35
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Use"
 msgstr "使用"
 
-#: src/features/translations/translations.langs.ts:46
-#: src/features/translations/translations.langs.ts:56
-msgid "Active"
-msgstr "已启用"
-
-#: src/features/translations/translations.langs.ts:46
-msgid "Not active"
-msgstr "未启用"
-
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Your language"
 msgstr "你的语言"
 
-#: src/features/translations/translations.langs.ts:47
+#: src/features/translations/translations.langs.ts:42
 msgid "Not your language"
 msgstr "不是你的语言"
 
-#: src/features/translations/translations.langs.ts:50
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
+#: src/features/translations/translations.langs.ts:44
 msgid "Update"
 msgstr "更新"
 
-#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:44
 msgid "Reload the translations of %s from the modules' .po, replacing the ones changed in the database?"
 msgstr "从模块的 .po 重新加载 %s 的翻译，并替换数据库中被修改过的翻译？"
 
-#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:45
 msgid "Load the modules' translations again, replacing the ones changed in the database"
 msgstr "重新加载模块的翻译，替换数据库中被修改过的翻译"
 
-#: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:46
 msgid "Make it your language and reload the page"
 msgstr "设为你的语言并重新加载页面"
 
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:49
 msgid "Activate %s and load its translations for every installed module?"
 msgstr "启用 %s 并为所有已安装模块加载其翻译？"
 
-#: src/features/translations/translations.langs.ts:56
+#: src/features/translations/translations.langs.ts:51
 msgid "Yours"
 msgstr "你的"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:55
 msgid "Find a language to activate…"
 msgstr "查找要启用的语言…"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s language found"
 msgstr "找到 %s 种语言"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s languages found"
 msgstr "找到 %s 种语言"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active language"
 msgstr "%s 种已启用的语言"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:59
 msgid "%s active languages"
 msgstr "%s 种已启用的语言"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "You are seeing Odoo in %s."
 msgstr "你当前看到的 Odoo 语言为 %s。"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:65
 msgid "Back to %s"
 msgstr "切回 %s"
 
-#: src/features/translations/translations.langs.ts:76
+#: src/features/translations/translations.langs.ts:71
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "用户：使用此语言的内部用户数。“更新”会像模块升级一样，从模块重新加载词条。"
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Active"
+msgstr "已启用"
+
+#: src/features/translations/translations.langs.ts:73
+msgid "Not active"
+msgstr "未启用"
 
 #: src/features/translations/translations.modules.ts:30
 msgid "Exporting translations needs Settings rights (base.group_system)."
@@ -4253,89 +4255,89 @@ msgstr "Odoo 导出向导：每种语言运行一次"
 msgid "base.language.export, tgz"
 msgstr "base.language.export，tgz"
 
-#: src/features/translations/translations.modules.ts:67
+#: src/features/translations/translations.modules.ts:68
 #: src/features/translations/translations.tab.ts:39
 msgid "Languages"
 msgstr "语言"
 
-#: src/features/translations/translations.modules.ts:69
+#: src/features/translations/translations.modules.ts:70
 msgid "Import a .po into the database"
 msgstr "将 .po 导入数据库"
 
-#: src/features/translations/translations.modules.ts:77
+#: src/features/translations/translations.modules.ts:78
 msgid "No module yet."
 msgstr "尚未添加模块。"
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s term"
 msgstr "%s 个词条"
 
-#: src/features/translations/translations.modules.ts:119
+#: src/features/translations/translations.modules.ts:120
 msgid "%s terms"
 msgstr "%s 个词条"
 
-#: src/features/translations/translations.modules.ts:123
+#: src/features/translations/translations.modules.ts:124
 msgid "Share of template terms translated (fuzzy = not translated). Click a module to list the missing ones."
 msgstr "模板词条的已翻译比例（fuzzy 视为未翻译）。单击模块列出缺失的词条。"
 
-#: src/features/translations/translations.modules.ts:125
+#: src/features/translations/translations.modules.ts:126
 msgid "Template"
 msgstr "模板"
 
-#: src/features/translations/translations.modules.ts:130
+#: src/features/translations/translations.modules.ts:131
 msgid "no file"
 msgstr "无文件"
 
-#: src/features/translations/translations.modules.ts:133
+#: src/features/translations/translations.modules.ts:134
 msgid "%s translated, %s missing, %s fuzzy, of %s"
 msgstr "%s 已翻译，%s 缺失，%s fuzzy，共 %s"
 
-#: src/features/translations/translations.modules.ts:142
+#: src/features/translations/translations.modules.ts:143
 msgid "Missing in %s (%s)"
 msgstr "%s 中缺失 (%s)"
 
-#: src/features/translations/translations.modules.ts:144
+#: src/features/translations/translations.modules.ts:145
 msgid "Nothing missing."
 msgstr "没有缺失。"
 
-#: src/features/translations/translations.modules.ts:164
+#: src/features/translations/translations.modules.ts:165
 msgid "Choose a .po file and its language."
 msgstr "请选择 .po 文件及其语言。"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid "Import %s into %s%s?"
 msgstr "将 %s 导入 %s%s？"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:166
 msgid ", replacing the existing translations"
 msgstr "，并替换现有翻译"
 
-#: src/features/translations/translations.modules.ts:165
-#: src/features/translations/translations.tpl.html:49
+#: src/features/translations/translations.modules.ts:166
+#: src/features/translations/translations.tpl.html:59
 msgid "Import"
 msgstr "导入"
 
-#: src/features/translations/translations.modules.ts:170
+#: src/features/translations/translations.modules.ts:171
 msgid "Imported: %s terms in %s. Reload the page to see them."
 msgstr "已导入：%s 个词条，语言 %s。重新加载页面即可看到。"
 
-#: src/features/translations/translations.record.ts:17
+#: src/features/translations/translations.record.ts:18
 msgid "Open a record to see its translations."
 msgstr "打开一条记录以查看其翻译。"
 
-#: src/features/translations/translations.record.ts:20
+#: src/features/translations/translations.record.ts:21
 msgid "%s has no translatable field."
 msgstr "%s 没有可翻译的字段。"
 
-#: src/features/translations/translations.record.ts:30
+#: src/features/translations/translations.record.ts:32
 msgid "Fields translated whole"
 msgstr "整体翻译的字段"
 
-#: src/features/translations/translations.record.ts:35
+#: src/features/translations/translations.record.ts:37
 msgid "%s · translated term by term (%s terms)"
 msgstr "%s · 按词条翻译（%s 个词条）"
 
-#: src/features/translations/translations.record.ts:40
+#: src/features/translations/translations.record.ts:43
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ 未翻译：Odoo 显示英文值。单击行即可编辑。"
 
@@ -4347,116 +4349,106 @@ msgstr "查找文本"
 msgid "Modules (.po)"
 msgstr "模块 (.po)"
 
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
 msgid "Text on the page"
 msgstr "页面上的文本"
 
-#: src/features/translations/translations.tpl.html:13
-#: src/features/translations/translations.tpl.html:13
+#: src/features/translations/translations.tpl.html:23
+#: src/features/translations/translations.tpl.html:23
 msgid "A text shown on the page, e.g. Confirm Order"
 msgstr "页面上显示的文本，例如 确认订单"
 
-#: src/features/translations/translations.tpl.html:14
+#: src/features/translations/translations.tpl.html:24
 msgid "Find"
 msgstr "查找"
 
-#: src/features/translations/translations.tpl.html:15
+#: src/features/translations/translations.tpl.html:25
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "单击 Odoo 页面上的文本（按 Esc 取消）"
 
-#: src/features/translations/translations.tpl.html:24
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.tpl.html:34
+#: src/features/translations/translations.ui.ts:50
 msgid "Save Translations"
 msgstr "保存翻译"
 
-#: src/features/translations/translations.tpl.html:35
-#: src/features/translations/translations.tpl.html:35
+#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:45
 msgid "Add a module: name or title…"
 msgstr "添加模块：名称或标题…"
 
-#: src/features/translations/translations.tpl.html:46
+#: src/features/translations/translations.tpl.html:56
 msgid ".po file"
 msgstr ".po 文件"
 
-#: src/features/translations/translations.tpl.html:47
+#: src/features/translations/translations.tpl.html:57
 msgid "Language of the file"
 msgstr "文件的语言"
 
-#: src/features/translations/translations.tpl.html:48
+#: src/features/translations/translations.tpl.html:58
 msgid "Replace the existing translations"
 msgstr "替换现有翻译"
 
-#: src/features/translations/translations.ui.ts:25
+#: src/features/translations/translations.ui.ts:26
 msgid "Not translated in %s"
 msgstr "%s 中未翻译"
 
-#: src/features/translations/translations.ui.ts:48
+#: src/features/translations/translations.ui.ts:49
 msgid "Nothing changed."
 msgstr "没有任何更改。"
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:50
 msgid "Save the translations in %s?"
 msgstr "保存 %s 的翻译？"
 
-#: src/features/translations/translations.ui.ts:81
+#: src/features/translations/translations.ui.ts:103
 msgid "Filter the texts…"
 msgstr "筛选文本…"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "全部已翻译。"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s text"
 msgstr "%s 条文本"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s texts"
 msgstr "%s 条文本"
 
-#: src/features/translations/translations.ui.ts:85
+#: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s / %s 条文本"
 
-#: src/features/translations/translations.ui.ts:87
+#: src/features/translations/translations.ui.ts:109
 msgid "Only missing translations"
 msgstr "仅缺失的翻译"
 
-#: src/features/translations/translations.view.ts:16
+#: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
 msgstr "当前界面没有视图。"
 
-#: src/features/translations/translations.view.ts:20
+#: src/features/translations/translations.view.ts:21
 msgid "Reading the views needs Settings rights (base.group_system)."
 msgstr "读取视图需要“设置”权限 (base.group_system)。"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "%s · %s terms"
 msgstr "%s · %s 个词条"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "view"
 msgstr "视图"
 
-#: src/features/translations/translations.view.ts:24
+#: src/features/translations/translations.view.ts:26
 msgid "extension"
 msgstr "扩展视图"
 
-#: src/features/translations/translations.view.ts:31
+#: src/features/translations/translations.view.ts:32
 msgid "The views of this screen have no translatable text."
 msgstr "当前界面的视图没有可翻译的文本。"
 
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s view"
-msgstr "%s 个视图"
-
-#: src/features/translations/translations.view.ts:33
-#: src/features/view/view.composition.ts:55
-msgid "%s views"
-msgstr "%s 个视图"
-
-#: src/features/translations/translations.view.ts:34
+#: src/features/translations/translations.view.ts:36
 msgid "✗ not translated: the screen shows the English text. Click a row to edit."
 msgstr "✗ 未翻译：界面显示英文文本。单击行即可编辑。"
 
@@ -4508,6 +4500,14 @@ msgstr "视图的构成"
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
 msgstr "继承树需要“设置”权限 (base.group_system)。"
+
+#: src/features/view/view.composition.ts:55
+msgid "%s view"
+msgstr "%s 个视图"
+
+#: src/features/view/view.composition.ts:55
+msgid "%s views"
+msgstr "%s 个视图"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"

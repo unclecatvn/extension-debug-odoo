@@ -1,5 +1,6 @@
-// Translations tab: the pieces its views share. Markup: translations.tpl.html. Tables: ui/matrix.ts (wide: values in
-// the columns); a missing translation is a ✗ that says so on hover.
+// Translations tab: the pieces its views share. Markup: translations.tpl.html. A view's parts are blocks as Menus'
+// groups (block()), a table in each: ui/matrix.ts (wide: values in the columns); a missing translation is a ✗ that says
+// so on hover.
 import { N_, translateDom, plural, _t } from '../../i18n/i18n.ts';
 import { errBox } from '../../ui/components.ts';
 import { filterBox } from '../../ui/cards.ts';
@@ -74,14 +75,35 @@ export function translationMxRows(rows: { source: string; values: Map<string, st
   });
 }
 
-/** The filter of a translations table: a text, and "only missing". → the toolbar. */
-export function tableFilter(table: HTMLTableElement, total: number): HTMLElement {
+/** A part of a view: a block as Menus' groups (ui/panel.css: .tr-block), its title and a muted note beside it over `nodes`. */
+export function block(title: string, nodes: readonly (Node | null | undefined | false)[], note = ''): HTMLElement {
+  const r = tpl('block', { block: HTMLElement, title: HTMLSpanElement, note: HTMLSpanElement, body: HTMLDivElement }).refs;
+  r.title.textContent = title;
+  r.note.textContent = note;
+  r.body.append(...nodes.filter((n): n is Node => !!n));
+  return r.block;
+}
+
+/** filterMatrix on each table of a view (one per block): the block of a table left without a row hides. → the rows shown in all. */
+export function filterBlocks(tables: readonly HTMLTableElement[], q: string, keep?: (row: HTMLTableRowElement) => boolean): number {
+  let shown = 0;
+  for (const t of tables) {
+    const n = filterMatrix(t, q, keep);
+    const b = t.closest<HTMLElement>('.tr-block');
+    if (b) b.hidden = !n;
+    shown += n;
+  }
+  return shown;
+}
+
+/** The filter of a view's translation tables, over all its blocks: a text, and "only missing". → the toolbar. */
+export function tableFilter(tables: readonly HTMLTableElement[], total: number): HTMLElement {
   const bar = toolbar();
   const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
   const f = filterBox([], _t('Filter the texts…'));
   let onlyMissing = false;
   const apply = () => {
-    const n = filterMatrix(table, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing'));
+    const n = filterBlocks(tables, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing'));
     count.textContent = onlyMissing && !n ? _t('Everything is translated.') : n === total ? plural(total, N_('%s text'), N_('%s texts')) : _t('%s of %s texts', n, total);
   };
   const missing = button(_t('Only missing translations'), () => { onlyMissing = !onlyMissing; missing.setAttribute('aria-pressed', String(onlyMissing)); apply(); }, 'chip');

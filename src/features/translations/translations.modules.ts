@@ -15,7 +15,7 @@ import { tip } from '../../ui/tooltip.ts';
 import { download, exportPo, importPo, type Lang } from './translations.data.ts';
 import { bytesToB64, NEW_LANG, parsePo, poPath, poStats, type PoEntry, type PoStats } from './translations.logic.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
+import { block, box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const FORM = 'translations';
@@ -64,9 +64,10 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
     });
     const actions = row(button(_t('Check Coverage'), () => run('check')), button(_t('Download .pot / .po'), () => run('download')),
       tip(pill(_t('Odoo\'s export wizard: one run per language'), ''), _t('base.language.export, tgz')));
-    return frag(title(_t('Modules')), picker, title(_t('Languages')), langChips, actions, results,
+    // the results under the actions that made them, in the same block: what was checked or saved, for these languages
+    return frag(block(_t('Modules'), [picker]), block(_t('Languages'), [langChips, actions, results]),
       // English alone: no language to import into, a dropdown with nothing to choose, so no form
-      ...(active.length ? [title(_t('Import a .po into the database')), importForm(active)] : []));
+      active.length ? block(_t('Import a .po into the database'), [importForm(active)]) : null);
   });
 }
 
