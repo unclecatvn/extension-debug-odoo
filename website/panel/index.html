@@ -650,61 +650,68 @@
 
     <section id="menus" class="tab" role="tabpanel">
       <div>
-            <div class="list-head" aria-hidden="true"><span>Menu · model</span><span>Action</span></div>
-            <ul class="list menus">
+        <div class="menu-groups">
+          <section class="menu-group"><h3 id="menus-data">Database Structure</h3><ul class="list menus" aria-labelledby="menus-data">
               <li tabindex="-1">
-                <div class="row"><span>Models</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_model"></a></div>
+                <div class="row"><span class="menu-label" data-icon="database">Models</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_model"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>model</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Fields</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model.<wbr>fields</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_fields"></a></div>
+                <div class="row"><span class="menu-label" data-icon="field">Fields</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model.<wbr>fields</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_fields"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>fields</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Record Rules</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>rule</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_rule"></a></div>
-                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>rule</button></div>
+                <div class="row"><span class="menu-label" data-icon="tag">Model Data</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model.<wbr>data</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_data"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>data</button></div>
               </li>
+            </ul></section>
+          <section class="menu-group"><h3 id="menus-ui">Views and actions</h3><ul class="list menus" aria-labelledby="menus-ui">
               <li tabindex="-1">
-                <div class="row"><span>Views</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>ui.<wbr>view</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_ui_view"></a></div>
+                <div class="row"><span class="menu-label" data-icon="view">Views</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>ui.<wbr>view</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_ui_view"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>ui_<wbr>view</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Menus</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>ui.<wbr>menu</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.grant_menu_access"></a></div>
+                <div class="row"><span class="menu-label" data-icon="menus">Menus</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>ui.<wbr>menu</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.grant_menu_access"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>grant_<wbr>menu_<wbr>access</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Model Data</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model.<wbr>data</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_data"></a></div>
-                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>data</button></div>
-              </li>
-              <li tabindex="-1">
-                <div class="row"><span>Crons</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>cron</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_cron_act"></a></div>
-                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>cron_<wbr>act</button></div>
-              </li>
-              <li tabindex="-1">
-                <div class="row"><span>Actions Window</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>act_<wbr>window</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_action_window"></a></div>
+                <div class="row"><span class="menu-label" data-icon="window">Actions Window</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>act_<wbr>window</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_action_window"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>action_<wbr>window</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Actions Server</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>server</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_server_action"></a></div>
+                <div class="row"><span class="menu-label" data-icon="server">Actions Server</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>server</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_server_action"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>server_<wbr>action</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Reports</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>report</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_action_report"></a></div>
+                <div class="row"><span class="menu-label" data-icon="printer">Reports</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>report</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_action_report"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>action_<wbr>report</button></div>
               </li>
+            </ul></section>
+          <section class="menu-group"><h3 id="menus-security">Security</h3><ul class="list menus" aria-labelledby="menus-security">
               <li tabindex="-1">
-                <div class="row"><span>Parameters</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>config_<wbr>parameter</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_config_list_action"></a></div>
+                <div class="row"><span class="menu-label" data-icon="security">Record Rules</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>rule</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_rule"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>rule</button></div>
+              </li>
+            </ul></section>
+          <section class="menu-group"><h3 id="menus-automation">Automation and settings</h3><ul class="list menus" aria-labelledby="menus-automation">
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="cron">Crons</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>cron</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_cron_act"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>cron_<wbr>act</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="sliders">Parameters</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>config_<wbr>parameter</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_config_list_action"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>config_<wbr>list_<wbr>action</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Sequences</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>sequence</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_sequence_form"></a></div>
+                <div class="row"><span class="menu-label" data-icon="hash">Sequences</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>sequence</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_sequence_form"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>sequence_<wbr>form</button></div>
               </li>
               <li tabindex="-1">
-                <div class="row"><span>Mail Templates</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">mail.<wbr>template</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-mail.action_email_template_tree_all"></a></div>
+                <div class="row"><span class="menu-label" data-icon="mail">Mail Templates</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">mail.<wbr>template</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-mail.action_email_template_tree_all"></a></div>
                 <div class="meta mono"><button type="button" class="copy" tabindex="-1">mail.<wbr>action_<wbr>email_<wbr>template_<wbr>tree_<wbr>all</button></div>
               </li>
-            </ul>
+            </ul></section>
+        </div>
       </div>
     </section>
 

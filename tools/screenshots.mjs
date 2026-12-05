@@ -95,7 +95,7 @@ await pickOnPage(await page.$$eval('.o_form_view label', (ls) => { const b = ls.
 await panel.waitForFunction(() => /date_order/.test(document.querySelector('#translations .subview-body')?.textContent || ''), { timeout: 15_000 });
 
 await show('menus', null, '#menus .list.menus li');
-await card('menus', await shot('side-menus'), '#menus .list.menus', { maxH: 250 });
+await card('menus', await shot('side-menus'), '#menus .menu-groups', { maxH: 250 });
 
 await show('rpc'); // the form's web_read, edited and sent again right in its detail: its answer under the editor
 await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'web_read' && /sale\.order/.test(li.textContent)).click());

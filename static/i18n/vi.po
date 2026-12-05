@@ -78,6 +78,7 @@ msgid "RPC"
 msgstr "RPC"
 
 #: src/entrypoints/panel/index.html:38
+#: src/features/menus/menus.logic.ts:13
 msgid "Security"
 msgstr "Security"
 
@@ -92,7 +93,7 @@ msgstr "Apps"
 
 #: src/entrypoints/panel/index.html:41
 #: src/features/apps/apps.module.ts:46
-#: src/features/menus/menus.logic.ts:13
+#: src/features/menus/menus.logic.ts:25
 msgid "Menus"
 msgstr "Menu"
 
@@ -357,12 +358,12 @@ msgstr "… và %s module nữa không vẽ"
 
 #: src/features/apps/apps.module.ts:45
 #: src/features/apps/apps.module.ts:171
-#: src/features/menus/menus.logic.ts:8
+#: src/features/menus/menus.logic.ts:20
 msgid "Models"
 msgstr "Model"
 
 #: src/features/apps/apps.module.ts:45
-#: src/features/menus/menus.logic.ts:9
+#: src/features/menus/menus.logic.ts:21
 #: src/features/record/record.tab.ts:39
 #: src/features/view/view.overview.ts:67
 msgid "Fields"
@@ -373,7 +374,7 @@ msgid "Selection values"
 msgstr "Giá trị selection"
 
 #: src/features/apps/apps.module.ts:46
-#: src/features/menus/menus.logic.ts:12
+#: src/features/menus/menus.logic.ts:24
 msgid "Views"
 msgstr "View"
 
@@ -386,7 +387,7 @@ msgid "Server actions"
 msgstr "Server action"
 
 #: src/features/apps/apps.module.ts:47
-#: src/features/menus/menus.logic.ts:18
+#: src/features/menus/menus.logic.ts:30
 msgid "Reports"
 msgstr "Báo cáo"
 
@@ -1192,7 +1193,7 @@ msgstr "Chờ cài"
 #: src/features/code/code.data.ts:24
 #: src/features/code/code.data.ts:35
 #: src/features/code/code.data.ts:89
-#: src/features/menus/menus.tab.ts:43
+#: src/features/menus/menus.tab.ts:39
 #: src/features/perf/perf.data.ts:95
 #: src/features/rpc/rpc.tab.ts:256
 #: src/odoo/rpc.ts:30
@@ -1818,56 +1819,57 @@ msgstr "Khôi phục chỉ điền code vào trình soạn thảo và tắt ghi.
 msgid "Values as saved; field labels and record names are not read again."
 msgstr "Giá trị như lúc lưu; nhãn field và tên bản ghi không được đọc lại."
 
-#: src/features/menus/menus.logic.ts:10
+#: src/features/menus/menus.logic.ts:11
+msgid "Database Structure"
+msgstr "Cấu trúc database"
+
+#: src/features/menus/menus.logic.ts:12
+msgid "Views and actions"
+msgstr "View và action"
+
+#: src/features/menus/menus.logic.ts:14
+msgid "Automation and settings"
+msgstr "Tự động hóa và thiết lập"
+
+#: src/features/menus/menus.logic.ts:22
 msgid "Record Rules"
 msgstr "Record Rules"
 
-#: src/features/menus/menus.logic.ts:11
+#: src/features/menus/menus.logic.ts:23
 msgid "Access Rights"
 msgstr "Access Rights"
 
-#: src/features/menus/menus.logic.ts:14
+#: src/features/menus/menus.logic.ts:26
 msgid "Model Data"
 msgstr "Model Data"
 
-#: src/features/menus/menus.logic.ts:15
+#: src/features/menus/menus.logic.ts:27
 msgid "Crons"
 msgstr "Crons"
 
-#: src/features/menus/menus.logic.ts:16
+#: src/features/menus/menus.logic.ts:28
 msgid "Actions Window"
 msgstr "Actions Window"
 
-#: src/features/menus/menus.logic.ts:17
+#: src/features/menus/menus.logic.ts:29
 msgid "Actions Server"
 msgstr "Actions Server"
 
-#: src/features/menus/menus.logic.ts:19
+#: src/features/menus/menus.logic.ts:31
 msgid "Parameters"
 msgstr "Tham số"
 
-#: src/features/menus/menus.logic.ts:20
+#: src/features/menus/menus.logic.ts:32
 msgid "Sequences"
 msgstr "Sequences"
 
-#: src/features/menus/menus.logic.ts:21
+#: src/features/menus/menus.logic.ts:33
 msgid "Mail Templates"
 msgstr "Mail Templates"
 
-#: src/features/menus/menus.tab.ts:25
+#: src/features/menus/menus.tab.ts:27
 msgid "Needs Access Rights (base.group_erp_manager)."
 msgstr "Cần quyền Access Rights (base.group_erp_manager)."
-
-#: src/features/menus/menus.tab.ts:52
-msgid "Menu · model"
-msgstr "Menu · model"
-
-#: src/features/menus/menus.tab.ts:52
-#: src/features/translations/translations.find.ts:67
-#: src/features/view/view.overview.ts:52
-#: src/features/view/view.overview.ts:53
-msgid "Action"
-msgstr "Action"
 
 #: src/features/perf/perf.data.ts:16
 msgid "Profiling is not allowed on this database: allow it first."
@@ -4000,6 +4002,12 @@ msgstr "Menu"
 #: src/features/translations/translations.find.ts:63
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "Dịch tên menu trong Odoo hoặc trong file .po của module"
+
+#: src/features/translations/translations.find.ts:67
+#: src/features/view/view.overview.ts:52
+#: src/features/view/view.overview.ts:53
+msgid "Action"
+msgstr "Action"
 
 #: src/features/translations/translations.find.ts:67
 msgid "Translate the action's name in Odoo or in the module's .po"
