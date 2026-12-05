@@ -25,6 +25,9 @@ const PAIRS: [fg: string, bg: string, min: number, core: boolean][] = [
   ['--focus', '--surface', UI, true], ['--focus', '--bg', UI, true],
   ...['accent', ...STATUS].flatMap((c) => ['--surface', '--bg', `--${c}-soft`].map((bg): [string, string, number, boolean] => [`--${c}`, bg, TEXT, false])),
   ['--kw', '--surface', TEXT, false],
+  // the Code tab's editor: each colour of the code on the surface, on the caret's line and on an error's line
+  ...['kw', 'var', 'type', 'fn', 'str', 'num', 'comment'].flatMap((c) => ['--surface', '--tint', '--err-soft'].map((bg): [string, string, number, boolean] => [`--code-${c}`, bg, TEXT, false])),
+  ['--muted', '--tint', TEXT, false], ['--fg', '--tint', TEXT, true], // its line numbers; a table's head
 ];
 const SPACING = [1, 2, 4, 6, 8, 12, 16, 24, 32, 48]; // px; 1 is the hairline (to sit on a border or cancel one)
 const RADIUS = [4, 8, 12, 999]; // px: small boxes, controls (--r), cards, pills

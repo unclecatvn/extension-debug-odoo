@@ -45,6 +45,20 @@ export const last: CodeState = {
 export const keepLang = (l: Lang) => { last.lang = l; write(LANG_KEY, l); };
 export const keepAutoRefresh = (on: boolean) => { last.autoRefresh = on; write(REFRESH_KEY, on ? '1' : '0'); };
 
+/** Where the splitters were left (a preference, as the language): fractions, so that a size follows the window. `ed`:
+ * the editor's share of the room it splits with the result (wide); `aside`: the pane's share of the tab when it is a
+ * third column; `height`: the narrow editor's height, a share of the window's. null: the default (panel.css). */
+export interface Split { ed: number | null; aside: number | null; height: number | null }
+const SPLIT_KEY = 'odoo-debug-code-split';
+const share = (v: unknown) => (typeof v === 'number' && v > 0 && v < 1 ? v : null);
+export const split: Split = (() => {
+  try {
+    const s = JSON.parse(read(SPLIT_KEY) ?? '{}') as Record<string, unknown>;
+    return { ed: share(s.ed), aside: share(s.aside), height: share(s.height) };
+  } catch { return { ed: null, aside: null, height: null }; }
+})();
+export const keepSplit = (s: Partial<Split>) => { Object.assign(split, s); write(SPLIT_KEY, JSON.stringify(split)); };
+
 export function forgetRun() {
   if (last.running) return; // the run in flight still ends where it should
   last.mode = { js: 'read', python: 'dry' };

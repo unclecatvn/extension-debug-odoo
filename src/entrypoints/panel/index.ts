@@ -17,6 +17,7 @@ import { clearForms } from '../../ui/form-state.ts';
 import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import { startTooltips, tip } from '../../ui/tooltip.ts';
+import { menuButton } from '../../ui/menu.ts';
 import { onLeaveFullScreen } from '../../ui/window-mode.ts';
 import html from './panel.tpl.html';
 
@@ -245,20 +246,7 @@ addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is cle
   if (e.key === 'Escape' && full && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
 
-// the menu (ARIA APG menu button): opens on the mode chosen, ↑ ↓ Home End move, Enter or Space picks, Esc and Tab close it
-roving(menu, '[role^=menuitem]', () => 'y');
-menu.addEventListener('beforetoggle', (e) => {
-  const open = (e as ToggleEvent).newState === 'open';
-  modeBtn.setAttribute('aria-expanded', String(open));
-  if (!open && menu.contains(document.activeElement)) modeBtn.focus(); // closed from inside: back on its button
-});
-menu.addEventListener('toggle', (e) => {
-  if ((e as ToggleEvent).newState === 'open') menu.querySelector<HTMLElement>('[aria-checked=true]')?.focus();
-});
-menu.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); menu.hidePopover(); } // the menu only: full screen stays
-  else if (e.key === 'Tab') menu.hidePopover(); // and the focus moves on from its button
-});
+menuButton(modeBtn, menu); // ui/menu.ts: opens on the mode chosen, Esc closes the menu only (full screen stays)
 menu.addEventListener('click', (e) => {
   const mode = (e.target as Element).closest<HTMLElement>('[data-mode]')?.dataset.mode;
   if (!mode) return;

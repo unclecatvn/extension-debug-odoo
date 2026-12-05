@@ -40,5 +40,5 @@ export function recordView(body: HTMLElement, c: TranslationsCtx) {
     const legend = note(_t('✗ not translated: Odoo shows the English value. Click a row to edit.'));
     legend.classList.add('legend');
     return frag(tableFilter(table, total), table, legend);
-  });
+  }, 'rows');
 }

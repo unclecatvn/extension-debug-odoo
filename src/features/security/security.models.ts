@@ -106,7 +106,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
       : _t('✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why.'));
     legend.classList.add('legend');
     return box(bar, table, legend);
-  });
+  }, 'rows');
 }
 
 /** "76 models · 60 every operation · 10 read only · 6 some operations · 4 limited by rules". */

@@ -10,6 +10,15 @@
   --err: light-dark(#c5221f, #f28b82); --err-soft: light-dark(#fce8e6, #3c2020);
   --info: light-dark(#1a5fb4, #8ab4f8); --info-soft: light-dark(#e8f0fe, #1f2a3d);
   --kw: light-dark(#a626a4, #d6a0e8); --on-accent: light-dark(#fff, #161618);
+  --tint: color-mix(in srgb, var(--fg) 3%, var(--surface)); /* a table's head and section rows, the caret's line in the code */
+  /* Code (the Code tab's editor), VS Code's Light+ / Dark+: four nudged the least to pass 4.5:1 on the surface, the caret
+     line's tint and an error line's tint (number #098658 → #087950, comment #008000 → #007D00 and #6A9955 → #6E9C5A,
+     type #267F99 → #22738A). An editor theme falls back to its own palette (below). */
+  --code-kw: light-dark(#af00db, #c586c0); /* control keywords: return, for, if, in */
+  --code-var: light-dark(#001080, #9cdcfe); /* record, env, a field */
+  --code-type: light-dark(#22738a, #4ec9b0); /* Command, UserError */
+  --code-fn: light-dark(#795e26, #dcdcaa); --code-str: light-dark(#a31515, #ce9178); --code-num: light-dark(#087950, #b5cea8);
+  --code-comment: light-dark(#007d00, #6e9c5a);
   /* Type scale, the whole panel: three sizes, one line height for text, one for code. Nothing else sets a size. */
   --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -19,6 +28,7 @@
   --lh: 1.55; --lh-code: 1.6;
   --row-y: 8px; /* vertical padding of a list or table row */
   --hover: color-mix(in srgb, var(--fg) 5%, transparent); /* neutral hover, every theme */
+  --skel: color-mix(in srgb, var(--fg) 12%, transparent); /* a skeleton's bars (loading()): on the surface and the canvas alike, every theme */
   /* docs/UI.md → Colour. --line is decoration (separators, card edges); the edge of a field and the focus ring must show:
      3:1 on both backgrounds, in every theme (npm run check:ui measures them). */
   --border: color-mix(in srgb, var(--muted) 80%, var(--surface));
@@ -32,11 +42,12 @@
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 :root[dir=rtl] { --stripe: -3px; }
-/* Editor color themes: base colors only, the soft backgrounds are mixed from them. Code: string = ok, number = warn, keyword = kw, builtin = accent, function = info. */
+/* Editor color themes: base colors only, the soft backgrounds are mixed from them. Code: string = ok, number = warn, keyword = kw, function and type = info, a name = the text. */
 :root:where([data-theme]:not([data-theme=light], [data-theme=dark])) { /* specificity of :root alone, so an editor theme's own block below overrides a tint */
   --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface)); --ok-soft: color-mix(in srgb, var(--ok) 15%, var(--surface));
   --warn-soft: color-mix(in srgb, var(--warn) 15%, var(--surface)); --err-soft: color-mix(in srgb, var(--err) 15%, var(--surface));
   --info-soft: color-mix(in srgb, var(--info) 15%, var(--surface));
+  --code-kw: var(--kw); --code-var: var(--fg); --code-type: var(--info); --code-fn: var(--info); --code-str: var(--ok); --code-num: var(--warn); --code-comment: var(--muted);
 }
 :root[data-theme=github-light] { color-scheme: light; --bg: #f6f8fa; --surface: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
   --accent: #0969da; --ok: #1a7f37; --warn: #9a6700; --err: #d1242f; --info: #8250df; --kw: #cf222e; }
@@ -101,11 +112,12 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
 .icon-btn.spin::before { animation: spin .8s linear infinite; }
 /* the window mode: one button, its icon the mode the panel is in, a chevron for its menu (docs/UI.md → Shell) */
-#win-mode { anchor-name: --win-mode; grid-auto-flow: column; gap: 1px; width: auto; padding-inline: 4px 2px; }
+#win-mode { grid-auto-flow: column; gap: 1px; width: auto; padding-inline: 4px 2px; }
 #win-mode::after { content: ''; width: 12px; height: 12px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
 #win-mode[aria-expanded=true] { background: var(--hover); color: var(--fg); }
-/* a menu: what opens over the content, under the button that opens it (a popover: the top layer, Esc and a click outside close it) */
-.menu { position-anchor: --win-mode; position-area: block-end span-inline-start; position-try-fallbacks: flip-inline; inset: auto; margin: 4px 0 0;
+/* a menu (ui/menu.ts): what opens over the content, under the button that opens it (a popover: the top layer, Esc and a
+   click outside close it; its anchor set by menuButton) */
+.menu { position-area: block-end span-inline-start; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; inset: auto; margin: 4px 0;
   min-width: 200px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }
 .menu:popover-open { display: flex; flex-direction: column; }
 .menu [role^=menuitem] { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 4px 8px; border: 0; border-radius: 4px; background: none; color: var(--fg);
@@ -113,10 +125,23 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .menu [role^=menuitem] > span { flex: 1; }
 .menu [role^=menuitem]::before { color: var(--muted); }
 .menu [role^=menuitem]:is(:hover, :focus-visible) { background: var(--hover); }
-.menu [role=menuitemradio]::after { content: ''; flex: none; width: 14px; height: 14px; } /* the column of the tick, the same in every row */
+.menu :is([role=menuitemradio], [role=menuitemcheckbox])::after { content: ''; flex: none; width: 14px; height: 14px; } /* the column of the tick, the same in every row */
 .menu [aria-checked=true]::after { background: var(--accent); mask: var(--icon) center / contain no-repeat; }
 .menu kbd { font: var(--fs-xs) var(--mono); color: var(--muted); }
 .menu [role=separator] { height: 1px; margin: 4px 0; background: var(--line); }
+.menu .menu-note { max-width: 240px; padding: 0 8px 4px; color: var(--muted); font-size: var(--fs-xs); white-space: normal; } /* what the item above does (Code: Auto Refresh) */
+/* a splitter (ui/splitter.ts): a hit area of 8px over the panes' own 1px rule; under the pointer and while dragged that
+   line turns --accent and 2px, reached with the keys --focus (it is the focus ring: a ring around 8px would hide the
+   rule). Its user places it and says where the line is in it (--split-at). */
+.splitter { position: relative; z-index: 2; flex: none; touch-action: none; }
+.splitter[aria-orientation=vertical] { width: 8px; cursor: col-resize; }
+.splitter[aria-orientation=horizontal] { height: 8px; cursor: row-resize; }
+.splitter::before { content: ''; position: absolute; transition: background-color 150ms; }
+.splitter[aria-orientation=vertical]::before { inset-block: 0; inset-inline-start: var(--split-at, 3px); width: 2px; }
+.splitter[aria-orientation=horizontal]::before { inset-inline: 0; inset-block-start: var(--split-at, 3px); height: 2px; }
+.splitter:is(:hover, .dragging)::before { background: var(--accent); }
+.splitter:focus-visible { outline: 0; }
+.splitter:focus-visible::before { background: var(--focus); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
@@ -163,7 +188,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .copied::after, a[target=_blank]:not(:empty)::after, .opens-tab::after { margin-inline-start: 4px; } /* the new-tab arrow follows its label, on a link and on a button alike */
 .copied::after { color: var(--ok); }
 [dir=rtl] :is(a[target=_blank], .opens-tab)::after, [dir=rtl] :is([data-icon=external], [data-icon=detach], [data-icon=back])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there */
-.tabs button::before, .icon-btn::before, .aside-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
+.tabs button::before, .icon-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
 .popup .info::before { color: var(--muted); }
 [data-icon=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"); }
 [data-icon=view] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 9h18'/><path d='M9 21V9'/></svg>"); }
@@ -184,9 +209,8 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
 [data-icon=external], a[target=_blank], .opens-tab { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
-/* a pressed chip is ticked; not Code's Snippets / History / ?, icon buttons that keep their own icon when open (as the
-   header's dock): alone on the narrow panel, a ✓ in its place said "on", not which pane */
-[data-icon=check], .menu [aria-checked=true]::after, .chip[aria-pressed=true]:not(.aside-btn), .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
+/* a pressed chip is ticked */
+[data-icon=check], .menu [aria-checked=true]::after, .chip[aria-pressed=true], .search-item[aria-pressed=true], .copied, .copy-btn.copied { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M20 6 9 17l-5-5'/></svg>"); }
 [data-icon=chevron-down], #win-mode::after { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m6 9 6 6 6-6'/></svg>"); }
 [data-icon=chevron-right], summary, tbody.foldable .mx-section th { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m9 18 6-6-6-6'/></svg>"); }
 [data-icon=ok], .alert.ok { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><circle cx='12' cy='12' r='10'/><path d='m16 9-5.5 5.5L8 12'/></svg>"); }
@@ -240,8 +264,24 @@ details.card { margin-top: 0; }
 .card > summary:hover { background: var(--hover); }
 .card h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; letter-spacing: -.005em; }
 .card-body { padding: 12px; }
-.card-body:has(.list, .findings, table, .verdict) { padding: 0; }
-.loading { color: var(--muted); }
+.card-body:has(.list, .findings, table, .verdict, > .loading.rows) { padding: 0; }
+/* Skeleton (docs/UI.md → States and feedback, Waiting): grey bars in the shape of what is coming. Nothing for the first
+   0.3 s (a quick answer flashes nothing), then it fades in and breathes. One element, .skel, painted --skel through a
+   mask of bars that repeats down it: lines of text (three tall, paragraphs of lines of varying widths below), or the
+   rows of a list (five tall, their separators on .loading), a bar 8px tall across the middle of a line of text. The last
+   one of its scrolling area is made taller, down to the panel's visible bottom (components.ts → reach). Read out as
+   "Loading…" (role=status), the bars hidden from a screen reader. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.loading { --l: calc(var(--fs-sm) * var(--lh)); position: relative; animation: skel-in .15s ease-out .3s both; }
+.skel { height: calc(3 * var(--l)); background: var(--skel); animation: skel-pulse 1.6s ease-in-out .45s infinite;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><g transform='translate(0 -4)'><rect y='5.556%25' width='100%25' height='8' rx='4'/><rect y='16.667%25' width='88%25' height='8' rx='4'/><rect y='27.778%25' width='56%25' height='8' rx='4'/><rect y='50%25' width='96%25' height='8' rx='4'/><rect y='61.111%25' width='100%25' height='8' rx='4'/><rect y='72.222%25' width='92%25' height='8' rx='4'/><rect y='83.333%25' width='68%25' height='8' rx='4'/></g></svg>") 0 0 / 100% calc(9 * var(--l)); } /* nine lines: 3, a blank, 4, a blank */
+.loading.rows { --r: calc(2 * var(--row-y) + var(--l) + 1px); background: linear-gradient(transparent calc(100% - 1px), var(--line) 0) 0 0 / 100% var(--r) content-box; } /* a list's row, its separator under it, level with .skel */
+.loading.rows .skel { height: calc(5 * var(--r) - 1px); /* the last separator left out */
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><g transform='translate(12 -4)'><rect y='25%25' width='40%25' height='8' rx='4'/><rect y='75%25' width='28%25' height='8' rx='4'/></g><g transform='translate(-12 -4)'><rect x='88%25' y='25%25' width='12%25' height='8' rx='4'/><rect x='88%25' y='75%25' width='12%25' height='8' rx='4'/></g></svg>") 0 0 / 100% calc(2 * var(--r)); } /* two rows: a long name, a short one, a value at the end */
+[dir=rtl] .skel { scale: -1 1; }
+.ide-panel > .loading { padding: 12px; } /* Code: a run's result, in a panel with no padding of its own */
+@keyframes skel-in { from { opacity: 0; } }
+@keyframes skel-pulse { 50% { opacity: .55; } }
 .empty { color: var(--muted); text-align: center; padding: 24px 12px; }
 .error { color: var(--err); white-space: pre-wrap; word-break: break-word; } /* a short error beside the field or the button it is about */
 /* Alert (docs/UI.md → Components): what happened or what is wrong, where it happened: a mark, the text, an action or
@@ -328,7 +368,7 @@ a.btn:empty:hover { background: var(--hover); border-color: transparent; color: 
 /* names and their values (docs/UI.md → Components, Facts): one grid and one label for kv() and the tabs' own lists */
 .kv, .facts, .value-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; align-items: baseline; }
 :is(.kv, .facts, .value-facts) dt { color: var(--muted); font-size: var(--fs-xs); }
-:is(.kv, .facts) dt::first-letter { text-transform: uppercase; } /* a label is in sentence case, whatever its source (a dict's keys stay as written) */
+:is(.kv, .facts):not(.value-facts) dt::first-letter { text-transform: uppercase; } /* a label is in sentence case, whatever its source; a dict's keys (Code) are identifiers: as written */
 /* a checkbox is the browser's, in the panel's colour and the size of a mark */
 input[type=checkbox] { flex: none; width: 14px; height: 14px; margin: 0; accent-color: var(--accent); vertical-align: -2px; }
 .mx-label input[type=checkbox] { margin-inline-end: 2px; }
@@ -383,7 +423,7 @@ li.open > .detail { display: block; }
   :is(.pane, .detail, .groups-pane) .list > li:not([hidden]) { display: block; }
   :is(.pane, .detail, .groups-pane) .list > li > :not(.row, .detail) { padding-inline-start: 0; border-inline-start: 0; }
   .list-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 12px; padding: 8px 12px;
-    color: var(--muted); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--fg) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+    color: var(--muted); font-size: var(--fs-xs); font-weight: 600; background: var(--tint); border-bottom: 1px solid var(--line); }
   .list-head > span + span { padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
   /* inside a sticky filter bar: a full-width last line, so the column names stick with it */
   .toolbar > .list-head { flex-basis: calc(100% + 24px); margin: 2px -12px -8px; border-bottom: 0; border-top: 1px solid var(--line); }
@@ -506,28 +546,12 @@ body.popup { width: 320px; height: auto; display: block; padding-bottom: 12px; b
 #shortcuts kbd { font: 600 var(--fs-xs) var(--mono); color: var(--fg); }
 .shortcut + .shortcut::before { content: ' · '; } /* popup.tpl.html */
 
-/* Code tab */
-/* the console fills the tab: a bar, the editor (most of the height), the guide when asked, the result below */
-#code.active { display: flex; flex-direction: column; height: 100%; }
-#code > .card { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; }
-#code .card-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 12px; }
-.console { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
-.console-bar { flex-wrap: nowrap; align-items: center; gap: 8px; }
-.console-bar > * { flex: none; white-space: nowrap; } /* a label never breaks: the user's name gives way first */
 .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover { filter: brightness(1.1); background: var(--accent); border-color: var(--accent); }
-.console .editor { flex: 3 1 0; min-height: 140px; }
-.console .code-help { flex: 2 1 0; min-height: 100px; overflow: auto; margin: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; }
-.console .output { flex: 2 1 0; min-height: 100px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; padding: 0 8px 8px; }
-.console .output:empty { display: none; } /* before the first run: the editor takes it all */
-.console .output > .loading, .console .output > .error:first-child { margin-top: 8px; }
-.result-head { position: sticky; top: 0; z-index: 1; margin: 0 -8px 6px; padding: 4px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.mt0 { margin-top: 0; margin-bottom: 6px; }
 /* Editor: a transparent textarea over a <pre> with the same text in colours. Lines wrap: both layers must break them at
    the same places, so they share font, padding, wrapping and the scrollbar's room. Line numbers: ::before of each line. */
 .editor { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); }
 .editor:focus-within { outline: 2px solid var(--focus); border-color: var(--focus); }
-.writes-on .editor { border-color: var(--warn); }
 .editor-body { --gut: calc(var(--digits, 2) * 1ch + 14px); position: relative; flex: 1; min-width: 0; font: var(--fs-sm)/var(--lh-code) var(--mono);
   background: linear-gradient(to right, var(--surface) var(--gut), var(--line) var(--gut) calc(var(--gut) + 1px), transparent 0);
   border-radius: 4px; }
@@ -547,16 +571,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .tok-kw { color: var(--kw); }
 .tok-builtin { color: var(--accent); font-weight: 600; }
 .tok-fn { color: var(--info); }
-.check { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; cursor: pointer; }
-.writes-on .writes-check { color: var(--warn); font-weight: 600; }
-.output pre.prints { margin-top: 6px; }
 .table-wrap { overflow: auto; max-height: 50vh; border: 1px solid var(--line); border-radius: 4px; margin-top: 4px; }
 .table-wrap th { position: sticky; top: 0; background: var(--surface); font-family: var(--mono); }
-.help-title { font-weight: 600; margin: 6px 0 2px; }
-.help-list { margin: 0 0 4px; padding-inline-start: 12px; list-style: '- '; }
-.help-list li { margin: 2px 0; color: var(--muted); }
-.help-list code { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
-.code-help pre { margin-top: 4px; }
 .example { position: relative; }
 .example pre { padding-inline-end: 32px; }
 /* copyButton() (components.ts): an icon at the top right of a block (an SQL query), ✓ once copied; its tooltip: tooltip.ts */
@@ -666,7 +682,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .toolbar:has(input[type=search]), .card .toolbar:has(input[type=search]) { margin: 0; padding: 8px 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
   .list > li, .findings li { padding: 8px 24px; }
   .list > li:first-child { border-top: 0; }
-  .list-head { padding: 8px 24px; background: color-mix(in srgb, var(--fg) 3%, var(--surface)); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; border-bottom: 1px solid var(--line); }
+  .list-head { padding: 8px 24px; background: var(--tint); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; border-bottom: 1px solid var(--line); }
   .list-head > span + span, .list > li > :not(.row, .detail) { border-inline-start: 0; }
   .toolbar > .list-head { flex-basis: calc(100% + 48px); margin: 4px -24px -8px; }
   /* a list inside a pane or a fold is not a band: its rows keep a cell's padding */
@@ -684,21 +700,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .kv { grid-template-columns: repeat(auto-fill, minmax(96px, max-content) minmax(264px, 1fr)); gap: 8px 16px; align-items: baseline; }
   .kv dt { font-size: var(--fs-xs); }
   :is(.pane, .groups-pane, .detail, .mx-detail) .kv { grid-template-columns: max-content minmax(0, 1fr); } /* beside a list there is half the room: one name and its value per line (three abreast left each value two letters wide) */
-
-  /* Code: editor on the left, the guide and the result stacked on the right (either one alone takes the whole height) */
-  .console { display: grid; grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; }
-  .console > .console-bar { grid-column: 1 / -1; }
-  .console > .editor { grid-area: 2 / 1 / 4; min-height: 0; }
-  .console > .code-help { grid-area: 2 / 2; min-height: 0; }
-  .console > .output { grid-area: 3 / 2; min-height: 0; }
-  .console:has(> .code-help[hidden]) > .output { grid-row: 2 / 4; }
-  .console:has(> .output:empty) > .code-help { grid-row: 2 / 4; }
-  .console:has(> .code-help[hidden]):has(> .output:empty) > .editor { grid-column: 1 / -1; } /* nothing beside it yet */
-  /* the console fills the tab: its bar a band over the editor */
-  #code.active { padding: 0; }
-  #code > .card { border-bottom: 0; }
-  #code .card-body { padding: 8px 24px 24px; }
-  #code .console > .console-screen { margin: 0 -24px 8px; padding: 0 24px 8px; border-bottom: 1px solid var(--line); }
 
   /* masterDetail() (RPC, View): the list on the left (one row over its meta), the selected row's detail on the right, which
      stays in sight while the list scrolls (under the sticky filter bar); one line between them, the whole height */
@@ -1078,63 +1079,223 @@ button[data-tip] { cursor: pointer; }
 .err-text { color: var(--err); }
 .strong { font-weight: 600; }
 
-/* ---------- Code tab (features/code): the bar, the screen it runs on, snippets, typed results ---------- */
-/* the bar: how it runs (language, mode, Auto Refresh) at the left, what to do (Snippets, ?, Run) at the right, one line when
-   wide; narrow, two: the language and the actions, then the mode and Auto Refresh */
-#code .console-bar { flex-wrap: wrap; gap: 6px 8px; }
-#code .console-acts { flex-wrap: nowrap; align-items: center; gap: 8px; margin-inline-start: auto; }
-@media (max-width: 899.98px) {
-  #code .console-lang { order: 1; }
-  #code .console-acts { order: 2; }
-  #code .console-mode { order: 3; }
-  #code .console-bar > .check { order: 4; }
-  #code .console-bar::after { content: ''; order: 2; flex-basis: 100%; height: 0; } /* the line break before the mode */
+/* ---------- Code tab (features/code): laid out as an editor (VS Code, DataGrip). The editor's side: its strip (a file
+   tab per language, the open one of the editor's colour with the accent along its top; Snippets, History, Guide; Run on
+   the wide panel), the code, the status bar (Run at its end on the narrow panel). The pane Snippets, History or Guide
+   opens; the result is a panel: its tabs, a summary line, the value. Narrow: blocks on the canvas one under the other, as Menus' groups (the surface, a rule over and under, no side, no radius).
+   Wide: one surface, the editor | the result | the pane under one line of chrome, the status bar across the bottom. ---------- */
+@property --gut { syntax: '<length>'; inherits: true; initial-value: 0px; } /* the numbers' column, computed once in the code's font */
+/* --in: where a block's content starts, one edge for all it holds (a result's tabs and their underline, its summary, its
+   tools, its table's first column; History's runs, its line, its code's numbers): 12px narrow; wide 24px in the result
+   and 16px in the pane, as its title */
+#code { --in: 12px; }
+#code :is(.ide-strip, .ide-ptabs, .aside-head) { display: flex; align-items: stretch; min-height: 36px; background: var(--bg); box-shadow: inset 0 -1px var(--line); }
+#code :is(.ide-tabs, .ide-ptabs) > button { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; background: none; color: var(--muted); white-space: nowrap; }
+#code :is(.ide-tabs, .ide-ptabs) > button:hover:not([aria-selected=true]) { color: var(--fg); background: var(--hover); }
+#code :is(.ide-tabs, .ide-ptabs) > button:focus-visible { outline-offset: -2px; }
+#code .ide-tabs { display: flex; align-items: stretch; }
+#code .ide-tabs > button { border-inline-end: 1px solid var(--line); font-family: var(--mono); }
+#code .ide-tabs > button[aria-selected=true] { background: var(--surface); color: var(--fg); box-shadow: inset 0 2px var(--accent); } /* merged into the editor under it */
+#code .ide-ptabs { gap: 16px; padding-inline: var(--in); }
+#code .ide-ptabs > button { padding-inline: 0; } /* the underline as wide as the label: both start on the content's edge */
+#code .ide-ptabs > button:hover:not([aria-selected=true]) { background: none; }
+#code .ide-ptabs > button[aria-selected=true] { color: var(--fg); box-shadow: inset 0 -2px var(--accent); }
+#code .ide-ptabs .pill { padding: 0 6px; }
+#code .ide-acts { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; padding-inline: 4px; }
+#code .icon-btn[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); }
+/* Run: one split button, red when it writes (docs/UI.md → Actions and safety); its ▾ opens the modes */
+#code .run-split { display: inline-flex; align-items: stretch; align-self: center; flex: none; }
+#code .run-split > .btn { padding-block: 2px; border-color: var(--accent); white-space: nowrap; }
+#code .run-split > .btn.danger { border-color: var(--err); }
+#code .run-split > .btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+#code .run-split > .run-mode { display: inline-grid; place-items: center; width: 24px; padding: 0; border-start-start-radius: 0; border-end-start-radius: 0;
+  border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--accent)); }
+#code .run-split > .run-mode.danger { border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--err)); }
+#code .run-mode > [data-icon] { display: inline-flex; }
+/* the editor: the surface, a slim gutter (small dim numbers, the caret's line number bright), the caret's line tinted
+   while it has the focus, indent guides; narrow: lines wrap; wide: they don't, the code scrolls sideways and the numbers stay */
+#code .editor { border: 0; border-radius: 0; background: var(--surface); }
+#code .editor { position: relative; }
+/* no ring while it has the focus (no box to outline: an editor, not a field): the caret's line tinted and its number bright
+   show it. Reached with Tab, a ring inside until a click or a key typed (code.editor.ts → data-kbd), over the sticky numbers */
+#code .editor:focus-within { outline: 0; }
+#code .editor[data-kbd]:focus-within::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--focus); pointer-events: none; }
+#code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 20px); --unit: 2; background: none; border-radius: 0; }
+#code .editor-body[data-lang=python] { --unit: 4; }
+#code textarea.code::placeholder { font-style: normal; white-space: pre-wrap; }
+/* wide: no wrapping, the code scrolls sideways, the numbers stay (sticky) */
+@media (min-width: 900px) {
+  #code .editor-body pre.hl, #code textarea.code { padding: 8px 0; white-space: pre; overflow-wrap: normal; scrollbar-gutter: auto; }
+  #code textarea.code { padding-inline: var(--gut) 16px; scroll-padding-inline: var(--gut) 16px; overflow: auto; scrollbar-width: thin; }
+  #code .editor-body pre.hl > div { width: max-content; min-width: 100%; padding-inline-end: 32px; } /* as wide as the textarea's scroll, or wider */
+  #code .editor-body pre.hl > div::before { position: sticky; inset-inline: 0 auto; z-index: 1; display: inline-block; width: var(--gut); padding-inline-end: 12px;
+    box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
 }
-.console-screen .who { margin-inline-start: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); }
-#code .console-bar .seg { flex-wrap: nowrap; }
-.console-screen { flex: none; align-items: center; gap: 8px; font-size: var(--fs-xs); }
-.console-screen .chip { padding: 0 8px; line-height: var(--lh); }
-.snippets-list { display: flex; flex-direction: column; gap: 4px; }
-.snippet { align-items: baseline; gap: 8px; flex-wrap: nowrap; }
-.snippet-name { border: 0; background: none; color: var(--accent); font-weight: 600; padding: 2px 0; cursor: pointer; white-space: nowrap; }
+/* narrow: lines wrap, both layers alike (pre-wrap, anywhere, the same padding and scrollbar room) so they break at the same
+   places; a line is one block whatever its rows: its tint and guide cover them all, its number sits on the first */
+@media (max-width: 899.98px) {
+  #code .editor-body pre.hl, #code textarea.code { padding: 8px 0; padding-inline: var(--gut) 16px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
+    scrollbar-gutter: stable; scrollbar-width: thin; }
+  #code textarea.code { overflow: hidden auto; }
+  #code .editor-body pre.hl { padding-inline: 0; }
+  #code .editor-body pre.hl > div { padding-inline: var(--gut) 16px; }
+  #code .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
+    box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
+}
+#code .editor-body pre.hl > div[style*='--ind']::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--gut); width: calc(var(--ind) * 1ch);
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(var(--unit) * 1ch)); } /* a hairline at each level of the line's indent (a wrapped line: down all its rows) */
+#code .editor:focus-within pre.hl > div.cur, #code .editor:focus-within pre.hl > div.cur::before { background: var(--tint); }
+#code .editor:focus-within pre.hl > div.cur::before { color: var(--fg); }
+#code pre.hl > div.err-line, #code pre.hl > div.err-line::before { background: var(--err-soft); } /* the line an error names */
+#code pre.hl > div.err-line::before { color: var(--err); font-weight: 600; }
+/* its colours (the --code-* tokens): one per kind, none in bold or italic, as the palette has them */
+#code .editor-body .tok-kw { color: var(--code-kw); }
+#code .editor-body :is(.tok-builtin, .tok-prop) { color: var(--code-var); font-weight: 400; }
+#code .editor-body .tok-type { color: var(--code-type); }
+#code .editor-body .tok-fn { color: var(--code-fn); }
+#code .editor-body .tok-string { color: var(--code-str); }
+#code .editor-body .tok-number { color: var(--code-num); }
+#code .editor-body .tok-comment { color: var(--code-comment); font-style: normal; }
+/* the status bar: one line of the chrome's colour, small text. Writing, it takes --warn's tint and says it first. */
+#code .ide-status { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
+  color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+#code .ide-status > .st { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#code .ide-status > :is(.icon-btn, .run-split, .writes) { flex: none; }
+#code .ide-status > .icon-btn { width: 24px; height: 24px; }
+#code .ide-status > .run-split { margin-inline-start: auto; }
+#code .writes-on .ide-status { background: var(--warn-soft); box-shadow: inset 0 1px color-mix(in srgb, var(--warn) 40%, var(--line)); color: var(--fg); }
+#code .ide-status > .writes { --ic: 14px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+#code .ide-status > .writes::before { color: var(--warn); }
+/* the pane: its title (and +), then the snippets as a list's rows, the history, the guide */
+#code .aside-head { align-items: center; gap: 8px; padding-inline: var(--in) 4px; font-weight: 600; }
+#code .aside-body > :not(.snippets, .history, .guide) { padding: 8px var(--in) 12px; }
+#code .ide-aside { container-type: inline-size; }
+/* the guide: Try it (what the example does, where it runs; its code painted as History's, edge to edge; Insert into
+   editor), then what the code has, the modes, the keys: a name and what it is side by side, each part under a rule */
+#code .guide-part { padding: 16px var(--in) 12px; }
+#code .guide-part + .guide-part { border-top: 1px solid var(--line); }
+#code .guide-title { margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
+#code .guide-text { margin: 0; }
+#code .guide-text + .guide-text { margin-top: 4px; }
+#code .guide-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px var(--in) 12px; border-bottom: 1px solid var(--line); }
+#code .guide-list { display: grid; grid-template-columns: fit-content(30%) minmax(0, 1fr); gap: 8px 12px; margin: 0; }
+#code .guide-item { display: contents; }
+#code .guide-item > dt { font-weight: 400; color: var(--fg); overflow-wrap: anywhere; } /* a term: its name in the code font (or a mode's in words), --fg, not bold */
+#code .guide-item > dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+#code .guide-item > dd code { color: var(--fg); }
+#code .snippet { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 8px var(--in); border-bottom: 1px solid var(--line); }
+#code .snippet > .grow { grid-column: 1; overflow-wrap: anywhere; font-size: var(--fs-xs); }
+#code .snippet > .chip { grid-area: 1 / 2 / 3; align-self: center; }
+.snippet-name { justify-self: start; border: 0; background: none; color: var(--accent); font-weight: 600; padding: 2px 0; text-align: start; cursor: pointer; }
 .snippet-name:hover { text-decoration: underline; }
-.snippet .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dry-note { display: block; margin: 0 0 6px; }
-.prints { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; padding: 6px 8px; border-inline-start: 3px solid var(--line);
-  font: var(--fs-sm)/var(--lh-code) var(--mono); }
-.print-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
-.value-box { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-.value-head { align-items: center; gap: 8px; }
-.value-head .value-tools { margin-inline-start: auto; flex-wrap: nowrap; align-items: center; gap: 4px; }
+/* the result: its summary line (✓ what came back · how long · what became of the writes), the value's tools at its end */
+#code .ide-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 40px; padding: 6px var(--in); border-bottom: 1px solid var(--line); }
+#code .ide-sums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; max-width: 100%; }
+#code .ide-sums > .sum { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+#code .ide-sums > .sum[data-icon] { --ic: 14px; font-weight: 600; }
+#code .ide-sums > .sum.ok { color: var(--fg); }
+#code .ide-sums > .sum.ok::before { color: var(--ok); }
+#code .ide-sums > .sum.err { color: var(--err); }
+#code .ide-sums > .sum:has(+ .sum)::after { content: '·'; } /* the item's own: a wrapped line never starts with it */
+.value-tools { flex-wrap: nowrap; align-items: center; gap: 4px; order: 2; }
+/* a spring between the facts and the tools: it takes the room left, so the tools sit at the line's end; when the facts
+   need the whole line (they wrap as one block) the tools go under them, from its start (the spring, 0 wide, stays above) */
+#code .ide-summary::after { content: ''; flex: 1 0 0; order: 1; margin-inline-start: -16px; } /* its gap taken back: it always fits on the facts' line */
+.value-tools .seg button { min-height: 24px; padding: 2px 8px; }
 .value-tools .chip { padding: 1px 8px; font-size: var(--fs-xs); }
+.value-tools .chip.icon { display: inline-grid; place-items: center; width: 24px; padding: 0; }
+.value-tools .chip.icon::before { margin: 0; }
+#code .result-body { padding: 12px var(--in); }
+#code .ide-result { container-type: inline-size; }
+.value-box { display: flex; flex-direction: column; gap: 6px; }
+#code .value-box .table-wrap { max-height: none; margin: 0 calc(-1 * var(--in)); border: 0; border-radius: 0; }
+#code .value-box .result-table :is(th, td):first-child { padding-inline-start: var(--in); } /* the first column on the content's edge, the rules out to the block's */
+#code .value-box .result-table :is(th, td):last-child { padding-inline-end: var(--in); }
+.prints { display: flex; flex-direction: column; gap: 2px; font: var(--fs-sm)/var(--lh-code) var(--mono); }
+.print-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; }
+.result-body.calls > div + div { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+#code .result-body .alert .chip { padding: 1px 8px; font-size: var(--fs-xs); }
+#code .result-body .alert pre { margin-top: 4px; background: var(--surface); font-size: var(--fs-xs); }
 table.result-table { border-collapse: collapse; width: 100%; font-size: var(--fs-xs); }
-.result-table th, .result-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
-.result-table th { white-space: nowrap; font-family: var(--font); }
+.result-table th, .result-table td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.result-table th { background: var(--tint); color: var(--muted); font-family: var(--font); font-weight: 600; white-space: nowrap; }
 .result-table .num { text-align: end; font-variant-numeric: tabular-nums; }
-.result-table td { font-family: var(--font); white-space: normal; }
-.col-type { font-weight: 400; font-size: var(--fs-xs); margin-inline-start: 4px; }
+.result-table td { font-family: var(--mono); font-size: var(--fs-sm); white-space: normal; }
+.result-table tr:last-child td { border-bottom: 0; }
+.col-type { font-weight: 400; margin-inline-start: 6px; }
 .rec-link { color: var(--accent); text-decoration: none; }
 .rec-link:hover { text-decoration: underline; }
 .chip-text { display: inline-block; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-xs); }
-.big-value { display: flex; flex-direction: column; gap: 2px; padding: 8px 4px; }
+.big-value { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
 .big-value > span:first-child { font-size: var(--fs-md); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .big-value > .muted { font-size: var(--fs-xs); }
 pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-space: pre-wrap; }
 .value-facts .fact { display: contents; }
 .value-facts dt { font-family: var(--mono); } /* a dict's keys: identifiers */
 .value-facts dd { margin: 0; }
-.output details.calls { margin-top: 8px; }
-.output details.calls > div { padding: 4px 0; border-top: 1px solid var(--line); }
-/* wide panel: the screen line spans the width under the bar, then the editor beside the guide / the result */
+@media (max-width: 899.98px) {
+  /* the editor, the pane and the result: blocks edge to edge as Menus' groups, 12px apart, their content 12px in */
+  #code .ide { display: flex; flex-direction: column; gap: 12px; }
+  #code :is(.ide-editor, .ide-aside, .ide-panel) { overflow: clip; background: var(--surface); border-block: 1px solid var(--line); }
+  #code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 24px); } /* the numbers 12px in */
+  #code .ide-status { padding-inline: 12px; }
+  /* a block's bars are its surface (a rule under the tabs, over the status bar), as a group's title: the canvas between two blocks only */
+  #code :is(.ide-strip, .ide-ptabs, .aside-head, .ide-status) { background: var(--surface); }
+  #code .ide-panel:empty { display: none; }
+  /* as tall as its code, 5 lines to 50vh; its splitter, in the gap under the block, sets a height (--ed-h: 5 lines to 70vh) */
+  #code textarea.code { field-sizing: content; height: var(--ed-h, auto); min-height: calc(5lh + 16px); max-height: max(50vh, var(--ed-h, 0px)); }
+  #code .ide-sash-h { height: 12px; margin-block: -12px; --split-at: -1px; } /* the gap under the editor's block, its line the block's rule */
+  #code :is(.ide-sash-ed, .ide-sash-aside) { display: none; }
+  /* the status bar holds Run: who it runs as moves into the tooltip of what it runs on; writing, the warning comes
+     before the caret's place; under 380px that place gives way (340px: what it runs on, ⟳, Run) */
+  #code .ide-editor { container-type: inline-size; }
+  #code .ide-status > .who, #code .writes-on .ide-status > .pos { display: none; }
+  @container (max-width: 379.98px) { #code .ide-status > .pos, #code .writes-on .ide-status > .ctx { display: none; } }
+}
 @media (min-width: 900px) {
-  #code .console { grid-template: auto auto minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
-  #code .console > .console-screen { grid-column: 1 / -1; }
-  #code .console > .editor { grid-area: 3 / 1 / 5; }
-  #code .console > .code-help { grid-area: 3 / 2; }
-  #code .console > .output { grid-area: 4 / 2; }
-  #code .console:has(> .code-help[hidden]) > .output { grid-row: 3 / 5; }
-  #code .console:has(> .output:empty) > .code-help { grid-row: 3 / 5; }
-  #code .console:has(> .code-help[hidden]):has(> .output:empty) > .editor { grid-column: 1 / -1; } /* nothing beside it yet */
+  #code.active { display: flex; flex-direction: column; height: 100%; padding: 0; }
+  /* the editor first and roomier: 55% of the room it shares with the result (--ed-f, its splitter's), never narrower than
+     its strip (one line, never wrapped), the result keeping 320px. The pane open, it takes the result's place, unless the
+     tab has room for three (code.tab.ts → THREE_PANES: a run then closes it): then 320px (--aside-w, its splitter's), 280px
+     at least and at most what leaves the editor's strip (460px in English) and the result theirs. A window that changes keeps these
+     bounds: the splitters set shares, the tracks below clamp them. */
+  #code .ide { --aside: clamp(280px, var(--aside-w, 320px), 100% - 780px);
+    flex: 1; min-height: 0; display: grid; grid-template: "strip panel" auto "editor panel" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
+  #code .ide:has(> .ide-panel:empty) { grid-template: "strip" auto "editor" minmax(0, 1fr) "status" auto / minmax(0, 1fr); } /* nothing run yet: the editor takes it all */
+  #code .ide:has(> .ide-aside:not([hidden])) { grid-template: "strip aside" auto "editor aside" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
+  #code .ide:has(> .ide-aside:not([hidden])) > .ide-panel { display: none; }
+  /* the splitters (ui/splitter.ts) lie over the rule at a column's start, 2px before it and 6px into the pane (whose
+     content is 16px or more in): the editor's while it has a neighbour, the pane's while it is a third column */
+  #code :is(.ide-sash-ed, .ide-sash-aside) { grid-row: 1 / 3; justify-self: start; margin-inline-start: -2px; --split-at: 1px; }
+  #code .ide-sash-ed { grid-column: 2; }
+  #code .ide-sash-aside { grid-column: -2; display: none; }
+  #code .ide-sash-h, #code .ide:has(> .ide-panel:empty):has(> .ide-aside[hidden]) > .ide-sash-ed { display: none; }
+  @container (min-width: 1180px) {
+    #code .ide:has(> .ide-aside:not([hidden])):not(:has(> .ide-panel:empty)) { grid-template: "strip panel aside" auto "editor panel aside" minmax(0, 1fr) "status status status" auto / minmax(min-content, min(var(--ed-f, .55) * (100% - var(--aside)), 100% - var(--aside) - 320px)) minmax(0, 1fr) var(--aside); }
+    #code .ide:has(> .ide-aside:not([hidden])) > .ide-panel:not(:empty) { display: block; }
+    #code .ide:has(> .ide-aside:not([hidden])):has(> .ide-panel:empty) { grid-template-columns: minmax(min-content, 1fr) var(--aside); }
+    #code .ide:has(> .ide-aside:not([hidden])) > .ide-sash-aside { display: block; }
+    #code .ide:has(> .ide-aside:not([hidden])):has(> .ide-panel:empty) > .ide-sash-ed { display: none; }
+  }
+  #code .ide-editor { display: contents; }
+  #code .ide-strip { grid-area: strip; }
+  #code .ide-editor > .editor { grid-area: editor; min-height: 0; }
+  #code .ide-status { grid-area: status; padding-inline: 16px; }
+  #code :is(.ide-panel, .ide-aside) { min-height: 0; overflow: auto; border-inline-start: 1px solid var(--line); } /* one line between two panes */
+  #code .ide-panel { grid-area: panel; }
+  #code .ide-panel:empty { display: none; }
+  #code .ide-aside { grid-area: aside; }
+  #code :is(.ide-panel > .ide-result > .ide-ptabs, .aside-head) { position: sticky; top: 0; z-index: 2; }
+  #code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 28px); } /* the numbers 16px in */
+  #code .editor-body pre.hl, #code textarea.code { padding-block: 12px; }
+  #code .ide-strip > .run-split { margin-inline: 4px 12px; }
+  #code .ide-acts { padding-inline: 0 4px; }
+  #code .ide-panel { --in: 24px; }
+  #code .ide-aside { --in: 16px; }
+  #code .result-body { padding: 16px var(--in) 24px; }
+  #code .value-box .table-wrap { border-block: 1px solid var(--line); } /* the result fills its pane, as an IDE's grid; wider than the pane it scrolls in its box */
+  .result-table { min-width: 280px; }
+  #code .result-table :is(th, td).num { padding-inline-start: 24px; }
 }
 /* The editor's textarea has the class "code" too, as the code blocks of ui/code.ts (.code: max-height 60vh):
    it fills the editor whatever its height. Its focus ring is the editor's (.editor:focus-within): textarea.code has no outline. */
@@ -1152,39 +1313,44 @@ textarea.code { max-height: none; }
 .subview-body .model-detail > .story-title { margin: 16px 0 2px; }
 .model-detail > table.matrix + .note { margin-top: 2px; }
 
-/* ⟳ in a line (Code: Runs on, Perf: the requests): the reload icon of the header, as a round chip */
+/* ⟳ in a line (Perf: the requests): the reload icon of the header, as a round chip */
 .chip.reload { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; font-size: 0; line-height: 0; }
 
-/* Code: Snippets, History, Guide open the pane beside the editor. An icon, its name too when the panel has room (the
-   tooltip and aria-label name it either way): the bar keeps two lines on the narrow panel */
-.aside-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 26px; }
-.aside-btn[data-aside=guide] { width: 26px; padding: 0; }
-.aside-btn[data-aside=guide] > span { display: none; } /* "?": the icon says it */
-@container (max-width: 599.98px) {
-  .aside-btn { width: 26px; padding: 0; }
-  .aside-btn > span { display: none; }
-}
-
-/* Code › History (code.history.ts): a note and Clear, the runs one line each (scrolling past six), the one picked */
-.history { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
-.history-head { flex-wrap: nowrap; align-items: center; }
-.history-head > .note { margin: 0; }
-.history-head > .chip { flex: none; }
-.history-list { display: flex; flex-direction: column; max-height: 176px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r); }
-.history-list:not(:has(.history-entry)) { border: 0; } /* No completed runs yet. */
-.history-entry { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: baseline; gap: 8px; width: 100%; padding: 4px 8px;
-  border: 0; border-top: 1px solid var(--line); background: none; text-align: start; }
+/* Code › History (code.history.ts): the runs, one line each (scrolling past six), edge to edge as Snippets' rows;
+   then the run opened: one line (its file and what it ran on; Restore code, Save as snippet… at its end, under it from
+   its start when there is no room), its code as the editor paints it (wrapped, numbered, 12 lines then it scrolls), its result as the
+   result's panel. All on the pane's one edge (--in). */
+.history { display: flex; flex-direction: column; gap: 12px; padding-block-end: 12px; }
+.history-list { display: flex; flex-direction: column; max-height: 176px; overflow: auto; border-bottom: 1px solid var(--line); }
+.history-list:not(:has(.history-entry)) { border: 0; padding: 8px var(--in) 0; } /* No completed runs yet. */
+.history-entry { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: baseline; gap: 8px; width: 100%; padding: 4px var(--in);
+  border: 0; border-top: 1px solid var(--line); background: none; color: var(--fg); text-align: start; }
 .history-entry:first-child { border-top: 0; }
 .history-entry:hover { background: var(--hover); }
 .history-entry[aria-pressed=true] { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
 .history-entry > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
-@container (max-width: 459.98px) { .history-entry > :last-child { display: none; } } /* narrow: how it ran is in the run opened */
-.history-detail { display: flex; flex-direction: column; gap: 6px; }
-.history-detail .note { margin: 0; }
-.history-detail details { margin: 0; }
-.history-detail-head { align-items: center; }
-.history-detail-head .help-title { margin: 0; }
-.history-detail-head > .row { flex: none; gap: 6px; }
+.history-detail > .muted { padding-inline: var(--in); } /* Choose a run… */
+.history-run { display: flex; flex-direction: column; }
+.history-run > .loading { padding: 12px var(--in); }
+.history-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 0 var(--in) 8px; }
+.history-head::after { content: ''; flex: 1 0 0; order: 1; margin-inline-start: -16px; } /* a spring, as the summary's: the actions at the end, or under it from its start */
+.history-ran { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; max-width: 100%; font-size: var(--fs-xs); }
+.history-ran > code { font-size: var(--fs-xs); }
+.history-ran > .muted { overflow-wrap: anywhere; }
+.history-acts { display: flex; align-items: center; gap: 6px; order: 2; }
+#code .history-run .value-box .table-wrap { width: auto; max-width: none; } /* the pane's whole width */
+#code .history-run table.result-table { width: 100%; }
+.history-run .result-table td { white-space: nowrap; } /* a value on one line; a table wider than the pane scrolls sideways in its box */
+/* the code: the editor's painting with no textarea, its lines always wrapped as the narrow editor's (the number on a
+   line's first row), numbers on the pane's edge */
+#code .code-view { border-block: 1px solid var(--line); }
+#code .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--in) + 12px); max-height: calc(12lh + 16px); overflow: auto; scrollbar-width: thin; }
+#code .code-view .editor-body:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+#code .code-view .editor-body pre.hl { position: static; overflow: visible; padding: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
+  scrollbar-gutter: auto; pointer-events: auto; }
+#code .code-view .editor-body pre.hl > div { width: auto; min-width: 0; padding-inline: var(--gut) 16px; }
+#code .code-view .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
+  box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
 
 /* Record › Compare saved records (record.comparison.ts): the actions, what it does until a first comparison, then the
    field × record table edge to edge in the card, the field names kept in sight while it scrolls sideways */
@@ -1250,8 +1416,12 @@ table.compare-table { border: 0; border-radius: 0; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .btn.primary.danger { background: var(--err); border-color: var(--err); color: var(--on-accent); }
 
-/* Motion (docs/UI.md): nothing moves for who asked for less; the text beside a spinner already says what is happening. */
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Motion (docs/UI.md): nothing moves for who asked for less; the text beside a spinner already says what is happening.
+   A skeleton still waits its 0.3 s, then appears at once and stays still. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .loading { animation: skel-in 0s .3s both !important; }
+}
 
 /* Wide panel, after every tab's own rules: the bands of the views (docs/UI.md → Layout, Wide). The sub-nav a band (the
    first name 24px in, as the content), then the view, 24px in. A band in the view (a filter bar, a list and its detail, a
@@ -1286,7 +1456,7 @@ table.compare-table { border: 0; border-radius: 0; }
   #security > .sec-bar > * { max-width: 600px; } /* as wide as the table under it: Change within reach of the name */
   /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */
   table.matrix { border-width: 1px 0; border-radius: 0; }
-  .matrix thead th, .mx-section th { background: color-mix(in srgb, var(--fg) 3%, var(--surface)); } /* the canvas's grey is gone: a tint of the surface, lighter in the dark */
+  .matrix thead th, .mx-section th { background: var(--tint); } /* the canvas's grey is gone: a tint of the surface, lighter in the dark */
   .subview-body table.matrix.wide, .groups-list table.matrix { border-top: 0; }
   .groups-list table.matrix { border-bottom: 0; }
   .subview-body table.matrix.wide { width: calc(100% + 48px); }
@@ -1307,10 +1477,6 @@ table.compare-table { border: 0; border-radius: 0; }
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
   .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }
-  /* Code: the runs listed in the pane beside the editor are a list of that pane (a rule over and under them), not a box
-     in its box; a run opened there has its head's line reach the pane's sides */
-  .history-list { border-width: 1px 0; border-radius: 0; }
-  .code-help .result-head { margin-inline: -12px; padding-inline: 12px; }
   /* Apps: the dependency diagram out over the tab covers the tab's area (the header and the sidebar stay), flat. The pane
      holding it sticks, so it is a layer of its own: lifted over the bars while the diagram is out */
   .groups-pane:has(.dep-graph.full) { z-index: 20; }

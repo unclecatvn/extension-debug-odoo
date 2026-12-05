@@ -166,7 +166,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     return frag(bar, md.root,
       legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')),
       out, other && copyBlock(sim, other, graph, c, out), title(_t('Risks of %s', sim.user.name)), findings(userRisks(sim.user, sim.has)));
-  });
+  }, 'rows');
 }
 
 const legend = (text: string) => { const n = note(text); n.classList.add('legend'); return n; };

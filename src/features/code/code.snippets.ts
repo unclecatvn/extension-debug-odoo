@@ -2,7 +2,8 @@
 // ones saved for this Odoo (localStorage of the panel, per origin: a per-viewer convenience); and the guide.
 import { N_, _t } from '../../i18n/i18n.ts';
 import type { Lang } from './code.logic.ts';
-import { box, button, tpl } from './code.ui.ts';
+import { button, tpl } from './code.ui.ts';
+import { readCode } from './code.editor.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 export interface Snippet { name: string; lang: Lang; code: string; desc?: string; builtin?: boolean }
@@ -59,8 +60,9 @@ export function deleteSnippet(origin: string, s: Snippet) {
   writeSaved(origin, savedSnippets(origin).filter((x) => !(x.name === s.name && x.lang === s.lang)));
 }
 
-/** The snippets of `lang`: saved ones first, then the built-in ones; a click loads one, × deletes a saved one. */
-export function snippetList(origin: string, lang: Lang, load: (s: Snippet) => void, saveCurrent: () => void, redraw: () => void): HTMLElement {
+/** The snippets of `lang`: saved ones first, then the built-in ones; a click loads one, its bin deletes a saved one (saving
+ * the code as one: the pane's +, code.tab.ts). */
+export function snippetList(origin: string, lang: Lang, load: (s: Snippet) => void, redraw: () => void): HTMLElement {
   const r = tpl('snippets', { root: HTMLDivElement, list: HTMLDivElement }).refs;
   const line = (s: Snippet) => {
     const x = tpl('snippet', { row: HTMLDivElement, pick: HTMLButtonElement, desc: HTMLSpanElement }).refs;
@@ -75,67 +77,101 @@ export function snippetList(origin: string, lang: Lang, load: (s: Snippet) => vo
     return x.row;
   };
   const saved = savedSnippets(origin).filter((s) => s.lang === lang);
-  const save = button(_t('Save the code as a snippet…'), saveCurrent, 'chip');
-  save.dataset.icon = 'plus';
-  r.list.append(box(save),
-    ...saved.map(line),
+  r.list.append(...saved.map(line),
     ...BUILTIN.filter((s) => s.lang === lang).map((s) => line({ ...s, builtin: true })));
   return r.root;
 }
 
 // ---------- the guide ----------
+// Task first: an example to run (any database, any internal user: res.users is readable by every internal user,
+// base/security/ir.model.access.csv; search_read only reads, so Read-only and Dry run let it through; its rows come out
+// as a table, code.result.ts), then what the code has, the modes, the keys. Each line is true of code.injected.ts (JS)
+// and code.logic.ts → pythonProgram / the server action's eval context (Python).
 
-/** [name, what it is, whether the name is words to translate (else code)] */
-const GUIDE: Record<Lang, { title: string; items: [string, string, boolean?][] }[]> = {
+/** [name, what it is, how the name is shown: code (default), a mode's name (words to translate) or keys] */
+type GuideItem = [string, string, ('code' | 'mode' | 'keys')?];
+
+const EXAMPLE: Record<Lang, string> = {
+  python: ["return env['res.users'].search_read(", '    [],', "    ['name', 'login', 'login_date'],", '    limit=5,', ')'].join('\n'),
+  js: ["return env['res.users'].search_read(", '  [],', "  ['name', 'login', 'login_date'],", '  { limit: 5 },', ')'].join('\n'),
+};
+const WHERE: Record<Lang, string> = {
+  python: N_('Python runs on the server as a server action, as you: it needs Settings rights.'),
+  js: N_('JavaScript runs in this page as you: Odoo checks your rights on every call.'),
+};
+const HAS: Record<Lang, GuideItem[]> = {
   js: [
-    { title: N_('Available variables:'), items: [
-      ['env', N_('the logged-in user\'s environment and rights; env[\'res.partner\'] is an empty recordset')],
-      ['record, records, model', N_('opened record, selected records (or the opened one), screen\'s model, as in a server action')],
-      ['env.user, env.company, env.companies', N_('current user, current company, active companies')],
-      ['env.ref(\'module.xmlid\')', N_('record of an external id, if you can read it')],
-      ['print(…)', N_('shows values above the result')],
-      ['Command', N_('x2many commands: Command.create(vals), link(id), set(ids)…')],
-    ] },
-    { title: N_('Recordsets:'), items: [
-      ['search, search_read, search_count, read, read_group, fields_get, name_search', N_('read from the server')],
-      ['browse, with_context, ensure_one, exists, mapped(\'a.b\'), filtered_domain', N_('work like in Python')],
-      ['rec.state, rec.partner_id.name', N_('field value of a single record, as in Python; await it inside an expression')],
-      ['rec.state = \'sent\'', N_('writes the field, like in Python')],
-      ['create, write, unlink, copy, rs.action_confirm()', N_('write: refused in read-only, listed but not sent in a dry run')],
-    ] },
+    ['env', N_("the ORM, as you: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`")],
+    ['record', N_('the record open on the page')],
+    ['records', N_('the records ticked in the list, else the one open')],
+    ['model', N_("the page's model, without records")],
+    ['await', N_('a call to the server answers later: `await` it before using its value (`return` awaits for you)')],
+    ['print(…)', N_('adds a line to the Output tab')],
+    ['return …', N_('the value to show: rows and recordsets come out as a table')],
+    ['Command', N_('x2many commands: `Command.create(vals)`, `link(id)`, `set(ids)`…')],
   ],
   python: [
-    { title: N_('Available variables (as in a server action):'), items: [
-      ['env', N_('the logged-in user\'s environment and rights (call sudo() yourself)')],
-      ['record, records, model', N_('opened record, selected records (or the opened one), screen\'s model')],
-      ['print(…)', N_('shows values above the result')],
-      ['return …', N_('the value to show')],
-      ['Command, UserError, datetime, dateutil, time, log', N_('as in a server action')],
-    ] },
-    { title: N_('Runs:'), items: [
-      [N_('Dry run'), N_('runs for real, then everything is rolled back: try a write and see'), true],
-      [N_('Commit'), N_('saved at once; an error rolls back all changes'), true],
-      ['safe_eval', N_('Odoo\'s sandbox: no import, no dunder (__x__) names; Settings rights needed')],
-    ] },
+    ['env', N_("the ORM, as you (call `sudo()` yourself): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`")],
+    ['record', N_('the record open on the page')],
+    ['records', N_('the records ticked in the list, else the one open')],
+    ['model', N_("the page's model, without records")],
+    ['print(…)', N_('adds a line to the Output tab')],
+    ['return …', N_('the value to show: rows and recordsets come out as a table')],
+    ['Command', N_('x2many commands: `Command.create(vals)`, `link(id)`, `set(ids)`…')],
+    ['UserError, datetime, dateutil, time, log', N_('as in a server action')],
+    ['safe_eval', N_("Odoo's sandbox: no `import`, no `__dunder__` names")],
   ],
 };
+const MODES: Record<Lang, GuideItem[]> = {
+  js: [
+    [N_('Read-only'), N_('a call that writes is refused before it is sent'), 'mode'],
+    [N_('Dry run'), N_('writes are listed under Calls, not sent: later reads show the old values'), 'mode'],
+    [N_('Allow writes'), N_('each write is sent and saved at once'), 'mode'],
+  ],
+  python: [
+    [N_('Dry run'), N_('runs for real, then everything is rolled back: try a write and see'), 'mode'],
+    [N_('Commit'), N_('saved when the run ends; an error saves nothing'), 'mode'],
+  ],
+};
+const KEYS: GuideItem[] = [
+  ['⌘/Ctrl+Enter', N_('run'), 'keys'],
+  ['Ctrl+Space', N_("suggestions; they open by themselves after `env['`, a quote, a dot"), 'keys'],
+  ['↑ ↓ Enter', N_('pick a suggestion (Tab too); Esc closes them'), 'keys'],
+  ['Tab', N_('indent; Enter keeps the indent'), 'keys'],
+  ['Esc, Tab', N_('leave the editor'), 'keys'],
+];
 
-export function guide(lang: Lang): HTMLElement {
-  const out = box();
-  for (const part of GUIDE[lang]) {
-    const t = tpl('help-title', { title: HTMLDivElement }).refs.title;
-    t.textContent = _t(part.title);
-    const { list } = tpl('help-list', { list: HTMLUListElement }).refs;
-    for (const [name, desc, words] of part.items) {
-      const it = tpl('help-item', { item: HTMLLIElement, name: HTMLElement, desc: HTMLSpanElement }).refs;
-      it.name.textContent = words ? _t(name) : name;
-      it.desc.textContent = _t(desc);
-      list.append(it.item);
-    }
-    out.append(t, list);
+/** `text` with its `backticked` parts as <code>: a description's code in the code font. */
+function quoted(text: string): Node[] {
+  return text.split('`').map((s, i) => {
+    if (i % 2 === 0) return document.createTextNode(s);
+    const c = tpl('guide-code', { root: HTMLElement }).refs.root;
+    c.textContent = s;
+    return c;
+  });
+}
+
+function part(title: string, items: readonly GuideItem[]): HTMLElement {
+  const r = tpl('guide-part', { root: HTMLElement, title: HTMLHeadingElement, list: HTMLDListElement }).refs;
+  r.title.textContent = _t(title);
+  for (const [name, desc, kind = 'code'] of items) {
+    const it = tpl('guide-item', { item: HTMLDivElement, name: HTMLElement, desc: HTMLElement }).refs;
+    it.name.textContent = kind === 'mode' ? _t(name) : name;
+    if (kind !== 'mode') it.name.className = 'mono'; // code and keys in the code font, a mode's name in words
+    it.desc.replaceChildren(...quoted(_t(desc)));
+    r.list.append(it.item);
   }
-  const t = tpl('help-title', { title: HTMLDivElement }).refs.title;
-  t.textContent = _t('Suggestions: env[\' (models), \'… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs.');
-  out.append(t);
-  return out;
+  return r.root;
+}
+
+/** The guide of `lang`: Try it (its example, Insert into editor: `insert` puts code in the editor), what the code has,
+ * the modes, the keys. */
+export function guide(lang: Lang, insert: (code: string) => void): HTMLElement {
+  const r = tpl('guide', { root: HTMLDivElement, what: HTMLParagraphElement, where: HTMLParagraphElement, code: HTMLDivElement, acts: HTMLDivElement }).refs;
+  r.what.textContent = _t('Five users, as a table. It only reads, so it runs on any database.');
+  r.where.textContent = _t(WHERE[lang]);
+  r.code.replaceWith(readCode(EXAMPLE[lang], _t('Example code'), lang));
+  r.acts.prepend(button(_t('Insert into editor'), () => insert(EXAMPLE[lang]), 'btn', _t('Replaces the code in the editor; ⌘/Ctrl+Z brings it back')));
+  r.root.append(part(N_('What your code has'), HAS[lang]), part(N_('Modes'), MODES[lang]), part(N_('Keys'), KEYS));
+  return r.root;
 }

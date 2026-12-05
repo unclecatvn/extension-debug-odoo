@@ -45,6 +45,7 @@ async function full(on) {
   await click('#win-mode');
   await click(`#win-menu [data-mode="${mode}"]`);
   await panel.waitForFunction((mode) => document.querySelector('#win-mode').dataset.mode === mode, {}, mode);
+  await panel.$eval('#win-mode', (b) => b.blur()); // the menu gives the focus back: no ring or tooltip left in the shots
 }
 
 async function shot(name) {
@@ -111,15 +112,18 @@ await panel.$eval('#rpc .detail form.composer textarea', (t) => { t.rows = 8; })
 await card('rpc', await shot('side-rpc'), '#rpc .detail form.composer', { maxH: 420 });
 
 await show('code'); // a change tried in a Python dry run: the new totals, then everything rolled back
-await clickText('#code .seg button', 'Python');
-await clickText('#code .seg button', 'Dry run');
+await clickText('#code .ide-tabs button', 'console.py');
+await click('#code .run-mode'); // the mode: a menu under Run's ▾
+await clickText('#code .menu [role=menuitemradio]', 'Dry run');
 await panel.$eval('#code textarea.code', (t) => {
   t.value = "record.order_line.write({'discount': 10})\nreturn record.read(['amount_untaxed', 'amount_total'])";
   t.dispatchEvent(new Event('input')); // the editor paints on input
 });
-await click('#code .console-acts .btn.primary');
-await panel.waitForFunction(() => document.querySelector('#code .output table'), { timeout: 15_000 });
-await card('code', await shot('side-code'), '#code .output', { maxH: 300 });
+await click('#code .run-split > .btn.primary');
+await panel.waitForFunction(() => document.querySelector('#code .ide-panel table'), { timeout: 15_000 });
+await panel.$eval('#code .run-mode', (b) => b.blur()); // no focus ring or tooltip left on the mode button
+await sleep(300);
+await card('code', await shot('side-code'), '#code .ide', { maxH: 430 });
 
 await settings({ theme: 'dark' });
 await sleep(1200);

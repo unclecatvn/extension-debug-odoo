@@ -61,7 +61,7 @@ export function modelView(body: HTMLElement, c: SecurityCtx) {
       out.push(findings(auditModel(sec.fields, sec.acls, sec.rules.filter((r) => !r.via), new Map([...keys].map(([xmlid, id]) => [id, xmlid])))));
     }
     return frag(...out);
-  });
+  }, 'rows');
 }
 
 /** The fields with groups="…", visible or hidden for each user (has_groups' rule on the simulated groups). */

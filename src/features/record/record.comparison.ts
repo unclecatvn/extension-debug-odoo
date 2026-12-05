@@ -97,7 +97,7 @@ export function comparisonPanel(state: PageState, context: OdooContext, current:
     busy = true;
     sync();
     refs.status.replaceChildren();
-    refs.output.replaceChildren(loading());
+    refs.output.replaceChildren(loading('rows')); // a table of the records' fields
     try {
       const snapshot = await screen();
       if (!fresh()) return;

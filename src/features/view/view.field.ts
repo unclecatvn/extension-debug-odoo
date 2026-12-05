@@ -63,7 +63,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
       return option;
     }));
     return fieldList(nodes, names, fields);
-  });
+  }, 'rows');
   p.lazy(() => { show(inspectedField()); fieldsList(); }); // last: show and fieldsList are defined by now
 }
 

@@ -45,7 +45,7 @@ export const appsTab: TabModule = {
         r.head.append(subnav(views, s.view ?? 'modules', show));
         show(s.view ?? 'modules');
         return out;
-      });
+      }, 'rows');
     };
     draw();
   },

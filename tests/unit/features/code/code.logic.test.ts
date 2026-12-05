@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, kindOf, PRELUDE_LINES, pythonErrorLine, pythonProgram,
-  pythonSyntaxError, rankSuggestions, smartEdit, tokenize, toCsv, toMarkdown,
+  callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
+  pythonSyntaxError, rankSuggestions, shownType, smartEdit, tokenize, toCsv, toMarkdown,
 } from '../../../../src/features/code/code.logic.ts';
 
 test('codeKey: one code per Odoo and language', () => {
@@ -97,6 +97,25 @@ test('tokenize: JS and Python', () => {
   assert.deepEqual(tokenize("const x = env['a'] // c", 'js').filter(([t]) => t).map(([t, s]) => `${t}:${s}`), ['kw:const', 'builtin:env', "string:'a'", 'comment:// c']);
   assert.deepEqual(tokenize("def f():\n    return record.name  # c", 'python').filter(([t]) => t).map(([t, s]) => `${t}:${s}`),
     ['kw:def', 'fn:f', 'kw:return', 'builtin:record', 'prop:name', 'comment:# c']);
+  // a builtin called is a function, a class (Command, UserError) a type
+  assert.deepEqual(tokenize("print(record)\nraise UserError('x')", 'python').filter(([t]) => t).map(([t, s]) => `${t}:${s}`),
+    ['fn:print', 'builtin:record', 'kw:raise', 'type:UserError', "string:'x'"]);
+  assert.deepEqual(tokenize('Command.create({})', 'js').filter(([t]) => t).map(([t, s]) => `${t}:${s}`), ['type:Command', 'fn:create']);
+});
+
+test('lineCol: the status bar\'s Ln, Col of the caret (both from 1)', () => {
+  assert.deepEqual(lineCol('', 0), { line: 1, col: 1 });
+  assert.deepEqual(lineCol('ab\ncde', 2), { line: 1, col: 3 });
+  assert.deepEqual(lineCol('ab\ncde', 3), { line: 2, col: 1 });
+  assert.deepEqual(lineCol('ab\ncde', 6), { line: 2, col: 4 });
+});
+
+test('shownType: a column\'s type only when it says more than its name', () => {
+  assert.equal(shownType('float', 'amount_total', 'Total'), 'float');
+  assert.equal(shownType('id', 'id', 'ID'), '');
+  assert.equal(shownType('date', 'date', 'Date'), '');
+  assert.equal(shownType('datetime', 'create_date', 'Created on'), 'datetime');
+  assert.equal(shownType('', 'value'), '');
 });
 
 test('smartEdit: pairs, and Python indents after a colon', () => {
@@ -105,4 +124,10 @@ test('smartEdit: pairs, and Python indents after a colon', () => {
   const py = smartEdit('for r in rs:', 12, 12, 'Enter', 'python');
   assert.deepEqual(py, { from: 12, to: 12, text: '\n    ', select: [17, 17] });
   assert.equal(smartEdit('x', 1, 1, '`', 'python'), null, 'no backtick pairs in Python');
+});
+
+test('columnsOf: the first row\'s key order (not alphabetical), id first, keys missing from it appended as first seen', () => {
+  assert.deepEqual(columnsOf([{ id: 1, name: 'A', login: 'a', login_date: false }]), ['id', 'name', 'login', 'login_date']);
+  assert.deepEqual(columnsOf([{ name: 'A', login: 'a', id: 1 }]), ['id', 'name', 'login']);
+  assert.deepEqual(columnsOf([{ id: 1, z: 1, b: 2 }, { id: 2, b: 3, a: 4, y: 5 }]), ['id', 'z', 'b', 'a', 'y']);
 });

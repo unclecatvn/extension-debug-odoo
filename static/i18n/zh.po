@@ -102,41 +102,41 @@ msgid "Perf"
 msgstr "性能"
 
 #: src/entrypoints/panel/index.html:43
-#: src/features/code/code.tab.ts:65
+#: src/features/code/code.tab.ts:76
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "代码"
 
-#: src/entrypoints/panel/index.ts:58
 #: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Cannot read this page: %s"
 msgstr "无法读取此页面：%s"
 
-#: src/entrypoints/panel/index.ts:58
+#: src/entrypoints/panel/index.ts:59
 msgid "The current tab is not an Odoo page."
 msgstr "当前标签页不是 Odoo 页面。"
 
-#: src/entrypoints/panel/index.ts:61
+#: src/entrypoints/panel/index.ts:62
 msgid "Not available on Odoo %s: %s"
 msgstr "在 Odoo %s 上不可用：%s"
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s 未经测试：将使用 Odoo %s 的适配，部分卡片可能出错。"
 
-#: src/entrypoints/panel/index.ts:110
+#: src/entrypoints/panel/index.ts:111
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s 早于所有受支持的版本：部分卡片可能出错。"
 
-#: src/entrypoints/panel/index.ts:111
+#: src/entrypoints/panel/index.ts:112
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "此数据库缺少面板在 Odoo %s 上所需的字段：%s"
 
-#: src/entrypoints/panel/index.ts:118
+#: src/entrypoints/panel/index.ts:119
 msgid "Odoo %s, supported"
 msgstr "Odoo %s，受支持"
 
-#: src/entrypoints/panel/index.ts:229
+#: src/entrypoints/panel/index.ts:230
 msgid "Window Mode: %s"
 msgstr "窗口模式：%s"
 
@@ -161,6 +161,7 @@ msgstr "对此 Odoo 保持开启"
 
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
+#: src/features/code/code.tab.ts:166
 #: src/features/translations/translations.langs.ts:56
 msgid "Language"
 msgstr "语言"
@@ -859,7 +860,7 @@ msgid "Demo data loaded"
 msgstr "已加载演示数据"
 
 #: src/features/apps/apps.module.ts:278
-#: src/features/code/code.result.ts:162
+#: src/features/code/code.result.ts:186
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:141
@@ -1150,8 +1151,9 @@ msgid "Module description"
 msgstr "模块描述"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:233
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:331
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1202,8 +1204,8 @@ msgstr "无响应 — 这是 Odoo 页面吗？"
 
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
-#: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:216
+#: src/features/code/code.injected.ts:64
+#: src/features/code/code.tab.ts:271
 msgid "The screen changed before the run. Run again."
 msgstr "运行前界面已变化。请重新运行。"
 
@@ -1215,402 +1217,406 @@ msgstr "未知模型：%s"
 msgid "The server action returned nothing: was it run as code?"
 msgstr "服务器动作没有返回任何内容：它是以代码方式运行的吗？"
 
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:86
-msgid "Read-only"
-msgstr "只读"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:116
-#: src/features/code/code.tab.ts:33
-#: src/features/code/code.tab.ts:34
-msgid "Dry run"
-msgstr "试运行"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-msgid "Allow writes"
-msgstr "允许写入"
-
-#: src/features/code/code.history.ts:30
-msgid "No completed runs yet."
-msgstr "尚无已完成的运行。"
-
-#: src/features/code/code.history.ts:39
-#: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:271
-msgid "%s ms"
-msgstr "%s ms"
-
-#: src/features/code/code.history.ts:47
-msgid "Choose a run to inspect its code and result."
-msgstr "选择一次运行，查看其代码和结果。"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "record #%s"
-msgstr "记录 #%s"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "no record opened"
-msgstr "未打开记录"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:78
-msgid "%s selected"
-msgstr "已选 %s 条"
-
-#: src/features/code/code.history.ts:57
-#: src/features/code/code.tab.ts:74
-msgid "no model on this screen"
-msgstr "当前界面没有模型"
-
-#: src/features/code/code.history.ts:59
-msgid "Restore code"
-msgstr "恢复代码"
-
-#: src/features/code/code.history.ts:59
-msgid "Save as snippet…"
-msgstr "另存为代码片段…"
-
-#: src/features/code/code.history.ts:63
-#: src/features/code/code.history.ts:69
-msgid "This error was cut short to fit in the history."
-msgstr "为放入历史，此错误已被截断。"
-
-#: src/features/code/code.history.ts:66
-msgid "Result too large to keep in history; the code and run details are kept."
-msgstr "结果过大，未保存到历史；代码和运行详情已保留。"
-
-#: src/features/code/code.history.ts:67
-msgid "Result could not be saved in history; the code and run details are kept."
-msgstr "结果无法保存到历史；代码和运行详情已保留。"
-
-#: src/features/code/code.injected.ts:81
-msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
-msgstr "%s 会写入：只读模式下已阻止（请选择“试运行”或“允许写入”）"
-
-#: src/features/code/code.injected.ts:103
-msgid "Stopped after %s calls"
-msgstr "已在 %s 次调用后停止"
-
-#: src/features/code/code.injected.ts:148
-msgid "%s has no field %s"
-msgstr "%s 没有字段 %s"
-
-#: src/features/code/code.injected.ts:181
-#: src/features/code/code.injected.ts:186
-#: src/features/code/code.injected.ts:205
-#: src/features/code/code.injected.ts:241
-#: src/features/code/code.injected.ts:316
-msgid "%s.%s is not relational"
-msgstr "%s.%s 不是关系字段"
-
-#: src/features/code/code.injected.ts:183
-#: src/features/code/code.injected.ts:279
-msgid "Expected singleton: %s"
-msgstr "应为单条记录：%s"
-
-#: src/features/code/code.injected.ts:227
-msgid "%s is read from the server: await it first"
-msgstr "%s 需从服务器读取：请先 await"
-
-#: src/features/code/code.injected.ts:478
-msgid "The screen changed during the run, so it was not refreshed."
-msgstr "运行期间界面已变化，因此未刷新。"
-
-#: src/features/code/code.injected.ts:480
-msgid "No view to refresh on this page"
-msgstr "此页面上没有可刷新的视图"
-
-#: src/features/code/code.result.ts:42
-msgid "true"
-msgstr "真"
-
-#: src/features/code/code.result.ts:42
-msgid "false"
-msgstr "假"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s record"
-msgstr "%s 条记录"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s records"
-msgstr "%s 条记录"
-
-#: src/features/code/code.result.ts:63
-msgid "binary · %s"
-msgstr "二进制 · %s"
-
-#: src/features/code/code.result.ts:79
-msgid "Not created: in a dry run, create() returns a fake id"
-msgstr "未创建：试运行时 create() 返回一个假 id"
-
-#: src/features/code/code.result.ts:139
-msgid "Download CSV"
-msgstr "下载 CSV"
-
-#: src/features/code/code.result.ts:141
-#: src/features/view/view.tpl.html:36
-msgid "Copy"
-msgstr "复制"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy CSV"
-msgstr "复制 CSV"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy Markdown"
-msgstr "复制 Markdown"
-
-#: src/features/code/code.result.ts:142
-msgid "Copy JSON"
-msgstr "复制 JSON"
-
-#: src/features/code/code.result.ts:159
-msgid "recordset"
-msgstr "记录集"
-
-#: src/features/code/code.result.ts:166
-msgid "rows of %s"
-msgstr "%s 的行"
-
-#: src/features/code/code.result.ts:166
-msgid "table"
-msgstr "表格"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows (first %s shown)"
-msgstr "%s 行（显示前 %s 行）"
-
-#: src/features/code/code.result.ts:166
-msgid "%s row"
-msgstr "%s 行"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows"
-msgstr "%s 行"
-
-#: src/features/code/code.result.ts:173
-msgid "list"
-msgstr "列表"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s item"
-msgstr "%s 项"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s items"
-msgstr "%s 项"
-
-#: src/features/code/code.result.ts:182
-msgid "dict"
-msgstr "字典"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s key"
-msgstr "%s 个键"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s keys"
-msgstr "%s 个键"
-
-#: src/features/code/code.result.ts:190
-msgid "%s bytes"
-msgstr "%s 字节"
-
-#: src/features/code/code.result.ts:194
-msgid "JSON"
-msgstr "JSON"
-
-#: src/features/code/code.result.ts:204
-msgid "nothing"
-msgstr "空值"
-
-#: src/features/code/code.result.ts:211
-msgid "text · %s characters"
-msgstr "文本 · %s 个字符"
-
-#: src/features/code/code.result.ts:233
-msgid "ok"
-msgstr "成功"
-
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:21
+#: src/features/code/code.result.ts:268
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "只读"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:271
+msgid "rolled back"
+msgstr "已回滚"
+
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.result.ts:269
 msgid "dry run"
 msgstr "试运行"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:271
+msgid "saved"
+msgstr "已保存"
+
+#: src/features/code/code.history.ts:24
+#: src/features/code/code.result.ts:270
 msgid "writes committed"
 msgstr "写入已提交"
 
-#: src/features/code/code.result.ts:236
-msgid "%s call"
-msgstr "%s 次调用"
+#: src/features/code/code.history.ts:38
+msgid "No completed runs yet."
+msgstr "尚无已完成的运行。"
 
-#: src/features/code/code.result.ts:236
-msgid "%s calls"
-msgstr "%s 次调用"
+#: src/features/code/code.history.ts:52
+msgid "Choose a run to inspect its code and result."
+msgstr "选择一次运行，查看其代码和结果。"
 
-#: src/features/code/code.result.ts:237
-msgid "%s writes not sent"
-msgstr "%s 次写入未发送"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "record #%s"
+msgstr "记录 #%s"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write call"
-msgstr "%s 次写入调用"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "no record opened"
+msgstr "未打开记录"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write calls"
-msgstr "%s 次写入调用"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:97
+msgid "%s selected"
+msgstr "已选 %s 条"
 
-#: src/features/code/code.result.ts:239
-msgid "page refreshed"
-msgstr "页面已刷新"
+#: src/features/code/code.history.ts:65
+#: src/features/code/code.tab.ts:98
+#: src/features/code/code.tab.ts:101
+msgid "no model on this screen"
+msgstr "当前界面没有模型"
 
-#: src/features/code/code.result.ts:239
-msgid "page not refreshed"
-msgstr "页面未刷新"
+#: src/features/code/code.history.ts:66
+msgid "Restore code"
+msgstr "恢复代码"
 
-#: src/features/code/code.result.ts:243
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "试运行：代码确实执行了，随后其所有更改都已回滚。"
+#: src/features/code/code.history.ts:66
+msgid "Save as snippet…"
+msgstr "另存为代码片段…"
 
-#: src/features/code/code.result.ts:244
-msgid "Dry run: the writes below were not sent; later reads show the old values."
-msgstr "试运行：以下写入未发送；之后的读取仍显示旧值。"
+#: src/features/code/code.history.ts:68
+msgid "Executed code"
+msgstr "执行的代码"
 
-#: src/features/code/code.result.ts:253
+#: src/features/code/code.history.ts:69
+#: src/features/code/code.result.ts:267
+#: src/features/code/code.result.ts:331
+msgid "%s ms"
+msgstr "%s ms"
+
+#: src/features/code/code.history.ts:70
+msgid "This error was cut short to fit in the history."
+msgstr "为放入历史，此错误已被截断。"
+
+#: src/features/code/code.history.ts:76
+msgid "Result too large to keep in history; the code and run details are kept."
+msgstr "结果过大，未保存到历史；代码和运行详情已保留。"
+
+#: src/features/code/code.history.ts:77
+msgid "Result could not be saved in history; the code and run details are kept."
+msgstr "结果无法保存到历史；代码和运行详情已保留。"
+
+#: src/features/code/code.injected.ts:84
+msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
+msgstr "%s 会写入：只读模式下已阻止（请选择“试运行”或“允许写入”）"
+
+#: src/features/code/code.injected.ts:106
+msgid "Stopped after %s calls"
+msgstr "已在 %s 次调用后停止"
+
+#: src/features/code/code.injected.ts:151
+msgid "%s has no field %s"
+msgstr "%s 没有字段 %s"
+
+#: src/features/code/code.injected.ts:184
+#: src/features/code/code.injected.ts:189
+#: src/features/code/code.injected.ts:208
+#: src/features/code/code.injected.ts:244
+#: src/features/code/code.injected.ts:319
+msgid "%s.%s is not relational"
+msgstr "%s.%s 不是关系字段"
+
+#: src/features/code/code.injected.ts:186
+#: src/features/code/code.injected.ts:282
+msgid "Expected singleton: %s"
+msgstr "应为单条记录：%s"
+
+#: src/features/code/code.injected.ts:230
+msgid "%s is read from the server: await it first"
+msgstr "%s 需从服务器读取：请先 await"
+
+#: src/features/code/code.injected.ts:483
+msgid "The screen changed during the run, so it was not refreshed."
+msgstr "运行期间界面已变化，因此未刷新。"
+
+#: src/features/code/code.injected.ts:485
+msgid "No view to refresh on this page"
+msgstr "此页面上没有可刷新的视图"
+
+#: src/features/code/code.result.ts:44
+msgid "true"
+msgstr "真"
+
+#: src/features/code/code.result.ts:44
+msgid "false"
+msgstr "假"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s record"
+msgstr "%s 条记录"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s records"
+msgstr "%s 条记录"
+
+#: src/features/code/code.result.ts:65
+msgid "binary · %s"
+msgstr "二进制 · %s"
+
+#: src/features/code/code.result.ts:81
+msgid "Not created: in a dry run, create() returns a fake id"
+msgstr "未创建：试运行时 create() 返回一个假 id"
+
+#: src/features/code/code.result.ts:138
+msgid "Table"
+msgstr "表格"
+
+#: src/features/code/code.result.ts:138
+#: src/features/record/record.tab.ts:128
+msgid "Value"
+msgstr "值"
+
+#: src/features/code/code.result.ts:139
+msgid "Show as"
+msgstr "显示为"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy as CSV, Markdown or JSON"
+msgstr "复制为 CSV、Markdown 或 JSON"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy JSON"
+msgstr "复制 JSON"
+
+#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:143
+#: src/features/view/view.tpl.html:36
+msgid "Copy"
+msgstr "复制"
+
+#: src/features/code/code.result.ts:156
+#: src/features/code/code.result.ts:159
+msgid "Download CSV"
+msgstr "下载 CSV"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows (first %s shown)"
+msgstr "%s 行（显示前 %s 行）"
+
+#: src/features/code/code.result.ts:190
+msgid "%s row"
+msgstr "%s 行"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows"
+msgstr "%s 行"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s 项"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s items"
+msgstr "%s 项"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s 个键"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s keys"
+msgstr "%s 个键"
+
+#: src/features/code/code.result.ts:212
+msgid "%s bytes"
+msgstr "%s 字节"
+
+#: src/features/code/code.result.ts:226
+msgid "nothing"
+msgstr "空值"
+
+#: src/features/code/code.result.ts:233
+msgid "text · %s characters"
+msgstr "文本 · %s 个字符"
+
+#: src/features/code/code.result.ts:263
 msgid "No return value: end with return … to see one."
 msgstr "没有返回值：以 return … 结尾即可看到结果。"
 
-#: src/features/code/code.result.ts:262
-msgid "Line %s"
-msgstr "第 %s 行"
-
-#: src/features/code/code.result.ts:262
-msgid "Go to Line"
-msgstr "转到该行"
-
-#: src/features/code/code.result.ts:263
-msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
-msgstr "被此页面的 Content-Security-Policy 阻止：请检查 Odoo 前面代理上的 script-src。"
-
 #: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:304
+msgid "ok"
+msgstr "成功"
+
+#: src/features/code/code.result.ts:269
+msgid "Dry run: the code really ran, then all its changes were rolled back."
+msgstr "试运行：代码确实执行了，随后其所有更改都已回滚。"
+
+#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:324
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "未保存任何内容：该错误已回滚所有更改。"
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:272
+msgid "%s call"
+msgstr "%s 次调用"
+
+#: src/features/code/code.result.ts:272
+msgid "%s calls"
+msgstr "%s 次调用"
+
+#: src/features/code/code.result.ts:273
+msgid "%s writes not sent"
+msgstr "%s 次写入未发送"
+
+#: src/features/code/code.result.ts:273
+msgid "Dry run: the writes below were not sent; later reads show the old values."
+msgstr "试运行：以下写入未发送；之后的读取仍显示旧值。"
+
+#: src/features/code/code.result.ts:274
+msgid "%s write call"
+msgstr "%s 次写入调用"
+
+#: src/features/code/code.result.ts:274
+msgid "%s write calls"
+msgstr "%s 次写入调用"
+
+#: src/features/code/code.result.ts:275
+msgid "page refreshed"
+msgstr "页面已刷新"
+
+#: src/features/code/code.result.ts:275
+msgid "page not refreshed"
+msgstr "页面未刷新"
+
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:289
+#: src/features/code/code.result.ts:301
+#: src/features/code/code.result.ts:303
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
+msgid "Result"
+msgstr "结果"
+
+#: src/features/code/code.result.ts:283
+msgid "Output"
+msgstr "输出"
+
+#: src/features/code/code.result.ts:284
+#: src/features/perf/perf.tab.ts:137
+msgid "Calls"
+msgstr "调用数"
+
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:321
+msgid "Line %s"
+msgstr "第 %s 行"
+
+#: src/features/code/code.result.ts:321
+msgid "Go to Line"
+msgstr "转到该行"
+
+#: src/features/code/code.result.ts:323
+msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
+msgstr "被此页面的 Content-Security-Policy 阻止：请检查 Odoo 前面代理上的 script-src。"
+
+#: src/features/code/code.result.ts:330
 msgid "not sent"
 msgstr "未发送"
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:330
 msgid "write"
 msgstr "写入"
 
-#: src/features/code/code.result.ts:274
-msgid "Calls (%s)"
-msgstr "调用 (%s)"
-
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
 #: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "此记录"
 
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 msgid "every field of the record opened"
 msgstr "已打开记录的所有字段"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "Selected records"
 msgstr "所选记录"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "the records ticked in the list, else the one opened"
 msgstr "列表中勾选的记录，否则为已打开的记录"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Count by a field"
 msgstr "按字段计数"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "records per state on this model (swap state for any field)"
 msgstr "此模型上按 state 统计的记录数（可将 state 换成任意字段）"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "Empty field"
 msgstr "空字段"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "records missing a value"
 msgstr "缺少值的记录"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "My access to this record"
 msgstr "我对此记录的权限"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink：是否允许"
 
-#: src/features/code/code.snippets.ts:23
-#: src/features/code/code.snippets.ts:38
+#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:39
 msgid "Record of an xmlid"
 msgstr "xmlid 对应的记录"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Change a field (dry run first)"
 msgstr "修改字段（先试运行）"
 
-#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:25
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value 即写入，与 Python 中一样"
 
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:40
 msgid "a dry run rolls it back: see what it would do"
 msgstr "试运行会回滚：先看看它会做什么"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "Time a piece of code"
 msgstr "为一段代码计时"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "how long a call takes on the server"
 msgstr "一次调用在服务器上耗时多久"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete the snippet \"%s\"?"
 msgstr "删除代码片段“%s”？"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
 #: src/features/perf/perf.tab.ts:260
@@ -1618,206 +1624,298 @@ msgstr "删除代码片段“%s”？"
 msgid "Delete"
 msgstr "删除"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete this snippet"
 msgstr "删除此代码片段"
 
-#: src/features/code/code.snippets.ts:78
-msgid "Save the code as a snippet…"
-msgstr "将代码保存为代码片段…"
-
-#: src/features/code/code.snippets.ts:91
-msgid "Available variables:"
-msgstr "可用变量："
-
-#: src/features/code/code.snippets.ts:92
-msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
-msgstr "当前登录用户的环境和权限；env['res.partner'] 是一个空记录集"
-
-#: src/features/code/code.snippets.ts:93
-msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
-msgstr "已打开的记录、所选记录（或已打开的记录）、界面的模型，与服务器动作中一样"
-
-#: src/features/code/code.snippets.ts:94
-msgid "current user, current company, active companies"
-msgstr "当前用户、当前公司、已启用的公司"
-
-#: src/features/code/code.snippets.ts:95
-msgid "record of an external id, if you can read it"
-msgstr "外部 ID 对应的记录（前提是你有读取权限）"
-
-#: src/features/code/code.snippets.ts:96
-#: src/features/code/code.snippets.ts:111
-msgid "shows values above the result"
-msgstr "在结果上方显示值"
-
-#: src/features/code/code.snippets.ts:97
-msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
-msgstr "x2many 命令：Command.create(vals), link(id), set(ids)…"
-
 #: src/features/code/code.snippets.ts:99
-msgid "Recordsets:"
-msgstr "记录集："
+msgid "Python runs on the server as a server action, as you: it needs Settings rights."
+msgstr "Python 以服务器动作的方式在服务器上运行，使用你的权限：需要“设置”权限。"
 
 #: src/features/code/code.snippets.ts:100
-msgid "read from the server"
-msgstr "从服务器读取"
-
-#: src/features/code/code.snippets.ts:101
-msgid "work like in Python"
-msgstr "用法与 Python 相同"
-
-#: src/features/code/code.snippets.ts:102
-msgid "field value of a single record, as in Python; await it inside an expression"
-msgstr "单条记录的字段值，与 Python 相同；在表达式中需先 await"
-
-#: src/features/code/code.snippets.ts:103
-msgid "writes the field, like in Python"
-msgstr "写入该字段，与 Python 相同"
+msgid "JavaScript runs in this page as you: Odoo checks your rights on every call."
+msgstr "JavaScript 在本页面中以你的权限运行：Odoo 会在每次调用时检查权限。"
 
 #: src/features/code/code.snippets.ts:104
-msgid "write: refused in read-only, listed but not sent in a dry run"
-msgstr "写入：只读模式下被拒绝，试运行时只列出而不发送"
+msgid "the ORM, as you: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`"
+msgstr "以你的权限使用的 ORM：`env['res.partner']`、`env.user`、`env.company`、`env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:115
+msgid "the record open on the page"
+msgstr "页面上打开的记录"
+
+#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:116
+msgid "the records ticked in the list, else the one open"
+msgstr "列表中勾选的记录，否则为打开的记录"
+
+#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:117
+msgid "the page's model, without records"
+msgstr "页面的模型，不含记录"
 
 #: src/features/code/code.snippets.ts:108
-msgid "Available variables (as in a server action):"
-msgstr "可用变量（与服务器动作中相同）："
+msgid "a call to the server answers later: `await` it before using its value (`return` awaits for you)"
+msgstr "服务器调用稍后才返回：使用其值之前先 `await`（`return` 会替你 `await`）"
 
 #: src/features/code/code.snippets.ts:109
-msgid "the logged-in user's environment and rights (call sudo() yourself)"
-msgstr "当前登录用户的环境和权限（需要时自行调用 sudo()）"
+#: src/features/code/code.snippets.ts:118
+msgid "adds a line to the Output tab"
+msgstr "在“输出”标签页中添加一行"
 
 #: src/features/code/code.snippets.ts:110
-msgid "opened record, selected records (or the opened one), screen's model"
-msgstr "已打开的记录、所选记录（或已打开的记录）、界面的模型"
+#: src/features/code/code.snippets.ts:119
+msgid "the value to show: rows and recordsets come out as a table"
+msgstr "要显示的值：行和记录集以表格显示"
 
-#: src/features/code/code.snippets.ts:112
-msgid "the value to show"
-msgstr "要显示的值"
+#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:120
+msgid "x2many commands: `Command.create(vals)`, `link(id)`, `set(ids)`…"
+msgstr "x2many 命令：`Command.create(vals)`, `link(id)`, `set(ids)`…"
 
-#: src/features/code/code.snippets.ts:113
+#: src/features/code/code.snippets.ts:114
+msgid "the ORM, as you (call `sudo()` yourself): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`"
+msgstr "以你的权限使用的 ORM（需要时自行调用 `sudo()`）：`env['res.partner']`、`env.user`、`env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:121
 msgid "as in a server action"
 msgstr "与服务器动作中相同"
 
-#: src/features/code/code.snippets.ts:115
-msgid "Runs:"
-msgstr "运行方式："
+#: src/features/code/code.snippets.ts:122
+msgid "Odoo's sandbox: no `import`, no `__dunder__` names"
+msgstr "Odoo 沙箱：不能 `import`，不能用 `__dunder__` 名称"
 
-#: src/features/code/code.snippets.ts:116
+#: src/features/code/code.snippets.ts:127
+#: src/features/code/code.tab.ts:38
+#: src/features/view/view.tpl.html:86
+msgid "Read-only"
+msgstr "只读"
+
+#: src/features/code/code.snippets.ts:127
+msgid "a call that writes is refused before it is sent"
+msgstr "写入的调用在发送前即被拒绝"
+
+#: src/features/code/code.snippets.ts:128
+#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
+msgid "Dry run"
+msgstr "试运行"
+
+#: src/features/code/code.snippets.ts:128
+msgid "writes are listed under Calls, not sent: later reads show the old values"
+msgstr "写入会列在“调用数”中，但不发送：之后的读取仍显示旧值"
+
+#: src/features/code/code.snippets.ts:129
+#: src/features/code/code.tab.ts:38
+msgid "Allow writes"
+msgstr "允许写入"
+
+#: src/features/code/code.snippets.ts:129
+msgid "each write is sent and saved at once"
+msgstr "每次写入都会发送并立即保存"
+
+#: src/features/code/code.snippets.ts:132
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "真实执行，随后全部回滚：可以放心试试写入"
 
-#: src/features/code/code.snippets.ts:117
-#: src/features/code/code.tab.ts:34
+#: src/features/code/code.snippets.ts:133
+#: src/features/code/code.tab.ts:39
 msgid "Commit"
 msgstr "提交"
 
-#: src/features/code/code.snippets.ts:117
-msgid "saved at once; an error rolls back all changes"
-msgstr "立即保存；出错则回滚所有更改"
+#: src/features/code/code.snippets.ts:133
+msgid "saved when the run ends; an error saves nothing"
+msgstr "运行结束时保存；出错则什么都不保存"
 
-#: src/features/code/code.snippets.ts:118
-msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
-msgstr "Odoo 沙箱：不能 import，不能用双下划线 (__x__) 名称；需要“设置”权限"
+#: src/features/code/code.snippets.ts:137
+msgid "run"
+msgstr "运行"
 
 #: src/features/code/code.snippets.ts:138
-msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
-msgstr "建议：env[' 补全模型，'… 补全字段，. 补全方法和字段；↑ ↓ Enter / Tab、Esc、Ctrl+Space。⌘/Ctrl+Enter 运行。"
+msgid "suggestions; they open by themselves after `env['`, a quote, a dot"
+msgstr "建议；在 `env['`、引号、点号之后自动弹出"
 
-#: src/features/code/code.tab.ts:29
+#: src/features/code/code.snippets.ts:139
+msgid "pick a suggestion (Tab too); Esc closes them"
+msgstr "选择一条建议（也可用 Tab）；Esc 关闭"
+
+#: src/features/code/code.snippets.ts:140
+msgid "indent; Enter keeps the indent"
+msgstr "缩进；Enter 保持缩进"
+
+#: src/features/code/code.snippets.ts:141
+msgid "leave the editor"
+msgstr "离开编辑器"
+
+#: src/features/code/code.snippets.ts:171
+msgid "Five users, as a table. It only reads, so it runs on any database."
+msgstr "五个用户，以表格显示。只读取数据，因此可在任何数据库上运行。"
+
+#: src/features/code/code.snippets.ts:173
+msgid "Example code"
+msgstr "示例代码"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Insert into editor"
+msgstr "插入编辑器"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Replaces the code in the editor; ⌘/Ctrl+Z brings it back"
+msgstr "替换编辑器中的代码；⌘/Ctrl+Z 可恢复"
+
+#: src/features/code/code.snippets.ts:175
+msgid "What your code has"
+msgstr "代码中可用的内容"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Modes"
+msgstr "模式"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Keys"
+msgstr "按键"
+
+#: src/features/code/code.tab.ts:34
 msgid "// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it."
 msgstr "// JavaScript，可用 env, record, records, model, print, Command。⌘/Ctrl+Enter 运行。"
 
-#: src/features/code/code.tab.ts:30
+#: src/features/code/code.tab.ts:35
 msgid "# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it."
 msgstr "# Python，可用 env, record, records, model, print, Command；用 return 返回值。⌘/Ctrl+Enter 运行。"
 
-#: src/features/code/code.tab.ts:71
+#: src/features/code/code.tab.ts:91
 msgid "Runs as %s (uid %s): their access rights, record rules and companies apply."
 msgstr "以 %s (uid %s) 的身份运行：适用其访问权限、记录规则和公司。"
 
-#: src/features/code/code.tab.ts:73
+#: src/features/code/code.tab.ts:92
+msgid "Writes are saved"
+msgstr "写入将被保存"
+
+#: src/features/code/code.tab.ts:94
+msgid "Line and column of the caret"
+msgstr "光标所在的行和列"
+
+#: src/features/code/code.tab.ts:102
 msgid "Runs on:"
 msgstr "运行对象："
 
-#: src/features/code/code.tab.ts:80
+#: src/features/code/code.tab.ts:105
+#: src/features/code/code.tab.ts:105
 msgid "Read the selection again"
 msgstr "重新读取所选记录"
 
-#: src/features/code/code.tab.ts:91
 #: src/features/code/code.tab.ts:108
-msgid "Run"
-msgstr "运行"
+msgid "Ln %s, Col %s"
+msgstr "行 %s，列 %s"
 
-#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:119
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "运行 (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:120
+msgid "Mode"
+msgstr "模式"
+
+#: src/features/code/code.tab.ts:125
 msgid "Auto Refresh"
 msgstr "自动刷新"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:126
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "运行中有写入时，只重新加载视图数据 (soft_reload)，而不是整个页面"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:137
+msgid "%s: what the code writes is saved"
+msgstr "%s：代码的写入会被保存"
+
+#: src/features/code/code.tab.ts:138
+msgid "Run"
+msgstr "运行"
+
+#: src/features/code/code.tab.ts:140
+msgid "Mode: %s"
+msgstr "模式：%s"
+
+#: src/features/code/code.tab.ts:167
+msgid "Python: on the server, as a server action"
+msgstr "Python：在服务器上，作为服务器操作"
+
+#: src/features/code/code.tab.ts:168
+msgid "JavaScript: in the page, over call_kw"
+msgstr "JavaScript：在页面中，通过 call_kw"
+
+#: src/features/code/code.tab.ts:176
+#: src/features/code/code.tab.ts:195
 msgid "Snippets"
 msgstr "代码片段"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:176
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "内置代码片段，以及你为此 Odoo 保存的片段"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:195
 msgid "History"
 msgstr "历史"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "查看最近的运行、恢复代码，或将某次运行保存为代码片段"
 
-#: src/features/code/code.tab.ts:135
-msgid "Guide: available variables, recordset API, examples"
-msgstr "指南：可用变量、记录集 API、示例"
+#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:195
+msgid "Guide"
+msgstr "指南"
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:178
+msgid "Guide: an example to try, what your code has, modes, keys"
+msgstr "指南：可试运行的示例、代码中可用的内容、模式、按键"
+
+#: src/features/code/code.tab.ts:185
+#: src/features/code/code.tab.ts:185
+msgid "Save the code as a snippet…"
+msgstr "将代码保存为代码片段…"
+
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Name of the snippet:"
 msgstr "代码片段名称："
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Save Snippet"
 msgstr "保存代码片段"
 
-#: src/features/code/code.tab.ts:217
+#: src/features/code/code.tab.ts:272
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python 以服务器动作的方式运行：需要“设置”权限 (base.group_system)。"
 
-#: src/features/code/code.tpl.html:21
+#: src/features/code/code.tab.ts:354
+#: src/features/code/code.tab.ts:365
+msgid "Resize the editor"
+msgstr "调整编辑器大小"
+
+#: src/features/code/code.tab.ts:375
+msgid "Resize the pane"
+msgstr "调整窗格大小"
+
+#: src/features/code/code.tpl.html:33
 msgid "Suggestions"
 msgstr "建议"
 
-#: src/features/code/code.tpl.html:91
-msgid "Last 20 completed runs for this database and user; lost when the panel closes."
-msgstr "此数据库和用户最近 20 次已完成的运行；关闭面板后丢失。"
+#: src/features/code/code.tpl.html:52
+msgid "Try it"
+msgstr "试一试"
 
-#: src/features/code/code.tpl.html:91
+#: src/features/code/code.tpl.html:57
+msgid "then ⌘/Ctrl+Enter to run"
+msgstr "然后按 ⌘/Ctrl+Enter 运行"
+
+#: src/features/code/code.tpl.html:111
 msgid "Clear history"
 msgstr "清除历史"
-
-#: src/features/code/code.tpl.html:103
-msgid "Executed code"
-msgstr "执行的代码"
-
-#: src/features/code/code.tpl.html:105
-msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
-msgstr "“恢复代码”只会填入编辑器并关闭写入。点击“运行”之前不会执行任何代码。"
-
-#: src/features/code/code.tpl.html:106
-msgid "Values as saved; field labels and record names are not read again."
-msgstr "值为保存时的值；字段标签和记录名称不会重新读取。"
 
 #: src/features/menus/menus.logic.ts:11
 msgid "Database Structure"
@@ -2265,10 +2363,6 @@ msgid "Method / route"
 msgstr "方法 / 路由"
 
 #: src/features/perf/perf.tab.ts:137
-msgid "Calls"
-msgstr "调用数"
-
-#: src/features/perf/perf.tab.ts:137
 msgid "Sum of times"
 msgstr "耗时总和"
 
@@ -2576,10 +2670,6 @@ msgstr "字段"
 #: src/features/record/record.tab.ts:128
 msgid "Type"
 msgstr "类型"
-
-#: src/features/record/record.tab.ts:128
-msgid "Value"
-msgstr "值"
 
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tab.ts:128
@@ -3693,11 +3783,6 @@ msgstr "%s 被拒绝"
 msgid "Not certain: a rule could not be checked"
 msgstr "不确定：有规则无法检查"
 
-#: src/features/security/security.record.ts:146
-#: src/features/security/security.record.ts:147
-msgid "Result"
-msgstr "结果"
-
 #: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "Odoo 针对你的实际结果（相同公司）"
@@ -4750,15 +4835,15 @@ msgstr "无法读取 Odoo 版本 (%s)。"
 msgid "not %s"
 msgstr "非 %s"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s field"
 msgstr "%s 个字段"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s fields"
 msgstr "%s 个字段"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s/%s fields"
 msgstr "%s/%s 个字段"
 
@@ -4770,15 +4855,15 @@ msgstr "Traceback"
 msgid "Click to copy"
 msgstr "单击复制"
 
-#: src/ui/components.tpl.html:57
+#: src/ui/components.tpl.html:59
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: src/ui/components.tpl.html:182
+#: src/ui/components.tpl.html:190
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/components.ts:142
+#: src/ui/components.ts:176
 msgid "Open /odoo/%s"
 msgstr "打开 /odoo/%s"
 

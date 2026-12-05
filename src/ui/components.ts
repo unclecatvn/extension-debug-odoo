@@ -121,7 +121,41 @@ export function copyButton(text: () => string, hint: string): HTMLButtonElement 
   return button;
 }
 
-export const loading = (): HTMLElement => tpl('loading').root;
+/** What a wait looks like (docs/UI.md → States and feedback): lines of text, or the rows of a list or table. */
+export type Wait = 'text' | 'rows';
+/** A skeleton in the shape of what is coming, shown only once the wait passes 0.3 s; "Loading…" to a screen reader. */
+export function loading(shape: Wait = 'text'): HTMLElement {
+  const { root } = tpl('loading');
+  root.classList.toggle('rows', shape === 'rows');
+  requestAnimationFrame(() => { const area = scrollArea(root); if (area) reach(area); }); // once the caller has placed it
+  return root;
+}
+
+/** The nearest ancestor of `n` that scrolls (<main>, a pane, Code's result…). */
+function scrollArea(n: Element): Element | null {
+  for (let p = n.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY)) return p;
+  return null;
+}
+
+/** The last skeleton shown in `area` goes on down to the panel's visible bottom: a page about to fill, not a stub. It
+ * grows into the room left only, so no scrollbar appears or grows and what follows it stays in sight; the others in
+ * `area` keep their size. Drawn in one go (panel.css repeats the bars), measured once, again when the panel resizes. */
+function reach(area: Element) {
+  const all = [...area.querySelectorAll<HTMLElement>('.loading')].filter((l) => scrollArea(l) === area);
+  for (const l of all) l.querySelector<HTMLElement>('.skel')!.style.height = '';
+  const skel = all.filter((l) => l.checkVisibility()).at(-1)?.querySelector<HTMLElement>('.skel');
+  if (!skel) return;
+  const areas = [area];
+  for (let a = scrollArea(area); a; a = scrollArea(a)) areas.push(a);
+  const overflow = () => areas.map((a) => a.scrollHeight - a.clientHeight);
+  const before = overflow();
+  const natural = skel.getBoundingClientRect().height;
+  const tall = Math.floor(Math.min(innerHeight, areas.at(-1)!.getBoundingClientRect().bottom) - skel.getBoundingClientRect().top);
+  skel.style.height = `${tall}px`;
+  const grown = Math.max(0, ...overflow().map((o, i) => o - before[i]!));
+  skel.style.height = tall - grown > natural ? `${tall - grown}px` : '';
+}
+addEventListener('resize', () => new Set([...document.querySelectorAll('.loading')].map(scrollArea)).forEach((a) => a && reach(a)));
 
 /** Column names of a .list, shown only when the list is laid out as a table (wide panel). */
 export function listHead(...columns: string[]): HTMLElement {

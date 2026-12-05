@@ -76,5 +76,5 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     const legend = note(_t('Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.'));
     legend.classList.add('legend');
     return frag(banner, bar, table, legend, out);
-  });
+  }, 'rows');
 }

@@ -52,9 +52,11 @@
   <wbr data-ref="wbr">
 </template>
 
-<!-- Waiting for an answer. -->
+<!-- Waiting for an answer (components.ts → loading): grey bars in the shape of what is coming, faded in after 0.3 s
+     (panel.css, Skeleton), "Loading…" read out to a screen reader and not shown. The bars are one element drawn by
+     panel.css: lines of text, or with .rows the rows of a list or table. -->
 <template data-tpl="loading">
-  <div class="loading" data-i18n="text">Loading…</div>
+  <div class="loading" role="status"><span class="visually-hidden" data-i18n="text">Loading…</span><div class="skel" aria-hidden="true"></div></div>
 </template>
 
 <!-- Column names of a .list, shown only when the list is laid out as a table (wide panel, see panel.css): a "list-col"
@@ -120,6 +122,12 @@
       <pre class="hl" aria-hidden="true" data-ref="paint"></pre>
       <textarea class="code" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" writingsuggestions="false" data-ref="ta"></textarea>
     </div>
+  </div>
+</template>
+<!-- Code to read, painted as the editor paints it (editor.ts → codeView): no textarea, the <pre> itself is read. -->
+<template data-tpl="code-view">
+  <div class="editor code-view" data-ref="root">
+    <div class="editor-body" role="region" tabindex="0" data-ref="body"><pre class="hl" data-ref="paint"></pre></div>
   </div>
 </template>
 <template data-tpl="hl-line">
@@ -192,6 +200,20 @@
 </template>
 <template data-tpl="subnav-item">
   <button type="button" role="tab" aria-selected="false" data-ref="button"></button>
+</template>
+
+<!-- A menu (menu.ts → menu): a popover under the button that opens it, filled from its entries on each opening. -->
+<template data-tpl="menu">
+  <div class="menu" popover role="menu" data-ref="menu"></div>
+</template>
+<template data-tpl="menu-item">
+  <button type="button" role="menuitem" tabindex="-1" data-ref="item"><span data-ref="label"></span></button>
+</template>
+<template data-tpl="menu-separator">
+  <div role="separator"></div>
+</template>
+<template data-tpl="menu-note">
+  <div class="menu-note" aria-hidden="true" data-ref="note"></div>
 </template>
 
 <!-- Segmented control (parts.ts → segmented): a mode or a format, one button per option. -->
@@ -280,4 +302,9 @@
 </template>
 <template data-tpl="sym">
   <span class="sym" data-ref="sym"></span>
+</template>
+
+<!-- A splitter (splitter.ts): the line between two panes, dragged or moved with the keys; its orientation, name and values set by the code. -->
+<template data-tpl="splitter">
+  <div class="splitter" role="separator" tabindex="0" data-ref="bar"></div>
 </template>

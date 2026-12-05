@@ -36,7 +36,7 @@ export const recordTab: TabModule = {
     const { model, resId, origin } = state;
     if (!model) { section.append(empty(_t('No model on this screen.'))); return; }
     block(section, 'identity', _t('Identity & metadata'), () => identity(model, resId ?? null), undefined, true);
-    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin), undefined, true);
+    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin), undefined, true, 'rows');
     block(section, 'compare', _t('Compare saved records'), () => comparisonPanel(state, context, current)); // an occasional task: last
   },
 };

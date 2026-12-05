@@ -2,21 +2,23 @@
 // (a read, a search_read) as a table typed by the model's fields (fields_get): many2one as a link, selection as its
 // label, numbers right aligned in the user's locale, dates and datetimes (UTC on the server) in the user's time zone,
 // booleans as ✓ ✗, html as its text; rows without a model typed by their values; a number, a text, a date shown big
-// with their kind; a dict as key → typed value; anything else as a JSON tree. Tables copy as CSV, Markdown, JSON or
-// download as CSV. Then the prints, the error (its line, the server traceback) and the calls made (JS).
+// with their kind; a dict as key → typed value; anything else as a JSON tree; or the value's JSON. Tables copy as CSV,
+// Markdown, JSON or download as CSV. A panel of tabs: Result (the value, or the error: its line, the server traceback),
+// Output (the prints), Calls (made by JavaScript); a summary line over them.
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { fieldsOf } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
-import { copyText, details, errBox, marks, pill, pre } from '../../ui/components.ts';
+import { copyText, errBox, icon, marks, pill, pre } from '../../ui/components.ts';
+import { menu, menuButton } from '../../ui/menu.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { RunResult } from './code.injected.ts';
 import {
-  callStats, columnType, columnsOf, isRecordset, kindOf, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
+  callStats, columnType, columnsOf, shownType, isRecordset, kindOf, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
 } from './code.logic.ts';
 import { box, button, link, row, text, tpl } from './code.ui.ts';
-import { facts } from '../../ui/parts.ts';
+import { facts, segmented, subnav } from '../../ui/parts.ts';
 
 export const MAX_ROWS = 500;
 
@@ -95,9 +97,10 @@ function table(rows: readonly Record<string, unknown>[], f: Fmt, fields: FieldsG
     const h = tpl('th', { cell: HTMLTableCellElement, name: HTMLSpanElement, type: HTMLSpanElement }).refs;
     const fi = fields?.[c];
     h.name.textContent = fi?.string && fi.string !== c ? fi.string : c;
-    h.type.textContent = fi ? ` ${fi.type}` : TYPE_LABEL[types.get(c)!] ? ` ${TYPE_LABEL[types.get(c)!]}` : '';
+    const type = c === 'id' ? 'id' : fi ? fi.type : TYPE_LABEL[types.get(c)!];
+    h.type.textContent = shownType(type, c, h.name.textContent); // its type when it says more than its name
     tip(h.cell, fi ? `${c} · ${fi.type}${fi.relation ? ` → ${fi.relation}` : ''}` : c);
-    if (isNumeric(fi?.type, types.get(c)!)) h.cell.classList.add('num');
+    if (isNumeric(fi?.type, types.get(c)!, c)) h.cell.classList.add('num');
     t.head.append(h.cell);
   }
   for (const r of rows.slice(0, MAX_ROWS)) {
@@ -107,14 +110,15 @@ function table(rows: readonly Record<string, unknown>[], f: Fmt, fields: FieldsG
       const fi = fields?.[c];
       if (c === 'id' && fields && typeof r.id === 'number' && r.id > 0) td.append(link(String(r.id), recordUrl(f, fieldsModel(fields) ?? '', r.id)));
       else td.append(cell(r[c], f, types.get(c)!, fi));
-      if (isNumeric(fi?.type, types.get(c)!)) td.classList.add('num');
+      if (isNumeric(fi?.type, types.get(c)!, c)) td.classList.add('num');
       tr.append(td);
     }
     t.body.append(tr);
   }
   return t.table.parentElement!;
 }
-const isNumeric = (ftype: string | undefined, type: ColumnType) => ['integer', 'float', 'monetary'].includes(ftype ?? '') || type === 'integer' || type === 'float';
+/** A column of numbers, aligned to the end: not `id`, an identifier (a link to its record) at the start, as in History. */
+const isNumeric = (ftype: string | undefined, type: ColumnType, col = '') => col !== 'id' && (['integer', 'float', 'monetary'].includes(ftype ?? '') || type === 'integer' || type === 'float');
 const MODEL_OF = new WeakMap<FieldsGet, string>();
 const fieldsModel = (fields: FieldsGet) => MODEL_OF.get(fields);
 async function modelFields(model: string): Promise<FieldsGet | null> {
@@ -123,63 +127,81 @@ async function modelFields(model: string): Promise<FieldsGet | null> {
   return fg;
 }
 
-/** Copy CSV / Markdown / JSON, download CSV: in the value's head line, beside what it is. */
-function exportBar(rows: readonly Record<string, unknown>[], value: unknown): HTMLElement {
-  // short labels (the format), the full action on hover: they fit beside what the value is
-  const copy = (label: string, hint: string, make: () => string) => {
-    const b = button(label, () => { void copyText(make()).then(() => { b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1000); }); }, 'chip', hint);
-    return b;
-  };
-  const download = button('CSV', () => {
-    const url = URL.createObjectURL(new Blob([`﻿${toCsv(rows)}`], { type: 'text/csv;charset=utf-8' }));
-    const a = link('', url);
-    a.download = `odoo-debug-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }, 'chip', _t('Download CSV'));
-  download.dataset.icon = 'download'; // beside Copy CSV: the one that makes a file
-  const tools = row(text(_t('Copy'), 'muted'), copy('CSV', _t('Copy CSV'), () => toCsv(rows)), copy('Markdown', _t('Copy Markdown'), () => toMarkdown(rows)),
-    copy('JSON', _t('Copy JSON'), () => toJson(value)), download);
-  tools.classList.add('value-tools'); // at the right of the value's head line (panel.css)
+/** How a value is shown: typed (a table…) or its JSON; kept from one run to the next. */
+let showAs: 'value' | 'json' = 'value';
+
+/** The value's tools, at the end of the summary line: Table (or Value) | JSON, Copy ▾ (CSV, Markdown, JSON: what the
+ * value is), the download of the CSV. `rows`: the rows its table shows, if it is one. */
+function valueTools(value: unknown, typed: HTMLElement, json: HTMLElement, rows: readonly Record<string, unknown>[] | null): HTMLElement[] {
+  const show = (as: typeof showAs) => { showAs = as; typed.hidden = as === 'json'; json.hidden = as !== 'json'; };
+  show(showAs);
+  const seg = segmented<typeof showAs>([['value', rows ? _t('Table') : _t('Value')], ['json', 'JSON']], showAs, show);
+  seg.setAttribute('aria-label', _t('Show as'));
+  const copy = button('', () => {}, 'chip', rows ? _t('Copy as CSV, Markdown or JSON') : _t('Copy JSON'));
+  copy.append(_t('Copy'), icon('chevron-down'));
+  const copied = (make: () => string) => () => { void copyText(make()).then(() => { copy.classList.add('copied'); setTimeout(() => copy.classList.remove('copied'), 1000); }); };
+  const list = menu(_t('Copy'));
+  menuButton(copy, list, () => [
+    ...(rows ? [{ label: 'CSV', pick: copied(() => toCsv(rows)) }, { label: 'Markdown', pick: copied(() => toMarkdown(rows)) }] : []),
+    { label: 'JSON', pick: copied(() => toJson(value)) },
+  ]);
+  const tools: HTMLElement[] = [seg, copy, list];
+  if (rows) {
+    const download = button('', () => {
+      const url = URL.createObjectURL(new Blob([`\uFEFF${toCsv(rows)}`], { type: 'text/csv;charset=utf-8' }));
+      const a = link('', url);
+      a.download = `odoo-debug-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }, 'chip', _t('Download CSV'));
+    download.dataset.icon = 'download';
+    download.classList.add('icon');
+    download.setAttribute('aria-label', _t('Download CSV'));
+    tools.push(download);
+  }
   return tools;
 }
 
-/** A value shown as what it is (see the header). */
-export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<HTMLElement> {
-  const r = tpl('value-box', { box: HTMLDivElement, head: HTMLDivElement, body: HTMLDivElement }).refs;
+/** A value shown as what it is (see the header): its body, what it is in a few words (`what`: "3 records", its model),
+ * its tools (valueTools). */
+export interface ValueView { body: HTMLElement; what: string; model: string; tools: HTMLElement[] }
+
+export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<ValueView> {
+  const r = tpl('value-box', { box: HTMLDivElement, body: HTMLDivElement }).refs;
   const kind = kindOf(v);
-  const head = (...n: (Node | string)[]) => r.head.append(...n);
+  let what = '';
+  let model = '';
+  let rows: Record<string, unknown>[] | null = null;
   if (kind === 'recordset') {
     const rs = v as RecordsetValue;
     const n = rs.count ?? rs.ids.length;
     let names = rs.names;
     if (!snapshot && !names && rs.ids.length) names = (await call<{ id: number; display_name: string }[]>(rs.$recordset, 'read', [rs.ids.slice(0, MAX_ROWS), ['display_name']]).catch(() => []))
       .map((x) => x.display_name);
-    const rows = rs.ids.slice(0, MAX_ROWS).map((id, i) => ({ id, display_name: names?.[i] ?? '' }));
-    head(pill(_t('recordset')), text(rs.$recordset, 'mono'), text(plural(n, N_('%s record'), N_('%s records')), 'muted'));
+    const shown = rs.ids.slice(0, MAX_ROWS).map((id, i) => ({ id, display_name: names?.[i] ?? '' }));
+    what = plural(n, N_('%s record'), N_('%s records'));
+    model = rs.$recordset;
     const fields = snapshot ? null : await modelFields(rs.$recordset);
-    if (rows.length) { r.body.append(table(rows, f, fields)); head(exportBar(rows, v)); }
-    if (n > rows.length) r.body.append(text(_t('… and %s more', n - rows.length), 'muted'));
+    if (shown.length) { r.body.append(table(shown, f, fields)); rows = shown; }
+    if (n > shown.length) r.body.append(text(_t('… and %s more', n - shown.length), 'muted'));
   } else if (kind === 'rows' || kind === 'table') {
-    const model = kind === 'rows' ? (v as { $rows: string }).$rows : null;
-    const rows = kind === 'rows' ? (v as { rows: Record<string, unknown>[] }).rows : (v as Record<string, unknown>[]);
-    head(pill(model ? _t('rows of %s', model) : _t('table')), text(rows.length > MAX_ROWS ? _t('%s rows (first %s shown)', rows.length, MAX_ROWS) : plural(rows.length, N_('%s row'), N_('%s rows')), 'muted'));
+    model = kind === 'rows' ? (v as { $rows: string }).$rows : '';
+    rows = kind === 'rows' ? (v as { rows: Record<string, unknown>[] }).rows : (v as Record<string, unknown>[]);
+    what = rows.length > MAX_ROWS ? _t('%s rows (first %s shown)', rows.length, MAX_ROWS) : plural(rows.length, N_('%s row'), N_('%s rows'));
     r.body.append(table(rows, f, model && !snapshot ? await modelFields(model) : null));
-    head(exportBar(rows, v));
   } else if (kind === 'number' || kind === 'string' || kind === 'boolean' || kind === 'null' || kind === 'date' || kind === 'datetime') {
     r.body.append(big(v, kind, f));
   } else if (kind === 'list') {
     const list = v as unknown[];
-    head(pill(_t('list')), text(plural(list.length, N_('%s item'), N_('%s items')), 'muted'));
+    what = plural(list.length, N_('%s item'), N_('%s items'));
     const scalars = list.every((x) => x === null || ['string', 'number', 'boolean'].includes(typeof x));
     if (scalars && list.length) {
-      const rows = list.map((x) => ({ value: x }));
+      rows = list.map((x) => ({ value: x }));
       r.body.append(table(rows, f, null));
-      head(exportBar(rows, v));
     } else r.body.append(jsonView(v, 2));
   } else if (kind === 'dict') {
     const obj = v as Record<string, unknown>;
-    head(pill(_t('dict')), text(plural(Object.keys(obj).length, N_('%s key'), N_('%s keys')), 'muted'));
+    what = plural(Object.keys(obj).length, N_('%s key'), N_('%s keys'));
     const { list, fact } = facts('value-facts');
     for (const [k, x] of Object.entries(obj)) {
       const xk = kindOf(x);
@@ -191,9 +213,9 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<H
   } else {
     r.body.append(pre(String((v as { $repr?: string }).$repr ?? JSON.stringify(v))));
   }
-  r.body.append(details(_t('JSON'), pre(toJson(v))));
-  if (!r.head.childElementCount) r.head.remove();
-  return r.box;
+  const json = pre(toJson(v));
+  r.box.append(json);
+  return { body: r.box, what, model, tools: valueTools(v, r.body, json, rows) };
 }
 
 /** A single value, big, with its kind under it. */
@@ -226,52 +248,87 @@ function printLine(values: readonly unknown[], f: Fmt): HTMLElement {
 
 export interface ResultOptions { lang: Lang; refreshed?: { ok: true } | { error: string } | null; goToLine?(line: number): void; snapshot?: boolean }
 
-/** The whole result of a run. */
-export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promise<Node[]> {
+type View = 'result' | 'output' | 'calls';
+
+/** The whole result of a run, as a panel: its tabs (Result; Output when it printed; Calls when it called the server, in
+ * JavaScript), a summary line (✓ what came back · how long · what became of its writes) ending with the value's tools,
+ * then the tab open. */
+export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promise<HTMLElement> {
   const stats = callStats(r.calls);
-  const head = tpl('result-head', { head: HTMLDivElement }).refs.head;
-  head.append(r.ok ? pill(_t('ok'), 'ok') : pill(_t('error'), 'err'), pill(o.lang === 'python' ? 'Python' : 'JavaScript'),
-    r.mode === 'read' ? pill(_t('read-only')) : r.mode === 'dry' ? pill(_t('dry run'), 'info') : pill(_t('writes committed'), 'med'),
-    text(_t('%s ms', r.ms), 'ms'));
-  if (o.lang === 'js') head.append(text(plural(stats.total, N_('%s call'), N_('%s calls')), 'ms'));
-  if (stats.held) head.append(pill(_t('%s writes not sent', stats.held), 'info'));
-  else if (stats.writes) head.append(pill(plural(stats.writes, N_('%s write call'), N_('%s write calls')), 'med'));
-  if (o.refreshed) head.append('ok' in o.refreshed ? pill(_t('page refreshed'), 'info') : tip(pill(_t('page not refreshed')), _t(o.refreshed.error)));
-  const parts: Node[] = [head];
-  if (r.mode === 'dry' && (o.lang === 'python' || stats.held)) {
-    parts.push(text(o.lang === 'python'
-      ? _t('Dry run: the code really ran, then all its changes were rolled back.')
-      : _t('Dry run: the writes below were not sent; later reads show the old values.'), 'muted dry-note'));
-  }
-  if (r.out.length) {
-    const { box: prints } = tpl('prints', { box: HTMLDivElement }).refs;
-    for (const line of r.out) prints.append(printLine(line, f));
-    parts.push(prints);
-  }
-  if (!r.ok && r.error) parts.push(errorView(r, o));
-  else if (r.hasValue) parts.push(await valueView(r.value, f, o.snapshot));
-  else parts.push(text(_t('No return value: end with return … to see one.'), 'muted'));
-  if (r.calls.length) parts.push(callList(r.calls));
-  return parts;
+  const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
+  const sum = (value: string, cls = '', hint = '') => { const s = text(value, `sum${cls ? ` ${cls}` : ''}`, hint); t.sums.append(s); return s; };
+  let value: ValueView | null = null;
+  if (!r.ok && r.error) t.value.append(errorView(r, o));
+  else if (r.hasValue) { value = await valueView(r.value, f, o.snapshot); t.value.append(value.body); }
+  else t.value.append(text(_t('No return value: end with return … to see one.'), 'muted'));
+  if (r.ok) sum(value?.what || _t('ok'), 'ok').dataset.icon = 'check';
+  else sum(_t('error'), 'err').dataset.icon = 'error';
+  if (value?.model) sum(value.model, 'mono');
+  sum(_t('%s ms', r.ms));
+  if (r.mode === 'read') sum(_t('read-only'));
+  else if (r.mode === 'dry') sum(o.lang === 'python' ? _t('rolled back') : _t('dry run'), '', o.lang === 'python' ? _t('Dry run: the code really ran, then all its changes were rolled back.') : '');
+  else if (o.lang === 'js') sum(_t('writes committed'));
+  else sum(r.ok ? _t('saved') : _t('rolled back'), '', r.ok ? '' : _t('Nothing was saved: the error rolled back all changes.'));
+  if (o.lang === 'js') sum(plural(stats.total, N_('%s call'), N_('%s calls')));
+  if (stats.held) sum(_t('%s writes not sent', stats.held), '', _t('Dry run: the writes below were not sent; later reads show the old values.'));
+  else if (stats.writes) sum(plural(stats.writes, N_('%s write call'), N_('%s write calls')));
+  if (o.refreshed) sum('ok' in o.refreshed ? _t('page refreshed') : _t('page not refreshed'), '', 'ok' in o.refreshed ? '' : _t(o.refreshed.error));
+  const tools = row(...value?.tools ?? []);
+  tools.classList.add('value-tools');
+  if (value) t.summary.append(tools);
+  for (const line of r.out) t.prints.append(printLine(line, f));
+  t.calls.append(...callList(r.calls));
+  // the tabs: Output and Calls only when there is something in them, a count beside each
+  const views: [View, string][] = [['result', _t('Result')]];
+  if (r.out.length) views.push(['output', _t('Output')]);
+  if (r.calls.length) views.push(['calls', _t('Calls')]);
+  const open = (v: View) => { t.value.hidden = v !== 'result'; t.prints.hidden = v !== 'output'; t.calls.hidden = v !== 'calls'; tools.hidden = v !== 'result'; };
+  const first: View = r.ok && !r.hasValue && r.out.length ? 'output' : 'result'; // nothing returned: what it printed
+  const nav = subnav(views, first, open);
+  nav.className = 'ide-ptabs';
+  nav.setAttribute('aria-label', _t('Result'));
+  const counts: Record<View, number> = { result: 0, output: r.out.length, calls: r.calls.length };
+  views.forEach(([v], i) => { if (counts[v]) nav.children[i]!.append(pill(String(counts[v]))); });
+  open(first);
+  t.root.prepend(nav);
+  return t.root;
 }
+
+/** A run with no value to show (it failed before giving one, or its value was not kept), as a result's panel all the
+ * same: the tab Result, a summary line (✓ ok or ✗ error, then `facts`: how long, how it ran), then `body`. */
+export function plainView(ok: boolean, facts: readonly string[], body: readonly Node[]): HTMLElement {
+  const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
+  const nav = subnav<View>([['result', _t('Result')]], 'result', () => {});
+  nav.className = 'ide-ptabs';
+  nav.setAttribute('aria-label', _t('Result'));
+  const head = text(ok ? _t('ok') : _t('error'), ok ? 'sum ok' : 'sum err');
+  head.dataset.icon = ok ? 'check' : 'error';
+  t.sums.append(head, ...facts.map((f) => text(f, 'sum')));
+  t.value.append(...body);
+  t.prints.hidden = t.calls.hidden = true;
+  t.root.prepend(nav);
+  return t.root;
+}
+
+/** What failed before a run could give a result (the screen changed, the server refused…), as a result's panel. */
+export const failureView = (e: unknown): HTMLElement => plainView(false, [], [errBox(e)]);
 
 function errorView(r: RunResult, o: ResultOptions): HTMLElement {
   const e = r.error!;
   const message = e.msgid ? _t(e.msgid, ...e.args) : e.message;
-  const out = box(errBox({ message: `${e.type ? `${e.type.split('.').pop()}: ` : ''}${message}`, traceback: e.traceback || undefined }));
-  if (e.line) out.append(row(text(_t('Line %s', e.line), 'muted'), o.goToLine ? button(_t('Go to Line'), () => o.goToLine!(e.line!), 'chip') : null));
+  const alert = errBox({ message: `${e.type ? `${e.type.split('.').pop()}: ` : ''}${message}`, traceback: e.traceback || undefined });
+  // the line it names: a click selects it in the editor while the editor holds the code that ran
+  if (e.line) alert.firstElementChild!.after(o.goToLine ? button(_t('Line %s', e.line), () => o.goToLine!(e.line!), 'chip', _t('Go to Line')) : text(_t('Line %s', e.line), 'muted'));
+  const out = box(alert);
   if (e.name === 'EvalError') out.append(text(_t('Blocked by this page\'s Content-Security-Policy: check script-src on the proxy in front of Odoo.'), 'muted'));
   if (o.lang === 'python' && r.mode === 'write') out.append(text(_t('Nothing was saved: the error rolled back all changes.'), 'muted'));
   return out;
 }
 
-function callList(calls: RunResult['calls']): HTMLElement {
-  const lines = calls.map((c) => {
+function callList(calls: RunResult['calls']): HTMLElement[] {
+  return calls.map((c) => {
     const l = row(text(`${c.model}.${c.method}`, 'name grow'), c.dry ? pill(_t('not sent'), 'info') : c.write ? pill(_t('write'), 'med') : null,
       c.error ? pill(_t('error'), 'err') : null, text(_t('%s ms', c.ms), 'ms'));
     return box(l, text(`args ${c.args} · kwargs ${c.kwargs}`, 'meta mono'), c.error ? text(c.error, 'meta error') : null);
   });
-  const d = details(_t('Calls (%s)', calls.length), ...lines);
-  d.classList.add('calls');
-  return d;
 }

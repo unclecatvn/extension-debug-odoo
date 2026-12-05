@@ -34,5 +34,5 @@ export function viewView(body: HTMLElement, c: TranslationsCtx) {
     const legend = note(_t('✗ not translated: the screen shows the English text. Click a row to edit.'));
     legend.classList.add('legend');
     return frag(tableFilter(table, total), table, legend);
-  });
+  }, 'rows');
 }

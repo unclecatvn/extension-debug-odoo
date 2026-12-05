@@ -66,6 +66,11 @@ export function columnType(name: string, values: readonly unknown[]): ColumnType
   return 'json';
 }
 
+/** The type a column's title shows after its name: none when it would only repeat a name of the column (its key or its
+ * label, any case: `id`, a column `date` of dates). */
+export const shownType = (type: string, ...names: readonly string[]): string =>
+  type && !names.some((n) => n.toLowerCase() === type.toLowerCase()) ? type : '';
+
 /** The columns of rows, in first-seen order, id first. */
 export function columnsOf(rows: readonly Record<string, unknown>[]): string[] {
   const cols: string[] = [];
@@ -331,6 +336,13 @@ export function rankSuggestions(items: readonly Suggestion[], prefix: string, ma
 
 // ---------- the editor: colours and smart typing ----------
 
+/** Line and column (both from 1, a column counted in characters) of `offset` in `text`: the status bar's Ln, Col. */
+export function lineCol(text: string, offset: number): { line: number; col: number } {
+  const before = text.slice(0, offset);
+  const lines = before.split('\n');
+  return { line: lines.length, col: lines[lines.length - 1]!.length + 1 };
+}
+
 const KEYWORDS: Record<Lang, Set<string>> = {
   js: new Set(['const', 'let', 'var', 'await', 'async', 'return', 'for', 'of', 'in', 'if', 'else', 'while', 'break', 'continue', 'new',
     'function', 'throw', 'try', 'catch', 'finally', 'typeof', 'true', 'false', 'null', 'undefined', 'this']),
@@ -357,7 +369,7 @@ const TOKEN: Record<Lang, RegExp> = {
   ].join('|'), 'g'),
 };
 
-export type TokenType = '' | 'comment' | 'string' | 'number' | 'kw' | 'builtin' | 'fn' | 'prop';
+export type TokenType = '' | 'comment' | 'string' | 'number' | 'kw' | 'builtin' | 'type' | 'fn' | 'prop';
 /** Source → [[type, text]] covering all of it, to colour. Never throws on half-typed code. */
 export function tokenize(code: string, lang: Lang = 'js'): [TokenType, string][] {
   const out: [TokenType, string][] = [];
@@ -376,7 +388,7 @@ export function tokenize(code: string, lang: Lang = 'js'): [TokenType, string][]
     else if (number) push('number', text);
     else if (code[m.index - 1] === '.') push(code[at] === '(' ? 'fn' : 'prop', text);
     else if (KEYWORDS[lang].has(word!)) push('kw', text);
-    else if (BUILTINS[lang].has(word!)) push('builtin', text);
+    else if (BUILTINS[lang].has(word!)) push(/^[A-Z]/.test(word!) ? 'type' : code[at] === '(' ? 'fn' : 'builtin', text); // Command, UserError: classes; print(…): a call
     else push(code[at] === '(' ? 'fn' : '', text);
   }
   push('', code.slice(at));

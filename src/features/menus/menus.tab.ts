@@ -60,6 +60,6 @@ export const menusTab: TabModule = {
         r.groups.append(gr.group);
       }
       return r.root;
-    });
+    }, 'rows');
   },
 };

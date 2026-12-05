@@ -102,41 +102,41 @@ msgid "Perf"
 msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
-#: src/features/code/code.tab.ts:65
+#: src/features/code/code.tab.ts:76
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "Código"
 
-#: src/entrypoints/panel/index.ts:58
 #: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Cannot read this page: %s"
 msgstr "Não é possível ler esta página: %s"
 
-#: src/entrypoints/panel/index.ts:58
+#: src/entrypoints/panel/index.ts:59
 msgid "The current tab is not an Odoo page."
 msgstr "A aba atual não é uma página do Odoo."
 
-#: src/entrypoints/panel/index.ts:61
+#: src/entrypoints/panel/index.ts:62
 msgid "Not available on Odoo %s: %s"
 msgstr "Indisponível no Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s não testado: usando o suporte ao Odoo %s, alguns cartões podem falhar."
 
-#: src/entrypoints/panel/index.ts:110
+#: src/entrypoints/panel/index.ts:111
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "O Odoo %s é anterior a todas as versões suportadas: alguns cartões podem falhar."
 
-#: src/entrypoints/panel/index.ts:111
+#: src/entrypoints/panel/index.ts:112
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "Faltam nesta base de dados campos que o painel espera no Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:118
+#: src/entrypoints/panel/index.ts:119
 msgid "Odoo %s, supported"
 msgstr "Odoo %s, suportado"
 
-#: src/entrypoints/panel/index.ts:229
+#: src/entrypoints/panel/index.ts:230
 msgid "Window Mode: %s"
 msgstr "Modo da janela: %s"
 
@@ -161,6 +161,7 @@ msgstr "Manter ativo neste Odoo"
 
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
+#: src/features/code/code.tab.ts:166
 #: src/features/translations/translations.langs.ts:56
 msgid "Language"
 msgstr "Idioma"
@@ -859,7 +860,7 @@ msgid "Demo data loaded"
 msgstr "Dados de demonstração carregados"
 
 #: src/features/apps/apps.module.ts:278
-#: src/features/code/code.result.ts:162
+#: src/features/code/code.result.ts:186
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:141
@@ -1150,8 +1151,9 @@ msgid "Module description"
 msgstr "Descrição do módulo"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:233
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:331
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1202,8 +1204,8 @@ msgstr "Sem resposta — esta é uma página do Odoo?"
 
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
-#: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:216
+#: src/features/code/code.injected.ts:64
+#: src/features/code/code.tab.ts:271
 msgid "The screen changed before the run. Run again."
 msgstr "A tela mudou antes da execução. Execute de novo."
 
@@ -1215,402 +1217,406 @@ msgstr "Modelo desconhecido: %s"
 msgid "The server action returned nothing: was it run as code?"
 msgstr "A ação de servidor não retornou nada: ela foi executada como código?"
 
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:86
-msgid "Read-only"
-msgstr "Somente leitura"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:116
-#: src/features/code/code.tab.ts:33
-#: src/features/code/code.tab.ts:34
-msgid "Dry run"
-msgstr "Simulação"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-msgid "Allow writes"
-msgstr "Permitir gravações"
-
-#: src/features/code/code.history.ts:30
-msgid "No completed runs yet."
-msgstr "Nenhuma execução concluída ainda."
-
-#: src/features/code/code.history.ts:39
-#: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:271
-msgid "%s ms"
-msgstr "%s ms"
-
-#: src/features/code/code.history.ts:47
-msgid "Choose a run to inspect its code and result."
-msgstr "Escolha uma execução para ver o código e o resultado."
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "record #%s"
-msgstr "registro #%s"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "no record opened"
-msgstr "nenhum registro aberto"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:78
-msgid "%s selected"
-msgstr "%s selecionados"
-
-#: src/features/code/code.history.ts:57
-#: src/features/code/code.tab.ts:74
-msgid "no model on this screen"
-msgstr "nenhum modelo nesta tela"
-
-#: src/features/code/code.history.ts:59
-msgid "Restore code"
-msgstr "Restaurar código"
-
-#: src/features/code/code.history.ts:59
-msgid "Save as snippet…"
-msgstr "Salvar como snippet…"
-
-#: src/features/code/code.history.ts:63
-#: src/features/code/code.history.ts:69
-msgid "This error was cut short to fit in the history."
-msgstr "Este erro foi encurtado para caber no histórico."
-
-#: src/features/code/code.history.ts:66
-msgid "Result too large to keep in history; the code and run details are kept."
-msgstr "Resultado grande demais para o histórico; o código e os detalhes da execução são mantidos."
-
-#: src/features/code/code.history.ts:67
-msgid "Result could not be saved in history; the code and run details are kept."
-msgstr "Não foi possível salvar o resultado no histórico; o código e os detalhes da execução são mantidos."
-
-#: src/features/code/code.injected.ts:81
-msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
-msgstr "%s grava dados: bloqueado no modo somente leitura (escolha \"Simulação\" ou \"Permitir gravações\")"
-
-#: src/features/code/code.injected.ts:103
-msgid "Stopped after %s calls"
-msgstr "Interrompido após %s chamadas"
-
-#: src/features/code/code.injected.ts:148
-msgid "%s has no field %s"
-msgstr "%s não tem o campo %s"
-
-#: src/features/code/code.injected.ts:181
-#: src/features/code/code.injected.ts:186
-#: src/features/code/code.injected.ts:205
-#: src/features/code/code.injected.ts:241
-#: src/features/code/code.injected.ts:316
-msgid "%s.%s is not relational"
-msgstr "%s.%s não é relacional"
-
-#: src/features/code/code.injected.ts:183
-#: src/features/code/code.injected.ts:279
-msgid "Expected singleton: %s"
-msgstr "Esperado um singleton: %s"
-
-#: src/features/code/code.injected.ts:227
-msgid "%s is read from the server: await it first"
-msgstr "%s é lido do servidor: use await antes"
-
-#: src/features/code/code.injected.ts:478
-msgid "The screen changed during the run, so it was not refreshed."
-msgstr "A tela mudou durante a execução, por isso não foi atualizada."
-
-#: src/features/code/code.injected.ts:480
-msgid "No view to refresh on this page"
-msgstr "Nenhuma visualização para atualizar nesta página"
-
-#: src/features/code/code.result.ts:42
-msgid "true"
-msgstr "verdadeiro"
-
-#: src/features/code/code.result.ts:42
-msgid "false"
-msgstr "falso"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s record"
-msgstr "%s registro"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s records"
-msgstr "%s registros"
-
-#: src/features/code/code.result.ts:63
-msgid "binary · %s"
-msgstr "binário · %s"
-
-#: src/features/code/code.result.ts:79
-msgid "Not created: in a dry run, create() returns a fake id"
-msgstr "Não criado: em uma simulação, create() retorna um id fictício"
-
-#: src/features/code/code.result.ts:139
-msgid "Download CSV"
-msgstr "Baixar CSV"
-
-#: src/features/code/code.result.ts:141
-#: src/features/view/view.tpl.html:36
-msgid "Copy"
-msgstr "Copiar"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy CSV"
-msgstr "Copiar CSV"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy Markdown"
-msgstr "Copiar Markdown"
-
-#: src/features/code/code.result.ts:142
-msgid "Copy JSON"
-msgstr "Copiar JSON"
-
-#: src/features/code/code.result.ts:159
-msgid "recordset"
-msgstr "recordset"
-
-#: src/features/code/code.result.ts:166
-msgid "rows of %s"
-msgstr "linhas de %s"
-
-#: src/features/code/code.result.ts:166
-msgid "table"
-msgstr "tabela"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows (first %s shown)"
-msgstr "%s linhas (primeiras %s exibidas)"
-
-#: src/features/code/code.result.ts:166
-msgid "%s row"
-msgstr "%s linha"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows"
-msgstr "%s linhas"
-
-#: src/features/code/code.result.ts:173
-msgid "list"
-msgstr "lista"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s item"
-msgstr "%s item"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s items"
-msgstr "%s itens"
-
-#: src/features/code/code.result.ts:182
-msgid "dict"
-msgstr "dict"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s key"
-msgstr "%s chave"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s keys"
-msgstr "%s chaves"
-
-#: src/features/code/code.result.ts:190
-msgid "%s bytes"
-msgstr "%s bytes"
-
-#: src/features/code/code.result.ts:194
-msgid "JSON"
-msgstr "JSON"
-
-#: src/features/code/code.result.ts:204
-msgid "nothing"
-msgstr "nada"
-
-#: src/features/code/code.result.ts:211
-msgid "text · %s characters"
-msgstr "texto · %s caracteres"
-
-#: src/features/code/code.result.ts:233
-msgid "ok"
-msgstr "ok"
-
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:21
+#: src/features/code/code.result.ts:268
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "somente leitura"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:271
+msgid "rolled back"
+msgstr "revertido"
+
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.result.ts:269
 msgid "dry run"
 msgstr "simulação"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:271
+msgid "saved"
+msgstr "salvo"
+
+#: src/features/code/code.history.ts:24
+#: src/features/code/code.result.ts:270
 msgid "writes committed"
 msgstr "gravações efetivadas"
 
-#: src/features/code/code.result.ts:236
-msgid "%s call"
-msgstr "%s chamada"
+#: src/features/code/code.history.ts:38
+msgid "No completed runs yet."
+msgstr "Nenhuma execução concluída ainda."
 
-#: src/features/code/code.result.ts:236
-msgid "%s calls"
-msgstr "%s chamadas"
+#: src/features/code/code.history.ts:52
+msgid "Choose a run to inspect its code and result."
+msgstr "Escolha uma execução para ver o código e o resultado."
 
-#: src/features/code/code.result.ts:237
-msgid "%s writes not sent"
-msgstr "%s gravações não enviadas"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "record #%s"
+msgstr "registro #%s"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write call"
-msgstr "%s chamada de gravação"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "no record opened"
+msgstr "nenhum registro aberto"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write calls"
-msgstr "%s chamadas de gravação"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:97
+msgid "%s selected"
+msgstr "%s selecionados"
 
-#: src/features/code/code.result.ts:239
-msgid "page refreshed"
-msgstr "página atualizada"
+#: src/features/code/code.history.ts:65
+#: src/features/code/code.tab.ts:98
+#: src/features/code/code.tab.ts:101
+msgid "no model on this screen"
+msgstr "nenhum modelo nesta tela"
 
-#: src/features/code/code.result.ts:239
-msgid "page not refreshed"
-msgstr "página não atualizada"
+#: src/features/code/code.history.ts:66
+msgid "Restore code"
+msgstr "Restaurar código"
 
-#: src/features/code/code.result.ts:243
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "Simulação: o código foi realmente executado e depois todas as alterações foram revertidas."
+#: src/features/code/code.history.ts:66
+msgid "Save as snippet…"
+msgstr "Salvar como snippet…"
 
-#: src/features/code/code.result.ts:244
-msgid "Dry run: the writes below were not sent; later reads show the old values."
-msgstr "Simulação: as gravações abaixo não foram enviadas; as leituras seguintes mostram os valores antigos."
+#: src/features/code/code.history.ts:68
+msgid "Executed code"
+msgstr "Código executado"
 
-#: src/features/code/code.result.ts:253
+#: src/features/code/code.history.ts:69
+#: src/features/code/code.result.ts:267
+#: src/features/code/code.result.ts:331
+msgid "%s ms"
+msgstr "%s ms"
+
+#: src/features/code/code.history.ts:70
+msgid "This error was cut short to fit in the history."
+msgstr "Este erro foi encurtado para caber no histórico."
+
+#: src/features/code/code.history.ts:76
+msgid "Result too large to keep in history; the code and run details are kept."
+msgstr "Resultado grande demais para o histórico; o código e os detalhes da execução são mantidos."
+
+#: src/features/code/code.history.ts:77
+msgid "Result could not be saved in history; the code and run details are kept."
+msgstr "Não foi possível salvar o resultado no histórico; o código e os detalhes da execução são mantidos."
+
+#: src/features/code/code.injected.ts:84
+msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
+msgstr "%s grava dados: bloqueado no modo somente leitura (escolha \"Simulação\" ou \"Permitir gravações\")"
+
+#: src/features/code/code.injected.ts:106
+msgid "Stopped after %s calls"
+msgstr "Interrompido após %s chamadas"
+
+#: src/features/code/code.injected.ts:151
+msgid "%s has no field %s"
+msgstr "%s não tem o campo %s"
+
+#: src/features/code/code.injected.ts:184
+#: src/features/code/code.injected.ts:189
+#: src/features/code/code.injected.ts:208
+#: src/features/code/code.injected.ts:244
+#: src/features/code/code.injected.ts:319
+msgid "%s.%s is not relational"
+msgstr "%s.%s não é relacional"
+
+#: src/features/code/code.injected.ts:186
+#: src/features/code/code.injected.ts:282
+msgid "Expected singleton: %s"
+msgstr "Esperado um singleton: %s"
+
+#: src/features/code/code.injected.ts:230
+msgid "%s is read from the server: await it first"
+msgstr "%s é lido do servidor: use await antes"
+
+#: src/features/code/code.injected.ts:483
+msgid "The screen changed during the run, so it was not refreshed."
+msgstr "A tela mudou durante a execução, por isso não foi atualizada."
+
+#: src/features/code/code.injected.ts:485
+msgid "No view to refresh on this page"
+msgstr "Nenhuma visualização para atualizar nesta página"
+
+#: src/features/code/code.result.ts:44
+msgid "true"
+msgstr "verdadeiro"
+
+#: src/features/code/code.result.ts:44
+msgid "false"
+msgstr "falso"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s record"
+msgstr "%s registro"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s records"
+msgstr "%s registros"
+
+#: src/features/code/code.result.ts:65
+msgid "binary · %s"
+msgstr "binário · %s"
+
+#: src/features/code/code.result.ts:81
+msgid "Not created: in a dry run, create() returns a fake id"
+msgstr "Não criado: em uma simulação, create() retorna um id fictício"
+
+#: src/features/code/code.result.ts:138
+msgid "Table"
+msgstr "Tabela"
+
+#: src/features/code/code.result.ts:138
+#: src/features/record/record.tab.ts:128
+msgid "Value"
+msgstr "Valor"
+
+#: src/features/code/code.result.ts:139
+msgid "Show as"
+msgstr "Exibir como"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy as CSV, Markdown or JSON"
+msgstr "Copiar como CSV, Markdown ou JSON"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy JSON"
+msgstr "Copiar JSON"
+
+#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:143
+#: src/features/view/view.tpl.html:36
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/features/code/code.result.ts:156
+#: src/features/code/code.result.ts:159
+msgid "Download CSV"
+msgstr "Baixar CSV"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows (first %s shown)"
+msgstr "%s linhas (primeiras %s exibidas)"
+
+#: src/features/code/code.result.ts:190
+msgid "%s row"
+msgstr "%s linha"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows"
+msgstr "%s linhas"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s item"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s items"
+msgstr "%s itens"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s chave"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s keys"
+msgstr "%s chaves"
+
+#: src/features/code/code.result.ts:212
+msgid "%s bytes"
+msgstr "%s bytes"
+
+#: src/features/code/code.result.ts:226
+msgid "nothing"
+msgstr "nada"
+
+#: src/features/code/code.result.ts:233
+msgid "text · %s characters"
+msgstr "texto · %s caracteres"
+
+#: src/features/code/code.result.ts:263
 msgid "No return value: end with return … to see one."
 msgstr "Sem valor de retorno: termine com return … para ver um."
 
-#: src/features/code/code.result.ts:262
-msgid "Line %s"
-msgstr "Linha %s"
-
-#: src/features/code/code.result.ts:262
-msgid "Go to Line"
-msgstr "Ir para a linha"
-
-#: src/features/code/code.result.ts:263
-msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
-msgstr "Bloqueado pela Content-Security-Policy desta página: verifique o script-src no proxy à frente do Odoo."
-
 #: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:304
+msgid "ok"
+msgstr "ok"
+
+#: src/features/code/code.result.ts:269
+msgid "Dry run: the code really ran, then all its changes were rolled back."
+msgstr "Simulação: o código foi realmente executado e depois todas as alterações foram revertidas."
+
+#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:324
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "Nada foi salvo: o erro reverteu todas as alterações."
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:272
+msgid "%s call"
+msgstr "%s chamada"
+
+#: src/features/code/code.result.ts:272
+msgid "%s calls"
+msgstr "%s chamadas"
+
+#: src/features/code/code.result.ts:273
+msgid "%s writes not sent"
+msgstr "%s gravações não enviadas"
+
+#: src/features/code/code.result.ts:273
+msgid "Dry run: the writes below were not sent; later reads show the old values."
+msgstr "Simulação: as gravações abaixo não foram enviadas; as leituras seguintes mostram os valores antigos."
+
+#: src/features/code/code.result.ts:274
+msgid "%s write call"
+msgstr "%s chamada de gravação"
+
+#: src/features/code/code.result.ts:274
+msgid "%s write calls"
+msgstr "%s chamadas de gravação"
+
+#: src/features/code/code.result.ts:275
+msgid "page refreshed"
+msgstr "página atualizada"
+
+#: src/features/code/code.result.ts:275
+msgid "page not refreshed"
+msgstr "página não atualizada"
+
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:289
+#: src/features/code/code.result.ts:301
+#: src/features/code/code.result.ts:303
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
+msgid "Result"
+msgstr "Resultado"
+
+#: src/features/code/code.result.ts:283
+msgid "Output"
+msgstr "Saída"
+
+#: src/features/code/code.result.ts:284
+#: src/features/perf/perf.tab.ts:137
+msgid "Calls"
+msgstr "Chamadas"
+
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:321
+msgid "Line %s"
+msgstr "Linha %s"
+
+#: src/features/code/code.result.ts:321
+msgid "Go to Line"
+msgstr "Ir para a linha"
+
+#: src/features/code/code.result.ts:323
+msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
+msgstr "Bloqueado pela Content-Security-Policy desta página: verifique o script-src no proxy à frente do Odoo."
+
+#: src/features/code/code.result.ts:330
 msgid "not sent"
 msgstr "não enviado"
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:330
 msgid "write"
 msgstr "gravação"
 
-#: src/features/code/code.result.ts:274
-msgid "Calls (%s)"
-msgstr "Chamadas (%s)"
-
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
 #: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "Este registro"
 
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 msgid "every field of the record opened"
 msgstr "todos os campos do registro aberto"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "Selected records"
 msgstr "Registros selecionados"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "the records ticked in the list, else the one opened"
 msgstr "os registros marcados na lista, senão o aberto"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Count by a field"
 msgstr "Contar por um campo"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "records per state on this model (swap state for any field)"
 msgstr "registros por state neste modelo (troque state por qualquer campo)"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "Empty field"
 msgstr "Campo vazio"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "records missing a value"
 msgstr "registros sem valor"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "My access to this record"
 msgstr "Meu acesso a este registro"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink: permitido ou não"
 
-#: src/features/code/code.snippets.ts:23
-#: src/features/code/code.snippets.ts:38
+#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:39
 msgid "Record of an xmlid"
 msgstr "Registro de um xmlid"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Change a field (dry run first)"
 msgstr "Alterar um campo (simulação antes)"
 
-#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:25
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value grava o campo, como em Python"
 
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:40
 msgid "a dry run rolls it back: see what it would do"
 msgstr "uma simulação reverte tudo: veja o que aconteceria"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "Time a piece of code"
 msgstr "Cronometrar um trecho de código"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "how long a call takes on the server"
 msgstr "quanto tempo uma chamada leva no servidor"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete the snippet \"%s\"?"
 msgstr "Excluir o snippet \"%s\"?"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
 #: src/features/perf/perf.tab.ts:260
@@ -1618,206 +1624,298 @@ msgstr "Excluir o snippet \"%s\"?"
 msgid "Delete"
 msgstr "Excluir"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete this snippet"
 msgstr "Excluir este snippet"
 
-#: src/features/code/code.snippets.ts:78
-msgid "Save the code as a snippet…"
-msgstr "Salvar o código como snippet…"
-
-#: src/features/code/code.snippets.ts:91
-msgid "Available variables:"
-msgstr "Variáveis disponíveis:"
-
-#: src/features/code/code.snippets.ts:92
-msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
-msgstr "o ambiente e os direitos do usuário conectado; env['res.partner'] é um recordset vazio"
-
-#: src/features/code/code.snippets.ts:93
-msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
-msgstr "registro aberto, registros selecionados (ou o aberto), modelo da tela, como em uma ação de servidor"
-
-#: src/features/code/code.snippets.ts:94
-msgid "current user, current company, active companies"
-msgstr "usuário atual, empresa atual, empresas ativas"
-
-#: src/features/code/code.snippets.ts:95
-msgid "record of an external id, if you can read it"
-msgstr "registro de um ID externo, se você puder lê-lo"
-
-#: src/features/code/code.snippets.ts:96
-#: src/features/code/code.snippets.ts:111
-msgid "shows values above the result"
-msgstr "mostra valores acima do resultado"
-
-#: src/features/code/code.snippets.ts:97
-msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
-msgstr "comandos x2many: Command.create(vals), link(id), set(ids)…"
-
 #: src/features/code/code.snippets.ts:99
-msgid "Recordsets:"
-msgstr "Recordsets:"
+msgid "Python runs on the server as a server action, as you: it needs Settings rights."
+msgstr "O Python é executado no servidor como ação de servidor, com os seus direitos: requer direitos de Definições."
 
 #: src/features/code/code.snippets.ts:100
-msgid "read from the server"
-msgstr "leem do servidor"
-
-#: src/features/code/code.snippets.ts:101
-msgid "work like in Python"
-msgstr "funcionam como em Python"
-
-#: src/features/code/code.snippets.ts:102
-msgid "field value of a single record, as in Python; await it inside an expression"
-msgstr "valor do campo de um único registro, como em Python; use await dentro de uma expressão"
-
-#: src/features/code/code.snippets.ts:103
-msgid "writes the field, like in Python"
-msgstr "grava o campo, como em Python"
+msgid "JavaScript runs in this page as you: Odoo checks your rights on every call."
+msgstr "O JavaScript é executado nesta página com os seus direitos: o Odoo os verifica em cada chamada."
 
 #: src/features/code/code.snippets.ts:104
-msgid "write: refused in read-only, listed but not sent in a dry run"
-msgstr "gravação: recusada em somente leitura, listada mas não enviada em simulação"
+msgid "the ORM, as you: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`"
+msgstr "o ORM, com os seus direitos: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:115
+msgid "the record open on the page"
+msgstr "o registro aberto na página"
+
+#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:116
+msgid "the records ticked in the list, else the one open"
+msgstr "os registros marcados na lista ou, se não houver, o aberto"
+
+#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:117
+msgid "the page's model, without records"
+msgstr "o modelo da página, sem registros"
 
 #: src/features/code/code.snippets.ts:108
-msgid "Available variables (as in a server action):"
-msgstr "Variáveis disponíveis (como em uma ação de servidor):"
+msgid "a call to the server answers later: `await` it before using its value (`return` awaits for you)"
+msgstr "uma chamada ao servidor responde depois: use `await` antes de usar o valor (`return` espera por você)"
 
 #: src/features/code/code.snippets.ts:109
-msgid "the logged-in user's environment and rights (call sudo() yourself)"
-msgstr "o ambiente e os direitos do usuário conectado (chame sudo() você mesmo)"
+#: src/features/code/code.snippets.ts:118
+msgid "adds a line to the Output tab"
+msgstr "adiciona uma linha à aba Saída"
 
 #: src/features/code/code.snippets.ts:110
-msgid "opened record, selected records (or the opened one), screen's model"
-msgstr "registro aberto, registros selecionados (ou o aberto), modelo da tela"
+#: src/features/code/code.snippets.ts:119
+msgid "the value to show: rows and recordsets come out as a table"
+msgstr "o valor a mostrar: linhas e recordsets aparecem como tabela"
 
-#: src/features/code/code.snippets.ts:112
-msgid "the value to show"
-msgstr "o valor a exibir"
+#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:120
+msgid "x2many commands: `Command.create(vals)`, `link(id)`, `set(ids)`…"
+msgstr "comandos x2many: `Command.create(vals)`, `link(id)`, `set(ids)`…"
 
-#: src/features/code/code.snippets.ts:113
+#: src/features/code/code.snippets.ts:114
+msgid "the ORM, as you (call `sudo()` yourself): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`"
+msgstr "o ORM, com os seus direitos (chame `sudo()` você mesmo): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:121
 msgid "as in a server action"
 msgstr "como em uma ação de servidor"
 
-#: src/features/code/code.snippets.ts:115
-msgid "Runs:"
-msgstr "Execução:"
+#: src/features/code/code.snippets.ts:122
+msgid "Odoo's sandbox: no `import`, no `__dunder__` names"
+msgstr "sandbox do Odoo: sem `import`, sem nomes `__dunder__`"
 
-#: src/features/code/code.snippets.ts:116
+#: src/features/code/code.snippets.ts:127
+#: src/features/code/code.tab.ts:38
+#: src/features/view/view.tpl.html:86
+msgid "Read-only"
+msgstr "Somente leitura"
+
+#: src/features/code/code.snippets.ts:127
+msgid "a call that writes is refused before it is sent"
+msgstr "uma chamada que grava é recusada antes de ser enviada"
+
+#: src/features/code/code.snippets.ts:128
+#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
+msgid "Dry run"
+msgstr "Simulação"
+
+#: src/features/code/code.snippets.ts:128
+msgid "writes are listed under Calls, not sent: later reads show the old values"
+msgstr "as gravações são listadas em Chamadas, sem serem enviadas: as leituras seguintes mostram os valores antigos"
+
+#: src/features/code/code.snippets.ts:129
+#: src/features/code/code.tab.ts:38
+msgid "Allow writes"
+msgstr "Permitir gravações"
+
+#: src/features/code/code.snippets.ts:129
+msgid "each write is sent and saved at once"
+msgstr "cada gravação é enviada e salva na hora"
+
+#: src/features/code/code.snippets.ts:132
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "executa de verdade e depois reverte tudo: teste uma gravação e veja"
 
-#: src/features/code/code.snippets.ts:117
-#: src/features/code/code.tab.ts:34
+#: src/features/code/code.snippets.ts:133
+#: src/features/code/code.tab.ts:39
 msgid "Commit"
 msgstr "Efetivar"
 
-#: src/features/code/code.snippets.ts:117
-msgid "saved at once; an error rolls back all changes"
-msgstr "salvo na hora; um erro reverte todas as alterações"
+#: src/features/code/code.snippets.ts:133
+msgid "saved when the run ends; an error saves nothing"
+msgstr "salvo quando a execução termina; um erro não salva nada"
 
-#: src/features/code/code.snippets.ts:118
-msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
-msgstr "sandbox do Odoo: sem import, sem nomes dunder (__x__); requer direitos de Definições"
+#: src/features/code/code.snippets.ts:137
+msgid "run"
+msgstr "executar"
 
 #: src/features/code/code.snippets.ts:138
-msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
-msgstr "Sugestões: env[' (modelos), '… (campos), . (métodos e campos); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter executa."
+msgid "suggestions; they open by themselves after `env['`, a quote, a dot"
+msgstr "sugestões; abrem sozinhas após `env['`, uma aspa, um ponto"
 
-#: src/features/code/code.tab.ts:29
+#: src/features/code/code.snippets.ts:139
+msgid "pick a suggestion (Tab too); Esc closes them"
+msgstr "escolher uma sugestão (Tab também); Esc as fecha"
+
+#: src/features/code/code.snippets.ts:140
+msgid "indent; Enter keeps the indent"
+msgstr "indentar; Enter mantém a indentação"
+
+#: src/features/code/code.snippets.ts:141
+msgid "leave the editor"
+msgstr "sair do editor"
+
+#: src/features/code/code.snippets.ts:171
+msgid "Five users, as a table. It only reads, so it runs on any database."
+msgstr "Cinco usuários, em tabela. Só lê, então funciona em qualquer banco de dados."
+
+#: src/features/code/code.snippets.ts:173
+msgid "Example code"
+msgstr "Código de exemplo"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Insert into editor"
+msgstr "Inserir no editor"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Replaces the code in the editor; ⌘/Ctrl+Z brings it back"
+msgstr "Substitui o código do editor; ⌘/Ctrl+Z o traz de volta"
+
+#: src/features/code/code.snippets.ts:175
+msgid "What your code has"
+msgstr "O que o seu código tem"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Modes"
+msgstr "Modos"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Keys"
+msgstr "Teclas"
+
+#: src/features/code/code.tab.ts:34
 msgid "// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it."
 msgstr "// JavaScript com env, record, records, model, print, Command. ⌘/Ctrl+Enter executa."
 
-#: src/features/code/code.tab.ts:30
+#: src/features/code/code.tab.ts:35
 msgid "# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it."
 msgstr "# Python com env, record, records, model, print, Command; retorne um valor. ⌘/Ctrl+Enter executa."
 
-#: src/features/code/code.tab.ts:71
+#: src/features/code/code.tab.ts:91
 msgid "Runs as %s (uid %s): their access rights, record rules and companies apply."
 msgstr "Executa como %s (uid %s): valem os direitos de acesso, as regras de registro e as empresas desse usuário."
 
-#: src/features/code/code.tab.ts:73
+#: src/features/code/code.tab.ts:92
+msgid "Writes are saved"
+msgstr "As gravações são salvas"
+
+#: src/features/code/code.tab.ts:94
+msgid "Line and column of the caret"
+msgstr "Linha e coluna do cursor"
+
+#: src/features/code/code.tab.ts:102
 msgid "Runs on:"
 msgstr "Executa em:"
 
-#: src/features/code/code.tab.ts:80
+#: src/features/code/code.tab.ts:105
+#: src/features/code/code.tab.ts:105
 msgid "Read the selection again"
 msgstr "Ler a seleção novamente"
 
-#: src/features/code/code.tab.ts:91
 #: src/features/code/code.tab.ts:108
-msgid "Run"
-msgstr "Executar"
+msgid "Ln %s, Col %s"
+msgstr "Ln %s, Col %s"
 
-#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:119
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "Executar (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:120
+msgid "Mode"
+msgstr "Modo"
+
+#: src/features/code/code.tab.ts:125
 msgid "Auto Refresh"
 msgstr "Atualização automática"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:126
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "Após uma execução que grava, recarregar os dados da visualização (soft_reload), não a página inteira"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:137
+msgid "%s: what the code writes is saved"
+msgstr "%s: o que o código grava é salvo"
+
+#: src/features/code/code.tab.ts:138
+msgid "Run"
+msgstr "Executar"
+
+#: src/features/code/code.tab.ts:140
+msgid "Mode: %s"
+msgstr "Modo: %s"
+
+#: src/features/code/code.tab.ts:167
+msgid "Python: on the server, as a server action"
+msgstr "Python: no servidor, como ação de servidor"
+
+#: src/features/code/code.tab.ts:168
+msgid "JavaScript: in the page, over call_kw"
+msgstr "JavaScript: na página, via call_kw"
+
+#: src/features/code/code.tab.ts:176
+#: src/features/code/code.tab.ts:195
 msgid "Snippets"
 msgstr "Snippets"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:176
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "Snippets nativos e os que você salvou para este Odoo"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:195
 msgid "History"
 msgstr "Histórico"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "Inspecionar execuções recentes, restaurar código ou salvar uma execução como snippet"
 
-#: src/features/code/code.tab.ts:135
-msgid "Guide: available variables, recordset API, examples"
-msgstr "Guia: variáveis disponíveis, API de recordset, exemplos"
+#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:195
+msgid "Guide"
+msgstr "Guia"
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:178
+msgid "Guide: an example to try, what your code has, modes, keys"
+msgstr "Guia: um exemplo para testar, o que o seu código tem, modos, teclas"
+
+#: src/features/code/code.tab.ts:185
+#: src/features/code/code.tab.ts:185
+msgid "Save the code as a snippet…"
+msgstr "Salvar o código como snippet…"
+
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Name of the snippet:"
 msgstr "Nome do snippet:"
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Save Snippet"
 msgstr "Salvar snippet"
 
-#: src/features/code/code.tab.ts:217
+#: src/features/code/code.tab.ts:272
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "O Python é executado como ação de servidor: requer direitos de Definições (base.group_system)."
 
-#: src/features/code/code.tpl.html:21
+#: src/features/code/code.tab.ts:354
+#: src/features/code/code.tab.ts:365
+msgid "Resize the editor"
+msgstr "Redimensionar o editor"
+
+#: src/features/code/code.tab.ts:375
+msgid "Resize the pane"
+msgstr "Redimensionar o painel"
+
+#: src/features/code/code.tpl.html:33
 msgid "Suggestions"
 msgstr "Sugestões"
 
-#: src/features/code/code.tpl.html:91
-msgid "Last 20 completed runs for this database and user; lost when the panel closes."
-msgstr "Últimas 20 execuções concluídas desta base de dados e deste usuário; perdidas ao fechar o painel."
+#: src/features/code/code.tpl.html:52
+msgid "Try it"
+msgstr "Experimente"
 
-#: src/features/code/code.tpl.html:91
+#: src/features/code/code.tpl.html:57
+msgid "then ⌘/Ctrl+Enter to run"
+msgstr "depois ⌘/Ctrl+Enter para executar"
+
+#: src/features/code/code.tpl.html:111
 msgid "Clear history"
 msgstr "Limpar histórico"
-
-#: src/features/code/code.tpl.html:103
-msgid "Executed code"
-msgstr "Código executado"
-
-#: src/features/code/code.tpl.html:105
-msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
-msgstr "Restaurar só preenche o editor, com gravações desativadas. Nada é executado até você clicar em Executar."
-
-#: src/features/code/code.tpl.html:106
-msgid "Values as saved; field labels and record names are not read again."
-msgstr "Valores como foram salvos; rótulos de campos e nomes de registros não são lidos novamente."
 
 #: src/features/menus/menus.logic.ts:11
 msgid "Database Structure"
@@ -2265,10 +2363,6 @@ msgid "Method / route"
 msgstr "Método / rota"
 
 #: src/features/perf/perf.tab.ts:137
-msgid "Calls"
-msgstr "Chamadas"
-
-#: src/features/perf/perf.tab.ts:137
 msgid "Sum of times"
 msgstr "Soma dos tempos"
 
@@ -2576,10 +2670,6 @@ msgstr "Campo"
 #: src/features/record/record.tab.ts:128
 msgid "Type"
 msgstr "Tipo"
-
-#: src/features/record/record.tab.ts:128
-msgid "Value"
-msgstr "Valor"
 
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tab.ts:128
@@ -3693,11 +3783,6 @@ msgstr "%s é recusado"
 msgid "Not certain: a rule could not be checked"
 msgstr "Incerto: não foi possível verificar uma regra"
 
-#: src/features/security/security.record.ts:146
-#: src/features/security/security.record.ts:147
-msgid "Result"
-msgstr "Resultado"
-
 #: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "A resposta do próprio Odoo para você, mesmas empresas"
@@ -4750,15 +4835,15 @@ msgstr "Não é possível ler a versão do Odoo (%s)."
 msgid "not %s"
 msgstr "não %s"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s field"
 msgstr "%s campo"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s fields"
 msgstr "%s campos"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s/%s fields"
 msgstr "%s/%s campos"
 
@@ -4770,15 +4855,15 @@ msgstr "Traceback"
 msgid "Click to copy"
 msgstr "Clique para copiar"
 
-#: src/ui/components.tpl.html:57
+#: src/ui/components.tpl.html:59
 msgid "Loading…"
 msgstr "Carregando…"
 
-#: src/ui/components.tpl.html:182
+#: src/ui/components.tpl.html:190
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/ui/components.ts:142
+#: src/ui/components.ts:176
 msgid "Open /odoo/%s"
 msgstr "Abrir /odoo/%s"
 

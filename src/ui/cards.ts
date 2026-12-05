@@ -1,6 +1,6 @@
 // A tab's cards and filtered lists. Markup in components.tpl.html, styles in panel.css (.card, .card-body, .toolbar).
 import { N_, _t, plural } from '../i18n/i18n.ts';
-import { errBox, loading, tpl } from './components.ts';
+import { errBox, loading, tpl, type Wait } from './components.ts';
 
 /** What a card shows: built when it opens (may be async); a failure shows its error in that card only. */
 export type CardBuilder = () => Node | null | undefined | Promise<Node | null | undefined>;
@@ -26,9 +26,10 @@ export function rememberedOpen(id: string, openByDefault: boolean): { open: bool
   };
 }
 
-/** `body` shows Loading…, then what `fn` builds, or its error (a failure stays in `body`). */
-export function fill(body: HTMLElement, fn: CardBuilder) {
-  body.replaceChildren(loading());
+/** `body` shows a skeleton in the shape `wait` (lines of text, or the rows of a list or table), then what `fn` builds,
+ * or its error (a failure stays in `body`). */
+export function fill(body: HTMLElement, fn: CardBuilder, wait: Wait = 'text') {
+  body.replaceChildren(loading(wait));
   Promise.resolve().then(fn).then((n) => body.replaceChildren(...(n ? [n] : [])), (e: unknown) => body.replaceChildren(errBox(e)));
 }
 
@@ -63,9 +64,9 @@ export function part(parent: HTMLElement, key: string, no: string, title: string
 
 /** A card whose body `fn` builds when it first opens (may be async; a failure shows in that card only). Closed the
  * first time unless `openAtFirst`: what a tab is for is open, what the user folds stays folded. */
-export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no = '', openAtFirst = false): HTMLDetailsElement {
+export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no = '', openAtFirst = false, wait: Wait = 'text'): HTMLDetailsElement {
   const p = part(parent, key, no, title, openAtFirst);
-  p.lazy(() => fill(p.body, fn));
+  p.lazy(() => fill(p.body, fn, wait));
   return p.part;
 }
 

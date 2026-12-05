@@ -61,5 +61,5 @@ export function pendingView(body: HTMLElement, c: AppsCtx) {
     const view = box(warn.bar, matrix(_t('Module'), [_t('Waiting for')], [{ rows }]), row(apply, cancel), ul);
     view.className = 'pending';
     return view;
-  });
+  }, 'rows');
 }

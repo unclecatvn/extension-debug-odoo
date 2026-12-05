@@ -26,7 +26,7 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
   const run = (q: string) => {
     c.s.query = q;
     if (!normalize(q)) { results.replaceChildren(empty(_t('Type or pick a text on the page to find its source and where to change it.'))); return; }
-    fill(results, () => search(normalize(q), c));
+    fill(results, () => search(normalize(q), c), 'rows');
   };
   r.input.value = c.s.query;
   r.form.addEventListener('submit', (e) => { e.preventDefault(); run(r.input.value); });

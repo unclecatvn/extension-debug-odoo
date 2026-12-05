@@ -40,7 +40,7 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
     const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
     return frag(matrix(what, modeHeads(), sections(sim, x, graph, other, ox), focus),
       legend(sim, other), fixList(sim, x, graph, c));
-  });
+  }, 'rows');
 }
 
 function subjectLine(c: SecurityCtx, subject: Subject) {

@@ -102,41 +102,41 @@ msgid "Perf"
 msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
-#: src/features/code/code.tab.ts:65
+#: src/features/code/code.tab.ts:76
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "Kode"
 
-#: src/entrypoints/panel/index.ts:58
 #: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Cannot read this page: %s"
 msgstr "Tidak dapat membaca halaman ini: %s"
 
-#: src/entrypoints/panel/index.ts:58
+#: src/entrypoints/panel/index.ts:59
 msgid "The current tab is not an Odoo page."
 msgstr "Tab saat ini bukan halaman Odoo."
 
-#: src/entrypoints/panel/index.ts:61
+#: src/entrypoints/panel/index.ts:62
 msgid "Not available on Odoo %s: %s"
 msgstr "Tidak tersedia di Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s belum diuji: memakai dukungan Odoo %s, beberapa kartu mungkin gagal."
 
-#: src/entrypoints/panel/index.ts:110
+#: src/entrypoints/panel/index.ts:111
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s lebih lama dari semua versi yang didukung: beberapa kartu mungkin gagal."
 
-#: src/entrypoints/panel/index.ts:111
+#: src/entrypoints/panel/index.ts:112
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "Database ini tidak memiliki field yang dibutuhkan panel untuk Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:118
+#: src/entrypoints/panel/index.ts:119
 msgid "Odoo %s, supported"
 msgstr "Odoo %s, didukung"
 
-#: src/entrypoints/panel/index.ts:229
+#: src/entrypoints/panel/index.ts:230
 msgid "Window Mode: %s"
 msgstr "Mode jendela: %s"
 
@@ -161,6 +161,7 @@ msgstr "Tetap aktif untuk Odoo ini"
 
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
+#: src/features/code/code.tab.ts:166
 #: src/features/translations/translations.langs.ts:56
 msgid "Language"
 msgstr "Bahasa"
@@ -859,7 +860,7 @@ msgid "Demo data loaded"
 msgstr "Data demo dimuat"
 
 #: src/features/apps/apps.module.ts:278
-#: src/features/code/code.result.ts:162
+#: src/features/code/code.result.ts:186
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:141
@@ -1150,8 +1151,9 @@ msgid "Module description"
 msgstr "Deskripsi modul"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:233
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:331
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1202,8 +1204,8 @@ msgstr "Tidak ada respons — apakah ini halaman Odoo?"
 
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
-#: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:216
+#: src/features/code/code.injected.ts:64
+#: src/features/code/code.tab.ts:271
 msgid "The screen changed before the run. Run again."
 msgstr "Layar berubah sebelum eksekusi. Jalankan lagi."
 
@@ -1215,402 +1217,406 @@ msgstr "Model tidak dikenal: %s"
 msgid "The server action returned nothing: was it run as code?"
 msgstr "Action server tidak mengembalikan apa pun: apakah dijalankan sebagai kode?"
 
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:86
-msgid "Read-only"
-msgstr "Hanya baca"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:116
-#: src/features/code/code.tab.ts:33
-#: src/features/code/code.tab.ts:34
-msgid "Dry run"
-msgstr "Dry run"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-msgid "Allow writes"
-msgstr "Izinkan penulisan"
-
-#: src/features/code/code.history.ts:30
-msgid "No completed runs yet."
-msgstr "Belum ada eksekusi yang selesai."
-
-#: src/features/code/code.history.ts:39
-#: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:271
-msgid "%s ms"
-msgstr "%s ms"
-
-#: src/features/code/code.history.ts:47
-msgid "Choose a run to inspect its code and result."
-msgstr "Pilih eksekusi untuk memeriksa kode dan hasilnya."
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "record #%s"
-msgstr "record #%s"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "no record opened"
-msgstr "tidak ada record yang dibuka"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:78
-msgid "%s selected"
-msgstr "%s dipilih"
-
-#: src/features/code/code.history.ts:57
-#: src/features/code/code.tab.ts:74
-msgid "no model on this screen"
-msgstr "tidak ada model di layar ini"
-
-#: src/features/code/code.history.ts:59
-msgid "Restore code"
-msgstr "Pulihkan kode"
-
-#: src/features/code/code.history.ts:59
-msgid "Save as snippet…"
-msgstr "Simpan sebagai snippet…"
-
-#: src/features/code/code.history.ts:63
-#: src/features/code/code.history.ts:69
-msgid "This error was cut short to fit in the history."
-msgstr "Error ini dipotong agar muat di riwayat."
-
-#: src/features/code/code.history.ts:66
-msgid "Result too large to keep in history; the code and run details are kept."
-msgstr "Hasil terlalu besar untuk disimpan di riwayat; kode dan detail eksekusi tetap disimpan."
-
-#: src/features/code/code.history.ts:67
-msgid "Result could not be saved in history; the code and run details are kept."
-msgstr "Hasil tidak dapat disimpan di riwayat; kode dan detail eksekusi tetap disimpan."
-
-#: src/features/code/code.injected.ts:81
-msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
-msgstr "%s menulis: diblokir di mode hanya baca (pilih \"Dry run\" atau \"Izinkan penulisan\")"
-
-#: src/features/code/code.injected.ts:103
-msgid "Stopped after %s calls"
-msgstr "Dihentikan setelah %s panggilan"
-
-#: src/features/code/code.injected.ts:148
-msgid "%s has no field %s"
-msgstr "%s tidak memiliki field %s"
-
-#: src/features/code/code.injected.ts:181
-#: src/features/code/code.injected.ts:186
-#: src/features/code/code.injected.ts:205
-#: src/features/code/code.injected.ts:241
-#: src/features/code/code.injected.ts:316
-msgid "%s.%s is not relational"
-msgstr "%s.%s bukan field relasional"
-
-#: src/features/code/code.injected.ts:183
-#: src/features/code/code.injected.ts:279
-msgid "Expected singleton: %s"
-msgstr "Diharapkan singleton: %s"
-
-#: src/features/code/code.injected.ts:227
-msgid "%s is read from the server: await it first"
-msgstr "%s dibaca dari server: await terlebih dahulu"
-
-#: src/features/code/code.injected.ts:478
-msgid "The screen changed during the run, so it was not refreshed."
-msgstr "Layar berubah selama eksekusi, jadi tidak dimuat ulang."
-
-#: src/features/code/code.injected.ts:480
-msgid "No view to refresh on this page"
-msgstr "Tidak ada tampilan untuk dimuat ulang di halaman ini"
-
-#: src/features/code/code.result.ts:42
-msgid "true"
-msgstr "benar"
-
-#: src/features/code/code.result.ts:42
-msgid "false"
-msgstr "salah"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s record"
-msgstr "%s record"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s records"
-msgstr "%s record"
-
-#: src/features/code/code.result.ts:63
-msgid "binary · %s"
-msgstr "biner · %s"
-
-#: src/features/code/code.result.ts:79
-msgid "Not created: in a dry run, create() returns a fake id"
-msgstr "Tidak dibuat: saat dry run, create() mengembalikan id palsu"
-
-#: src/features/code/code.result.ts:139
-msgid "Download CSV"
-msgstr "Unduh CSV"
-
-#: src/features/code/code.result.ts:141
-#: src/features/view/view.tpl.html:36
-msgid "Copy"
-msgstr "Salin"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy CSV"
-msgstr "Salin CSV"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy Markdown"
-msgstr "Salin Markdown"
-
-#: src/features/code/code.result.ts:142
-msgid "Copy JSON"
-msgstr "Salin JSON"
-
-#: src/features/code/code.result.ts:159
-msgid "recordset"
-msgstr "recordset"
-
-#: src/features/code/code.result.ts:166
-msgid "rows of %s"
-msgstr "baris %s"
-
-#: src/features/code/code.result.ts:166
-msgid "table"
-msgstr "tabel"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows (first %s shown)"
-msgstr "%s baris (%s pertama ditampilkan)"
-
-#: src/features/code/code.result.ts:166
-msgid "%s row"
-msgstr "%s baris"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows"
-msgstr "%s baris"
-
-#: src/features/code/code.result.ts:173
-msgid "list"
-msgstr "list"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s item"
-msgstr "%s item"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s items"
-msgstr "%s item"
-
-#: src/features/code/code.result.ts:182
-msgid "dict"
-msgstr "dict"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s key"
-msgstr "%s kunci"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s keys"
-msgstr "%s kunci"
-
-#: src/features/code/code.result.ts:190
-msgid "%s bytes"
-msgstr "%s byte"
-
-#: src/features/code/code.result.ts:194
-msgid "JSON"
-msgstr "JSON"
-
-#: src/features/code/code.result.ts:204
-msgid "nothing"
-msgstr "kosong"
-
-#: src/features/code/code.result.ts:211
-msgid "text · %s characters"
-msgstr "teks · %s karakter"
-
-#: src/features/code/code.result.ts:233
-msgid "ok"
-msgstr "ok"
-
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:21
+#: src/features/code/code.result.ts:268
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "hanya baca"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:271
+msgid "rolled back"
+msgstr "di-rollback"
+
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.result.ts:269
 msgid "dry run"
 msgstr "dry run"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:271
+msgid "saved"
+msgstr "disimpan"
+
+#: src/features/code/code.history.ts:24
+#: src/features/code/code.result.ts:270
 msgid "writes committed"
 msgstr "penulisan di-commit"
 
-#: src/features/code/code.result.ts:236
-msgid "%s call"
-msgstr "%s panggilan"
+#: src/features/code/code.history.ts:38
+msgid "No completed runs yet."
+msgstr "Belum ada eksekusi yang selesai."
 
-#: src/features/code/code.result.ts:236
-msgid "%s calls"
-msgstr "%s panggilan"
+#: src/features/code/code.history.ts:52
+msgid "Choose a run to inspect its code and result."
+msgstr "Pilih eksekusi untuk memeriksa kode dan hasilnya."
 
-#: src/features/code/code.result.ts:237
-msgid "%s writes not sent"
-msgstr "%s penulisan tidak dikirim"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "record #%s"
+msgstr "record #%s"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write call"
-msgstr "%s panggilan tulis"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "no record opened"
+msgstr "tidak ada record yang dibuka"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write calls"
-msgstr "%s panggilan tulis"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:97
+msgid "%s selected"
+msgstr "%s dipilih"
 
-#: src/features/code/code.result.ts:239
-msgid "page refreshed"
-msgstr "halaman dimuat ulang"
+#: src/features/code/code.history.ts:65
+#: src/features/code/code.tab.ts:98
+#: src/features/code/code.tab.ts:101
+msgid "no model on this screen"
+msgstr "tidak ada model di layar ini"
 
-#: src/features/code/code.result.ts:239
-msgid "page not refreshed"
-msgstr "halaman tidak dimuat ulang"
+#: src/features/code/code.history.ts:66
+msgid "Restore code"
+msgstr "Pulihkan kode"
 
-#: src/features/code/code.result.ts:243
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "Dry run: kode benar-benar dijalankan, lalu semua perubahannya di-rollback."
+#: src/features/code/code.history.ts:66
+msgid "Save as snippet…"
+msgstr "Simpan sebagai snippet…"
 
-#: src/features/code/code.result.ts:244
-msgid "Dry run: the writes below were not sent; later reads show the old values."
-msgstr "Dry run: penulisan di bawah tidak dikirim; pembacaan berikutnya menampilkan nilai lama."
+#: src/features/code/code.history.ts:68
+msgid "Executed code"
+msgstr "Kode yang dijalankan"
 
-#: src/features/code/code.result.ts:253
+#: src/features/code/code.history.ts:69
+#: src/features/code/code.result.ts:267
+#: src/features/code/code.result.ts:331
+msgid "%s ms"
+msgstr "%s ms"
+
+#: src/features/code/code.history.ts:70
+msgid "This error was cut short to fit in the history."
+msgstr "Error ini dipotong agar muat di riwayat."
+
+#: src/features/code/code.history.ts:76
+msgid "Result too large to keep in history; the code and run details are kept."
+msgstr "Hasil terlalu besar untuk disimpan di riwayat; kode dan detail eksekusi tetap disimpan."
+
+#: src/features/code/code.history.ts:77
+msgid "Result could not be saved in history; the code and run details are kept."
+msgstr "Hasil tidak dapat disimpan di riwayat; kode dan detail eksekusi tetap disimpan."
+
+#: src/features/code/code.injected.ts:84
+msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
+msgstr "%s menulis: diblokir di mode hanya baca (pilih \"Dry run\" atau \"Izinkan penulisan\")"
+
+#: src/features/code/code.injected.ts:106
+msgid "Stopped after %s calls"
+msgstr "Dihentikan setelah %s panggilan"
+
+#: src/features/code/code.injected.ts:151
+msgid "%s has no field %s"
+msgstr "%s tidak memiliki field %s"
+
+#: src/features/code/code.injected.ts:184
+#: src/features/code/code.injected.ts:189
+#: src/features/code/code.injected.ts:208
+#: src/features/code/code.injected.ts:244
+#: src/features/code/code.injected.ts:319
+msgid "%s.%s is not relational"
+msgstr "%s.%s bukan field relasional"
+
+#: src/features/code/code.injected.ts:186
+#: src/features/code/code.injected.ts:282
+msgid "Expected singleton: %s"
+msgstr "Diharapkan singleton: %s"
+
+#: src/features/code/code.injected.ts:230
+msgid "%s is read from the server: await it first"
+msgstr "%s dibaca dari server: await terlebih dahulu"
+
+#: src/features/code/code.injected.ts:483
+msgid "The screen changed during the run, so it was not refreshed."
+msgstr "Layar berubah selama eksekusi, jadi tidak dimuat ulang."
+
+#: src/features/code/code.injected.ts:485
+msgid "No view to refresh on this page"
+msgstr "Tidak ada tampilan untuk dimuat ulang di halaman ini"
+
+#: src/features/code/code.result.ts:44
+msgid "true"
+msgstr "benar"
+
+#: src/features/code/code.result.ts:44
+msgid "false"
+msgstr "salah"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s record"
+msgstr "%s record"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s records"
+msgstr "%s record"
+
+#: src/features/code/code.result.ts:65
+msgid "binary · %s"
+msgstr "biner · %s"
+
+#: src/features/code/code.result.ts:81
+msgid "Not created: in a dry run, create() returns a fake id"
+msgstr "Tidak dibuat: saat dry run, create() mengembalikan id palsu"
+
+#: src/features/code/code.result.ts:138
+msgid "Table"
+msgstr "Tabel"
+
+#: src/features/code/code.result.ts:138
+#: src/features/record/record.tab.ts:128
+msgid "Value"
+msgstr "Nilai"
+
+#: src/features/code/code.result.ts:139
+msgid "Show as"
+msgstr "Tampilkan sebagai"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy as CSV, Markdown or JSON"
+msgstr "Salin sebagai CSV, Markdown, atau JSON"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy JSON"
+msgstr "Salin JSON"
+
+#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:143
+#: src/features/view/view.tpl.html:36
+msgid "Copy"
+msgstr "Salin"
+
+#: src/features/code/code.result.ts:156
+#: src/features/code/code.result.ts:159
+msgid "Download CSV"
+msgstr "Unduh CSV"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows (first %s shown)"
+msgstr "%s baris (%s pertama ditampilkan)"
+
+#: src/features/code/code.result.ts:190
+msgid "%s row"
+msgstr "%s baris"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows"
+msgstr "%s baris"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s item"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s items"
+msgstr "%s item"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s kunci"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s keys"
+msgstr "%s kunci"
+
+#: src/features/code/code.result.ts:212
+msgid "%s bytes"
+msgstr "%s byte"
+
+#: src/features/code/code.result.ts:226
+msgid "nothing"
+msgstr "kosong"
+
+#: src/features/code/code.result.ts:233
+msgid "text · %s characters"
+msgstr "teks · %s karakter"
+
+#: src/features/code/code.result.ts:263
 msgid "No return value: end with return … to see one."
 msgstr "Tidak ada nilai kembalian: akhiri dengan return … untuk melihatnya."
 
-#: src/features/code/code.result.ts:262
-msgid "Line %s"
-msgstr "Baris %s"
-
-#: src/features/code/code.result.ts:262
-msgid "Go to Line"
-msgstr "Ke baris"
-
-#: src/features/code/code.result.ts:263
-msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
-msgstr "Diblokir oleh Content-Security-Policy halaman ini: periksa script-src di proxy di depan Odoo."
-
 #: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:304
+msgid "ok"
+msgstr "ok"
+
+#: src/features/code/code.result.ts:269
+msgid "Dry run: the code really ran, then all its changes were rolled back."
+msgstr "Dry run: kode benar-benar dijalankan, lalu semua perubahannya di-rollback."
+
+#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:324
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "Tidak ada yang disimpan: error ini me-rollback semua perubahan."
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:272
+msgid "%s call"
+msgstr "%s panggilan"
+
+#: src/features/code/code.result.ts:272
+msgid "%s calls"
+msgstr "%s panggilan"
+
+#: src/features/code/code.result.ts:273
+msgid "%s writes not sent"
+msgstr "%s penulisan tidak dikirim"
+
+#: src/features/code/code.result.ts:273
+msgid "Dry run: the writes below were not sent; later reads show the old values."
+msgstr "Dry run: penulisan di bawah tidak dikirim; pembacaan berikutnya menampilkan nilai lama."
+
+#: src/features/code/code.result.ts:274
+msgid "%s write call"
+msgstr "%s panggilan tulis"
+
+#: src/features/code/code.result.ts:274
+msgid "%s write calls"
+msgstr "%s panggilan tulis"
+
+#: src/features/code/code.result.ts:275
+msgid "page refreshed"
+msgstr "halaman dimuat ulang"
+
+#: src/features/code/code.result.ts:275
+msgid "page not refreshed"
+msgstr "halaman tidak dimuat ulang"
+
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:289
+#: src/features/code/code.result.ts:301
+#: src/features/code/code.result.ts:303
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
+msgid "Result"
+msgstr "Hasil"
+
+#: src/features/code/code.result.ts:283
+msgid "Output"
+msgstr "Output"
+
+#: src/features/code/code.result.ts:284
+#: src/features/perf/perf.tab.ts:137
+msgid "Calls"
+msgstr "Panggilan"
+
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:321
+msgid "Line %s"
+msgstr "Baris %s"
+
+#: src/features/code/code.result.ts:321
+msgid "Go to Line"
+msgstr "Ke baris"
+
+#: src/features/code/code.result.ts:323
+msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
+msgstr "Diblokir oleh Content-Security-Policy halaman ini: periksa script-src di proxy di depan Odoo."
+
+#: src/features/code/code.result.ts:330
 msgid "not sent"
 msgstr "tidak dikirim"
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:330
 msgid "write"
 msgstr "tulis"
 
-#: src/features/code/code.result.ts:274
-msgid "Calls (%s)"
-msgstr "Panggilan (%s)"
-
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
 #: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "Record ini"
 
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 msgid "every field of the record opened"
 msgstr "semua field dari record yang dibuka"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "Selected records"
 msgstr "Record yang dipilih"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "the records ticked in the list, else the one opened"
 msgstr "record yang dicentang di list, atau yang sedang dibuka"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Count by a field"
 msgstr "Hitung per field"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "records per state on this model (swap state for any field)"
 msgstr "record per state di model ini (ganti state dengan field apa pun)"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "Empty field"
 msgstr "Field kosong"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "records missing a value"
 msgstr "record yang tidak memiliki nilai"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "My access to this record"
 msgstr "Akses saya ke record ini"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink: diizinkan atau tidak"
 
-#: src/features/code/code.snippets.ts:23
-#: src/features/code/code.snippets.ts:38
+#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:39
 msgid "Record of an xmlid"
 msgstr "Record dari xmlid"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Change a field (dry run first)"
 msgstr "Ubah field (dry run dulu)"
 
-#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:25
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value menulisnya, seperti di Python"
 
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:40
 msgid "a dry run rolls it back: see what it would do"
 msgstr "dry run me-rollback-nya: lihat apa yang akan terjadi"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "Time a piece of code"
 msgstr "Ukur waktu sepotong kode"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "how long a call takes on the server"
 msgstr "berapa lama sebuah panggilan di server"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete the snippet \"%s\"?"
 msgstr "Hapus snippet \"%s\"?"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
 #: src/features/perf/perf.tab.ts:260
@@ -1618,206 +1624,298 @@ msgstr "Hapus snippet \"%s\"?"
 msgid "Delete"
 msgstr "Hapus"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete this snippet"
 msgstr "Hapus snippet ini"
 
-#: src/features/code/code.snippets.ts:78
-msgid "Save the code as a snippet…"
-msgstr "Simpan kode sebagai snippet…"
-
-#: src/features/code/code.snippets.ts:91
-msgid "Available variables:"
-msgstr "Variabel yang tersedia:"
-
-#: src/features/code/code.snippets.ts:92
-msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
-msgstr "environment dan hak pengguna yang login; env['res.partner'] adalah recordset kosong"
-
-#: src/features/code/code.snippets.ts:93
-msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
-msgstr "record yang dibuka, record yang dipilih (atau yang dibuka), model layar, seperti di action server"
-
-#: src/features/code/code.snippets.ts:94
-msgid "current user, current company, active companies"
-msgstr "pengguna saat ini, perusahaan saat ini, perusahaan aktif"
-
-#: src/features/code/code.snippets.ts:95
-msgid "record of an external id, if you can read it"
-msgstr "record dari ID eksternal, jika Anda dapat membacanya"
-
-#: src/features/code/code.snippets.ts:96
-#: src/features/code/code.snippets.ts:111
-msgid "shows values above the result"
-msgstr "menampilkan nilai di atas hasil"
-
-#: src/features/code/code.snippets.ts:97
-msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
-msgstr "perintah x2many: Command.create(vals), link(id), set(ids)…"
-
 #: src/features/code/code.snippets.ts:99
-msgid "Recordsets:"
-msgstr "Recordset:"
+msgid "Python runs on the server as a server action, as you: it needs Settings rights."
+msgstr "Python berjalan di server sebagai server action, dengan hak Anda: butuh hak Pengaturan."
 
 #: src/features/code/code.snippets.ts:100
-msgid "read from the server"
-msgstr "membaca dari server"
-
-#: src/features/code/code.snippets.ts:101
-msgid "work like in Python"
-msgstr "bekerja seperti di Python"
-
-#: src/features/code/code.snippets.ts:102
-msgid "field value of a single record, as in Python; await it inside an expression"
-msgstr "nilai field dari satu record, seperti di Python; gunakan await di dalam ekspresi"
-
-#: src/features/code/code.snippets.ts:103
-msgid "writes the field, like in Python"
-msgstr "menulis field, seperti di Python"
+msgid "JavaScript runs in this page as you: Odoo checks your rights on every call."
+msgstr "JavaScript berjalan di halaman ini dengan hak Anda: Odoo memeriksanya di setiap panggilan."
 
 #: src/features/code/code.snippets.ts:104
-msgid "write: refused in read-only, listed but not sent in a dry run"
-msgstr "penulisan: ditolak saat hanya baca, dicatat tapi tidak dikirim saat dry run"
+msgid "the ORM, as you: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`"
+msgstr "ORM, dengan hak Anda: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:115
+msgid "the record open on the page"
+msgstr "record yang terbuka di halaman"
+
+#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:116
+msgid "the records ticked in the list, else the one open"
+msgstr "record yang dicentang di daftar, atau yang terbuka"
+
+#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:117
+msgid "the page's model, without records"
+msgstr "model halaman, tanpa record"
 
 #: src/features/code/code.snippets.ts:108
-msgid "Available variables (as in a server action):"
-msgstr "Variabel yang tersedia (seperti di action server):"
+msgid "a call to the server answers later: `await` it before using its value (`return` awaits for you)"
+msgstr "panggilan ke server menjawab belakangan: `await` dulu sebelum memakai nilainya (`return` melakukan `await` untuk Anda)"
 
 #: src/features/code/code.snippets.ts:109
-msgid "the logged-in user's environment and rights (call sudo() yourself)"
-msgstr "environment dan hak pengguna yang login (panggil sudo() sendiri)"
+#: src/features/code/code.snippets.ts:118
+msgid "adds a line to the Output tab"
+msgstr "menambah satu baris ke tab Output"
 
 #: src/features/code/code.snippets.ts:110
-msgid "opened record, selected records (or the opened one), screen's model"
-msgstr "record yang dibuka, record yang dipilih (atau yang dibuka), model layar"
+#: src/features/code/code.snippets.ts:119
+msgid "the value to show: rows and recordsets come out as a table"
+msgstr "nilai yang ditampilkan: baris dan recordset tampil sebagai tabel"
 
-#: src/features/code/code.snippets.ts:112
-msgid "the value to show"
-msgstr "nilai yang akan ditampilkan"
+#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:120
+msgid "x2many commands: `Command.create(vals)`, `link(id)`, `set(ids)`…"
+msgstr "perintah x2many: `Command.create(vals)`, `link(id)`, `set(ids)`…"
 
-#: src/features/code/code.snippets.ts:113
+#: src/features/code/code.snippets.ts:114
+msgid "the ORM, as you (call `sudo()` yourself): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`"
+msgstr "ORM, dengan hak Anda (panggil `sudo()` sendiri): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:121
 msgid "as in a server action"
 msgstr "seperti di action server"
 
-#: src/features/code/code.snippets.ts:115
-msgid "Runs:"
-msgstr "Eksekusi:"
+#: src/features/code/code.snippets.ts:122
+msgid "Odoo's sandbox: no `import`, no `__dunder__` names"
+msgstr "Sandbox Odoo: tanpa `import`, tanpa nama `__dunder__`"
 
-#: src/features/code/code.snippets.ts:116
+#: src/features/code/code.snippets.ts:127
+#: src/features/code/code.tab.ts:38
+#: src/features/view/view.tpl.html:86
+msgid "Read-only"
+msgstr "Hanya baca"
+
+#: src/features/code/code.snippets.ts:127
+msgid "a call that writes is refused before it is sent"
+msgstr "panggilan yang menulis ditolak sebelum dikirim"
+
+#: src/features/code/code.snippets.ts:128
+#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
+msgid "Dry run"
+msgstr "Dry run"
+
+#: src/features/code/code.snippets.ts:128
+msgid "writes are listed under Calls, not sent: later reads show the old values"
+msgstr "penulisan dicantumkan di Panggilan, tidak dikirim: pembacaan berikutnya menampilkan nilai lama"
+
+#: src/features/code/code.snippets.ts:129
+#: src/features/code/code.tab.ts:38
+msgid "Allow writes"
+msgstr "Izinkan penulisan"
+
+#: src/features/code/code.snippets.ts:129
+msgid "each write is sent and saved at once"
+msgstr "setiap penulisan dikirim dan langsung disimpan"
+
+#: src/features/code/code.snippets.ts:132
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "berjalan sungguhan, lalu semuanya di-rollback: coba tulis sesuatu dan lihat"
 
-#: src/features/code/code.snippets.ts:117
-#: src/features/code/code.tab.ts:34
+#: src/features/code/code.snippets.ts:133
+#: src/features/code/code.tab.ts:39
 msgid "Commit"
 msgstr "Commit"
 
-#: src/features/code/code.snippets.ts:117
-msgid "saved at once; an error rolls back all changes"
-msgstr "langsung disimpan; error akan me-rollback semua perubahan"
+#: src/features/code/code.snippets.ts:133
+msgid "saved when the run ends; an error saves nothing"
+msgstr "disimpan saat eksekusi selesai; error berarti tidak ada yang disimpan"
 
-#: src/features/code/code.snippets.ts:118
-msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
-msgstr "Sandbox Odoo: tanpa import, tanpa nama dunder (__x__); butuh hak Pengaturan"
+#: src/features/code/code.snippets.ts:137
+msgid "run"
+msgstr "jalankan"
 
 #: src/features/code/code.snippets.ts:138
-msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
-msgstr "Saran: env[' (model), '… (field), . (metode dan field); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter menjalankan."
+msgid "suggestions; they open by themselves after `env['`, a quote, a dot"
+msgstr "saran; muncul sendiri setelah `env['`, tanda kutip, titik"
 
-#: src/features/code/code.tab.ts:29
+#: src/features/code/code.snippets.ts:139
+msgid "pick a suggestion (Tab too); Esc closes them"
+msgstr "pilih saran (Tab juga bisa); Esc menutupnya"
+
+#: src/features/code/code.snippets.ts:140
+msgid "indent; Enter keeps the indent"
+msgstr "indentasi; Enter mempertahankan indentasi"
+
+#: src/features/code/code.snippets.ts:141
+msgid "leave the editor"
+msgstr "keluar dari editor"
+
+#: src/features/code/code.snippets.ts:171
+msgid "Five users, as a table. It only reads, so it runs on any database."
+msgstr "Lima pengguna, sebagai tabel. Hanya membaca, jadi bisa dijalankan di database mana pun."
+
+#: src/features/code/code.snippets.ts:173
+msgid "Example code"
+msgstr "Kode contoh"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Insert into editor"
+msgstr "Masukkan ke editor"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Replaces the code in the editor; ⌘/Ctrl+Z brings it back"
+msgstr "Mengganti kode di editor; ⌘/Ctrl+Z mengembalikannya"
+
+#: src/features/code/code.snippets.ts:175
+msgid "What your code has"
+msgstr "Yang dimiliki kode Anda"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Modes"
+msgstr "Mode"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Keys"
+msgstr "Tombol"
+
+#: src/features/code/code.tab.ts:34
 msgid "// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it."
 msgstr "// JavaScript dengan env, record, records, model, print, Command. ⌘/Ctrl+Enter untuk menjalankan."
 
-#: src/features/code/code.tab.ts:30
+#: src/features/code/code.tab.ts:35
 msgid "# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it."
 msgstr "# Python dengan env, record, records, model, print, Command; kembalikan nilai dengan return. ⌘/Ctrl+Enter untuk menjalankan."
 
-#: src/features/code/code.tab.ts:71
+#: src/features/code/code.tab.ts:91
 msgid "Runs as %s (uid %s): their access rights, record rules and companies apply."
 msgstr "Berjalan sebagai %s (uid %s): hak akses, aturan record, dan perusahaannya berlaku."
 
-#: src/features/code/code.tab.ts:73
+#: src/features/code/code.tab.ts:92
+msgid "Writes are saved"
+msgstr "Penulisan disimpan"
+
+#: src/features/code/code.tab.ts:94
+msgid "Line and column of the caret"
+msgstr "Baris dan kolom kursor"
+
+#: src/features/code/code.tab.ts:102
 msgid "Runs on:"
 msgstr "Berjalan pada:"
 
-#: src/features/code/code.tab.ts:80
+#: src/features/code/code.tab.ts:105
+#: src/features/code/code.tab.ts:105
 msgid "Read the selection again"
 msgstr "Baca ulang pilihan"
 
-#: src/features/code/code.tab.ts:91
 #: src/features/code/code.tab.ts:108
-msgid "Run"
-msgstr "Jalankan"
+msgid "Ln %s, Col %s"
+msgstr "Ln %s, Kol %s"
 
-#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:119
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "Jalankan (⌘/Ctrl+Enter)"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:120
+msgid "Mode"
+msgstr "Mode"
+
+#: src/features/code/code.tab.ts:125
 msgid "Auto Refresh"
 msgstr "Muat ulang otomatis"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:126
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "Setelah eksekusi yang menulis, muat ulang data tampilan (soft_reload), bukan seluruh halaman"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:137
+msgid "%s: what the code writes is saved"
+msgstr "%s: yang ditulis kode akan disimpan"
+
+#: src/features/code/code.tab.ts:138
+msgid "Run"
+msgstr "Jalankan"
+
+#: src/features/code/code.tab.ts:140
+msgid "Mode: %s"
+msgstr "Mode: %s"
+
+#: src/features/code/code.tab.ts:167
+msgid "Python: on the server, as a server action"
+msgstr "Python: di server, sebagai server action"
+
+#: src/features/code/code.tab.ts:168
+msgid "JavaScript: in the page, over call_kw"
+msgstr "JavaScript: di halaman, lewat call_kw"
+
+#: src/features/code/code.tab.ts:176
+#: src/features/code/code.tab.ts:195
 msgid "Snippets"
 msgstr "Snippet"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:176
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "Snippet bawaan dan yang Anda simpan untuk Odoo ini"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:195
 msgid "History"
 msgstr "Riwayat"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "Periksa eksekusi terbaru, pulihkan kode, atau simpan eksekusi sebagai snippet"
 
-#: src/features/code/code.tab.ts:135
-msgid "Guide: available variables, recordset API, examples"
-msgstr "Panduan: variabel yang tersedia, API recordset, contoh"
+#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:195
+msgid "Guide"
+msgstr "Panduan"
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:178
+msgid "Guide: an example to try, what your code has, modes, keys"
+msgstr "Panduan: contoh untuk dicoba, yang dimiliki kode Anda, mode, tombol"
+
+#: src/features/code/code.tab.ts:185
+#: src/features/code/code.tab.ts:185
+msgid "Save the code as a snippet…"
+msgstr "Simpan kode sebagai snippet…"
+
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Name of the snippet:"
 msgstr "Nama snippet:"
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Save Snippet"
 msgstr "Simpan snippet"
 
-#: src/features/code/code.tab.ts:217
+#: src/features/code/code.tab.ts:272
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python berjalan sebagai action server: butuh hak Pengaturan (base.group_system)."
 
-#: src/features/code/code.tpl.html:21
+#: src/features/code/code.tab.ts:354
+#: src/features/code/code.tab.ts:365
+msgid "Resize the editor"
+msgstr "Ubah ukuran editor"
+
+#: src/features/code/code.tab.ts:375
+msgid "Resize the pane"
+msgstr "Ubah ukuran panel"
+
+#: src/features/code/code.tpl.html:33
 msgid "Suggestions"
 msgstr "Saran"
 
-#: src/features/code/code.tpl.html:91
-msgid "Last 20 completed runs for this database and user; lost when the panel closes."
-msgstr "20 eksekusi terakhir yang selesai untuk database dan pengguna ini; hilang saat panel ditutup."
+#: src/features/code/code.tpl.html:52
+msgid "Try it"
+msgstr "Coba"
 
-#: src/features/code/code.tpl.html:91
+#: src/features/code/code.tpl.html:57
+msgid "then ⌘/Ctrl+Enter to run"
+msgstr "lalu ⌘/Ctrl+Enter untuk menjalankan"
+
+#: src/features/code/code.tpl.html:111
 msgid "Clear history"
 msgstr "Hapus riwayat"
-
-#: src/features/code/code.tpl.html:103
-msgid "Executed code"
-msgstr "Kode yang dijalankan"
-
-#: src/features/code/code.tpl.html:105
-msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
-msgstr "Pulihkan hanya mengisi editor, dengan penulisan nonaktif. Tidak ada yang berjalan sampai Anda mengklik Jalankan."
-
-#: src/features/code/code.tpl.html:106
-msgid "Values as saved; field labels and record names are not read again."
-msgstr "Nilai sesuai yang disimpan; label field dan nama record tidak dibaca ulang."
 
 #: src/features/menus/menus.logic.ts:11
 msgid "Database Structure"
@@ -2265,10 +2363,6 @@ msgid "Method / route"
 msgstr "Metode / rute"
 
 #: src/features/perf/perf.tab.ts:137
-msgid "Calls"
-msgstr "Panggilan"
-
-#: src/features/perf/perf.tab.ts:137
 msgid "Sum of times"
 msgstr "Jumlah waktu"
 
@@ -2576,10 +2670,6 @@ msgstr "Field"
 #: src/features/record/record.tab.ts:128
 msgid "Type"
 msgstr "Tipe"
-
-#: src/features/record/record.tab.ts:128
-msgid "Value"
-msgstr "Nilai"
 
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tab.ts:128
@@ -3693,11 +3783,6 @@ msgstr "%s ditolak"
 msgid "Not certain: a rule could not be checked"
 msgstr "Tidak pasti: ada aturan yang tidak dapat diperiksa"
 
-#: src/features/security/security.record.ts:146
-#: src/features/security/security.record.ts:147
-msgid "Result"
-msgstr "Hasil"
-
 #: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "Jawaban Odoo sendiri untuk Anda, perusahaan yang sama"
@@ -4750,15 +4835,15 @@ msgstr "Tidak dapat membaca versi Odoo (%s)."
 msgid "not %s"
 msgstr "bukan %s"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s field"
 msgstr "%s field"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s fields"
 msgstr "%s field"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s/%s fields"
 msgstr "%s/%s field"
 
@@ -4770,15 +4855,15 @@ msgstr "Traceback"
 msgid "Click to copy"
 msgstr "Klik untuk menyalin"
 
-#: src/ui/components.tpl.html:57
+#: src/ui/components.tpl.html:59
 msgid "Loading…"
 msgstr "Memuat…"
 
-#: src/ui/components.tpl.html:182
+#: src/ui/components.tpl.html:190
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/ui/components.ts:142
+#: src/ui/components.ts:176
 msgid "Open /odoo/%s"
 msgstr "Buka /odoo/%s"
 

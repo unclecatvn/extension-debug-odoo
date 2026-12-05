@@ -102,41 +102,41 @@ msgid "Perf"
 msgstr "性能"
 
 #: src/entrypoints/panel/index.html:43
-#: src/features/code/code.tab.ts:65
+#: src/features/code/code.tab.ts:76
 #: src/features/translations/translations.find.ts:59
 msgid "Code"
 msgstr "コード"
 
-#: src/entrypoints/panel/index.ts:58
 #: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "Cannot read this page: %s"
 msgstr "このページを読み取れません：%s"
 
-#: src/entrypoints/panel/index.ts:58
+#: src/entrypoints/panel/index.ts:59
 msgid "The current tab is not an Odoo page."
 msgstr "現在のタブは Odoo のページではありません。"
 
-#: src/entrypoints/panel/index.ts:61
+#: src/entrypoints/panel/index.ts:62
 msgid "Not available on Odoo %s: %s"
 msgstr "Odoo %s では利用できません：%s"
 
-#: src/entrypoints/panel/index.ts:109
+#: src/entrypoints/panel/index.ts:110
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s は未検証です：Odoo %s 向けの対応で動作するため、一部のカードが失敗する可能性があります。"
 
-#: src/entrypoints/panel/index.ts:110
+#: src/entrypoints/panel/index.ts:111
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s はどのサポート対象バージョンよりも古いため、一部のカードが失敗する可能性があります。"
 
-#: src/entrypoints/panel/index.ts:111
+#: src/entrypoints/panel/index.ts:112
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "このデータベースには、パネルが Odoo %s で想定するフィールドがありません：%s"
 
-#: src/entrypoints/panel/index.ts:118
+#: src/entrypoints/panel/index.ts:119
 msgid "Odoo %s, supported"
 msgstr "Odoo %s（サポート対象）"
 
-#: src/entrypoints/panel/index.ts:229
+#: src/entrypoints/panel/index.ts:230
 msgid "Window Mode: %s"
 msgstr "ウィンドウモード: %s"
 
@@ -161,6 +161,7 @@ msgstr "この Odoo では常に有効にする"
 
 #: src/entrypoints/popup/index.html:24
 #: src/entrypoints/popup/index.html:25
+#: src/features/code/code.tab.ts:166
 #: src/features/translations/translations.langs.ts:56
 msgid "Language"
 msgstr "言語"
@@ -859,7 +860,7 @@ msgid "Demo data loaded"
 msgstr "デモデータ読込済"
 
 #: src/features/apps/apps.module.ts:278
-#: src/features/code/code.result.ts:162
+#: src/features/code/code.result.ts:186
 #: src/features/security/security.groups.ts:152
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:141
@@ -1150,8 +1151,9 @@ msgid "Module description"
 msgstr "モジュールの説明"
 
 #: src/features/apps/apps.ui.ts:43
-#: src/features/code/code.result.ts:233
-#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:265
+#: src/features/code/code.result.ts:304
+#: src/features/code/code.result.ts:331
 #: src/features/rpc/rpc.tab.ts:132
 #: src/features/rpc/rpc.tab.ts:187
 #: src/features/rpc/rpc.tab.ts:259
@@ -1202,8 +1204,8 @@ msgstr "応答がありません — Odoo のページですか？"
 
 #: src/features/code/code.data.ts:26
 #: src/features/code/code.data.ts:71
-#: src/features/code/code.injected.ts:61
-#: src/features/code/code.tab.ts:216
+#: src/features/code/code.injected.ts:64
+#: src/features/code/code.tab.ts:271
 msgid "The screen changed before the run. Run again."
 msgstr "実行前に画面が変わりました。もう一度実行してください。"
 
@@ -1215,402 +1217,406 @@ msgstr "不明なモデル：%s"
 msgid "The server action returned nothing: was it run as code?"
 msgstr "サーバアクションが何も返しませんでした：コードとして実行されましたか？"
 
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-#: src/features/view/view.tpl.html:86
-msgid "Read-only"
-msgstr "読み取り専用"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.snippets.ts:116
-#: src/features/code/code.tab.ts:33
-#: src/features/code/code.tab.ts:34
-msgid "Dry run"
-msgstr "ドライラン"
-
-#: src/features/code/code.history.ts:17
-#: src/features/code/code.tab.ts:33
-msgid "Allow writes"
-msgstr "書き込み許可"
-
-#: src/features/code/code.history.ts:30
-msgid "No completed runs yet."
-msgstr "完了した実行はまだありません。"
-
-#: src/features/code/code.history.ts:39
-#: src/features/code/code.history.ts:54
-#: src/features/code/code.result.ts:235
-#: src/features/code/code.result.ts:271
-msgid "%s ms"
-msgstr "%s ms"
-
-#: src/features/code/code.history.ts:47
-msgid "Choose a run to inspect its code and result."
-msgstr "実行を選択すると、そのコードと結果を確認できます。"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "record #%s"
-msgstr "レコード #%s"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:77
-msgid "no record opened"
-msgstr "開いているレコードなし"
-
-#: src/features/code/code.history.ts:56
-#: src/features/code/code.tab.ts:78
-msgid "%s selected"
-msgstr "%s 件選択"
-
-#: src/features/code/code.history.ts:57
-#: src/features/code/code.tab.ts:74
-msgid "no model on this screen"
-msgstr "この画面にモデルなし"
-
-#: src/features/code/code.history.ts:59
-msgid "Restore code"
-msgstr "コードを復元"
-
-#: src/features/code/code.history.ts:59
-msgid "Save as snippet…"
-msgstr "スニペットとして保存…"
-
-#: src/features/code/code.history.ts:63
-#: src/features/code/code.history.ts:69
-msgid "This error was cut short to fit in the history."
-msgstr "履歴に収めるため、このエラーは途中で切り詰められています。"
-
-#: src/features/code/code.history.ts:66
-msgid "Result too large to keep in history; the code and run details are kept."
-msgstr "結果が大きすぎるため履歴に残せません。コードと実行の詳細は残っています。"
-
-#: src/features/code/code.history.ts:67
-msgid "Result could not be saved in history; the code and run details are kept."
-msgstr "結果を履歴に保存できませんでした。コードと実行の詳細は残っています。"
-
-#: src/features/code/code.injected.ts:81
-msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
-msgstr "%s は書き込みを行います：読み取り専用モードではブロックされます（「ドライラン」または「書き込み許可」を選択）"
-
-#: src/features/code/code.injected.ts:103
-msgid "Stopped after %s calls"
-msgstr "%s 回の呼び出しで停止しました"
-
-#: src/features/code/code.injected.ts:148
-msgid "%s has no field %s"
-msgstr "%s にフィールド %s はありません"
-
-#: src/features/code/code.injected.ts:181
-#: src/features/code/code.injected.ts:186
-#: src/features/code/code.injected.ts:205
-#: src/features/code/code.injected.ts:241
-#: src/features/code/code.injected.ts:316
-msgid "%s.%s is not relational"
-msgstr "%s.%s はリレーションフィールドではありません"
-
-#: src/features/code/code.injected.ts:183
-#: src/features/code/code.injected.ts:279
-msgid "Expected singleton: %s"
-msgstr "シングルトンが必要です：%s"
-
-#: src/features/code/code.injected.ts:227
-msgid "%s is read from the server: await it first"
-msgstr "%s はサーバから読み取られます：先に await してください"
-
-#: src/features/code/code.injected.ts:478
-msgid "The screen changed during the run, so it was not refreshed."
-msgstr "実行中に画面が変わったため、更新しませんでした。"
-
-#: src/features/code/code.injected.ts:480
-msgid "No view to refresh on this page"
-msgstr "このページには更新するビューがありません"
-
-#: src/features/code/code.result.ts:42
-msgid "true"
-msgstr "真"
-
-#: src/features/code/code.result.ts:42
-msgid "false"
-msgstr "偽"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s record"
-msgstr "%s 件のレコード"
-
-#: src/features/code/code.result.ts:49
-#: src/features/code/code.result.ts:81
-#: src/features/code/code.result.ts:159
-msgid "%s records"
-msgstr "%s 件のレコード"
-
-#: src/features/code/code.result.ts:63
-msgid "binary · %s"
-msgstr "バイナリ · %s"
-
-#: src/features/code/code.result.ts:79
-msgid "Not created: in a dry run, create() returns a fake id"
-msgstr "未作成：ドライランでは create() は仮の id を返します"
-
-#: src/features/code/code.result.ts:139
-msgid "Download CSV"
-msgstr "CSV をダウンロード"
-
-#: src/features/code/code.result.ts:141
-#: src/features/view/view.tpl.html:36
-msgid "Copy"
-msgstr "コピー"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy CSV"
-msgstr "CSV をコピー"
-
-#: src/features/code/code.result.ts:141
-msgid "Copy Markdown"
-msgstr "Markdown をコピー"
-
-#: src/features/code/code.result.ts:142
-msgid "Copy JSON"
-msgstr "JSON をコピー"
-
-#: src/features/code/code.result.ts:159
-msgid "recordset"
-msgstr "レコードセット"
-
-#: src/features/code/code.result.ts:166
-msgid "rows of %s"
-msgstr "%s の行"
-
-#: src/features/code/code.result.ts:166
-msgid "table"
-msgstr "テーブル"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows (first %s shown)"
-msgstr "%s 行（先頭 %s 行を表示）"
-
-#: src/features/code/code.result.ts:166
-msgid "%s row"
-msgstr "%s 行"
-
-#: src/features/code/code.result.ts:166
-msgid "%s rows"
-msgstr "%s 行"
-
-#: src/features/code/code.result.ts:173
-msgid "list"
-msgstr "list"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s item"
-msgstr "%s 個の要素"
-
-#: src/features/code/code.result.ts:173
-#: src/ui/json-view.ts:57
-msgid "%s items"
-msgstr "%s 個の要素"
-
-#: src/features/code/code.result.ts:182
-msgid "dict"
-msgstr "dict"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s key"
-msgstr "%s 個のキー"
-
-#: src/features/code/code.result.ts:182
-#: src/ui/json-view.ts:57
-msgid "%s keys"
-msgstr "%s 個のキー"
-
-#: src/features/code/code.result.ts:190
-msgid "%s bytes"
-msgstr "%s バイト"
-
-#: src/features/code/code.result.ts:194
-msgid "JSON"
-msgstr "JSON"
-
-#: src/features/code/code.result.ts:204
-msgid "nothing"
-msgstr "値なし"
-
-#: src/features/code/code.result.ts:211
-msgid "text · %s characters"
-msgstr "テキスト · %s 文字"
-
-#: src/features/code/code.result.ts:233
-msgid "ok"
-msgstr "成功"
-
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:21
+#: src/features/code/code.result.ts:268
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "読み取り専用"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:269
+#: src/features/code/code.result.ts:271
+msgid "rolled back"
+msgstr "ロールバック済"
+
+#: src/features/code/code.history.ts:22
+#: src/features/code/code.result.ts:269
 msgid "dry run"
 msgstr "ドライラン"
 
-#: src/features/code/code.result.ts:234
+#: src/features/code/code.history.ts:23
+#: src/features/code/code.result.ts:271
+msgid "saved"
+msgstr "保存済"
+
+#: src/features/code/code.history.ts:24
+#: src/features/code/code.result.ts:270
 msgid "writes committed"
 msgstr "書き込みをコミット済"
 
-#: src/features/code/code.result.ts:236
-msgid "%s call"
-msgstr "%s 回の呼び出し"
+#: src/features/code/code.history.ts:38
+msgid "No completed runs yet."
+msgstr "完了した実行はまだありません。"
 
-#: src/features/code/code.result.ts:236
-msgid "%s calls"
-msgstr "%s 回の呼び出し"
+#: src/features/code/code.history.ts:52
+msgid "Choose a run to inspect its code and result."
+msgstr "実行を選択すると、そのコードと結果を確認できます。"
 
-#: src/features/code/code.result.ts:237
-msgid "%s writes not sent"
-msgstr "%s 件の書き込みを未送信"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "record #%s"
+msgstr "レコード #%s"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write call"
-msgstr "%s 件の書き込み呼び出し"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:100
+msgid "no record opened"
+msgstr "開いているレコードなし"
 
-#: src/features/code/code.result.ts:238
-msgid "%s write calls"
-msgstr "%s 件の書き込み呼び出し"
+#: src/features/code/code.history.ts:64
+#: src/features/code/code.tab.ts:97
+msgid "%s selected"
+msgstr "%s 件選択"
 
-#: src/features/code/code.result.ts:239
-msgid "page refreshed"
-msgstr "ページ更新済"
+#: src/features/code/code.history.ts:65
+#: src/features/code/code.tab.ts:98
+#: src/features/code/code.tab.ts:101
+msgid "no model on this screen"
+msgstr "この画面にモデルなし"
 
-#: src/features/code/code.result.ts:239
-msgid "page not refreshed"
-msgstr "ページ未更新"
+#: src/features/code/code.history.ts:66
+msgid "Restore code"
+msgstr "コードを復元"
 
-#: src/features/code/code.result.ts:243
-msgid "Dry run: the code really ran, then all its changes were rolled back."
-msgstr "ドライラン：コードは実際に実行され、その後すべての変更がロールバックされました。"
+#: src/features/code/code.history.ts:66
+msgid "Save as snippet…"
+msgstr "スニペットとして保存…"
 
-#: src/features/code/code.result.ts:244
-msgid "Dry run: the writes below were not sent; later reads show the old values."
-msgstr "ドライラン：以下の書き込みは送信されていないため、その後の読み取りでは古い値が返ります。"
+#: src/features/code/code.history.ts:68
+msgid "Executed code"
+msgstr "実行したコード"
 
-#: src/features/code/code.result.ts:253
+#: src/features/code/code.history.ts:69
+#: src/features/code/code.result.ts:267
+#: src/features/code/code.result.ts:331
+msgid "%s ms"
+msgstr "%s ms"
+
+#: src/features/code/code.history.ts:70
+msgid "This error was cut short to fit in the history."
+msgstr "履歴に収めるため、このエラーは途中で切り詰められています。"
+
+#: src/features/code/code.history.ts:76
+msgid "Result too large to keep in history; the code and run details are kept."
+msgstr "結果が大きすぎるため履歴に残せません。コードと実行の詳細は残っています。"
+
+#: src/features/code/code.history.ts:77
+msgid "Result could not be saved in history; the code and run details are kept."
+msgstr "結果を履歴に保存できませんでした。コードと実行の詳細は残っています。"
+
+#: src/features/code/code.injected.ts:84
+msgid "%s writes: blocked in read-only mode (choose \"Dry run\" or \"Allow writes\")"
+msgstr "%s は書き込みを行います：読み取り専用モードではブロックされます（「ドライラン」または「書き込み許可」を選択）"
+
+#: src/features/code/code.injected.ts:106
+msgid "Stopped after %s calls"
+msgstr "%s 回の呼び出しで停止しました"
+
+#: src/features/code/code.injected.ts:151
+msgid "%s has no field %s"
+msgstr "%s にフィールド %s はありません"
+
+#: src/features/code/code.injected.ts:184
+#: src/features/code/code.injected.ts:189
+#: src/features/code/code.injected.ts:208
+#: src/features/code/code.injected.ts:244
+#: src/features/code/code.injected.ts:319
+msgid "%s.%s is not relational"
+msgstr "%s.%s はリレーションフィールドではありません"
+
+#: src/features/code/code.injected.ts:186
+#: src/features/code/code.injected.ts:282
+msgid "Expected singleton: %s"
+msgstr "シングルトンが必要です：%s"
+
+#: src/features/code/code.injected.ts:230
+msgid "%s is read from the server: await it first"
+msgstr "%s はサーバから読み取られます：先に await してください"
+
+#: src/features/code/code.injected.ts:483
+msgid "The screen changed during the run, so it was not refreshed."
+msgstr "実行中に画面が変わったため、更新しませんでした。"
+
+#: src/features/code/code.injected.ts:485
+msgid "No view to refresh on this page"
+msgstr "このページには更新するビューがありません"
+
+#: src/features/code/code.result.ts:44
+msgid "true"
+msgstr "真"
+
+#: src/features/code/code.result.ts:44
+msgid "false"
+msgstr "偽"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s record"
+msgstr "%s 件のレコード"
+
+#: src/features/code/code.result.ts:51
+#: src/features/code/code.result.ts:83
+#: src/features/code/code.result.ts:182
+msgid "%s records"
+msgstr "%s 件のレコード"
+
+#: src/features/code/code.result.ts:65
+msgid "binary · %s"
+msgstr "バイナリ · %s"
+
+#: src/features/code/code.result.ts:81
+msgid "Not created: in a dry run, create() returns a fake id"
+msgstr "未作成：ドライランでは create() は仮の id を返します"
+
+#: src/features/code/code.result.ts:138
+msgid "Table"
+msgstr "テーブル"
+
+#: src/features/code/code.result.ts:138
+#: src/features/record/record.tab.ts:128
+msgid "Value"
+msgstr "値"
+
+#: src/features/code/code.result.ts:139
+msgid "Show as"
+msgstr "表示形式"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy as CSV, Markdown or JSON"
+msgstr "CSV、Markdown、JSON としてコピー"
+
+#: src/features/code/code.result.ts:140
+msgid "Copy JSON"
+msgstr "JSON をコピー"
+
+#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:143
+#: src/features/view/view.tpl.html:36
+msgid "Copy"
+msgstr "コピー"
+
+#: src/features/code/code.result.ts:156
+#: src/features/code/code.result.ts:159
+msgid "Download CSV"
+msgstr "CSV をダウンロード"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows (first %s shown)"
+msgstr "%s 行（先頭 %s 行を表示）"
+
+#: src/features/code/code.result.ts:190
+msgid "%s row"
+msgstr "%s 行"
+
+#: src/features/code/code.result.ts:190
+msgid "%s rows"
+msgstr "%s 行"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s item"
+msgstr "%s 個の要素"
+
+#: src/features/code/code.result.ts:196
+#: src/ui/json-view.ts:57
+msgid "%s items"
+msgstr "%s 個の要素"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s key"
+msgstr "%s 個のキー"
+
+#: src/features/code/code.result.ts:204
+#: src/ui/json-view.ts:57
+msgid "%s keys"
+msgstr "%s 個のキー"
+
+#: src/features/code/code.result.ts:212
+msgid "%s bytes"
+msgstr "%s バイト"
+
+#: src/features/code/code.result.ts:226
+msgid "nothing"
+msgstr "値なし"
+
+#: src/features/code/code.result.ts:233
+msgid "text · %s characters"
+msgstr "テキスト · %s 文字"
+
+#: src/features/code/code.result.ts:263
 msgid "No return value: end with return … to see one."
 msgstr "戻り値がありません：値を表示するには return … で終えてください。"
 
-#: src/features/code/code.result.ts:262
-msgid "Line %s"
-msgstr "%s 行目"
-
-#: src/features/code/code.result.ts:262
-msgid "Go to Line"
-msgstr "行へ移動"
-
-#: src/features/code/code.result.ts:263
-msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
-msgstr "このページの Content-Security-Policy によりブロックされました：Odoo の前段にあるプロキシの script-src を確認してください。"
-
 #: src/features/code/code.result.ts:264
+#: src/features/code/code.result.ts:304
+msgid "ok"
+msgstr "成功"
+
+#: src/features/code/code.result.ts:269
+msgid "Dry run: the code really ran, then all its changes were rolled back."
+msgstr "ドライラン：コードは実際に実行され、その後すべての変更がロールバックされました。"
+
+#: src/features/code/code.result.ts:271
+#: src/features/code/code.result.ts:324
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "何も保存されていません：エラーによりすべての変更がロールバックされました。"
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:272
+msgid "%s call"
+msgstr "%s 回の呼び出し"
+
+#: src/features/code/code.result.ts:272
+msgid "%s calls"
+msgstr "%s 回の呼び出し"
+
+#: src/features/code/code.result.ts:273
+msgid "%s writes not sent"
+msgstr "%s 件の書き込みを未送信"
+
+#: src/features/code/code.result.ts:273
+msgid "Dry run: the writes below were not sent; later reads show the old values."
+msgstr "ドライラン：以下の書き込みは送信されていないため、その後の読み取りでは古い値が返ります。"
+
+#: src/features/code/code.result.ts:274
+msgid "%s write call"
+msgstr "%s 件の書き込み呼び出し"
+
+#: src/features/code/code.result.ts:274
+msgid "%s write calls"
+msgstr "%s 件の書き込み呼び出し"
+
+#: src/features/code/code.result.ts:275
+msgid "page refreshed"
+msgstr "ページ更新済"
+
+#: src/features/code/code.result.ts:275
+msgid "page not refreshed"
+msgstr "ページ未更新"
+
+#: src/features/code/code.result.ts:282
+#: src/features/code/code.result.ts:289
+#: src/features/code/code.result.ts:301
+#: src/features/code/code.result.ts:303
+#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:147
+msgid "Result"
+msgstr "結果"
+
+#: src/features/code/code.result.ts:283
+msgid "Output"
+msgstr "出力"
+
+#: src/features/code/code.result.ts:284
+#: src/features/perf/perf.tab.ts:137
+msgid "Calls"
+msgstr "呼び出し数"
+
+#: src/features/code/code.result.ts:321
+#: src/features/code/code.result.ts:321
+msgid "Line %s"
+msgstr "%s 行目"
+
+#: src/features/code/code.result.ts:321
+msgid "Go to Line"
+msgstr "行へ移動"
+
+#: src/features/code/code.result.ts:323
+msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
+msgstr "このページの Content-Security-Policy によりブロックされました：Odoo の前段にあるプロキシの script-src を確認してください。"
+
+#: src/features/code/code.result.ts:330
 msgid "not sent"
 msgstr "未送信"
 
-#: src/features/code/code.result.ts:270
+#: src/features/code/code.result.ts:330
 msgid "write"
 msgstr "書き込み"
 
-#: src/features/code/code.result.ts:274
-msgid "Calls (%s)"
-msgstr "呼び出し（%s）"
-
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 #: src/features/security/security.record.ts:40
 #: src/features/translations/translations.record.ts:39
 msgid "This record"
 msgstr "このレコード"
 
-#: src/features/code/code.snippets.ts:11
-#: src/features/code/code.snippets.ts:27
+#: src/features/code/code.snippets.ts:12
+#: src/features/code/code.snippets.ts:28
 msgid "every field of the record opened"
 msgstr "開いているレコードの全フィールド"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "Selected records"
 msgstr "選択したレコード"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "the records ticked in the list, else the one opened"
 msgstr "リストでチェックしたレコード、なければ開いているレコード"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Count by a field"
 msgstr "フィールドで集計"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "records per state on this model (swap state for any field)"
 msgstr "このモデルの state ごとのレコード数（state は任意のフィールドに変更可）"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "Empty field"
 msgstr "空のフィールド"
 
-#: src/features/code/code.snippets.ts:18
-#: src/features/code/code.snippets.ts:32
+#: src/features/code/code.snippets.ts:19
+#: src/features/code/code.snippets.ts:33
 msgid "records missing a value"
 msgstr "値が未設定のレコード"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "My access to this record"
 msgstr "このレコードへの自分のアクセス"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink：許可されているかどうか"
 
-#: src/features/code/code.snippets.ts:23
-#: src/features/code/code.snippets.ts:38
+#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:39
 msgid "Record of an xmlid"
 msgstr "xmlid のレコード"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Change a field (dry run first)"
 msgstr "フィールドを変更（まずドライランで）"
 
-#: src/features/code/code.snippets.ts:24
+#: src/features/code/code.snippets.ts:25
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value で書き込み（Python と同様）"
 
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:40
 msgid "a dry run rolls it back: see what it would do"
 msgstr "ドライランならロールバックされるので、何が起きるかを確認できます"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "Time a piece of code"
 msgstr "コードの実行時間を計測"
 
-#: src/features/code/code.snippets.ts:42
+#: src/features/code/code.snippets.ts:43
 msgid "how long a call takes on the server"
 msgstr "サーバでの呼び出しの所要時間"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete the snippet \"%s\"?"
 msgstr "スニペット「%s」を削除しますか？"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
 #: src/features/perf/perf.tab.ts:260
@@ -1618,206 +1624,298 @@ msgstr "スニペット「%s」を削除しますか？"
 msgid "Delete"
 msgstr "削除"
 
-#: src/features/code/code.snippets.ts:71
+#: src/features/code/code.snippets.ts:73
 msgid "Delete this snippet"
 msgstr "このスニペットを削除"
 
-#: src/features/code/code.snippets.ts:78
-msgid "Save the code as a snippet…"
-msgstr "コードをスニペットとして保存…"
-
-#: src/features/code/code.snippets.ts:91
-msgid "Available variables:"
-msgstr "利用可能な変数："
-
-#: src/features/code/code.snippets.ts:92
-msgid "the logged-in user's environment and rights; env['res.partner'] is an empty recordset"
-msgstr "ログインユーザの環境と権限。env['res.partner'] は空のレコードセットです"
-
-#: src/features/code/code.snippets.ts:93
-msgid "opened record, selected records (or the opened one), screen's model, as in a server action"
-msgstr "開いているレコード、選択したレコード（なければ開いているレコード）、画面のモデル。サーバアクションと同様"
-
-#: src/features/code/code.snippets.ts:94
-msgid "current user, current company, active companies"
-msgstr "現在のユーザ、現在の会社、有効な会社"
-
-#: src/features/code/code.snippets.ts:95
-msgid "record of an external id, if you can read it"
-msgstr "外部 ID のレコード（読み取れる場合）"
-
-#: src/features/code/code.snippets.ts:96
-#: src/features/code/code.snippets.ts:111
-msgid "shows values above the result"
-msgstr "結果の上に値を表示"
-
-#: src/features/code/code.snippets.ts:97
-msgid "x2many commands: Command.create(vals), link(id), set(ids)…"
-msgstr "x2many コマンド：Command.create(vals), link(id), set(ids)…"
-
 #: src/features/code/code.snippets.ts:99
-msgid "Recordsets:"
-msgstr "レコードセット："
+msgid "Python runs on the server as a server action, as you: it needs Settings rights."
+msgstr "Python はサーバ上でサーバアクションとして、あなたの権限で実行されます。管理設定権限が必要です。"
 
 #: src/features/code/code.snippets.ts:100
-msgid "read from the server"
-msgstr "サーバから読み取り"
-
-#: src/features/code/code.snippets.ts:101
-msgid "work like in Python"
-msgstr "Python と同様に動作"
-
-#: src/features/code/code.snippets.ts:102
-msgid "field value of a single record, as in Python; await it inside an expression"
-msgstr "単一レコードのフィールド値（Python と同様）。式の中では await してください"
-
-#: src/features/code/code.snippets.ts:103
-msgid "writes the field, like in Python"
-msgstr "フィールドに書き込み（Python と同様）"
+msgid "JavaScript runs in this page as you: Odoo checks your rights on every call."
+msgstr "JavaScript はこのページ内であなたの権限で実行されます。Odoo は呼び出しのたびに権限を確認します。"
 
 #: src/features/code/code.snippets.ts:104
-msgid "write: refused in read-only, listed but not sent in a dry run"
-msgstr "書き込み：読み取り専用では拒否、ドライランでは一覧に記録されるが送信されない"
+msgid "the ORM, as you: `env['res.partner']`, `env.user`, `env.company`, `env.ref('module.xmlid')`"
+msgstr "あなたの権限での ORM：`env['res.partner']`、`env.user`、`env.company`、`env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:105
+#: src/features/code/code.snippets.ts:115
+msgid "the record open on the page"
+msgstr "ページで開いているレコード"
+
+#: src/features/code/code.snippets.ts:106
+#: src/features/code/code.snippets.ts:116
+msgid "the records ticked in the list, else the one open"
+msgstr "リストでチェックしたレコード（なければ開いているレコード）"
+
+#: src/features/code/code.snippets.ts:107
+#: src/features/code/code.snippets.ts:117
+msgid "the page's model, without records"
+msgstr "ページのモデル（レコードなし）"
 
 #: src/features/code/code.snippets.ts:108
-msgid "Available variables (as in a server action):"
-msgstr "利用可能な変数（サーバアクションと同様）："
+msgid "a call to the server answers later: `await` it before using its value (`return` awaits for you)"
+msgstr "サーバ呼び出しは後から応答します。値を使う前に `await` してください（`return` は自動で `await` します）"
 
 #: src/features/code/code.snippets.ts:109
-msgid "the logged-in user's environment and rights (call sudo() yourself)"
-msgstr "ログインユーザの環境と権限（sudo() は自分で呼び出してください）"
+#: src/features/code/code.snippets.ts:118
+msgid "adds a line to the Output tab"
+msgstr "出力タブに 1 行追加"
 
 #: src/features/code/code.snippets.ts:110
-msgid "opened record, selected records (or the opened one), screen's model"
-msgstr "開いているレコード、選択したレコード（なければ開いているレコード）、画面のモデル"
+#: src/features/code/code.snippets.ts:119
+msgid "the value to show: rows and recordsets come out as a table"
+msgstr "表示する値：行とレコードセットはテーブルになります"
 
-#: src/features/code/code.snippets.ts:112
-msgid "the value to show"
-msgstr "表示する値"
+#: src/features/code/code.snippets.ts:111
+#: src/features/code/code.snippets.ts:120
+msgid "x2many commands: `Command.create(vals)`, `link(id)`, `set(ids)`…"
+msgstr "x2many コマンド：`Command.create(vals)`, `link(id)`, `set(ids)`…"
 
-#: src/features/code/code.snippets.ts:113
+#: src/features/code/code.snippets.ts:114
+msgid "the ORM, as you (call `sudo()` yourself): `env['res.partner']`, `env.user`, `env.ref('module.xmlid')`"
+msgstr "あなたの権限での ORM（`sudo()` は自分で呼び出してください）：`env['res.partner']`、`env.user`、`env.ref('module.xmlid')`"
+
+#: src/features/code/code.snippets.ts:121
 msgid "as in a server action"
 msgstr "サーバアクションと同様"
 
-#: src/features/code/code.snippets.ts:115
-msgid "Runs:"
-msgstr "実行モード："
+#: src/features/code/code.snippets.ts:122
+msgid "Odoo's sandbox: no `import`, no `__dunder__` names"
+msgstr "Odoo のサンドボックス：`import` 不可、`__dunder__` 名は不可"
 
-#: src/features/code/code.snippets.ts:116
+#: src/features/code/code.snippets.ts:127
+#: src/features/code/code.tab.ts:38
+#: src/features/view/view.tpl.html:86
+msgid "Read-only"
+msgstr "読み取り専用"
+
+#: src/features/code/code.snippets.ts:127
+msgid "a call that writes is refused before it is sent"
+msgstr "書き込む呼び出しは送信前に拒否されます"
+
+#: src/features/code/code.snippets.ts:128
+#: src/features/code/code.snippets.ts:132
+#: src/features/code/code.tab.ts:38
+#: src/features/code/code.tab.ts:39
+msgid "Dry run"
+msgstr "ドライラン"
+
+#: src/features/code/code.snippets.ts:128
+msgid "writes are listed under Calls, not sent: later reads show the old values"
+msgstr "書き込みは呼び出し数タブに記録されますが送信されません。その後の読み取りでは古い値が返ります"
+
+#: src/features/code/code.snippets.ts:129
+#: src/features/code/code.tab.ts:38
+msgid "Allow writes"
+msgstr "書き込み許可"
+
+#: src/features/code/code.snippets.ts:129
+msgid "each write is sent and saved at once"
+msgstr "書き込みはそれぞれ送信され、すぐに保存されます"
+
+#: src/features/code/code.snippets.ts:132
 msgid "runs for real, then everything is rolled back: try a write and see"
 msgstr "実際に実行してから、すべてをロールバック：書き込みを試して結果を確認できます"
 
-#: src/features/code/code.snippets.ts:117
-#: src/features/code/code.tab.ts:34
+#: src/features/code/code.snippets.ts:133
+#: src/features/code/code.tab.ts:39
 msgid "Commit"
 msgstr "コミット"
 
-#: src/features/code/code.snippets.ts:117
-msgid "saved at once; an error rolls back all changes"
-msgstr "即座に保存。エラー時はすべての変更をロールバック"
+#: src/features/code/code.snippets.ts:133
+msgid "saved when the run ends; an error saves nothing"
+msgstr "実行の終了時に保存。エラーがあれば何も保存されません"
 
-#: src/features/code/code.snippets.ts:118
-msgid "Odoo's sandbox: no import, no dunder (__x__) names; Settings rights needed"
-msgstr "Odoo のサンドボックス：import 不可、dunder (__x__) 名は不可。管理設定権限が必要"
+#: src/features/code/code.snippets.ts:137
+msgid "run"
+msgstr "実行"
 
 #: src/features/code/code.snippets.ts:138
-msgid "Suggestions: env[' (models), '… (fields), . (methods and fields); ↑ ↓ Enter / Tab, Esc, Ctrl+Space. ⌘/Ctrl+Enter runs."
-msgstr "候補：env[' でモデル、'… でフィールド、. でメソッドとフィールド。↑ ↓ Enter / Tab、Esc、Ctrl+Space。⌘/Ctrl+Enter で実行。"
+msgid "suggestions; they open by themselves after `env['`, a quote, a dot"
+msgstr "候補。`env['`、引用符、ドットの後に自動で開きます"
 
-#: src/features/code/code.tab.ts:29
+#: src/features/code/code.snippets.ts:139
+msgid "pick a suggestion (Tab too); Esc closes them"
+msgstr "候補を選択（Tab も可）。Esc で閉じます"
+
+#: src/features/code/code.snippets.ts:140
+msgid "indent; Enter keeps the indent"
+msgstr "インデント。Enter はインデントを保持します"
+
+#: src/features/code/code.snippets.ts:141
+msgid "leave the editor"
+msgstr "エディタから出る"
+
+#: src/features/code/code.snippets.ts:171
+msgid "Five users, as a table. It only reads, so it runs on any database."
+msgstr "ユーザー 5 人をテーブルで表示。読み取りだけなので、どのデータベースでも実行できます。"
+
+#: src/features/code/code.snippets.ts:173
+msgid "Example code"
+msgstr "サンプルコード"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Insert into editor"
+msgstr "エディタに挿入"
+
+#: src/features/code/code.snippets.ts:174
+msgid "Replaces the code in the editor; ⌘/Ctrl+Z brings it back"
+msgstr "エディタのコードを置き換えます。⌘/Ctrl+Z で元に戻せます"
+
+#: src/features/code/code.snippets.ts:175
+msgid "What your code has"
+msgstr "コードで使えるもの"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Modes"
+msgstr "モード"
+
+#: src/features/code/code.snippets.ts:175
+msgid "Keys"
+msgstr "キー"
+
+#: src/features/code/code.tab.ts:34
 msgid "// JavaScript with env, record, records, model, print, Command. ⌘/Ctrl+Enter runs it."
 msgstr "// env, record, records, model, print, Command が使える JavaScript。⌘/Ctrl+Enter で実行。"
 
-#: src/features/code/code.tab.ts:30
+#: src/features/code/code.tab.ts:35
 msgid "# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it."
 msgstr "# env, record, records, model, print, Command が使える Python。値を return してください。⌘/Ctrl+Enter で実行。"
 
-#: src/features/code/code.tab.ts:71
+#: src/features/code/code.tab.ts:91
 msgid "Runs as %s (uid %s): their access rights, record rules and companies apply."
 msgstr "%s（uid %s）として実行：そのユーザのアクセス権、レコードルール、会社が適用されます。"
 
-#: src/features/code/code.tab.ts:73
+#: src/features/code/code.tab.ts:92
+msgid "Writes are saved"
+msgstr "書き込みは保存されます"
+
+#: src/features/code/code.tab.ts:94
+msgid "Line and column of the caret"
+msgstr "キャレットの行と列"
+
+#: src/features/code/code.tab.ts:102
 msgid "Runs on:"
 msgstr "実行対象："
 
-#: src/features/code/code.tab.ts:80
+#: src/features/code/code.tab.ts:105
+#: src/features/code/code.tab.ts:105
 msgid "Read the selection again"
 msgstr "選択を再読み込み"
 
-#: src/features/code/code.tab.ts:91
 #: src/features/code/code.tab.ts:108
-msgid "Run"
-msgstr "実行"
+msgid "Ln %s, Col %s"
+msgstr "行 %s、列 %s"
 
-#: src/features/code/code.tab.ts:91
+#: src/features/code/code.tab.ts:119
 msgid "Run (⌘/Ctrl+Enter)"
 msgstr "実行（⌘/Ctrl+Enter）"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:120
+msgid "Mode"
+msgstr "モード"
+
+#: src/features/code/code.tab.ts:125
 msgid "Auto Refresh"
 msgstr "自動更新"
 
-#: src/features/code/code.tab.ts:94
+#: src/features/code/code.tab.ts:126
 msgid "After a run that writes, reload the view's data (soft_reload), not the whole page"
 msgstr "書き込みを伴う実行の後、ページ全体ではなくビューのデータを再読み込み (soft_reload)"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:137
+msgid "%s: what the code writes is saved"
+msgstr "%s：コードの書き込みは保存されます"
+
+#: src/features/code/code.tab.ts:138
+msgid "Run"
+msgstr "実行"
+
+#: src/features/code/code.tab.ts:140
+msgid "Mode: %s"
+msgstr "モード：%s"
+
+#: src/features/code/code.tab.ts:167
+msgid "Python: on the server, as a server action"
+msgstr "Python：サーバー上でサーバーアクションとして実行"
+
+#: src/features/code/code.tab.ts:168
+msgid "JavaScript: in the page, over call_kw"
+msgstr "JavaScript：ページ内で call_kw 経由で実行"
+
+#: src/features/code/code.tab.ts:176
+#: src/features/code/code.tab.ts:195
 msgid "Snippets"
 msgstr "スニペット"
 
-#: src/features/code/code.tab.ts:133
+#: src/features/code/code.tab.ts:176
 msgid "Built-in snippets and the ones you saved for this Odoo"
 msgstr "組み込みのスニペットと、この Odoo 用に保存したスニペット"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
+#: src/features/code/code.tab.ts:195
 msgid "History"
 msgstr "履歴"
 
-#: src/features/code/code.tab.ts:134
+#: src/features/code/code.tab.ts:177
 msgid "Inspect recent runs, restore code, or save a run as a snippet"
 msgstr "最近の実行を確認、コードを復元、または実行をスニペットとして保存"
 
-#: src/features/code/code.tab.ts:135
-msgid "Guide: available variables, recordset API, examples"
-msgstr "ガイド：利用可能な変数、レコードセット API、例"
+#: src/features/code/code.tab.ts:178
+#: src/features/code/code.tab.ts:195
+msgid "Guide"
+msgstr "ガイド"
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:178
+msgid "Guide: an example to try, what your code has, modes, keys"
+msgstr "ガイド：試せる例、コードで使えるもの、モード、キー"
+
+#: src/features/code/code.tab.ts:185
+#: src/features/code/code.tab.ts:185
+msgid "Save the code as a snippet…"
+msgstr "コードをスニペットとして保存…"
+
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Name of the snippet:"
 msgstr "スニペットの名前："
 
-#: src/features/code/code.tab.ts:160
-#: src/features/code/code.tab.ts:171
+#: src/features/code/code.tab.ts:186
+#: src/features/code/code.tab.ts:208
 msgid "Save Snippet"
 msgstr "スニペットを保存"
 
-#: src/features/code/code.tab.ts:217
+#: src/features/code/code.tab.ts:272
 msgid "Python runs as a server action: it needs Settings rights (base.group_system)."
 msgstr "Python はサーバアクションとして実行されるため、管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/code/code.tpl.html:21
+#: src/features/code/code.tab.ts:354
+#: src/features/code/code.tab.ts:365
+msgid "Resize the editor"
+msgstr "エディタのサイズを変更"
+
+#: src/features/code/code.tab.ts:375
+msgid "Resize the pane"
+msgstr "ペインのサイズを変更"
+
+#: src/features/code/code.tpl.html:33
 msgid "Suggestions"
 msgstr "候補"
 
-#: src/features/code/code.tpl.html:91
-msgid "Last 20 completed runs for this database and user; lost when the panel closes."
-msgstr "このデータベースとユーザで完了した直近 20 件の実行。パネルを閉じると消えます。"
+#: src/features/code/code.tpl.html:52
+msgid "Try it"
+msgstr "試してみる"
 
-#: src/features/code/code.tpl.html:91
+#: src/features/code/code.tpl.html:57
+msgid "then ⌘/Ctrl+Enter to run"
+msgstr "続けて ⌘/Ctrl+Enter で実行"
+
+#: src/features/code/code.tpl.html:111
 msgid "Clear history"
 msgstr "履歴をクリア"
-
-#: src/features/code/code.tpl.html:103
-msgid "Executed code"
-msgstr "実行したコード"
-
-#: src/features/code/code.tpl.html:105
-msgid "Restore only fills the editor, with writes off. Nothing runs until you click Run."
-msgstr "復元はエディタに入力するだけで、書き込みはオフになります。実行をクリックするまで何も実行されません。"
-
-#: src/features/code/code.tpl.html:106
-msgid "Values as saved; field labels and record names are not read again."
-msgstr "保存時の値です。フィールドラベルとレコード名は再読み込みされません。"
 
 #: src/features/menus/menus.logic.ts:11
 msgid "Database Structure"
@@ -2265,10 +2363,6 @@ msgid "Method / route"
 msgstr "メソッド / ルート"
 
 #: src/features/perf/perf.tab.ts:137
-msgid "Calls"
-msgstr "呼び出し数"
-
-#: src/features/perf/perf.tab.ts:137
 msgid "Sum of times"
 msgstr "合計時間"
 
@@ -2576,10 +2670,6 @@ msgstr "フィールド"
 #: src/features/record/record.tab.ts:128
 msgid "Type"
 msgstr "タイプ"
-
-#: src/features/record/record.tab.ts:128
-msgid "Value"
-msgstr "値"
 
 #: src/features/record/record.tab.ts:128
 #: src/features/record/record.tab.ts:128
@@ -3693,11 +3783,6 @@ msgstr "%s は拒否"
 msgid "Not certain: a rule could not be checked"
 msgstr "不確定：確認できないルールがあります"
 
-#: src/features/security/security.record.ts:146
-#: src/features/security/security.record.ts:147
-msgid "Result"
-msgstr "結果"
-
 #: src/features/security/security.record.ts:148
 msgid "Odoo's own answer for you, same companies"
 msgstr "あなたに対する Odoo 自身の回答（同じ会社で）"
@@ -4750,15 +4835,15 @@ msgstr "Odoo のバージョンを読み取れません（%s）。"
 msgid "not %s"
 msgstr "%s 以外"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s field"
 msgstr "%s 個のフィールド"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s fields"
 msgstr "%s 個のフィールド"
 
-#: src/ui/cards.ts:98
+#: src/ui/cards.ts:99
 msgid "%s/%s fields"
 msgstr "%s/%s 個のフィールド"
 
@@ -4770,15 +4855,15 @@ msgstr "トレースバック"
 msgid "Click to copy"
 msgstr "クリックでコピー"
 
-#: src/ui/components.tpl.html:57
+#: src/ui/components.tpl.html:59
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/ui/components.tpl.html:182
+#: src/ui/components.tpl.html:190
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/components.ts:142
+#: src/ui/components.ts:176
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s を開く"
 

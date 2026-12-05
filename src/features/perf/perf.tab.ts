@@ -39,7 +39,7 @@ export const perfTab: TabModule = {
       const root = box();
       root.className = 'subview';
       section.append(root);
-      fill(root, () => build(page, odoo, s, call, () => draw()));
+      fill(root, () => build(page, odoo, s, call, () => draw()), 'rows');
     };
     draw(handed);
   },

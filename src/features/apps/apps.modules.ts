@@ -170,7 +170,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     const tools = toolbar();
     tools.append(bar.root);
     return box(tools, warn, md.root, p.bar);
-  });
+  }, 'rows');
 }
 
 /** The version installed; ⚠ when the manifest on disk is newer (the code changed, not upgraded) or older. */
