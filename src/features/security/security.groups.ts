@@ -11,7 +11,7 @@
 import type { Json } from '../../contracts/json.ts';
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
-import { fill, rememberedOpen, section } from '../../ui/cards.ts';
+import { fill, part, section } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
 import { filterBar, frag, note, segmented } from '../../ui/parts.ts';
@@ -20,7 +20,7 @@ import {
 } from './security.data.ts';
 import { byApp, copyGroups, directGroups, impliedBy, newGrants, shortGroupName, userRisks, type AclRow } from './security.logic.ts';
 import { afterWrite, stopTrying, tryGroup, type SecurityCtx } from './security.state.ts';
-import { box, button, domainDetail, errBoxTo, findings, mark, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
+import { box, button, domainDetail, errBoxTo, findings, mark, marksTable, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 import { tablePane } from '../../ui/lists.ts';
 
@@ -124,7 +124,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
         const rows: MxRow[] = d.acls.filter((a) => a.model_id).sort((x, y) => (x.model_id ? x.model_id[1] : '').localeCompare(y.model_id ? y.model_id[1] : ''))
           .map((a) => ({ label: [a.model_id ? a.model_id[1] : '?'], sub: a.model_id ? tech.get(a.model_id[0]) : undefined,
             cells: MODES.map((m) => (a[`perm_${m}`] ? { v: true, title: _t('This group may %s', modeLabel(m).toLowerCase()) } : { v: 'na' as const, title: _t('Not granted by this group') })) }));
-        return matrix(_t('Model'), modeHeads(), [{ rows }]);
+        return marksTable(_t('Model'), modeHeads(), [{ rows }]);
       }));
 
       // its record rules, their domains evaluated for the user
@@ -137,7 +137,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
           cells: MODES.map((m) => (r[`perm_${m}`] ? { v: true, title: _t('The rule covers this operation') } : { v: 'na' as const, title: _t('The rule doesn\'t cover this operation') })),
           detail: () => domainDetail(r.domain_force || '[]', evaluated.get(r.id)),
         }));
-        return frag(matrix(_t('Rule'), modeHeads(), [{ rows }]),
+        return frag(marksTable(_t('Rule'), modeHeads(), [{ rows }]),
           legend(_t('A record must match every global rule and one of the user\'s group rules. Click a rule for its domain, evaluated for %s.', sim.user.name)));
       }));
 
@@ -169,20 +169,14 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
 
 const legend = (text: string) => { const n = note(text); n.classList.add('legend'); return n; };
 
-/** A part of the group opened: folded unless the user left it open last time (remembered per part), its content
- * built on the first opening. */
+/** A part of the group opened: a section folding by its title line (cards.ts → part), folded unless the user left it
+ * open last time (remembered per part), its content built on the first opening. */
 function fold(key: string, name: string, count: string, build: () => Node | Promise<Node>): HTMLElement {
-  const r = tpl('fold', { title: HTMLSpanElement, count: HTMLSpanElement, body: HTMLDivElement }).refs;
-  const d = r.title.closest('details')!;
-  r.title.textContent = name;
-  r.count.textContent = count ? ` · ${count}` : '';
-  const state = rememberedOpen(`security:group-${key}`, false);
-  let built = false;
-  const load = () => { if (d.open && !built) { built = true; fill(r.body, build); } };
-  d.addEventListener('toggle', () => { state.remember(d.open); load(); });
-  d.open = state.open;
-  load();
-  return d;
+  const p = part(box(), key, name, false, `security:group-${key}`); // put in the pane's box by the caller, in its order
+  if (count) p.note.textContent = count;
+  else p.note.remove();
+  p.lazy(() => fill(p.body, build));
+  return p.part;
 }
 
 const directOf = (u: Simulated, graph: GroupGraph, c: SecurityCtx) =>
@@ -259,5 +253,5 @@ function copyBlock(sim: Simulated, other: Simulated, graph: GroupGraph, c: Secur
     button(_t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length), async () => { if (await confirmAction(confirmText(same), _t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length))) write(c, out, sim.user.id, same.commands); }),
   );
   actionsRow.className = 'row';
-  return section(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name), [matrix(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow]).root;
+  return section(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name), [marksTable(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow]).root;
 }

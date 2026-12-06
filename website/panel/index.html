@@ -303,15 +303,16 @@
               <dl class="facts">
                 <div class="fact"><dt>User</dt><dd><span class="row who"><button type="button" class="user-name" tabindex="-1">Marc Demo</button><span class="muted">demo · #6 · 10 groups</span><button type="button" class="chip" tabindex="-1">My User</button></span><span class="row user-pick"><span class="user-search"><input type="search" spellcheck="false" placeholder="Search a user by name or login…" aria-label="Search a user by name or login…" tabindex="-1"></span></span></dd></div>
                 <div class="fact"><dt>Compare with</dt><dd><span class="row user-pick"><span class="user-search"><input type="search" spellcheck="false" placeholder="Another user, to compare…" aria-label="Another user, to compare…" tabindex="-1"></span></span></dd></div>
-                <div class="fact"><dt></dt><dd><label class="check archived-box"><input type="checkbox" tabindex="-1"> <span>Archived too</span></label></dd></div>
+                <div class="fact"><dt></dt><dd><label class="check archived-box"><input type="checkbox" tabindex="-1"> <span>Archived too</span></label><button type="button" class="chip sec-close" tabindex="-1">Close</button></dd></div>
               </dl>
             </details>
             <div></div>
           </div>
         </div>
         <div class="subview-body">
+          <div class="split"><div class="split-main">
           <section class="section"><div class="section-body">
-            <table class="matrix">
+            <table class="matrix tracks" style="--mx-n: 4;">
               <thead>
                 <tr>
                   <th>This record</th>
@@ -324,7 +325,7 @@
               <tbody>
                 <tr class="result">
                   <td class="mx-label">
-                    <div class="row">Result</div>
+                    <div class="mx-name"><div class="mx-text"><div class="row">Result</div></div></div>
                   </td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
@@ -338,8 +339,7 @@
                 </tr>
                 <tr class="off">
                   <td class="mx-label">
-                    <div class="row"><span class="mark no"><span class="ic" data-icon="ring">○</span></span>Sales / Administrator</div>
-                    <div class="meta">sale.<wbr>order.<wbr>manager</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Sales / Administrator</div><div class="meta">sale.<wbr>order.<wbr>manager</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -348,8 +348,7 @@
                 </tr>
                 <tr>
                   <td class="mx-label">
-                    <div class="row"><span class="mark has"><span class="ic" data-icon="dot">●</span></span>Invoicing / Invoicing</div>
-                    <div class="meta">sale.<wbr>order</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark has"><span class="ic" data-icon="dot">●</span></span></span><div class="mx-text"><div class="row">Invoicing / Invoicing</div><div class="meta">sale.<wbr>order</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -358,8 +357,7 @@
                 </tr>
                 <tr class="off">
                   <td class="mx-label">
-                    <div class="row"><span class="mark no"><span class="ic" data-icon="ring">○</span></span>User types / Portal</div>
-                    <div class="meta">sale.<wbr>order.<wbr>portal</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">User types / Portal</div><div class="meta">sale.<wbr>order.<wbr>portal</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym na">·</span></td>
@@ -368,8 +366,7 @@
                 </tr>
                 <tr class="off">
                   <td class="mx-label">
-                    <div class="row"><span class="mark no"><span class="ic" data-icon="ring">○</span></span>Technical / Show Accounting Features - Readonly</div>
-                    <div class="meta">sale.<wbr>order.<wbr>accountant</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Technical / Show Accounting Features - Readonly</div><div class="meta">sale.<wbr>order.<wbr>accountant</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym na">·</span></td>
@@ -378,8 +375,7 @@
                 </tr>
                 <tr class="off">
                   <td class="mx-label">
-                    <div class="row"><span class="mark no"><span class="ic" data-icon="ring">○</span></span>Technical / Show Full Accounting Features</div>
-                    <div class="meta">sale.<wbr>order.<wbr>accountant</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Technical / Show Full Accounting Features</div><div class="meta">sale.<wbr>order.<wbr>accountant</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -388,8 +384,7 @@
                 </tr>
                 <tr>
                   <td class="mx-label">
-                    <div class="row"><span class="mark has"><span class="ic" data-icon="dot">●</span></span>Sales / User: Own Documents Only</div>
-                    <div class="meta">sale.<wbr>order</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark has"><span class="ic" data-icon="dot">●</span></span></span><div class="mx-text"><div class="row">Sales / User: Own Documents Only</div><div class="meta">sale.<wbr>order</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -398,7 +393,7 @@
                 </tr>
                 <tr class="sum">
                   <td class="mx-label">
-                    <div class="row">Result for the user</div>
+                    <div class="mx-name"><div class="mx-text"><div class="row">Result for the user</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -412,8 +407,7 @@
                 </tr>
                 <tr class="opens" aria-expanded="false" tabindex="-1">
                   <td class="mx-label">
-                    <div class="row">Sales Order multi-company</div>
-                    <div class="meta">every user</div>
+                    <div class="mx-name"><div class="mx-text"><div class="row">Sales Order multi-company</div><div class="meta">every user</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -427,8 +421,7 @@
                 </tr>
                 <tr class="off opens" aria-expanded="false" tabindex="-1">
                   <td class="mx-label">
-                    <div class="row"><span class="mark no"><span class="ic" data-icon="ring">○</span></span>Portal Personal Quotations/Sales Orders</div>
-                    <div class="meta">User types / Portal</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Portal Personal Quotations/Sales Orders</div><div class="meta">User types / Portal</div></div></div>
                   </td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
@@ -437,8 +430,7 @@
                 </tr>
                 <tr class="opens" aria-expanded="false" tabindex="-1">
                   <td class="mx-label">
-                    <div class="row"><span class="mark has"><span class="ic" data-icon="dot">●</span></span>Personal Orders</div>
-                    <div class="meta">Sales / User: Own Documents Only</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark has"><span class="ic" data-icon="dot">●</span></span></span><div class="mx-text"><div class="row">Personal Orders</div><div class="meta">Sales / User: Own Documents Only</div></div></div>
                   </td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
@@ -447,8 +439,7 @@
                 </tr>
                 <tr class="off opens" aria-expanded="false" tabindex="-1">
                   <td class="mx-label">
-                    <div class="row"><span class="mark no"><span class="ic" data-icon="ring">○</span></span>All Orders</div>
-                    <div class="meta">Sales / User: All Documents</div>
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">All Orders</div><div class="meta">Sales / User: All Documents</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
@@ -457,7 +448,7 @@
                 </tr>
                 <tr class="sum">
                   <td class="mx-label">
-                    <div class="row">Result for the user</div>
+                    <div class="mx-name"><div class="mx-text"><div class="row">Result for the user</div></div></div>
                   </td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
                   <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
@@ -468,8 +459,9 @@
             </table>
             <div class="note legend"><span class="ic" data-icon="check">✓</span> allowed / matches · <span class="ic" data-icon="close">✗</span> refused / no match · · does not apply · ? unknown · <span class="ic" data-icon="dot">●</span> the user has the group · <span class="ic" data-icon="ring">○</span> not. Click a rule for its domain.</div>
           </div></section>
+          </div><aside class="split-aside"><div class="split-inner" style="--stick-top: 36px;">
           <section class="section"><div class="section-head"><h3>To allow it</h3></div><div class="section-body">
-            <table class="matrix">
+            <table class="matrix tracks" style="--mx-n: 4;">
               <thead>
                 <tr>
                   <th>Group to add</th>
@@ -482,7 +474,7 @@
               <tbody>
                 <tr class="opens" aria-expanded="false" tabindex="-1">
                   <td class="mx-label">
-                    <div class="row">Sales / User: All Documents<button type="button" class="chip" tabindex="-1">Try</button></div>
+                    <div class="mx-name"><div class="mx-text"><div class="row">Sales / User: All Documents<button type="button" class="chip" tabindex="-1">Try</button></div></div></div>
                   </td>
                   <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
@@ -491,8 +483,7 @@
                 </tr>
                 <tr class="opens" aria-expanded="false" tabindex="-1">
                   <td class="mx-label">
-                    <div class="row">Sales / Administrator<button type="button" class="chip" tabindex="-1">Try</button></div>
-                    <div class="meta">also adds: Sales / User: All Documents</div>
+                    <div class="mx-name"><div class="mx-text"><div class="row">Sales / Administrator<button type="button" class="chip" tabindex="-1">Try</button></div><div class="meta">also adds: Sales / User: All Documents</div></div></div>
                   </td>
                   <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
                   <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
@@ -510,6 +501,7 @@
               <div class="row mt"><button type="button" class="btn primary" tabindex="-1">Diagnose</button><span class="error"></span></div>
             </div>
           </details>
+          </div></aside></div>
         </div>
       </div>
     </section>

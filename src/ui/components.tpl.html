@@ -87,6 +87,10 @@
 <template data-tpl="table-pane">
   <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
 </template>
+<!-- A view's main column and its aside (cards.ts → split): what explains or fixes the answer, beside its tables. -->
+<template data-tpl="split">
+  <div class="split" data-ref="root"><div class="split-main" data-ref="main"></div><aside class="split-aside"><div class="split-inner" data-ref="inner"></div></aside></div>
+</template>
 
 <!-- Search box of a filtered list (cards.ts → filterBox); placeholder set by the code. -->
 <template data-tpl="filter">
@@ -304,8 +308,9 @@
 <template data-tpl="mx-section">
   <tbody data-ref="body"><tr class="mx-section" data-ref="row"><th data-ref="title"><span data-ref="text"></span><span class="mx-note" data-ref="note"></span></th></tr></tbody>
 </template>
+<!-- A row: its name (the marks before it in a slot of their own, so its second line starts under the name), its cells. -->
 <template data-tpl="mx-row">
-  <tr data-ref="row"><td class="mx-label" data-ref="label"><div class="row" data-ref="main"></div><div class="meta" data-ref="sub"></div></td></tr>
+  <tr data-ref="row"><td class="mx-label" data-ref="label"><div class="mx-name"><span class="mx-marks" data-ref="marks"></span><div class="mx-text"><div class="row" data-ref="main"></div><div class="meta" data-ref="sub"></div></div></div></td></tr>
 </template>
 <template data-tpl="mx-cell">
   <td class="c" data-ref="cell"></td>

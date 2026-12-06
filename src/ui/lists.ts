@@ -194,11 +194,26 @@ export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
 }
 
 /** A table (matrix.ts) and the pane its opened row shows in: `list` takes the table, `pane` goes to matrix() and shows
- * `hint` until a row is opened. */
-export function tablePane(hint: string) {
+ * `hint` until a row is opened. Wide, the table has two fifths of the width; `fit`: as wide as its tracks (a table of
+ * marks: panel.css, .tracks), the pane the rest. */
+export function tablePane(hint: string, fit = false) {
   const r = tpl('table-pane', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
+  if (fit) r.root.classList.add('fit');
   initPane(r.pane, empty(hint));
   stickUnder(r.pane);
+  return r;
+}
+
+type Child = Node | null | undefined | false;
+
+/** A view's main column and its aside (docs/UI.md → The wide panel): wide, side by side while both fit, the main as wide
+ * as its tables and the aside the rest, its content sticking under the bars (scrolling by itself when taller than the
+ * window); the aside under the main when they don't fit; narrow, their sections one after the other (panel.css). */
+export function split(main: readonly Child[], aside: readonly Child[]) {
+  const r = tpl('split', { root: HTMLDivElement, main: HTMLDivElement, inner: HTMLDivElement }).refs;
+  r.main.append(...main.filter((n): n is Node => !!n));
+  r.inner.append(...aside.filter((n): n is Node => !!n));
+  stickUnder(r.inner);
   return r;
 }
 

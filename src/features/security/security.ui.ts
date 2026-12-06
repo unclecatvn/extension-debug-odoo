@@ -6,7 +6,7 @@ import { MODES, type Mode } from '../../odoo/models.ts';
 import { errBox, marks, pill, type PillKind } from '../../ui/components.ts';
 import { domainView, pyCode } from '../../ui/domain-view.ts';
 import { templates } from '../../ui/template.ts';
-import { symbol } from '../../ui/matrix.ts';
+import { matrix, symbol, type MxSection } from '../../ui/matrix.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { keyGroups, searchUsers } from './security.data.ts';
 import { shortError, type Finding, type Level } from './security.logic.ts';
@@ -67,9 +67,21 @@ export function domainDetail(domain: string, ev: { domain: unknown } | { error: 
   return d.box;
 }
 
-/** Key / value lines, each value as its type reads best: a boolean as ✓ / ✗, a number or identifier in code font. */
-export function facts(entries: [string, unknown][]): HTMLElement {
-  const { list, fact } = factList();
+/** A table of marks (matrix.ts) on the tracks every table of the tab shares (panel.css, .tracks): its name column 360px,
+ * a mark 58px, 96px when `people` name the columns. Wide, the tables of a view line up, and filtering or folding moves
+ * no column. */
+export function marksTable(first: string, heads: readonly string[], sections: readonly MxSection[],
+  o: { focus?: number; pane?: HTMLElement; numeric?: readonly number[]; people?: boolean } = {}): HTMLTableElement {
+  const t = matrix(first, heads, sections, o.focus ?? -1, false, o.pane, o.numeric);
+  t.classList.add('tracks');
+  if (o.people) t.style.setProperty('--mx-c', '96px');
+  return t;
+}
+
+/** Key / value lines, each value as its type reads best: a boolean as ✓ / ✗, a number or identifier in code font.
+ * `codeKeys`: the keys are identifiers (session_info's): as written, in the code font. */
+export function facts(entries: [string, unknown][], codeKeys = false): HTMLElement {
+  const { list, fact } = factList(codeKeys ? 'value-facts' : '');
   for (const [k, v] of entries) {
     if (typeof v === 'boolean') fact(k, symbol(v));
     else if (v instanceof Node) fact(k, v);

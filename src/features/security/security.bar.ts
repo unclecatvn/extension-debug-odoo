@@ -14,9 +14,17 @@ import { facts } from '../../ui/parts.ts';
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
   const r = tpl('bar', { bar: HTMLDivElement, fold: HTMLDetailsElement, summary: HTMLSpanElement, facts: HTMLDListElement }).refs;
-  // set once, the settings fold to one line: the answer below comes first (docs/UI.md → Principles)
+  // set once, the settings fold to one line: the answer below comes first (docs/UI.md → Principles). Unfolded, the line
+  // gives way to the facts, which say who it is (once); Close folds them back
   r.fold.open = !!s.barOpen;
-  r.fold.addEventListener('toggle', () => { s.barOpen = r.fold.open; });
+  const head = r.fold.querySelector('summary')!;
+  let byUser = false;
+  head.addEventListener('click', () => { byUser = true; });
+  r.fold.addEventListener('toggle', () => {
+    s.barOpen = r.fold.open;
+    if (r.fold.open && byUser) r.bar.querySelector<HTMLInputElement>('.user-search input')?.focus(); // the line clicked is gone: on to the search
+    byUser = false;
+  });
   const { list, fact } = facts();
   r.facts.replaceWith(list);
   const archived = { value: s.archived, set: (v: boolean) => { s.archived = v; } };
@@ -63,7 +71,9 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   arch.box.checked = archived.value;
   arch.box.addEventListener('change', () => archived.set(arch.box.checked));
   arch.label.title = _t('Include archived users in both searches');
-  fact('').append(arch.label);
+  const close = button(_t('Close'), () => { r.fold.open = false; head.focus(); }, 'chip');
+  close.classList.add('sec-close');
+  fact('').append(arch.label, close);
 
   parent.append(r.bar);
   void c.sim.then(async (sim) => {

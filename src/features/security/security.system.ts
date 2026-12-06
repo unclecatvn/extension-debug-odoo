@@ -1,6 +1,7 @@
-// Security tab, view "System": the logged-in session (whoever is simulated above), Become Superuser, the system
-// parameters (secrets masked), and a check of what the instance exposes on the web: HTTPS, the session cookie's flags,
-// security headers, the database manager (read from its markup: the same in every language), list_db, the version.
+// Security tab, view "System": the logged-in session (whoever is simulated above), Become Superuser, beside it (wide) a
+// check of what the instance exposes on the web: HTTPS, the session cookie's flags, security headers, the database
+// manager (read from its markup: the same in every language), list_db, the version; then the system parameters (secrets
+// masked).
 // odoo.conf itself is never served over HTTP: it holds admin_passwd and db_password.
 import { cookieFlags } from '../../extension/cookies.ts';
 import { cached, uncache } from '../../extension/page-cache.ts';
@@ -12,45 +13,52 @@ import { call } from '../../odoo/rpc.ts';
 import { fill, section } from '../../ui/cards.ts';
 import { copyable, details, empty, odooLink, pre } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
-import { filterBar, frag, note } from '../../ui/parts.ts';
+import { split } from '../../ui/lists.ts';
+import { filterBar, frag, note, text } from '../../ui/parts.ts';
 import { pageCompanies, pageProbe } from './security.injected.ts';
 import { checkInstance, companyTree, managerState, type UserCompanies } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { box, button, facts, findings, title } from './security.ui.ts';
+import { box, button, facts, findings, marksTable, title } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuristic: the value still shows when the row opens
 
 export function systemView(body: HTMLElement, c: SecurityCtx) {
   body.append(
-    built(_t('Session'), session),
+    // the session, and beside it (wide) what the instance exposes: the answer of this view in sight at once
+    split([built(_t('Session'), (_, s) => session(s))], [built(_t('Server check'), (again) => instanceCheck(c, again))]).root,
     built(_t('System parameters (ir.config_parameter)'), () => params(c.page.origin)),
-    built(_t('Server check'), (again) => instanceCheck(c, again)),
   );
 }
 
+type Section = ReturnType<typeof section>;
+
 /** A section whose body is built at once (each its own wait); `again` builds it anew. */
-function built(name: string, build: (again: () => void) => Promise<Node>): Node {
+function built(name: string, build: (again: () => void, s: Section) => Promise<Node>): Node {
   const s = section(name);
-  const run = () => fill(s.body, () => build(run));
+  const run = () => fill(s.body, () => build(run, s));
   run();
   return s.root;
 }
 
-async function session(): Promise<Node> {
+async function session(s: Section): Promise<Node> {
   const i = await sessionInfo();
+  if (i.is_system) { // apart from what only reads: at the end of the section's title line
+    const tools = box(button(_t('Become Superuser'), async () => {
+      if (await confirmAction(_t('Switch the current session to superuser (bypasses every rule)?'), _t('Become Superuser'))) void exec(pageGo, '/web/become');
+    }, 'chip', _t('Odoo\'s built-in /web/become route, base.group_system only')));
+    tools.className = 'section-tools';
+    s.head.append(tools);
+  }
   return frag(
-    facts([
-      [_t('User'), `${i.name} (#${i.uid})`], ['login', i.username], ['db', i.db], ['version', i.server_version],
+    facts([ // session_info's keys: identifiers, as written
+      ['name', `${i.name} (#${i.uid})`], ['login', i.username], ['db', i.db], ['version', i.server_version],
       ['is_admin', i.is_admin], ['is_system', i.is_system],
       ['web.base.url', i['web.base.url']], ['test_mode', !!i.test_mode], // test_mode = odoo.conf test_enable
-    ]),
+    ], true),
     title('user_context'), jsonView(i.user_context, 1),
     await companies(i.user_companies),
-    i.is_system && button(_t('Become Superuser'), async () => {
-      if (await confirmAction(_t('Switch the current session to superuser (bypasses every rule)?'), _t('Become Superuser'))) void exec(pageGo, '/web/become');
-    }, 'btn', _t('Odoo\'s built-in /web/become route, base.group_system only')),
   );
 }
 
@@ -69,7 +77,7 @@ async function companies(uc: unknown): Promise<Node> {
   }));
   const legend = note(_t('Default: the company the user starts in. On: enabled in the page\'s switcher, read by record rules.'));
   legend.classList.add('legend');
-  return frag(title(_t('Companies')), matrix(_t('Company'), ['ID', _t('Default'), _t('On')], [{ rows }], -1, false, undefined, [0]), legend);
+  return frag(title(_t('Companies')), marksTable(_t('Company'), ['ID', _t('Default'), _t('On')], [{ rows }], { numeric: [0] }), legend);
 }
 
 /** base.group_system only: said instead of an AccessError. Not cached: edited while debugging. */
@@ -77,18 +85,19 @@ async function params(origin: string): Promise<Node> {
   if (!(await sessionInfo()).is_system) return empty(_t('Needs Settings rights (base.group_system).'));
   const rows = await call<{ id: number; key: string; value: string }[]>('ir.config_parameter', 'search_read', [[]], { fields: ['key', 'value'], order: 'key' });
   if (!rows.length) return empty(_t('No parameter.'));
-  const table = matrix(_t('Key'), [''], [{
+  // a table of texts, the width of the view: the key, the value in a column of its own, the record ↗ (panel.css: a
+  // column without a title is narrow)
+  const table = matrix(_t('Key'), [_t('Value'), ''], [{
     rows: rows.map((pr): MxRow => {
       const secret = SECRET.test(pr.key);
       return {
         label: [copyable(pr.key)],
-        sub: secret ? '••••••' : pr.value || '—', // the full value (a secret too) when the row opens
         q: `${pr.key} ${secret ? '' : pr.value}`,
-        cells: [odooLink(origin, `ir.config_parameter/${pr.id}`)],
+        cells: [text(secret ? '••••••' : pr.value || '—', 'mono'), odooLink(origin, `ir.config_parameter/${pr.id}`)], // the full value (a secret too) when the row opens
         detail: () => box(copyable(pr.value, 'mono', _t('Copy the value')), pre(pr.value)),
       };
     }),
-  }]);
+  }], -1, true);
   const f = filterBar({ field: _t('Filter key / value'), count: [N_('%s parameter'), N_('%s parameters'), N_('%s of %s parameters')] });
   const apply = () => f.count(filterMatrix(table, f.input.value), rows.length);
   f.input.addEventListener('input', apply);

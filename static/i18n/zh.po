@@ -145,7 +145,7 @@ msgid "Not an Odoo page"
 msgstr "不是 Odoo 页面"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:51
+#: src/features/security/security.record.ts:53
 msgid "This page"
 msgstr "当前页面"
 
@@ -177,7 +177,7 @@ msgstr "快捷键"
 
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:242
-#: src/features/security/security.groups.ts:262
+#: src/features/security/security.groups.ts:256
 #: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "更改"
@@ -417,14 +417,14 @@ msgstr "访问控制"
 
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:120
-#: src/features/security/security.model.ts:29
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.model.ts:32
+#: src/features/security/security.record.ts:90
 msgid "Access rights (ACL)"
 msgstr "访问权限 (ACL)"
 
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:131
-#: src/features/security/security.model.ts:49
+#: src/features/security/security.model.ts:53
 msgid "Record rules"
 msgstr "记录规则"
 
@@ -705,7 +705,7 @@ msgstr "%s · 也在 %s 中"
 
 #: src/features/apps/apps.module.ts:185
 #: src/features/security/security.groups.ts:127
-#: src/features/security/security.models.ts:80
+#: src/features/security/security.models.ts:90
 msgid "Model"
 msgstr "模型"
 
@@ -863,7 +863,7 @@ msgstr "已加载演示数据"
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:148
-#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:182
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… 另有 %s 个"
@@ -1138,7 +1138,7 @@ msgstr "筛选"
 #: src/features/apps/apps.tpl.html:25
 #: src/features/apps/apps.tpl.html:37
 #: src/features/apps/apps.tpl.html:37
-#: src/features/security/security.groups.ts:223
+#: src/features/security/security.groups.ts:217
 #: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "移除"
@@ -1377,6 +1377,7 @@ msgstr "表格"
 
 #: src/features/code/code.result.ts:140
 #: src/features/record/record.tab.ts:119
+#: src/features/security/security.system.ts:90
 msgid "Value"
 msgstr "值"
 
@@ -1495,8 +1496,9 @@ msgstr "页面未刷新"
 #: src/features/code/code.result.ts:315
 #: src/features/code/code.result.ts:329
 #: src/features/code/code.result.ts:331
-#: src/features/security/security.record.ts:147
-#: src/features/security/security.record.ts:148
+#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:153
 msgid "Result"
 msgstr "结果"
 
@@ -1536,7 +1538,7 @@ msgstr "写入"
 
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
-#: src/features/security/security.record.ts:40
+#: src/features/security/security.record.ts:42
 msgid "This record"
 msgstr "此记录"
 
@@ -2367,7 +2369,7 @@ msgid "At"
 msgstr "时间"
 
 #: src/features/perf/perf.tab.ts:130
-#: src/features/security/security.bar.ts:39
+#: src/features/security/security.bar.ts:47
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
@@ -2375,7 +2377,7 @@ msgid "%s group"
 msgstr "%s 个群组"
 
 #: src/features/perf/perf.tab.ts:130
-#: src/features/security/security.bar.ts:39
+#: src/features/security/security.bar.ts:47
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
@@ -2712,7 +2714,7 @@ msgstr "筛选 名称 / 标签 / 值 / 类型 / 模块"
 #: src/features/record/record.tab.ts:119
 #: src/features/record/record.tab.ts:119
 #: src/features/record/record.tpl.html:72
-#: src/features/security/security.model.ts:74
+#: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "字段"
@@ -2894,6 +2896,7 @@ msgstr "Odoo 从缓存中响应的调用（视图、动作…）不会被记录�
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
+#: src/features/security/security.bar.ts:74
 #: src/features/security/security.tpl.html:43
 #: src/features/security/security.tpl.html:43
 msgid "Close"
@@ -2927,102 +2930,101 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "复制为 cURL"
 
-#: src/features/security/security.bar.ts:26
-#: src/features/security/security.system.ts:45
+#: src/features/security/security.bar.ts:34
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "用户"
 
-#: src/features/security/security.bar.ts:34
+#: src/features/security/security.bar.ts:42
 msgid "Search a user by name or login…"
 msgstr "按名称或登录名搜索用户…"
 
-#: src/features/security/security.bar.ts:35
-#: src/features/security/security.system.ts:61
-#: src/features/security/security.system.ts:72
+#: src/features/security/security.bar.ts:43
+#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:80
 msgid "Companies"
 msgstr "公司"
 
-#: src/features/security/security.bar.ts:39
-#: src/features/security/security.bar.ts:86
+#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:96
 msgid "me"
 msgstr "我"
 
-#: src/features/security/security.bar.ts:40
+#: src/features/security/security.bar.ts:48
 msgid "My User"
 msgstr "我自己"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:55
 msgid "Compare with"
 msgstr "比较对象"
 
-#: src/features/security/security.bar.ts:51
+#: src/features/security/security.bar.ts:59
 msgid "Stop comparing"
 msgstr "停止比较"
 
-#: src/features/security/security.bar.ts:57
+#: src/features/security/security.bar.ts:65
 msgid "Another user, to compare…"
 msgstr "选择另一个用户进行比较…"
 
-#: src/features/security/security.bar.ts:65
+#: src/features/security/security.bar.ts:73
 msgid "Include archived users in both searches"
 msgstr "两个搜索中都包含已归档用户"
 
-#: src/features/security/security.bar.ts:83
+#: src/features/security/security.bar.ts:93
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s 个群组"
 
-#: src/features/security/security.bar.ts:83
+#: src/features/security/security.bar.ts:93
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s 个群组"
 
-#: src/features/security/security.bar.ts:87
+#: src/features/security/security.bar.ts:97
 msgid "superuser"
 msgstr "超级用户"
 
-#: src/features/security/security.bar.ts:88
-#: src/features/security/security.ui.ts:113
+#: src/features/security/security.bar.ts:98
+#: src/features/security/security.ui.ts:125
 msgid "public"
 msgstr "公共"
 
-#: src/features/security/security.bar.ts:88
-#: src/features/security/security.ui.ts:113
+#: src/features/security/security.bar.ts:98
+#: src/features/security/security.ui.ts:125
 msgid "portal"
 msgstr "门户"
 
-#: src/features/security/security.bar.ts:89
-#: src/features/security/security.ui.ts:113
+#: src/features/security/security.bar.ts:99
+#: src/features/security/security.ui.ts:125
 msgid "archived"
 msgstr "已归档"
 
-#: src/features/security/security.bar.ts:103
+#: src/features/security/security.bar.ts:113
 msgid "The current company (the first one on)"
 msgstr "当前公司（第一个启用的公司）"
 
-#: src/features/security/security.bar.ts:113
+#: src/features/security/security.bar.ts:123
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "正在所有视图中试用 %s：仅为模拟，不会写入任何内容。"
 
-#: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:228
+#: src/features/security/security.bar.ts:125
+#: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "将 %s 添加给 %s？"
 
-#: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:228
-#: src/features/security/security.groups.ts:228
+#: src/features/security/security.bar.ts:125
+#: src/features/security/security.groups.ts:222
+#: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "添加给 %s"
 
-#: src/features/security/security.bar.ts:129
+#: src/features/security/security.bar.ts:139
 msgid "Applied…"
 msgstr "已应用…"
 
-#: src/features/security/security.bar.ts:134
+#: src/features/security/security.bar.ts:144
 msgid "Applied on %s: %s"
 msgstr "已应用于 %s：%s"
 
-#: src/features/security/security.bar.ts:135
+#: src/features/security/security.bar.ts:145
 msgid "Applied: access to this record didn't change."
 msgstr "已应用：对此记录的访问权限没有变化。"
 
@@ -3044,12 +3046,12 @@ msgid "Pick a group to see its rights, rules and users."
 msgstr "选择一个群组，查看其权限、规则和用户。"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.model.ts:29
+#: src/features/security/security.model.ts:32
 msgid "Group"
 msgstr "群组"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.models.ts:80
+#: src/features/security/security.models.ts:90
 msgid "Rules"
 msgstr "规则"
 
@@ -3112,14 +3114,14 @@ msgid "Brought by (groups implying it)"
 msgstr "被带入（隐含它的群组）"
 
 #: src/features/security/security.groups.ts:120
-#: src/features/security/security.models.ts:98
-#: src/features/security/security.models.ts:112
+#: src/features/security/security.models.ts:109
+#: src/features/security/security.models.ts:124
 msgid "%s model"
 msgstr "%s 个模型"
 
 #: src/features/security/security.groups.ts:120
-#: src/features/security/security.models.ts:98
-#: src/features/security/security.models.ts:112
+#: src/features/security/security.models.ts:109
+#: src/features/security/security.models.ts:124
 msgid "%s models"
 msgstr "%s 个模型"
 
@@ -3156,19 +3158,19 @@ msgid "This group carries no record rule."
 msgstr "此群组没有记录规则。"
 
 #: src/features/security/security.groups.ts:137
-#: src/features/security/security.model.ts:42
+#: src/features/security/security.model.ts:46
 msgid "The rule covers this operation"
 msgstr "此规则涵盖该操作"
 
 #: src/features/security/security.groups.ts:137
-#: src/features/security/security.model.ts:42
-#: src/features/security/security.record.ts:103
+#: src/features/security/security.model.ts:46
+#: src/features/security/security.record.ts:106
 msgid "The rule doesn't cover this operation"
 msgstr "此规则不涵盖该操作"
 
 #: src/features/security/security.groups.ts:140
-#: src/features/security/security.model.ts:50
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.model.ts:54
+#: src/features/security/security.models.ts:172
 msgid "Rule"
 msgstr "规则"
 
@@ -3208,113 +3210,113 @@ msgstr "● 直接设置在用户上 · ◐ 由其他群组隐含 · + 试用中
 msgid "Risks of %s"
 msgstr "%s 的风险"
 
-#: src/features/security/security.groups.ts:196
+#: src/features/security/security.groups.ts:190
 msgid "Being tried"
 msgstr "试用中"
 
-#: src/features/security/security.groups.ts:197
+#: src/features/security/security.groups.ts:191
 msgid "Set on %s"
 msgstr "直接设置在 %s 上"
 
-#: src/features/security/security.groups.ts:198
+#: src/features/security/security.groups.ts:192
 msgid "Implied by %s"
 msgstr "由 %s 隐含"
 
-#: src/features/security/security.groups.ts:199
-#: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:78
-#: src/features/security/security.record.ts:79
+#: src/features/security/security.groups.ts:193
+#: src/features/security/security.model.ts:26
+#: src/features/security/security.record.ts:80
+#: src/features/security/security.record.ts:81
 msgid "%s doesn't have this group"
 msgstr "%s 没有此群组"
 
-#: src/features/security/security.groups.ts:205
+#: src/features/security/security.groups.ts:199
 msgid "being tried (simulated, nothing written)"
 msgstr "试用中（模拟，不写入任何内容）"
 
-#: src/features/security/security.groups.ts:207
+#: src/features/security/security.groups.ts:201
 msgid "set on them"
 msgstr "直接设置在其上"
 
-#: src/features/security/security.groups.ts:208
+#: src/features/security/security.groups.ts:202
 msgid "has it through %s"
 msgstr "通过 %s 拥有"
 
-#: src/features/security/security.groups.ts:209
+#: src/features/security/security.groups.ts:203
 msgid "doesn't have it"
 msgstr "没有"
 
-#: src/features/security/security.groups.ts:219
+#: src/features/security/security.groups.ts:213
 msgid "Stop trying it"
 msgstr "停止试用"
 
-#: src/features/security/security.groups.ts:222
+#: src/features/security/security.groups.ts:216
 msgid "To take it away, remove the group bringing it."
 msgstr "要去掉它，请移除带入它的群组。"
 
-#: src/features/security/security.groups.ts:223
+#: src/features/security/security.groups.ts:217
 msgid "Remove from %s"
 msgstr "从 %s 移除"
 
-#: src/features/security/security.groups.ts:223
+#: src/features/security/security.groups.ts:217
 msgid "Remove %s from %s?"
 msgstr "将 %s 从 %s 移除？"
 
-#: src/features/security/security.groups.ts:227
+#: src/features/security/security.groups.ts:221
 msgid "Try on %s"
 msgstr "在 %s 上试用"
 
-#: src/features/security/security.groups.ts:227
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.groups.ts:221
+#: src/features/security/security.record.ts:174
 msgid "Simulate this group in every view, nothing is written"
 msgstr "在所有视图中模拟此群组，不写入任何内容"
 
-#: src/features/security/security.groups.ts:246
+#: src/features/security/security.groups.ts:240
 msgid "Copy the groups of %s"
 msgstr "复制 %s 的群组"
 
-#: src/features/security/security.groups.ts:246
+#: src/features/security/security.groups.ts:240
 msgid "Same groups set on both."
 msgstr "两者直接设置的群组相同。"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:242
 msgid "Added"
 msgstr "已添加"
 
-#: src/features/security/security.groups.ts:249
+#: src/features/security/security.groups.ts:243
 msgid "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 msgstr "“设为相同”会移除，“仅添加缺少的”会保留"
 
-#: src/features/security/security.groups.ts:252
+#: src/features/security/security.groups.ts:246
 msgid "Change the groups of %s?"
 msgstr "更改 %s 的群组？"
 
-#: src/features/security/security.groups.ts:253
+#: src/features/security/security.groups.ts:247
 msgid "Add: %s"
 msgstr "添加：%s"
 
-#: src/features/security/security.groups.ts:254
+#: src/features/security/security.groups.ts:248
 msgid "Remove: %s"
 msgstr "移除：%s"
 
-#: src/features/security/security.groups.ts:255
+#: src/features/security/security.groups.ts:249
 msgid "Warning: the user type changes (one is a portal user, the other is not)."
 msgstr "警告：用户类型会改变（一个是门户用户，另一个不是）。"
 
-#: src/features/security/security.groups.ts:258
-#: src/features/security/security.groups.ts:258
+#: src/features/security/security.groups.ts:252
+#: src/features/security/security.groups.ts:252
 msgid "Add only the missing ones (%s)"
 msgstr "仅添加缺少的 (%s)"
 
-#: src/features/security/security.groups.ts:259
-#: src/features/security/security.groups.ts:259
+#: src/features/security/security.groups.ts:253
+#: src/features/security/security.groups.ts:253
 msgid "Make them the same (+%s, −%s)"
 msgstr "设为相同 (+%s, −%s)"
 
-#: src/features/security/security.groups.ts:262
+#: src/features/security/security.groups.ts:256
 msgid "Copy the groups of %s onto %s"
 msgstr "将 %s 的群组复制到 %s"
 
-#: src/features/security/security.groups.ts:262
+#: src/features/security/security.groups.ts:256
 msgid "Group set on the user"
 msgstr "直接设置在用户上的群组"
 
@@ -3323,7 +3325,7 @@ msgid "py_js is not loaded"
 msgstr "py_js 未加载"
 
 #: src/features/security/security.logic.ts:338
-#: src/features/security/security.model.ts:37
+#: src/features/security/security.model.ts:40
 msgid "No ACL: only the superuser can access this model."
 msgstr "没有 ACL：只有超级用户能访问此模型。"
 
@@ -3447,574 +3449,579 @@ msgstr "%s 个 API 密钥：可凭此用户的权限直接调用 RPC。"
 msgid "User is archived."
 msgstr "用户已归档。"
 
-#: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:78
-#: src/features/security/security.record.ts:79
+#: src/features/security/security.model.ts:26
+#: src/features/security/security.record.ts:80
+#: src/features/security/security.record.ts:81
 msgid "%s has this group"
 msgstr "%s 拥有此群组"
 
-#: src/features/security/security.model.ts:27
+#: src/features/security/security.model.ts:30
 msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_manager)."
 msgstr "读取 ACL 和记录规则需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/security/security.model.ts:31
-#: src/features/security/security.record.ts:90
-#: src/features/security/security.record.ts:109
+#: src/features/security/security.model.ts:35
+#: src/features/security/security.record.ts:93
+#: src/features/security/security.record.ts:113
 msgid "every user"
 msgstr "所有用户"
 
-#: src/features/security/security.model.ts:33
-#: src/features/security/security.record.ts:92
+#: src/features/security/security.model.ts:37
+#: src/features/security/security.record.ts:95
 msgid "This ACL grants it"
 msgstr "此 ACL 授予了该权限"
 
-#: src/features/security/security.model.ts:33
-#: src/features/security/security.record.ts:92
+#: src/features/security/security.model.ts:37
+#: src/features/security/security.record.ts:95
 msgid "This ACL doesn't grant it"
 msgstr "此 ACL 未授予该权限"
 
-#: src/features/security/security.model.ts:41
+#: src/features/security/security.model.ts:45
 msgid "of %s, through %s"
 msgstr "来自 %s，经由 %s"
 
-#: src/features/security/security.model.ts:41
+#: src/features/security/security.model.ts:45
 msgid "global: every user"
 msgstr "全局：所有用户"
 
-#: src/features/security/security.model.ts:47
-msgid "✓ the rule applies to this operation · ● the user has one of its groups · ○ not · — every user. Click a rule for its domain."
-msgstr "✓ 规则适用于该操作 · ● 用户拥有其群组之一 · ○ 没有 · — 所有用户。单击规则查看其域。"
-
 #: src/features/security/security.model.ts:50
+msgid "✓ the rule applies to this operation · ● the user has one of its groups · ○ not. Click a rule for its domain."
+msgstr "✓ 规则适用于该操作 · ● 用户拥有其群组之一 · ○ 没有。单击规则查看其域。"
+
+#: src/features/security/security.model.ts:51
+#: src/features/security/security.record.ts:161
+msgid "Marks: %s, then %s."
+msgstr "标记：先 %s，后 %s。"
+
+#: src/features/security/security.model.ts:54
 msgid "This model has no record rule."
 msgstr "此模型没有记录规则。"
 
-#: src/features/security/security.model.ts:51
+#: src/features/security/security.model.ts:55
 msgid "Rules of %s (through %s) count as one more global rule."
 msgstr "%s 的规则（经由 %s）算作额外一条全局规则。"
 
-#: src/features/security/security.model.ts:52
+#: src/features/security/security.model.ts:56
 msgid "Rules of %s are not counted: %s is not stored (Odoo %s)."
 msgstr "%s 的规则不计入：%s 未存储 (Odoo %s)。"
-
-#: src/features/security/security.model.ts:57
-msgid "Fields restricted to groups"
-msgstr "限定群组的字段"
 
 #: src/features/security/security.model.ts:60
 msgid "Configuration check"
 msgstr "配置检查"
 
-#: src/features/security/security.model.ts:69
+#: src/features/security/security.model.ts:62
+msgid "Fields restricted to groups"
+msgstr "限定群组的字段"
+
+#: src/features/security/security.model.ts:70
 msgid "No field is restricted to groups."
 msgstr "没有限定群组的字段。"
 
-#: src/features/security/security.model.ts:78
+#: src/features/security/security.model.ts:79
 msgid "%s sees this field"
 msgstr "%s 能看到此字段"
 
-#: src/features/security/security.model.ts:78
+#: src/features/security/security.model.ts:79
 msgid "Hidden from %s"
 msgstr "对 %s 隐藏"
 
-#: src/features/security/security.models.ts:24
+#: src/features/security/security.models.ts:27
 msgid "The rights across models need Access Rights (base.group_erp_manager)."
 msgstr "查看各模型的权限需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/security/security.models.ts:55
+#: src/features/security/security.models.ts:44
+msgid "Pick a model to see which ACLs and rules decide it."
+msgstr "选择一个模型，查看决定其权限的 ACL 和规则。"
+
+#: src/features/security/security.models.ts:62
 msgid "%s may %s: an ACL grants it"
 msgstr "%s 可以 %s：有 ACL 授予"
 
-#: src/features/security/security.models.ts:55
+#: src/features/security/security.models.ts:62
 msgid "%s may not %s: no ACL grants it"
 msgstr "%s 不可以 %s：没有 ACL 授予"
 
-#: src/features/security/security.models.ts:63
+#: src/features/security/security.models.ts:70
 msgid "%s record rule decides which records %s sees"
 msgstr "%s 条记录规则决定 %s 能看到哪些记录"
 
-#: src/features/security/security.models.ts:63
+#: src/features/security/security.models.ts:70
 msgid "%s record rules decide which records %s sees"
 msgstr "%s 条记录规则决定 %s 能看到哪些记录"
 
-#: src/features/security/security.models.ts:73
+#: src/features/security/security.models.ts:83
 msgid "Custom models (no module)"
 msgstr "自定义模型（无模块）"
 
-#: src/features/security/security.models.ts:96
+#: src/features/security/security.models.ts:107
 msgid "Only what the tried groups add"
 msgstr "仅看试用群组新增的"
 
-#: src/features/security/security.models.ts:97
+#: src/features/security/security.models.ts:108
 msgid "Only differences"
 msgstr "仅差异"
 
-#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:109
 msgid "Filter models or modules…"
 msgstr "筛选模型或模块…"
 
-#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:109
 msgid "%s of %s models"
 msgstr "%s / %s 个模型"
 
-#: src/features/security/security.models.ts:99
+#: src/features/security/security.models.ts:110
 msgid "Expand All"
 msgstr "全部展开"
 
-#: src/features/security/security.models.ts:99
+#: src/features/security/security.models.ts:110
 msgid "Show the models of every module"
 msgstr "显示每个模块的模型"
 
-#: src/features/security/security.models.ts:100
+#: src/features/security/security.models.ts:111
 msgid "Collapse All"
 msgstr "全部折叠"
 
-#: src/features/security/security.models.ts:100
+#: src/features/security/security.models.ts:111
 msgid "Fold every module back to its line"
 msgstr "将每个模块折叠回一行"
 
-#: src/features/security/security.models.ts:103
+#: src/features/security/security.models.ts:114
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "每个单元格：%s | %s。✓ 有 ACL 授予，· 没有。规则：限制记录的记录规则数量。单击模型查看原因。"
 
-#: src/features/security/security.models.ts:104
+#: src/features/security/security.models.ts:115
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ 有 ACL 授予，· 没有，+✓ 由试用群组新增。规则：限制记录的记录规则数量。单击模型查看原因。"
 
-#: src/features/security/security.models.ts:112
+#: src/features/security/security.models.ts:124
 msgid "%s every operation"
 msgstr "全部操作 %s"
 
-#: src/features/security/security.models.ts:112
+#: src/features/security/security.models.ts:124
 msgid "%s read only"
 msgstr "仅读取 %s"
 
-#: src/features/security/security.models.ts:113
+#: src/features/security/security.models.ts:125
 msgid "%s some operations"
 msgstr "部分操作 %s"
 
-#: src/features/security/security.models.ts:113
+#: src/features/security/security.models.ts:125
 msgid "%s limited by rules"
 msgstr "受规则限制 %s"
 
-#: src/features/security/security.models.ts:124
+#: src/features/security/security.models.ts:136
 msgid "%s can %s %s."
 msgstr "%s 可以 %s %s。"
 
-#: src/features/security/security.models.ts:124
+#: src/features/security/security.models.ts:136
 msgid "%s has no access to %s."
 msgstr "%s 无权访问 %s。"
 
-#: src/features/security/security.models.ts:125
+#: src/features/security/security.models.ts:137
 msgid "Not %s."
 msgstr "不可 %s。"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:138
 msgid "%s record rule limits the records."
 msgstr "%s 条记录规则限制了记录。"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:138
 msgid "%s record rules limit the records."
 msgstr "%s 条记录规则限制了记录。"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:138
 msgid "No record rule: every record."
 msgstr "没有记录规则：所有记录。"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:139
 msgid "%s: %s."
 msgstr "%s：%s。"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:139
 msgid "no access"
 msgstr "无权限"
 
-#: src/features/security/security.models.ts:133
+#: src/features/security/security.models.ts:145
 msgid "Every user (an ACL without a group)"
 msgstr "所有用户（无群组的 ACL）"
 
-#: src/features/security/security.models.ts:134
+#: src/features/security/security.models.ts:146
 msgid "being tried"
 msgstr "试用中"
 
-#: src/features/security/security.models.ts:135
+#: src/features/security/security.models.ts:147
 msgid "This ACL grants %s"
 msgstr "此 ACL 授予 %s"
 
-#: src/features/security/security.models.ts:135
+#: src/features/security/security.models.ts:147
 msgid "Not granted by this ACL"
 msgstr "此 ACL 未授予"
 
-#: src/features/security/security.models.ts:142
+#: src/features/security/security.models.ts:154
 msgid "global: applies to every user"
 msgstr "全局：适用于所有用户"
 
-#: src/features/security/security.models.ts:142
+#: src/features/security/security.models.ts:154
 msgid "for the group %s"
 msgstr "适用于群组 %s"
 
-#: src/features/security/security.models.ts:143
+#: src/features/security/security.models.ts:155
 msgid "Limits the records for %s"
 msgstr "限制 %s 的记录"
 
-#: src/features/security/security.models.ts:143
+#: src/features/security/security.models.ts:155
 msgid "Doesn't apply to %s"
 msgstr "不适用于 %s"
 
-#: src/features/security/security.models.ts:150
+#: src/features/security/security.models.ts:169
 msgid "Access rights (ACL): who grants what"
 msgstr "访问权限 (ACL)：谁授予了什么"
 
-#: src/features/security/security.models.ts:151
+#: src/features/security/security.models.ts:170
 msgid "Granted by"
 msgstr "授予方"
 
-#: src/features/security/security.models.ts:151
+#: src/features/security/security.models.ts:170
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "此用户群组的 ACL 均未在此模型上授予任何权限。"
 
-#: src/features/security/security.models.ts:152
+#: src/features/security/security.models.ts:171
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "只要其中至少一条 ACL 授予，该操作即被允许。"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:172
 msgid "Record rules: which records"
 msgstr "记录规则：哪些记录"
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:173
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "记录必须匹配所有全局规则，并至少匹配一条群组规则。单击规则查看其域。"
 
-#: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:149
+#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:154
 msgid "Server (has_access)"
 msgstr "服务器 (has_access)"
 
-#: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:155
 msgid "Odoo says: allowed"
 msgstr "Odoo 判定：允许"
 
-#: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:155
 msgid "Odoo says: refused"
 msgstr "Odoo 判定：拒绝"
 
-#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:38
 msgid "Only the server's answer for you: the reasons need Access Rights (base.group_erp_manager)."
 msgstr "仅显示服务器针对你的结果：查看原因需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/security/security.record.ts:37
+#: src/features/security/security.record.ts:39
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "模拟其他用户或试用群组需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/security/security.record.ts:40
+#: src/features/security/security.record.ts:42
 #: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "此模型"
 
-#: src/features/security/security.record.ts:51
+#: src/features/security/security.record.ts:53
 msgid "From an error"
 msgstr "来自错误"
 
-#: src/features/security/security.record.ts:55
+#: src/features/security/security.record.ts:57
 msgid "Back to this page"
 msgstr "回到当前页面"
 
-#: src/features/security/security.record.ts:59
+#: src/features/security/security.record.ts:61
 msgid "the first record is checked"
 msgstr "检查的是第一条记录"
 
-#: src/features/security/security.record.ts:60
+#: src/features/security/security.record.ts:62
 msgid "rules blamed: %s"
 msgstr "涉及的规则：%s"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:63
 msgid "groups allowed: %s"
 msgstr "允许的群组：%s"
 
-#: src/features/security/security.record.ts:62
+#: src/features/security/security.record.ts:64
 msgid "operation not named in the message"
 msgstr "消息中未指明操作"
 
-#: src/features/security/security.record.ts:63
+#: src/features/security/security.record.ts:65
 msgid "no record in the message: debug mode adds them"
 msgstr "消息中没有记录：调试模式下会附带"
 
-#: src/features/security/security.record.ts:64
+#: src/features/security/security.record.ts:66
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "未打开记录：仅检查 ACL（规则需要记录）。"
 
-#: src/features/security/security.record.ts:86
+#: src/features/security/security.record.ts:88
 msgid "An ACL of the user's groups grants it"
 msgstr "用户群组的某条 ACL 授予了该权限"
 
-#: src/features/security/security.record.ts:86
+#: src/features/security/security.record.ts:88
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "用户群组的 ACL 均未授予：拒绝"
 
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:90
 msgid "one is enough"
 msgstr "一条即可"
 
-#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:98
 msgid "No ACL: only the superuser"
 msgstr "没有 ACL：仅超级用户"
 
-#: src/features/security/security.record.ts:96
-#: src/features/security/security.record.ts:122
-#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:99
+#: src/features/security/security.record.ts:126
+#: src/features/security/security.record.ts:142
 msgid "Result for the user"
 msgstr "对该用户的结果"
 
-#: src/features/security/security.record.ts:105
+#: src/features/security/security.record.ts:108
 msgid "The record matches this rule"
 msgstr "记录匹配此规则"
 
-#: src/features/security/security.record.ts:105
+#: src/features/security/security.record.ts:108
 msgid "The record doesn't match this rule"
 msgstr "记录不匹配此规则"
 
-#: src/features/security/security.record.ts:105
+#: src/features/security/security.record.ts:108
 msgid "Could not be checked: open the rule"
 msgstr "无法检查：请打开该规则"
 
-#: src/features/security/security.record.ts:116
+#: src/features/security/security.record.ts:120
 msgid "Global rules"
 msgstr "全局规则"
 
-#: src/features/security/security.record.ts:116
+#: src/features/security/security.record.ts:120
 msgid "the record must match every one"
 msgstr "记录必须全部匹配"
 
-#: src/features/security/security.record.ts:120
+#: src/features/security/security.record.ts:124
 msgid "Group rules"
 msgstr "群组规则"
 
-#: src/features/security/security.record.ts:120
+#: src/features/security/security.record.ts:124
 msgid "the record must match one of the user's"
 msgstr "记录必须匹配该用户的其中一条"
 
-#: src/features/security/security.record.ts:125
+#: src/features/security/security.record.ts:129
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "该用户在此操作上没有群组规则：不受限制"
 
-#: src/features/security/security.record.ts:126
+#: src/features/security/security.record.ts:130
 msgid "One of the user's group rules matches: enough"
 msgstr "匹配了该用户的一条群组规则：足够"
 
-#: src/features/security/security.record.ts:126
+#: src/features/security/security.record.ts:130
 msgid "None of the user's group rules matches: refused"
 msgstr "未匹配该用户的任何群组规则：拒绝"
 
-#: src/features/security/security.record.ts:126
-#: src/features/security/security.record.ts:139
+#: src/features/security/security.record.ts:130
+#: src/features/security/security.record.ts:143
 msgid "Could not be checked"
 msgstr "无法检查"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:140
 msgid "Rules of %s, through %s"
 msgstr "%s 的规则，经由 %s"
 
-#: src/features/security/security.record.ts:136
+#: src/features/security/security.record.ts:140
 msgid "counted as one global rule"
 msgstr "算作一条全局规则"
 
-#: src/features/security/security.record.ts:139
+#: src/features/security/security.record.ts:143
 msgid "The parent record passes its rules"
 msgstr "父记录通过了其规则"
 
-#: src/features/security/security.record.ts:139
+#: src/features/security/security.record.ts:143
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "父记录未通过其规则：拒绝"
 
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:150
 msgid "%s can do it"
 msgstr "%s 可以执行"
 
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:150
 msgid "%s is refused"
 msgstr "%s 被拒绝"
 
-#: src/features/security/security.record.ts:146
+#: src/features/security/security.record.ts:150
 msgid "Not certain: a rule could not be checked"
 msgstr "不确定：有规则无法检查"
 
-#: src/features/security/security.record.ts:149
+#: src/features/security/security.record.ts:154
 msgid "Odoo's own answer for you, same companies"
 msgstr "Odoo 针对你的实际结果（相同公司）"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:155
 msgid "The server disagrees with the simulation"
 msgstr "服务器结果与模拟不一致"
 
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:160
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ 允许 / 匹配 · ✗ 拒绝 / 不匹配 · · 不适用 · ? 未知 · ● 用户拥有该群组 · ○ 没有。单击规则查看其域。"
 
-#: src/features/security/security.record.ts:156
-msgid "Marks: %s, then %s."
-msgstr "标记：先 %s，后 %s。"
-
-#: src/features/security/security.record.ts:165
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:170
+#: src/features/security/security.record.ts:187
 msgid "To allow it"
 msgstr "如何允许"
 
-#: src/features/security/security.record.ts:165
+#: src/features/security/security.record.ts:170
 msgid "No single group allows it."
 msgstr "没有任何单个群组能允许。"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:174
 msgid "Try"
 msgstr "试用"
 
-#: src/features/security/security.record.ts:170
+#: src/features/security/security.record.ts:175
 msgid "also adds: %s"
 msgstr "还会添加：%s"
 
-#: src/features/security/security.record.ts:171
+#: src/features/security/security.record.ts:176
 msgid "Adding this group allows it"
 msgstr "添加此群组即可允许"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:177
 msgid "Already allowed"
 msgstr "已允许"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:177
 msgid "Still refused with this group"
 msgstr "添加此群组后仍被拒绝"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:180
 msgid "No new right on other models."
 msgstr "不会在其他模型上新增权限。"
 
-#: src/features/security/security.record.ts:178
+#: src/features/security/security.record.ts:183
 msgid "Also opens, on %s other models:"
 msgstr "还会在另外 %s 个模型上开放："
 
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:187
 msgid "Group to add"
 msgstr "要添加的群组"
 
-#: src/features/security/security.record.ts:183
+#: src/features/security/security.record.ts:188
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "新增群组最少的排在前面；另有 %s 个未显示。单击群组查看它还会开放什么。"
 
-#: src/features/security/security.record.ts:184
+#: src/features/security/security.record.ts:189
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "新增群组最少的排在前面。单击群组查看它还会开放什么。"
 
-#: src/features/security/security.record.ts:192
+#: src/features/security/security.record.ts:197
 msgid "No model found in this message: is it an access error?"
 msgstr "此消息中未找到模型：这是访问错误吗？"
 
-#: src/features/security/security.system.ts:27
+#: src/features/security/security.system.ts:30
 msgid "Session"
 msgstr "会话"
 
-#: src/features/security/security.system.ts:28
-msgid "System parameters (ir.config_parameter)"
-msgstr "系统参数 (ir.config_parameter)"
-
-#: src/features/security/security.system.ts:29
+#: src/features/security/security.system.ts:30
 msgid "Server check"
 msgstr "服务器检查"
 
-#: src/features/security/security.system.ts:51
-#: src/features/security/security.system.ts:52
+#: src/features/security/security.system.ts:31
+msgid "System parameters (ir.config_parameter)"
+msgstr "系统参数 (ir.config_parameter)"
+
+#: src/features/security/security.system.ts:48
+#: src/features/security/security.system.ts:49
 msgid "Become Superuser"
 msgstr "成为超级用户"
 
-#: src/features/security/security.system.ts:52
+#: src/features/security/security.system.ts:49
 msgid "Switch the current session to superuser (bypasses every rule)?"
 msgstr "将当前会话切换为超级用户（绕过所有规则）？"
 
-#: src/features/security/security.system.ts:53
+#: src/features/security/security.system.ts:50
 msgid "Odoo's built-in /web/become route, base.group_system only"
 msgstr "Odoo 内置的 /web/become 路由，仅限 base.group_system"
 
-#: src/features/security/security.system.ts:61
+#: src/features/security/security.system.ts:69
 msgid "Not in the session info."
 msgstr "会话信息中没有。"
 
-#: src/features/security/security.system.ts:65
+#: src/features/security/security.system.ts:73
 msgid "parent only: the user is not in it"
 msgstr "仅为上级公司：用户不属于该公司"
 
-#: src/features/security/security.system.ts:67
+#: src/features/security/security.system.ts:75
 msgid "The user's default company"
 msgstr "用户的默认公司"
 
-#: src/features/security/security.system.ts:67
+#: src/features/security/security.system.ts:75
 msgid "Not the default company"
 msgstr "非默认公司"
 
-#: src/features/security/security.system.ts:68
+#: src/features/security/security.system.ts:76
 msgid "On in the page's company switcher"
 msgstr "在页面的公司切换器中已启用"
 
-#: src/features/security/security.system.ts:68
+#: src/features/security/security.system.ts:76
 msgid "Off in the page's company switcher"
 msgstr "在页面的公司切换器中未启用"
 
-#: src/features/security/security.system.ts:68
+#: src/features/security/security.system.ts:76
 msgid "The user is not in this company"
 msgstr "用户不属于此公司"
 
-#: src/features/security/security.system.ts:70
+#: src/features/security/security.system.ts:78
 msgid "Default: the company the user starts in. On: enabled in the page's switcher, read by record rules."
 msgstr "默认：用户登录后所在的公司。启用：在页面切换器中已启用，记录规则会读取。"
 
-#: src/features/security/security.system.ts:72
+#: src/features/security/security.system.ts:80
 msgid "Company"
 msgstr "公司"
 
-#: src/features/security/security.system.ts:72
+#: src/features/security/security.system.ts:80
 msgid "Default"
 msgstr "默认"
 
-#: src/features/security/security.system.ts:72
+#: src/features/security/security.system.ts:80
 msgid "On"
 msgstr "启用"
 
-#: src/features/security/security.system.ts:77
+#: src/features/security/security.system.ts:85
 msgid "Needs Settings rights (base.group_system)."
 msgstr "需要“设置”权限 (base.group_system)。"
 
-#: src/features/security/security.system.ts:79
+#: src/features/security/security.system.ts:87
 msgid "No parameter."
 msgstr "没有参数。"
 
-#: src/features/security/security.system.ts:80
+#: src/features/security/security.system.ts:90
 msgid "Key"
 msgstr "键"
 
-#: src/features/security/security.system.ts:88
+#: src/features/security/security.system.ts:97
 msgid "Copy the value"
 msgstr "复制值"
 
-#: src/features/security/security.system.ts:92
+#: src/features/security/security.system.ts:101
 msgid "Filter key / value"
 msgstr "筛选 键 / 值"
 
-#: src/features/security/security.system.ts:92
+#: src/features/security/security.system.ts:101
 msgid "%s parameter"
 msgstr "%s 个参数"
 
-#: src/features/security/security.system.ts:92
+#: src/features/security/security.system.ts:101
 msgid "%s parameters"
 msgstr "%s 个参数"
 
-#: src/features/security/security.system.ts:92
+#: src/features/security/security.system.ts:101
 msgid "%s of %s parameters"
 msgstr "%s / %s 个参数"
 
-#: src/features/security/security.system.ts:103
+#: src/features/security/security.system.ts:112
 msgid "Raw data"
 msgstr "原始数据"
 
-#: src/features/security/security.system.ts:104
+#: src/features/security/security.system.ts:113
 msgid "Check Again"
 msgstr "重新检查"
 
@@ -4110,7 +4117,7 @@ msgstr "试用中：仅为模拟，不写入任何内容"
 msgid "cannot evaluate: %s"
 msgstr "无法求值：%s"
 
-#: src/features/security/security.ui.ts:141
+#: src/features/security/security.ui.ts:153
 msgid "Log in as %s in an incognito window"
 msgstr "在无痕窗口中以 %s 的身份登录"
 
@@ -4930,7 +4937,7 @@ msgstr "单击复制"
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: src/ui/components.tpl.html:194
+#: src/ui/components.tpl.html:198
 msgid "Cancel"
 msgstr "取消"
 
@@ -4982,22 +4989,22 @@ msgstr "再显示 %s 个（共 %s 个）"
 msgid "Back"
 msgstr "返回"
 
-#: src/ui/matrix.ts:40
+#: src/ui/matrix.ts:42
 msgid "Allowed / matches"
 msgstr "允许 / 匹配"
 
-#: src/ui/matrix.ts:40
+#: src/ui/matrix.ts:42
 msgid "Refused / doesn't match"
 msgstr "拒绝 / 不匹配"
 
-#: src/ui/matrix.ts:40
+#: src/ui/matrix.ts:42
 msgid "Does not apply"
 msgstr "不适用"
 
-#: src/ui/matrix.ts:40
+#: src/ui/matrix.ts:42
 msgid "Unknown: could not be checked"
 msgstr "未知：无法检查"
 
-#: src/ui/matrix.ts:47
+#: src/ui/matrix.ts:49
 msgid "Added by the groups being tried"
 msgstr "由试用中的群组新增"

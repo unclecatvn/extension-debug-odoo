@@ -2,19 +2,22 @@
 // module merged), under the module that creates it (its oldest xmlid: security.logic.ts → definingModules), each module
 // folded and summed up in words (how many models with every operation, read only, some, limited by rules). A last
 // column counts the record rules restricting which records. Groups being tried show what they add (+✓); a user compared
-// shows beside (✓|·), "only differences" keeps the rows where they differ. A model opens what decides it: a sentence,
-// the ACLs granting each operation (group by group), the record rules limiting the records (for whom, which operations,
-// their domain). Needs Access Rights (base.group_erp_manager).
+// shows beside (✓|·), "only differences" keeps the rows where they differ. A model opens what decides it in the pane
+// beside the table (in its place when narrow; the page's model opened by default): a sentence, the ACLs granting each
+// operation (group by group), the record rules limiting the records (for whom, which operations, their domain). Needs
+// Access Rights (base.group_erp_manager).
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/cards.ts';
+import { copyable } from '../../ui/components.ts';
+import { tablePane } from '../../ui/lists.ts';
 import { filterBar, note } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { groupGraph, readAllRules, readDefiningModules, readModels, readModuleTitles, type GroupGraph, type Simulated } from './security.data.ts';
 import { accessLevel, accessSummary, firstModule, modelRights, type AclRow, type ModelRights } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
-import { filterMatrix, matrix, type MxRow, type MxSection } from '../../ui/matrix.ts';
-import { box, button, domainDetail, modeHeads, modeLabel, title } from './security.ui.ts';
+import { filterMatrix, type MxRow, type MxSection } from '../../ui/matrix.ts';
+import { box, button, domainDetail, marksTable, modeHeads, modeLabel, title, tpl } from './security.ui.ts';
 
 type RuleRow = NonNullable<Awaited<ReturnType<typeof readAllRules>>>[number];
 
@@ -35,7 +38,11 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     const titles = await readModuleTitles([...new Set(ids.map(moduleOf).filter(Boolean))]).catch(() => null);
 
     const restricting = (u: Simulated, modelId: number) => rules.filter((r) => r.model_id && r.model_id[0] === modelId && (r.global || r.groups.some((g) => u.groupIds.has(g))));
-    const byModule = new Map<string, { rows: MxRow[]; levels: { level: ReturnType<typeof accessLevel>; rules: number }[] }>();
+    // the model opened in the pane: the one the user chose (kept when the tab is drawn again), else the page's model
+    const chosen = c.s.model != null && ids.includes(c.s.model);
+    const opened = chosen ? c.s.model : ids.find((id) => c.subject && models.get(id)?.model === c.subject.model);
+    const md = tablePane(_t('Pick a model to see which ACLs and rules decide it.'), true);
+    const byModule = new Map<string, { rows: MxRow[]; levels: { level: ReturnType<typeof accessLevel>; rules: number }[]; open: boolean }>();
     for (const id of ids) {
       const m = models.get(id);
       const a = mine.get(id), b = theirs?.get(id), was = real.get(id);
@@ -63,9 +70,12 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
           rs.length ? tip(box(String(rs.length)), plural(rs.length, N_('%s record rule decides which records %s sees'), N_('%s record rules decide which records %s sees'), rs.length, sim.user.name)) : '',
         ],
         detail: () => detail({ name, tech }, a, b, rs, sim, other, graph),
+        open: id === opened && (chosen || 'default'), // else the page's model fills the pane beside the table, not the narrow panel
+        choose: (on) => { c.s.model = on ? id : null; },
       };
       const key = mod || '';
-      const group = byModule.get(key) ?? { rows: [], levels: [] };
+      const group = byModule.get(key) ?? { rows: [], levels: [], open: false };
+      group.open ||= id === opened;
       group.rows.push(row);
       group.levels.push({ level: accessLevel(a?.modes), rules: rs.length });
       byModule.set(key, group);
@@ -74,11 +84,12 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     const sections: MxSection[] = [...byModule].sort(([x], [y]) => (!x ? 1 : !y ? -1 : label(x).localeCompare(label(y)))).map(([mod, g]) => ({
       title: label(mod),
       note: [mod && titles?.get(mod) ? mod : '', summaryText(g.rows.length, accessSummary(g.levels))].filter(Boolean).join(' · '),
-      folded: true,
+      folded: !g.open, // unfolded: the module of the model opened
       rows: g.rows.sort((x, y) => String(x.label[0]).localeCompare(String(y.label[0]))),
     }));
-    const table = matrix(_t('Model'), [...modeHeads(), _t('Rules')], sections, -1, false, undefined, [modeHeads().length]);
+    const table = marksTable(_t('Model'), [...modeHeads(), _t('Rules')], sections, { pane: md.pane, numeric: [modeHeads().length] });
     table.classList.add('by-model');
+    md.list.append(table);
 
     // filter, only differences / only what the tried groups add, fold / unfold every module
     let only = '';
@@ -103,7 +114,8 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     const legend = note(theirs ? _t('Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why.', sim.user.name, other!.user.name)
       : _t('✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why.'));
     legend.classList.add('legend');
-    return box(f.bar, table, legend);
+    // a section with no title, as Groups' list: its filter bar says what it is; the model opened beside the table (wide)
+    return section('', [f.bar, md.root, legend]).root;
   }, 'rows');
 }
 
@@ -144,13 +156,20 @@ function detail(model: { name: string; tech: string }, a: ModelRights | undefine
       detail: () => domainDetail(r.domain_force || '[]', undefined),
     };
   });
-  const head = note(sentence);
-  head.classList.add('model-sentence');
-  const out = box(head,
+  // in the pane: what is opened (its name, its technical name to copy), then the sentence
+  const h = tpl('group-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, comment: HTMLDivElement, status: HTMLDivElement, actions: HTMLDivElement }).refs;
+  h.name.textContent = model.name;
+  if (model.tech) h.meta.append(copyable(model.tech, 'name'));
+  else h.meta.remove();
+  h.comment.textContent = sentence;
+  h.comment.className = 'model-sentence';
+  h.status.remove();
+  h.actions.remove();
+  const out = box(h.box,
     title(_t('Access rights (ACL): who grants what')),
-    aclRows.length ? matrix(_t('Granted by'), modeHeads(), [{ rows: aclRows }]) : note(_t('No ACL of this user\'s groups grants anything on this model.')),
+    aclRows.length ? marksTable(_t('Granted by'), modeHeads(), [{ rows: aclRows }]) : note(_t('No ACL of this user\'s groups grants anything on this model.')),
     note(_t('An operation is allowed when at least one of these ACLs grants it.')),
-    ...(ruleRows.length ? [title(_t('Record rules: which records')), matrix(_t('Rule'), modeHeads(), [{ rows: ruleRows }]),
+    ...(ruleRows.length ? [title(_t('Record rules: which records')), marksTable(_t('Rule'), modeHeads(), [{ rows: ruleRows }]),
       note(_t('A record must match every global rule and at least one group rule. Click a rule for its domain.'))] : []));
   out.className = 'model-detail';
   return out;

@@ -51,17 +51,17 @@ export function section(title: string, nodes: readonly Child[] = [], note = '') 
 
 /**
  * A section of the tab `parent` that folds by its title line (docs/UI.md → Components, Section): the state the user
- * leaves it in is remembered as `<tab>:<key>` (key: stable; the title is translated). Its body is built by
+ * leaves it in is remembered as `<tab>:<key>` (key: stable; the title is translated), or as `id`. Its body is built by
  * `lazy(build)` when first open, so a folded section costs nothing; `open()` unfolds it from code (a link from another
  * section). Its tools (a segmented control, a search, a help button) stay usable folded, and using them doesn't fold or
  * unfold it.
  */
-export function part(parent: HTMLElement, key: string, title: string, openAtFirst = true) {
+export function part(parent: HTMLElement, key: string, title: string, openAtFirst = true, id = `${parent.id}:${key}`) {
   const r = tpl('part', { part: HTMLDetailsElement, title: HTMLHeadingElement, note: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
   r.title.textContent = title;
   r.part.dataset.key = key; // found again by it (a link from another section, the screenshots)
   r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
-  const state = rememberedOpen(`${parent.id}:${key}`, openAtFirst);
+  const state = rememberedOpen(id, openAtFirst);
   let build: (() => void) | null = null;
   let built = false;
   const ensure = () => { if (!built && build && r.part.open) { built = true; build(); } };

@@ -14,6 +14,8 @@ export type Tri = boolean | null;
 export type Cell = { v: Tri | 'na'; b?: Tri | 'na'; plus?: boolean; /** what it means here, on hover */ title?: string; titleB?: string } | string | Node;
 export interface MxRow {
   label: (Node | string)[];
+  /** before the name, in a slot of their own (a user's relation to the row's group): its second line starts under it */
+  marks?: Node[];
   sub?: string;
   cells: Cell[];
   /** off: doesn't apply to the user (muted); sum: the line concluding a section; result: the answer */
@@ -66,6 +68,7 @@ export function matrix(first: string, heads: readonly string[], sections: readon
   const t = tpl('matrix', { head: HTMLTableRowElement, first: HTMLTableCellElement }).refs;
   const table = t.head.closest('table')!;
   if (wide) table.classList.add('wide'); // text in the columns: they share the width, left aligned
+  table.style.setProperty('--mx-n', String(heads.length)); // its tracks' width, when it has them (panel.css: .tracks)
   t.first.textContent = first;
   heads.forEach((h, i) => {
     const { cell } = tpl('mx-th', { cell: HTMLTableCellElement }).refs;
@@ -111,7 +114,9 @@ function stickHead(table: HTMLTableElement) {
 }
 
 function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane: HTMLElement | undefined, numeric: readonly number[]): HTMLTableRowElement[] {
-  const x = tpl('mx-row', { row: HTMLTableRowElement, main: HTMLDivElement, sub: HTMLDivElement }).refs;
+  const x = tpl('mx-row', { row: HTMLTableRowElement, marks: HTMLSpanElement, main: HTMLDivElement, sub: HTMLDivElement }).refs;
+  if (r.marks?.length) x.marks.append(...r.marks);
+  else x.marks.remove();
   x.main.append(...r.label);
   if (r.sub) x.sub.append(...breakable(r.sub)); // often an identifier (a field, a technical name): it wraps after a _ or a .
   else x.sub.remove();

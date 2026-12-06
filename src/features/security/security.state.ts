@@ -29,6 +29,8 @@ export interface SecurityState {
   /** Groups view: the group opened, and whether the list shows the users' groups only */
   group: number | null;
   allGroups: boolean;
+  /** By model view: the model the user opened (ir.model id); undefined: none, the page's model fills the pane */
+  model?: number | null;
   /** null: yourself */
   uid: number | null;
   tried: Set<number>;

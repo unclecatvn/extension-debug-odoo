@@ -277,6 +277,7 @@ main { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; } /*
 .section-head h3, .menu-group > h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); } /* Menus' groups: an index, the same title */
 .section-note { color: var(--muted); font-size: var(--fs-xs); }
 .section-tools { display: flex; align-items: center; gap: 6px; }
+section.section > .section-head > .section-tools { margin-inline-start: auto; } /* a section's action at its title line's end (System › Session: Become Superuser) */
 .section-tools .seg button { min-height: 24px; padding: 2px 8px; } /* low in a title line, a target all the same */
 /* one that folds (part(), block()) is a <details>, its title line a <summary>: the chevron at the line's end (two
    borders of a square: › closed, ⌄ open), kept in its corner when the title, its note and its tools wrap */
@@ -411,8 +412,8 @@ a.btn:empty:hover { background: var(--hover); border-color: transparent; color: 
 /* a checkbox is the browser's, in the panel's colour and the size of a mark */
 input[type=checkbox] { flex: none; width: 14px; height: 14px; margin: 0; accent-color: var(--accent); vertical-align: -2px; }
 .mx-label input[type=checkbox] { margin-inline-end: 2px; }
-/* a row named after a mark or a checkbox: its second line starts under the name, not under the mark */
-.mx-label:has(> .row > :is(.mark, input[type=checkbox], .pick-label):first-child) > .meta { padding-inline-start: 24px; }
+/* a row named after a checkbox: its second line starts under the name, not under the box (marks have a slot of their own) */
+.mx-text:has(> .row > :is(.mark, input[type=checkbox], .pick-label):first-child) > .meta { padding-inline-start: 24px; }
 .kv dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); word-break: break-word; }
 
 /* lists (fields, rpc, rules) */
@@ -810,15 +811,17 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
    block with the sub-nav) */
 .sec-bar { min-height: 40px; margin: 0; padding: 4px var(--in); background: var(--surface); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 12px; overflow: visible; }
 .sec-bar:has(> .sec-who[open], > div:not(:empty)) { padding-bottom: 12px; }
+.sec-bar:has(> .sec-who[open]) { padding-top: 12px; }
 .sec-bar .facts { gap: 8px 16px; align-items: center; }
-/* who the tab is about, on one line; the searches unfold under it (Change) */
+/* who the tab is about, on one line, Change right after it; unfolded, the line gives way to the searches, whose first
+   line says who it is (once), Close at the end of their last one */
 .sec-who > summary { display: flex; align-items: center; gap: 8px; padding: 0; color: var(--fg); list-style: none; }
 .sec-who > summary::-webkit-details-marker { display: none; }
 .sec-who > summary > .muted { flex: none; font-size: var(--fs-xs); }
-.who-line { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who-line { flex: 0 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sec-change { flex: none; color: var(--accent); font-size: var(--fs-xs); }
-.sec-who[open] > summary { margin-bottom: 12px; }
-.sec-who[open] .sec-change { visibility: hidden; }
+.sec-who[open] > summary { display: none; }
+.sec-close { margin-inline-start: auto; }
 .sec-bar > :empty { display: none; } /* the box for what a write answers: no gap kept for it while empty */
 .sec-bar dt { color: var(--muted); font-size: var(--fs-xs); }
 .sec-bar dd { margin: 0; align-items: center; }
@@ -879,6 +882,11 @@ tbody.foldable.folded .mx-section th::before { rotate: none; }
 tbody.folded tr:not(.mx-section) { display: none; }
 .mx-label .row { align-items: center; }
 .mx-label .meta { margin-top: 2px; }
+/* a row's name: the marks before it in their own slot (a user's relation to the row's group), the name and its second
+   line beside them, so that line starts under the name whatever the number of marks */
+.mx-name { display: flex; align-items: baseline; gap: 8px; }
+.mx-marks { flex: none; display: flex; align-items: baseline; gap: 8px; }
+.mx-text { flex: 1; min-width: 0; }
 .matrix tr.off td { color: var(--muted); }
 .matrix tr.off .sym.yes { color: var(--muted); }
 .matrix tr.sum td { color: var(--muted); font-size: var(--fs-xs); }
@@ -938,8 +946,23 @@ button[data-tip] { cursor: pointer; }
   :is(.groups-md, .master-detail, .mx-detail, .fold-body, .groups-pane) table.matrix:not(.wide) { width: 100%; min-width: 0; }
   :is(.groups-md, .master-detail, .mx-detail, .fold-body, .groups-pane) table.matrix:not(.wide) td.c.act { width: 1%; } /* there it keeps a column of buttons narrow */
 }
+/* a table of marks with tracks (Security: security.ui.ts → marksTable): its name column 360px, a mark 58px (96px under a
+   person's name: --mx-c on the table), fixed, so filtering, folding and unfolding move no column and the tables of a view
+   line up; in a narrower box (a pane, an aside) its name column gives up room first. A row's second line sits on its
+   name's line when both fit, whole under it when not */
+@container (min-width: 760px) {
+  table.matrix.tracks:not(.wide), :is(.groups-md, .master-detail, .mx-detail, .fold-body, .groups-pane) table.matrix.tracks:not(.wide) {
+    table-layout: fixed; width: calc(var(--mx-first, 360px) + var(--mx-n, 4) * var(--mx-c, 58px)); max-width: 100%; min-width: 0; }
+  .section-body > table.matrix.tracks:not(.wide) { width: calc(var(--mx-first, 360px) + var(--mx-n, 4) * var(--mx-c, 58px)); max-width: calc(100% + 2 * var(--in)); min-width: 0; margin-inline-end: calc(-1 * var(--in)); } /* to both sides: a column as wide as its table ends where the table does */
+  table.matrix.tracks :is(th, td).c, table.matrix.tracks td.c.act { width: var(--mx-c, 58px); }
+  table.matrix.tracks thead th.c { white-space: normal; overflow-wrap: normal; word-break: normal; } /* a longer name (a person's) takes a second line, between words; a word is never cut (Schreiben, Supprimer: at most into the cell's padding) */
+  table.matrix.tracks :is(th, td).c.n { padding-inline: 8px; } /* a number in 58px: "Rules" over it on one line */
+  table.matrix.tracks .mx-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  table.matrix.tracks .mx-text > .meta { margin-top: 0; min-width: 0; }
+}
 .matrix.wide th.c, .matrix.wide td.c { width: auto; text-align: start; white-space: normal; padding-inline: 8px; overflow-wrap: anywhere; vertical-align: top; }
 .matrix.wide td.c.act { width: auto; }
+.matrix.wide th.c:empty { width: 64px; } /* a column without a title is one of actions (a row's ↗: System parameters): narrow */
 .matrix.wide .mx-label { vertical-align: top; }
 .matrix.wide .mx-label .row { flex-wrap: wrap; } /* a tag then an identifier in a third of a narrow panel: the identifier goes under its tag instead of breaking every few letters */
 
@@ -970,6 +993,7 @@ button[data-tip] { cursor: pointer; }
 /* Security › Groups: the list, and the group opened beside it (wide panel) or under its row */
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
   .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
+  .groups-md.fit { grid-template-columns: minmax(0, max-content) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model): as wide as its tracks, the pane the rest; half each at least in a small window, or the pane's own tables cut their names letter by letter */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
   .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
 }
@@ -1467,7 +1491,12 @@ table.compare-table { border: 0; }
 .fold > summary:hover { background: none; color: var(--accent); }
 .fold > summary .muted { font-weight: 400; }
 .fold-body { display: flex; flex-direction: column; gap: 8px; padding: 0 0 4px; }
-.fold-body > div:has(> .chip) { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(.fold-body, .groups-pane .section-body) > div:has(> .chip) { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Security › a group: its parts are sections (cards.ts → part), the title line every other part has; they run to the
+   pane's sides, one line between two, the first one's rule over it under the group's head */
+.groups-pane > div > .section { margin-inline: calc(-1 * var(--in)); border-top: 0; }
+.groups-pane > div > .section > .section-body { display: flex; flex-direction: column; gap: 8px; }
+.groups-pane .group-head + .section { margin-top: 16px; border-top: 1px solid var(--line); }
 .fold-body .story-title { margin: 4px 0 0; }
 :is(.fold-body, .groups-pane, .mx-detail) table.matrix { border: 0; background: none; }
 .mx-detail .matrix thead th { background: var(--bg); } /* sticky: as opaque as the detail it heads */
@@ -1522,7 +1551,7 @@ table.compare-table { border: 0; }
      one turn of the wheel). RPC: nothing. Perf: the line that deletes profiles, whose height the pane leaves free (--after-h, up to 64px: a longer tail, as Security › Groups has, would cost the pane half its height all the time to spare the last turn of the wheel). */
   .tab.active:has(> .master-detail), #perf.active { padding-bottom: 0; }
   #perf .subview-body { padding-bottom: 16px; }
-  .sec-bar { padding-inline: 24px; } /* Change at the bar's end, as a band's action */
+  .sec-bar { padding-inline: 24px; } /* its content 24px in, as a band's */
   .sec-bar .facts { max-width: 600px; } /* its searches unfolded: a field's width, not the screen's */
   /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */
   .matrix thead th, .mx-section th { background: var(--tint); } /* the canvas's grey is gone: a tint of the surface, lighter in the dark */
@@ -1545,6 +1574,21 @@ table.compare-table { border: 0; }
   .subview-body > .section:first-child { margin-top: -16px; }
   :is(.subview-body, .tr-blocks) > :is(.section, .filter-bar) + .section, .subview-body > .filter-bar + .tr-blocks > .section:first-child { margin-top: -12px; }
   :is(.subview-body, .tr-blocks) > :not(.section, .filter-bar) + .section { border-top: 1px solid var(--line); }
+  /* a view's main column and its aside (lists.ts → split): side by side while both fit, the main as wide as its tables,
+     the aside the rest (320px at least); when they don't, the aside comes under the main, each the whole width (no
+     breakpoint: they wrap by their own widths). One line between them, clipped away when the aside wraps to the start.
+     The aside's content sticks under the bars and scrolls by itself when taller than the window (lists.ts → stickUnder) */
+  .subview-body > .split { margin-inline: -24px; }
+  .subview-body > .split:first-child { margin-top: -16px; }
+  .subview-body > .split + .section { margin-top: -12px; }
+  .subview-body > :not(.section, .filter-bar, .split) + .split { border-top: 1px solid var(--line); }
+  .split { display: flex; flex-wrap: wrap; overflow: clip; border-bottom: 1px solid var(--line); }
+  .split-main { flex: 1 1 auto; min-width: min(100%, 360px); display: flex; flex-direction: column; }
+  .split-aside { flex: 999 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
+  .split-inner { position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; }
+  :is(.split-main, .split-inner) > .section:last-child { border-bottom: 0; }
+  :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* the paste of an error, a note */
+  .split-main :is(.legend, .note, .json) { contain: inline-size; } /* text wraps at the tables' width: it doesn't widen the column */
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
   .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }
@@ -1576,9 +1620,11 @@ table.compare-table { border: 0; }
   .subview-body:has(.pickbar) { padding-bottom: 0; } /* Apps' action bar ends the block, its rule under it */
   /* a view of sections: on the canvas; its filter bar a block of its own, and so is what stands between its sections
      (a note, a legend, the record looked at, the paste of an error) */
-  .subview-body:has(> :is(.section, .tr-blocks)) { padding-block: 0; background: none; border: 0; }
-  .subview-body:has(> :is(.section, .tr-blocks)) > .filter-bar:first-child { top: calc(var(--subnav-h, 0px) - 1px); margin-top: 0; border-top: 1px solid var(--line); } /* stuck, its rule under the sub-nav's: one line */
-  :is(.subview-body:has(> :is(.section, .tr-blocks)), .tr-blocks) > :not(.section, .filter-bar, .tr-blocks) { margin-inline: calc(-1 * var(--in)); padding: 12px var(--in); background: var(--surface); border-block: 1px solid var(--line); }
+  .subview-body:has(> :is(.section, .tr-blocks, .split)) { padding-block: 0; background: none; border: 0; }
+  .subview-body:has(> :is(.section, .tr-blocks, .split)) > .filter-bar:first-child { top: calc(var(--subnav-h, 0px) - 1px); margin-top: 0; border-top: 1px solid var(--line); } /* stuck, its rule under the sub-nav's: one line */
+  :is(.subview-body:has(> :is(.section, .tr-blocks, .split)), .tr-blocks, .split-main, .split-inner) > :not(.section, .filter-bar, .tr-blocks, .split) { margin-inline: calc(-1 * var(--in)); padding: 12px var(--in); background: var(--surface); border-block: 1px solid var(--line); }
+  /* a view's main column and its aside (lists.ts → split): the main's sections, then the aside's, blocks of the view */
+  :is(.split, .split-main, .split-aside, .split-inner) { display: contents; }
   .subview-body > div:empty { display: none; } /* a box for what a write answers, empty: no block for it */
   /* RPC, a tab without views: its filter bar starts its block, nothing logged yet is in it */
   .tab > .filter-bar:first-child { top: -1px; border-top: 1px solid var(--line); } /* stuck, its rule out of sight under the header's */
