@@ -26,6 +26,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | The Code console as an IDE: a strip of file tabs (console.py, console.js) with icon-only Snippets, History and Guide, Run a split button whose label says the mode, a status bar under the editor, the result a panel (Result · Output, a summary, Copy, download) beside the code or under it (wide: the strip's toggle, or the result dragged by its tab bar); one menu button (`ui/menu.ts`) for the window mode, the run mode and Copy | ✅ |
 | Bars: two heights, one rule each (a navigation bar 36px: the sub-nav, the Code console's strip, its result's tabs, its aside's title; a tool bar 40px, its field 28px: a filter bar, Security's user bar, the Code result's line); every tab with views opens on its sub-nav (`viewShell()`), Security's user bar under it; every filter bar through `filterBar()` in one order, its count in one wording | ✅ |
 | A section's title line at 36px (Bars): still 44px; a pane's head is not a title bar yet | ⏳ |
+| The narrow panel in blocks ([The narrow panel](#the-narrow-panel)): every tab as Menus' groups and the Code console, the content 12px in (`--in`), no card, no boxed table, nothing on the bare canvas; a view a block under its sub-nav, its bands to its sides; a list's detail and its Back bar on the block's surface | ✅ |
+| Inside the narrow panel's panes: a fold's title after its chevron, a fold's table 24px in, a finding's text after its 3px stripe (15px) | ⏳ |
 | Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
@@ -48,9 +50,9 @@ Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no 
 
 | Token | Role | Must |
 |---|---|---|
-| `--bg` · `--surface` | the canvas (the wide panel's sidebar) · cards, fields, the raised option, the wide panel's content | |
+| `--bg` · `--surface` | the canvas (the wide panel's sidebar) · blocks, fields, the raised option, the wide panel's content | |
 | `--fg` · `--muted` | text · secondary text (still text) | 4.5:1 on `--bg` and `--surface` |
-| `--line` | separators, card edges: decoration | no minimum |
+| `--line` | separators, a block's rules: decoration | no minimum |
 | `--border` | the edge of a field: input, select, textarea, editor | 3:1 on `--bg` and `--surface` |
 | `--focus` | the focus ring | 3:1 on `--bg` and `--surface` |
 | `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection, links · text on it · the selected row, a pressed chip | 4.5:1 as text, and for `--on-accent` on `--accent` |
@@ -87,7 +89,7 @@ Sources: MDN font-variant-numeric · WCAG 1.4.12.
 One scale, in px: **2 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 48** (and 1, the hairline, to sit on a border or cancel one). `padding`, `margin` and `gap` take no other value. Written as plain px: the check holds the scale, a variable per step would add nothing.
 
 - 2 to 8: inside a control, between an icon and its label, a cell's padding. A row has 8px above and below (`--row-y`).
-- 12 and 16: a card's padding, the gap between two blocks.
+- 12 and 16: a block's content edge (`--in`, 12px on the narrow panel), the gap between two blocks.
 - 24 and more: an empty state, the wide panel's gutters.
 - What belongs together is closer than what does not.
 
@@ -106,7 +108,7 @@ Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vecto
 
 ### Shape, motion, layers
 
-- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the narrow panel's cards, the floating frame, the dialog), 999px (a pill). On the wide panel no section, bar, table or pane is rounded ([The wide panel](#the-wide-panel)).
+- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the floating frame, the dialog), 999px (a pill). No section, bar, table or pane is rounded, on either panel ([The wide panel](#the-wide-panel), [The narrow panel](#the-narrow-panel)).
 - One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner, the flash and a skeleton's pulse stop; the text beside them already says what is happening, and a skeleton still waits its 0.3 s, then appears at once.
 - Three layers: 1–3 a sticky bar (and what sticks inside it: a filter bar 1, or 2 when its field opens a panel over the table, as Apps'; the bars kept under a sub-nav 2, so a user search's suggestions open over the view; the sub-nav 3), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
 
@@ -148,9 +150,23 @@ One surface, as in an editor: no cards on a canvas. Rules and spacing separate t
 - What a view holds besides its bands (a title, a table of marks, a legend, a form) sits 24px in, 16px under the band over it.
 - A radius is for a control (button, field, chip, tag), a box of code or of a document (`.code`, `.json`, a module's description and diagram; the Code editor and its result are not boxes), an alert, and what opens over the content (suggestions, the tooltip, a menu, the dialog). No section, bar, table or pane is rounded or raised.
 
-The narrow panel keeps its cards: 8px from the panel's edges, a hairline border, 12px corners. Menus and Code have none: their groups, and Code's editor, pane and result, are blocks as above.
-
 Sources: VS Code views · Primer data table · Carbon data table.
+
+### The narrow panel
+
+Every tab is in blocks, as Menus' groups and the Code console: the surface edge to edge, a rule over and under, no side, no radius, 12px apart, their content 12px in (`--in`). No card, no boxed table, nothing on the bare canvas.
+
+- One edge: every first text is 12px from the panel's side; a row that opens with a mark (a dot, a checkbox, an icon, a chevron) has the mark there, its text after it.
+- A section (`part()`, `block()`) is a block: its title line, a rule, its body.
+- A tab's sub-nav is a block, and the tool bars kept under it (Security's user bar) are in it, their rule under them.
+- A view is a block 12px under them. Its bands (a filter bar, a list and its detail, a table, a list of findings, Perf's recorder, Apps' action bar) run to its sides; first or last in it they sit against its rule, under another band against it: where two meet, one line. A title, a note or a form in it sits 12px in.
+- A view of sections (Translations: a block per kind of source, field or view) stays on the canvas: its sections are the blocks, and its filter bar, a note or a legend between them are blocks too.
+- A tab without views: RPC is one block of its bands (its filter bar, the request drafted under it, the log or nothing logged yet); Perf a view's block, its recorder first; Record and View a block per section.
+- A list's detail takes the list's place in its block ([A list and its detail](#a-list-and-its-detail)): a Back bar of the block's surface, Back on the content's edge, the detail 12px in.
+- From 760px of container (the panel in its own window, about 800px) a list becomes a table of two columns in its block, and a table of marks is as wide as its columns need, from the block's side.
+- The same rules hold the Code console's blocks ([The Code console](#the-code-console), Aside) and Menus' groups.
+
+Sources: VS Code views · Primer navigation (narrow viewports).
 
 ### Bars
 
@@ -163,7 +179,7 @@ Two heights, one rule each in `panel.css` (Bars, Filter bar).
 
 Top to bottom. A tab takes the parts it needs, always in this order:
 
-1. **Sub-nav** (`viewShell()`, which holds `subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). The first thing under the tab bar, as far under it as Code's strip: a navigation bar ([Bars](#bars)), the names centred in it, 16px apart, the first on the content's edge (narrow: a block of the surface edge to edge, a rule over and under it, the first name 12px in, as Code's strip); the open one in 600 over an accent line as wide as its name, one pointed at in the text's colour, no fill. It wraps when narrow, 36px each line: every view stays in sight. It sticks. Under it the tool bars that stay whatever the view (Security's user bar: who the tab is about, folded to one line, Change at its end), then the view, whose filter bar sticks under the sub-nav. A tab without views opens on its first bar: RPC its filter bar, Perf its recorder, Record and View their first section's title line, Code its strip; Menus, an index, has none.
+1. **Sub-nav** (`viewShell()`, which holds `subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). The first thing under the tab bar, as far under it as Code's strip: a navigation bar ([Bars](#bars)), the names centred in it, 16px apart, the first on the content's edge (narrow: a block of the surface edge to edge, a rule over and under it, the first name 12px in, as Code's strip); the open one in 600 over an accent line as wide as its name, one pointed at in the text's colour, no fill. It wraps when narrow, 36px each line: every view stays in sight. It sticks. Under it the tool bars that stay whatever the view (Security's user bar: who the tab is about, folded to one line, Change at its end; narrow, in the sub-nav's block), then the view (narrow, a block of its own), whose filter bar sticks under the sub-nav. A tab without views opens on its first bar: RPC its filter bar, Perf its recorder, Record and View their first section's title line, Code its strip; Menus, an index, has none.
 2. **Filter bar** (`filterBar()`): one order, the field first (480px at most), then its count, the toggle chips, a filter with one value at a time (a segmented control: RPC's status, Security's groups; a select: Perf's session), then the actions at the end: five at most, one of them primary and last, the rest under "⋯"; a table's column names on its last line, sticking with it. The count right after the field, in one wording (`countOf()`): "12 fields", and "3 of 12 fields" while some are filtered out. Narrow, the field, its count and the actions make the first line and the filters flow on the next. A tool bar ([Bars](#bars)), sticky under the sub-nav.
 3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › One field: the field and what it is now; Perf: the diagnosis).
 4. **Content**: a list, a table or matrix, a list and its detail, or the console (Code: [the Code console](#the-code-console)).
@@ -195,7 +211,7 @@ Sources: VS Code status bar · VS Code editor (sashes) · DataGrip console · AR
 One implementation (`masterDetail()`), in every tab that has one.
 
 - 760px and more: the list and the detail side by side, the detail staying in sight while the list scrolls.
-- Narrower: one pane at a time. The detail takes the list's place (`.showing-detail` on the wrapper), under a sticky Back bar that returns to the list as it was: same scroll, the row focused. Typing in the tab's filter also returns. A row the user opened stays opened when the tab is drawn again; a row only opened by default (View's own view, Security's first group) never replaces the list. The detail lives in the pane in both layouts, so a change of width keeps the row opened.
+- Narrower: one pane at a time. The detail takes the list's place (`.showing-detail` on the wrapper), 12px in, under a sticky Back bar (a band of the list's block, Back on the content's edge) that returns to the list as it was: same scroll, the row focused. Typing in the tab's filter also returns. A row the user opened stays opened when the tab is drawn again; a row only opened by default (View's own view, Security's first group) never replaces the list. The detail lives in the pane in both layouts, so a change of width keeps the row opened.
 - A row unfolds in place only for a few short facts (a field's definition). Anything with its own actions or its own scrolling opens as the detail.
 - Beside its pane a list has two fifths of the width: a row keeps two lines, not columns (RPC: the call at the start of the first and its duration at the end, the time and the route under them), which would cut the call's name.
 
@@ -236,7 +252,7 @@ One of each. The last column is what merges into it.
 | Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
 | Loading | `loading()`, a skeleton: grey bars in the shape of what is coming, lines of text; `loading('rows')` the rows of a list or table (`fill(body, fn, 'rows')`, `block(…, 'rows')`); the last one of its scrolling area goes on down to the panel's visible bottom, into the room left only | a wait: nothing for 0.3 s, then the bars fade in and pulse | the "Loading…" text |
 | Facts | `facts()`; `kv()` for plain values in the code font | names and their values | `.kv-line` |
-| Card | `part()`; `block()` when one function builds its body on first opening | a titled section that folds: what a tab is for is open the first time | |
+| Card | `part()`; `block()` when one function builds its body on first opening | a titled section that folds: what a tab is for is open the first time; a block on the narrow panel, a band on the wide one | |
 | List and detail | `masterDetail()` for a list, `tablePane()` for a table | see above | one of the two |
 | Dialog | `confirmAction()`, `askText()` (`ui/dialog.ts`), a native `<dialog>` | confirming what cannot be undone; asking for a name | |
 | Tooltip | `data-tip`, on hover and on focus; a `title` becomes one on first hover (`ui/tooltip.ts`) | the name of an icon, the full text of a cut one | |
