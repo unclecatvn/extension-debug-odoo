@@ -1,4 +1,4 @@
-// View tab, part ① Overview: what is on screen, in a few facts read at a glance. Which view (and its file), how many
+// View tab, Screen summary: what is on screen, in a few facts read at a glance. Which view (and its file), how many
 // views and modules build it, where it was opened from (menu, action, or a URL), the record and the state of its
 // fields, the other views of the action.
 import { _t } from '../../i18n/i18n.ts';
@@ -15,7 +15,7 @@ const MODULES_SHOWN = 8;
 
 export function overviewPart(parent: HTMLElement, state: PageState, main: Promise<Composition | null> | null,
   search: Promise<Composition | null> | null, form: Promise<FormFields | null> | null) {
-  const p = part(parent, 'overview', '1', _t('Overview'));
+  const p = part(parent, 'overview', _t('Screen summary'));
   p.lazy(() => fill(p.body, async () => {
     const [comp, searchComp, fields] = await Promise.all([main, search, form].map((x) => x?.catch(() => null) ?? null)) as
       [Composition | null, Composition | null, FormFields | null];

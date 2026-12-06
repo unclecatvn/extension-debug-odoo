@@ -1,10 +1,8 @@
-<!-- features/view/view.*.ts: the View tab, a story in five parts (styles: ui/panel.css).
-     ① overview → ② how the view is built → ③ one field → ④ action & context → ⑤ arch.
+<!-- features/view/view.*.ts: the View tab, a section each (styles: ui/panel.css): screen summary → views that make up
+     this screen → inspect a field → how this screen was opened → final XML of the screen.
      data-ref: filled by the code, text only. -->
 
-<!-- ① a fact of the overview: what, then its value. -->
-
-<!-- ② a view of the composition: module, name, marks on the first line; what it does on the second; file below. -->
+<!-- A view that makes up the screen: module, name, marks on the first line; what it changes on the second; file below. -->
 <template data-tpl="view-row">
   <li class="view-row" data-ref="row">
     <div class="row" data-ref="head"><span class="muted branch" data-ref="branch">└</span></div>
@@ -13,17 +11,17 @@
   </li>
 </template>
 
-<!-- ② what a view does: one spec per item (line, position, target, then what it brings or sets). -->
+<!-- What a view changes: one spec per item (line, position, target, then what it brings or sets). -->
 <template data-tpl="spec">
   <li>
-    <div class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the own arch" data-i18n="title"></button><span data-ref="position"></span><span class="grow" data-ref="target"></span></div>
+    <div class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the view's own XML" data-i18n="title"></button><span data-ref="position"></span><span class="grow" data-ref="target"></span></div>
     <div class="spec-adds" data-ref="adds"></div>
   </li>
 </template>
 
 <!-- An element restricted to groups: line, the tag, its groups by name. -->
 <template data-tpl="restricted">
-  <li><div class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the own arch" data-i18n="title"></button><span class="grow" data-ref="text"></span></div><div class="row" data-ref="groups"></div></li>
+  <li><div class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the view's own XML" data-i18n="title"></button><span class="grow" data-ref="text"></span></div><div class="row" data-ref="groups"></div></li>
 </template>
 
 <!-- A list inside a detail. -->
@@ -36,37 +34,37 @@
   <button type="button" class="chip" data-ref="button" data-i18n="text">Copy</button>
 </template>
 
-<!-- ③ the field to inspect: typed (suggestions: the fields of the view) or picked on the page. -->
+<!-- Inspect a field: the field typed (suggestions: the fields of the view) or picked on the page. -->
 <template data-tpl="field-tools">
   <span class="row field-tools">
     <input type="search" list="view-fields" data-ref="input" placeholder="Field to inspect, e.g. partner_id" aria-label="Field to inspect, e.g. partner_id" data-i18n="placeholder,aria-label" spellcheck="false">
     <datalist id="view-fields" data-ref="options"></datalist>
-    <button type="button" class="chip" data-ref="pick" title="Click a field on the Odoo page (Esc to cancel)" data-icon="pick" data-i18n="text,title">Pick on Page</button>
+    <button type="button" class="chip" data-ref="pick" title="Click a field on the Odoo page (Esc to cancel)" data-icon="pick" data-i18n="title"><span data-i18n="text">Pick on Page</span></button>
   </span>
 </template>
 <template data-tpl="field-option">
   <option data-ref="option"></option>
 </template>
 
-<!-- ③ the inspected field: who it is, how it is now, its story through the views, its groups. -->
+<!-- The inspected field: who it is, its current state, what each view does to it, who can see it. -->
 <template data-tpl="inspection">
   <div class="inspection">
     <div class="row field-id" data-ref="id"></div>
-    <h4 class="story-title" data-ref="nowTitle" data-i18n="text">Now</h4>
+    <h4 class="story-title" data-ref="nowTitle" data-i18n="text">Current state</h4>
     <div data-ref="now"></div>
-    <h4 class="story-title" data-i18n="text">Its story through the views</h4>
+    <h4 class="story-title" data-i18n="text">Changes by view</h4>
     <ol class="story" data-ref="story"></ol>
-    <h4 class="story-title" data-ref="groupsTitle" data-i18n="text">Groups</h4>
+    <h4 class="story-title" data-ref="groupsTitle" data-i18n="text">Who can see it</h4>
     <div data-ref="groups"></div>
   </div>
 </template>
 
-<!-- ③ "Now": a modifier, its expression, its value with the values it read. -->
+<!-- Its current state: a modifier, its expression, its value with the values it read. -->
 <template data-tpl="modifier">
   <div class="row modifier"><span data-ref="name"></span><span data-ref="value"></span><span class="grow" data-ref="expr"></span></div>
 </template>
 
-<!-- ③ a view in the field's story: number, module, name; then its steps. -->
+<!-- A view in what the views do to the field: its place in the order, module, name; then its steps. -->
 <template data-tpl="story-view">
   <li class="story-view">
     <div class="row"><span class="story-no" data-ref="no"></span><span class="row grow" data-ref="who"></span></div>
@@ -74,10 +72,10 @@
   </li>
 </template>
 <template data-tpl="story-step">
-  <li class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the own arch" data-i18n="title"></button><span class="grow" data-ref="text"></span></li>
+  <li class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the view's own XML" data-i18n="title"></button><span class="grow" data-ref="text"></span></li>
 </template>
 
-<!-- ③ below the inspection: the fields of the view, to pick one; the quick filters of their filter bar (ui/parts.ts →
+<!-- Below the inspection: the fields of the view, to pick one; the quick filters of their filter bar (ui/parts.ts →
      filterBar). -->
 <template data-tpl="field-filters">
   <div>

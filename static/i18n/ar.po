@@ -146,7 +146,6 @@ msgstr "ليست صفحة Odoo"
 
 #: src/entrypoints/popup/index.html:17
 #: src/features/security/security.record.ts:51
-#: src/features/view/view.composition.ts:67
 msgid "This page"
 msgstr "هذه الصفحة"
 
@@ -177,7 +176,7 @@ msgid "Shortcuts"
 msgstr "الاختصارات"
 
 #: src/entrypoints/popup/index.html:33
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:242
 #: src/features/security/security.groups.ts:262
 #: src/features/security/security.tpl.html:10
 msgid "Change"
@@ -300,7 +299,7 @@ msgid "2 levels"
 msgstr "مستويان"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:288
 #: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "الكل"
@@ -409,7 +408,6 @@ msgstr "الإجراءات المجدولة"
 
 #: src/features/apps/apps.module.ts:48
 #: src/features/security/security.tab.ts:61
-#: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "المجموعات"
 
@@ -1395,7 +1393,7 @@ msgid "Copy JSON"
 msgstr "نسخ JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/features/view/view.tpl.html:36
+#: src/features/view/view.tpl.html:34
 msgid "Copy"
 msgstr "نسخ"
 
@@ -1507,7 +1505,7 @@ msgid "Output"
 msgstr "المخرجات"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Calls"
 msgstr "الاستدعاءات"
 
@@ -1618,9 +1616,9 @@ msgid "Delete the snippet \"%s\"?"
 msgstr "حذف المقتطف «%s»؟"
 
 #: src/features/code/code.snippets.ts:73
-#: src/features/perf/perf.request.ts:61
-#: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.request.ts:64
+#: src/features/perf/perf.request.ts:65
+#: src/features/perf/perf.tab.ts:278
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "حذف"
@@ -1689,7 +1687,7 @@ msgstr "بيئة Odoo المعزولة: بلا `import` وبلا أسماء `__d
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:86
+#: src/features/view/view.tpl.html:84
 msgid "Read-only"
 msgstr "للقراءة فقط"
 
@@ -1979,372 +1977,396 @@ msgstr "التحليل غير مسموح على قاعدة البيانات هذ
 msgid "Cannot call /web/set_profiling"
 msgstr "تعذّر استدعاء /web/set_profiling"
 
-#: src/features/perf/perf.request.ts:53
+#: src/features/perf/perf.request.ts:56
 msgid "Flame Graph"
 msgstr "مخطط اللهب"
 
-#: src/features/perf/perf.request.ts:54
+#: src/features/perf/perf.request.ts:57
 msgid "Odoo 18 shows it only while profiling is allowed on the database"
 msgstr "يعرضه Odoo 18 فقط ما دام التحليل مسموحًا على قاعدة البيانات"
 
-#: src/features/perf/perf.request.ts:54
+#: src/features/perf/perf.request.ts:57
 msgid "Odoo's speedscope view of this request"
 msgstr "عرض speedscope في Odoo لهذا الطلب"
 
-#: src/features/perf/perf.request.ts:56
+#: src/features/perf/perf.request.ts:59
 msgid "Baseline ✓"
 msgstr "خط الأساس ✓"
 
-#: src/features/perf/perf.request.ts:56
+#: src/features/perf/perf.request.ts:59
 msgid "Set as Baseline"
 msgstr "تعيين كخط أساس"
 
-#: src/features/perf/perf.request.ts:57
+#: src/features/perf/perf.request.ts:60
 msgid "Stop comparing with this request"
 msgstr "إيقاف المقارنة مع هذا الطلب"
 
-#: src/features/perf/perf.request.ts:57
+#: src/features/perf/perf.request.ts:60
 msgid "Compare the other requests with this one (before a fix)"
 msgstr "مقارنة الطلبات الأخرى بهذا الطلب (قبل الإصلاح)"
 
-#: src/features/perf/perf.request.ts:59
+#: src/features/perf/perf.request.ts:62
 msgid "Side by Side"
 msgstr "جنبًا إلى جنب"
 
-#: src/features/perf/perf.request.ts:59
+#: src/features/perf/perf.request.ts:62
 msgid "Both flame graphs in speedscope"
 msgstr "مخططا اللهب كلاهما في speedscope"
 
-#: src/features/perf/perf.request.ts:62
+#: src/features/perf/perf.request.ts:65
 msgid "Delete this profile (#%s)?"
 msgstr "حذف ملف التحليل هذا (#%s)؟"
 
-#: src/features/perf/perf.request.ts:64
+#: src/features/perf/perf.request.ts:67
 msgid "Delete this ir.profile record"
 msgstr "حذف سجل ir.profile هذا"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:73
 msgid "queries"
 msgstr "استعلامات"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:73
 msgid "SQL queries of the request"
 msgstr "استعلامات SQL للطلب"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:74
 msgid "in SQL"
 msgstr "في SQL"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:74
 msgid "Time spent in the database"
 msgstr "الوقت المستغرق في قاعدة البيانات"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:75
 msgid "total"
 msgstr "الإجمالي"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:75
 msgid "Real time of the request on the server"
 msgstr "الوقت الفعلي للطلب على الخادم"
 
-#: src/features/perf/perf.request.ts:73
+#: src/features/perf/perf.request.ts:76
 msgid "Python"
 msgstr "Python"
 
-#: src/features/perf/perf.request.ts:73
+#: src/features/perf/perf.request.ts:76
 msgid "The rest: Python, waiting, and the profiler itself"
 msgstr "الباقي: Python والانتظار وأداة التحليل نفسها"
 
-#: src/features/perf/perf.request.ts:74
+#: src/features/perf/perf.request.ts:77
 msgid "CPU time of the server process (Odoo 19)"
 msgstr "وقت CPU لعملية الخادم (Odoo 19)"
 
-#: src/features/perf/perf.request.ts:78
-msgid "By code: where the time goes"
-msgstr "حسب الكود: أين يذهب الوقت"
+#: src/features/perf/perf.request.ts:81
+#: src/features/perf/perf.request.ts:172
+msgid "Time by function"
+msgstr "الوقت حسب الدالة"
 
-#: src/features/perf/perf.request.ts:79
+#: src/features/perf/perf.request.ts:82
 msgid "No SQL recorded for this request (the SQL collector was off?)."
 msgstr "لم يُسجَّل أي SQL لهذا الطلب (هل كان مُجمِّع SQL متوقفًا؟)."
 
-#: src/features/perf/perf.request.ts:81
+#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:173
 msgid "Lines of code sending queries"
 msgstr "أسطر الكود التي ترسل الاستعلامات"
 
-#: src/features/perf/perf.request.ts:82
-msgid "Repeated queries: N+1 suspects"
-msgstr "الاستعلامات المتكررة: يُشتبه بـ N+1"
+#: src/features/perf/perf.request.ts:85
+#: src/features/perf/perf.request.ts:174
+msgid "Repeated queries (N+1?)"
+msgstr "استعلامات متكررة (N+1؟)"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:89
-#: src/features/perf/perf.request.ts:205
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:218
 msgid "Statement"
 msgstr "العبارة"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:205
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:218
 msgid "Runs"
 msgstr "مرات التنفيذ"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:89
-#: src/features/perf/perf.request.ts:175
-#: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:120
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:189
+#: src/features/perf/perf.request.ts:211
+#: src/features/perf/perf.tab.ts:123
+#: src/features/perf/perf.tab.ts:182
 msgid "Time"
 msgstr "الوقت"
 
-#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:87
 msgid "Odoo itself"
 msgstr "Odoo نفسه"
 
-#: src/features/perf/perf.request.ts:86
-msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
-msgstr "أُرسلت عبارة SQL نفسها عدة مرات. إذا طابق العدد السجلات المعروضة (10 سجلات ← 10×)، فهي N+1: استعلام واحد يمكنه قراءتها كلها."
-
-#: src/features/perf/perf.request.ts:87
+#: src/features/perf/perf.request.ts:90
 msgid "✓ No statement runs twice."
 msgstr "✓ لا تُنفَّذ أي عبارة مرتين."
 
-#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:175
 msgid "Slowest queries"
 msgstr "أبطأ الاستعلامات"
 
-#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:95
 msgid "✓ No slow query (the slowest took %s): the database is not the problem here."
 msgstr "✓ لا يوجد استعلام بطيء (استغرق الأبطأ %s): قاعدة البيانات ليست المشكلة هنا."
 
-#: src/features/perf/perf.request.ts:93
+#: src/features/perf/perf.request.ts:96
 msgid "The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed."
 msgstr "استغرق الأبطأ %s. تحقق من فهرسة أعمدة التصفية والربط (join) فيه، ومن أنه لا يقرأ صفوفًا أكثر من اللازم."
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Reads %s"
 msgstr "يقرأ %s"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Creates in %s"
 msgstr "يُنشئ في %s"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Updates %s"
 msgstr "يحدّث %s"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Deletes from %s"
 msgstr "يحذف من %s"
 
-#: src/features/perf/perf.request.ts:123
+#: src/features/perf/perf.request.ts:126
 msgid "Runs a SQL query"
 msgstr "ينفّذ استعلام SQL"
 
-#: src/features/perf/perf.request.ts:138
+#: src/features/perf/perf.request.ts:141
 msgid "N+1: one query runs %s× in this request"
 msgstr "N+1: استعلام واحد يُنفَّذ %s× في هذا الطلب"
 
-#: src/features/perf/perf.request.ts:139
+#: src/features/perf/perf.request.ts:142
 msgid "%s runs it once per record: read them all at once (recordset, mapped(), read_group…)."
 msgstr "%s ينفّذه مرة لكل سجل: اقرأها كلها دفعة واحدة (recordset، mapped()، read_group…)."
 
-#: src/features/perf/perf.request.ts:140
+#: src/features/perf/perf.request.ts:143
 msgid "Most of the time is in the database (%s of %s)"
 msgstr "معظم الوقت في قاعدة البيانات (%s من %s)"
 
-#: src/features/perf/perf.request.ts:141
+#: src/features/perf/perf.request.ts:144
 msgid "See the slowest queries below: a missing index, a large join, a search on a non-stored field…"
 msgstr "انظر أبطأ الاستعلامات أدناه: فهرس مفقود، أو join كبير، أو بحث على حقل غير مُخزَّن…"
 
-#: src/features/perf/perf.request.ts:142
+#: src/features/perf/perf.request.ts:145
 msgid "Most of the time is in Python (≈ %s of %s)"
 msgstr "معظم الوقت في Python (≈ %s من %s)"
 
-#: src/features/perf/perf.request.ts:143
+#: src/features/perf/perf.request.ts:146
 msgid "Not the SQL: see which code takes the time below, or the Flame Graph."
 msgstr "ليست المشكلة في SQL: انظر أدناه أي كود يستهلك الوقت، أو مخطط اللهب."
 
-#: src/features/perf/perf.request.ts:144
+#: src/features/perf/perf.request.ts:147
 msgid "Fast request (%s)"
 msgstr "طلب سريع (%s)"
 
-#: src/features/perf/perf.request.ts:144
+#: src/features/perf/perf.request.ts:147
 msgid "Nothing to optimise here."
 msgstr "لا شيء لتحسينه هنا."
 
-#: src/features/perf/perf.request.ts:158
+#: src/features/perf/perf.request.ts:161
 msgid "SQL %s"
 msgstr "SQL %s"
 
-#: src/features/perf/perf.request.ts:159
+#: src/features/perf/perf.request.ts:162
 msgid "Python ≈ %s"
 msgstr "Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:162
+#: src/features/perf/perf.request.ts:165
 msgid "SQL %s, Python ≈ %s"
 msgstr "SQL %s، Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:171
-msgid "Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate."
-msgstr "دوال التطبيقات (خارج ORM والخادم) التي تستهلك الوقت، بما فيها SQL الخاص بها. عيّنات كل ~10 ms: تقريبية."
-
 #: src/features/perf/perf.request.ts:172
-msgid "No time in the modules' code: the server itself (routing, ORM) took it."
-msgstr "لا وقت في كود التطبيقات: استهلكه الخادم نفسه (التوجيه، ORM)."
+msgid "Your modules' functions that took the time, their SQL included. Python is sampled about every 10 ms: its times are approximate."
+msgstr "دوال وحداتك التي استهلكت الوقت، بما فيها استعلامات SQL التي نفّذتها. تُؤخذ عينات Python كل 10 مللي ثانية تقريبًا: أوقاتها تقريبية."
 
 #: src/features/perf/perf.request.ts:173
-msgid "No Python samples: turn on Python stacks (Collect) and record it again."
-msgstr "لا توجد عيّنات Python: فعّل «مكدسات Python» (جمع) وسجّله مجددًا."
+msgid "The line of an addon, just below the ORM, that sent the queries. Many queries from one line: a loop reading one record at a time."
+msgstr "سطر الإضافة، أسفل ORM مباشرة، الذي أرسل الاستعلامات. استعلامات كثيرة من سطر واحد: حلقة تقرأ سجلًا واحدًا في كل مرة."
+
+#: src/features/perf/perf.request.ts:174
+msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
+msgstr "أُرسلت عبارة SQL نفسها عدة مرات. إذا طابق العدد السجلات المعروضة (10 سجلات ← 10×)، فهي N+1: استعلام واحد يمكنه قراءتها كلها."
 
 #: src/features/perf/perf.request.ts:175
-msgid "Function"
-msgstr "الدالة"
+msgid "The queries that took longest: check that their filter and join columns are indexed."
+msgstr "الاستعلامات الأطول وقتًا: تحقّق من أن أعمدة التصفية والربط فيها مفهرسة."
 
-#: src/features/perf/perf.request.ts:177
-msgid "≈ %s in Python, %s in %s SQL queries"
-msgstr "≈ %s في Python، و%s في %s استعلامات SQL"
-
-#: src/features/perf/perf.request.ts:177
-msgid "≈ %s in Python, no SQL"
-msgstr "≈ %s في Python، بلا SQL"
-
-#: src/features/perf/perf.request.ts:190
-msgid "Called by"
-msgstr "يستدعيها"
-
-#: src/features/perf/perf.request.ts:198
-msgid "Line of code"
-msgstr "سطر الكود"
-
-#: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.request.ts:231
-msgid "Queries"
-msgstr "الاستعلامات"
-
-#: src/features/perf/perf.request.ts:198
-msgid "Statements"
-msgstr "العبارات"
-
-#: src/features/perf/perf.request.ts:199
-msgid "Odoo itself (no addon line in the stack)"
-msgstr "Odoo نفسه (لا يوجد سطر addon في المكدس)"
-
-#: src/features/perf/perf.request.ts:210
-msgid "The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1)."
-msgstr "سطر addon (أسفل ORM مباشرة) الذي أرسل الاستعلامات. استعلامات كثيرة وعبارة واحدة متكررة: حلقة سجلًا بسجل (N+1)."
-
-#: src/features/perf/perf.request.ts:217
-msgid "The baseline was deleted."
-msgstr "حُذف خط الأساس."
-
-#: src/features/perf/perf.request.ts:224
-msgid "✓ Gone: %s"
-msgstr "✓ اختفى: %s"
-
-#: src/features/perf/perf.request.ts:225
-msgid "✗ New: %s"
-msgstr "✗ جديد: %s"
-
-#: src/features/perf/perf.request.ts:226
-msgid "%s× → %s×: %s"
-msgstr "%s× ← %s×: %s"
-
-#: src/features/perf/perf.request.ts:227
-msgid "Against the baseline #%s"
-msgstr "مقارنةً بخط الأساس #%s"
-
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:176
+#: src/features/perf/perf.request.ts:242
 msgid "Baseline"
 msgstr "خط الأساس"
 
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:176
+msgid "Set a request as the baseline, fix the code, profile the action again: the new request shows what changed."
+msgstr "عيّن طلبًا كخط أساس، وأصلح الكود، ثم حلّل الإجراء من جديد: يُظهر الطلب الجديد ما الذي تغيّر."
+
+#: src/features/perf/perf.request.ts:177
+#: src/features/perf/perf.request.ts:177
+msgid "How to read a request"
+msgstr "كيف تقرأ طلبًا"
+
+#: src/features/perf/perf.request.ts:178
+msgid "At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest)."
+msgstr "في الأعلى ما يجب النظر إليه أولًا؛ وتحته أين ذهب الوقت: قاعدة البيانات (SQL) أم Python (الباقي)."
+
+#: src/features/perf/perf.request.ts:186
+msgid "No time in the modules' code: the server itself (routing, ORM) took it."
+msgstr "لا وقت في كود التطبيقات: استهلكه الخادم نفسه (التوجيه، ORM)."
+
+#: src/features/perf/perf.request.ts:187
+msgid "No Python samples: turn on Python stacks (Collect) and record it again."
+msgstr "لا توجد عيّنات Python: فعّل «مكدسات Python» (جمع) وسجّله مجددًا."
+
+#: src/features/perf/perf.request.ts:189
+msgid "Function"
+msgstr "الدالة"
+
+#: src/features/perf/perf.request.ts:191
+msgid "≈ %s in Python, %s in %s SQL queries"
+msgstr "≈ %s في Python، و%s في %s استعلامات SQL"
+
+#: src/features/perf/perf.request.ts:191
+msgid "≈ %s in Python, no SQL"
+msgstr "≈ %s في Python، بلا SQL"
+
+#: src/features/perf/perf.request.ts:204
+msgid "Called by"
+msgstr "يستدعيها"
+
+#: src/features/perf/perf.request.ts:211
+msgid "Line of code"
+msgstr "سطر الكود"
+
+#: src/features/perf/perf.request.ts:211
+#: src/features/perf/perf.request.ts:243
+msgid "Queries"
+msgstr "الاستعلامات"
+
+#: src/features/perf/perf.request.ts:211
+msgid "Statements"
+msgstr "العبارات"
+
+#: src/features/perf/perf.request.ts:212
+msgid "Odoo itself (no addon line in the stack)"
+msgstr "Odoo نفسه (لا يوجد سطر addon في المكدس)"
+
+#: src/features/perf/perf.request.ts:229
+msgid "The baseline was deleted."
+msgstr "حُذف خط الأساس."
+
+#: src/features/perf/perf.request.ts:236
+msgid "✓ Gone: %s"
+msgstr "✓ اختفى: %s"
+
+#: src/features/perf/perf.request.ts:237
+msgid "✗ New: %s"
+msgstr "✗ جديد: %s"
+
+#: src/features/perf/perf.request.ts:238
+msgid "%s× → %s×: %s"
+msgstr "%s× ← %s×: %s"
+
+#: src/features/perf/perf.request.ts:239
+msgid "Against the baseline #%s"
+msgstr "مقارنةً بخط الأساس #%s"
+
+#: src/features/perf/perf.request.ts:242
 msgid "This one"
 msgstr "هذا الطلب"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:243
 msgid "Total"
 msgstr "الإجمالي"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:243
 msgid "In SQL"
 msgstr "في SQL"
 
-#: src/features/perf/perf.request.ts:233
+#: src/features/perf/perf.request.ts:245
 msgid "Same repeated statements as the baseline."
 msgstr "العبارات المتكررة نفسها كما في خط الأساس."
 
-#: src/features/perf/perf.tab.ts:49
+#: src/features/perf/perf.tab.ts:52
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "تتطلب علامة تبويب الأداء صلاحيات الإعدادات (base.group_system) لقراءة ir.profile."
 
-#: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:79
+#: src/features/perf/perf.tab.ts:288
 msgid "Every session"
 msgstr "كل الجلسات"
 
-#: src/features/perf/perf.tab.ts:87
+#: src/features/perf/perf.tab.ts:90
 msgid "Read the profiles again"
 msgstr "إعادة قراءة ملفات التحليل"
 
-#: src/features/perf/perf.tab.ts:90
+#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:184
 msgid "Group by method"
 msgstr "تجميع حسب الطريقة"
 
-#: src/features/perf/perf.tab.ts:91
+#: src/features/perf/perf.tab.ts:94
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "تجميع الطلبات حسب النموذج والطريقة، أو حسب المسار عند غيابهما"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:96
 msgid "Static files (%s)"
 msgstr "الملفات الثابتة (%s)"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:96
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "سكربتات، صور، manifest…: لا شيء لتحسينه في تطبيق"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:98
 msgid "Filter requests…"
 msgstr "تصفية الطلبات…"
 
-#: src/features/perf/perf.tab.ts:95
-#: src/features/perf/perf.tab.ts:127
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:130
+#: src/features/perf/perf.tab.ts:140
 msgid "%s request"
 msgstr "%s طلب"
 
-#: src/features/perf/perf.tab.ts:95
-#: src/features/perf/perf.tab.ts:127
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:130
+#: src/features/perf/perf.tab.ts:140
 msgid "%s requests"
 msgstr "%s طلبات"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:98
 msgid "%s of %s requests"
 msgstr "%s من %s طلبات"
 
-#: src/features/perf/perf.tab.ts:96
+#: src/features/perf/perf.tab.ts:99
 msgid "Profile session"
 msgstr "جلسة التحليل"
 
-#: src/features/perf/perf.tab.ts:101
+#: src/features/perf/perf.tab.ts:104
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "جارٍ التسجيل: نفّذ الإجراء البطيء في صفحة Odoo، ثم ⟳."
 
-#: src/features/perf/perf.tab.ts:101
+#: src/features/perf/perf.tab.ts:104
 msgid "No request in this session."
 msgstr "لا توجد طلبات في هذه الجلسة."
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:109
 msgid "Click a request to see where its time goes."
 msgstr "انقر على طلب لترى أين يذهب وقته."
 
-#: src/features/perf/perf.tab.ts:110
+#: src/features/perf/perf.tab.ts:113
 msgid "baseline"
 msgstr "خط الأساس"
 
-#: src/features/perf/perf.tab.ts:120
+#: src/features/perf/perf.tab.ts:123
 msgid "At"
 msgstr "الساعة"
 
-#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:130
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
@@ -2352,7 +2374,7 @@ msgstr "الساعة"
 msgid "%s group"
 msgstr "%s مجموعة"
 
-#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:130
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
@@ -2360,182 +2382,204 @@ msgstr "%s مجموعة"
 msgid "%s groups"
 msgstr "%s مجموعات"
 
-#: src/features/perf/perf.tab.ts:128
-msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
-msgstr "افتح مجموعة، ثم طلبًا لفحص SQL وخط الأساس ومخطط اللهب الخاص به."
+#: src/features/perf/perf.tab.ts:131
+msgid "Open a group, then one of its requests."
+msgstr "افتح مجموعة، ثم أحد طلباتها."
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Method / route"
 msgstr "الطريقة / المسار"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:185
 msgid "Sum of times"
 msgstr "مجموع الأوقات"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Median"
 msgstr "الوسيط"
 
-#: src/features/perf/perf.tab.ts:138
-#: src/features/perf/perf.tab.ts:145
+#: src/features/perf/perf.tab.ts:141
+#: src/features/perf/perf.tab.ts:148
 msgid "Request"
 msgstr "الطلب"
 
-#: src/features/perf/perf.tab.ts:152
-msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
-msgstr "حُمّلت أحدث ملفات التحليل: %s (الحد %s)، دون طلبات اللوحة أو الملفات الثابتة المخفية. مجموع الأوقات ليس زمن تحميل الصفحة."
-
-#: src/features/perf/perf.tab.ts:153
-msgid "Routes with no model and method in their URL are grouped by path."
-msgstr "المسارات التي ليس في URL الخاص بها نموذج وطريقة تُجمَّع حسب path."
+#: src/features/perf/perf.tab.ts:155
+msgid "Only the latest %s profiles are read."
+msgstr "تُقرأ أحدث %s من ملفات التحليل فقط."
 
 #: src/features/perf/perf.tab.ts:166
-msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
-msgstr "عُد وحدّث (⟳): الطلبات الأبطأ أولًا؛ انقر على أحدها لمعرفة السبب."
+msgid "Press Start Profiling."
+msgstr "اضغط بدء التحليل."
+
+#: src/features/perf/perf.tab.ts:166
+msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
+msgstr "نفّذ الإجراء البطيء في صفحة Odoo: افتح السجل، احفظ، أكّد…"
 
 #: src/features/perf/perf.tab.ts:167
+msgid "Come back and press ⟳: the slowest request is on top. Open it to see why."
+msgstr "عُد واضغط ⟳: الطلب الأبطأ في الأعلى. افتحه لمعرفة السبب."
+
+#: src/features/perf/perf.tab.ts:181
+msgid "How many queries the request ran."
+msgstr "عدد الاستعلامات التي نفّذها الطلب."
+
+#: src/features/perf/perf.tab.ts:182
+msgid "How long the server took to answer it."
+msgstr "المدة التي استغرقها الخادم للرد عليه."
+
+#: src/features/perf/perf.tab.ts:183
+msgid "Processor time on the server (Odoo 19)."
+msgstr "وقت المعالج على الخادم (Odoo 19)."
+
+#: src/features/perf/perf.tab.ts:184
+msgid "Requests of the same model and method together; a route without them, by its path."
+msgstr "تُجمع طلبات النموذج والطريقة نفسيهما معًا؛ والمسار الذي لا يحملهما حسب عنوانه."
+
+#: src/features/perf/perf.tab.ts:185
+msgid "A group's requests added up. Not the page's load time: requests run side by side."
+msgstr "مجموع أوقات طلبات المجموعة. ليس وقت تحميل الصفحة: الطلبات تعمل بالتوازي."
+
+#: src/features/perf/perf.tab.ts:186
+#: src/features/perf/perf.tab.ts:186
+msgid "How Perf works"
+msgstr "كيف تعمل علامة تبويب الأداء"
+
+#: src/features/perf/perf.tab.ts:187
+msgid "Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks."
+msgstr "تقرأ علامة تبويب الأداء أداة التحليل المدمجة في Odoo. أثناء التسجيل، يحفظ Odoo كل طلب يرسله متصفحك (سجل ir.profile): استعلامات SQL الخاصة به، ومكدسات Python إن اخترت جمعها."
+
+#: src/features/perf/perf.tab.ts:189
+msgid "Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them."
+msgstr "يتطلب صلاحيات الإعدادات، ويجب أن تسمح قاعدة البيانات بالتحليل: يسأل بدء التحليل عن المدة. غير مدرجة: طلبات اللوحة نفسها، والملفات الثابتة ما لم تعرضها."
+
+#: src/features/perf/perf.tab.ts:196
 msgid "Recording"
 msgstr "قيد التسجيل"
 
-#: src/features/perf/perf.tab.ts:167
+#: src/features/perf/perf.tab.ts:196
 msgid "Off"
 msgstr "متوقف"
 
-#: src/features/perf/perf.tab.ts:168
+#: src/features/perf/perf.tab.ts:197
 msgid "since %s"
 msgstr "منذ %s"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:198
+msgid "profiling allowed until %s"
+msgstr "التحليل مسموح حتى %s"
+
+#: src/features/perf/perf.tab.ts:205
 msgid "Stop Profiling"
 msgstr "إيقاف التحليل"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:205
 msgid "Start Profiling"
 msgstr "بدء التحليل"
 
-#: src/features/perf/perf.tab.ts:196
+#: src/features/perf/perf.tab.ts:226
 msgid "Collect:"
 msgstr "جمع:"
 
-#: src/features/perf/perf.tab.ts:197
-msgid "Every query, its time and stack: always"
-msgstr "كل استعلام ووقته ومكدسه: دائمًا"
+#: src/features/perf/perf.tab.ts:227
+msgid "Every query, its time and the code that sent it. Always on."
+msgstr "كل استعلام ووقته والكود الذي أرسله. مفعّل دائمًا."
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:228
 msgid "Python stacks"
 msgstr "مكدسات Python"
 
-#: src/features/perf/perf.tab.ts:198
-msgid "Samples the Python stack every few ms, for the flame graph"
-msgstr "يأخذ عيّنة من مكدس Python كل بضع ms، لمخطط اللهب"
+#: src/features/perf/perf.tab.ts:228
+msgid "Where Python spends its time, sampled about every 10 ms: for Time by function and the flame graph."
+msgstr "أين يقضي Python وقته، بعينات كل 10 مللي ثانية تقريبًا: لقسم الوقت حسب الدالة ولمخطط اللهب."
 
-#: src/features/perf/perf.tab.ts:199
-msgid "The QWeb directives rendered and their time (reports, website pages)"
-msgstr "توجيهات QWeb المعروضة ووقتها (التقارير، صفحات الموقع الإلكتروني)"
+#: src/features/perf/perf.tab.ts:229
+msgid "Time spent rendering QWeb templates (reports, website pages)."
+msgstr "الوقت المستغرق في عرض قوالب QWeb (التقارير، صفحات الموقع)."
 
-#: src/features/perf/perf.tab.ts:201
-msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
-msgstr "كل طلب في هذه الجلسة يكتب ir.profile؛ ولا تُسرد طلبات اللوحة نفسها."
-
-#: src/features/perf/perf.tab.ts:202
-msgid "Allowed on this database until %s."
-msgstr "مسموح على قاعدة البيانات هذه حتى %s."
-
-#: src/features/perf/perf.tab.ts:202
-msgid "Not allowed on this database yet: Start Profiling asks for how long."
-msgstr "غير مسموح على قاعدة البيانات هذه بعد: «بدء التحليل» يسأل عن المدة."
-
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:236
 msgid "Cannot change what the profiler collects."
 msgstr "تعذّر تغيير ما تجمعه أداة التحليل."
 
-#: src/features/perf/perf.tab.ts:216
+#: src/features/perf/perf.tab.ts:242
+msgid "Writes base.profiling_enabled_until, as Odoo's own \"Enable profiling\" does"
+msgstr "يكتب base.profiling_enabled_until، كما يفعل \"Enable profiling\" في Odoo"
+
+#: src/features/perf/perf.tab.ts:243
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "التحليل غير مسموح على قاعدة البيانات هذه. اسمح به لمدة:"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "5 minutes"
 msgstr "5 دقائق"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "1 hour"
 msgstr "ساعة واحدة"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "1 day"
 msgstr "يوم واحد"
 
-#: src/features/perf/perf.tab.ts:218
-msgid "(writes base.profiling_enabled_until)"
-msgstr "(يكتب base.profiling_enabled_until)"
-
-#: src/features/perf/perf.tab.ts:223
+#: src/features/perf/perf.tab.ts:249
 msgid "Profiling"
 msgstr "جارٍ التحليل"
 
-#: src/features/perf/perf.tab.ts:228
+#: src/features/perf/perf.tab.ts:254
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "أُرسل (HTTP %s)، لكن لم يُعثر على ملف تحليل له."
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:258
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s استعلام · مفتوح أدناه"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:258
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s استعلامات · مفتوح أدناه"
 
-#: src/features/perf/perf.tab.ts:244
+#: src/features/perf/perf.tab.ts:270
 msgid "Profiled"
 msgstr "تم التحليل"
 
-#: src/features/perf/perf.tab.ts:251
+#: src/features/perf/perf.tab.ts:277
 msgid "Nothing to delete."
 msgstr "لا شيء للحذف."
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:278
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: حذف %s من ملفات التحليل (ir.profile)؟ يشمل ذلك ملفات اللوحة نفسها، وهي غير مسرودة."
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:285
 msgid "Delete profiles:"
 msgstr "حذف ملفات التحليل:"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:286
 msgid "This session (%s)"
 msgstr "هذه الجلسة (%s)"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:286
 msgid "This session"
 msgstr "هذه الجلسة"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Mine"
 msgstr "جلساتي"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Your sessions"
 msgstr "جلساتك"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Every session of %s"
 msgstr "كل جلسات %s"
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:288
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "كل ملفات التحليل في قاعدة البيانات (يحذفها Odoo بعد 30 يومًا على أي حال)"
 
 #: src/features/perf/perf.tpl.html:12
-msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
-msgstr "أداة التحليل المدمجة في Odoo: SQL وPython لكل طلب في هذه الجلسة (صلاحيات الإعدادات)."
-
-#: src/features/perf/perf.tpl.html:14
-msgid "Start profiling (Odoo's built-in profiler, administrators only)."
-msgstr "ابدأ التحليل (أداة التحليل المدمجة في Odoo، للمديرين فقط)."
-
-#: src/features/perf/perf.tpl.html:15
-msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
-msgstr "نفّذ الإجراء البطيء في صفحة Odoo: افتح السجل، احفظ، أكّد…"
+msgid "Find out why a screen is slow, in three steps:"
+msgstr "اعرف سبب بطء الشاشة في ثلاث خطوات:"
 
 #: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
@@ -2634,8 +2678,8 @@ msgid "No model on this screen."
 msgstr "لا يوجد نموذج على هذه الشاشة."
 
 #: src/features/record/record.tab.ts:38
-msgid "Identity & metadata"
-msgstr "الهوية والبيانات الوصفية"
+msgid "About this record"
+msgstr "عن هذا السجل"
 
 #: src/features/record/record.tab.ts:40
 msgid "Compare saved records"
@@ -2704,7 +2748,7 @@ msgid "Relational"
 msgstr "علائقي"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:87
+#: src/features/view/view.tpl.html:85
 msgid "Required"
 msgstr "مطلوب"
 
@@ -3874,8 +3918,8 @@ msgid "System parameters (ir.config_parameter)"
 msgstr "معايير النظام (ir.config_parameter)"
 
 #: src/features/security/security.system.ts:29
-msgid "Instance check"
-msgstr "فحص المثيل"
+msgid "Server check"
+msgstr "فحص الخادم"
 
 #: src/features/security/security.system.ts:51
 #: src/features/security/security.system.ts:52
@@ -4088,7 +4132,7 @@ msgstr "انقر على نص في الصفحة… (Esc للإلغاء)"
 
 #: src/features/translations/translations.find.ts:43
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:44
+#: src/features/view/view.tpl.html:42
 msgid "Pick on Page"
 msgstr "اختيار من الصفحة"
 
@@ -4472,8 +4516,8 @@ msgid "✗ not translated: the screen shows the English text. Click a row to edi
 msgstr "✗ غير مترجم: تعرض الشاشة النص الإنجليزي. انقر على صف لتعديله."
 
 #: src/features/view/view.action.ts:11
-msgid "Action & context"
-msgstr "الإجراء والسياق"
+msgid "Opening action"
+msgstr "إجراء الفتح"
 
 #: src/features/view/view.action.ts:17
 msgid "Opened by a record's URL, without an action: the webclient made one up."
@@ -4499,22 +4543,22 @@ msgstr "النطاق"
 msgid "Full action (JSON)"
 msgstr "الإجراء كاملًا (JSON)"
 
-#: src/features/view/view.arch.ts:12
-msgid "Combined arch"
-msgstr "البنية المدمجة (arch)"
+#: src/features/view/view.arch.ts:13
+msgid "Final XML"
+msgstr "XML النهائي"
 
-#: src/features/view/view.arch.ts:16
+#: src/features/view/view.arch.ts:17
 #: src/features/view/view.composition.ts:51
 msgid "No %s view."
 msgstr "لا توجد أداة عرض %s."
 
-#: src/features/view/view.arch.ts:18
+#: src/features/view/view.arch.ts:19
 msgid "View #%s with all extensions applied, as the webclient gets it: elements of groups you're not in are removed."
 msgstr "أداة العرض #%s مع تطبيق كل الامتدادات، كما يستلمها عميل الويب: تُزال عناصر المجموعات التي لست فيها."
 
 #: src/features/view/view.composition.ts:18
-msgid "How the view is built"
-msgstr "كيف تُبنى أداة العرض"
+msgid "View inheritance"
+msgstr "وراثة العروض"
 
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
@@ -4527,6 +4571,10 @@ msgstr "%s أداة عرض"
 #: src/features/view/view.composition.ts:55
 msgid "%s views"
 msgstr "%s أدوات عرض"
+
+#: src/features/view/view.composition.ts:67
+msgid "On screen"
+msgstr "على الشاشة"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"
@@ -4542,8 +4590,8 @@ msgid "inactive"
 msgstr "غير نشطة"
 
 #: src/features/view/view.composition.ts:93
-msgid "Select a view to see what it does and its own arch."
-msgstr "حدّد أداة عرض لرؤية ما تفعله وبنيتها الخاصة."
+msgid "Select a view to see what it changes and its own XML."
+msgstr "اختر أداة عرض لترى ما تغيّره وXML الخاص بها."
 
 #: src/features/view/view.composition.ts:120
 #: src/features/view/view.field.ts:162
@@ -4551,16 +4599,16 @@ msgid "removed"
 msgstr "أُزيل"
 
 #: src/features/view/view.composition.ts:125
-msgid "What it does (%s)"
-msgstr "ما تفعله (%s)"
+msgid "Changes (%s)"
+msgstr "التغييرات (%s)"
 
 #: src/features/view/view.composition.ts:136
 msgid "Restricted to groups (%s)"
 msgstr "مقيّدة بمجموعات (%s)"
 
 #: src/features/view/view.composition.ts:144
-msgid "Own arch (view #%s)"
-msgstr "البنية الخاصة (أداة العرض #%s)"
+msgid "Its own XML (view #%s)"
+msgstr "XML الخاص بها (أداة العرض #%s)"
 
 #: src/features/view/view.composition.ts:151
 msgid "base view · %s field"
@@ -4607,8 +4655,8 @@ msgid "changes nothing visible"
 msgstr "لا تغيّر شيئًا مرئيًا"
 
 #: src/features/view/view.field.ts:23
-msgid "One field"
-msgstr "حقل واحد"
+msgid "Inspect a field"
+msgstr "فحص حقل"
 
 #: src/features/view/view.field.ts:29
 msgid "Picking… (Esc to cancel)"
@@ -4631,8 +4679,8 @@ msgid "Not on this form."
 msgstr "ليس في هذه الاستمارة."
 
 #: src/features/view/view.field.ts:92
-msgid "The story through the views needs Settings rights (base.group_system)."
-msgstr "مسار الحقل عبر أدوات العرض يتطلب صلاحيات الإعدادات (base.group_system)."
+msgid "Changes by view need Settings rights (base.group_system)."
+msgstr "التغييرات حسب العرض تتطلب صلاحيات Settings (base.group_system)."
 
 #: src/features/view/view.field.ts:113
 msgid "No view of this screen places or changes it."
@@ -4735,8 +4783,8 @@ msgid "No form view is open."
 msgstr "لا توجد أداة عرض استمارة مفتوحة."
 
 #: src/features/view/view.overview.ts:18
-msgid "Overview"
-msgstr "نظرة عامة"
+msgid "Screen summary"
+msgstr "ملخص الشاشة"
 
 #: src/features/view/view.overview.ts:30
 msgid "File"
@@ -4811,38 +4859,42 @@ msgstr "أدوات عرض الإجراء"
 msgid "search: %s"
 msgstr "البحث: %s"
 
-#: src/features/view/view.tpl.html:19
-#: src/features/view/view.tpl.html:26
-#: src/features/view/view.tpl.html:77
-msgid "Show this line in the own arch"
-msgstr "عرض هذا السطر في البنية الخاصة"
+#: src/features/view/view.tpl.html:17
+#: src/features/view/view.tpl.html:24
+#: src/features/view/view.tpl.html:75
+msgid "Show this line in the view's own XML"
+msgstr "عرض هذا السطر في XML الخاص بأداة العرض"
 
-#: src/features/view/view.tpl.html:42
-#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:40
 msgid "Field to inspect, e.g. partner_id"
 msgstr "الحقل المراد فحصه، مثل partner_id"
 
-#: src/features/view/view.tpl.html:44
+#: src/features/view/view.tpl.html:42
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "انقر على حقل في صفحة Odoo (Esc للإلغاء)"
 
+#: src/features/view/view.tpl.html:53
+msgid "Current state"
+msgstr "الحالة الحالية"
+
 #: src/features/view/view.tpl.html:55
-msgid "Now"
-msgstr "الآن"
+msgid "Changes by view"
+msgstr "التغييرات حسب العرض"
 
 #: src/features/view/view.tpl.html:57
-msgid "Its story through the views"
-msgstr "مساره عبر أدوات العرض"
+msgid "Who can see it"
+msgstr "من يستطيع رؤيته"
 
-#: src/features/view/view.tpl.html:84
+#: src/features/view/view.tpl.html:82
 msgid "Hidden"
 msgstr "مخفي"
 
-#: src/features/view/view.tpl.html:85
+#: src/features/view/view.tpl.html:83
 msgid "Not shown"
 msgstr "غير معروض"
 
-#: src/features/view/view.tpl.html:88
+#: src/features/view/view.tpl.html:86
 msgid "Expression error"
 msgstr "خطأ في التعبير"
 
@@ -4854,15 +4906,15 @@ msgstr "تعذّرت قراءة إصدار Odoo (%s)."
 msgid "not %s"
 msgstr "ليس في %s"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s field"
 msgstr "%s حقل"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s fields"
 msgstr "%s حقول"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s of %s fields"
 msgstr "%s من %s حقول"
 
@@ -4878,7 +4930,7 @@ msgstr "انقر للنسخ"
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
-#: src/ui/components.tpl.html:195
+#: src/ui/components.tpl.html:194
 msgid "Cancel"
 msgstr "إلغاء"
 

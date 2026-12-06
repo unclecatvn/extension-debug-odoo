@@ -46,7 +46,7 @@
     <section id="record" class="tab active" role="tabpanel">
       <details class="section" data-key="identity" open>
         <summary class="section-head">
-          <h3>Identity &amp; metadata</h3>
+          <h3>About this record</h3>
           <span class="section-note"></span>
           <span class="spacer"></span>
           <span class="section-tools"></span>
@@ -110,8 +110,7 @@
     <section id="view" class="tab" role="tabpanel">
       <details class="section" data-key="overview">
         <summary class="section-head">
-          <span class="section-no">1</span>
-          <h3>Overview</h3>
+          <h3>Screen summary</h3>
           <span class="section-note"></span>
           <span class="spacer"></span>
           <span class="section-tools"></span>
@@ -119,8 +118,7 @@
       </details>
       <details class="section" data-key="composition">
         <summary class="section-head">
-          <span class="section-no">2</span>
-          <h3>How the view is built</h3>
+          <h3>View inheritance</h3>
           <span class="section-note">4 views · 4 modules</span>
           <span class="spacer"></span>
           <span class="section-tools"><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">form</button><button type="button" role="radio" aria-checked="false" tabindex="-1">search</button></div></span>
@@ -128,23 +126,22 @@
       </details>
       <details class="section" data-key="field" open>
         <summary class="section-head">
-          <span class="section-no">3</span>
-          <h3>One field</h3>
+          <h3>Inspect a field</h3>
           <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="section-tools"><span class="row field-tools"><input type="search" list="view-fields" placeholder="Field to inspect, e.g. partner_id" aria-label="Field to inspect, e.g. partner_id" spellcheck="false" value="partner_id" tabindex="-1"><datalist><option value="locked" label="Locked"></option><option value="authorized_transaction_ids" label="Authorized Transactions"></option><option value="state" label="Status"></option><option value="partner_credit_warning" label="Partner Credit Warning"></option><option value="duplicated_order_ids" label="Duplicated Order"></option><option value="invoice_count" label="Invoice Count"></option><option value="name" label="Order Reference"></option><option value="partner_id" label="Customer"></option><option value="sale_order_template_id" label="Quotation Template"></option><option value="validity_date" label="Expiration"></option><option value="date_order" label="Order Date"></option><option value="has_active_pricelist" label="Has Active Pricelist"></option><option value="show_update_pricelist" label="Has Pricelist Changed"></option><option value="country_code" label="Country code"></option><option value="company_id" label="Company"></option><option value="currency_id" label="Currency"></option><option value="pricelist_id" label="Pricelist"></option><option value="tax_country_id" label="Tax Country"></option><option value="tax_calculation_rounding_method" label="Tax Calculation Rounding Method"></option><option value="payment_term_id" label="Payment Terms"></option><option value="order_line" label="Order Lines"></option><option value="note" label="Terms and conditions"></option><option value="tax_totals" label="Tax Totals"></option><option value="sale_order_option_ids" label="Optional Products Lines"></option><option value="quotation_document_ids" label="Headers/Footers"></option><option value="customizable_pdf_form_fields" label="Customizable PDF Form Fields"></option><option value="user_id" label="Salesperson"></option><option value="team_id" label="Sales Team"></option><option value="require_signature" label="Online signature"></option><option value="require_payment" label="Online payment"></option><option value="prepayment_percent" label="Prepayment percentage"></option><option value="reference" label="Payment Ref."></option><option value="client_order_ref" label="Customer Reference"></option><option value="tag_ids" label="Tags"></option><option value="show_update_fpos" label="Has Fiscal Position Changed"></option><option value="fiscal_position_id" label="Fiscal Position"></option><option value="partner_invoice_id" label="Invoice Address"></option><option value="invoice_status" label="Invoice Status"></option><option value="commitment_date" label="Delivery Date"></option><option value="expected_date" label="Expected Date"></option><option value="origin" label="Source Document"></option><option value="opportunity_id" label="Opportunity"></option><option value="campaign_id" label="Campaign"></option><option value="medium_id" label="Medium"></option><option value="source_id" label="Source"></option><option value="has_archived_products" label="Has Archived Products"></option><option value="company_price_include" label="Default Sales Price Include"></option><option value="is_pdf_quote_builder_available" label="Is Pdf Quote Builder Available"></option></datalist><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button></span></span>
+          <span class="section-tools"><span class="row field-tools"><input type="search" list="view-fields" placeholder="Field to inspect, e.g. partner_id" aria-label="Field to inspect, e.g. partner_id" spellcheck="false" value="partner_id" tabindex="-1"><datalist><option value="locked" label="Locked"></option><option value="authorized_transaction_ids" label="Authorized Transactions"></option><option value="state" label="Status"></option><option value="partner_credit_warning" label="Partner Credit Warning"></option><option value="duplicated_order_ids" label="Duplicated Order"></option><option value="invoice_count" label="Invoice Count"></option><option value="name" label="Order Reference"></option><option value="partner_id" label="Customer"></option><option value="sale_order_template_id" label="Quotation Template"></option><option value="validity_date" label="Expiration"></option><option value="date_order" label="Order Date"></option><option value="has_active_pricelist" label="Has Active Pricelist"></option><option value="show_update_pricelist" label="Has Pricelist Changed"></option><option value="country_code" label="Country code"></option><option value="company_id" label="Company"></option><option value="currency_id" label="Currency"></option><option value="pricelist_id" label="Pricelist"></option><option value="tax_country_id" label="Tax Country"></option><option value="tax_calculation_rounding_method" label="Tax Calculation Rounding Method"></option><option value="payment_term_id" label="Payment Terms"></option><option value="order_line" label="Order Lines"></option><option value="note" label="Terms and conditions"></option><option value="tax_totals" label="Tax Totals"></option><option value="sale_order_option_ids" label="Optional Products Lines"></option><option value="quotation_document_ids" label="Headers/Footers"></option><option value="customizable_pdf_form_fields" label="Customizable PDF Form Fields"></option><option value="user_id" label="Salesperson"></option><option value="team_id" label="Sales Team"></option><option value="require_signature" label="Online signature"></option><option value="require_payment" label="Online payment"></option><option value="prepayment_percent" label="Prepayment percentage"></option><option value="reference" label="Payment Ref."></option><option value="client_order_ref" label="Customer Reference"></option><option value="tag_ids" label="Tags"></option><option value="show_update_fpos" label="Has Fiscal Position Changed"></option><option value="fiscal_position_id" label="Fiscal Position"></option><option value="partner_invoice_id" label="Invoice Address"></option><option value="invoice_status" label="Invoice Status"></option><option value="commitment_date" label="Delivery Date"></option><option value="expected_date" label="Expected Date"></option><option value="origin" label="Source Document"></option><option value="opportunity_id" label="Opportunity"></option><option value="campaign_id" label="Campaign"></option><option value="medium_id" label="Medium"></option><option value="source_id" label="Source"></option><option value="has_archived_products" label="Has Archived Products"></option><option value="company_price_include" label="Default Sales Price Include"></option><option value="is_pdf_quote_builder_available" label="Is Pdf Quote Builder Available"></option></datalist><button type="button" class="chip" data-icon="pick" tabindex="-1"><span>Pick on Page</span></button></span></span>
         </summary>
         <div class="section-body">
           <div class="padded">
             <div class="inspection">
               <div class="row field-id"><button type="button" class="copy name" tabindex="-1">partner_<wbr>id</button><span class="pill">many2one</span><span>Customer</span><span>→ res.partner</span><span class="pill">res_partner_many2one</span></div>
-              <h4 class="story-title">Now</h4>
+              <h4 class="story-title">Current state</h4>
               <div>
                 <div class="row modifier"><span class="pill">invisible</span><span class="pill">no</span><span class="grow">never</span></div>
                 <div class="row modifier"><span class="pill">readonly</span><span class="pill info">yes</span><span class="grow"><code class="code-inline">state in ['cancel', 'sale']</code>  <span class="pill">state = "sale"</span></span></div>
                 <div class="row modifier"><span class="pill">required</span><span class="pill info">yes</span><span class="grow"><code class="code-inline">True</code></span></div>
               </div>
-              <h4 class="story-title">Its story through the views</h4>
+              <h4 class="story-title">Changes by view</h4>
               <ol class="story">
                 <li class="story-view">
                   <div class="row"><span class="story-no">1</span><span class="row grow"><span class="pill">sale</span>view_order_form</span></div>
@@ -173,7 +170,7 @@
                   </ul>
                 </li>
               </ol>
-              <h4 class="story-title">Groups</h4>
+              <h4 class="story-title">Who can see it</h4>
               <div>
                 <div class="note">None: every user who sees the view sees it.</div>
               </div>
@@ -196,8 +193,7 @@
       </details>
       <details class="section" data-key="action">
         <summary class="section-head">
-          <span class="section-no">4</span>
-          <h3>Action &amp; context</h3>
+          <h3>Opening action</h3>
           <span class="section-note"></span>
           <span class="spacer"></span>
           <span class="section-tools"></span>
@@ -205,8 +201,7 @@
       </details>
       <details class="section" data-key="arch">
         <summary class="section-head">
-          <span class="section-no">5</span>
-          <h3>Combined arch</h3>
+          <h3>Final XML</h3>
           <span class="section-note"></span>
           <span class="spacer"></span>
           <span class="section-tools"></span>
@@ -740,9 +735,8 @@
         <div class="subview-bars"></div>
         <div class="subview-body">
           <div class="perf-recorder">
-            <div class="row"><span class="pill">Off</span><span class="grow"></span><span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
+            <div class="row"><span class="pill">Off</span><span></span><span class="grow muted perf-until">profiling allowed until 11:57:26</span><span class="row perf-acts"><span class="help"><button type="button" class="icon-btn help-btn" data-icon="help" data-tip="How Perf works" aria-label="How Perf works" aria-haspopup="dialog" aria-expanded="false" tabindex="-1"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" aria-label="How Perf works"><h4 class="story-title">How Perf works</h4><span>Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks.</span><ol class="perf-steps"><li>Press Start Profiling.</li><li>Do the slow action on the Odoo page: open the record, save, confirm…</li><li>Come back and press <span class="ic" data-icon="refresh">⟳</span>: the slowest request is on top. Open it to see why.</li></ol><dl class="facts"><div class="fact"><dt>SQL</dt><dd>How many queries the request ran.</dd></div><div class="fact"><dt>Time</dt><dd>How long the server took to answer it.</dd></div><div class="fact"><dt>CPU</dt><dd>Processor time on the server (Odoo 19).</dd></div><div class="fact"><dt>Group by method</dt><dd>Requests of the same model and method together; a route without them, by its path.</dd></div><div class="fact"><dt>Sum of times</dt><dd>A group's requests added up. Not the page's load time: requests run side by side.</dd></div></dl><span class="muted">Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them.</span></div></span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
             <div class="row perf-collectors"><span class="muted">Collect:</span><button type="button" class="chip" aria-pressed="true" disabled tabindex="-1">SQL</button><button type="button" class="chip" aria-pressed="true" tabindex="-1">Python stacks</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">QWeb</button></div>
-            <div class="muted perf-note">Allowed on this database until 2026-12-04 11:57:26.</div>
             <div></div>
           </div>
           <div class="toolbar filter-bar"><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button></div>
@@ -828,7 +822,7 @@
               <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
               <div>
                 <div class="group-head">
-                  <h3 class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></h3>
+                  <div class="row perf-name"><h3 class="row grow"><span class="name">web_read</span><span class="muted"> sale.order</span></h3><span class="help"><button type="button" class="icon-btn help-btn" data-icon="help" data-tip="How to read a request" aria-label="How to read a request" aria-haspopup="dialog" aria-expanded="false" tabindex="-1"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" aria-label="How to read a request"><h4 class="story-title">How to read a request</h4><span>At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest).</span><dl class="facts"><div class="fact"><dt>Time by function</dt><dd>Your modules' functions that took the time, their SQL included. Python is sampled about every 10 ms: its times are approximate.</dd></div><div class="fact"><dt>Lines of code sending queries</dt><dd>The line of an addon, just below the ORM, that sent the queries. Many queries from one line: a loop reading one record at a time.</dd></div><div class="fact"><dt>Repeated queries (N+1?)</dt><dd>The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.</dd></div><div class="fact"><dt>Slowest queries</dt><dd>The queries that took longest: check that their filter and join columns are indexed.</dd></div><div class="fact"><dt>Baseline</dt><dd>Set a request as the baseline, fix the code, profile the action again: the new request shows what changed.</dd></div></dl></div></span></div>
                   <div class="muted">#1394 · 2026-12-04 11:56:40 Mitchell Admin · /web/dataset/call_kw/sale.order/web_read?</div>
                   <div class="row"><a target="_blank" class="btn">Flame Graph</a><button type="button" class="chip" tabindex="-1">Set as Baseline</button><button type="button" class="chip danger" tabindex="-1">Delete</button></div>
                   <div class="row perf-totals"><span class="perf-total"><b>70</b><span class="muted">queries</span></span><span class="perf-total"><b>20 ms</b><span class="muted">in SQL</span></span><span class="perf-total"><b>42 ms</b><span class="muted">total</span></span><span class="perf-total"><b>≈ 22 ms</b><span class="muted">Python</span></span></div>

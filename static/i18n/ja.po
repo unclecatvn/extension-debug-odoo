@@ -146,7 +146,6 @@ msgstr "Odoo のページではありません"
 
 #: src/entrypoints/popup/index.html:17
 #: src/features/security/security.record.ts:51
-#: src/features/view/view.composition.ts:67
 msgid "This page"
 msgstr "このページ"
 
@@ -177,7 +176,7 @@ msgid "Shortcuts"
 msgstr "ショートカット"
 
 #: src/entrypoints/popup/index.html:33
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:242
 #: src/features/security/security.groups.ts:262
 #: src/features/security/security.tpl.html:10
 msgid "Change"
@@ -300,7 +299,7 @@ msgid "2 levels"
 msgstr "2 階層"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:288
 #: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "すべて"
@@ -409,7 +408,6 @@ msgstr "スケジュールされたアクション"
 
 #: src/features/apps/apps.module.ts:48
 #: src/features/security/security.tab.ts:61
-#: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "グループ"
 
@@ -1395,7 +1393,7 @@ msgid "Copy JSON"
 msgstr "JSON をコピー"
 
 #: src/features/code/code.result.ts:145
-#: src/features/view/view.tpl.html:36
+#: src/features/view/view.tpl.html:34
 msgid "Copy"
 msgstr "コピー"
 
@@ -1507,7 +1505,7 @@ msgid "Output"
 msgstr "出力"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Calls"
 msgstr "呼び出し数"
 
@@ -1618,9 +1616,9 @@ msgid "Delete the snippet \"%s\"?"
 msgstr "スニペット「%s」を削除しますか？"
 
 #: src/features/code/code.snippets.ts:73
-#: src/features/perf/perf.request.ts:61
-#: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.request.ts:64
+#: src/features/perf/perf.request.ts:65
+#: src/features/perf/perf.tab.ts:278
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "削除"
@@ -1689,7 +1687,7 @@ msgstr "Odoo のサンドボックス：`import` 不可、`__dunder__` 名は不
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:86
+#: src/features/view/view.tpl.html:84
 msgid "Read-only"
 msgstr "読み取り専用"
 
@@ -1979,372 +1977,396 @@ msgstr "このデータベースではプロファイリングが許可されて
 msgid "Cannot call /web/set_profiling"
 msgstr "/web/set_profiling を呼び出せません"
 
-#: src/features/perf/perf.request.ts:53
+#: src/features/perf/perf.request.ts:56
 msgid "Flame Graph"
 msgstr "フレームグラフ"
 
-#: src/features/perf/perf.request.ts:54
+#: src/features/perf/perf.request.ts:57
 msgid "Odoo 18 shows it only while profiling is allowed on the database"
 msgstr "Odoo 18 では、データベースでプロファイリングが許可されている間のみ表示されます"
 
-#: src/features/perf/perf.request.ts:54
+#: src/features/perf/perf.request.ts:57
 msgid "Odoo's speedscope view of this request"
 msgstr "このリクエストの Odoo の speedscope ビュー"
 
-#: src/features/perf/perf.request.ts:56
+#: src/features/perf/perf.request.ts:59
 msgid "Baseline ✓"
 msgstr "ベースライン ✓"
 
-#: src/features/perf/perf.request.ts:56
+#: src/features/perf/perf.request.ts:59
 msgid "Set as Baseline"
 msgstr "ベースラインに設定"
 
-#: src/features/perf/perf.request.ts:57
+#: src/features/perf/perf.request.ts:60
 msgid "Stop comparing with this request"
 msgstr "このリクエストとの比較をやめる"
 
-#: src/features/perf/perf.request.ts:57
+#: src/features/perf/perf.request.ts:60
 msgid "Compare the other requests with this one (before a fix)"
 msgstr "他のリクエストをこのリクエストと比較（修正前に設定）"
 
-#: src/features/perf/perf.request.ts:59
+#: src/features/perf/perf.request.ts:62
 msgid "Side by Side"
 msgstr "並べて比較"
 
-#: src/features/perf/perf.request.ts:59
+#: src/features/perf/perf.request.ts:62
 msgid "Both flame graphs in speedscope"
 msgstr "両方のフレームグラフを speedscope で表示"
 
-#: src/features/perf/perf.request.ts:62
+#: src/features/perf/perf.request.ts:65
 msgid "Delete this profile (#%s)?"
 msgstr "このプロファイル（#%s）を削除しますか？"
 
-#: src/features/perf/perf.request.ts:64
+#: src/features/perf/perf.request.ts:67
 msgid "Delete this ir.profile record"
 msgstr "この ir.profile レコードを削除"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:73
 msgid "queries"
 msgstr "クエリ"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:73
 msgid "SQL queries of the request"
 msgstr "リクエストの SQL クエリ数"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:74
 msgid "in SQL"
 msgstr "SQL 時間"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:74
 msgid "Time spent in the database"
 msgstr "データベースで費やした時間"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:75
 msgid "total"
 msgstr "合計"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:75
 msgid "Real time of the request on the server"
 msgstr "サーバ上でのリクエストの実時間"
 
-#: src/features/perf/perf.request.ts:73
+#: src/features/perf/perf.request.ts:76
 msgid "Python"
 msgstr "Python"
 
-#: src/features/perf/perf.request.ts:73
+#: src/features/perf/perf.request.ts:76
 msgid "The rest: Python, waiting, and the profiler itself"
 msgstr "残りの時間：Python、待機、プロファイラ自体"
 
-#: src/features/perf/perf.request.ts:74
+#: src/features/perf/perf.request.ts:77
 msgid "CPU time of the server process (Odoo 19)"
 msgstr "サーバプロセスの CPU 時間（Odoo 19）"
 
-#: src/features/perf/perf.request.ts:78
-msgid "By code: where the time goes"
-msgstr "コード別：時間の内訳"
+#: src/features/perf/perf.request.ts:81
+#: src/features/perf/perf.request.ts:172
+msgid "Time by function"
+msgstr "関数別の時間"
 
-#: src/features/perf/perf.request.ts:79
+#: src/features/perf/perf.request.ts:82
 msgid "No SQL recorded for this request (the SQL collector was off?)."
 msgstr "このリクエストでは SQL が記録されていません（SQL コレクタがオフだった？）。"
 
-#: src/features/perf/perf.request.ts:81
+#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:173
 msgid "Lines of code sending queries"
 msgstr "クエリを送信しているコード行"
 
-#: src/features/perf/perf.request.ts:82
-msgid "Repeated queries: N+1 suspects"
-msgstr "繰り返しクエリ：N+1 の疑い"
+#: src/features/perf/perf.request.ts:85
+#: src/features/perf/perf.request.ts:174
+msgid "Repeated queries (N+1?)"
+msgstr "繰り返しクエリ (N+1?)"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:89
-#: src/features/perf/perf.request.ts:205
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:218
 msgid "Statement"
 msgstr "SQL文"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:205
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:218
 msgid "Runs"
 msgstr "実行回数"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:89
-#: src/features/perf/perf.request.ts:175
-#: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:120
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:189
+#: src/features/perf/perf.request.ts:211
+#: src/features/perf/perf.tab.ts:123
+#: src/features/perf/perf.tab.ts:182
 msgid "Time"
 msgstr "時間"
 
-#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:87
 msgid "Odoo itself"
 msgstr "Odoo 本体"
 
-#: src/features/perf/perf.request.ts:86
-msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
-msgstr "同じ SQL が複数回送信されています。回数が表示中のレコード数と一致する場合（10 件 → 10×）は N+1 です：1 回のクエリですべて読み取れます。"
-
-#: src/features/perf/perf.request.ts:87
+#: src/features/perf/perf.request.ts:90
 msgid "✓ No statement runs twice."
 msgstr "✓ 2 回以上実行された SQL文はありません。"
 
-#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:175
 msgid "Slowest queries"
 msgstr "最も遅いクエリ"
 
-#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:95
 msgid "✓ No slow query (the slowest took %s): the database is not the problem here."
 msgstr "✓ 遅いクエリはありません（最も遅いもので %s）：ここではデータベースは問題ではありません。"
 
-#: src/features/perf/perf.request.ts:93
+#: src/features/perf/perf.request.ts:96
 msgid "The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed."
 msgstr "最も遅いクエリは %s かかりました。フィルタと結合の列にインデックスがあるか、必要以上の行を読んでいないかを確認してください。"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Reads %s"
 msgstr "%s を読み取り"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Creates in %s"
 msgstr "%s に作成"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Updates %s"
 msgstr "%s を更新"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Deletes from %s"
 msgstr "%s から削除"
 
-#: src/features/perf/perf.request.ts:123
+#: src/features/perf/perf.request.ts:126
 msgid "Runs a SQL query"
 msgstr "SQL クエリを実行"
 
-#: src/features/perf/perf.request.ts:138
+#: src/features/perf/perf.request.ts:141
 msgid "N+1: one query runs %s× in this request"
 msgstr "N+1：このリクエストで 1 つのクエリが %s× 実行されています"
 
-#: src/features/perf/perf.request.ts:139
+#: src/features/perf/perf.request.ts:142
 msgid "%s runs it once per record: read them all at once (recordset, mapped(), read_group…)."
 msgstr "%s がレコードごとに 1 回実行しています：まとめて読み取ってください（recordset、mapped()、read_group…）。"
 
-#: src/features/perf/perf.request.ts:140
+#: src/features/perf/perf.request.ts:143
 msgid "Most of the time is in the database (%s of %s)"
 msgstr "時間の大半はデータベース（%s／全体 %s）"
 
-#: src/features/perf/perf.request.ts:141
+#: src/features/perf/perf.request.ts:144
 msgid "See the slowest queries below: a missing index, a large join, a search on a non-stored field…"
 msgstr "下の最も遅いクエリを確認してください：インデックスの不足、大きな結合、非保存フィールドでの検索…"
 
-#: src/features/perf/perf.request.ts:142
+#: src/features/perf/perf.request.ts:145
 msgid "Most of the time is in Python (≈ %s of %s)"
 msgstr "時間の大半は Python（≈ %s／全体 %s）"
 
-#: src/features/perf/perf.request.ts:143
+#: src/features/perf/perf.request.ts:146
 msgid "Not the SQL: see which code takes the time below, or the Flame Graph."
 msgstr "SQL ではありません：時間のかかっているコードを下で確認するか、フレームグラフを見てください。"
 
-#: src/features/perf/perf.request.ts:144
+#: src/features/perf/perf.request.ts:147
 msgid "Fast request (%s)"
 msgstr "高速なリクエスト（%s）"
 
-#: src/features/perf/perf.request.ts:144
+#: src/features/perf/perf.request.ts:147
 msgid "Nothing to optimise here."
 msgstr "ここで最適化するものはありません。"
 
-#: src/features/perf/perf.request.ts:158
+#: src/features/perf/perf.request.ts:161
 msgid "SQL %s"
 msgstr "SQL %s"
 
-#: src/features/perf/perf.request.ts:159
+#: src/features/perf/perf.request.ts:162
 msgid "Python ≈ %s"
 msgstr "Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:162
+#: src/features/perf/perf.request.ts:165
 msgid "SQL %s, Python ≈ %s"
 msgstr "SQL %s、Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:171
-msgid "Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate."
-msgstr "時間を使っているモジュールの関数（ORM とサーバ以外）。その SQL も含みます。約 10 ms ごとのサンプリングのため概算です。"
-
 #: src/features/perf/perf.request.ts:172
-msgid "No time in the modules' code: the server itself (routing, ORM) took it."
-msgstr "モジュールのコードでは時間がかかっていません：サーバ自体（ルーティング、ORM）の時間です。"
+msgid "Your modules' functions that took the time, their SQL included. Python is sampled about every 10 ms: its times are approximate."
+msgstr "時間を使ったモジュールの関数（実行した SQL を含む）。Python は約 10 ms ごとにサンプリングされるため、時間は概算です。"
 
 #: src/features/perf/perf.request.ts:173
-msgid "No Python samples: turn on Python stacks (Collect) and record it again."
-msgstr "Python のサンプルがありません：Python スタック（収集）をオンにして、もう一度記録してください。"
+msgid "The line of an addon, just below the ORM, that sent the queries. Many queries from one line: a loop reading one record at a time."
+msgstr "クエリを送信したアドオンの行（ORM のすぐ下）。1 行から多数のクエリ：レコードを 1 件ずつ読むループです。"
+
+#: src/features/perf/perf.request.ts:174
+msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
+msgstr "同じ SQL が複数回送信されています。回数が表示中のレコード数と一致する場合（10 件 → 10×）は N+1 です：1 回のクエリですべて読み取れます。"
 
 #: src/features/perf/perf.request.ts:175
-msgid "Function"
-msgstr "関数"
+msgid "The queries that took longest: check that their filter and join columns are indexed."
+msgstr "最も時間のかかったクエリ：フィルタ列と結合列にインデックスがあるか確認します。"
 
-#: src/features/perf/perf.request.ts:177
-msgid "≈ %s in Python, %s in %s SQL queries"
-msgstr "Python ≈ %s、SQL %s（クエリ %s 件）"
-
-#: src/features/perf/perf.request.ts:177
-msgid "≈ %s in Python, no SQL"
-msgstr "Python ≈ %s、SQL なし"
-
-#: src/features/perf/perf.request.ts:190
-msgid "Called by"
-msgstr "呼び出し元"
-
-#: src/features/perf/perf.request.ts:198
-msgid "Line of code"
-msgstr "コード行"
-
-#: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.request.ts:231
-msgid "Queries"
-msgstr "クエリ数"
-
-#: src/features/perf/perf.request.ts:198
-msgid "Statements"
-msgstr "SQL文数"
-
-#: src/features/perf/perf.request.ts:199
-msgid "Odoo itself (no addon line in the stack)"
-msgstr "Odoo 本体（スタックにアドオンの行なし）"
-
-#: src/features/perf/perf.request.ts:210
-msgid "The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1)."
-msgstr "クエリを送信したアドオンの行（ORM の直下）。クエリが多く同じ SQL文が繰り返される場合は、レコードごとのループ（N+1）です。"
-
-#: src/features/perf/perf.request.ts:217
-msgid "The baseline was deleted."
-msgstr "ベースラインは削除されました。"
-
-#: src/features/perf/perf.request.ts:224
-msgid "✓ Gone: %s"
-msgstr "✓ 解消：%s"
-
-#: src/features/perf/perf.request.ts:225
-msgid "✗ New: %s"
-msgstr "✗ 新規：%s"
-
-#: src/features/perf/perf.request.ts:226
-msgid "%s× → %s×: %s"
-msgstr "%s× → %s×: %s"
-
-#: src/features/perf/perf.request.ts:227
-msgid "Against the baseline #%s"
-msgstr "ベースライン #%s との比較"
-
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:176
+#: src/features/perf/perf.request.ts:242
 msgid "Baseline"
 msgstr "ベースライン"
 
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:176
+msgid "Set a request as the baseline, fix the code, profile the action again: the new request shows what changed."
+msgstr "リクエストをベースラインに設定し、コードを直して、同じ操作をもう一度プロファイルします：新しいリクエストで変化がわかります。"
+
+#: src/features/perf/perf.request.ts:177
+#: src/features/perf/perf.request.ts:177
+msgid "How to read a request"
+msgstr "リクエストの読み方"
+
+#: src/features/perf/perf.request.ts:178
+msgid "At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest)."
+msgstr "上に、まず見るべき点。その下に、時間の行き先：データベース（SQL）か Python（残り）か。"
+
+#: src/features/perf/perf.request.ts:186
+msgid "No time in the modules' code: the server itself (routing, ORM) took it."
+msgstr "モジュールのコードでは時間がかかっていません：サーバ自体（ルーティング、ORM）の時間です。"
+
+#: src/features/perf/perf.request.ts:187
+msgid "No Python samples: turn on Python stacks (Collect) and record it again."
+msgstr "Python のサンプルがありません：Python スタック（収集）をオンにして、もう一度記録してください。"
+
+#: src/features/perf/perf.request.ts:189
+msgid "Function"
+msgstr "関数"
+
+#: src/features/perf/perf.request.ts:191
+msgid "≈ %s in Python, %s in %s SQL queries"
+msgstr "Python ≈ %s、SQL %s（クエリ %s 件）"
+
+#: src/features/perf/perf.request.ts:191
+msgid "≈ %s in Python, no SQL"
+msgstr "Python ≈ %s、SQL なし"
+
+#: src/features/perf/perf.request.ts:204
+msgid "Called by"
+msgstr "呼び出し元"
+
+#: src/features/perf/perf.request.ts:211
+msgid "Line of code"
+msgstr "コード行"
+
+#: src/features/perf/perf.request.ts:211
+#: src/features/perf/perf.request.ts:243
+msgid "Queries"
+msgstr "クエリ数"
+
+#: src/features/perf/perf.request.ts:211
+msgid "Statements"
+msgstr "SQL文数"
+
+#: src/features/perf/perf.request.ts:212
+msgid "Odoo itself (no addon line in the stack)"
+msgstr "Odoo 本体（スタックにアドオンの行なし）"
+
+#: src/features/perf/perf.request.ts:229
+msgid "The baseline was deleted."
+msgstr "ベースラインは削除されました。"
+
+#: src/features/perf/perf.request.ts:236
+msgid "✓ Gone: %s"
+msgstr "✓ 解消：%s"
+
+#: src/features/perf/perf.request.ts:237
+msgid "✗ New: %s"
+msgstr "✗ 新規：%s"
+
+#: src/features/perf/perf.request.ts:238
+msgid "%s× → %s×: %s"
+msgstr "%s× → %s×: %s"
+
+#: src/features/perf/perf.request.ts:239
+msgid "Against the baseline #%s"
+msgstr "ベースライン #%s との比較"
+
+#: src/features/perf/perf.request.ts:242
 msgid "This one"
 msgstr "このリクエスト"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:243
 msgid "Total"
 msgstr "合計"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:243
 msgid "In SQL"
 msgstr "SQL 時間"
 
-#: src/features/perf/perf.request.ts:233
+#: src/features/perf/perf.request.ts:245
 msgid "Same repeated statements as the baseline."
 msgstr "繰り返される SQL文はベースラインと同じです。"
 
-#: src/features/perf/perf.tab.ts:49
+#: src/features/perf/perf.tab.ts:52
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "性能タブで ir.profile を読み取るには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:79
+#: src/features/perf/perf.tab.ts:288
 msgid "Every session"
 msgstr "全セッション"
 
-#: src/features/perf/perf.tab.ts:87
+#: src/features/perf/perf.tab.ts:90
 msgid "Read the profiles again"
 msgstr "プロファイルを再読み込み"
 
-#: src/features/perf/perf.tab.ts:90
+#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:184
 msgid "Group by method"
 msgstr "メソッド別にグループ化"
 
-#: src/features/perf/perf.tab.ts:91
+#: src/features/perf/perf.tab.ts:94
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "リクエストをモデルとメソッドで、それがない場合はルートでグループ化"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:96
 msgid "Static files (%s)"
 msgstr "静的ファイル（%s）"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:96
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "スクリプト、画像、マニフェスト…：モジュール側で最適化するものはありません"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:98
 msgid "Filter requests…"
 msgstr "リクエストを絞り込み…"
 
-#: src/features/perf/perf.tab.ts:95
-#: src/features/perf/perf.tab.ts:127
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:130
+#: src/features/perf/perf.tab.ts:140
 msgid "%s request"
 msgstr "%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:95
-#: src/features/perf/perf.tab.ts:127
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:130
+#: src/features/perf/perf.tab.ts:140
 msgid "%s requests"
 msgstr "%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:98
 msgid "%s of %s requests"
 msgstr "%s/%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:96
+#: src/features/perf/perf.tab.ts:99
 msgid "Profile session"
 msgstr "プロファイルセッション"
 
-#: src/features/perf/perf.tab.ts:101
+#: src/features/perf/perf.tab.ts:104
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "記録中：Odoo ページで遅い操作を行ってから ⟳ を押してください。"
 
-#: src/features/perf/perf.tab.ts:101
+#: src/features/perf/perf.tab.ts:104
 msgid "No request in this session."
 msgstr "このセッションにはリクエストがありません。"
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:109
 msgid "Click a request to see where its time goes."
 msgstr "リクエストをクリックすると、時間の内訳を表示します。"
 
-#: src/features/perf/perf.tab.ts:110
+#: src/features/perf/perf.tab.ts:113
 msgid "baseline"
 msgstr "ベースライン"
 
-#: src/features/perf/perf.tab.ts:120
+#: src/features/perf/perf.tab.ts:123
 msgid "At"
 msgstr "時刻"
 
-#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:130
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
@@ -2352,7 +2374,7 @@ msgstr "時刻"
 msgid "%s group"
 msgstr "%s 個のグループ"
 
-#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:130
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
@@ -2360,182 +2382,204 @@ msgstr "%s 個のグループ"
 msgid "%s groups"
 msgstr "%s 個のグループ"
 
-#: src/features/perf/perf.tab.ts:128
-msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
-msgstr "グループを開いてリクエストを選ぶと、SQL、ベースライン、フレームグラフを確認できます。"
+#: src/features/perf/perf.tab.ts:131
+msgid "Open a group, then one of its requests."
+msgstr "グループを開き、その中のリクエストを選びます。"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Method / route"
 msgstr "メソッド / ルート"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:185
 msgid "Sum of times"
 msgstr "合計時間"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Median"
 msgstr "中央値"
 
-#: src/features/perf/perf.tab.ts:138
-#: src/features/perf/perf.tab.ts:145
+#: src/features/perf/perf.tab.ts:141
+#: src/features/perf/perf.tab.ts:148
 msgid "Request"
 msgstr "リクエスト"
 
-#: src/features/perf/perf.tab.ts:152
-msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
-msgstr "最新のプロファイル %s 件を読み込みました（上限 %s）。パネルのリクエストと非表示の静的ファイルは除きます。合計時間はページの読み込み時間ではありません。"
-
-#: src/features/perf/perf.tab.ts:153
-msgid "Routes with no model and method in their URL are grouped by path."
-msgstr "URL にモデルとメソッドがないルートは、パスでグループ化されます。"
+#: src/features/perf/perf.tab.ts:155
+msgid "Only the latest %s profiles are read."
+msgstr "最新の %s 件のプロファイルのみ読み込みます。"
 
 #: src/features/perf/perf.tab.ts:166
-msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
-msgstr "戻って更新（⟳）します：遅いリクエストから順に並ぶので、クリックして原因を確認します。"
+msgid "Press Start Profiling."
+msgstr "「プロファイリング開始」を押します。"
+
+#: src/features/perf/perf.tab.ts:166
+msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
+msgstr "Odoo ページで遅い操作を行います：レコードを開く、保存、確認…"
 
 #: src/features/perf/perf.tab.ts:167
+msgid "Come back and press ⟳: the slowest request is on top. Open it to see why."
+msgstr "戻って ⟳ を押します：最も遅いリクエストが一番上に来ます。開いて原因を確認します。"
+
+#: src/features/perf/perf.tab.ts:181
+msgid "How many queries the request ran."
+msgstr "リクエストが実行したクエリの数。"
+
+#: src/features/perf/perf.tab.ts:182
+msgid "How long the server took to answer it."
+msgstr "サーバーが応答するまでにかかった時間。"
+
+#: src/features/perf/perf.tab.ts:183
+msgid "Processor time on the server (Odoo 19)."
+msgstr "サーバーでの CPU 時間（Odoo 19）。"
+
+#: src/features/perf/perf.tab.ts:184
+msgid "Requests of the same model and method together; a route without them, by its path."
+msgstr "同じモデルとメソッドのリクエストをまとめます。それがないルートはパスでまとめます。"
+
+#: src/features/perf/perf.tab.ts:185
+msgid "A group's requests added up. Not the page's load time: requests run side by side."
+msgstr "グループ内のリクエストの合計。ページの読み込み時間ではありません：リクエストは並行して実行されます。"
+
+#: src/features/perf/perf.tab.ts:186
+#: src/features/perf/perf.tab.ts:186
+msgid "How Perf works"
+msgstr "性能タブの仕組み"
+
+#: src/features/perf/perf.tab.ts:187
+msgid "Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks."
+msgstr "性能タブは Odoo 内蔵のプロファイラを読みます。記録中、Odoo はブラウザが送る各リクエスト（ir.profile レコード）を保存します：その SQL クエリと、収集する場合は Python スタックです。"
+
+#: src/features/perf/perf.tab.ts:189
+msgid "Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them."
+msgstr "管理設定権限が必要で、データベースがプロファイリングを許可している必要があります：「プロファイリング開始」で期間を尋ねます。一覧にないもの：パネル自身のリクエスト、および表示しない限り静的ファイル。"
+
+#: src/features/perf/perf.tab.ts:196
 msgid "Recording"
 msgstr "記録中"
 
-#: src/features/perf/perf.tab.ts:167
+#: src/features/perf/perf.tab.ts:196
 msgid "Off"
 msgstr "オフ"
 
-#: src/features/perf/perf.tab.ts:168
+#: src/features/perf/perf.tab.ts:197
 msgid "since %s"
 msgstr "%s から"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:198
+msgid "profiling allowed until %s"
+msgstr "%s までプロファイリング可"
+
+#: src/features/perf/perf.tab.ts:205
 msgid "Stop Profiling"
 msgstr "プロファイリング停止"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:205
 msgid "Start Profiling"
 msgstr "プロファイリング開始"
 
-#: src/features/perf/perf.tab.ts:196
+#: src/features/perf/perf.tab.ts:226
 msgid "Collect:"
 msgstr "収集："
 
-#: src/features/perf/perf.tab.ts:197
-msgid "Every query, its time and stack: always"
-msgstr "すべてのクエリとその時間・スタック：常に収集"
+#: src/features/perf/perf.tab.ts:227
+msgid "Every query, its time and the code that sent it. Always on."
+msgstr "すべてのクエリ、その時間と送信したコード。常にオン。"
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:228
 msgid "Python stacks"
 msgstr "Python スタック"
 
-#: src/features/perf/perf.tab.ts:198
-msgid "Samples the Python stack every few ms, for the flame graph"
-msgstr "フレームグラフ用に、数 ms ごとに Python スタックをサンプリング"
+#: src/features/perf/perf.tab.ts:228
+msgid "Where Python spends its time, sampled about every 10 ms: for Time by function and the flame graph."
+msgstr "Python が時間を使っている場所。約 10 ms ごとにサンプリング：「関数別の時間」とフレームグラフ用。"
 
-#: src/features/perf/perf.tab.ts:199
-msgid "The QWeb directives rendered and their time (reports, website pages)"
-msgstr "レンダリングされた QWeb ディレクティブとその時間（レポート、ウェブサイトのページ）"
+#: src/features/perf/perf.tab.ts:229
+msgid "Time spent rendering QWeb templates (reports, website pages)."
+msgstr "QWeb テンプレートの描画にかかった時間（レポート、Web サイトのページ）。"
 
-#: src/features/perf/perf.tab.ts:201
-msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
-msgstr "このセッションの各リクエストが ir.profile を書き込みます。パネル自身のものは一覧に表示されません。"
-
-#: src/features/perf/perf.tab.ts:202
-msgid "Allowed on this database until %s."
-msgstr "このデータベースでは %s まで許可されています。"
-
-#: src/features/perf/perf.tab.ts:202
-msgid "Not allowed on this database yet: Start Profiling asks for how long."
-msgstr "このデータベースではまだ許可されていません：プロファイリング開始時に期間を選択します。"
-
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:236
 msgid "Cannot change what the profiler collects."
 msgstr "プロファイラの収集対象を変更できません。"
 
-#: src/features/perf/perf.tab.ts:216
+#: src/features/perf/perf.tab.ts:242
+msgid "Writes base.profiling_enabled_until, as Odoo's own \"Enable profiling\" does"
+msgstr "Odoo 自身の「Enable profiling」と同じく base.profiling_enabled_until を書き込みます"
+
+#: src/features/perf/perf.tab.ts:243
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "このデータベースではプロファイリングが許可されていません。許可する期間："
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "5 minutes"
 msgstr "5 分"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "1 hour"
 msgstr "1 時間"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "1 day"
 msgstr "1 日"
 
-#: src/features/perf/perf.tab.ts:218
-msgid "(writes base.profiling_enabled_until)"
-msgstr "（base.profiling_enabled_until に書き込み）"
-
-#: src/features/perf/perf.tab.ts:223
+#: src/features/perf/perf.tab.ts:249
 msgid "Profiling"
 msgstr "プロファイリング"
 
-#: src/features/perf/perf.tab.ts:228
+#: src/features/perf/perf.tab.ts:254
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "送信しました（HTTP %s）が、そのプロファイルが見つかりません。"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:258
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s 件のクエリ · 下に表示"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:258
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s 件のクエリ · 下に表示"
 
-#: src/features/perf/perf.tab.ts:244
+#: src/features/perf/perf.tab.ts:270
 msgid "Profiled"
 msgstr "プロファイル済"
 
-#: src/features/perf/perf.tab.ts:251
+#: src/features/perf/perf.tab.ts:277
 msgid "Nothing to delete."
 msgstr "削除するものはありません。"
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:278
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s：%s 件のプロファイル (ir.profile) を削除しますか？一覧に表示されないパネル自身のものも含まれます。"
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:285
 msgid "Delete profiles:"
 msgstr "プロファイルを削除:"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:286
 msgid "This session (%s)"
 msgstr "このセッション（%s）"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:286
 msgid "This session"
 msgstr "このセッション"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Mine"
 msgstr "自分の分"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Your sessions"
 msgstr "自分のセッション"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Every session of %s"
 msgstr "%s の全セッション"
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:288
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "データベースの全プロファイル（Odoo はいずれにせよ 30 日後に削除します）"
 
 #: src/features/perf/perf.tpl.html:12
-msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
-msgstr "Odoo 内蔵のプロファイラ：このセッションの各リクエストの SQL と Python（管理設定権限が必要）。"
-
-#: src/features/perf/perf.tpl.html:14
-msgid "Start profiling (Odoo's built-in profiler, administrators only)."
-msgstr "プロファイリングを開始します（Odoo 内蔵のプロファイラ、管理者のみ）。"
-
-#: src/features/perf/perf.tpl.html:15
-msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
-msgstr "Odoo ページで遅い操作を行います：レコードを開く、保存、確認…"
+msgid "Find out why a screen is slow, in three steps:"
+msgstr "画面が遅い理由を 3 ステップで調べます："
 
 #: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
@@ -2634,8 +2678,8 @@ msgid "No model on this screen."
 msgstr "この画面にはモデルがありません。"
 
 #: src/features/record/record.tab.ts:38
-msgid "Identity & metadata"
-msgstr "識別情報とメタデータ"
+msgid "About this record"
+msgstr "このレコードについて"
 
 #: src/features/record/record.tab.ts:40
 msgid "Compare saved records"
@@ -2704,7 +2748,7 @@ msgid "Relational"
 msgstr "リレーション"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:87
+#: src/features/view/view.tpl.html:85
 msgid "Required"
 msgstr "必須"
 
@@ -3874,8 +3918,8 @@ msgid "System parameters (ir.config_parameter)"
 msgstr "システムパラメータ (ir.config_parameter)"
 
 #: src/features/security/security.system.ts:29
-msgid "Instance check"
-msgstr "インスタンスチェック"
+msgid "Server check"
+msgstr "サーバーチェック"
 
 #: src/features/security/security.system.ts:51
 #: src/features/security/security.system.ts:52
@@ -4088,7 +4132,7 @@ msgstr "ページ上のテキストをクリック…（Esc でキャンセル�
 
 #: src/features/translations/translations.find.ts:43
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:44
+#: src/features/view/view.tpl.html:42
 msgid "Pick on Page"
 msgstr "ページで選択"
 
@@ -4472,8 +4516,8 @@ msgid "✗ not translated: the screen shows the English text. Click a row to edi
 msgstr "✗ 未翻訳：画面には英語のテキストが表示されます。行をクリックすると編集できます。"
 
 #: src/features/view/view.action.ts:11
-msgid "Action & context"
-msgstr "アクションとコンテキスト"
+msgid "Opening action"
+msgstr "開くアクション"
 
 #: src/features/view/view.action.ts:17
 msgid "Opened by a record's URL, without an action: the webclient made one up."
@@ -4499,22 +4543,22 @@ msgstr "ドメイン"
 msgid "Full action (JSON)"
 msgstr "アクション全体 (JSON)"
 
-#: src/features/view/view.arch.ts:12
-msgid "Combined arch"
-msgstr "結合 arch"
+#: src/features/view/view.arch.ts:13
+msgid "Final XML"
+msgstr "最終 XML"
 
-#: src/features/view/view.arch.ts:16
+#: src/features/view/view.arch.ts:17
 #: src/features/view/view.composition.ts:51
 msgid "No %s view."
 msgstr "%s ビューがありません。"
 
-#: src/features/view/view.arch.ts:18
+#: src/features/view/view.arch.ts:19
 msgid "View #%s with all extensions applied, as the webclient gets it: elements of groups you're not in are removed."
 msgstr "すべての拡張を適用したビュー #%s（Web クライアントが受け取る形）：所属していないグループの要素は除去されています。"
 
 #: src/features/view/view.composition.ts:18
-msgid "How the view is built"
-msgstr "ビューの構成"
+msgid "View inheritance"
+msgstr "ビューの継承"
 
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
@@ -4527,6 +4571,10 @@ msgstr "%s 個のビュー"
 #: src/features/view/view.composition.ts:55
 msgid "%s views"
 msgstr "%s 個のビュー"
+
+#: src/features/view/view.composition.ts:67
+msgid "On screen"
+msgstr "表示中"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"
@@ -4542,8 +4590,8 @@ msgid "inactive"
 msgstr "無効"
 
 #: src/features/view/view.composition.ts:93
-msgid "Select a view to see what it does and its own arch."
-msgstr "ビューを選択すると、その変更内容と自身の arch を表示します。"
+msgid "Select a view to see what it changes and its own XML."
+msgstr "ビューを選ぶと、その変更内容と自身の XML を表示します。"
 
 #: src/features/view/view.composition.ts:120
 #: src/features/view/view.field.ts:162
@@ -4551,16 +4599,16 @@ msgid "removed"
 msgstr "削除"
 
 #: src/features/view/view.composition.ts:125
-msgid "What it does (%s)"
-msgstr "変更内容（%s）"
+msgid "Changes (%s)"
+msgstr "変更 (%s)"
 
 #: src/features/view/view.composition.ts:136
 msgid "Restricted to groups (%s)"
 msgstr "グループで制限（%s）"
 
 #: src/features/view/view.composition.ts:144
-msgid "Own arch (view #%s)"
-msgstr "自身の arch（ビュー #%s）"
+msgid "Its own XML (view #%s)"
+msgstr "自身の XML（ビュー #%s）"
 
 #: src/features/view/view.composition.ts:151
 msgid "base view · %s field"
@@ -4607,8 +4655,8 @@ msgid "changes nothing visible"
 msgstr "表示上の変更なし"
 
 #: src/features/view/view.field.ts:23
-msgid "One field"
-msgstr "単一フィールド"
+msgid "Inspect a field"
+msgstr "フィールドを調べる"
 
 #: src/features/view/view.field.ts:29
 msgid "Picking… (Esc to cancel)"
@@ -4631,8 +4679,8 @@ msgid "Not on this form."
 msgstr "このフォームにはありません。"
 
 #: src/features/view/view.field.ts:92
-msgid "The story through the views needs Settings rights (base.group_system)."
-msgstr "ビューを通じた経緯の表示には管理設定権限 (base.group_system) が必要です。"
+msgid "Changes by view need Settings rights (base.group_system)."
+msgstr "ビューごとの変更には Settings 権限 (base.group_system) が必要です。"
 
 #: src/features/view/view.field.ts:113
 msgid "No view of this screen places or changes it."
@@ -4735,8 +4783,8 @@ msgid "No form view is open."
 msgstr "フォームビューが開かれていません。"
 
 #: src/features/view/view.overview.ts:18
-msgid "Overview"
-msgstr "概要"
+msgid "Screen summary"
+msgstr "画面の概要"
 
 #: src/features/view/view.overview.ts:30
 msgid "File"
@@ -4811,38 +4859,42 @@ msgstr "アクションのビュー"
 msgid "search: %s"
 msgstr "検索ビュー：%s"
 
-#: src/features/view/view.tpl.html:19
-#: src/features/view/view.tpl.html:26
-#: src/features/view/view.tpl.html:77
-msgid "Show this line in the own arch"
-msgstr "自身の arch でこの行を表示"
+#: src/features/view/view.tpl.html:17
+#: src/features/view/view.tpl.html:24
+#: src/features/view/view.tpl.html:75
+msgid "Show this line in the view's own XML"
+msgstr "ビュー自身の XML でこの行を表示"
 
-#: src/features/view/view.tpl.html:42
-#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:40
 msgid "Field to inspect, e.g. partner_id"
 msgstr "調べるフィールド（例：partner_id）"
 
-#: src/features/view/view.tpl.html:44
+#: src/features/view/view.tpl.html:42
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Odoo ページ上のフィールドをクリック（Esc でキャンセル）"
 
-#: src/features/view/view.tpl.html:55
-msgid "Now"
+#: src/features/view/view.tpl.html:53
+msgid "Current state"
 msgstr "現在の状態"
 
-#: src/features/view/view.tpl.html:57
-msgid "Its story through the views"
-msgstr "ビューを通じた経緯"
+#: src/features/view/view.tpl.html:55
+msgid "Changes by view"
+msgstr "ビューごとの変更"
 
-#: src/features/view/view.tpl.html:84
+#: src/features/view/view.tpl.html:57
+msgid "Who can see it"
+msgstr "閲覧できるユーザー"
+
+#: src/features/view/view.tpl.html:82
 msgid "Hidden"
 msgstr "非表示"
 
-#: src/features/view/view.tpl.html:85
+#: src/features/view/view.tpl.html:83
 msgid "Not shown"
 msgstr "未表示"
 
-#: src/features/view/view.tpl.html:88
+#: src/features/view/view.tpl.html:86
 msgid "Expression error"
 msgstr "式エラー"
 
@@ -4854,15 +4906,15 @@ msgstr "Odoo のバージョンを読み取れません（%s）。"
 msgid "not %s"
 msgstr "%s 以外"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s field"
 msgstr "%s 個のフィールド"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s fields"
 msgstr "%s 個のフィールド"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s of %s fields"
 msgstr "%s/%s 個のフィールド"
 
@@ -4878,7 +4930,7 @@ msgstr "クリックでコピー"
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/ui/components.tpl.html:195
+#: src/ui/components.tpl.html:194
 msgid "Cancel"
 msgstr "キャンセル"
 

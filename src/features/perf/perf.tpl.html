@@ -1,23 +1,26 @@
 <!-- features/perf/perf.*.ts: the Perf tab (styles: ui/panel.css, "Perf tab").
-     The recorder (on / off, what it collects, until when the database allows it), the call handed by the RPC tab, the
-     profiled requests and the one opened beside them, cleaning up. data-ref: filled by the code, text only. -->
+     The recorder (on / off, what it collects, until when the database allows it, how the tab works behind "?"), the call
+     handed by the RPC tab, the profiled requests and the one opened beside them, cleaning up. data-ref: filled by the
+     code, text only. -->
 
 <template data-tpl="recorder">
   <div class="perf-recorder" data-ref="root">
-    <div class="row" data-ref="line"><span data-ref="pill"></span><span class="grow" data-ref="since"></span><span data-ref="actions"></span></div>
+    <div class="row" data-ref="line"><span data-ref="pill"></span><span data-ref="since"></span><span class="grow muted perf-until" data-ref="until"></span><span class="row perf-acts" data-ref="actions"></span></div>
     <div class="row perf-collectors" data-ref="collectors"></div>
-    <div class="muted perf-note" data-ref="note"></div>
-    <!-- Nothing profiled yet (the empty state): what this is, and the three steps. -->
+    <!-- Nothing profiled yet (the empty state): what the tab is for, and the three steps (perf.tab.ts → steps). -->
     <div class="perf-howto" data-ref="howto" hidden>
-      <div data-i18n="text">Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights).</div>
-      <ol class="perf-steps">
-        <li data-i18n="text">Start profiling (Odoo's built-in profiler, administrators only).</li>
-        <li data-i18n="text">Do the slow action on the Odoo page: open the record, save, confirm…</li>
-        <li data-ref="last"></li>
-      </ol>
+      <div data-i18n="text">Find out why a screen is slow, in three steps:</div>
     </div>
     <div data-ref="out"></div>
   </div>
+</template>
+
+<!-- How to profile (the empty state, the tab's help): one step per item. -->
+<template data-tpl="steps">
+  <ol class="perf-steps" data-ref="list"></ol>
+</template>
+<template data-tpl="step">
+  <li data-ref="step"></li>
 </template>
 
 <template data-tpl="select">
@@ -27,10 +30,10 @@
   <option data-ref="option"></option>
 </template>
 
-<!-- A request opened: its name, when, its tools; its totals. -->
+<!-- A request opened: its name (how to read it at the line's end, outside the heading), when, its tools; its totals. -->
 <template data-tpl="req-head">
   <div class="group-head" data-ref="box">
-    <h3 class="row" data-ref="name"></h3>
+    <div class="row perf-name"><h3 class="row grow" data-ref="name"></h3><span data-ref="help"></span></div>
     <div class="muted" data-ref="meta"></div>
     <div class="row" data-ref="actions"></div>
     <div class="row perf-totals" data-ref="totals"></div>

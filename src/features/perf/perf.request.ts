@@ -2,10 +2,11 @@
 // baseline, delete); its totals (queries, SQL time, total, Python ≈ the rest, CPU on 19.0); what to look at first (N+1,
 // the database, Python, or nothing: perf.logic.ts → diagnose) and the time split SQL / Python; against the baseline when
 // one is set (before / after a fix: counts, durations, the repeated statements gone, new, still there); then:
-//   By code         the functions of the modules the time went to (Python samples + the SQL they ran)
-//   Lines of code   the lines of the addons sending the most queries (the frame under the ORM): where to fix
-//   Repeated        the statements run more than once, the most first: N+1 suspects, and which lines run them
-//   Slowest         the queries that took longest
+//   Time by function  the functions of the modules the time went to (Python samples + the SQL they ran)
+//   Lines of code     the lines of the addons sending the most queries (the frame under the ORM): where to fix
+//   Repeated          the statements run more than once, the most first: N+1 suspects, and which lines run them
+//   Slowest           the queries that took longest
+// What each part means sits behind the "?" of the request's head (requestHelp), not under each part.
 // A query says what it does ("Reads res_partner") and opens as run (its values in) with its stack; code shows as
 // function() module/path.py:line, which a click copies.
 import { N_, _t } from '../../i18n/i18n.ts';
@@ -13,7 +14,8 @@ import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { call } from '../../odoo/rpc.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { facts, frag, note, title } from '../../ui/parts.ts';
+import { helpButton } from '../../ui/menu.ts';
 import { deleteProfiles, speedscopeUrl } from './perf.data.ts';
 import {
   appFrame, callerOf, compare, delta, describeQuery, diagnose, FRAMEWORK_CALLER, frameText, hotspots, ms, normalizeQuery, requestMeta, requestName, shortFile, sqlSummary,
@@ -45,8 +47,9 @@ export function nameNodes(name: string): Node[] {
 export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node> {
   const entries = await sqlOf(e.s, r.id);
   const sum = sqlSummary(entries);
-  const h = tpl('req-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, actions: HTMLDivElement, totals: HTMLDivElement }).refs;
+  const h = tpl('req-head', { box: HTMLDivElement, name: HTMLHeadingElement, help: HTMLSpanElement, meta: HTMLDivElement, actions: HTMLDivElement, totals: HTMLDivElement }).refs;
   h.name.append(...nameNodes(r.name));
+  h.help.replaceWith(requestHelp());
   h.meta.textContent = requestMeta(r);
 
   const isBase = e.s.baseline === r.id;
@@ -75,15 +78,15 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
 
   const parts: Node[] = [h.box, diagnosis(r, sum), split(r.duration, sum.time)];
   if (e.s.baseline != null && !isBase) parts.push(await comparison(r, sum, e));
-  parts.push(fold('bycode', _t('By code: where the time goes'), '', () => byCode(r, entries, e), true));
+  parts.push(fold('bycode', _t('Time by function'), '', () => byCode(r, entries, e), true));
   if (!entries.length) parts.push(note(_t('No SQL recorded for this request (the SQL collector was off?).')));
   else {
     parts.push(fold('callers', _t('Lines of code sending queries'), String(sum.callers.length), () => callersTable(entries, sum), true));
-    parts.push(fold('repeated', _t('Repeated queries: N+1 suspects'), String(sum.repeated.length), () => (sum.repeated.length
-      ? frag(matrix(_t('Statement'), [_t('Runs'), _t('Time')], [{ rows: sum.repeated.map((g): MxRow => ({
+    parts.push(fold('repeated', _t('Repeated queries (N+1?)'), String(sum.repeated.length), () => (sum.repeated.length
+      ? matrix(_t('Statement'), [_t('Runs'), _t('Time')], [{ rows: sum.repeated.map((g): MxRow => ({
         label: [querySays(g.query)], sub: g.callers.map((x) => (x === FRAMEWORK_CALLER ? _t('Odoo itself') : x)).join(' · '), q: g.query,
         cells: [pill(`${g.count}×`, g.count >= 5 ? 'err' : 'med'), ms(g.time)], detail: () => queryDetail(g.first),
-      })) }], -1, false, undefined, [0, 1]), note(_t('The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.')))
+      })) }], -1, false, undefined, [0, 1])
       : note(_t('✓ No statement runs twice.'))), true));
     const slowest = sum.slowest[0]?.time ?? 0;
     parts.push(fold('slowest', _t('Slowest queries'), String(sum.slowest.length), () => frag(matrix(_t('Statement'), [_t('Time')], [{
@@ -163,22 +166,33 @@ function split(duration: number, sqlTime: number): HTMLElement {
   return s.row;
 }
 
+/** What each part of a request means, behind the "?" of its head. */
+function requestHelp(): HTMLElement {
+  const parts = facts();
+  parts.fact(_t('Time by function'), _t('Your modules\' functions that took the time, their SQL included. Python is sampled about every 10 ms: its times are approximate.'));
+  parts.fact(_t('Lines of code sending queries'), _t('The line of an addon, just below the ORM, that sent the queries. Many queries from one line: a loop reading one record at a time.'));
+  parts.fact(_t('Repeated queries (N+1?)'), _t('The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.'));
+  parts.fact(_t('Slowest queries'), _t('The queries that took longest: check that their filter and join columns are indexed.'));
+  parts.fact(_t('Baseline'), _t('Set a request as the baseline, fix the code, profile the action again: the new request shows what changed.'));
+  return helpButton(_t('How to read a request'), title(_t('How to read a request')),
+    text(_t('At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest).')), parts.list);
+}
+
 /** Where the time goes, per function of the modules (outside the ORM and the server): the Python samples, read now. */
 async function byCode(r: ProfileRow, entries: readonly SqlEntry[], e: RequestEnv): Promise<Node> {
   const samples = await samplesOf(e.s, r.id);
   const spots = hotspots(samples, entries);
-  const intro = note(spots.length
-    ? _t('Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate.')
-    : samples.length ? _t('No time in the modules\' code: the server itself (routing, ORM) took it.')
+  if (!spots.length) {
+    return note(samples.length ? _t('No time in the modules\' code: the server itself (routing, ORM) took it.')
       : _t('No Python samples: turn on Python stacks (Collect) and record it again.'));
-  if (!spots.length) return intro;
+  }
   return frag(matrix(_t('Function'), [_t('Time'), 'SQL'], [{ rows: spots.map((h): MxRow => ({
     label: [codeRef(h.frame)!],
     sub: h.count ? _t('≈ %s in Python, %s in %s SQL queries', ms(Math.max(0, h.time - h.sql)), ms(h.sql), h.count) : _t('≈ %s in Python, no SQL', ms(h.time)),
     q: frameText(h.frame),
     cells: [ms(h.time), h.count ? `${h.count}×` : '—'],
     detail: () => hotDetail(h),
-  })) }], -1, false, undefined, [0, 1]), intro);
+  })) }], -1, false, undefined, [0, 1]));
 }
 
 /** A function opened: its line of code, the module functions that called it (innermost first). */
@@ -194,8 +208,7 @@ function hotDetail(h: Hotspot): HTMLElement {
 
 /** The lines of code sending queries: how many, how many statements, how long; a line opens its statements. */
 function callersTable(entries: readonly SqlEntry[], sum: SqlSummary): Node {
-  return frag(
-    matrix(_t('Line of code'), [_t('Queries'), _t('Statements'), _t('Time')], [{ rows: sum.callers.map((c): MxRow => ({
+  return matrix(_t('Line of code'), [_t('Queries'), _t('Statements'), _t('Time')], [{ rows: sum.callers.map((c): MxRow => ({
       label: [c.caller === FRAMEWORK_CALLER || !c.frame ? text(_t('Odoo itself (no addon line in the stack)'), 'muted') : codeRef(c.frame)!], q: c.caller,
       cells: [c.count >= 20 ? pill(String(c.count), c.count >= 100 ? 'err' : 'med') : String(c.count), String(c.queries), ms(c.time)],
       detail: () => {
@@ -206,8 +219,7 @@ function callersTable(entries: readonly SqlEntry[], sum: SqlSummary): Node {
           label: [querySays(q)], q, cells: [`${g.n}×`], detail: () => queryDetail(g.first),
         })) }], -1, false, undefined, [0]);
       },
-    })) }], -1, false, undefined, [0, 1, 2]),
-    note(_t('The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1).')));
+    })) }], -1, false, undefined, [0, 1, 2]);
 }
 
 /** This request against the baseline: counts and durations, then the repeated statements gone, new, still there. */

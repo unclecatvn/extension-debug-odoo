@@ -1,7 +1,7 @@
 // View tab, pure part: what a view's own arch does. An extension is a list of inheritance specs (a <field name="x">
 // or an <xpath expr="…"> with a position), each changing its parent's arch; a base view places elements. From that:
-// a one-line summary of each view (part ② of the tab) and the steps a field goes through (part ③). Same rules on
-// 18.0 and 19.0 (ir.ui.view inheritance). Tested by tests/unit/features/view/arch.logic.test.ts.
+// a one-line summary of each view (View inheritance) and the steps a field goes through (Inspect a
+// field). Same rules on 18.0 and 19.0 (ir.ui.view inheritance). Tested by tests/unit/features/view/arch.logic.test.ts.
 import { walk, xmlTree, type XmlElement } from '../../ui/xml.ts';
 
 export type Position = 'after' | 'before' | 'inside' | 'replace' | 'attributes' | 'move';
@@ -59,7 +59,7 @@ export function specsOf(arch: string): Spec[] {
   });
 }
 
-/** A view in numbers (the one-line summary of part ②): fields it adds, fields it moves, attributes it changes,
+/** A view in numbers (its one-line summary in View inheritance): fields it adds, fields it moves, attributes it changes,
  * elements it removes (position="replace" with nothing), other elements it adds. A base view: the fields it places. */
 export interface ViewSummary { base: boolean; fields: number; moved: number; attributes: number; removed: number; others: number }
 

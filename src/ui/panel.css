@@ -132,6 +132,19 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .menu kbd { font: var(--fs-xs) var(--mono); color: var(--muted); }
 .menu [role=separator] { height: 1px; margin: 4px 0; background: var(--line); }
 .menu .menu-note { max-width: 240px; padding: 0 8px 4px; color: var(--muted); font-size: var(--fs-xs); white-space: normal; } /* what the item above does (Code: Auto Refresh) */
+/* a help button (menu.ts → helpButton): "?" beside what it explains, its popover a menu's box holding a few lines of text
+   (what it is, how to read it): a title, short paragraphs, steps, terms beside their description */
+.help { display: inline-flex; flex: none; }
+.help-btn { width: 24px; height: 24px; }
+.help-pop { width: max-content; max-width: min(400px, calc(100vw - 16px)); padding: 12px; gap: 8px; font-size: var(--fs-sm); font-weight: 400; line-height: var(--lh); white-space: normal; text-align: start; cursor: auto; }
+.help-pop > * { margin: 0; }
+.help-pop > .story-title { margin: 0; } /* its title (title()): no room kept over it */
+.help-pop > ol { padding-inline-start: 16px; }
+.help-pop > .facts { display: flex; flex-direction: column; gap: 0; } /* a term over its description: a long term leaves the text its width */
+.help-pop > .facts dt { font-size: var(--fs-sm); font-weight: 600; color: var(--fg); }
+.help-pop > .facts dd { display: block; margin-bottom: 6px; color: var(--muted); }
+.help-pop > .facts > .fact:last-child > dd { margin-bottom: 0; }
+.help-pop > .muted { font-size: var(--fs-xs); }
 /* a splitter (ui/splitter.ts): a hit area of 8px over the panes' own 1px rule; under the pointer and while dragged that
    line turns --accent and 2px, reached with the keys --focus (it is the focus ring: a ring around 8px would hide the
    rule). Its user places it and says where the line is in it (--split-at). */
@@ -261,8 +274,7 @@ main { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; } /*
 .tab > * + .section { margin-top: 12px; } /* Record, View: their sections, one under the other */
 .section:has(.user-search) { overflow: visible; } /* a search's suggestions drop over what follows (Translations › Modules) */
 .section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 36px; padding: 2px var(--in); border-bottom: 1px solid var(--line); }
-.section-head h3, .section-no, .menu-group > h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); } /* Menus' groups: an index, the same title */
-.section-no { flex: none; font-variant-numeric: tabular-nums; } /* a numbered part (View): a numbered heading, its number before its title */
+.section-head h3, .menu-group > h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); } /* Menus' groups: an index, the same title */
 .section-note { color: var(--muted); font-size: var(--fs-xs); }
 .section-tools { display: flex; align-items: center; gap: 6px; }
 .section-tools .seg button { min-height: 24px; padding: 2px 8px; } /* low in a title line, a target all the same */
@@ -276,7 +288,7 @@ details.section[open] > summary.section-head::after { transform: rotate(45deg); 
 details.section:not([open]) > .section-head { border-bottom: 0; }
 summary.section-head:hover { background: var(--hover); }
 .section-body { padding: 12px var(--in); }
-.section-body:has(> .compare, > .padded, > .loading.rows) { padding: 0; } /* what pads itself (Record › Compare, View › One field); a skeleton of rows edge to edge */
+.section-body:has(> .compare, > .padded, > .loading.rows) { padding: 0; } /* what pads itself (Record › Compare, View › Inspect a field); a skeleton of rows edge to edge */
 section.section > .section-body { display: flex; flex-direction: column; gap: 12px; } /* one that doesn't fold: its parts in one rhythm */
 section.section > .section-body > * { margin-block: 0; }
 section.section > .section-body > div:empty { display: none; } /* a box for results before a first run: no gap kept for it */
@@ -680,7 +692,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   /* a section: a band, its content 24px in (--in), its rule under it; its title one size up */
   .section { --in: 24px; border-top: 0; }
   .tab > * + .section { margin-top: 0; }
-  .section-head h3, .section-no, .menu-group > h3 { font-size: var(--fs-md); }
+  .section-head h3, .menu-group > h3 { font-size: var(--fs-md); }
   .section-body { padding-block: 16px; }
   .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):first-child { margin-top: -16px; }
   .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):last-child { margin-bottom: -16px; }
@@ -724,7 +736,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 /* a view under the one it extends: the corner of a tree, drawn (a └ from the font sat lower and thinner than the tag it points to) */
 .branch { flex: none; align-self: center; width: 8px; height: 8px; margin-inline-start: 2px; border: solid var(--muted); border-width: 0 0 1.5px 1.5px; font-size: 0; translate: 0 -3px; }
 [dir=rtl] .branch { border-width: 0 1.5px 1.5px 0; }
-/* View › How the view is built: a view's link to its form keeps the row's corner, whatever wraps beside it */
+/* View › View inheritance: a view's link to its form keeps the row's corner, whatever wraps beside it */
 .view-row { position: relative; }
 .view-row > .row:first-child { padding-inline-end: 24px; } /* the link's room: 26px, 8px in from the row's edge, over the row's 12px padding; 32 sent a last tag (the lock count) alone to a second line */
 .view-row > .row:first-child > a.btn { position: absolute; inset-inline-end: 8px; top: 6px; }
@@ -746,16 +758,22 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .line-link:hover { color: var(--accent); }
 .code-inline { font: var(--fs-sm)/var(--lh-code) var(--mono); white-space: pre-wrap; word-break: break-word; }
 
-/* View tab (features/view): a story in numbered parts (sections, their number before their title): 1 overview,
-   2 composition, 3 one field, 4 action, 5 arch */
-/* ① facts: what | value */
+/* View tab (features/view): its sections, from the screen's summary to its XML: summary, the views that make it up,
+   inspect a field, how it was opened, the final XML */
+/* the summary's facts: what | value */
 .fact { display: contents; }
 .facts dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; min-width: 0; }
-/* ② a view: its first line, then what it does */
+/* a view that makes up the screen: its first line, then what it changes */
 .view-does { font-size: var(--fs-xs); padding-inline-start: 2px; }
 .spec-adds { margin: 2px 0 0; margin-inline-start: 3.2em; display: flex; flex-wrap: wrap; gap: 2px 8px; }
-/* ③ one field */
+/* inspect a field */
 .field-tools input { width: min(240px, 50vw); }
+@media (max-width: 899.98px) { /* narrow: the field box and the picker's icon fit beside the title (its name stays as the tooltip) */
+  .field-tools input { width: 144px; }
+  .field-tools .chip:has(> span) { display: inline-grid; place-items: center; width: 24px; padding: 0; }
+  .field-tools .chip > span { display: none; }
+  .field-tools .chip:has(> span)::before { margin: 0; }
+}
 .inspection { display: grid; gap: 4px; }
 .field-id { flex-wrap: wrap; gap: 6px; font-weight: 600; }
 .story-title { margin: 12px 0 4px; font-size: var(--fs-sm); font-weight: 600; } /* a sub-title inside a section or a pane (title()): sentence case, the text's colour */
@@ -1051,7 +1069,9 @@ button[data-tip] { cursor: pointer; }
 /* ---------- Perf tab (features/perf): the recorder, the requests and the one opened beside them ---------- */
 .perf-recorder { padding: 12px var(--in); display: flex; flex-direction: column; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); } /* the first band of the tab's block */
 .perf-recorder .row { align-items: center; gap: 8px; }
-.perf-note { font-size: var(--fs-xs); }
+.perf-until { font-size: var(--fs-xs); } /* until when the database allows profiling: a fact beside the state, quieter */
+.perf-acts { margin-inline-start: auto; } /* help and Start / Stop at the line's end, on a line of their own too when the state wraps them (narrow) */
+.perf-name { flex-wrap: nowrap; align-items: flex-start; } /* a request's name, its help at the line's end */
 .perf-select { background-color: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; padding-inline-end: 32px; max-width: 360px; }
 .perf-totals { gap: 6px 16px; }
 .perf-total { display: inline-flex; align-items: baseline; gap: 4px; }
@@ -1062,6 +1082,7 @@ button[data-tip] { cursor: pointer; }
 .perf-cleanup .chip.danger { margin: 0; } /* all three delete: none to keep apart */
 .perf-howto { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: var(--fs-xs); }
 .perf-steps { margin: 0; padding-inline-start: 16px; color: var(--muted); font-size: var(--fs-xs); line-height: var(--lh-code); }
+.help-pop > .perf-steps { color: var(--fg); font-size: var(--fs-sm); line-height: var(--lh); } /* the same steps in the tab's help: its text */
 /* a request's diagnosis: what to look at first, then its time split SQL / Python */
 .perf-diag > div { flex-basis: 100%; gap: 4px; align-items: baseline; } /* Perf: the diagnosis, an alert; its advice on its own lines */
 .perf-time { align-items: center; gap: 8px; flex-wrap: nowrap; font-size: var(--fs-xs); white-space: nowrap; }
@@ -1512,7 +1533,7 @@ table.compare-table { border: 0; }
   .subview-body table.matrix.wide :is(th, td):last-child, .groups-list :is(th, td):last-child:not(.act) { padding-inline-end: 24px; } /* a list's last column as far from the line beside it (a row's ↗ has its own box) */
   /* View's views indented from 24px: its code sets 10px, and 14px a level; 12px and the 2px of a view's lines
      (.view-does has its own) make the first level 24px */
-  .padded { padding: 16px 24px; } /* View › One field: the field told 24px in, as the rest of its section */
+  .padded { padding: 16px 24px; } /* View › Inspect a field: the field told 24px in, as the rest of its section */
   #view li.view-row > * { margin-inline-start: 12px; }
   #view li.view-row > :not(.view-does) { padding-inline-start: 2px; }
   /* Menus: the groups' columns 24px in, a row's text 12px into its column (its tint on hover reaches the column's edges) */

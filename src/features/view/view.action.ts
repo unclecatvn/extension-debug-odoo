@@ -1,5 +1,5 @@
-// View tab, part ④ Action & context: how the screen was opened, the context and domain it got. Collapsible: read
-// once the view itself is understood.
+// View tab, Opening action: the action, the context and domain it got. Collapsible: read once the view
+// itself is understood.
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import { block } from '../../ui/cards.ts';
@@ -8,7 +8,7 @@ import { actionRef, actionXmlId, menusOf } from './view.data.ts';
 import { frag, kv, note } from '../../ui/parts.ts';
 
 export function actionPart(parent: HTMLElement, state: PageState) {
-  block(parent, 'action', _t('Action & context'), async () => {
+  block(parent, 'action', _t('Opening action'), async () => {
     const { action } = state;
     const ref = actionRef(action);
     const [menus, xmlId] = ref ? await Promise.all([menusOf(ref), actionXmlId(ref, action?.xml_id)]) : [[], ''];
@@ -25,5 +25,5 @@ export function actionPart(parent: HTMLElement, state: PageState) {
       details(_t('Domain'), pre(state.domain ?? [])),
       action && details(_t('Full action (JSON)'), pre(action)),
     );
-  }, '4');
+  });
 }

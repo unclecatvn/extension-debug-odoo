@@ -5,6 +5,8 @@
 //   Requests   of the session recording (or another one, or all), the panel's own left out; the one opened beside them
 //              (perf.request.ts): totals, the lines sending queries, N+1 suspects, the slowest, against a baseline
 //   Clean up   delete the profiles of the session shown, yours, or all
+// What the tab is and how to read its list sits behind the recorder's "?" (tabHelp), not in its flow: the flow keeps the
+// three steps while nothing is profiled, and a short line where one is needed.
 // perf.data.ts reads and writes, perf.logic.ts is pure. Settings rights (base.group_system). 18.0 / 19.0: the CPU column
 // and speedscope (odoo/adapter.ts → profiler).
 import type { Json } from '../../contracts/json.ts';
@@ -17,7 +19,8 @@ import { sessionInfo } from '../../odoo/reads.ts';
 import { fill } from '../../ui/cards.ts';
 import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { filterBar, frag, note, viewShell } from '../../ui/parts.ts';
+import { facts, filterBar, frag, note, title, viewShell } from '../../ui/parts.ts';
+import { helpButton } from '../../ui/menu.ts';
 import type { TabModule } from '../registry.ts';
 import {
   allowProfiling, deleteProfiles, NotAllowedError, enabledUntil, PROFILE_LIMIT, profileCall, profileIdsOf, profilingState, readProfiles, readSessions, setProfiling, type Collector,
@@ -125,7 +128,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       const matches = rows.filter((r) => `${r.name} ${r.id}`.toLowerCase().includes(q));
       const groups = groupProfiles(matches);
       f.say(`${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`);
-      setHint(md.pane, note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
+      setHint(md.pane, note(_t('Open a group, then one of its requests.')));
       md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
         ...groupLabel(g.name),
@@ -149,8 +152,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
     apply();
   }
   out.append(f.bar, md.root);
-  if (s.grouped) out.append(note(_t('%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time.', loaded.length, PROFILE_LIMIT)),
-    note(_t('Routes with no model and method in their URL are grouped by path.')));
+  if (loaded.length >= PROFILE_LIMIT) out.append(note(_t('Only the latest %s profiles are read.', PROFILE_LIMIT))); // older ones are left out of the list and its sums
   return frag(out, cleanup(chosen, info.name, rows, s, redraw));
 }
 
@@ -160,12 +162,40 @@ function groupLabel(name: string): Pick<MxRow, 'label' | 'sub'> {
   return 'method' in n ? { label: [text(n.method, 'name')], sub: n.model } : { label: nameNodes(name) };
 }
 
-/** On / off, what it collects, until when the database allows it. */
+/** How to profile, step by step: the empty state, and the tab's help. */
+const STEPS = [N_('Press Start Profiling.'), N_('Do the slow action on the Odoo page: open the record, save, confirm…'),
+  N_('Come back and press ⟳: the slowest request is on top. Open it to see why.')];
+function steps(): HTMLOListElement {
+  const { list } = tpl('steps', { list: HTMLOListElement }).refs;
+  for (const s of STEPS) {
+    const { step } = tpl('step', { step: HTMLLIElement }).refs;
+    step.append(...marks(_t(s))); // ⟳ drawn as the button is
+    list.append(step);
+  }
+  return list;
+}
+
+/** What the tab is, how to use it and how to read its list: behind the recorder's "?", out of the flow. */
+function tabHelp(): HTMLElement {
+  const terms = facts();
+  terms.fact('SQL', _t('How many queries the request ran.'));
+  terms.fact(_t('Time'), _t('How long the server took to answer it.'));
+  terms.fact('CPU', _t('Processor time on the server (Odoo 19).'));
+  terms.fact(_t('Group by method'), _t('Requests of the same model and method together; a route without them, by its path.'));
+  terms.fact(_t('Sum of times'), _t('A group\'s requests added up. Not the page\'s load time: requests run side by side.'));
+  return helpButton(_t('How Perf works'), title(_t('How Perf works')),
+    text(_t('Perf reads Odoo\'s own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks.')),
+    steps(), terms.list,
+    text(_t('Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel\'s own requests, and static files unless you show them.'), 'muted'));
+}
+
+/** On / off, what it collects, until when the database allows it; how the tab works behind "?". */
 function recorder(recording: string | null, until: string | null, redraw: () => void) {
-  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, note: HTMLDivElement, howto: HTMLDivElement, last: HTMLLIElement, out: HTMLDivElement }).refs;
-  r.last.append(...marks(_t('Come back and refresh (⟳): slowest requests first; click one to see why.'))); // ⟳ drawn as the button is
+  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, until: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, howto: HTMLDivElement, out: HTMLDivElement }).refs;
+  r.howto.append(steps());
   r.pill.replaceWith(pill(recording ? _t('Recording') : _t('Off'), recording ? 'ok' : ''));
   r.since.textContent = recording ? _t('since %s', recording.slice(11, 19)) : '';
+  r.until.textContent = until ? _t('profiling allowed until %s', sessionLabel(until, new Date().toISOString().slice(0, 10))) : '';
   const fail = (e: unknown) => r.out.replaceChildren(errBox(e));
   const start = async () => {
     const st = await setProfiling(true, collectors());
@@ -177,7 +207,7 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     (recording ? setProfiling(false).then(redraw) : start()).catch((e: unknown) => { toggle.disabled = false; fail(e); });
   });
   toggle.classList.add('primary'); // the main action of the tab (docs/UI.md → Actions and safety)
-  r.actions.append(toggle);
+  r.actions.append(tabHelp(), toggle);
 
   // what it collects: SQL always; the rest saved, and applied at once while recording
   const chosen = new Set<Collector>(collectors());
@@ -194,13 +224,9 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     return b;
   };
   r.collectors.append(text(_t('Collect:'), 'muted'),
-    chip('sql', 'SQL', _t('Every query, its time and stack: always')),
-    chip('traces_async', _t('Python stacks'), _t('Samples the Python stack every few ms, for the flame graph')),
-    chip('qweb', 'QWeb', _t('The QWeb directives rendered and their time (reports, website pages)')));
-  r.note.textContent = [
-    recording && _t('Each request of this session writes an ir.profile; the panel\'s own are not listed.'),
-    until ? _t('Allowed on this database until %s.', until) : _t('Not allowed on this database yet: Start Profiling asks for how long.'),
-  ].filter(Boolean).join(' ');
+    chip('sql', 'SQL', _t('Every query, its time and the code that sent it. Always on.')),
+    chip('traces_async', _t('Python stacks'), _t('Where Python spends its time, sampled about every 10 ms: for Time by function and the flame graph.')),
+    chip('qweb', 'QWeb', _t('Time spent rendering QWeb templates (reports, website pages).')));
   return r;
 }
 
@@ -213,9 +239,9 @@ async function setCollectors(cs: readonly Collector[]) {
 /** Profiling not allowed on the database: for how long to allow it (Odoo's wizard, base.profiling_enabled_until). */
 function allowRow(then: () => Promise<void>, fail: (e: unknown) => void): HTMLElement {
   const go = (d: 'minutes_5' | 'hours_1' | 'days_1') => () => { void allowProfiling(d).then(then).catch(fail); };
+  const writes = _t('Writes base.profiling_enabled_until, as Odoo\'s own "Enable profiling" does');
   return row(text(_t('Profiling is not allowed on this database. Allow it for:'), 'muted'),
-    button(_t('5 minutes'), go('minutes_5'), 'chip'), button(_t('1 hour'), go('hours_1'), 'chip'), button(_t('1 day'), go('days_1'), 'chip'),
-    text(_t('(writes base.profiling_enabled_until)'), 'muted'));
+    button(_t('5 minutes'), go('minutes_5'), 'chip', writes), button(_t('1 hour'), go('hours_1'), 'chip', writes), button(_t('1 day'), go('days_1'), 'chip', writes));
 }
 
 /** The call handed by the RPC tab: sent again with the profiler on, its profile opened in the list. */

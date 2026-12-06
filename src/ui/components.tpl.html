@@ -168,12 +168,11 @@
 <template data-tpl="section">
   <section class="section" data-ref="root"><div class="section-head" data-ref="head"><h3 data-ref="title"></h3><span class="section-note" data-ref="note"></span></div><div class="section-body" data-ref="body"></div></section>
 </template>
-<!-- A section that folds (cards.ts → part, block), by its title line: its number (a tab told as numbered parts), title,
-     a one-line summary, its tools (segmented control, search), which work folded too and don't fold it. -->
+<!-- A section that folds (cards.ts → part, block), by its title line: its title, a one-line summary, its tools
+     (segmented control, search), which work folded too and don't fold it. -->
 <template data-tpl="part">
   <details class="section" data-ref="part">
     <summary class="section-head">
-      <span class="section-no" data-ref="no"></span>
       <h3 data-ref="title"></h3>
       <span class="section-note" data-ref="note"></span>
       <span class="spacer"></span>
@@ -223,6 +222,11 @@
 </template>
 <template data-tpl="menu-note">
   <div class="menu-note" aria-hidden="true" data-ref="note"></div>
+</template>
+<!-- A help button and its popover (menu.ts → helpButton): "?" opens, under it, a few lines on what is beside it; its
+     name and the lines set by the code. -->
+<template data-tpl="help">
+  <span class="help" data-ref="root"><button type="button" class="icon-btn help-btn" data-icon="help" data-ref="button"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" data-ref="pop"></div></span>
 </template>
 
 <!-- Segmented control (parts.ts → segmented): a mode or a format, one button per option. -->

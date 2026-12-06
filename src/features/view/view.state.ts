@@ -1,5 +1,5 @@
-// View tab: the field being inspected, shared by part ② (its views come forward) and part ③ (its story), and the way
-// part ③ shows a line of a view's own arch in part ②.
+// View tab: the field being inspected, shared by View inheritance (its views come forward) and Inspect a
+// field (what each view does to it), and the way Inspect a field shows a line of a view's own arch in the first.
 
 let inspected = '';
 const listeners = new Set<(field: string) => void>();
@@ -15,7 +15,7 @@ export function inspect(field: string) {
 
 export const onInspect = (listener: (field: string) => void) => { listeners.add(listener); };
 
-/** Shows line `line` of view `viewId` (of the `type` composition) in part ②. */
+/** Shows line `line` of view `viewId` (of the `type` composition) in View inheritance. */
 export const revealLine = (type: string, viewId: number, line: number) => revealer?.(type, viewId, line);
 export const setRevealer = (fn: typeof revealer) => { revealer = fn; };
 

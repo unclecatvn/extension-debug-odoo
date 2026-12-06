@@ -26,7 +26,7 @@ export function systemView(body: HTMLElement, c: SecurityCtx) {
   body.append(
     built(_t('Session'), session),
     built(_t('System parameters (ir.config_parameter)'), () => params(c.page.origin)),
-    built(_t('Instance check'), (again) => instanceCheck(c, again)),
+    built(_t('Server check'), (again) => instanceCheck(c, again)),
   );
 }
 

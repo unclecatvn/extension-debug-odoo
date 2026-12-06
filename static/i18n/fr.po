@@ -146,7 +146,6 @@ msgstr "Pas une page Odoo"
 
 #: src/entrypoints/popup/index.html:17
 #: src/features/security/security.record.ts:51
-#: src/features/view/view.composition.ts:67
 msgid "This page"
 msgstr "Cette page"
 
@@ -177,7 +176,7 @@ msgid "Shortcuts"
 msgstr "Raccourcis"
 
 #: src/entrypoints/popup/index.html:33
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:242
 #: src/features/security/security.groups.ts:262
 #: src/features/security/security.tpl.html:10
 msgid "Change"
@@ -300,7 +299,7 @@ msgid "2 levels"
 msgstr "2 niveaux"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:288
 #: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "Tout"
@@ -409,7 +408,6 @@ msgstr "Actions planifiées"
 
 #: src/features/apps/apps.module.ts:48
 #: src/features/security/security.tab.ts:61
-#: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "Groupes"
 
@@ -1395,7 +1393,7 @@ msgid "Copy JSON"
 msgstr "Copier en JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/features/view/view.tpl.html:36
+#: src/features/view/view.tpl.html:34
 msgid "Copy"
 msgstr "Copier"
 
@@ -1507,7 +1505,7 @@ msgid "Output"
 msgstr "Sortie"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Calls"
 msgstr "Appels"
 
@@ -1618,9 +1616,9 @@ msgid "Delete the snippet \"%s\"?"
 msgstr "Supprimer l'extrait « %s » ?"
 
 #: src/features/code/code.snippets.ts:73
-#: src/features/perf/perf.request.ts:61
-#: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.request.ts:64
+#: src/features/perf/perf.request.ts:65
+#: src/features/perf/perf.tab.ts:278
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Supprimer"
@@ -1689,7 +1687,7 @@ msgstr "bac à sable d'Odoo : pas d'`import`, pas de noms `__dunder__`"
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:86
+#: src/features/view/view.tpl.html:84
 msgid "Read-only"
 msgstr "Lecture seule"
 
@@ -1979,372 +1977,396 @@ msgstr "Le profilage n'est pas autorisé sur cette base de données : autorisez
 msgid "Cannot call /web/set_profiling"
 msgstr "Impossible d'appeler /web/set_profiling"
 
-#: src/features/perf/perf.request.ts:53
+#: src/features/perf/perf.request.ts:56
 msgid "Flame Graph"
 msgstr "Flame Graph"
 
-#: src/features/perf/perf.request.ts:54
+#: src/features/perf/perf.request.ts:57
 msgid "Odoo 18 shows it only while profiling is allowed on the database"
 msgstr "Odoo 18 ne l'affiche que tant que le profilage est autorisé sur la base de données"
 
-#: src/features/perf/perf.request.ts:54
+#: src/features/perf/perf.request.ts:57
 msgid "Odoo's speedscope view of this request"
 msgstr "La vue speedscope d'Odoo pour cette requête"
 
-#: src/features/perf/perf.request.ts:56
+#: src/features/perf/perf.request.ts:59
 msgid "Baseline ✓"
 msgstr "Référence ✓"
 
-#: src/features/perf/perf.request.ts:56
+#: src/features/perf/perf.request.ts:59
 msgid "Set as Baseline"
 msgstr "Définir comme référence"
 
-#: src/features/perf/perf.request.ts:57
+#: src/features/perf/perf.request.ts:60
 msgid "Stop comparing with this request"
 msgstr "Ne plus comparer avec cette requête"
 
-#: src/features/perf/perf.request.ts:57
+#: src/features/perf/perf.request.ts:60
 msgid "Compare the other requests with this one (before a fix)"
 msgstr "Comparer les autres requêtes à celle-ci (avant un correctif)"
 
-#: src/features/perf/perf.request.ts:59
+#: src/features/perf/perf.request.ts:62
 msgid "Side by Side"
 msgstr "Côte à côte"
 
-#: src/features/perf/perf.request.ts:59
+#: src/features/perf/perf.request.ts:62
 msgid "Both flame graphs in speedscope"
 msgstr "Les deux flame graphs dans speedscope"
 
-#: src/features/perf/perf.request.ts:62
+#: src/features/perf/perf.request.ts:65
 msgid "Delete this profile (#%s)?"
 msgstr "Supprimer ce profil (#%s) ?"
 
-#: src/features/perf/perf.request.ts:64
+#: src/features/perf/perf.request.ts:67
 msgid "Delete this ir.profile record"
 msgstr "Supprimer cet enregistrement ir.profile"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:73
 msgid "queries"
 msgstr "requêtes SQL"
 
-#: src/features/perf/perf.request.ts:70
+#: src/features/perf/perf.request.ts:73
 msgid "SQL queries of the request"
 msgstr "Requêtes SQL exécutées pendant la requête"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:74
 msgid "in SQL"
 msgstr "en SQL"
 
-#: src/features/perf/perf.request.ts:71
+#: src/features/perf/perf.request.ts:74
 msgid "Time spent in the database"
 msgstr "Temps passé dans la base de données"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:75
 msgid "total"
 msgstr "total"
 
-#: src/features/perf/perf.request.ts:72
+#: src/features/perf/perf.request.ts:75
 msgid "Real time of the request on the server"
 msgstr "Durée réelle de la requête sur le serveur"
 
-#: src/features/perf/perf.request.ts:73
+#: src/features/perf/perf.request.ts:76
 msgid "Python"
 msgstr "Python"
 
-#: src/features/perf/perf.request.ts:73
+#: src/features/perf/perf.request.ts:76
 msgid "The rest: Python, waiting, and the profiler itself"
 msgstr "Le reste : Python, attentes et le profileur lui-même"
 
-#: src/features/perf/perf.request.ts:74
+#: src/features/perf/perf.request.ts:77
 msgid "CPU time of the server process (Odoo 19)"
 msgstr "Temps CPU du processus serveur (Odoo 19)"
 
-#: src/features/perf/perf.request.ts:78
-msgid "By code: where the time goes"
-msgstr "Par code : où passe le temps"
+#: src/features/perf/perf.request.ts:81
+#: src/features/perf/perf.request.ts:172
+msgid "Time by function"
+msgstr "Durée par fonction"
 
-#: src/features/perf/perf.request.ts:79
+#: src/features/perf/perf.request.ts:82
 msgid "No SQL recorded for this request (the SQL collector was off?)."
 msgstr "Aucun SQL enregistré pour cette requête (le collecteur SQL était désactivé ?)."
 
-#: src/features/perf/perf.request.ts:81
+#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:173
 msgid "Lines of code sending queries"
 msgstr "Lignes de code envoyant des requêtes SQL"
 
-#: src/features/perf/perf.request.ts:82
-msgid "Repeated queries: N+1 suspects"
-msgstr "Requêtes SQL répétées : suspects N+1"
+#: src/features/perf/perf.request.ts:85
+#: src/features/perf/perf.request.ts:174
+msgid "Repeated queries (N+1?)"
+msgstr "Requêtes répétées (N+1 ?)"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:89
-#: src/features/perf/perf.request.ts:205
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:218
 msgid "Statement"
 msgstr "Instruction"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:205
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:218
 msgid "Runs"
 msgstr "Exécutions"
 
-#: src/features/perf/perf.request.ts:83
-#: src/features/perf/perf.request.ts:89
-#: src/features/perf/perf.request.ts:175
-#: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:120
+#: src/features/perf/perf.request.ts:86
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:189
+#: src/features/perf/perf.request.ts:211
+#: src/features/perf/perf.tab.ts:123
+#: src/features/perf/perf.tab.ts:182
 msgid "Time"
 msgstr "Durée"
 
-#: src/features/perf/perf.request.ts:84
+#: src/features/perf/perf.request.ts:87
 msgid "Odoo itself"
 msgstr "Odoo lui-même"
 
-#: src/features/perf/perf.request.ts:86
-msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
-msgstr "Le même SQL envoyé plusieurs fois. Si le nombre correspond aux enregistrements affichés (10 enregistrements → 10×), c'est un N+1 : une seule requête SQL pourrait tous les lire."
-
-#: src/features/perf/perf.request.ts:87
+#: src/features/perf/perf.request.ts:90
 msgid "✓ No statement runs twice."
 msgstr "✓ Aucune instruction ne s'exécute deux fois."
 
-#: src/features/perf/perf.request.ts:89
+#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:175
 msgid "Slowest queries"
 msgstr "Requêtes SQL les plus lentes"
 
-#: src/features/perf/perf.request.ts:92
+#: src/features/perf/perf.request.ts:95
 msgid "✓ No slow query (the slowest took %s): the database is not the problem here."
 msgstr "✓ Aucune requête SQL lente (la plus lente a pris %s) : la base de données n'est pas le problème ici."
 
-#: src/features/perf/perf.request.ts:93
+#: src/features/perf/perf.request.ts:96
 msgid "The slowest took %s. Check that its filter and join columns are indexed and it reads no more rows than needed."
 msgstr "La plus lente a pris %s. Vérifiez que ses colonnes de filtre et de jointure sont indexées et qu'elle ne lit pas plus de lignes que nécessaire."
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Reads %s"
 msgstr "Lit %s"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Creates in %s"
 msgstr "Crée dans %s"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Updates %s"
 msgstr "Met à jour %s"
 
-#: src/features/perf/perf.request.ts:119
+#: src/features/perf/perf.request.ts:122
 msgid "Deletes from %s"
 msgstr "Supprime dans %s"
 
-#: src/features/perf/perf.request.ts:123
+#: src/features/perf/perf.request.ts:126
 msgid "Runs a SQL query"
 msgstr "Exécute une requête SQL"
 
-#: src/features/perf/perf.request.ts:138
+#: src/features/perf/perf.request.ts:141
 msgid "N+1: one query runs %s× in this request"
 msgstr "N+1 : une même requête SQL exécutée %s× pendant cette requête"
 
-#: src/features/perf/perf.request.ts:139
+#: src/features/perf/perf.request.ts:142
 msgid "%s runs it once per record: read them all at once (recordset, mapped(), read_group…)."
 msgstr "%s l'exécute une fois par enregistrement : lisez-les tous d'un coup (recordset, mapped(), read_group…)."
 
-#: src/features/perf/perf.request.ts:140
+#: src/features/perf/perf.request.ts:143
 msgid "Most of the time is in the database (%s of %s)"
 msgstr "L'essentiel du temps est dans la base de données (%s sur %s)"
 
-#: src/features/perf/perf.request.ts:141
+#: src/features/perf/perf.request.ts:144
 msgid "See the slowest queries below: a missing index, a large join, a search on a non-stored field…"
 msgstr "Voir les requêtes SQL les plus lentes ci-dessous : un index manquant, une grosse jointure, une recherche sur un champ non stocké…"
 
-#: src/features/perf/perf.request.ts:142
+#: src/features/perf/perf.request.ts:145
 msgid "Most of the time is in Python (≈ %s of %s)"
 msgstr "L'essentiel du temps est en Python (≈ %s sur %s)"
 
-#: src/features/perf/perf.request.ts:143
+#: src/features/perf/perf.request.ts:146
 msgid "Not the SQL: see which code takes the time below, or the Flame Graph."
 msgstr "Pas le SQL : voyez ci-dessous quel code prend le temps, ou le Flame Graph."
 
-#: src/features/perf/perf.request.ts:144
+#: src/features/perf/perf.request.ts:147
 msgid "Fast request (%s)"
 msgstr "Requête rapide (%s)"
 
-#: src/features/perf/perf.request.ts:144
+#: src/features/perf/perf.request.ts:147
 msgid "Nothing to optimise here."
 msgstr "Rien à optimiser ici."
 
-#: src/features/perf/perf.request.ts:158
+#: src/features/perf/perf.request.ts:161
 msgid "SQL %s"
 msgstr "SQL %s"
 
-#: src/features/perf/perf.request.ts:159
+#: src/features/perf/perf.request.ts:162
 msgid "Python ≈ %s"
 msgstr "Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:162
+#: src/features/perf/perf.request.ts:165
 msgid "SQL %s, Python ≈ %s"
 msgstr "SQL %s, Python ≈ %s"
 
-#: src/features/perf/perf.request.ts:171
-msgid "Module functions (outside the ORM and server) taking the time, their SQL included. Sampled every ~10 ms: approximate."
-msgstr "Fonctions des modules (hors ORM et serveur) qui prennent le temps, leur SQL inclus. Échantillonné toutes les ~10 ms : approximatif."
-
 #: src/features/perf/perf.request.ts:172
-msgid "No time in the modules' code: the server itself (routing, ORM) took it."
-msgstr "Aucun temps dans le code des modules : c'est le serveur lui-même (routage, ORM) qui l'a pris."
+msgid "Your modules' functions that took the time, their SQL included. Python is sampled about every 10 ms: its times are approximate."
+msgstr "Les fonctions de vos modules qui ont pris le temps, leur SQL compris. Python est échantillonné environ toutes les 10 ms : ses durées sont approximatives."
 
 #: src/features/perf/perf.request.ts:173
-msgid "No Python samples: turn on Python stacks (Collect) and record it again."
-msgstr "Aucun échantillon Python : activez Piles Python (Collecter) et profilez-la à nouveau."
+msgid "The line of an addon, just below the ORM, that sent the queries. Many queries from one line: a loop reading one record at a time."
+msgstr "La ligne d'un addon, juste sous l'ORM, qui a envoyé les requêtes SQL. Beaucoup de requêtes depuis une ligne : une boucle qui lit un enregistrement à la fois."
+
+#: src/features/perf/perf.request.ts:174
+msgid "The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all."
+msgstr "Le même SQL envoyé plusieurs fois. Si le nombre correspond aux enregistrements affichés (10 enregistrements → 10×), c'est un N+1 : une seule requête SQL pourrait tous les lire."
 
 #: src/features/perf/perf.request.ts:175
-msgid "Function"
-msgstr "Fonction"
+msgid "The queries that took longest: check that their filter and join columns are indexed."
+msgstr "Les requêtes SQL les plus longues : vérifiez que leurs colonnes de filtre et de jointure sont indexées."
 
-#: src/features/perf/perf.request.ts:177
-msgid "≈ %s in Python, %s in %s SQL queries"
-msgstr "≈ %s en Python, %s dans %s requêtes SQL"
-
-#: src/features/perf/perf.request.ts:177
-msgid "≈ %s in Python, no SQL"
-msgstr "≈ %s en Python, aucun SQL"
-
-#: src/features/perf/perf.request.ts:190
-msgid "Called by"
-msgstr "Appelé par"
-
-#: src/features/perf/perf.request.ts:198
-msgid "Line of code"
-msgstr "Ligne de code"
-
-#: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.request.ts:231
-msgid "Queries"
-msgstr "Requêtes SQL"
-
-#: src/features/perf/perf.request.ts:198
-msgid "Statements"
-msgstr "Instructions"
-
-#: src/features/perf/perf.request.ts:199
-msgid "Odoo itself (no addon line in the stack)"
-msgstr "Odoo lui-même (aucune ligne d'addon dans la pile)"
-
-#: src/features/perf/perf.request.ts:210
-msgid "The addon line (just under the ORM) that sent the queries. Many queries, one statement repeated: a record-by-record loop (N+1)."
-msgstr "La ligne d'addon (juste sous l'ORM) qui a envoyé les requêtes SQL. Beaucoup de requêtes, une seule instruction répétée : une boucle enregistrement par enregistrement (N+1)."
-
-#: src/features/perf/perf.request.ts:217
-msgid "The baseline was deleted."
-msgstr "La référence a été supprimée."
-
-#: src/features/perf/perf.request.ts:224
-msgid "✓ Gone: %s"
-msgstr "✓ Disparues : %s"
-
-#: src/features/perf/perf.request.ts:225
-msgid "✗ New: %s"
-msgstr "✗ Nouvelles : %s"
-
-#: src/features/perf/perf.request.ts:226
-msgid "%s× → %s×: %s"
-msgstr "%s× → %s× : %s"
-
-#: src/features/perf/perf.request.ts:227
-msgid "Against the baseline #%s"
-msgstr "Par rapport à la référence #%s"
-
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:176
+#: src/features/perf/perf.request.ts:242
 msgid "Baseline"
 msgstr "Référence"
 
-#: src/features/perf/perf.request.ts:230
+#: src/features/perf/perf.request.ts:176
+msgid "Set a request as the baseline, fix the code, profile the action again: the new request shows what changed."
+msgstr "Définissez une requête comme référence, corrigez le code, profilez à nouveau l'action : la nouvelle requête montre ce qui a changé."
+
+#: src/features/perf/perf.request.ts:177
+#: src/features/perf/perf.request.ts:177
+msgid "How to read a request"
+msgstr "Comment lire une requête"
+
+#: src/features/perf/perf.request.ts:178
+msgid "At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest)."
+msgstr "En haut, ce qu'il faut regarder d'abord ; en dessous, où est passé le temps : dans la base de données (SQL) ou en Python (le reste)."
+
+#: src/features/perf/perf.request.ts:186
+msgid "No time in the modules' code: the server itself (routing, ORM) took it."
+msgstr "Aucun temps dans le code des modules : c'est le serveur lui-même (routage, ORM) qui l'a pris."
+
+#: src/features/perf/perf.request.ts:187
+msgid "No Python samples: turn on Python stacks (Collect) and record it again."
+msgstr "Aucun échantillon Python : activez Piles Python (Collecter) et profilez-la à nouveau."
+
+#: src/features/perf/perf.request.ts:189
+msgid "Function"
+msgstr "Fonction"
+
+#: src/features/perf/perf.request.ts:191
+msgid "≈ %s in Python, %s in %s SQL queries"
+msgstr "≈ %s en Python, %s dans %s requêtes SQL"
+
+#: src/features/perf/perf.request.ts:191
+msgid "≈ %s in Python, no SQL"
+msgstr "≈ %s en Python, aucun SQL"
+
+#: src/features/perf/perf.request.ts:204
+msgid "Called by"
+msgstr "Appelé par"
+
+#: src/features/perf/perf.request.ts:211
+msgid "Line of code"
+msgstr "Ligne de code"
+
+#: src/features/perf/perf.request.ts:211
+#: src/features/perf/perf.request.ts:243
+msgid "Queries"
+msgstr "Requêtes SQL"
+
+#: src/features/perf/perf.request.ts:211
+msgid "Statements"
+msgstr "Instructions"
+
+#: src/features/perf/perf.request.ts:212
+msgid "Odoo itself (no addon line in the stack)"
+msgstr "Odoo lui-même (aucune ligne d'addon dans la pile)"
+
+#: src/features/perf/perf.request.ts:229
+msgid "The baseline was deleted."
+msgstr "La référence a été supprimée."
+
+#: src/features/perf/perf.request.ts:236
+msgid "✓ Gone: %s"
+msgstr "✓ Disparues : %s"
+
+#: src/features/perf/perf.request.ts:237
+msgid "✗ New: %s"
+msgstr "✗ Nouvelles : %s"
+
+#: src/features/perf/perf.request.ts:238
+msgid "%s× → %s×: %s"
+msgstr "%s× → %s× : %s"
+
+#: src/features/perf/perf.request.ts:239
+msgid "Against the baseline #%s"
+msgstr "Par rapport à la référence #%s"
+
+#: src/features/perf/perf.request.ts:242
 msgid "This one"
 msgstr "Celle-ci"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:243
 msgid "Total"
 msgstr "Total"
 
-#: src/features/perf/perf.request.ts:231
+#: src/features/perf/perf.request.ts:243
 msgid "In SQL"
 msgstr "En SQL"
 
-#: src/features/perf/perf.request.ts:233
+#: src/features/perf/perf.request.ts:245
 msgid "Same repeated statements as the baseline."
 msgstr "Mêmes instructions répétées que la référence."
 
-#: src/features/perf/perf.tab.ts:49
+#: src/features/perf/perf.tab.ts:52
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "L'onglet Perf requiert les droits Paramètres (base.group_system) pour lire ir.profile."
 
-#: src/features/perf/perf.tab.ts:76
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:79
+#: src/features/perf/perf.tab.ts:288
 msgid "Every session"
 msgstr "Toutes les sessions"
 
-#: src/features/perf/perf.tab.ts:87
+#: src/features/perf/perf.tab.ts:90
 msgid "Read the profiles again"
 msgstr "Relire les profils"
 
-#: src/features/perf/perf.tab.ts:90
+#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:184
 msgid "Group by method"
 msgstr "Grouper par méthode"
 
-#: src/features/perf/perf.tab.ts:91
+#: src/features/perf/perf.tab.ts:94
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Grouper les requêtes par modèle et méthode, ou par route à défaut"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:96
 msgid "Static files (%s)"
 msgstr "Fichiers statiques (%s)"
 
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:96
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Scripts, images, manifest… : rien à optimiser dans un module"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:98
 msgid "Filter requests…"
 msgstr "Filtrer les requêtes…"
 
-#: src/features/perf/perf.tab.ts:95
-#: src/features/perf/perf.tab.ts:127
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:130
+#: src/features/perf/perf.tab.ts:140
 msgid "%s request"
 msgstr "%s requête"
 
-#: src/features/perf/perf.tab.ts:95
-#: src/features/perf/perf.tab.ts:127
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:130
+#: src/features/perf/perf.tab.ts:140
 msgid "%s requests"
 msgstr "%s requêtes"
 
-#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:98
 msgid "%s of %s requests"
 msgstr "%s requêtes sur %s"
 
-#: src/features/perf/perf.tab.ts:96
+#: src/features/perf/perf.tab.ts:99
 msgid "Profile session"
 msgstr "Session de profilage"
 
-#: src/features/perf/perf.tab.ts:101
+#: src/features/perf/perf.tab.ts:104
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Profilage en cours : faites l'action lente sur la page Odoo, puis ⟳."
 
-#: src/features/perf/perf.tab.ts:101
+#: src/features/perf/perf.tab.ts:104
 msgid "No request in this session."
 msgstr "Aucune requête dans cette session."
 
-#: src/features/perf/perf.tab.ts:106
+#: src/features/perf/perf.tab.ts:109
 msgid "Click a request to see where its time goes."
 msgstr "Cliquez sur une requête pour voir où passe son temps."
 
-#: src/features/perf/perf.tab.ts:110
+#: src/features/perf/perf.tab.ts:113
 msgid "baseline"
 msgstr "référence"
 
-#: src/features/perf/perf.tab.ts:120
+#: src/features/perf/perf.tab.ts:123
 msgid "At"
 msgstr "Heure"
 
-#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:130
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
@@ -2352,7 +2374,7 @@ msgstr "Heure"
 msgid "%s group"
 msgstr "%s groupe"
 
-#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:130
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
@@ -2360,182 +2382,204 @@ msgstr "%s groupe"
 msgid "%s groups"
 msgstr "%s groupes"
 
-#: src/features/perf/perf.tab.ts:128
-msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
-msgstr "Ouvrez un groupe, puis une requête pour examiner son SQL, sa référence et son flame graph."
+#: src/features/perf/perf.tab.ts:131
+msgid "Open a group, then one of its requests."
+msgstr "Ouvrez un groupe, puis l'une de ses requêtes."
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Method / route"
 msgstr "Méthode / route"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:185
 msgid "Sum of times"
 msgstr "Somme des durées"
 
-#: src/features/perf/perf.tab.ts:129
+#: src/features/perf/perf.tab.ts:132
 msgid "Median"
 msgstr "Médiane"
 
-#: src/features/perf/perf.tab.ts:138
-#: src/features/perf/perf.tab.ts:145
+#: src/features/perf/perf.tab.ts:141
+#: src/features/perf/perf.tab.ts:148
 msgid "Request"
 msgstr "Requête"
 
-#: src/features/perf/perf.tab.ts:152
-msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
-msgstr "%s derniers profils chargés (limite %s), sans les requêtes du panneau ni les fichiers statiques masqués. La somme des durées n'est pas le temps de chargement de la page."
-
-#: src/features/perf/perf.tab.ts:153
-msgid "Routes with no model and method in their URL are grouped by path."
-msgstr "Les routes sans modèle ni méthode dans leur URL sont groupées par chemin."
+#: src/features/perf/perf.tab.ts:155
+msgid "Only the latest %s profiles are read."
+msgstr "Seuls les %s profils les plus récents sont lus."
 
 #: src/features/perf/perf.tab.ts:166
-msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
-msgstr "Revenez et actualisez (⟳) : les requêtes les plus lentes d'abord ; cliquez sur l'une d'elles pour voir pourquoi."
+msgid "Press Start Profiling."
+msgstr "Cliquez sur Démarrer le profilage."
+
+#: src/features/perf/perf.tab.ts:166
+msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
+msgstr "Faites l'action lente sur la page Odoo : ouvrir l'enregistrement, enregistrer, confirmer…"
 
 #: src/features/perf/perf.tab.ts:167
+msgid "Come back and press ⟳: the slowest request is on top. Open it to see why."
+msgstr "Revenez et appuyez sur ⟳ : la requête la plus lente est en haut. Ouvrez-la pour voir pourquoi."
+
+#: src/features/perf/perf.tab.ts:181
+msgid "How many queries the request ran."
+msgstr "Le nombre de requêtes SQL exécutées par la requête."
+
+#: src/features/perf/perf.tab.ts:182
+msgid "How long the server took to answer it."
+msgstr "Le temps mis par le serveur pour y répondre."
+
+#: src/features/perf/perf.tab.ts:183
+msgid "Processor time on the server (Odoo 19)."
+msgstr "Temps processeur sur le serveur (Odoo 19)."
+
+#: src/features/perf/perf.tab.ts:184
+msgid "Requests of the same model and method together; a route without them, by its path."
+msgstr "Les requêtes du même modèle et de la même méthode ensemble ; une route sans eux, par son chemin."
+
+#: src/features/perf/perf.tab.ts:185
+msgid "A group's requests added up. Not the page's load time: requests run side by side."
+msgstr "Les requêtes d'un groupe additionnées. Ce n'est pas le temps de chargement de la page : les requêtes s'exécutent en parallèle."
+
+#: src/features/perf/perf.tab.ts:186
+#: src/features/perf/perf.tab.ts:186
+msgid "How Perf works"
+msgstr "Comment fonctionne Perf"
+
+#: src/features/perf/perf.tab.ts:187
+msgid "Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks."
+msgstr "Perf lit le profileur intégré d'Odoo. Pendant l'enregistrement, Odoo sauvegarde chaque requête envoyée par votre navigateur (un enregistrement ir.profile) : ses requêtes SQL et, si vous les collectez, ses piles Python."
+
+#: src/features/perf/perf.tab.ts:189
+msgid "Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them."
+msgstr "Requiert les droits Paramètres, et la base de données doit autoriser le profilage : Démarrer le profilage demande pour combien de temps. Non listés : les requêtes du panneau lui-même, et les fichiers statiques sauf si vous les affichez."
+
+#: src/features/perf/perf.tab.ts:196
 msgid "Recording"
 msgstr "Profilage"
 
-#: src/features/perf/perf.tab.ts:167
+#: src/features/perf/perf.tab.ts:196
 msgid "Off"
 msgstr "Arrêté"
 
-#: src/features/perf/perf.tab.ts:168
+#: src/features/perf/perf.tab.ts:197
 msgid "since %s"
 msgstr "depuis %s"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:198
+msgid "profiling allowed until %s"
+msgstr "profilage autorisé jusqu'à %s"
+
+#: src/features/perf/perf.tab.ts:205
 msgid "Stop Profiling"
 msgstr "Arrêter le profilage"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:205
 msgid "Start Profiling"
 msgstr "Démarrer le profilage"
 
-#: src/features/perf/perf.tab.ts:196
+#: src/features/perf/perf.tab.ts:226
 msgid "Collect:"
 msgstr "Collecter :"
 
-#: src/features/perf/perf.tab.ts:197
-msgid "Every query, its time and stack: always"
-msgstr "Chaque requête SQL, sa durée et sa pile : toujours"
+#: src/features/perf/perf.tab.ts:227
+msgid "Every query, its time and the code that sent it. Always on."
+msgstr "Chaque requête SQL, sa durée et le code qui l'a envoyée. Toujours actif."
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:228
 msgid "Python stacks"
 msgstr "Piles Python"
 
-#: src/features/perf/perf.tab.ts:198
-msgid "Samples the Python stack every few ms, for the flame graph"
-msgstr "Échantillonne la pile Python toutes les quelques ms, pour le flame graph"
+#: src/features/perf/perf.tab.ts:228
+msgid "Where Python spends its time, sampled about every 10 ms: for Time by function and the flame graph."
+msgstr "Où Python passe son temps, échantillonné environ toutes les 10 ms : pour Durée par fonction et le flame graph."
 
-#: src/features/perf/perf.tab.ts:199
-msgid "The QWeb directives rendered and their time (reports, website pages)"
-msgstr "Les directives QWeb rendues et leur durée (rapports, pages du site web)"
+#: src/features/perf/perf.tab.ts:229
+msgid "Time spent rendering QWeb templates (reports, website pages)."
+msgstr "Temps passé à rendre les modèles QWeb (rapports, pages du site web)."
 
-#: src/features/perf/perf.tab.ts:201
-msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
-msgstr "Chaque requête de cette session écrit un ir.profile ; ceux du panneau ne sont pas listés."
-
-#: src/features/perf/perf.tab.ts:202
-msgid "Allowed on this database until %s."
-msgstr "Autorisé sur cette base de données jusqu'à %s."
-
-#: src/features/perf/perf.tab.ts:202
-msgid "Not allowed on this database yet: Start Profiling asks for how long."
-msgstr "Pas encore autorisé sur cette base de données : Démarrer le profilage demande pour combien de temps."
-
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:236
 msgid "Cannot change what the profiler collects."
 msgstr "Impossible de modifier ce que collecte le profileur."
 
-#: src/features/perf/perf.tab.ts:216
+#: src/features/perf/perf.tab.ts:242
+msgid "Writes base.profiling_enabled_until, as Odoo's own \"Enable profiling\" does"
+msgstr "Écrit base.profiling_enabled_until, comme le fait « Enable profiling » d'Odoo"
+
+#: src/features/perf/perf.tab.ts:243
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "Le profilage n'est pas autorisé sur cette base de données. L'autoriser pendant :"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "5 minutes"
 msgstr "5 minutes"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "1 hour"
 msgstr "1 heure"
 
-#: src/features/perf/perf.tab.ts:217
+#: src/features/perf/perf.tab.ts:244
 msgid "1 day"
 msgstr "1 jour"
 
-#: src/features/perf/perf.tab.ts:218
-msgid "(writes base.profiling_enabled_until)"
-msgstr "(écrit base.profiling_enabled_until)"
-
-#: src/features/perf/perf.tab.ts:223
+#: src/features/perf/perf.tab.ts:249
 msgid "Profiling"
 msgstr "Profilage"
 
-#: src/features/perf/perf.tab.ts:228
+#: src/features/perf/perf.tab.ts:254
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Envoyée (HTTP %s), mais aucun profil n'a été trouvé."
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:258
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s requête SQL · ouverte ci-dessous"
 
-#: src/features/perf/perf.tab.ts:232
+#: src/features/perf/perf.tab.ts:258
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s requêtes SQL · ouverte ci-dessous"
 
-#: src/features/perf/perf.tab.ts:244
+#: src/features/perf/perf.tab.ts:270
 msgid "Profiled"
 msgstr "Profilée"
 
-#: src/features/perf/perf.tab.ts:251
+#: src/features/perf/perf.tab.ts:277
 msgid "Nothing to delete."
 msgstr "Rien à supprimer."
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:278
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s : supprimer %s profils (ir.profile) ? Cela inclut ceux du panneau, qui ne sont pas listés."
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:285
 msgid "Delete profiles:"
 msgstr "Supprimer les profils :"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:286
 msgid "This session (%s)"
 msgstr "Cette session (%s)"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:286
 msgid "This session"
 msgstr "Cette session"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Mine"
 msgstr "Les miennes"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Your sessions"
 msgstr "Vos sessions"
 
-#: src/features/perf/perf.tab.ts:261
+#: src/features/perf/perf.tab.ts:287
 msgid "Every session of %s"
 msgstr "Toutes les sessions de %s"
 
-#: src/features/perf/perf.tab.ts:262
+#: src/features/perf/perf.tab.ts:288
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Tous les profils de la base de données (Odoo les supprime de toute façon après 30 jours)"
 
 #: src/features/perf/perf.tpl.html:12
-msgid "Odoo's built-in profiler: the SQL and Python of each request in this session (Settings rights)."
-msgstr "Le profileur intégré d'Odoo : le SQL et le Python de chaque requête de cette session (droits Paramètres)."
-
-#: src/features/perf/perf.tpl.html:14
-msgid "Start profiling (Odoo's built-in profiler, administrators only)."
-msgstr "Démarrez le profilage (profileur intégré d'Odoo, administrateurs uniquement)."
-
-#: src/features/perf/perf.tpl.html:15
-msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
-msgstr "Faites l'action lente sur la page Odoo : ouvrir l'enregistrement, enregistrer, confirmer…"
+msgid "Find out why a screen is slow, in three steps:"
+msgstr "Découvrez pourquoi un écran est lent, en trois étapes :"
 
 #: src/features/perf/perf.ui.ts:46
 msgid "Copy the query"
@@ -2634,8 +2678,8 @@ msgid "No model on this screen."
 msgstr "Aucun modèle sur cet écran."
 
 #: src/features/record/record.tab.ts:38
-msgid "Identity & metadata"
-msgstr "Identité et métadonnées"
+msgid "About this record"
+msgstr "À propos de cet enregistrement"
 
 #: src/features/record/record.tab.ts:40
 msgid "Compare saved records"
@@ -2704,7 +2748,7 @@ msgid "Relational"
 msgstr "Relationnel"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:87
+#: src/features/view/view.tpl.html:85
 msgid "Required"
 msgstr "Requis"
 
@@ -3874,8 +3918,8 @@ msgid "System parameters (ir.config_parameter)"
 msgstr "Paramètres système (ir.config_parameter)"
 
 #: src/features/security/security.system.ts:29
-msgid "Instance check"
-msgstr "Vérification de l'instance"
+msgid "Server check"
+msgstr "Vérification du serveur"
 
 #: src/features/security/security.system.ts:51
 #: src/features/security/security.system.ts:52
@@ -4088,7 +4132,7 @@ msgstr "Cliquez sur un texte de la page… (Esc pour annuler)"
 
 #: src/features/translations/translations.find.ts:43
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:44
+#: src/features/view/view.tpl.html:42
 msgid "Pick on Page"
 msgstr "Choisir sur la page"
 
@@ -4472,8 +4516,8 @@ msgid "✗ not translated: the screen shows the English text. Click a row to edi
 msgstr "✗ non traduit : l'écran affiche le texte anglais. Cliquez sur une ligne pour la modifier."
 
 #: src/features/view/view.action.ts:11
-msgid "Action & context"
-msgstr "Action et contexte"
+msgid "Opening action"
+msgstr "Action d'ouverture"
 
 #: src/features/view/view.action.ts:17
 msgid "Opened by a record's URL, without an action: the webclient made one up."
@@ -4499,22 +4543,22 @@ msgstr "Domaine"
 msgid "Full action (JSON)"
 msgstr "Action complète (JSON)"
 
-#: src/features/view/view.arch.ts:12
-msgid "Combined arch"
-msgstr "Arch combinée"
+#: src/features/view/view.arch.ts:13
+msgid "Final XML"
+msgstr "XML final"
 
-#: src/features/view/view.arch.ts:16
+#: src/features/view/view.arch.ts:17
 #: src/features/view/view.composition.ts:51
 msgid "No %s view."
 msgstr "Aucune vue %s."
 
-#: src/features/view/view.arch.ts:18
+#: src/features/view/view.arch.ts:19
 msgid "View #%s with all extensions applied, as the webclient gets it: elements of groups you're not in are removed."
 msgstr "Vue #%s avec toutes les extensions appliquées, telle que le webclient la reçoit : les éléments des groupes dont vous n'êtes pas membre sont retirés."
 
 #: src/features/view/view.composition.ts:18
-msgid "How the view is built"
-msgstr "Construction de la vue"
+msgid "View inheritance"
+msgstr "Héritage de vues"
 
 #: src/features/view/view.composition.ts:52
 msgid "The inheritance tree needs Settings rights (base.group_system)."
@@ -4527,6 +4571,10 @@ msgstr "%s vue"
 #: src/features/view/view.composition.ts:55
 msgid "%s views"
 msgstr "%s vues"
+
+#: src/features/view/view.composition.ts:67
+msgid "On screen"
+msgstr "À l'écran"
 
 #: src/features/view/view.composition.ts:68
 msgid "primary"
@@ -4542,8 +4590,8 @@ msgid "inactive"
 msgstr "inactive"
 
 #: src/features/view/view.composition.ts:93
-msgid "Select a view to see what it does and its own arch."
-msgstr "Sélectionnez une vue pour voir ce qu'elle fait et sa propre arch."
+msgid "Select a view to see what it changes and its own XML."
+msgstr "Sélectionnez une vue pour voir ce qu'elle change et son propre XML."
 
 #: src/features/view/view.composition.ts:120
 #: src/features/view/view.field.ts:162
@@ -4551,16 +4599,16 @@ msgid "removed"
 msgstr "supprimé"
 
 #: src/features/view/view.composition.ts:125
-msgid "What it does (%s)"
-msgstr "Ce qu'elle fait (%s)"
+msgid "Changes (%s)"
+msgstr "Changements (%s)"
 
 #: src/features/view/view.composition.ts:136
 msgid "Restricted to groups (%s)"
 msgstr "Restreint à des groupes (%s)"
 
 #: src/features/view/view.composition.ts:144
-msgid "Own arch (view #%s)"
-msgstr "Arch propre (vue #%s)"
+msgid "Its own XML (view #%s)"
+msgstr "Son propre XML (vue #%s)"
 
 #: src/features/view/view.composition.ts:151
 msgid "base view · %s field"
@@ -4607,8 +4655,8 @@ msgid "changes nothing visible"
 msgstr "ne change rien de visible"
 
 #: src/features/view/view.field.ts:23
-msgid "One field"
-msgstr "Un champ"
+msgid "Inspect a field"
+msgstr "Inspecter un champ"
 
 #: src/features/view/view.field.ts:29
 msgid "Picking… (Esc to cancel)"
@@ -4631,8 +4679,8 @@ msgid "Not on this form."
 msgstr "Absent de ce formulaire."
 
 #: src/features/view/view.field.ts:92
-msgid "The story through the views needs Settings rights (base.group_system)."
-msgstr "Le parcours à travers les vues nécessite les droits Paramètres (base.group_system)."
+msgid "Changes by view need Settings rights (base.group_system)."
+msgstr "Les changements par vue demandent les droits Settings (base.group_system)."
 
 #: src/features/view/view.field.ts:113
 msgid "No view of this screen places or changes it."
@@ -4735,8 +4783,8 @@ msgid "No form view is open."
 msgstr "Aucune vue formulaire n'est ouverte."
 
 #: src/features/view/view.overview.ts:18
-msgid "Overview"
-msgstr "Vue d'ensemble"
+msgid "Screen summary"
+msgstr "Résumé de l'écran"
 
 #: src/features/view/view.overview.ts:30
 msgid "File"
@@ -4811,38 +4859,42 @@ msgstr "Vues de l'action"
 msgid "search: %s"
 msgstr "recherche : %s"
 
-#: src/features/view/view.tpl.html:19
-#: src/features/view/view.tpl.html:26
-#: src/features/view/view.tpl.html:77
-msgid "Show this line in the own arch"
-msgstr "Afficher cette ligne dans l'arch propre"
+#: src/features/view/view.tpl.html:17
+#: src/features/view/view.tpl.html:24
+#: src/features/view/view.tpl.html:75
+msgid "Show this line in the view's own XML"
+msgstr "Afficher cette ligne dans le XML propre de la vue"
 
-#: src/features/view/view.tpl.html:42
-#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:40
 msgid "Field to inspect, e.g. partner_id"
 msgstr "Champ à inspecter, p. ex. partner_id"
 
-#: src/features/view/view.tpl.html:44
+#: src/features/view/view.tpl.html:42
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Cliquez sur un champ de la page Odoo (Esc pour annuler)"
 
+#: src/features/view/view.tpl.html:53
+msgid "Current state"
+msgstr "État actuel"
+
 #: src/features/view/view.tpl.html:55
-msgid "Now"
-msgstr "Maintenant"
+msgid "Changes by view"
+msgstr "Changements par vue"
 
 #: src/features/view/view.tpl.html:57
-msgid "Its story through the views"
-msgstr "Son parcours à travers les vues"
+msgid "Who can see it"
+msgstr "Qui peut le voir"
 
-#: src/features/view/view.tpl.html:84
+#: src/features/view/view.tpl.html:82
 msgid "Hidden"
 msgstr "Masqué"
 
-#: src/features/view/view.tpl.html:85
+#: src/features/view/view.tpl.html:83
 msgid "Not shown"
 msgstr "Non affiché"
 
-#: src/features/view/view.tpl.html:88
+#: src/features/view/view.tpl.html:86
 msgid "Expression error"
 msgstr "Erreur d'expression"
 
@@ -4854,15 +4906,15 @@ msgstr "Impossible de lire la version d'Odoo (%s)."
 msgid "not %s"
 msgstr "sauf %s"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s field"
 msgstr "%s champ"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s fields"
 msgstr "%s champs"
 
-#: src/ui/cards.ts:108
+#: src/ui/cards.ts:106
 msgid "%s of %s fields"
 msgstr "%s champs sur %s"
 
@@ -4878,7 +4930,7 @@ msgstr "Cliquer pour copier"
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: src/ui/components.tpl.html:195
+#: src/ui/components.tpl.html:194
 msgid "Cancel"
 msgstr "Annuler"
 

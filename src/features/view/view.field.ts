@@ -1,7 +1,7 @@
-// View tab, part ③ One field: the question asked most while debugging a screen, "why does this field look like that".
-// Who it is; how it is now (each modifier with the values its expression read, form views); its story through the
-// views, in the order Odoo applies them (each step links to its line in part ②); the groups it is limited to. Below,
-// the fields of the view, to pick one (or type it, or pick it on the page).
+// View tab, Inspect a field: the question asked most while debugging a screen, "why does this field look like that".
+// Who it is; its current state (each modifier with the values its expression read, form views); what each view does to
+// it, in the order Odoo applies them (each step links to its line in View inheritance); who can see it
+// (the groups it is limited to). Below, the fields of the view, to pick one (or type it, or pick it on the page).
 import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
@@ -20,7 +20,7 @@ import { shortName, tpl } from './view.ui.ts';
 const MODIFIERS = ['invisible', 'readonly', 'required'] as const;
 
 export function fieldPart(parent: HTMLElement, model: string, comps: { type: string; promise: Promise<Composition | null> }[], form: Promise<FormFields | null> | null) {
-  const p = part(parent, 'field', '3', _t('One field'));
+  const p = part(parent, 'field', _t('Inspect a field'));
   const tools = tpl('field-tools', { input: HTMLInputElement, options: HTMLDataListElement, pick: HTMLButtonElement }).refs;
   p.tools.append(tools.input.parentElement!);
   tools.input.value = inspectedField();
@@ -45,7 +45,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
         composed.map((c, i) => ({ type: comps[i]!.type, comp: c })));
     });
   };
-  // a field inspected from elsewhere (part ②, the page picker): this part unfolds to tell its story
+  // a field inspected from elsewhere (the views that make up the screen, the page picker): this section unfolds to tell its story
   onInspect((f) => {
     if (p.part.open) show(f); else p.open(); // unfolding builds it, with the field
     p.part.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -67,7 +67,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
   p.lazy(() => { show(inspectedField()); fieldsList(); }); // last: show and fieldsList are defined by now
 }
 
-/** The inspected field: identity, now, story, groups. */
+/** The inspected field: who it is, its current state, what each view does to it, who can see it. */
 async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[] | null, composed: { type: string; comp: Composition | null }[]) {
   const r = tpl('inspection', { id: HTMLDivElement, nowTitle: HTMLElement, now: HTMLDivElement, story: HTMLOListElement, groupsTitle: HTMLElement, groups: HTMLDivElement }).refs;
   const def = fields[field];
@@ -75,7 +75,7 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
   r.id.append(copyable(field), ...(def ? [pill(def.type), text(def.string)] : [pill(_t('not a field of this model'), 'med')]),
     ...(def?.relation ? [text(`→ ${def.relation}`)] : []), ...(node?.widget ? [pill(node.widget)] : []));
 
-  // now: the modifiers as the webclient evaluates them, on this record
+  // its current state: the modifiers as the webclient evaluates them, on this record
   if (node) {
     const notShown = !node.invisible.value && !node.inDom;
     r.now.append(...MODIFIERS.map((k) => modifierRow(k, node[k], node.vars)));
@@ -85,11 +85,11 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
     if (nodes) r.now.append(note(_t('Not on this form.')));
   }
 
-  // its story through the views, in the order Odoo applies them
+  // what each view does to it, in the order Odoo applies them
   const restricts: { who: string; spec: string }[] = [];
   let no = 0;
   const unreadable = composed.some(({ comp }) => comp && !comp.views); // ir.ui.view: Settings only
-  if (unreadable) r.story.replaceWith(note(_t('The story through the views needs Settings rights (base.group_system).')));
+  if (unreadable) r.story.replaceWith(note(_t('Changes by view need Settings rights (base.group_system).')));
   for (const { type, comp } of composed) {
     if (!comp?.views) continue;
     for (const cv of comp.views) {
@@ -112,7 +112,7 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
   }
   if (!unreadable && !no) r.story.replaceWith(note(_t('No view of this screen places or changes it.')));
 
-  // its groups: on the field itself (Python), and from the views
+  // who can see it: the groups on the field itself (Python), and from the views
   const specs = [...(def?.groups ? [def.groups] : []), ...restricts.map((x) => x.spec)];
   const names = await groupNames([...new Set(specs.flatMap((s) => parseGroups(s).map((g) => g.xmlid)))]);
   if (def?.groups) r.groups.append(groupRow(_t('on the field'), def.groups, names));

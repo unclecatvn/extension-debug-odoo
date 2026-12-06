@@ -51,15 +51,13 @@ export function section(title: string, nodes: readonly Child[] = [], note = '') 
 
 /**
  * A section of the tab `parent` that folds by its title line (docs/UI.md → Components, Section): the state the user
- * leaves it in is remembered as `<tab>:<key>` (key: stable; the title is translated). `no`: its number in a tab told
- * as numbered parts (View), before its title. Its body is built by `lazy(build)` when first open, so a folded section
- * costs nothing; `open()` unfolds it from code (a link from another section). Its tools (a segmented control, a search)
- * stay usable folded, and using them doesn't fold or unfold it.
+ * leaves it in is remembered as `<tab>:<key>` (key: stable; the title is translated). Its body is built by
+ * `lazy(build)` when first open, so a folded section costs nothing; `open()` unfolds it from code (a link from another
+ * section). Its tools (a segmented control, a search, a help button) stay usable folded, and using them doesn't fold or
+ * unfold it.
  */
-export function part(parent: HTMLElement, key: string, no: string, title: string, openAtFirst = true) {
-  const r = tpl('part', { part: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, note: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
-  r.no.textContent = no;
-  r.no.hidden = !no;
+export function part(parent: HTMLElement, key: string, title: string, openAtFirst = true) {
+  const r = tpl('part', { part: HTMLDetailsElement, title: HTMLHeadingElement, note: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
   r.title.textContent = title;
   r.part.dataset.key = key; // found again by it (a link from another section, the screenshots)
   r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
@@ -80,8 +78,8 @@ export function part(parent: HTMLElement, key: string, no: string, title: string
 
 /** A section that folds, whose body `fn` builds when it first opens (may be async; a failure shows in that section
  * only). Closed the first time unless `openAtFirst`: what a tab is for is open, what the user folds stays folded. */
-export function block(parent: HTMLElement, key: string, title: string, fn: Builder, no = '', openAtFirst = false, wait: Wait = 'text'): HTMLDetailsElement {
-  const p = part(parent, key, no, title, openAtFirst);
+export function block(parent: HTMLElement, key: string, title: string, fn: Builder, openAtFirst = false, wait: Wait = 'text'): HTMLDetailsElement {
+  const p = part(parent, key, title, openAtFirst);
   p.lazy(() => fill(p.body, fn, wait));
   return p.part;
 }

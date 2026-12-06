@@ -1,6 +1,6 @@
-// View tab, part ② How the view is built: the views Odoo combines (the view on screen, or its search view), in the
-// order it applies them, each with its module and what it does in one line; opened, the list of what it does
-// (spec by spec) and its own arch. The inspected field (part ③) brings forward the views touching it.
+// View tab, View inheritance: the views Odoo combines (the view on screen, or its search view), in the
+// order it applies them, each with its module and what it changes in one line; opened, the list of what it changes
+// (spec by spec) and its own arch. The inspected field (Inspect a field) brings forward the views touching it.
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { groupNames } from '../../odoo/reads.ts';
@@ -15,7 +15,7 @@ import { frag, note, segmented } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 export function compositionPart(parent: HTMLElement, origin: string, comps: { type: string; promise: Promise<Composition | null> }[]) {
-  const p = part(parent, 'composition', '2', _t('How the view is built'));
+  const p = part(parent, 'composition', _t('View inheritance'));
   let shown = comps[0]!.type;
   const codes = new Map<number, CodeBlock>(); // view id → its own arch, once its detail is built
   const rows = new Map<number, HTMLLIElement>();
@@ -26,7 +26,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
   };
   if (comps.length > 1) p.tools.append(segmented(comps.map((c) => [c.type, c.type] as [string, string]), shown, (t) => { shown = t; draw(); }));
 
-  // part ③ shows a line of a view's own arch here: switch to its composition, open the view, then the line
+  // Inspect a field shows a line of a view's own arch here: switch to its composition, open the view, then the line
   setRevealer(async (type, viewId, line) => {
     if (type !== shown) {
       shown = type;
@@ -64,7 +64,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       const touches = pill('', 'accent');
       touches.hidden = true;
       r.head.append(pill(moduleOf(view.xml_id) ?? '—'), view.xml_id ? copyable(view.xml_id, 'name', shortName(view.xml_id, view.id)) : `#${view.id}`,
-        ...(view.id === comp.view.id ? [pill(_t('This page'), 'accent')] : []), // the view the screen uses; the tint says which row is open
+        ...(view.id === comp.view.id ? [pill(_t('On screen'), 'accent')] : []), // the view the screen uses; the tint says which row is open
         ...(view.mode === 'primary' ? [pill(_t('primary'))] : []),
         ...(cv.restricted.length ? [lock(String(cv.restricted.length), _t('%s elements restricted to groups', cv.restricted.length))] : []),
         ...(view.active ? [] : [pill(_t('inactive'))]), touches);
@@ -90,7 +90,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
 
     const { list } = tpl('list', { list: HTMLUListElement }).refs;
     list.append(...items.map((i) => i.row));
-    const md = masterDetail(list, _t('Select a view to see what it does and its own arch.'));
+    const md = masterDetail(list, _t('Select a view to see what it changes and its own XML.'));
     if (WIDE.matches) { const own = rows.get(comp.view.id); if (own) openByDefault(own); } // a pane beside the list: the screen's own view opens in it, nothing to choose first (narrow: the list first)
     return md;
   }
@@ -122,7 +122,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
         for (const a of s.attributes) r.adds.append(xmlInline(`${a.name}="${a.value}"`), ' ');
         list.append(r.line.closest('li')!);
       }
-      out.push(open(details(_t('What it does (%s)', specs.length), list)));
+      out.push(open(details(_t('Changes (%s)', specs.length), list)));
     }
     if (cv.restricted.length) {
       const { list } = tpl('sub-list', { list: HTMLUListElement }).refs;
@@ -141,7 +141,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       button.classList.add('copied');
       setTimeout(() => button.classList.remove('copied'), 1000);
     });
-    out.push(details(_t('Own arch (view #%s)', cv.view.id), button, code.root));
+    out.push(details(_t('Its own XML (view #%s)', cv.view.id), button, code.root));
     return frag(...out);
   }
 }

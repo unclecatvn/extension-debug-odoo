@@ -1,9 +1,9 @@
-// View tab: the story of the screen, from the overview to the code (each part in its own file):
-//   ① view.overview.ts     what is on screen, at a glance
-//   ② view.composition.ts  how the view is built: the views Odoo combines, what each does, their own arch
-//   ③ view.field.ts        one field: how it is now, its story through the views, its groups
-//   ④ view.action.ts       the action and the context the screen was opened with
-//   ⑤ view.arch.ts         the combined arch
+// View tab: the screen, from its summary to its XML, a section each (each in its own file):
+//   view.overview.ts     Screen summary: what is on screen, at a glance
+//   view.composition.ts  View inheritance: the views Odoo combines, what each changes, their own XML
+//   view.field.ts        Inspect a field: its current state, what each view does to it, who can see it
+//   view.action.ts       Opening action: the action, its context and domain
+//   view.arch.ts         Final XML: the combined arch
 // view.data.ts reads what they share, view.state.ts holds the inspected field. Same on 18.0 and 19.0 (webclient
 // internals, get_views, ir.ui.view, ir.ui.menu: checked in both sources).
 import type { ExtMessage } from '../../contracts/messages.ts';

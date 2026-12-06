@@ -2,36 +2,61 @@
 // implementation for the panel: the header's window mode (its menu written in entrypoints/panel/index.html), Code's run
 // mode and its Copy (built here from entries, again on each opening). The menu opens on its checked item (else the
 // first), ↑ ↓ Home End move, Enter or Space picks, Esc and Tab close it, and the focus goes back to its button.
+// A help button opens a few lines the same way, under it (helpButton).
 import { tpl } from './components.ts';
 import { roving } from './dom.ts';
+import { tip } from './tooltip.ts';
 
 /** An item of a built menu: `null` is a separator. `checked` makes it a radio item (or, with `check`, a check item). */
 export type MenuEntry = { label: string; pick(): void; checked?: boolean; check?: boolean; note?: string } | null;
 
 let anchors = 0;
 
-/** Makes `btn` open `menu` (a [popover] [role=menu]). `entries`: the menu is filled from them each time it opens. */
-export function menuButton(btn: HTMLButtonElement, menu: HTMLElement, entries?: () => readonly MenuEntry[]): void {
-  const anchor = `--menu-${++anchors}`; // the menu sits under its own button (panel.css → .menu)
-  btn.style.setProperty('anchor-name', anchor);
-  menu.style.setProperty('position-anchor', anchor);
-  btn.popoverTargetElement = menu;
-  btn.setAttribute('aria-haspopup', 'menu');
+/** `btn` opens and closes the popover `pop`, which sits under it (panel.css → .menu): aria-expanded follows; `focus`
+ * once it is open; Esc closes it (and nothing behind reacts: not the panel's Esc leaving full screen), Tab too (the
+ * focus moving on from `btn`); closed from inside, the focus goes back to `btn`. */
+function anchor(btn: HTMLButtonElement, pop: HTMLElement, focus: () => void): void {
+  const name = `--menu-${++anchors}`;
+  btn.style.setProperty('anchor-name', name);
+  pop.style.setProperty('position-anchor', name);
+  btn.popoverTargetElement = pop;
   btn.setAttribute('aria-expanded', 'false');
-  roving(menu, '[role^=menuitem]', () => 'y');
-  menu.addEventListener('beforetoggle', (e) => {
+  pop.addEventListener('beforetoggle', (e) => {
     const open = (e as ToggleEvent).newState === 'open';
     btn.setAttribute('aria-expanded', String(open));
-    if (open && entries) fill(menu, entries());
-    if (!open && menu.contains(document.activeElement)) btn.focus(); // closed from inside: back on its button
+    if (!open && pop.contains(document.activeElement)) btn.focus(); // closed from inside: back on its button
   });
-  menu.addEventListener('toggle', (e) => {
-    if ((e as ToggleEvent).newState === 'open') (menu.querySelector<HTMLElement>('[aria-checked=true]') ?? menu.querySelector<HTMLElement>('[role^=menuitem]'))?.focus();
+  pop.addEventListener('toggle', (e) => { if ((e as ToggleEvent).newState === 'open') focus(); });
+  pop.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pop.hidePopover(); } // the popover only: nothing behind it reacts
+    else if (e.key === 'Tab') pop.hidePopover(); // and the focus moves on from its button
   });
-  menu.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); menu.hidePopover(); } // the menu only: nothing behind it reacts
-    else if (e.key === 'Tab') menu.hidePopover(); // and the focus moves on from its button
-  });
+}
+
+/** Makes `btn` open `menu` (a [popover] [role=menu]). `entries`: the menu is filled from them each time it opens. */
+export function menuButton(btn: HTMLButtonElement, menu: HTMLElement, entries?: () => readonly MenuEntry[]): void {
+  btn.setAttribute('aria-haspopup', 'menu');
+  roving(menu, '[role^=menuitem]', () => 'y');
+  if (entries) menu.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'open') fill(menu, entries()); });
+  anchor(btn, menu, () => (menu.querySelector<HTMLElement>('[aria-checked=true]') ?? menu.querySelector<HTMLElement>('[role^=menuitem]'))?.focus());
+}
+
+/**
+ * A help button (docs/UI.md → Components, Help): "?" named `label`, opening under it a popover of `content` (a few
+ * lines on what is beside it: what it is, how to read it), a dialog named `label` that takes the focus. Esc, Tab or a
+ * click outside close it. → the button and its popover, kept together; a click in the popover reaches nothing behind it
+ * (a section's title line would fold).
+ */
+export function helpButton(label: string, ...content: (Node | string)[]): HTMLElement {
+  const r = tpl('help', { root: HTMLSpanElement, button: HTMLButtonElement, pop: HTMLDivElement }).refs;
+  tip(r.button, label);
+  r.button.setAttribute('aria-haspopup', 'dialog');
+  r.button.addEventListener('click', (e) => e.stopPropagation()); // not the row or the line it sits in
+  r.pop.setAttribute('aria-label', label);
+  r.pop.append(...content);
+  r.pop.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
+  anchor(r.button, r.pop, () => r.pop.focus());
+  return r.root;
 }
 
 /** A menu to fill from entries (menuButton), labelled `label`. */

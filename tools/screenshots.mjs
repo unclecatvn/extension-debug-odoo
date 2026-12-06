@@ -85,8 +85,8 @@ await pickOnPage(await page.$eval('.o_field_widget[name=partner_id]', (n) => { c
 await panel.waitForFunction(() => /state in \['cancel', 'sale'\]/.test(document.querySelector('#view details.section[data-key=field]')?.textContent || ''), { timeout: 15_000 });
 // a wheel first: the panel gives up putting back the tab's last scroll position, which would undo this one
 await panel.$eval('main', (m) => m.dispatchEvent(new WheelEvent('wheel')));
-await panel.$eval('#view details.section[data-key=field]', (c) => [...c.querySelectorAll('h4')].find((h) => /^now/i.test(h.textContent.trim()))?.scrollIntoView({ block: 'start' }));
-await card('view', await shot('side-view'), '#view details.section[data-key=field]', { from: 'Now', maxH: 360 });
+await panel.$eval('#view details.section[data-key=field]', (c) => [...c.querySelectorAll('h4')].find((h) => /^current state/i.test(h.textContent.trim()))?.scrollIntoView({ block: 'start' }));
+await card('view', await shot('side-view'), '#view details.section[data-key=field]', { from: 'Current state', maxH: 360 });
 
 // i18n: "Order Date" picked on the page: where it comes from, where to change it (shown full screen below)
 await show('translations', null, '#translations .subview-body');
