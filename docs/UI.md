@@ -71,7 +71,7 @@ Sources: WCAG 1.4.3, 1.4.11, 1.4.1 · Radix Colors · Primer primitives · Mater
 
 ### Type ✓
 
-- Three sizes, `--fs-xs` 11px (meta, tags, column titles), `--fs-sm` 12px (text and code), `--fs-md` 13px (titles). Nothing else sets a size.
+- Three sizes, `--fs-xs` 11px (meta, tags, column titles), `--fs-sm` 12px (text, code and every control label: button, chip, segmented option), `--fs-md` 13px (titles). Nothing else sets a size.
 - Two weights: 400 and 600.
 - Two line heights: `--lh` for text, `--lh-code` for code. No line height in px: text must survive the user's own spacing.
 - Monospace is for code and identifiers (model, field, method, xmlid, technical module name, a value). Never for a title or a column of prose.
