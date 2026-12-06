@@ -1,19 +1,20 @@
-// A tab's cards and filtered lists. Markup in components.tpl.html, styles in panel.css (.card, .card-body, .toolbar).
+// A tab's sections and filtered lists. Markup in components.tpl.html, styles in panel.css (.section, .toolbar).
 import { N_, _t, plural } from '../i18n/i18n.ts';
 import { errBox, loading, tpl, type Wait } from './components.ts';
 
-/** What a card shows: built when it opens (may be async); a failure shows its error in that card only. */
-export type CardBuilder = () => Node | null | undefined | Promise<Node | null | undefined>;
+/** What a section shows: built when it opens (may be async); a failure shows its error in that section only. */
+export type Builder = () => Node | null | undefined | Promise<Node | null | undefined>;
 
-// A card starts open or closed (its default); the state the user leaves it in is kept across re-renders and reloads
-// (localStorage of the panel, every instance): a per-viewer convenience. Two lists: the cards opened against a closed
-// default, the cards closed against an open one.
+// A section that folds starts open or closed (its default); the state the user leaves it in is kept across re-renders
+// and reloads (localStorage of the panel, every instance): a per-viewer convenience. Two lists: the sections opened
+// against a closed default, the sections closed against an open one. (The keys keep their first name: what a user
+// left open stays open.)
 const OPENED = 'odoo-debug-open-cards';
 const CLOSED = 'odoo-debug-closed-cards';
 const readIds = (key: string): Set<string> => { try { return new Set(JSON.parse(localStorage.getItem(key) || '[]') as string[]); } catch { return new Set(); } };
 const writeIds = (key: string, ids: Set<string>) => { try { localStorage.setItem(key, JSON.stringify([...ids])); } catch { /* storage off: defaults */ } };
 
-/** Whether the card `id` is open (its default unless the user changed it), and how to remember a change. */
+/** Whether the section or fold `id` is open (its default unless the user changed it), and how to remember a change. */
 export function rememberedOpen(id: string, openByDefault: boolean): { open: boolean; remember(open: boolean): void } {
   const key = openByDefault ? CLOSED : OPENED; // the list of the exceptions to the default
   return {
@@ -28,24 +29,39 @@ export function rememberedOpen(id: string, openByDefault: boolean): { open: bool
 
 /** `body` shows a skeleton in the shape `wait` (lines of text, or the rows of a list or table), then what `fn` builds,
  * or its error (a failure stays in `body`). */
-export function fill(body: HTMLElement, fn: CardBuilder, wait: Wait = 'text') {
+export function fill(body: HTMLElement, fn: Builder, wait: Wait = 'text') {
   body.replaceChildren(loading(wait));
   Promise.resolve().then(fn).then((n) => body.replaceChildren(...(n ? [n] : [])), (e: unknown) => body.replaceChildren(errBox(e)));
 }
 
+type Child = Node | null | undefined | false;
+
 /**
- * A card of the tab `parent` (docs/UI.md → Components, Card): its title folds it, the state the user leaves it in is
- * remembered as `<tab>:<key>` (key: stable; the title is translated). `no`: its number in a tab told as numbered parts
- * (View). Its body is built by `lazy(build)` when first open, so a folded card costs nothing; `open()` unfolds it from
- * code (a link from another card). Its tools (a segmented control, a search) stay usable folded, and using them
- * doesn't fold or unfold it.
+ * A section (docs/UI.md → Components, Section): its title line (the title in the accent, a muted `note` beside it), a
+ * rule, its body holding `nodes`. Without a title, its body alone (an answer, a list heading a view of sections). A
+ * block on the narrow panel, a band on the wide one (panel.css). It doesn't fold: part() does.
+ */
+export function section(title: string, nodes: readonly Child[] = [], note = '') {
+  const r = tpl('section', { root: HTMLElement, head: HTMLDivElement, title: HTMLHeadingElement, note: HTMLSpanElement, body: HTMLDivElement }).refs;
+  if (title) r.title.textContent = title; else r.head.remove();
+  if (note) r.note.textContent = note; else r.note.remove();
+  r.body.append(...nodes.filter((n): n is Node => !!n));
+  return r;
+}
+
+/**
+ * A section of the tab `parent` that folds by its title line (docs/UI.md → Components, Section): the state the user
+ * leaves it in is remembered as `<tab>:<key>` (key: stable; the title is translated). `no`: its number in a tab told
+ * as numbered parts (View), before its title. Its body is built by `lazy(build)` when first open, so a folded section
+ * costs nothing; `open()` unfolds it from code (a link from another section). Its tools (a segmented control, a search)
+ * stay usable folded, and using them doesn't fold or unfold it.
  */
 export function part(parent: HTMLElement, key: string, no: string, title: string, openAtFirst = true) {
-  const r = tpl('part', { part: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, sub: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
+  const r = tpl('part', { part: HTMLDetailsElement, no: HTMLSpanElement, title: HTMLHeadingElement, note: HTMLSpanElement, tools: HTMLSpanElement, body: HTMLDivElement }).refs;
   r.no.textContent = no;
   r.no.hidden = !no;
   r.title.textContent = title;
-  r.part.dataset.key = key; // found again by it (a link from another card, the screenshots)
+  r.part.dataset.key = key; // found again by it (a link from another section, the screenshots)
   r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
   const state = rememberedOpen(`${parent.id}:${key}`, openAtFirst);
   let build: (() => void) | null = null;
@@ -62,20 +78,12 @@ export function part(parent: HTMLElement, key: string, no: string, title: string
   };
 }
 
-/** A card whose body `fn` builds when it first opens (may be async; a failure shows in that card only). Closed the
- * first time unless `openAtFirst`: what a tab is for is open, what the user folds stays folded. */
-export function block(parent: HTMLElement, key: string, title: string, fn: CardBuilder, no = '', openAtFirst = false, wait: Wait = 'text'): HTMLDetailsElement {
+/** A section that folds, whose body `fn` builds when it first opens (may be async; a failure shows in that section
+ * only). Closed the first time unless `openAtFirst`: what a tab is for is open, what the user folds stays folded. */
+export function block(parent: HTMLElement, key: string, title: string, fn: Builder, no = '', openAtFirst = false, wait: Wait = 'text'): HTMLDetailsElement {
   const p = part(parent, key, no, title, openAtFirst);
   p.lazy(() => fill(p.body, fn, wait));
   return p.part;
-}
-
-/** A tab's only card: no title to open it by, its body built right away. */
-export function card(parent: HTMLElement, fn: CardBuilder): HTMLElement {
-  const { root, refs } = tpl('card', { body: HTMLDivElement });
-  fill(refs.body, fn);
-  parent.append(root);
-  return root;
 }
 
 /** A search box hiding the `items` (with a data-q text) not matching it, and those `keep` rejects; `onCount(visible)`

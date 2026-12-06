@@ -1,7 +1,7 @@
-// Translations tab: the pieces its views share. Markup: translations.tpl.html. A view's parts are blocks as Menus'
-// groups (block()), a table in each: ui/matrix.ts (wide: values in the columns); a missing translation is a ✗ that says
-// so on hover.
+// Translations tab: the pieces its views share. Markup: translations.tpl.html. A view's parts are sections (block()), a
+// table in each: ui/matrix.ts (wide: values in the columns); a missing translation is a ✗ that says so on hover.
 import { N_, translateDom, _t } from '../../i18n/i18n.ts';
+import { section } from '../../ui/cards.ts';
 import { errBox } from '../../ui/components.ts';
 import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
@@ -74,28 +74,22 @@ export function translationMxRows(rows: { source: string; values: Map<string, st
   });
 }
 
-/** A part of a view: a block as Menus' groups (ui/panel.css: .tr-block), its title and a muted note beside it over `nodes`. */
-export function block(title: string, nodes: readonly (Node | null | undefined | false)[], note = ''): HTMLElement {
-  const r = tpl('block', { block: HTMLElement, title: HTMLSpanElement, note: HTMLSpanElement, body: HTMLDivElement }).refs;
-  r.title.textContent = title;
-  r.note.textContent = note;
-  r.body.append(...nodes.filter((n): n is Node => !!n));
-  return r.block;
-}
+/** A part of a view: a section (ui/cards.ts), its title and a muted note beside it over `nodes`. */
+export const block = (title: string, nodes: readonly (Node | null | undefined | false)[], note = ''): HTMLElement => section(title, nodes, note).root;
 
-/** filterMatrix on each table of a view (one per block): the block of a table left without a row hides. → the rows shown in all. */
+/** filterMatrix on each table of a view (one per section): the section of a table left without a row hides. → the rows shown in all. */
 export function filterBlocks(tables: readonly HTMLTableElement[], q: string, keep?: (row: HTMLTableRowElement) => boolean): number {
   let shown = 0;
   for (const t of tables) {
     const n = filterMatrix(t, q, keep);
-    const b = t.closest<HTMLElement>('.tr-block');
+    const b = t.closest<HTMLElement>('.section');
     if (b) b.hidden = !n;
     shown += n;
   }
   return shown;
 }
 
-/** The filter bar of a view's translation tables, over all its blocks: a text, and "only missing". */
+/** The filter bar of a view's translation tables, over all its sections: a text, and "only missing". */
 export function tableFilter(tables: readonly HTMLTableElement[], total: number): HTMLElement {
   let onlyMissing = false;
   const apply = () => {

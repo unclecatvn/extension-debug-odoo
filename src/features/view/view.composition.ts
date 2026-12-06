@@ -52,7 +52,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
     if (!comp.views) return note(_t('The inheritance tree needs Settings rights (base.group_system).'));
     const active = comp.views.filter((v) => v.view.active);
     const modules = new Set(active.map((v) => moduleOf(v.view.xml_id) ?? '—'));
-    p.sub.textContent = `${plural(active.length, N_('%s view'), N_('%s views'))} · ${plural(modules.size, N_('%s module'), N_('%s modules'))}`;
+    p.note.textContent = `${plural(active.length, N_('%s view'), N_('%s views'))} · ${plural(modules.size, N_('%s module'), N_('%s modules'))}`;
     const names = await groupNames([...new Set(comp.views.flatMap((v) => v.restricted.flatMap((r) => parseGroups(r.groups).map((g) => g.xmlid))))]);
 
     const items = comp.views.map((cv) => {

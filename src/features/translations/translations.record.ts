@@ -1,6 +1,6 @@
 // Translations tab, view "Record": the page's record, its translated fields (translate=True) × the active languages.
-// The fields translated whole are a block, one row each; an html / xml field translated by terms
-// (translate=html_translate…) has a block of its own, one row per term; one filter over them all. ✗: not translated in
+// The fields translated whole are a section, one row each; an html / xml field translated by terms
+// (translate=html_translate…) has a section of its own, one row per term; one filter over them all. ✗: not translated in
 // that language (Odoo shows the English value). A row opens its editor: update_field_translations, the record's write
 // rights. get_field_translations needs only read rights.
 import { _t } from '../../i18n/i18n.ts';
@@ -26,7 +26,7 @@ export function recordView(body: HTMLElement, c: TranslationsCtx) {
       c.rerender();
     };
     const whole = all.filter((x) => !x.byTerm);
-    // a block each, its own table: the same columns, so they line up from one block to the next (.matrix.wide: fixed)
+    // a section each, its own table: the same columns, so they line up from one section to the next (.matrix.wide: fixed)
     const parts: { title: string; note?: string; first: string; rows: MxRow[] }[] = [];
     if (whole.length) {
       parts.push({ title: _t('Fields translated whole'), first: _t('Field'), rows: whole.flatMap((x) => translationMxRows(translationRows(x.list, false), langs,

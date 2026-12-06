@@ -64,7 +64,7 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
     });
     const actions = row(button(_t('Check Coverage'), () => run('check')), button(_t('Download .pot / .po'), () => run('download')),
       tip(pill(_t('Odoo\'s export wizard: one run per language'), ''), _t('base.language.export, tgz')));
-    // the results under the actions that made them, in the same block: what was checked or saved, for these languages
+    // the results under the actions that made them, in the same section: what was checked or saved, for these languages
     return frag(block(_t('Modules'), [picker]), block(_t('Languages'), [langChips, actions, results]),
       // English alone: no language to import into, a dropdown with nothing to choose, so no form
       active.length ? block(_t('Import a .po into the database'), [importForm(active)]) : null);

@@ -88,11 +88,6 @@
   <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
 </template>
 
-<!-- A tab's only card (cards.ts → card): no title, its body built right away. -->
-<template data-tpl="card">
-  <div class="card"><div class="card-body" data-ref="body"></div></div>
-</template>
-
 <!-- Search box of a filtered list (cards.ts → filterBox); placeholder set by the code. -->
 <template data-tpl="filter">
   <input type="search" data-ref="input">
@@ -169,18 +164,22 @@
   <button type="button" class="chip json-more" data-ref="button"></button>
 </template>
 
-<!-- A tab's card (cards.ts → part, block), folded by its title: its number (a tab told as numbered parts), title, a
-     one-line summary, its tools (segmented control, search), which work folded too and don't fold it. -->
+<!-- A section (cards.ts → section): its title line (its title, a muted note beside it), then its body. -->
+<template data-tpl="section">
+  <section class="section" data-ref="root"><div class="section-head" data-ref="head"><h3 data-ref="title"></h3><span class="section-note" data-ref="note"></span></div><div class="section-body" data-ref="body"></div></section>
+</template>
+<!-- A section that folds (cards.ts → part, block), by its title line: its number (a tab told as numbered parts), title,
+     a one-line summary, its tools (segmented control, search), which work folded too and don't fold it. -->
 <template data-tpl="part">
-  <details class="card part" data-ref="part">
-    <summary class="part-head">
-      <span class="part-no" data-ref="no"></span>
+  <details class="section" data-ref="part">
+    <summary class="section-head">
+      <span class="section-no" data-ref="no"></span>
       <h3 data-ref="title"></h3>
-      <span class="muted part-sub" data-ref="sub"></span>
+      <span class="section-note" data-ref="note"></span>
       <span class="spacer"></span>
-      <span class="part-tools" data-ref="tools"></span>
+      <span class="section-tools" data-ref="tools"></span>
     </summary>
-    <div class="card-body" data-ref="body"></div>
+    <div class="section-body" data-ref="body"></div>
   </details>
 </template>
 
@@ -235,7 +234,7 @@
 </template>
 
 <!-- The plain pieces every tab builds with (parts.ts): a button and its small size, a block, a wrapping row, a toolbar,
-     a piece of text, a link opening a new tab, a block's title, a plain list. -->
+     a piece of text, a link opening a new tab, a sub-title inside a section or a pane, a plain list. -->
 <template data-tpl="btn">
   <button type="button" class="btn" data-ref="button"></button>
 </template>

@@ -25,14 +25,14 @@ await page.waitForSelector('.o_form_view');
 let panel = await openPanel(page);
 await panel.waitForFunction(() => document.querySelector('#status')?.textContent.includes('sale.order'), { timeout: 15_000 });
 
-/** Shows `tab` with its cards `keys` open (all of them: none given), loaded; then waits for `ready` (a selector). */
+/** Shows `tab` with its sections `keys` open (all of them: none given), loaded; then waits for `ready` (a selector). */
 async function show(tab, keys = null, ready = null) {
   await click(`.tabs [data-tab="${tab}"]`);
-  await panel.$$eval(`#${tab} details.card`, (cs, keys) => cs.forEach((c) => {
+  await panel.$$eval(`#${tab} details.section`, (cs, keys) => cs.forEach((c) => {
     const open = !keys || keys.includes(c.dataset.key);
     if (c.open !== open) { c.open = open; c.dispatchEvent(new Event('toggle')); }
   }), keys);
-  await panel.waitForFunction((t) => [...document.querySelectorAll(`#${t} .card-body`)].filter((b) => b.closest('details')?.open ?? true)
+  await panel.waitForFunction((t) => [...document.querySelectorAll(`#${t} .section-body`)].filter((b) => b.closest('details')?.open ?? true)
     .every((b) => b.childElementCount && !b.querySelector(':scope > .loading')), { timeout: 30_000 }, tab);
   if (ready) await panel.waitForSelector(ready, { timeout: 30_000 });
   await panel.$eval('main', (m) => { m.scrollTop = 0; });
@@ -60,12 +60,12 @@ async function shot(name) {
 // ---------- beside the form ----------
 await show('record', ['identity', 'fields']);
 // a field and what recomputes it: the website's Record card
-const filterFields = (q) => panel.$eval('#record details.card[data-key=fields] input[type=search]', (i, q) => { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
+const filterFields = (q) => panel.$eval('#record details.section[data-key=fields] input[type=search]', (i, q) => { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
 await filterFields('amount_total');
 await sleep(400);
 await panel.$$eval('#record .list > li:not([hidden])', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'amount_total')?.querySelector('.pill')?.click());
 await sleep(700);
-await card('record', await shot(), '#record details.card[data-key=fields] .card-body', { maxH: 300 });
+await card('record', await shot(), '#record details.section[data-key=fields] .section-body', { maxH: 300 });
 await panel.$$eval('#record .list > li.open .pill', (ps) => ps.forEach((p) => p.click()));
 await filterFields('');
 await sleep(400);
@@ -79,14 +79,14 @@ console.log('overview');
 
 // View: the customer picked on the page, why it is read-only and which views it goes through
 await show('view', ['overview', 'composition', 'field']);
-await clickText('#view details.card[data-key=field] button', 'Pick on Page');
+await clickText('#view details.section[data-key=field] button', 'Pick on Page');
 await sleep(400);
 await pickOnPage(await page.$eval('.o_field_widget[name=partner_id]', (n) => { const b = n.getBoundingClientRect(); return [b.x + 30, b.y + b.height / 2]; }));
-await panel.waitForFunction(() => /state in \['cancel', 'sale'\]/.test(document.querySelector('#view details.card[data-key=field]')?.textContent || ''), { timeout: 15_000 });
+await panel.waitForFunction(() => /state in \['cancel', 'sale'\]/.test(document.querySelector('#view details.section[data-key=field]')?.textContent || ''), { timeout: 15_000 });
 // a wheel first: the panel gives up putting back the tab's last scroll position, which would undo this one
 await panel.$eval('main', (m) => m.dispatchEvent(new WheelEvent('wheel')));
-await panel.$eval('#view details.card[data-key=field]', (c) => [...c.querySelectorAll('h4')].find((h) => /^now/i.test(h.textContent.trim()))?.scrollIntoView({ block: 'start' }));
-await card('view', await shot('side-view'), '#view details.card[data-key=field]', { from: 'Now', maxH: 360 });
+await panel.$eval('#view details.section[data-key=field]', (c) => [...c.querySelectorAll('h4')].find((h) => /^now/i.test(h.textContent.trim()))?.scrollIntoView({ block: 'start' }));
+await card('view', await shot('side-view'), '#view details.section[data-key=field]', { from: 'Now', maxH: 360 });
 
 // i18n: "Order Date" picked on the page: where it comes from, where to change it (shown full screen below)
 await show('translations', null, '#translations .subview-body');

@@ -180,7 +180,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
    pressed, copied; a kind of alert). Three sizes: 16px in a control, 14px in a line of text, 12px in a chip, a tag or a
    small mark. npm run check:ui: every name used exists. */
 [data-icon]::before, .pill.lock::before, .alert:is(.ok, .err, .warn, .med, .info)::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, .facet-x::before,
-.json-branch > summary::before, details:not(.card, .sec-who, .json-branch) > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after, .opens-tab::after {
+.json-branch > summary::before, details:not(.section, .sec-who, .json-branch) > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after, .opens-tab::after {
   content: ''; display: inline-block; flex: none; width: var(--ic, 16px); height: var(--ic, 16px); background: currentColor; mask: var(--icon) center / contain no-repeat; vertical-align: middle; }
 .ic { display: inline-flex; vertical-align: middle; margin-inline: 1px; font-size: 0; } /* a mark alone in the content: its character stays in the page, unseen (copied, read aloud) */
 .chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .opens-tab, .popup .info { --ic: 12px; }
@@ -253,22 +253,46 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 main { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; } /* container: lists turn into tables when wide */
 .tab { display: none; padding: 4px 0 12px; } /* no side padding: blocks go edge to edge. On .tab, not <main>: sticky would stop that far from the top */
 .tab.active { display: block; }
-/* A card (part(), block()) is a section. Narrow, a block as Menus' groups: the surface edge to edge, a rule over and
-   under it, no side, no radius, 12px apart, its content 12px in. Wide, a band (below). */
-.card { background: var(--surface); border-block: 1px solid var(--line); margin: 0 0 12px; overflow: clip; } /* clip, not hidden: hidden would trap sticky toolbars */
-/* cards are <details> (see block()): the title row opens / closes them */
-details.card { margin-top: 0; }
-.card > summary { display: flex; align-items: center; gap: 8px; padding: 8px var(--in); list-style: none; color: var(--fg); }
-.card > summary::-webkit-details-marker { display: none; }
-/* chevron (two borders of a square): › closed, ⌄ open */
-.card > summary::after { content: ''; order: 1; margin: 0 0 2px; margin-inline: auto 2px; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .15s; }
-.card[open] > summary::after { transform: rotate(45deg); }
-[dir=rtl] .card:not([open]) > summary::after { transform: rotate(135deg); } /* ‹ closed */
-.card[open] > summary { border-bottom: 1px solid var(--line); }
-.card > summary:hover { background: var(--hover); }
-.card h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; letter-spacing: -.005em; }
-.card-body { padding: 12px var(--in); }
-.card-body:has(.list, .findings, table, .verdict, > .loading.rows) { padding: 0; }
+/* A section (cards.ts → section, part, block; docs/UI.md → Components, Section): a title line of 36px (Bars), its title
+   in the accent, a rule under it, then its body. Narrow, a block as Menus' groups: the surface edge to edge, a rule over
+   and under it, no side, no radius, 12px apart, its content 12px in (--in). Wide, a band, its content 24px in (Wide
+   panel, below). One without a title (an answer, the list heading a view) is its body alone. */
+.section { background: var(--surface); border-block: 1px solid var(--line); overflow: clip; } /* clip, not hidden: hidden would trap sticky bars */
+.tab > * + .section { margin-top: 12px; } /* Record, View: their sections, one under the other */
+.section:has(.user-search) { overflow: visible; } /* a search's suggestions drop over what follows (Translations › Modules) */
+.section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 36px; padding: 2px var(--in); border-bottom: 1px solid var(--line); }
+.section-head h3, .section-no, .menu-group > h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); } /* Menus' groups: an index, the same title */
+.section-no { flex: none; font-variant-numeric: tabular-nums; } /* a numbered part (View): a numbered heading, its number before its title */
+.section-note { color: var(--muted); font-size: var(--fs-xs); }
+.section-tools { display: flex; align-items: center; gap: 6px; }
+.section-tools .seg button { min-height: 24px; padding: 2px 8px; } /* low in a title line, a target all the same */
+/* one that folds (part(), block()) is a <details>, its title line a <summary>: the chevron at the line's end (two
+   borders of a square: › closed, ⌄ open), kept in its corner when the title, its note and its tools wrap */
+summary.section-head { position: relative; padding-inline-end: calc(var(--in) + 24px); list-style: none; color: var(--fg); }
+summary.section-head::-webkit-details-marker { display: none; }
+summary.section-head::after { content: ''; position: absolute; inset-inline-end: calc(var(--in) + 2px); top: 50%; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; translate: 0 -50%; transform: rotate(-45deg); transition: transform .15s; }
+details.section[open] > summary.section-head::after { transform: rotate(45deg); }
+[dir=rtl] details.section:not([open]) > summary.section-head::after { transform: rotate(135deg); } /* ‹ closed */
+details.section:not([open]) > .section-head { border-bottom: 0; }
+summary.section-head:hover { background: var(--hover); }
+.section-body { padding: 12px var(--in); }
+.section-body:has(> .compare, > .padded, > .loading.rows) { padding: 0; } /* what pads itself (Record › Compare, View › One field); a skeleton of rows edge to edge */
+section.section > .section-body { display: flex; flex-direction: column; gap: 12px; } /* one that doesn't fold: its parts in one rhythm */
+section.section > .section-body > * { margin-block: 0; }
+section.section > .section-body > div:empty { display: none; } /* a box for results before a first run: no gap kept for it */
+section.section > .section-body > :is(button, .btn) { align-self: flex-start; }
+section.section > .section-body > .story-title { margin: 4px 0 -4px; } /* a sub-title: 16px over it, 8px under */
+/* a band in a section's body (a table, a filter bar, findings, a list, a list and its detail) runs to its sides; first
+   or last, against its rules; under another band, against it: where two meet, one line. A table's first column on the
+   content's edge (its head's tint from the band's side); a table of marks as wide as its columns need (Tables) */
+.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md) { margin-inline: calc(-1 * var(--in)); }
+.section-body > table.matrix { width: calc(100% + 2 * var(--in)); }
+.section-body > table.matrix > * > tr > :first-child { padding-inline-start: var(--in); } /* a row's detail too */
+.section-body > table.matrix.wide > * > tr > :last-child, .section-body > table.matrix > * > tr.mx-detail > td { padding-inline-end: var(--in); }
+.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):first-child { margin-top: -12px; border-top: 0; }
+.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):last-child { margin-bottom: -12px; border-bottom: 0; }
+section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .groups-md) + :is(table.matrix, .findings, .groups-md) { margin-top: -12px; border-top: 0; }
+@container (min-width: 760px) { .section-body > table.matrix:not(.wide) { width: auto; min-width: min(100%, 600px); margin-inline-end: 0; } }
 /* Skeleton (docs/UI.md → States and feedback, Waiting): grey bars in the shape of what is coming. Nothing for the first
    0.3 s (a quick answer flashes nothing), then it fades in and breathes. One element, .skel, painted --skel through a
    mask of bars that repeats down it: lines of text (three tall, paragraphs of lines of varying widths below), or the
@@ -304,10 +328,8 @@ details.card { margin-top: 0; }
 .alert.info::before { color: var(--info); }
 .muted { color: var(--muted); }
 .note { color: var(--muted); font-size: var(--fs-xs); margin: 8px 0 0; }
-/* spacing inside a padding-less .card-body (lists, tables…) */
+/* spacing inside a padding-less section body (lists, tables…) */
 .pad { padding: 8px var(--in); }
-.pad-top { padding: 8px var(--in) 0; }
-.pad-bottom { padding: 0 var(--in) 8px; }
 .pad-x { padding: 0 var(--in); }
 .mt { margin-top: 6px; }
 /* RPC: a request edited and sent again, or a new one (above the log) */
@@ -337,7 +359,7 @@ details.card { margin-top: 0; }
 .filter-bar > .list-head { order: 3; }
 .filter-bar > button.chip { padding: 1px 8px; font-size: var(--fs-sm); } /* as every control label */
 .filter-bar:not(:has(> :is(.chip[aria-pressed], .seg, select)))::after { display: none; } /* nothing to put under */
-.toolbar input, .card input[type=search] { flex: 1; min-width: 0; }
+.toolbar input, .section input[type=search] { flex: 1; min-width: 0; }
 @media (min-width: 900px) { /* wide: one line, the field takes what is left */
   .filter-bar > :is(input[type=search], .searchbar) { flex-basis: 200px; }
   .filter-bar::after { display: none; }
@@ -393,7 +415,6 @@ input[type=checkbox] { flex: none; width: 14px; height: 14px; margin: 0; accent-
 .groups .chip { padding: 0 8px; font-size: var(--fs-xs); line-height: var(--lh); } /* as tall as the implied pill: even rows */
 .groups > li.trying .pill { margin-inline-start: 6px; }
 .fix .chip { padding: 0 8px; font-size: var(--fs-xs); line-height: var(--lh); }
-.verdict .fix { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; font-size: var(--fs-xs); color: var(--muted); } /* the groups that would allow a blocked mode */
 /* Rows wrap instead of overflowing: long names, labels and pills move to the next line, nothing is cut. */
 .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
 .name { font-family: var(--mono); font-size: var(--fs-sm); font-weight: 600; overflow-wrap: anywhere; }
@@ -483,29 +504,16 @@ tr.mine td { background: var(--ok-soft); }
 .findings li.low { border-inline-start-color: var(--muted); }
 .findings li.info { border-inline-start-color: var(--info); }
 
-/* verdict */
-.verdict { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px 12px; }
-.verdict > div { border: 1px solid var(--line); border-radius: var(--r); padding: 6px 8px; }
-.verdict b { display: block; font-family: var(--mono); font-size: var(--fs-xs); }
-.verdict .why { color: var(--muted); font-size: var(--fs-xs); overflow-wrap: anywhere; } /* long model / xmlid names */
-.verdict .allow { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); box-shadow: inset var(--stripe) 0 var(--ok); }
-.verdict .deny { border-color: color-mix(in srgb, var(--err) 45%, var(--line)); box-shadow: inset var(--stripe) 0 var(--err); }
-.verdict + .list { border-top: 1px solid var(--line); }
-
 pre { margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); white-space: pre-wrap; word-break: break-word; max-height: 50vh; overflow: auto; }
 details { margin-top: 6px; }
 summary { cursor: pointer; color: var(--muted); padding: 4px 0; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-/* a disclosure's marker is the set's chevron, at the start, turning when open (a card has its own at the end) */
-details:not(.card, .sec-who, .json-branch) > summary::before { margin-inline-end: 4px; transition: rotate .15s; }
-details[open]:not(.card, .sec-who, .json-branch) > summary::before { rotate: 90deg; }
-[dir=rtl] details:not(.card, .sec-who, .json-branch, [open]) > summary::before { scale: -1 1; }
+/* a disclosure's marker is the set's chevron, at the start, turning when open (a section that folds has its own at the end) */
+details:not(.section, .sec-who, .json-branch) > summary::before { margin-inline-end: 4px; transition: rotate .15s; }
+details[open]:not(.section, .sec-who, .json-branch) > summary::before { rotate: 90deg; }
+[dir=rtl] details:not(.section, .sec-who, .json-branch, [open]) > summary::before { scale: -1 1; }
 summary:hover { color: var(--fg); }
-.card-body > details:first-child { margin-top: 0; }
-/* forms (Translations tab) */
-.form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-.form input[type=text] { font-weight: normal; font-family: var(--mono); font-size: var(--fs-xs); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 8px; }
-.form .note { margin-top: 4px; }
+.section-body > details:first-child { margin-top: 0; }
 .btn:disabled { opacity: .5; cursor: default; }
 .pad + .list { border-top: 1px solid var(--line); }
 .steps { list-style: none; margin: 12px 0 0; padding: 0; }
@@ -513,10 +521,7 @@ summary:hover { color: var(--fg); }
 @media (max-width: 899px) { .steps li { scroll-margin-block-end: calc(var(--pick-h, 0px) + 8px); } } /* narrow: scrolled to, a step stops above Apps' sticky action bar (apps.modules.ts measures --pick-h); wide: the pane ends above it */
 .steps .meta { white-space: pre-line; }
 .picker { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-/* Security tab: its three parts (user, model, instance), the user search (its list drops over the view below) */
-.tab > .section { margin: 16px 12px 6px; font-size: var(--fs-sm); font-weight: 600; }
-.tab > .section:first-child { margin-top: 4px; }
-.card:has(.user-search) { overflow: visible; }
+/* a user search (Security's bar; Translations › Modules: a module): its list drops over what follows */
 .user-search { position: relative; flex: 1; min-width: 160px; display: flex; }
 .user-search > input { flex: 1; min-width: 0; }
 .user-search > .suggest { inset-inline: 0; top: calc(100% + 2px); max-height: 260px; }
@@ -600,8 +605,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .row.fill > .btn { flex: 1; text-align: center; padding: 8px; font-size: var(--fs-md); font-weight: 600; } /* the whole width, easy to hit */
 /* Apps, Translations: the module list takes the height the panel has left, the buttons stay at its bottom (short panel: main scrolls) */
 :is(#apps, #translations).active { display: flex; flex-direction: column; height: 100%; }
-:is(#apps, #translations) > .card { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; }
-:is(#apps, #translations) :is(.card-body, .card-body > .pad, .form) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 :is(#apps, #translations) .module-picker { flex: 1; min-height: 160px; display: flex; flex-direction: column; }
 :is(#apps, #translations) .module-picker .list { flex: 1; min-height: 0; max-height: none; }
 .chip:disabled { cursor: default; opacity: .85; } /* Translations: the template chip, always on */
@@ -673,16 +676,15 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .tab > * { min-width: 0; }
   /* a field is as wide as what is typed in it, not as the screen (docs/UI.md → Tables: within one glance) */
   .toolbar > input[type=search], .toolbar > .searchbar, .mod-chooser .user-search { max-width: 480px; }
-  .tab > .section { margin: 12px 2px 12px; }
-  .tab > .section:first-child { margin-top: 0; }
 
-  .card { margin: 0; border-top: 0; }
-  .card > summary { padding: 12px 24px; }
-  .card h3 { font-size: var(--fs-md); }
-  .card-body { padding: 16px 24px; }
+  /* a section: a band, its content 24px in (--in), its rule under it; its title one size up */
+  .section { --in: 24px; border-top: 0; }
+  .tab > * + .section { margin-top: 0; }
+  .section-head h3, .section-no, .menu-group > h3 { font-size: var(--fs-md); }
+  .section-body { padding-block: 16px; }
+  .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):first-child { margin-top: -16px; }
+  .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):last-child { margin-bottom: -16px; }
   .pad { padding: 12px 24px; }
-  .pad-top { padding: 12px 24px 0; }
-  .pad-bottom { padding: 0 24px 12px; }
   .pad-x { padding: 0 24px; }
   /* a filter bar: a band on the surface, sticking where it did */
   .filter-bar { padding-inline: 24px; }
@@ -696,10 +698,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   /* ↗ and other row actions: quiet until hovered */
   .actions > .btn { border-color: transparent; background: none; }
   .actions > .btn:hover { background: var(--hover); border-color: var(--line); }
-  .verdict { gap: 12px; padding: 12px 16px; }
-  .verdict > div { padding: 12px; }
-  .verdict .allow { background: color-mix(in srgb, var(--ok) 5%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 22%, var(--line)); }
-  .verdict .deny { background: color-mix(in srgb, var(--err) 5%, var(--surface)); border-color: color-mix(in srgb, var(--err) 22%, var(--line)); }
   .module-picker .list { border-inline: 0; border-radius: 0; } /* Apps, Translations: a top and bottom line mark where it scrolls */
   /* key / value: as many pairs per line as fit, a value 264px at least (a name and a timestamp on one line: "OdooBot (#1)
      · 2026-12-03 18:21:51"), a key 96px ("Last updated by"; a longer one takes what is left): two on a 1280px window */
@@ -748,18 +746,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .line-link:hover { color: var(--accent); }
 .code-inline { font: var(--fs-sm)/var(--lh-code) var(--mono); white-space: pre-wrap; word-break: break-word; }
 
-/* View tab (features/view): a story in numbered parts — ① overview ② composition ③ one field ④ action ⑤ arch */
-.part { margin-top: 0; }
-.card > summary.part-head { flex-wrap: wrap; gap: 6px 8px; } /* a <summary>: .card > summary gives padding, chevron, border when open */
-/* its chevron keeps its corner: the title, the summary and the tools wrap beside it, it never drops to a line of its own */
-.card > summary.part-head { position: relative; padding-inline-end: 32px; }
-.card > summary.part-head::after { position: absolute; inset-inline-end: 14px; top: 50%; translate: 0 -50%; margin: 0; }
-.part-head h3 { margin: 0; }
-.part-no { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; }
-.part-sub { font-size: var(--fs-xs); }
-.part-tools { display: flex; align-items: center; gap: 6px; }
-.part-tools .seg button { min-height: 24px; padding: 2px 8px; } /* low in a title line, a target all the same */
-.part .card-body:has(> .master-detail, > .list) { padding: 0; }
+/* View tab (features/view): a story in numbered parts (sections, their number before their title): 1 overview,
+   2 composition, 3 one field, 4 action, 5 arch */
 /* ① facts: what | value */
 .fact { display: contents; }
 .facts dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; min-width: 0; }
@@ -770,7 +758,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .field-tools input { width: min(240px, 50vw); }
 .inspection { display: grid; gap: 4px; }
 .field-id { flex-wrap: wrap; gap: 6px; font-weight: 600; }
-.story-title { margin: 12px 0 4px; font-size: var(--fs-sm); font-weight: 600; } /* a block's title inside a card: sentence case, the text's colour */
+.story-title { margin: 12px 0 4px; font-size: var(--fs-sm); font-weight: 600; } /* a sub-title inside a section or a pane (title()): sentence case, the text's colour */
 .modifier { gap: 8px; padding: 4px 0; flex-wrap: wrap; }
 .modifier > .pill:first-child { min-width: 64px; text-align: center; }
 .story { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -780,7 +768,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .story-steps > li { gap: 8px; align-items: baseline; }
 .padded { padding: 12px; }
 .modifier > .pill:nth-child(2) { min-width: 32px; text-align: center; }
-.card > summary .part-no { margin-inline-end: -2px; }
 
 /* json-view.ts: a JSON value as a foldable tree, coloured with the theme's tok-* colours */
 .json { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; padding-inline-start: 24px; max-height: 60vh; overflow: auto; }
@@ -803,7 +790,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 /* the user bar: a tool bar (Bars), 40px folded to its line; its searches unfolded or an alert under it (the groups tried,
    what a write changed) grow it, 12px under them. A band right under the sub-nav, whose rule is over it (narrow: one
    block with the sub-nav) */
-.sec-bar { min-height: 40px; margin: 0; padding: 4px var(--in); border-top: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; overflow: visible; }
+.sec-bar { min-height: 40px; margin: 0; padding: 4px var(--in); background: var(--surface); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 12px; overflow: visible; }
 .sec-bar:has(> .sec-who[open], > div:not(:empty)) { padding-bottom: 12px; }
 .sec-bar .facts { gap: 8px 16px; align-items: center; }
 /* who the tab is about, on one line; the searches unfold under it (Change) */
@@ -848,7 +835,6 @@ label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--
 .subview-body { display: flex; flex-direction: column; gap: 12px; padding: 12px var(--in); }
 .subview-body > * { margin: 0; }
 .tab > :is(.loading, .note) { margin: 0; padding: 12px var(--in); } /* a tab still reading what its views are (Apps), or that has none: where a view would be */
-.subview-body .story-title { margin: 6px 0 -4px; }
 .subject { display: flex; flex-direction: column; gap: 4px; }
 .subject .row { align-items: center; }
 .legend { color: var(--muted); font-size: var(--fs-xs); }
@@ -952,20 +938,11 @@ button[data-tip] { cursor: pointer; }
 .mod-chooser input { flex: 1; min-width: 0; }
 .chips { gap: 6px; }
 /* Every view's parts (Find: a kind of source; Record: a field; View: a view; Modules: the modules, the languages, the
-   import; Languages: active or not) are blocks as Menus' groups (.tr-block, with Menus' rules): narrow, edge to edge as
-   Menus' and Code's blocks, 12px apart (the view's gap), their content 12px in, a title's note muted beside it. A table
-   runs to its block's sides at both widths (not out to the tab's as a band's), no radius, its rows on the block's colour
-   as a group's rows are, its first column on the content's edge; last in its block, the block's rule is the one under
-   its last row. A view's filter band stays a band, over all its blocks */
-.tr-note { margin-inline-start: 8px; color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
-.tr-note:empty { display: none; }
-.tr-blocks, .tr-block-body { display: flex; flex-direction: column; gap: 12px; }
-.tr-blocks > * { margin: 0; } /* Find's results: its blocks and notes spaced as a view's parts */
-.tr-block-body { padding: 0 var(--in) 12px; }
-.tr-block-body > :empty { display: none; } /* Modules: the results' box before a first run, no gap kept for it */
-.tr-block-body:has(> table.matrix:last-child) { padding-bottom: 0; }
-#translations .tr-block table.matrix { width: calc(100% + 2 * var(--in)); margin-inline: calc(-1 * var(--in)); background: none; }
-#translations .tr-block-body > table.matrix:last-child { border-bottom-width: 0; }
+   import; Languages: active or not) are sections (ui/cards.ts → section): their tables run to their sides, the first
+   column on the content's edge, the same columns from one to the next. Find's results: its sections and notes spaced as
+   a view's parts */
+.tr-blocks { display: flex; flex-direction: column; gap: 12px; }
+.tr-blocks > * { margin: 0; }
 .import-form .row { align-items: center; }
 .import-form select { background-color: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; padding-inline-end: 32px; }
 .cov-full { color: var(--ok); font-weight: 600; }
@@ -1005,9 +982,9 @@ button[data-tip] { cursor: pointer; }
    pairs check:ui measures, so the muted model and xmlid keep 4.5:1 in every theme (a tint of the surface did not: 4.2
    in Solarized dark, One Dark). A rule over and under a block, its title in the accent over its rows. Narrow: the blocks one under the other, a row one line (icon, label, model, ↗).
    Wide: the blocks are columns (below). No radius: a section of the wide panel is not rounded (docs/UI.md) */
-.menu-group, .tr-block { background: var(--surface); border-block: 1px solid var(--line); } /* Translations' parts too (.tr-block, below) */
+.menu-group { background: var(--surface); border-block: 1px solid var(--line); }
 .menu-group + .menu-group { margin-top: 12px; }
-.menu-group > h3, .tr-block > h3 { margin: 0; padding: 12px var(--in) 8px; font-size: var(--fs-sm); color: var(--accent); }
+.menu-group > h3 { display: flex; align-items: center; min-height: 36px; padding: 4px var(--in); } /* a section's title line (its type: Section, above) */
 .menu-group > .list { border-top: 1px solid var(--line); }
 .menus .row { align-items: center; } /* a one-line label, ↗ level with it */
 .menu-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } /* the screen's name, what the eye looks for down a group */
@@ -1018,7 +995,6 @@ button[data-tip] { cursor: pointer; }
      three a short group sits under another instead of under a row's tallest one */
   .menu-groups { columns: 256px; column-gap: 32px; }
   .menu-group, .menu-group + .menu-group { margin: 0 0 24px; break-inside: avoid; background: var(--bg); }
-  .menu-group > h3 { padding: 12px 12px 8px; font-size: var(--fs-md); } /* a column's title, as a section's on the wide panel */
   #menus .list > li:not([hidden]) { display: block; }
   /* a column is narrow: the label and ↗ on the first line, the model under the label, the action's xmlid under it */
   #menus .row > .grow { order: 1; }
@@ -1073,7 +1049,7 @@ button[data-tip] { cursor: pointer; }
 .graph-bar .chip[data-icon=expand][aria-pressed=true]::before { margin: 0; }
 
 /* ---------- Perf tab (features/perf): the recorder, the requests and the one opened beside them ---------- */
-.perf-recorder { padding: 12px var(--in); display: flex; flex-direction: column; gap: 8px; } /* the first band of the tab's block */
+.perf-recorder { padding: 12px var(--in); display: flex; flex-direction: column; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); } /* the first band of the tab's block */
 .perf-recorder .row { align-items: center; gap: 8px; }
 .perf-note { font-size: var(--fs-xs); }
 .perf-select { background-color: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; padding-inline-end: 32px; max-width: 360px; }
@@ -1371,7 +1347,7 @@ textarea.code { max-height: none; }
 #security table.by-model .mx-note { font-weight: 400; }
 .model-sentence { color: var(--fg); font-size: var(--fs-sm); }
 /* Security › By model, a model opened: a sentence, then each part (a title, its table, what it means) spaced evenly;
-   not the view's own titles (.subview-body .story-title: tight, a negative margin under) */
+   not a section's sub-titles (tight, a negative margin under) */
 .model-detail { display: flex; flex-direction: column; gap: 6px; }
 .model-detail > .note { margin: 0; }
 .model-detail > .model-sentence { margin-bottom: 4px; line-height: var(--lh); }
@@ -1436,8 +1412,7 @@ textarea.code { max-height: none; }
 .editor-body pre.hl > div[data-n]::before { content: attr(data-n); }
 
 /* Record › Compare saved records (record.comparison.ts): the actions, what it does until a first comparison, then the
-   field × record table edge to edge in the card, the field names kept in sight while it scrolls sideways */
-.card-body:has(> .compare) { padding: 0; }
+   field × record table edge to edge in the section, the field names kept in sight while it scrolls sideways */
 .compare { padding: 12px 0; }
 .compare-bar { margin: 0; }
 .compare-bar > .facet { margin-inline-start: auto; padding-block: 2px; } /* the pin, at the end of the line */
@@ -1482,13 +1457,6 @@ table.compare-table { border: 0; }
    or two sticky heads would cover each other */
 .mx-detail table.matrix thead th { position: static; }
 
-/* Security › System (security.system.ts): each section a column with one rhythm, its sub-titles (user_context,
-   Companies) spaced like the section titles, not pressed against what is above them */
-.sys-section { display: flex; flex-direction: column; gap: 8px; }
-.sys-section > .story-title { margin: 12px 0 -2px; }
-.sys-section > :is(.note, .legend) { margin: 0; }
-.sys-section > :is(button, .btn) { align-self: flex-start; }
-
 /* Dialog (ui/dialog.ts): asked before what cannot be undone. The browser's own top layer: nothing to stack. */
 .dialog { width: min(360px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }
 .dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
@@ -1519,7 +1487,7 @@ table.compare-table { border: 0; }
   .subview-body :is(.filter-bar, .groups-md, .perf-recorder, table.matrix.wide), #apps .pickbar { margin-inline: -24px; }
   .subview-body > :first-child:is(.filter-bar, .perf-recorder), .subview-body > :first-child > .filter-bar:first-child { margin-top: -16px; }
   .subview-body > :is(.filter-bar, .perf-recorder) + :is(.filter-bar, .groups-md, table.matrix.wide) { margin-top: -12px; }
-  :not(.subview-body, .sys-section) > .toolbar + table.matrix:not(.wide) { margin-top: 12px; } /* its own rule over it: never against the bar's */
+  :not(.subview-body, .section-body) > .toolbar + table.matrix:not(.wide) { margin-top: 12px; } /* its own rule over it: never against the bar's */
   #apps .pickbar { padding-inline: 24px; }
   #apps .steps { max-width: 600px; } /* the log as wide as the table above it: each outcome beside its step, not a window away */
   #apps .subview-body { padding-bottom: 0; }
@@ -1542,28 +1510,20 @@ table.compare-table { border: 0; }
   .subview-body table.matrix.wide { width: calc(100% + 48px); }
   :is(.groups-list, .subview-body table.matrix.wide) :is(th, td):first-child { padding-inline-start: 24px; }
   .subview-body table.matrix.wide :is(th, td):last-child, .groups-list :is(th, td):last-child:not(.act) { padding-inline-end: 24px; } /* a list's last column as far from the line beside it (a row's ↗ has its own box) */
-  /* a section's chevron at the end of its title line, 24px in as the content. View's views indented from 24px: its code
-     sets 10px, and 14px a level; 12px and the 2px of a view's lines (.view-does has its own) make the first level 24px */
-  .card > summary.part-head { padding-inline-end: 48px; }
-  .card > summary.part-head::after { inset-inline-end: 24px; }
-  .padded { padding: 16px 24px; } /* View › One field: the field told 24px in, as the rest of its card */
+  /* View's views indented from 24px: its code sets 10px, and 14px a level; 12px and the 2px of a view's lines
+     (.view-does has its own) make the first level 24px */
+  .padded { padding: 16px 24px; } /* View › One field: the field told 24px in, as the rest of its section */
   #view li.view-row > * { margin-inline-start: 12px; }
   #view li.view-row > :not(.view-does) { padding-inline-start: 2px; }
   /* Menus: the groups' columns 24px in, a row's text 12px into its column (its tint on hover reaches the column's edges) */
   #menus .menu-groups { max-width: 1376px; margin: 24px 24px 0; } /* four columns of 320px at most: a screen's ↗ near its name, not half a window away */
   #menus .list > li { padding: 8px 12px; }
-  /* Translations: its blocks 24px in as Menus' columns, on the colour the tab is not (--bg), 24px apart (one under a
-     hidden one keeps the view's gap); a table's columns 12px in as the block's content (not a band's 24px), its head of
-     the block's colour */
-  #translations .tr-block { margin-inline: 0; background: var(--bg); }
-  #translations .tr-block > h3 { font-size: var(--fs-md); }
-  #translations .tr-block:not([hidden]) ~ .tr-block { margin-top: 12px; }
-  /* a block of a table of marks (Languages) as wide as its table needs, 600px at least, as such a table on its own: a
-     language's name and its marks within one glance, not a window apart */
-  #translations .tr-block:has(table.matrix:not(.wide)) { width: fit-content; min-width: min(100%, 600px); max-width: 100%; }
-  #translations .tr-block .matrix thead th { background: var(--bg); }
-  #translations .tr-block table.matrix :is(th, td):first-child { padding-inline-start: 12px; }
-  #translations .tr-block table.matrix :is(th, td):last-child { padding-inline-end: 12px; }
+  /* a view's sections: bands, edge to edge; the first against the sub-nav, one under a band (another section, a filter
+     bar) against it: one line; under what is not a band (a note, a legend) its own rule over it */
+  :is(.subview-body, .tr-blocks) > .section { margin-inline: -24px; }
+  .subview-body > .section:first-child { margin-top: -16px; }
+  :is(.subview-body, .tr-blocks) > :is(.section, .filter-bar) + .section, .subview-body > .filter-bar + .tr-blocks > .section:first-child { margin-top: -12px; }
+  :is(.subview-body, .tr-blocks) > :not(.section, .filter-bar) + .section { border-top: 1px solid var(--line); }
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
   .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }
@@ -1577,28 +1537,28 @@ table.compare-table { border: 0; }
    Menus' groups and the Code console: the surface edge to edge, a rule over and under, no side, no radius, 12px apart,
    their content 12px in (--in). A view is a block 12px under its sub-nav and the bars kept under it; its bands (a filter
    bar, a list and its detail, a table, a list of findings, Perf's recorder, Apps' action bar) run to its sides and,
-   first in it, sit against its rule. A view of sections (Translations' blocks) stays on the canvas: its sections are
-   the blocks, and what stands between them (its filter bar, a note, a legend) is a block too. RPC is one block: its
-   filter bar, the request drafted, the log or nothing logged yet. */
+   first in it, sit against its rule. A view of sections (Security's, Translations') stays on the canvas: its sections
+   are the blocks, and what stands between them (its filter bar, a note, a legend, a line) is a block too. RPC is one
+   block: its filter bar, the request drafted, the log or nothing logged yet. */
 @media (max-width: 899.98px) {
   .subview-body { background: var(--surface); border-block: 1px solid var(--line); }
   .subview-head ~ .subview-body { margin-top: 12px; }
-  .subview-body :is(.filter-bar, .groups-md, .perf-recorder, .tr-block), #apps .pickbar { margin-inline: calc(-1 * var(--in)); }
+  .subview-body :is(.filter-bar, .groups-md, .perf-recorder, .section), #apps .pickbar { margin-inline: calc(-1 * var(--in)); }
   /* a table or findings of the view (not one inside a list and its detail, a row's detail or a section) */
-  .subview-body :is(table.matrix, .findings):where(:not(:is(.groups-md, .mx-detail, .tr-block) *)) { width: calc(100% + 2 * var(--in)); margin-inline: calc(-1 * var(--in)); }
-  @container (min-width: 760px) { .subview-body table.matrix:not(.wide):where(:not(:is(.groups-md, .mx-detail, .tr-block) *)) { width: auto; } } /* the own window: a table of marks as wide as its columns need, as on the wide panel */
+  .subview-body :is(table.matrix, .findings):where(:not(:is(.groups-md, .mx-detail, .section) *)) { width: calc(100% + 2 * var(--in)); margin-inline: calc(-1 * var(--in)); }
+  @container (min-width: 760px) { .subview-body table.matrix:not(.wide):where(:not(:is(.groups-md, .mx-detail, .section) *)) { width: auto; } } /* the own window: a table of marks as wide as its columns need, as on the wide panel */
   .subview-body > :first-child:is(.filter-bar, .perf-recorder, table.matrix), .subview-body > :first-child > :is(.filter-bar, table.matrix):first-child { margin-top: -12px; }
   .subview-body > table.matrix:first-child, .subview-body > :first-child > table.matrix:first-child { border-top: 0; } /* the view's rule over it */
   .subview-body > :is(.perf-recorder, table.matrix, .findings):last-child { margin-bottom: -12px; border-bottom: 0; } /* last, the view's rule under it */
-  .subview-body .perf-recorder { margin-bottom: 0; border-top: 0; }
   .subview-body > :is(.filter-bar, .perf-recorder) + :is(.filter-bar, .groups-md, table.matrix) { margin-top: -12px; } /* under a band, against it: one line */
-  .sys-section > .filter-bar + table.matrix { margin-top: -8px; }
   .filter-bar + table.matrix, .groups-list table.matrix { border-top: 0; } /* the bar's rule over it */
   .subview-body:has(.pickbar) { padding-bottom: 0; } /* Apps' action bar ends the block, its rule under it */
-  /* a view of sections: on the canvas; its filter bar a block of its own, a note or a legend between the sections too */
-  .subview-body:has(> :is(.tr-block, .tr-blocks)) { padding-block: 0; background: none; border: 0; }
-  .subview-body:has(> :is(.tr-block, .tr-blocks)) > .filter-bar:first-child { top: calc(var(--subnav-h, 0px) - 1px); margin-top: 0; border-top: 1px solid var(--line); } /* stuck, its rule under the sub-nav's: one line */
-  :is(.subview-body:has(> :is(.tr-block, .tr-blocks)), .tr-blocks) > :is(.note, .empty) { margin-inline: calc(-1 * var(--in)); padding: 12px var(--in); background: var(--surface); border-block: 1px solid var(--line); }
+  /* a view of sections: on the canvas; its filter bar a block of its own, and so is what stands between its sections
+     (a note, a legend, the record looked at, the paste of an error) */
+  .subview-body:has(> :is(.section, .tr-blocks)) { padding-block: 0; background: none; border: 0; }
+  .subview-body:has(> :is(.section, .tr-blocks)) > .filter-bar:first-child { top: calc(var(--subnav-h, 0px) - 1px); margin-top: 0; border-top: 1px solid var(--line); } /* stuck, its rule under the sub-nav's: one line */
+  :is(.subview-body:has(> :is(.section, .tr-blocks)), .tr-blocks) > :not(.section, .filter-bar, .tr-blocks) { margin-inline: calc(-1 * var(--in)); padding: 12px var(--in); background: var(--surface); border-block: 1px solid var(--line); }
+  .subview-body > div:empty { display: none; } /* a box for what a write answers, empty: no block for it */
   /* RPC, a tab without views: its filter bar starts its block, nothing logged yet is in it */
   .tab > .filter-bar:first-child { top: -1px; border-top: 1px solid var(--line); } /* stuck, its rule out of sight under the header's */
   .tab > .empty { background: var(--surface); border-bottom: 1px solid var(--line); }

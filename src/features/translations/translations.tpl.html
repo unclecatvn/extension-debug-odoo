@@ -1,13 +1,9 @@
 <!-- features/translations/translations.*.ts: the Translations tab (styles: ui/panel.css, "Translations tab").
-     Five views, each in blocks as Menus' groups, tables in them: find a text's source · this record · this view ·
-     modules (.po) · languages. data-ref: filled by the code, text only. -->
+     Five views, each in sections (ui/cards.ts → section), tables in them: find a text's source · this record · this
+     view · modules (.po) · languages. data-ref: filled by the code, text only. -->
 
-<!-- A part of a view (a kind of source, a field, a view, the modules, the active languages…): a block as Menus' groups,
-     its title (a note beside it, muted) over what it holds. -->
-<template data-tpl="block">
-  <section class="tr-block" data-ref="block"><h3><span data-ref="title"></span><span class="tr-note" data-ref="note"></span></h3><div class="tr-block-body" data-ref="body"></div></section>
-</template>
-<!-- Blocks drawn again as a whole (Find's results): one under the other, as in a view. -->
+<!-- Sections drawn again as a whole (Find's results: a section per kind of source, ui/cards.ts → section): one under the
+     other, as in a view. -->
 <template data-tpl="blocks">
   <div class="tr-blocks" data-ref="box"></div>
 </template>

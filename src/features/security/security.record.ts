@@ -10,14 +10,14 @@ import { parseAccessError } from '../../odoo/access-error.ts';
 import { MODES } from '../../odoo/models.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { _t } from '../../i18n/i18n.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
 import { matrix, type Cell, type MxRow, type MxSection } from '../../ui/matrix.ts';
-import { box, button, domainDetail, mark, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
+import { button, domainDetail, mark, modeHeads, modeLabel, plainList, tpl } from './security.ui.ts';
 
 const SHOWN_FIXES = 4;
 const SHOWN_MODELS = 40;
@@ -25,9 +25,9 @@ const SHOWN_MODELS = 40;
 export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
   if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
-  const tables = box();
-  body.append(tables, paste(c));
-  fill(tables, async () => {
+  const answer = section(''); // the answer, no title: the table says it; the groups that would allow what is refused, a section after it
+  body.append(answer.root, paste(c));
+  fill(answer.body, async () => {
     const [sim, x, graph, other, ox] = await Promise.all([c.sim, c.assessment!, groupGraph(c.a), c.other, c.otherAssessment]);
     const focus = subject.mode ? MODES.indexOf(subject.mode) : -1;
     if (!x.rights || !x.input) {
@@ -38,8 +38,9 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
     }
     // this page's record: the header names it; another one (from an error) is named here
     const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
-    return frag(matrix(what, modeHeads(), sections(sim, x, graph, other, ox), focus),
-      legend(sim, other), fixList(sim, x, graph, c));
+    const fix = fixList(sim, x, graph, c);
+    if (fix) answer.root.after(fix);
+    return frag(matrix(what, modeHeads(), sections(sim, x, graph, other, ox), focus), legend(sim, other));
   }, 'rows');
 }
 
@@ -157,11 +158,11 @@ function legend(sim: Simulated, other: Simulated | null) {
   return n;
 }
 
-/** The groups that would allow what is refused, as a table: what each allows; Try; what else it opens. */
+/** The groups that would allow what is refused, as a section of a table: what each allows; Try; what else it opens. */
 function fixList(sim: Simulated, x: Assessment, graph: GroupGraph, c: SecurityCtx): Node | null {
   if (!x.verdicts.some((v) => v.ok === false)) return null;
   const found = fixes(x.input!, (id) => graph.closure(id));
-  if (!found.length) return frag(title(_t('To allow it')), note(_t('No single group allows it.')));
+  if (!found.length) return section(_t('To allow it'), [note(_t('No single group allows it.'))]).root;
   const rows: MxRow[] = found.slice(0, SHOWN_FIXES).map((f) => {
     const extra = f.adds.filter((g) => g !== f.id);
     return {
@@ -178,9 +179,9 @@ function fixList(sim: Simulated, x: Assessment, graph: GroupGraph, c: SecurityCt
       },
     };
   });
-  return frag(title(_t('To allow it')), matrix(_t('Group to add'), modeHeads(), [{ rows }]),
+  return section(_t('To allow it'), [matrix(_t('Group to add'), modeHeads(), [{ rows }]),
     note(found.length > SHOWN_FIXES ? _t('Fewest new groups first; %s more not shown. Click a group for what else it opens.', found.length - SHOWN_FIXES)
-      : _t('Fewest new groups first. Click a group for what else it opens.')));
+      : _t('Fewest new groups first. Click a group for what else it opens.'))]).root;
 }
 
 /** An AccessError pasted from a user's screen: its model, records, operation and user become what the tab checks. */

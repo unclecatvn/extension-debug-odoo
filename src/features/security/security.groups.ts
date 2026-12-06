@@ -6,12 +6,12 @@
 //            brings and the ones bringing it; its ACLs (model × operations); its record rules (a rule opens its domain
 //            as written and as evaluated for the user); its users (a click looks at that user); what adding it to the
 //            user would open on other models.
-// Below the list: copying the compared user's groups (previewed) and the user's risks. Writing groups needs Access
-// Rights (base.group_erp_manager): asked to confirm, a refusal shows here.
+// Below the list, a section each: copying the compared user's groups (previewed), the user's risks. Writing groups
+// needs Access Rights (base.group_erp_manager): asked to confirm, a refusal shows here.
 import type { Json } from '../../contracts/json.ts';
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
-import { fill, rememberedOpen } from '../../ui/cards.ts';
+import { fill, rememberedOpen, section } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
 import { filterBar, frag, note, segmented } from '../../ui/parts.ts';
@@ -159,9 +159,11 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       return box(...parts);
     }
 
-    return frag(f.bar, md.root,
-      legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')),
-      out, other && copyBlock(sim, other, graph, c, out), title(_t('Risks of %s', sim.user.name)), findings(userRisks(sim.user, sim.has)));
+    // the list, a section with no title (its filter bar says what it is; what a write answers under it), then a section per task
+    const list = section('', [f.bar, md.root,
+      legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')), out]);
+    return frag(list.root, other && copyBlock(sim, other, graph, c, out),
+      section(_t('Risks of %s', sim.user.name), [findings(userRisks(sim.user, sim.has))]).root);
   }, 'rows');
 }
 
@@ -237,11 +239,11 @@ function modelsPerGroup(rows: readonly AclRow[]): Map<number, number> {
   return new Map([...sets].map(([g, s]) => [g, s.size]));
 }
 
-/** The compared user's groups copied onto this one, previewed as a table: what is added, what is removed. */
+/** The compared user's groups copied onto this one, previewed as a section of a table: what is added, what is removed. */
 function copyBlock(sim: Simulated, other: Simulated, graph: GroupGraph, c: SecurityCtx, out: HTMLElement): Node | null {
   const add = copyGroups(sim.user.write, other.user.write, 'add');
   const same = copyGroups(sim.user.write, other.user.write, 'same');
-  if (!same.adds.length && !same.removes.length) return frag(title(_t('Copy the groups of %s', other.user.name)), note(_t('Same groups set on both.')));
+  if (!same.adds.length && !same.removes.length) return section(_t('Copy the groups of %s', other.user.name), [note(_t('Same groups set on both.'))]).root;
   const rows: MxRow[] = [
     ...same.adds.map((id): MxRow => ({ label: [graph.name(id)], cells: [{ v: true, plus: true, title: _t('Added') }] })),
     ...same.removes.map((id): MxRow => ({ label: [graph.name(id)], cells: [{ v: false, title: _t('Removed by "Make them the same", kept by "Add only the missing ones"') }] })),
@@ -257,5 +259,5 @@ function copyBlock(sim: Simulated, other: Simulated, graph: GroupGraph, c: Secur
     button(_t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length), async () => { if (await confirmAction(confirmText(same), _t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length))) write(c, out, sim.user.id, same.commands); }),
   );
   actionsRow.className = 'row';
-  return frag(title(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name)), matrix(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow);
+  return section(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name), [matrix(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow]).root;
 }

@@ -1,4 +1,4 @@
-// Translations tab, view "Languages": the languages in two blocks by state, as Menus groups its screens. Active: yours,
+// Translations tab, view "Languages": the languages in two sections by state, as Menus groups its screens. Active: yours,
 // how many internal users use it, Update (base.language.install with "overwrite": the terms changed in the database
 // replaced by the modules' .po) and Use (your own language, to see the screens in it; the page reloads, "Back to …"
 // switches back). Not active, only while the filter searches: Activate (its terms loaded for every installed module).
@@ -36,7 +36,7 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
       remember(previous() ?? mine);
       void act(() => setMyLang(l.code), () => void exec(pageReload));
     };
-    // each block says the state, so no column for it; a language not active has no user and is nobody's: what is left is Activate
+    // each section says the state, so no column for it; a language not active has no user and is nobody's: what is left is Activate
     const name = (l: Lang) => ({ label: [l.name], sub: l.code, q: `${l.name} ${l.code}` });
     const activeRow = (l: Lang): MxRow => ({ ...name(l), cells: [
       { v: l.code === mine ? true : 'na', title: l.code === mine ? _t('Your language') : _t('Not your language') },
@@ -68,7 +68,7 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     const legend = note(_t('Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.'));
     legend.classList.add('legend');
     const blocks = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
-    apply(); // once the tables are in their blocks: a block left empty hides
+    apply(); // once the tables are in their sections: a section left empty hides
     return frag(banner, f.bar, ...blocks, legend, out);
   }, 'rows');
 }

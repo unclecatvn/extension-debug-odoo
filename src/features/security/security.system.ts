@@ -9,7 +9,7 @@ import { N_, _t } from '../../i18n/i18n.ts';
 import { pageGo } from '../../injected/navigation.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/cards.ts';
 import { copyable, details, empty, odooLink, pre } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { filterBar, frag, note } from '../../ui/parts.ts';
@@ -24,19 +24,18 @@ const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuris
 
 export function systemView(body: HTMLElement, c: SecurityCtx) {
   body.append(
-    section(_t('Session'), session),
-    section(_t('System parameters (ir.config_parameter)'), () => params(c.page.origin)),
-    section(_t('Instance check'), (again) => instanceCheck(c, again)),
+    built(_t('Session'), session),
+    built(_t('System parameters (ir.config_parameter)'), () => params(c.page.origin)),
+    built(_t('Instance check'), (again) => instanceCheck(c, again)),
   );
 }
 
-/** A titled section, built at once; `again` builds it anew. */
-function section(name: string, build: (again: () => void) => Promise<Node>): Node {
-  const content = box();
-  content.classList.add('sys-section'); // one rhythm inside (panel.css)
-  const run = () => fill(content, () => build(run));
+/** A section whose body is built at once (each its own wait); `again` builds it anew. */
+function built(name: string, build: (again: () => void) => Promise<Node>): Node {
+  const s = section(name);
+  const run = () => fill(s.body, () => build(run));
   run();
-  return frag(title(name), content);
+  return s.root;
 }
 
 async function session(): Promise<Node> {

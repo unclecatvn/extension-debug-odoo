@@ -1,5 +1,5 @@
 // What the tabs are built with: buttons, boxes and rows, text, links, names and their values, notes, segmented
-// controls, the sub-nav and the view it shows, the filter bar (a tab's cards: cards.ts). Markup in
+// controls, the sub-nav and the view it shows, the filter bar (a tab's sections: cards.ts). Markup in
 // components.tpl.html, styles in panel.css.
 import { countOf, filterBox, type Count } from './cards.ts';
 import { marks, tpl } from './components.ts';
@@ -41,7 +41,8 @@ export function link(label: string, href: string, hint = '', cls = ''): HTMLAnch
   return tip(a, hint);
 }
 
-/** The title of a block inside a card. */
+/** A sub-title inside a section or a pane (docs/UI.md → Type: `--fs-sm`, the text's colour; a section's own title is
+ * its title line, cards.ts → section). */
 export function title(value: string): HTMLHeadingElement {
   const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs;
   t.textContent = value;

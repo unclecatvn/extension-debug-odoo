@@ -1,8 +1,8 @@
-// Translations tab, view "Find a text": a text typed or clicked on the page, and where it comes from: a block per kind
+// Translations tab, view "Find a text": a text typed or clicked on the page, and where it comes from: a section per kind
 // of source (as Menus groups its screens by kind), in this order, each a table — what it is, its English source, where
 // to change it. Looked for in your language among:
 //   code       the webclient's code translations (_t), per module      → <module>/i18n/<lang>.po
-//   field      the labels and selection values of the screen's model     → ir.model.fields (the module's .po); a block each
+//   field      the labels and selection values of the screen's model     → ir.model.fields (the module's .po); a section each
 //   menu       menus named so                                            → the menu's translated name
 //   action     the action the screen was opened with
 //   record     the translated fields of the page's record                → view "Record"
@@ -66,7 +66,7 @@ async function search(q: string, c: TranslationsCtx): Promise<Node> {
       ? await call<{ name: string }[]>(action.type, 'read', [[action.id], ['name']], { context: { lang: 'en_US' } }).then((r) => r[0]?.name ?? '', () => '') : '';
     actionRows = [{ label: [String(action.xml_id || action.id || '')], cells: [text(en || '—'), text(_t('Translate the action\'s name in Odoo or in the module\'s .po'))] }];
   }
-  // a block per kind, its title saying what the rows are (no tag of the kind in a row): the same columns in each, lined up
+  // a section per kind, its title saying what the rows are (no tag of the kind in a row): the same columns in each, lined up
   const kinds: [string, MxRow[]][] = [
     [_t('Code'), code.map((t) => ({ label: [t.module], sub: t.exact ? undefined : _t('contains the text'),
       cells: [text(t.msgid, 'mono'), text(`${t.module}/i18n/${lang}.po`, 'mono')] }))],

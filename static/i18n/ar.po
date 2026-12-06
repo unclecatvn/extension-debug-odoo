@@ -145,7 +145,7 @@ msgid "Not an Odoo page"
 msgstr "ليست صفحة Odoo"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:50
+#: src/features/security/security.record.ts:51
 #: src/features/view/view.composition.ts:67
 msgid "This page"
 msgstr "هذه الصفحة"
@@ -178,7 +178,7 @@ msgstr "الاختصارات"
 
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:230
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:262
 #: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "تغيير"
@@ -420,13 +420,13 @@ msgstr "الصلاحيات"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:29
-#: src/features/security/security.record.ts:87
+#: src/features/security/security.record.ts:88
 msgid "Access rights (ACL)"
 msgstr "صلاحيات الوصول (ACL)"
 
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:131
-#: src/features/security/security.model.ts:40
+#: src/features/security/security.model.ts:49
 msgid "Record rules"
 msgstr "قواعد السجلات"
 
@@ -865,7 +865,7 @@ msgstr "البيانات التجريبية محمّلة"
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:148
-#: src/features/security/security.record.ts:176
+#: src/features/security/security.record.ts:177
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… و%s أخرى"
@@ -1140,7 +1140,7 @@ msgstr "عوامل التصفية"
 #: src/features/apps/apps.tpl.html:25
 #: src/features/apps/apps.tpl.html:37
 #: src/features/apps/apps.tpl.html:37
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:223
 #: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "إزالة"
@@ -1497,8 +1497,8 @@ msgstr "لم تُحدَّث الصفحة"
 #: src/features/code/code.result.ts:315
 #: src/features/code/code.result.ts:329
 #: src/features/code/code.result.ts:331
-#: src/features/security/security.record.ts:146
 #: src/features/security/security.record.ts:147
+#: src/features/security/security.record.ts:148
 msgid "Result"
 msgstr "النتيجة"
 
@@ -2668,7 +2668,7 @@ msgstr "تصفية الاسم / التسمية / القيمة / النوع / ا�
 #: src/features/record/record.tab.ts:119
 #: src/features/record/record.tab.ts:119
 #: src/features/record/record.tpl.html:72
-#: src/features/security/security.model.ts:75
+#: src/features/security/security.model.ts:74
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "الحقل"
@@ -2884,7 +2884,7 @@ msgid "Copy as cURL"
 msgstr "نسخ كـ cURL"
 
 #: src/features/security/security.bar.ts:26
-#: src/features/security/security.system.ts:46
+#: src/features/security/security.system.ts:45
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "المستخدم"
@@ -2894,8 +2894,8 @@ msgid "Search a user by name or login…"
 msgstr "البحث عن مستخدم بالاسم أو اسم الدخول…"
 
 #: src/features/security/security.bar.ts:35
-#: src/features/security/security.system.ts:62
-#: src/features/security/security.system.ts:73
+#: src/features/security/security.system.ts:61
+#: src/features/security/security.system.ts:72
 msgid "Companies"
 msgstr "الشركات"
 
@@ -2960,13 +2960,13 @@ msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "تجربة %s في كل أدوات العرض: محاكاة، لا يُكتب شيء."
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:226
+#: src/features/security/security.groups.ts:228
 msgid "Add %s to %s?"
 msgstr "إضافة %s إلى %s؟"
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:226
-#: src/features/security/security.groups.ts:226
+#: src/features/security/security.groups.ts:228
+#: src/features/security/security.groups.ts:228
 msgid "Add to %s"
 msgstr "إضافة إلى %s"
 
@@ -3000,7 +3000,7 @@ msgid "Pick a group to see its rights, rules and users."
 msgstr "اختر مجموعة لعرض صلاحياتها وقواعدها ومستخدميها."
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.model.ts:30
+#: src/features/security/security.model.ts:29
 msgid "Group"
 msgstr "المجموعة"
 
@@ -3112,18 +3112,18 @@ msgid "This group carries no record rule."
 msgstr "لا تحمل هذه المجموعة أي قاعدة سجل."
 
 #: src/features/security/security.groups.ts:137
-#: src/features/security/security.model.ts:44
+#: src/features/security/security.model.ts:42
 msgid "The rule covers this operation"
 msgstr "القاعدة تشمل هذه العملية"
 
 #: src/features/security/security.groups.ts:137
-#: src/features/security/security.model.ts:44
-#: src/features/security/security.record.ts:102
+#: src/features/security/security.model.ts:42
+#: src/features/security/security.record.ts:103
 msgid "The rule doesn't cover this operation"
 msgstr "القاعدة لا تشمل هذه العملية"
 
 #: src/features/security/security.groups.ts:140
-#: src/features/security/security.model.ts:49
+#: src/features/security/security.model.ts:50
 #: src/features/security/security.models.ts:153
 msgid "Rule"
 msgstr "القاعدة"
@@ -3156,121 +3156,121 @@ msgstr "إذا أُضيفت إلى %s"
 msgid "No new right on any model."
 msgstr "لا صلاحية جديدة على أي نموذج."
 
-#: src/features/security/security.groups.ts:163
+#: src/features/security/security.groups.ts:164
 msgid "● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details."
 msgstr "● معيّنة للمستخدم · ◐ ضمنية عبر مجموعة أخرى · + قيد التجربة · ○ لا. ACL: النماذج التي تفتحها. انقر على مجموعة للتفاصيل."
 
-#: src/features/security/security.groups.ts:164
+#: src/features/security/security.groups.ts:166
 msgid "Risks of %s"
 msgstr "مخاطر %s"
 
-#: src/features/security/security.groups.ts:194
+#: src/features/security/security.groups.ts:196
 msgid "Being tried"
 msgstr "قيد التجربة"
 
-#: src/features/security/security.groups.ts:195
+#: src/features/security/security.groups.ts:197
 msgid "Set on %s"
 msgstr "معيّنة لـ %s"
 
-#: src/features/security/security.groups.ts:196
+#: src/features/security/security.groups.ts:198
 msgid "Implied by %s"
 msgstr "ضمنية عبر %s"
 
-#: src/features/security/security.groups.ts:197
+#: src/features/security/security.groups.ts:199
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:77
 #: src/features/security/security.record.ts:78
+#: src/features/security/security.record.ts:79
 msgid "%s doesn't have this group"
 msgstr "%s ليست لديه هذه المجموعة"
 
-#: src/features/security/security.groups.ts:203
+#: src/features/security/security.groups.ts:205
 msgid "being tried (simulated, nothing written)"
 msgstr "قيد التجربة (محاكاة، لا يُكتب شيء)"
 
-#: src/features/security/security.groups.ts:205
+#: src/features/security/security.groups.ts:207
 msgid "set on them"
 msgstr "معيّنة له"
 
-#: src/features/security/security.groups.ts:206
+#: src/features/security/security.groups.ts:208
 msgid "has it through %s"
 msgstr "لديه عبر %s"
 
-#: src/features/security/security.groups.ts:207
+#: src/features/security/security.groups.ts:209
 msgid "doesn't have it"
 msgstr "ليست لديه"
 
-#: src/features/security/security.groups.ts:217
+#: src/features/security/security.groups.ts:219
 msgid "Stop trying it"
 msgstr "إيقاف تجربتها"
 
-#: src/features/security/security.groups.ts:220
+#: src/features/security/security.groups.ts:222
 msgid "To take it away, remove the group bringing it."
 msgstr "لسحبها، أزِل المجموعة التي تجلبها."
 
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:223
 msgid "Remove from %s"
 msgstr "إزالة من %s"
 
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:223
 msgid "Remove %s from %s?"
 msgstr "إزالة %s من %s؟"
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:227
 msgid "Try on %s"
 msgstr "تجربة على %s"
 
-#: src/features/security/security.groups.ts:225
-#: src/features/security/security.record.ts:168
+#: src/features/security/security.groups.ts:227
+#: src/features/security/security.record.ts:169
 msgid "Simulate this group in every view, nothing is written"
 msgstr "محاكاة هذه المجموعة في كل أدوات العرض، دون كتابة أي شيء"
 
-#: src/features/security/security.groups.ts:244
+#: src/features/security/security.groups.ts:246
 msgid "Copy the groups of %s"
 msgstr "نسخ مجموعات %s"
 
-#: src/features/security/security.groups.ts:244
+#: src/features/security/security.groups.ts:246
 msgid "Same groups set on both."
 msgstr "المجموعات المعيّنة نفسها لدى الاثنين."
 
-#: src/features/security/security.groups.ts:246
+#: src/features/security/security.groups.ts:248
 msgid "Added"
 msgstr "مضافة"
 
-#: src/features/security/security.groups.ts:247
+#: src/features/security/security.groups.ts:249
 msgid "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 msgstr "تُزال بـ «جعلها متطابقة»، وتبقى بـ «إضافة الناقصة فقط»"
 
-#: src/features/security/security.groups.ts:250
+#: src/features/security/security.groups.ts:252
 msgid "Change the groups of %s?"
 msgstr "تغيير مجموعات %s؟"
 
-#: src/features/security/security.groups.ts:251
+#: src/features/security/security.groups.ts:253
 msgid "Add: %s"
 msgstr "إضافة: %s"
 
-#: src/features/security/security.groups.ts:252
+#: src/features/security/security.groups.ts:254
 msgid "Remove: %s"
 msgstr "إزالة: %s"
 
-#: src/features/security/security.groups.ts:253
+#: src/features/security/security.groups.ts:255
 msgid "Warning: the user type changes (one is a portal user, the other is not)."
 msgstr "تحذير: يتغير نوع المستخدم (أحدهما مستخدم بوابة والآخر ليس كذلك)."
 
-#: src/features/security/security.groups.ts:256
-#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:258
+#: src/features/security/security.groups.ts:258
 msgid "Add only the missing ones (%s)"
 msgstr "إضافة الناقصة فقط (%s)"
 
-#: src/features/security/security.groups.ts:257
-#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:259
+#: src/features/security/security.groups.ts:259
 msgid "Make them the same (+%s, −%s)"
 msgstr "جعلها متطابقة (+%s، −%s)"
 
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:262
 msgid "Copy the groups of %s onto %s"
 msgstr "نسخ مجموعات %s إلى %s"
 
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:262
 msgid "Group set on the user"
 msgstr "مجموعة معيّنة للمستخدم"
 
@@ -3279,7 +3279,7 @@ msgid "py_js is not loaded"
 msgstr "py_js غير محمّل"
 
 #: src/features/security/security.logic.ts:338
-#: src/features/security/security.model.ts:38
+#: src/features/security/security.model.ts:37
 msgid "No ACL: only the superuser can access this model."
 msgstr "لا يوجد ACL: المستخدم الخارق وحده يمكنه الوصول إلى هذا النموذج."
 
@@ -3404,8 +3404,8 @@ msgid "User is archived."
 msgstr "المستخدم مؤرشف."
 
 #: src/features/security/security.model.ts:24
-#: src/features/security/security.record.ts:77
 #: src/features/security/security.record.ts:78
+#: src/features/security/security.record.ts:79
 msgid "%s has this group"
 msgstr "%s لديه هذه المجموعة"
 
@@ -3413,45 +3413,45 @@ msgstr "%s لديه هذه المجموعة"
 msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_manager)."
 msgstr "قراءة سجلات ACL وقواعد السجلات تتطلب صلاحيات الوصول (base.group_erp_manager)."
 
-#: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:89
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.model.ts:31
+#: src/features/security/security.record.ts:90
+#: src/features/security/security.record.ts:109
 msgid "every user"
 msgstr "كل المستخدمين"
 
-#: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:91
+#: src/features/security/security.model.ts:33
+#: src/features/security/security.record.ts:92
 msgid "This ACL grants it"
 msgstr "يمنحها هذا الـACL"
 
-#: src/features/security/security.model.ts:34
-#: src/features/security/security.record.ts:91
+#: src/features/security/security.model.ts:33
+#: src/features/security/security.record.ts:92
 msgid "This ACL doesn't grant it"
 msgstr "لا يمنحها هذا الـACL"
 
-#: src/features/security/security.model.ts:43
+#: src/features/security/security.model.ts:41
 msgid "of %s, through %s"
 msgstr "تابعة لـ %s، عبر %s"
 
-#: src/features/security/security.model.ts:43
+#: src/features/security/security.model.ts:41
 msgid "global: every user"
 msgstr "شاملة: كل المستخدمين"
 
-#: src/features/security/security.model.ts:49
+#: src/features/security/security.model.ts:47
+msgid "✓ the rule applies to this operation · ● the user has one of its groups · ○ not · — every user. Click a rule for its domain."
+msgstr "✓ القاعدة تنطبق على هذه العملية · ● لدى المستخدم إحدى مجموعاتها · ○ لا · — كل المستخدمين. انقر على قاعدة لعرض نطاقها."
+
+#: src/features/security/security.model.ts:50
 msgid "This model has no record rule."
 msgstr "لا توجد قاعدة سجل لهذا النموذج."
 
-#: src/features/security/security.model.ts:50
+#: src/features/security/security.model.ts:51
 msgid "Rules of %s (through %s) count as one more global rule."
 msgstr "قواعد %s (عبر %s) تُحتسب قاعدة شاملة إضافية."
 
-#: src/features/security/security.model.ts:51
+#: src/features/security/security.model.ts:52
 msgid "Rules of %s are not counted: %s is not stored (Odoo %s)."
 msgstr "قواعد %s غير محتسبة: %s غير مُخزَّن (Odoo %s)."
-
-#: src/features/security/security.model.ts:52
-msgid "✓ the rule applies to this operation · ● the user has one of its groups · ○ not · — every user. Click a rule for its domain."
-msgstr "✓ القاعدة تنطبق على هذه العملية · ● لدى المستخدم إحدى مجموعاتها · ○ لا · — كل المستخدمين. انقر على قاعدة لعرض نطاقها."
 
 #: src/features/security/security.model.ts:57
 msgid "Fields restricted to groups"
@@ -3461,15 +3461,15 @@ msgstr "حقول مقيّدة بمجموعات"
 msgid "Configuration check"
 msgstr "فحص التهيئة"
 
-#: src/features/security/security.model.ts:70
+#: src/features/security/security.model.ts:69
 msgid "No field is restricted to groups."
 msgstr "لا يوجد حقل مقيّد بمجموعات."
 
-#: src/features/security/security.model.ts:79
+#: src/features/security/security.model.ts:78
 msgid "%s sees this field"
 msgstr "%s يرى هذا الحقل"
 
-#: src/features/security/security.model.ts:79
+#: src/features/security/security.model.ts:78
 msgid "Hidden from %s"
 msgstr "مخفي عن %s"
 
@@ -3642,17 +3642,17 @@ msgid "A record must match every global rule and at least one group rule. Click 
 msgstr "يجب أن يطابق السجل كل القواعد الشاملة وقاعدة مجموعة واحدة على الأقل. انقر على قاعدة لعرض نطاقها."
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:148
+#: src/features/security/security.record.ts:149
 msgid "Server (has_access)"
 msgstr "الخادم (has_access)"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:149
+#: src/features/security/security.record.ts:150
 msgid "Odoo says: allowed"
 msgstr "يقول Odoo: مسموح"
 
 #: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:149
+#: src/features/security/security.record.ts:150
 msgid "Odoo says: refused"
 msgstr "يقول Odoo: مرفوض"
 
@@ -3669,199 +3669,199 @@ msgstr "محاكاة مستخدم آخر أو مجموعات مُجرَّبة ت
 msgid "This model"
 msgstr "هذا النموذج"
 
-#: src/features/security/security.record.ts:50
+#: src/features/security/security.record.ts:51
 msgid "From an error"
 msgstr "من خطأ"
 
-#: src/features/security/security.record.ts:54
+#: src/features/security/security.record.ts:55
 msgid "Back to this page"
 msgstr "العودة إلى هذه الصفحة"
 
-#: src/features/security/security.record.ts:58
+#: src/features/security/security.record.ts:59
 msgid "the first record is checked"
 msgstr "يُفحص السجل الأول"
 
-#: src/features/security/security.record.ts:59
+#: src/features/security/security.record.ts:60
 msgid "rules blamed: %s"
 msgstr "القواعد المسؤولة: %s"
 
-#: src/features/security/security.record.ts:60
+#: src/features/security/security.record.ts:61
 msgid "groups allowed: %s"
 msgstr "المجموعات المسموح لها: %s"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:62
 msgid "operation not named in the message"
 msgstr "العملية غير مذكورة في الرسالة"
 
-#: src/features/security/security.record.ts:62
+#: src/features/security/security.record.ts:63
 msgid "no record in the message: debug mode adds them"
 msgstr "لا سجلات في الرسالة: وضع التصحيح يضيفها"
 
-#: src/features/security/security.record.ts:63
+#: src/features/security/security.record.ts:64
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "لا يوجد سجل مفتوح: سجلات ACL فقط (القواعد تحتاج إلى سجل)."
 
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:86
 msgid "An ACL of the user's groups grants it"
 msgstr "يمنحها ACL من مجموعات المستخدم"
 
-#: src/features/security/security.record.ts:85
+#: src/features/security/security.record.ts:86
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "لا يمنحها أي ACL من مجموعات المستخدم: مرفوض"
 
-#: src/features/security/security.record.ts:87
+#: src/features/security/security.record.ts:88
 msgid "one is enough"
 msgstr "يكفي واحد"
 
-#: src/features/security/security.record.ts:94
+#: src/features/security/security.record.ts:95
 msgid "No ACL: only the superuser"
 msgstr "لا يوجد ACL: المستخدم الخارق فقط"
 
-#: src/features/security/security.record.ts:95
-#: src/features/security/security.record.ts:121
-#: src/features/security/security.record.ts:137
+#: src/features/security/security.record.ts:96
+#: src/features/security/security.record.ts:122
+#: src/features/security/security.record.ts:138
 msgid "Result for the user"
 msgstr "النتيجة للمستخدم"
 
-#: src/features/security/security.record.ts:104
+#: src/features/security/security.record.ts:105
 msgid "The record matches this rule"
 msgstr "السجل يطابق هذه القاعدة"
 
-#: src/features/security/security.record.ts:104
+#: src/features/security/security.record.ts:105
 msgid "The record doesn't match this rule"
 msgstr "السجل لا يطابق هذه القاعدة"
 
-#: src/features/security/security.record.ts:104
+#: src/features/security/security.record.ts:105
 msgid "Could not be checked: open the rule"
 msgstr "تعذّر التحقق: افتح القاعدة"
 
-#: src/features/security/security.record.ts:115
+#: src/features/security/security.record.ts:116
 msgid "Global rules"
 msgstr "القواعد الشاملة"
 
-#: src/features/security/security.record.ts:115
+#: src/features/security/security.record.ts:116
 msgid "the record must match every one"
 msgstr "يجب أن يطابقها السجل جميعًا"
 
-#: src/features/security/security.record.ts:119
+#: src/features/security/security.record.ts:120
 msgid "Group rules"
 msgstr "قواعد المجموعات"
 
-#: src/features/security/security.record.ts:119
+#: src/features/security/security.record.ts:120
 msgid "the record must match one of the user's"
 msgstr "يجب أن يطابق السجل إحدى قواعد المستخدم"
 
-#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:125
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "ليس لدى المستخدم قاعدة مجموعة لهذه العملية: لا تقييد"
 
-#: src/features/security/security.record.ts:125
+#: src/features/security/security.record.ts:126
 msgid "One of the user's group rules matches: enough"
 msgstr "إحدى قواعد مجموعات المستخدم مطابقة: يكفي"
 
-#: src/features/security/security.record.ts:125
+#: src/features/security/security.record.ts:126
 msgid "None of the user's group rules matches: refused"
 msgstr "لا تطابق أي من قواعد مجموعات المستخدم: مرفوض"
 
-#: src/features/security/security.record.ts:125
-#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:126
+#: src/features/security/security.record.ts:139
 msgid "Could not be checked"
 msgstr "تعذّر التحقق"
 
-#: src/features/security/security.record.ts:135
+#: src/features/security/security.record.ts:136
 msgid "Rules of %s, through %s"
 msgstr "قواعد %s، عبر %s"
 
-#: src/features/security/security.record.ts:135
+#: src/features/security/security.record.ts:136
 msgid "counted as one global rule"
 msgstr "تُحتسب قاعدة شاملة واحدة"
 
-#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:139
 msgid "The parent record passes its rules"
 msgstr "السجل الأصل يجتاز قواعده"
 
-#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:139
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "السجل الأصل لا يجتاز قواعده: مرفوض"
 
-#: src/features/security/security.record.ts:145
+#: src/features/security/security.record.ts:146
 msgid "%s can do it"
 msgstr "%s يمكنه ذلك"
 
-#: src/features/security/security.record.ts:145
+#: src/features/security/security.record.ts:146
 msgid "%s is refused"
 msgstr "%s مرفوض"
 
-#: src/features/security/security.record.ts:145
+#: src/features/security/security.record.ts:146
 msgid "Not certain: a rule could not be checked"
 msgstr "غير مؤكد: تعذّر التحقق من قاعدة"
 
-#: src/features/security/security.record.ts:148
+#: src/features/security/security.record.ts:149
 msgid "Odoo's own answer for you, same companies"
 msgstr "إجابة Odoo نفسه لك، بالشركات نفسها"
 
-#: src/features/security/security.record.ts:149
+#: src/features/security/security.record.ts:150
 msgid "The server disagrees with the simulation"
 msgstr "الخادم لا يتفق مع المحاكاة"
 
-#: src/features/security/security.record.ts:154
+#: src/features/security/security.record.ts:155
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ مسموح / مطابق · ✗ مرفوض / غير مطابق · · لا ينطبق · ? غير معروف · ● لدى المستخدم المجموعة · ○ لا. انقر على قاعدة لعرض نطاقها."
 
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:156
 msgid "Marks: %s, then %s."
 msgstr "العلامات: %s، ثم %s."
 
-#: src/features/security/security.record.ts:164
-#: src/features/security/security.record.ts:181
+#: src/features/security/security.record.ts:165
+#: src/features/security/security.record.ts:182
 msgid "To allow it"
 msgstr "للسماح بها"
 
-#: src/features/security/security.record.ts:164
+#: src/features/security/security.record.ts:165
 msgid "No single group allows it."
 msgstr "لا توجد مجموعة واحدة تسمح بها."
 
-#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:169
 msgid "Try"
 msgstr "تجربة"
 
-#: src/features/security/security.record.ts:169
+#: src/features/security/security.record.ts:170
 msgid "also adds: %s"
 msgstr "تضيف أيضًا: %s"
 
-#: src/features/security/security.record.ts:170
+#: src/features/security/security.record.ts:171
 msgid "Adding this group allows it"
 msgstr "إضافة هذه المجموعة تسمح بها"
 
-#: src/features/security/security.record.ts:171
+#: src/features/security/security.record.ts:172
 msgid "Already allowed"
 msgstr "مسموح مسبقًا"
 
-#: src/features/security/security.record.ts:171
+#: src/features/security/security.record.ts:172
 msgid "Still refused with this group"
 msgstr "لا يزال مرفوضًا مع هذه المجموعة"
 
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:175
 msgid "No new right on other models."
 msgstr "لا صلاحية جديدة على نماذج أخرى."
 
-#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:178
 msgid "Also opens, on %s other models:"
 msgstr "تفتح أيضًا، على %s نماذج أخرى:"
 
-#: src/features/security/security.record.ts:181
+#: src/features/security/security.record.ts:182
 msgid "Group to add"
 msgstr "المجموعة المراد إضافتها"
 
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:183
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "الأقل مجموعات جديدة أولًا؛ %s أخرى غير معروضة. انقر على مجموعة لمعرفة ما تفتحه أيضًا."
 
-#: src/features/security/security.record.ts:183
+#: src/features/security/security.record.ts:184
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "الأقل مجموعات جديدة أولًا. انقر على مجموعة لمعرفة ما تفتحه أيضًا."
 
-#: src/features/security/security.record.ts:191
+#: src/features/security/security.record.ts:192
 msgid "No model found in this message: is it an access error?"
 msgstr "لم يُعثر على نموذج في هذه الرسالة: هل هي خطأ وصول؟"
 
@@ -3877,100 +3877,100 @@ msgstr "معايير النظام (ir.config_parameter)"
 msgid "Instance check"
 msgstr "فحص المثيل"
 
+#: src/features/security/security.system.ts:51
 #: src/features/security/security.system.ts:52
-#: src/features/security/security.system.ts:53
 msgid "Become Superuser"
 msgstr "تحول لمستخدم خارق"
 
-#: src/features/security/security.system.ts:53
+#: src/features/security/security.system.ts:52
 msgid "Switch the current session to superuser (bypasses every rule)?"
 msgstr "تحويل الجلسة الحالية إلى مستخدم خارق (يتجاوز كل القواعد)؟"
 
-#: src/features/security/security.system.ts:54
+#: src/features/security/security.system.ts:53
 msgid "Odoo's built-in /web/become route, base.group_system only"
 msgstr "مسار /web/become المدمج في Odoo، لـ base.group_system فقط"
 
-#: src/features/security/security.system.ts:62
+#: src/features/security/security.system.ts:61
 msgid "Not in the session info."
 msgstr "غير موجود في معلومات الجلسة."
 
-#: src/features/security/security.system.ts:66
+#: src/features/security/security.system.ts:65
 msgid "parent only: the user is not in it"
 msgstr "أصل فقط: المستخدم ليس فيها"
 
-#: src/features/security/security.system.ts:68
+#: src/features/security/security.system.ts:67
 msgid "The user's default company"
 msgstr "الشركة الافتراضية للمستخدم"
 
-#: src/features/security/security.system.ts:68
+#: src/features/security/security.system.ts:67
 msgid "Not the default company"
 msgstr "ليست الشركة الافتراضية"
 
-#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:68
 msgid "On in the page's company switcher"
 msgstr "مفعّلة في مبدّل الشركات في الصفحة"
 
-#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:68
 msgid "Off in the page's company switcher"
 msgstr "غير مفعّلة في مبدّل الشركات في الصفحة"
 
-#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:68
 msgid "The user is not in this company"
 msgstr "المستخدم ليس في هذه الشركة"
 
-#: src/features/security/security.system.ts:71
+#: src/features/security/security.system.ts:70
 msgid "Default: the company the user starts in. On: enabled in the page's switcher, read by record rules."
 msgstr "الافتراضية: الشركة التي يبدأ فيها المستخدم. مفعّلة: مفعّلة في مبدّل الصفحة، وتقرؤها قواعد السجلات."
 
-#: src/features/security/security.system.ts:73
+#: src/features/security/security.system.ts:72
 msgid "Company"
 msgstr "الشركة"
 
-#: src/features/security/security.system.ts:73
+#: src/features/security/security.system.ts:72
 msgid "Default"
 msgstr "الافتراضية"
 
-#: src/features/security/security.system.ts:73
+#: src/features/security/security.system.ts:72
 msgid "On"
 msgstr "مفعّلة"
 
-#: src/features/security/security.system.ts:78
+#: src/features/security/security.system.ts:77
 msgid "Needs Settings rights (base.group_system)."
 msgstr "يتطلب صلاحيات الإعدادات (base.group_system)."
 
-#: src/features/security/security.system.ts:80
+#: src/features/security/security.system.ts:79
 msgid "No parameter."
 msgstr "لا توجد معايير."
 
-#: src/features/security/security.system.ts:81
+#: src/features/security/security.system.ts:80
 msgid "Key"
 msgstr "المفتاح"
 
-#: src/features/security/security.system.ts:89
+#: src/features/security/security.system.ts:88
 msgid "Copy the value"
 msgstr "نسخ القيمة"
 
-#: src/features/security/security.system.ts:93
+#: src/features/security/security.system.ts:92
 msgid "Filter key / value"
 msgstr "تصفية المفتاح / القيمة"
 
-#: src/features/security/security.system.ts:93
+#: src/features/security/security.system.ts:92
 msgid "%s parameter"
 msgstr "%s معيار"
 
-#: src/features/security/security.system.ts:93
+#: src/features/security/security.system.ts:92
 msgid "%s parameters"
 msgstr "%s معايير"
 
-#: src/features/security/security.system.ts:93
+#: src/features/security/security.system.ts:92
 msgid "%s of %s parameters"
 msgstr "%s من %s معايير"
 
-#: src/features/security/security.system.ts:104
+#: src/features/security/security.system.ts:103
 msgid "Raw data"
 msgstr "البيانات الخام"
 
-#: src/features/security/security.system.ts:105
+#: src/features/security/security.system.ts:104
 msgid "Check Again"
 msgstr "إعادة الفحص"
 
@@ -4087,7 +4087,7 @@ msgid "Click a text on the page… (Esc to cancel)"
 msgstr "انقر على نص في الصفحة… (Esc للإلغاء)"
 
 #: src/features/translations/translations.find.ts:43
-#: src/features/translations/translations.tpl.html:19
+#: src/features/translations/translations.tpl.html:15
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "اختيار من الصفحة"
@@ -4341,7 +4341,7 @@ msgid ", replacing the existing translations"
 msgstr "، مع استبدال الترجمات الموجودة"
 
 #: src/features/translations/translations.modules.ts:166
-#: src/features/translations/translations.tpl.html:54
+#: src/features/translations/translations.tpl.html:50
 msgid "Import"
 msgstr "استيراد"
 
@@ -4377,33 +4377,33 @@ msgstr "البحث عن نص"
 msgid "Modules (.po)"
 msgstr "التطبيقات (.po)"
 
-#: src/features/translations/translations.tpl.html:19
+#: src/features/translations/translations.tpl.html:15
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "انقر على نص في صفحة Odoo (Esc للإلغاء)"
 
-#: src/features/translations/translations.tpl.html:20
+#: src/features/translations/translations.tpl.html:16
 msgid "Find"
 msgstr "بحث"
 
-#: src/features/translations/translations.tpl.html:29
+#: src/features/translations/translations.tpl.html:25
 #: src/features/translations/translations.ui.ts:49
 msgid "Save Translations"
 msgstr "حفظ الترجمات"
 
-#: src/features/translations/translations.tpl.html:40
-#: src/features/translations/translations.tpl.html:40
+#: src/features/translations/translations.tpl.html:36
+#: src/features/translations/translations.tpl.html:36
 msgid "Add a module: name or title…"
 msgstr "إضافة تطبيق: الاسم أو العنوان…"
 
-#: src/features/translations/translations.tpl.html:51
+#: src/features/translations/translations.tpl.html:47
 msgid ".po file"
 msgstr "ملف .po"
 
-#: src/features/translations/translations.tpl.html:52
+#: src/features/translations/translations.tpl.html:48
 msgid "Language of the file"
 msgstr "لغة الملف"
 
-#: src/features/translations/translations.tpl.html:53
+#: src/features/translations/translations.tpl.html:49
 msgid "Replace the existing translations"
 msgstr "استبدال الترجمات الموجودة"
 
@@ -4419,27 +4419,27 @@ msgstr "لم يتغير شيء."
 msgid "Save the translations in %s?"
 msgstr "حفظ الترجمات في %s؟"
 
-#: src/features/translations/translations.ui.ts:103
+#: src/features/translations/translations.ui.ts:97
 msgid "Everything is translated."
 msgstr "كل شيء مترجم."
 
-#: src/features/translations/translations.ui.ts:105
+#: src/features/translations/translations.ui.ts:99
 msgid "Only missing translations"
 msgstr "الترجمات الناقصة فقط"
 
-#: src/features/translations/translations.ui.ts:107
+#: src/features/translations/translations.ui.ts:101
 msgid "Filter the texts…"
 msgstr "تصفية النصوص…"
 
-#: src/features/translations/translations.ui.ts:107
+#: src/features/translations/translations.ui.ts:101
 msgid "%s text"
 msgstr "%s نص"
 
-#: src/features/translations/translations.ui.ts:107
+#: src/features/translations/translations.ui.ts:101
 msgid "%s texts"
 msgstr "%s نصوص"
 
-#: src/features/translations/translations.ui.ts:107
+#: src/features/translations/translations.ui.ts:101
 msgid "%s of %s texts"
 msgstr "%s من %s نصوص"
 
@@ -4854,15 +4854,15 @@ msgstr "تعذّرت قراءة إصدار Odoo (%s)."
 msgid "not %s"
 msgstr "ليس في %s"
 
-#: src/ui/cards.ts:100
+#: src/ui/cards.ts:108
 msgid "%s field"
 msgstr "%s حقل"
 
-#: src/ui/cards.ts:100
+#: src/ui/cards.ts:108
 msgid "%s fields"
 msgstr "%s حقول"
 
-#: src/ui/cards.ts:100
+#: src/ui/cards.ts:108
 msgid "%s of %s fields"
 msgstr "%s من %s حقول"
 
@@ -4878,7 +4878,7 @@ msgstr "انقر للنسخ"
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
-#: src/ui/components.tpl.html:196
+#: src/ui/components.tpl.html:195
 msgid "Cancel"
 msgstr "إلغاء"
 

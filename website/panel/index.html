@@ -11,7 +11,7 @@
      data. Nothing here talks to an Odoo; only the tabs are wired. -->
 <link rel="stylesheet" href="panel.css">
 <style>
-  .card > summary, .list > li, .copy, .chip, .btn, .icon-btn, .line-link, .seg button, label.check, .matrix tr.opens, .facet-x { cursor: default; }
+  summary.section-head, .list > li, .copy, .chip, .btn, .icon-btn, .line-link, .seg button, label.check, .matrix tr.opens, .facet-x { cursor: default; }
   .tabs button { cursor: pointer; }
   main { scrollbar-width: thin; }
   input, textarea, select { pointer-events: none; }
@@ -44,14 +44,14 @@
   </header>
   <main>
     <section id="record" class="tab active" role="tabpanel">
-      <details class="card part" data-key="identity" open>
-        <summary class="part-head">
+      <details class="section" data-key="identity" open>
+        <summary class="section-head">
           <h3>Identity &amp; metadata</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"></span>
+          <span class="section-tools"></span>
         </summary>
-        <div class="card-body">
+        <div class="section-body">
           <dl class="facts kv">
             <div class="fact"><dt>model</dt><dd>sale.order</dd></div>
             <div class="fact"><dt>id</dt><dd>7</dd></div>
@@ -61,14 +61,14 @@
           </dl>
         </div>
       </details>
-      <details class="card part" data-key="fields" open>
-        <summary class="part-head">
+      <details class="section" data-key="fields" open>
+        <summary class="section-head">
           <h3>Fields</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"></span>
+          <span class="section-tools"></span>
         </summary>
-        <div class="card-body">
+        <div class="section-body">
           <div class="toolbar filter-bar">
             <input type="search" placeholder="Filter fields" aria-label="Filter fields" value="amount_total" tabindex="-1">
             <span class="muted">1 of 100 fields</span>
@@ -89,14 +89,14 @@
           </ul>
         </div>
       </details>
-      <details class="card part" data-key="compare" open>
-        <summary class="part-head">
+      <details class="section" data-key="compare" open>
+        <summary class="section-head">
           <h3>Compare saved records</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"></span>
+          <span class="section-tools"></span>
         </summary>
-        <div class="card-body">
+        <div class="section-body">
           <div class="compare">
             <div class="toolbar compare-bar pad-x"><button type="button" class="chip" tabindex="-1">Pin current record</button></div>
             <p class="note compare-intro pad-x">Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin.</p>
@@ -108,33 +108,33 @@
     </section>
 
     <section id="view" class="tab" role="tabpanel">
-      <details class="card part" data-key="overview">
-        <summary class="part-head">
-          <span class="part-no">1</span>
+      <details class="section" data-key="overview">
+        <summary class="section-head">
+          <span class="section-no">1</span>
           <h3>Overview</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"></span>
+          <span class="section-tools"></span>
         </summary>
       </details>
-      <details class="card part" data-key="composition">
-        <summary class="part-head">
-          <span class="part-no">2</span>
+      <details class="section" data-key="composition">
+        <summary class="section-head">
+          <span class="section-no">2</span>
           <h3>How the view is built</h3>
-          <span class="muted part-sub">4 views · 4 modules</span>
+          <span class="section-note">4 views · 4 modules</span>
           <span class="spacer"></span>
-          <span class="part-tools"><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">form</button><button type="button" role="radio" aria-checked="false" tabindex="-1">search</button></div></span>
+          <span class="section-tools"><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">form</button><button type="button" role="radio" aria-checked="false" tabindex="-1">search</button></div></span>
         </summary>
       </details>
-      <details class="card part" data-key="field" open>
-        <summary class="part-head">
-          <span class="part-no">3</span>
+      <details class="section" data-key="field" open>
+        <summary class="section-head">
+          <span class="section-no">3</span>
           <h3>One field</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"><span class="row field-tools"><input type="search" list="view-fields" placeholder="Field to inspect, e.g. partner_id" aria-label="Field to inspect, e.g. partner_id" spellcheck="false" value="partner_id" tabindex="-1"><datalist><option value="locked" label="Locked"></option><option value="authorized_transaction_ids" label="Authorized Transactions"></option><option value="state" label="Status"></option><option value="partner_credit_warning" label="Partner Credit Warning"></option><option value="duplicated_order_ids" label="Duplicated Order"></option><option value="invoice_count" label="Invoice Count"></option><option value="name" label="Order Reference"></option><option value="partner_id" label="Customer"></option><option value="sale_order_template_id" label="Quotation Template"></option><option value="validity_date" label="Expiration"></option><option value="date_order" label="Order Date"></option><option value="has_active_pricelist" label="Has Active Pricelist"></option><option value="show_update_pricelist" label="Has Pricelist Changed"></option><option value="country_code" label="Country code"></option><option value="company_id" label="Company"></option><option value="currency_id" label="Currency"></option><option value="pricelist_id" label="Pricelist"></option><option value="tax_country_id" label="Tax Country"></option><option value="tax_calculation_rounding_method" label="Tax Calculation Rounding Method"></option><option value="payment_term_id" label="Payment Terms"></option><option value="order_line" label="Order Lines"></option><option value="note" label="Terms and conditions"></option><option value="tax_totals" label="Tax Totals"></option><option value="sale_order_option_ids" label="Optional Products Lines"></option><option value="quotation_document_ids" label="Headers/Footers"></option><option value="customizable_pdf_form_fields" label="Customizable PDF Form Fields"></option><option value="user_id" label="Salesperson"></option><option value="team_id" label="Sales Team"></option><option value="require_signature" label="Online signature"></option><option value="require_payment" label="Online payment"></option><option value="prepayment_percent" label="Prepayment percentage"></option><option value="reference" label="Payment Ref."></option><option value="client_order_ref" label="Customer Reference"></option><option value="tag_ids" label="Tags"></option><option value="show_update_fpos" label="Has Fiscal Position Changed"></option><option value="fiscal_position_id" label="Fiscal Position"></option><option value="partner_invoice_id" label="Invoice Address"></option><option value="invoice_status" label="Invoice Status"></option><option value="commitment_date" label="Delivery Date"></option><option value="expected_date" label="Expected Date"></option><option value="origin" label="Source Document"></option><option value="opportunity_id" label="Opportunity"></option><option value="campaign_id" label="Campaign"></option><option value="medium_id" label="Medium"></option><option value="source_id" label="Source"></option><option value="has_archived_products" label="Has Archived Products"></option><option value="company_price_include" label="Default Sales Price Include"></option><option value="is_pdf_quote_builder_available" label="Is Pdf Quote Builder Available"></option></datalist><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button></span></span>
+          <span class="section-tools"><span class="row field-tools"><input type="search" list="view-fields" placeholder="Field to inspect, e.g. partner_id" aria-label="Field to inspect, e.g. partner_id" spellcheck="false" value="partner_id" tabindex="-1"><datalist><option value="locked" label="Locked"></option><option value="authorized_transaction_ids" label="Authorized Transactions"></option><option value="state" label="Status"></option><option value="partner_credit_warning" label="Partner Credit Warning"></option><option value="duplicated_order_ids" label="Duplicated Order"></option><option value="invoice_count" label="Invoice Count"></option><option value="name" label="Order Reference"></option><option value="partner_id" label="Customer"></option><option value="sale_order_template_id" label="Quotation Template"></option><option value="validity_date" label="Expiration"></option><option value="date_order" label="Order Date"></option><option value="has_active_pricelist" label="Has Active Pricelist"></option><option value="show_update_pricelist" label="Has Pricelist Changed"></option><option value="country_code" label="Country code"></option><option value="company_id" label="Company"></option><option value="currency_id" label="Currency"></option><option value="pricelist_id" label="Pricelist"></option><option value="tax_country_id" label="Tax Country"></option><option value="tax_calculation_rounding_method" label="Tax Calculation Rounding Method"></option><option value="payment_term_id" label="Payment Terms"></option><option value="order_line" label="Order Lines"></option><option value="note" label="Terms and conditions"></option><option value="tax_totals" label="Tax Totals"></option><option value="sale_order_option_ids" label="Optional Products Lines"></option><option value="quotation_document_ids" label="Headers/Footers"></option><option value="customizable_pdf_form_fields" label="Customizable PDF Form Fields"></option><option value="user_id" label="Salesperson"></option><option value="team_id" label="Sales Team"></option><option value="require_signature" label="Online signature"></option><option value="require_payment" label="Online payment"></option><option value="prepayment_percent" label="Prepayment percentage"></option><option value="reference" label="Payment Ref."></option><option value="client_order_ref" label="Customer Reference"></option><option value="tag_ids" label="Tags"></option><option value="show_update_fpos" label="Has Fiscal Position Changed"></option><option value="fiscal_position_id" label="Fiscal Position"></option><option value="partner_invoice_id" label="Invoice Address"></option><option value="invoice_status" label="Invoice Status"></option><option value="commitment_date" label="Delivery Date"></option><option value="expected_date" label="Expected Date"></option><option value="origin" label="Source Document"></option><option value="opportunity_id" label="Opportunity"></option><option value="campaign_id" label="Campaign"></option><option value="medium_id" label="Medium"></option><option value="source_id" label="Source"></option><option value="has_archived_products" label="Has Archived Products"></option><option value="company_price_include" label="Default Sales Price Include"></option><option value="is_pdf_quote_builder_available" label="Is Pdf Quote Builder Available"></option></datalist><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button></span></span>
         </summary>
-        <div class="card-body">
+        <div class="section-body">
           <div class="padded">
             <div class="inspection">
               <div class="row field-id"><button type="button" class="copy name" tabindex="-1">partner_<wbr>id</button><span class="pill">many2one</span><span>Customer</span><span>→ res.partner</span><span class="pill">res_partner_many2one</span></div>
@@ -194,22 +194,22 @@
           </div>
         </div>
       </details>
-      <details class="card part" data-key="action">
-        <summary class="part-head">
-          <span class="part-no">4</span>
+      <details class="section" data-key="action">
+        <summary class="section-head">
+          <span class="section-no">4</span>
           <h3>Action &amp; context</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"></span>
+          <span class="section-tools"></span>
         </summary>
       </details>
-      <details class="card part" data-key="arch">
-        <summary class="part-head">
-          <span class="part-no">5</span>
+      <details class="section" data-key="arch">
+        <summary class="section-head">
+          <span class="section-no">5</span>
           <h3>Combined arch</h3>
-          <span class="muted part-sub"></span>
+          <span class="section-note"></span>
           <span class="spacer"></span>
-          <span class="part-tools"></span>
+          <span class="section-tools"></span>
         </summary>
       </details>
     </section>
@@ -302,7 +302,7 @@
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">By model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">This model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Groups</button><button type="button" role="tab" aria-selected="false" tabindex="-1">System</button></div>
         </div>
         <div class="subview-bars">
-          <div class="sec-bar card">
+          <div class="sec-bar">
             <details class="sec-who">
               <summary><span class="muted">User</span><span class="who-line">Marc Demo · 10 groups</span><span class="sec-change">Change</span></summary>
               <dl class="facts">
@@ -315,7 +315,7 @@
           </div>
         </div>
         <div class="subview-body">
-          <div>
+          <section class="section"><div class="section-body">
             <table class="matrix">
               <thead>
                 <tr>
@@ -472,7 +472,8 @@
               </tbody>
             </table>
             <div class="note legend"><span class="ic" data-icon="check">✓</span> allowed / matches · <span class="ic" data-icon="close">✗</span> refused / no match · · does not apply · ? unknown · <span class="ic" data-icon="dot">●</span> the user has the group · <span class="ic" data-icon="ring">○</span> not. Click a rule for its domain.</div>
-            <h4 class="story-title">To allow it</h4>
+          </div></section>
+          <section class="section"><div class="section-head"><h3>To allow it</h3></div><div class="section-body">
             <table class="matrix">
               <thead>
                 <tr>
@@ -506,7 +507,7 @@
               </tbody>
             </table>
             <div class="note">Fewest new groups first. Click a group for what else it opens.</div>
-          </div>
+          </div></section>
           <details class="paste">
             <summary>Diagnose an access error message</summary>
             <div class="composer">
@@ -526,32 +527,47 @@
         <div class="subview-bars"></div>
         <div class="subview-body">
           <div class="toolbar filter-bar"><input type="search" placeholder="Text on the page" aria-label="Text on the page" spellcheck="false" value="Order Date" tabindex="-1"><span class="muted"></span><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button><button type="button" class="btn primary" tabindex="-1">Find</button></div>
-          <div>
-            <table class="matrix wide">
-              <thead>
-                <tr>
-                  <th>Source</th>
-                  <th class="c">English (source)</th>
-                  <th class="c">Where to change it</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="mx-label">
-                    <div class="row"><span class="pill">Field label</span>sale.order.date_order</div>
-                  </td>
-                  <td class="c act"><span class="clamp">Order Date</span></td>
-                  <td class="c act"><span class="clamp">Field date_order: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields</span></td>
-                </tr>
-                <tr>
-                  <td class="mx-label">
-                    <div class="row"><span class="pill">View</span>sale.view_order_form</div>
-                  </td>
-                  <td class="c act"><span class="clamp">Order Date</span></td>
-                  <td class="c act"><span class="clamp">Edit it in Translations › View</span></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="tr-blocks">
+            <section class="section"><div class="section-head"><h3>Field label</h3></div><div class="section-body">
+              <table class="matrix wide">
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th class="c">English (source)</th>
+                    <th class="c">Where to change it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mx-label">
+                      <div class="row">sale.order.date_order</div>
+                    </td>
+                    <td class="c act"><span class="clamp">Order Date</span></td>
+                    <td class="c act"><span class="clamp">Field date_order: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div></section>
+            <section class="section"><div class="section-head"><h3>View</h3></div><div class="section-body">
+              <table class="matrix wide">
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th class="c">English (source)</th>
+                    <th class="c">Where to change it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mx-label">
+                      <div class="row">sale.view_order_form</div>
+                    </td>
+                    <td class="c act"><span class="clamp">Order Date</span></td>
+                    <td class="c act"><span class="clamp">Edit it in Translations › View</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div></section>
             <div class="note">Your language is English: code texts have no translation. Switch it in Translations › Languages.</div>
           </div>
         </div>
@@ -723,7 +739,7 @@
       <div class="subview">
         <div class="subview-bars"></div>
         <div class="subview-body">
-          <div class="card perf-recorder">
+          <div class="perf-recorder">
             <div class="row"><span class="pill">Off</span><span class="grow"></span><span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
             <div class="row perf-collectors"><span class="muted">Collect:</span><button type="button" class="chip" aria-pressed="true" disabled tabindex="-1">SQL</button><button type="button" class="chip" aria-pressed="true" tabindex="-1">Python stacks</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">QWeb</button></div>
             <div class="muted perf-note">Allowed on this database until 2026-12-04 11:57:26.</div>
@@ -875,7 +891,7 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
       if (tell) parent.postMessage({ odooDebugTab: tab }, '*');
     }
     for (const b of tabs) b.onclick = () => show(b.dataset.tab, true);
-    for (const d of document.querySelectorAll('details')) d.addEventListener('click', (e) => { if (e.target.closest('summary')) e.preventDefault(); }); // cards stay as drawn
+    for (const d of document.querySelectorAll('details')) d.addEventListener('click', (e) => { if (e.target.closest('summary')) e.preventDefault(); }); // sections stay as drawn
     addEventListener('message', (e) => {
       if (e.source !== parent || !e.data) return;
       if (e.data.tab) show(e.data.tab);
