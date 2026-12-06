@@ -2,11 +2,11 @@
 // the modules as a table (state, version installed; ⚠ when the manifest on disk is newer), the module opened beside it
 // (apps.module.ts). Modules are picked by their box, by typing names then Enter (sale; stock), or as "this screen's
 // modules"; the picked ones get Activate (Update Apps List, then install with dependencies), Upgrade, Open Forms.
-import { _t } from '../../i18n/i18n.ts';
+import { N_, _t } from '../../i18n/i18n.ts';
 import { fill } from '../../ui/cards.ts';
 import { odooLink } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { note, toolbar } from '../../ui/parts.ts';
+import { filterBar, note } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { modulesOfModel } from './apps.data.ts';
 import { isInstalled, moduleFilter, moduleGraph, pendingOf, searchText, simulateInstall, splitNames, versionDrift, type AppModule } from './apps.logic.ts';
@@ -31,6 +31,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     let keep = moduleFilter(f);
     const bar = searchBar(f, cats, () => { keep = moduleFilter(f); save(); apply(); });
     bar.input.value = form.query;
+    const tools = filterBar({ field: bar.root, count: [N_('%s module'), N_('%s modules'), N_('%s of %s modules')] });
     const save = () => keepForm({ query: bar.input.value, filters: f, picked: [...picked] });
 
     // ---------- the list, the module opened beside it ----------
@@ -73,7 +74,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
         const m = byId.get(Number(tr.dataset.id));
         return !!m && (picked.has(m.name) || (names ? names.has(m.name) : keep(m)));
       });
-      bar.count.textContent = _t('%s/%s modules', n, mods.length);
+      tools.count(n, mods.length);
     }
     bar.input.addEventListener('input', () => { save(); apply(); });
     bar.input.addEventListener('keydown', (ev) => {
@@ -167,9 +168,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
 
     const pending = pendingOf(mods);
     const warn = pending.length ? waitingLine(pending, c) : null;
-    const tools = toolbar();
-    tools.append(bar.root);
-    return box(tools, warn, md.root, p.bar);
+    return box(tools.bar, warn, md.root, p.bar);
   }, 'rows');
 }
 

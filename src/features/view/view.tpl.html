@@ -77,17 +77,15 @@
   <li class="row"><button type="button" class="ms line-link" data-ref="line" title="Show this line in the own arch" data-i18n="title"></button><span class="grow" data-ref="text"></span></li>
 </template>
 
-<!-- ③ below the inspection: the fields of the view, to pick one. -->
-<template data-tpl="field-list-head">
-  <div class="toolbar" data-ref="bar">
-    <span class="row chips" data-ref="chips">
-      <button type="button" class="chip" aria-pressed="false" data-filter="hidden" data-i18n="text">Hidden</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="notShown" data-i18n="text">Not shown</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="readonly" data-i18n="text">Read-only</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="required" data-i18n="text">Required</button>
-      <button type="button" class="chip" aria-pressed="false" data-filter="error" data-i18n="text">Expression error</button>
-    </span>
-    <span class="muted" data-ref="count"></span>
+<!-- ③ below the inspection: the fields of the view, to pick one; the quick filters of their filter bar (ui/parts.ts →
+     filterBar). -->
+<template data-tpl="field-filters">
+  <div>
+    <button type="button" class="chip" aria-pressed="false" data-filter="hidden" data-i18n="text">Hidden</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="notShown" data-i18n="text">Not shown</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="readonly" data-i18n="text">Read-only</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="required" data-i18n="text">Required</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="error" data-i18n="text">Expression error</button>
   </div>
 </template>
 <template data-tpl="field-row">

@@ -1,6 +1,6 @@
-// Security tab, the bar above every view: the user the tab is about (searched on the server, yourself by default),
-// the companies their switcher has on (record rules read them), the user compared with, the groups being tried
-// (simulated until applied), and what the last write changed.
+// Security tab, the bar under the sub-nav whatever the view: the user the tab is about (searched on the server, yourself
+// by default), the companies their switcher has on (record rules read them), the user compared with, the groups being
+// tried (simulated until applied), and what the last write changed.
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
 import { sessionInfo } from '../../odoo/reads.ts';

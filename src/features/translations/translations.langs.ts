@@ -6,13 +6,13 @@
 import { exec } from '../../extension/run-in-tab.ts';
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { pageReload } from '../../injected/navigation.ts';
-import { fill, filterBox } from '../../ui/cards.ts';
+import { fill } from '../../ui/cards.ts';
 import { errBox } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note, toolbar } from '../../ui/parts.ts';
+import { filterBar, frag, note } from '../../ui/parts.ts';
 import { installLang, myLang, setMyLang, usersPerLang, type Lang } from './translations.data.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { block, box, button, filterBlocks, row, tpl } from './translations.ui.ts';
+import { block, box, button, filterBlocks, row } from './translations.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const PREVIOUS = 'odoo-debug-previous-lang'; // sessionStorage: survives the page reload "Use" causes
@@ -50,16 +50,13 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     ] });
     const on = matrix(_t('Language'), [_t('Yours'), _t('Users'), ''], [{ rows: active.map(activeRow) }], -1, false, undefined, [1]);
     const off = matrix(_t('Language'), [''], [{ rows: langs.filter((l) => !l.active).map(offRow) }]);
-    const bar = toolbar();
-    const { text: shown } = tpl('count', { text: HTMLSpanElement }).refs;
-    const f = filterBox([], _t('Find a language to activate…'));
+    const f = filterBar({ field: _t('Find a language to activate…') });
     const apply = () => {
       const q = f.input.value.trim();
       const n = filterBlocks([on], q) + filterBlocks([off], q, () => !!q); // the ones not active only when searched
-      shown.textContent = q ? plural(n, N_('%s language found'), N_('%s languages found')) : plural(n, N_('%s active language'), N_('%s active languages'));
+      f.say(q ? plural(n, N_('%s language found'), N_('%s languages found')) : plural(n, N_('%s active language'), N_('%s active languages')));
     };
     f.input.addEventListener('input', apply);
-    bar.append(f.input, shown);
     const back = previous();
     const banner = back && back !== mine
       ? row(note(_t('You are seeing Odoo in %s.', mine)), button(_t('Back to %s', back), () => {
@@ -72,6 +69,6 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     legend.classList.add('legend');
     const blocks = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
     apply(); // once the tables are in their blocks: a block left empty hides
-    return frag(banner, bar, ...blocks, legend, out);
+    return frag(banner, f.bar, ...blocks, legend, out);
   }, 'rows');
 }

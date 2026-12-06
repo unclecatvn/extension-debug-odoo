@@ -5,19 +5,19 @@
 import { cookieFlags } from '../../extension/cookies.ts';
 import { cached, uncache } from '../../extension/page-cache.ts';
 import { exec, execOrThrow } from '../../extension/run-in-tab.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, _t } from '../../i18n/i18n.ts';
 import { pageGo } from '../../injected/navigation.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
-import { fill, filterBox } from '../../ui/cards.ts';
+import { fill } from '../../ui/cards.ts';
 import { copyable, details, empty, odooLink, pre } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
-import { frag, note, toolbar } from '../../ui/parts.ts';
+import { filterBar, frag, note } from '../../ui/parts.ts';
 import { pageCompanies, pageProbe } from './security.injected.ts';
 import { checkInstance, companyTree, managerState, type UserCompanies } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { box, button, facts, findings, title, tpl } from './security.ui.ts';
+import { box, button, facts, findings, title } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuristic: the value still shows when the row opens
@@ -90,14 +90,11 @@ async function params(origin: string): Promise<Node> {
       };
     }),
   }]);
-  const bar = toolbar();
-  const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
-  const f = filterBox([], _t('Filter key / value'));
-  const apply = () => { count.textContent = _t('%s of %s parameters', filterMatrix(table, f.input.value), rows.length); };
+  const f = filterBar({ field: _t('Filter key / value'), count: [N_('%s parameter'), N_('%s parameters'), N_('%s of %s parameters')] });
+  const apply = () => f.count(filterMatrix(table, f.input.value), rows.length);
   f.input.addEventListener('input', apply);
-  bar.append(f.input, count);
   apply();
-  return frag(bar, table);
+  return frag(f.bar, table);
 }
 
 async function instanceCheck(c: SecurityCtx, again: () => void): Promise<Node> {

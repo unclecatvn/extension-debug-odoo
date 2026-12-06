@@ -6,7 +6,7 @@ import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, sessionInfo } from '../../odoo/reads.ts';
-import { countText } from '../../ui/cards.ts';
+import { countOf, FIELDS } from '../../ui/cards.ts';
 import { copyable, empty, errBox, loading, odooLink, pill } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { compareRows, comparisonScope, pinForScope, validateCompareIds, type ComparisonCell, type PinnedRecord } from './record.compare.logic.ts';
@@ -173,7 +173,7 @@ function comparisonMatrix(fields: FieldsGet, records: ComparedRecord[], origin: 
       }
       return row;
     }));
-    refs.count.textContent = countText(rows.length, Object.keys(fields).length);
+    refs.count.textContent = countOf(rows.length, Object.keys(fields).length, FIELDS);
     refs.empty.hidden = rows.length > 0;
   };
   refs.search.addEventListener('input', render);

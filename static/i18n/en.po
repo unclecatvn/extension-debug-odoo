@@ -58,16 +58,16 @@ msgid "Minimize"
 msgstr "Minimize"
 
 #: src/entrypoints/panel/index.html:35
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:73
-#: src/features/translations/translations.tab.ts:36
+#: src/features/security/security.tab.ts:58
+#: src/features/translations/translations.find.ts:77
+#: src/features/translations/translations.tab.ts:35
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "Record"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:74
-#: src/features/translations/translations.tab.ts:37
+#: src/features/translations/translations.find.ts:78
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
 msgid "View"
@@ -103,7 +103,7 @@ msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "Code"
 msgstr "Code"
 
@@ -178,7 +178,7 @@ msgstr "Shortcuts"
 
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:230
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 #: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "Change"
@@ -188,7 +188,7 @@ msgid "Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name.
 msgstr "Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name."
 
 #: src/entrypoints/popup/index.ts:14
-#: src/features/security/security.tab.ts:65
+#: src/features/security/security.tab.ts:62
 msgid "System"
 msgstr "System"
 
@@ -300,8 +300,8 @@ msgid "2 levels"
 msgstr "2 levels"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:270
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/perf/perf.tab.ts:262
+#: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "All"
 
@@ -327,13 +327,15 @@ msgstr "Fit the diagram to the width"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.modules.ts:34
 #: src/features/view/view.composition.ts:55
 msgid "%s module"
 msgstr "%s module"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:34
+#: src/features/apps/apps.modules.ts:143
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s modules"
@@ -406,7 +408,7 @@ msgid "Scheduled actions"
 msgstr "Scheduled actions"
 
 #: src/features/apps/apps.module.ts:48
-#: src/features/security/security.tab.ts:64
+#: src/features/security/security.tab.ts:61
 #: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "Groups"
@@ -416,14 +418,14 @@ msgid "Accesses"
 msgstr "Accesses"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:124
+#: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:29
 #: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "Access rights (ACL)"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 #: src/features/security/security.model.ts:40
 msgid "Record rules"
 msgstr "Record rules"
@@ -523,7 +525,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "Update Apps List, then install it with its dependencies"
 
 #: src/features/apps/apps.module.ts:107
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -622,7 +624,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country."
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:84
+#: src/features/apps/apps.tpl.html:79
 msgid "Dependency diagram"
 msgstr "Dependency diagram"
 
@@ -704,13 +706,13 @@ msgid "%s · also in %s"
 msgstr "%s · also in %s"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/security/security.groups.ts:131
+#: src/features/security/security.groups.ts:127
 #: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "Model"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 #: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "Modules"
@@ -862,110 +864,110 @@ msgstr "Demo data loaded"
 
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… and %s more"
 
-#: src/features/apps/apps.modules.ts:37
+#: src/features/apps/apps.modules.ts:34
+msgid "%s of %s modules"
+msgstr "%s of %s modules"
+
+#: src/features/apps/apps.modules.ts:38
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "Choose a module: its description, dependencies and data show here."
 
-#: src/features/apps/apps.modules.ts:50
+#: src/features/apps/apps.modules.ts:51
 msgid "Pick %s"
 msgstr "Pick %s"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 #: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "Module"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "State"
 msgstr "State"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "Version"
 msgstr "Version"
 
-#: src/features/apps/apps.modules.ts:76
-msgid "%s/%s modules"
-msgstr "%s/%s modules"
-
-#: src/features/apps/apps.modules.ts:121
+#: src/features/apps/apps.modules.ts:122
 msgid "Pick at least one module."
 msgstr "Pick at least one module."
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 #: src/features/translations/translations.langs.ts:49
 #: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "Activate"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Update Apps List, then install the picked modules with their dependencies"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Upgrade the picked modules (must be installed)"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open Forms"
 msgstr "Open Forms"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open each picked module's form in a new tab"
 msgstr "Open each picked module's form in a new tab"
 
-#: src/features/apps/apps.modules.ts:135
-#: src/features/rpc/rpc.tpl.html:7
+#: src/features/apps/apps.modules.ts:136
+#: src/features/rpc/rpc.tpl.html:6
 msgid "Clear"
 msgstr "Clear"
 
-#: src/features/apps/apps.modules.ts:135
+#: src/features/apps/apps.modules.ts:136
 msgid "Unpick every module"
 msgstr "Unpick every module"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "+ This screen: %s"
 msgstr "+ This screen: %s"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Upgrade needed (%s)"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Pick the installed modules whose manifest on disk is newer than the database: %s"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Picked:"
 msgstr "Picked:"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Tick modules, or type names then Enter, to act on them."
 
-#: src/features/apps/apps.modules.ts:158
+#: src/features/apps/apps.modules.ts:159
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Not in the list yet: Activate runs Update Apps List first"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:181
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Newer on disk (%s): Upgrade applies it"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:182
 msgid "Older on disk (%s)"
 msgstr "Older on disk (%s)"
 
-#: src/features/apps/apps.modules.ts:189
+#: src/features/apps/apps.modules.ts:188
 msgid "Pending →"
 msgstr "Pending →"
 
@@ -1108,46 +1110,46 @@ msgstr "Nothing runs: each module goes back to installed or not installed"
 msgid "Waiting for"
 msgstr "Waiting for"
 
-#: src/features/apps/apps.tab.ts:30
+#: src/features/apps/apps.tab.ts:27
 msgid "The Apps tab needs Settings rights (base.group_system), as Odoo's Apps menu."
 msgstr "The Apps tab needs Settings rights (base.group_system), as Odoo's Apps menu."
 
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 msgid "Pending (%s)"
 msgstr "Pending (%s)"
 
-#: src/features/apps/apps.tab.ts:41
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/apps/apps.tab.ts:38
+#: src/features/rpc/rpc.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:152
 #: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "Pending"
 
-#: src/features/apps/apps.tpl.html:14
-#: src/features/apps/apps.tpl.html:14
+#: src/features/apps/apps.tpl.html:10
+#: src/features/apps/apps.tpl.html:10
 msgid "Search modules"
 msgstr "Search modules"
 
-#: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.tpl.html:16
+#: src/features/apps/apps.tpl.html:11
+#: src/features/apps/apps.tpl.html:11
 #: src/features/apps/apps.ui.ts:96
 msgid "Filters"
 msgstr "Filters"
 
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:42
-#: src/features/apps/apps.tpl.html:42
-#: src/features/security/security.groups.ts:225
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:37
+#: src/features/apps/apps.tpl.html:37
+#: src/features/security/security.groups.ts:221
 #: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "Remove"
 
-#: src/features/apps/apps.tpl.html:48
+#: src/features/apps/apps.tpl.html:43
 msgid "Running…"
 msgstr "Running…"
 
-#: src/features/apps/apps.tpl.html:75
+#: src/features/apps/apps.tpl.html:70
 msgid "Module description"
 msgstr "Module description"
 
@@ -1376,7 +1378,7 @@ msgid "Table"
 msgstr "Table"
 
 #: src/features/code/code.result.ts:140
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
 msgid "Value"
 msgstr "Value"
 
@@ -1505,7 +1507,7 @@ msgid "Output"
 msgstr "Output"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Calls"
 msgstr "Calls"
 
@@ -1618,7 +1620,7 @@ msgstr "Delete the snippet \"%s\"?"
 #: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Delete"
@@ -2088,7 +2090,7 @@ msgstr "Runs"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "Time"
 msgstr "Time"
 
@@ -2269,253 +2271,257 @@ msgstr "In SQL"
 msgid "Same repeated statements as the baseline."
 msgstr "Same repeated statements as the baseline."
 
-#: src/features/perf/perf.tab.ts:51
+#: src/features/perf/perf.tab.ts:49
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 
-#: src/features/perf/perf.tab.ts:79
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:262
 msgid "Every session"
 msgstr "Every session"
 
-#: src/features/perf/perf.tab.ts:91
-msgid "Profile session"
-msgstr "Profile session"
-
-#: src/features/perf/perf.tab.ts:92
-msgid "Filter requests…"
-msgstr "Filter requests…"
-
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:87
 msgid "Read the profiles again"
 msgstr "Read the profiles again"
 
-#: src/features/perf/perf.tab.ts:97
+#: src/features/perf/perf.tab.ts:90
 msgid "Group by method"
 msgstr "Group by method"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:91
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Group requests by model and method, or by route when there is none"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Static files (%s)"
 msgstr "Static files (%s)"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Scripts, images, manifest…: nothing to optimise in a module"
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:95
+msgid "Filter requests…"
+msgstr "Filter requests…"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s request"
+msgstr "%s request"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s requests"
+msgstr "%s requests"
+
+#: src/features/perf/perf.tab.ts:95
+msgid "%s of %s requests"
+msgstr "%s of %s requests"
+
+#: src/features/perf/perf.tab.ts:96
+msgid "Profile session"
+msgstr "Profile session"
+
+#: src/features/perf/perf.tab.ts:101
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Recording: do the slow action on the Odoo page, then ⟳."
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:101
 msgid "No request in this session."
 msgstr "No request in this session."
 
-#: src/features/perf/perf.tab.ts:114
+#: src/features/perf/perf.tab.ts:106
 msgid "Click a request to see where its time goes."
 msgstr "Click a request to see where its time goes."
 
-#: src/features/perf/perf.tab.ts:118
+#: src/features/perf/perf.tab.ts:110
 msgid "baseline"
 msgstr "baseline"
 
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "At"
 msgstr "At"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s group"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s groups"
 
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s request"
-msgstr "%s request"
-
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s requests"
-msgstr "%s requests"
-
-#: src/features/perf/perf.tab.ts:136
+#: src/features/perf/perf.tab.ts:128
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "Open a group, then a request to inspect its SQL, baseline and flame graph."
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Method / route"
 msgstr "Method / route"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Sum of times"
 msgstr "Sum of times"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Median"
 msgstr "Median"
 
-#: src/features/perf/perf.tab.ts:146
-#: src/features/perf/perf.tab.ts:153
+#: src/features/perf/perf.tab.ts:138
+#: src/features/perf/perf.tab.ts:145
 msgid "Request"
 msgstr "Request"
 
-#: src/features/perf/perf.tab.ts:160
+#: src/features/perf/perf.tab.ts:152
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 
-#: src/features/perf/perf.tab.ts:161
+#: src/features/perf/perf.tab.ts:153
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "Routes with no model and method in their URL are grouped by path."
 
-#: src/features/perf/perf.tab.ts:174
+#: src/features/perf/perf.tab.ts:166
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "Come back and refresh (⟳): slowest requests first; click one to see why."
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Recording"
 msgstr "Recording"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Off"
 msgstr "Off"
 
-#: src/features/perf/perf.tab.ts:176
+#: src/features/perf/perf.tab.ts:168
 msgid "since %s"
 msgstr "since %s"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Stop Profiling"
 msgstr "Stop Profiling"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Start Profiling"
 msgstr "Start Profiling"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:196
 msgid "Collect:"
 msgstr "Collect:"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:197
 msgid "Every query, its time and stack: always"
 msgstr "Every query, its time and stack: always"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Python stacks"
 msgstr "Python stacks"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Samples the Python stack every few ms, for the flame graph"
 
-#: src/features/perf/perf.tab.ts:207
+#: src/features/perf/perf.tab.ts:199
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "The QWeb directives rendered and their time (reports, website pages)"
 
-#: src/features/perf/perf.tab.ts:209
+#: src/features/perf/perf.tab.ts:201
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Each request of this session writes an ir.profile; the panel's own are not listed."
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Allowed on this database until %s."
 msgstr "Allowed on this database until %s."
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "Not allowed on this database yet: Start Profiling asks for how long."
 
-#: src/features/perf/perf.tab.ts:218
+#: src/features/perf/perf.tab.ts:210
 msgid "Cannot change what the profiler collects."
 msgstr "Cannot change what the profiler collects."
 
-#: src/features/perf/perf.tab.ts:224
+#: src/features/perf/perf.tab.ts:216
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "Profiling is not allowed on this database. Allow it for:"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "5 minutes"
 msgstr "5 minutes"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 hour"
 msgstr "1 hour"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 day"
 msgstr "1 day"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:218
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(writes base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:223
 msgid "Profiling"
 msgstr "Profiling"
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:228
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Sent (HTTP %s), but no profile of it was found."
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s query · opened below"
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s queries · opened below"
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:244
 msgid "Profiled"
 msgstr "Profiled"
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:251
 msgid "Nothing to delete."
 msgstr "Nothing to delete."
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 
-#: src/features/perf/perf.tab.ts:267
+#: src/features/perf/perf.tab.ts:259
 msgid "Delete profiles:"
 msgstr "Delete profiles:"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session (%s)"
 msgstr "This session (%s)"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session"
 msgstr "This session"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Mine"
 msgstr "Mine"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Your sessions"
 msgstr "Your sessions"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Every session of %s"
 msgstr "Every session of %s"
 
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:262
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Every profile of the database (Odoo deletes them after 30 days anyway)"
 
@@ -2586,7 +2592,7 @@ msgid "Record #%s: %s"
 msgstr "Record #%s: %s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "A computed field failed: only stored values are shown."
 
@@ -2659,29 +2665,29 @@ msgstr "Filter fields"
 msgid "Filter name / label / value / type / module"
 msgstr "Filter name / label / value / type / module"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tpl.html:74
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tpl.html:72
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Field"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Type"
 msgstr "Type"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Definition"
 msgstr "Definition"
 
-#: src/features/record/record.tab.ts:145
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Modules and indexes need Access Rights (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:146
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "Modules and indexes unavailable: %s"
 
@@ -2702,49 +2708,49 @@ msgstr "Relational"
 msgid "Required"
 msgstr "Required"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy as JSON"
 msgstr "Copy as JSON"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy the values of the record as JSON"
 msgstr "Copy the values of the record as JSON"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:51
 msgid "Compare selected"
 msgstr "Compare selected"
 
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:52
 msgid "Compare with pinned"
 msgstr "Compare with pinned"
 
-#: src/features/record/record.tpl.html:55
+#: src/features/record/record.tpl.html:53
 msgid "Pin current record"
 msgstr "Pin current record"
 
-#: src/features/record/record.tpl.html:56
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:54
 msgid "Clear pin"
 msgstr "Clear pin"
 
-#: src/features/record/record.tpl.html:58
+#: src/features/record/record.tpl.html:56
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 
-#: src/features/record/record.tpl.html:67
-#: src/features/record/record.tpl.html:67
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Filter field name / label / type"
 msgstr "Filter field name / label / type"
 
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tpl.html:67
 msgid "Differences only"
 msgstr "Differences only"
 
-#: src/features/record/record.tpl.html:78
+#: src/features/record/record.tpl.html:76
 msgid "No matching fields."
 msgstr "No matching fields."
 
-#: src/features/record/record.tpl.html:79
+#: src/features/record/record.tpl.html:77
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 
@@ -2756,23 +2762,27 @@ msgstr "Signature of %s.%s unknown: ids and argument names are guessed."
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 takes named arguments only: rename %s."
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Slow (≥ 1 s)"
 msgstr "Slow (≥ 1 s)"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Errors"
 msgstr "Errors"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:43
 msgid "RPC status"
 msgstr "RPC status"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:45
+msgid "Filter model / method"
+msgstr "Filter model / method"
+
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Method · model · duration"
 msgstr "Method · model · duration"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Time · route"
 msgstr "Time · route"
 
@@ -2825,55 +2835,51 @@ msgstr "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Oth
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tpl.html:6
-msgid "Filter model / method"
-msgstr "Filter model / method"
-
-#: src/features/rpc/rpc.tpl.html:8
-#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:7
+#: src/features/rpc/rpc.tpl.html:33
 msgid "New Request"
 msgstr "New Request"
 
-#: src/features/rpc/rpc.tpl.html:25
+#: src/features/rpc/rpc.tpl.html:24
 msgid "No RPC yet. Use the Odoo page to record some."
 msgstr "No RPC yet. Use the Odoo page to record some."
 
-#: src/features/rpc/rpc.tpl.html:26
+#: src/features/rpc/rpc.tpl.html:25
 msgid "Calls Odoo answers from its cache (views, actions…) are not logged."
 msgstr "Calls Odoo answers from its cache (views, actions…) are not logged."
 
-#: src/features/rpc/rpc.tpl.html:35
-#: src/features/rpc/rpc.tpl.html:35
+#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:34
 #: src/features/security/security.tpl.html:43
 #: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "Close"
 
-#: src/features/rpc/rpc.tpl.html:57
+#: src/features/rpc/rpc.tpl.html:56
 msgid "Why was it blocked? → Security"
 msgstr "Why was it blocked? → Security"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Profile → Perf"
 msgstr "Profile → Perf"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
 msgstr "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
 
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:66
 msgid "Route"
 msgstr "Route"
 
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:69
 msgid "Send"
 msgstr "Send"
 
-#: src/features/rpc/rpc.tpl.html:71
+#: src/features/rpc/rpc.tpl.html:70
 msgid "Ctrl/⌘ + Enter"
 msgstr "Ctrl/⌘ + Enter"
 
-#: src/features/rpc/rpc.tpl.html:89
+#: src/features/rpc/rpc.tpl.html:88
 msgid "Copy as cURL"
 msgstr "Copy as cURL"
 
@@ -2954,13 +2960,13 @@ msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Trying %s in every view: simulated, nothing is written."
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
 msgid "Add %s to %s?"
 msgstr "Add %s to %s?"
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
+#: src/features/security/security.groups.ts:226
 msgid "Add to %s"
 msgstr "Add to %s"
 
@@ -3004,7 +3010,7 @@ msgid "Rules"
 msgstr "Rules"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 #: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "Users"
@@ -3017,248 +3023,254 @@ msgstr "Other"
 msgid "%s has %s"
 msgstr "%s has %s"
 
-#: src/features/security/security.groups.ts:69
-msgid "Filter groups…"
-msgstr "Filter groups…"
-
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Their groups"
 msgstr "Their groups"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Groups of %s"
 msgstr "Groups of %s"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "All groups"
 msgstr "All groups"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:74
+msgid "Filter groups…"
+msgstr "Filter groups…"
+
+#: src/features/security/security.groups.ts:74
+msgid "%s of %s groups"
+msgstr "%s of %s groups"
+
+#: src/features/security/security.groups.ts:114
 msgid "Open this group"
 msgstr "Open this group"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:114
 msgid "none"
 msgstr "none"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "Inheritance"
 msgstr "Inheritance"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "brings %s · brought by %s"
 msgstr "brings %s · brought by %s"
 
-#: src/features/security/security.groups.ts:120
+#: src/features/security/security.groups.ts:116
 msgid "Brings (implied groups)"
 msgstr "Brings (implied groups)"
 
-#: src/features/security/security.groups.ts:121
+#: src/features/security/security.groups.ts:117
 msgid "Brought by (groups implying it)"
 msgstr "Brought by (groups implying it)"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s model"
 msgstr "%s model"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s models"
 msgstr "%s models"
 
-#: src/features/security/security.groups.ts:125
+#: src/features/security/security.groups.ts:121
 msgid "Reading the ACLs needs Access Rights (base.group_erp_manager)."
 msgstr "Reading the ACLs needs Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.groups.ts:126
+#: src/features/security/security.groups.ts:122
 msgid "This group grants no ACL of its own."
 msgstr "This group grants no ACL of its own."
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "This group may %s"
 msgstr "This group may %s"
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "Not granted by this group"
 msgstr "Not granted by this group"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rule"
 msgstr "%s rule"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rules"
 msgstr "%s rules"
 
-#: src/features/security/security.groups.ts:136
+#: src/features/security/security.groups.ts:132
 msgid "Reading the rules needs Access Rights (base.group_erp_manager)."
 msgstr "Reading the rules needs Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.groups.ts:137
+#: src/features/security/security.groups.ts:133
 msgid "This group carries no record rule."
 msgstr "This group carries no record rule."
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 msgid "The rule covers this operation"
 msgstr "The rule covers this operation"
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 #: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "The rule doesn't cover this operation"
 
-#: src/features/security/security.groups.ts:144
+#: src/features/security/security.groups.ts:140
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Rule"
 msgstr "Rule"
 
-#: src/features/security/security.groups.ts:145
+#: src/features/security/security.groups.ts:141
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s user"
 msgstr "%s user"
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s users"
 msgstr "%s users"
 
-#: src/features/security/security.groups.ts:151
+#: src/features/security/security.groups.ts:147
 msgid "%s · look at this user"
 msgstr "%s · look at this user"
 
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 msgid "No user."
 msgstr "No user."
 
-#: src/features/security/security.groups.ts:156
+#: src/features/security/security.groups.ts:152
 msgid "If added to %s"
 msgstr "If added to %s"
 
-#: src/features/security/security.groups.ts:159
+#: src/features/security/security.groups.ts:155
 msgid "No new right on any model."
 msgstr "No new right on any model."
 
-#: src/features/security/security.groups.ts:167
+#: src/features/security/security.groups.ts:163
 msgid "● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details."
 msgstr "● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details."
 
-#: src/features/security/security.groups.ts:168
+#: src/features/security/security.groups.ts:164
 msgid "Risks of %s"
 msgstr "Risks of %s"
 
-#: src/features/security/security.groups.ts:198
+#: src/features/security/security.groups.ts:194
 msgid "Being tried"
 msgstr "Being tried"
 
-#: src/features/security/security.groups.ts:199
+#: src/features/security/security.groups.ts:195
 msgid "Set on %s"
 msgstr "Set on %s"
 
-#: src/features/security/security.groups.ts:200
+#: src/features/security/security.groups.ts:196
 msgid "Implied by %s"
 msgstr "Implied by %s"
 
-#: src/features/security/security.groups.ts:201
+#: src/features/security/security.groups.ts:197
 #: src/features/security/security.model.ts:24
 #: src/features/security/security.record.ts:77
 #: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s doesn't have this group"
 
-#: src/features/security/security.groups.ts:207
+#: src/features/security/security.groups.ts:203
 msgid "being tried (simulated, nothing written)"
 msgstr "being tried (simulated, nothing written)"
 
-#: src/features/security/security.groups.ts:209
+#: src/features/security/security.groups.ts:205
 msgid "set on them"
 msgstr "set on them"
 
-#: src/features/security/security.groups.ts:210
+#: src/features/security/security.groups.ts:206
 msgid "has it through %s"
 msgstr "has it through %s"
 
-#: src/features/security/security.groups.ts:211
+#: src/features/security/security.groups.ts:207
 msgid "doesn't have it"
 msgstr "doesn't have it"
 
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:217
 msgid "Stop trying it"
 msgstr "Stop trying it"
 
-#: src/features/security/security.groups.ts:224
+#: src/features/security/security.groups.ts:220
 msgid "To take it away, remove the group bringing it."
 msgstr "To take it away, remove the group bringing it."
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove from %s"
 msgstr "Remove from %s"
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove %s from %s?"
 msgstr "Remove %s from %s?"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 msgid "Try on %s"
 msgstr "Try on %s"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 #: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Simulate this group in every view, nothing is written"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Copy the groups of %s"
 msgstr "Copy the groups of %s"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Same groups set on both."
 msgstr "Same groups set on both."
 
-#: src/features/security/security.groups.ts:250
+#: src/features/security/security.groups.ts:246
 msgid "Added"
 msgstr "Added"
 
-#: src/features/security/security.groups.ts:251
+#: src/features/security/security.groups.ts:247
 msgid "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 msgstr "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 
-#: src/features/security/security.groups.ts:254
+#: src/features/security/security.groups.ts:250
 msgid "Change the groups of %s?"
 msgstr "Change the groups of %s?"
 
-#: src/features/security/security.groups.ts:255
+#: src/features/security/security.groups.ts:251
 msgid "Add: %s"
 msgstr "Add: %s"
 
-#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:252
 msgid "Remove: %s"
 msgstr "Remove: %s"
 
-#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:253
 msgid "Warning: the user type changes (one is a portal user, the other is not)."
 msgstr "Warning: the user type changes (one is a portal user, the other is not)."
 
-#: src/features/security/security.groups.ts:260
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:256
 msgid "Add only the missing ones (%s)"
 msgstr "Add only the missing ones (%s)"
 
-#: src/features/security/security.groups.ts:261
-#: src/features/security/security.groups.ts:261
+#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:257
 msgid "Make them the same (+%s, −%s)"
 msgstr "Make them the same (+%s, −%s)"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Copy the groups of %s onto %s"
 msgstr "Copy the groups of %s onto %s"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Group set on the user"
 msgstr "Group set on the user"
 
@@ -3485,147 +3497,147 @@ msgstr "%s record rules decide which records %s sees"
 msgid "Custom models (no module)"
 msgstr "Custom models (no module)"
 
-#: src/features/security/security.models.ts:89
-msgid "%s of %s models"
-msgstr "%s of %s models"
+#: src/features/security/security.models.ts:96
+msgid "Only what the tried groups add"
+msgstr "Only what the tried groups add"
 
-#: src/features/security/security.models.ts:92
+#: src/features/security/security.models.ts:97
+msgid "Only differences"
+msgstr "Only differences"
+
+#: src/features/security/security.models.ts:98
 msgid "Filter models or modules…"
 msgstr "Filter models or modules…"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:98
+msgid "%s of %s models"
+msgstr "%s of %s models"
+
+#: src/features/security/security.models.ts:99
 msgid "Expand All"
 msgstr "Expand All"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:99
 msgid "Show the models of every module"
 msgstr "Show the models of every module"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Collapse All"
 msgstr "Collapse All"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Fold every module back to its line"
 msgstr "Fold every module back to its line"
 
 #: src/features/security/security.models.ts:103
-msgid "Only what the tried groups add"
-msgstr "Only what the tried groups add"
-
-#: src/features/security/security.models.ts:103
-msgid "Only differences"
-msgstr "Only differences"
-
-#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:104
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s every operation"
 msgstr "%s every operation"
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s read only"
 msgstr "%s read only"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s some operations"
 msgstr "%s some operations"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s limited by rules"
 msgstr "%s limited by rules"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s can %s %s."
 msgstr "%s can %s %s."
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s has no access to %s."
 msgstr "%s has no access to %s."
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:125
 msgid "Not %s."
 msgstr "Not %s."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rule limits the records."
 msgstr "%s record rule limits the records."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rules limit the records."
 msgstr "%s record rules limit the records."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "No record rule: every record."
 msgstr "No record rule: every record."
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "%s: %s."
 msgstr "%s: %s."
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "no access"
 msgstr "no access"
 
-#: src/features/security/security.models.ts:135
+#: src/features/security/security.models.ts:133
 msgid "Every user (an ACL without a group)"
 msgstr "Every user (an ACL without a group)"
 
-#: src/features/security/security.models.ts:136
+#: src/features/security/security.models.ts:134
 msgid "being tried"
 msgstr "being tried"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "This ACL grants %s"
 msgstr "This ACL grants %s"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Not granted by this ACL"
 msgstr "Not granted by this ACL"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "global: applies to every user"
 msgstr "global: applies to every user"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "for the group %s"
 msgstr "for the group %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Limits the records for %s"
 msgstr "Limits the records for %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Doesn't apply to %s"
 msgstr "Doesn't apply to %s"
 
-#: src/features/security/security.models.ts:152
+#: src/features/security/security.models.ts:150
 msgid "Access rights (ACL): who grants what"
 msgstr "Access rights (ACL): who grants what"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "Granted by"
 msgstr "Granted by"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "No ACL of this user's groups grants anything on this model."
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "An operation is allowed when at least one of these ACLs grants it."
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Record rules: which records"
 msgstr "Record rules: which records"
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "A record must match every global rule and at least one group rule. Click a rule for its domain."
 
@@ -3653,7 +3665,7 @@ msgid "Simulating another user or tried groups needs Access Rights (base.group_e
 msgstr "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 
 #: src/features/security/security.record.ts:40
-#: src/features/security/security.tab.ts:63
+#: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "This model"
 
@@ -3938,23 +3950,31 @@ msgstr "Key"
 msgid "Copy the value"
 msgstr "Copy the value"
 
-#: src/features/security/security.system.ts:95
+#: src/features/security/security.system.ts:93
 msgid "Filter key / value"
 msgstr "Filter key / value"
 
-#: src/features/security/security.system.ts:96
+#: src/features/security/security.system.ts:93
+msgid "%s parameter"
+msgstr "%s parameter"
+
+#: src/features/security/security.system.ts:93
+msgid "%s parameters"
+msgstr "%s parameters"
+
+#: src/features/security/security.system.ts:93
 msgid "%s of %s parameters"
 msgstr "%s of %s parameters"
 
-#: src/features/security/security.system.ts:107
+#: src/features/security/security.system.ts:104
 msgid "Raw data"
 msgstr "Raw data"
 
-#: src/features/security/security.system.ts:108
+#: src/features/security/security.system.ts:105
 msgid "Check Again"
 msgstr "Check Again"
 
-#: src/features/security/security.tab.ts:62
+#: src/features/security/security.tab.ts:59
 msgid "By model"
 msgstr "By model"
 
@@ -3970,31 +3990,31 @@ msgstr "Apply"
 msgid "Discard"
 msgstr "Discard"
 
-#: src/features/security/security.tpl.html:61
+#: src/features/security/security.tpl.html:56
 msgid "Diagnose an access error message"
 msgstr "Diagnose an access error message"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "Paste the error dialog's message (debug mode adds records and rules)"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Access error message"
 msgstr "Access error message"
 
-#: src/features/security/security.tpl.html:64
+#: src/features/security/security.tpl.html:59
 msgid "Diagnose"
 msgstr "Diagnose"
 
-#: src/features/security/security.tpl.html:71
+#: src/features/security/security.tpl.html:66
 msgid "As written"
 msgstr "As written"
 
-#: src/features/security/security.tpl.html:72
+#: src/features/security/security.tpl.html:67
 msgid "For the user"
 msgstr "For the user"
 
-#: src/features/security/security.tpl.html:90
+#: src/features/security/security.tpl.html:80
 msgid "No issue found."
 msgstr "No issue found."
 
@@ -4050,86 +4070,94 @@ msgstr "cannot evaluate: %s"
 msgid "Log in as %s in an incognito window"
 msgstr "Log in as %s in an incognito window"
 
-#: src/features/translations/translations.find.ts:29
+#: src/features/translations/translations.find.ts:26
+msgid "Text on the page"
+msgstr "Text on the page"
+
+#: src/features/translations/translations.find.ts:26
+msgid "A text shown on the page, e.g. Confirm Order"
+msgstr "A text shown on the page, e.g. Confirm Order"
+
+#: src/features/translations/translations.find.ts:32
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "Type or pick a text on the page to find its source and where to change it."
 
-#: src/features/translations/translations.find.ts:36
+#: src/features/translations/translations.find.ts:40
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "Click a text on the page… (Esc to cancel)"
 
-#: src/features/translations/translations.find.ts:39
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.find.ts:43
+#: src/features/translations/translations.tpl.html:19
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "Pick on Page"
 
-#: src/features/translations/translations.find.ts:58
+#: src/features/translations/translations.find.ts:62
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:67
 msgid "Translate the action's name in Odoo or in the module's .po"
 msgstr "Translate the action's name in Odoo or in the module's .po"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "contains the text"
 msgstr "contains the text"
 
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Field label"
 msgstr "Field label"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Selection"
 msgstr "Selection"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "Menu"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "Translate the menu's name in Odoo or in the module's .po"
 
-#: src/features/translations/translations.find.ts:72
+#: src/features/translations/translations.find.ts:76
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "Action"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:77
 msgid "Edit it in Translations › Record"
 msgstr "Edit it in Translations › Record"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:78
 msgid "Edit it in Translations › View"
 msgstr "Edit it in Translations › View"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 #: src/features/translations/translations.record.ts:37
 #: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "Source"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "English (source)"
 msgstr "English (source)"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "Where to change it"
 msgstr "Where to change it"
 
-#: src/features/translations/translations.find.ts:80
+#: src/features/translations/translations.find.ts:84
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 
-#: src/features/translations/translations.find.ts:81
+#: src/features/translations/translations.find.ts:85
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "Views not searched: reading them needs Settings rights (base.group_system)."
 
-#: src/features/translations/translations.find.ts:82
+#: src/features/translations/translations.find.ts:86
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 
@@ -4179,43 +4207,43 @@ msgstr "Activate %s and load its translations for every installed module?"
 msgid "Yours"
 msgstr "Yours"
 
-#: src/features/translations/translations.langs.ts:55
+#: src/features/translations/translations.langs.ts:53
 msgid "Find a language to activate…"
 msgstr "Find a language to activate…"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s language found"
 msgstr "%s language found"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s languages found"
 msgstr "%s languages found"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active language"
 msgstr "%s active language"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active languages"
 msgstr "%s active languages"
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "You are seeing Odoo in %s."
 msgstr "You are seeing Odoo in %s."
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "Back to %s"
 msgstr "Back to %s"
 
-#: src/features/translations/translations.langs.ts:71
+#: src/features/translations/translations.langs.ts:68
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Active"
 msgstr "Active"
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Not active"
 msgstr "Not active"
 
@@ -4256,7 +4284,7 @@ msgid "base.language.export, tgz"
 msgstr "base.language.export, tgz"
 
 #: src/features/translations/translations.modules.ts:68
-#: src/features/translations/translations.tab.ts:39
+#: src/features/translations/translations.tab.ts:38
 msgid "Languages"
 msgstr "Languages"
 
@@ -4313,7 +4341,7 @@ msgid ", replacing the existing translations"
 msgstr ", replacing the existing translations"
 
 #: src/features/translations/translations.modules.ts:166
-#: src/features/translations/translations.tpl.html:59
+#: src/features/translations/translations.tpl.html:54
 msgid "Import"
 msgstr "Import"
 
@@ -4341,72 +4369,67 @@ msgstr "%s · translated term by term (%s terms)"
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ not translated: Odoo shows the English value. Click a row to edit."
 
-#: src/features/translations/translations.tab.ts:35
+#: src/features/translations/translations.tab.ts:34
 msgid "Find a text"
 msgstr "Find a text"
 
-#: src/features/translations/translations.tab.ts:38
+#: src/features/translations/translations.tab.ts:37
 msgid "Modules (.po)"
 msgstr "Modules (.po)"
 
-#: src/features/translations/translations.tpl.html:23
-msgid "Text on the page"
-msgstr "Text on the page"
-
-#: src/features/translations/translations.tpl.html:23
-#: src/features/translations/translations.tpl.html:23
-msgid "A text shown on the page, e.g. Confirm Order"
-msgstr "A text shown on the page, e.g. Confirm Order"
-
-#: src/features/translations/translations.tpl.html:24
-msgid "Find"
-msgstr "Find"
-
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.tpl.html:19
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Click a text on the Odoo page (Esc to cancel)"
 
-#: src/features/translations/translations.tpl.html:34
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.tpl.html:20
+msgid "Find"
+msgstr "Find"
+
+#: src/features/translations/translations.tpl.html:29
+#: src/features/translations/translations.ui.ts:49
 msgid "Save Translations"
 msgstr "Save Translations"
 
-#: src/features/translations/translations.tpl.html:45
-#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:40
+#: src/features/translations/translations.tpl.html:40
 msgid "Add a module: name or title…"
 msgstr "Add a module: name or title…"
 
-#: src/features/translations/translations.tpl.html:56
+#: src/features/translations/translations.tpl.html:51
 msgid ".po file"
 msgstr ".po file"
 
-#: src/features/translations/translations.tpl.html:57
+#: src/features/translations/translations.tpl.html:52
 msgid "Language of the file"
 msgstr "Language of the file"
 
-#: src/features/translations/translations.tpl.html:58
+#: src/features/translations/translations.tpl.html:53
 msgid "Replace the existing translations"
 msgstr "Replace the existing translations"
 
-#: src/features/translations/translations.ui.ts:26
+#: src/features/translations/translations.ui.ts:25
 msgid "Not translated in %s"
 msgstr "Not translated in %s"
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:48
 msgid "Nothing changed."
 msgstr "Nothing changed."
 
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.ui.ts:49
 msgid "Save the translations in %s?"
 msgstr "Save the translations in %s?"
 
 #: src/features/translations/translations.ui.ts:103
-msgid "Filter the texts…"
-msgstr "Filter the texts…"
-
-#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "Everything is translated."
+
+#: src/features/translations/translations.ui.ts:105
+msgid "Only missing translations"
+msgstr "Only missing translations"
+
+#: src/features/translations/translations.ui.ts:107
+msgid "Filter the texts…"
+msgstr "Filter the texts…"
 
 #: src/features/translations/translations.ui.ts:107
 msgid "%s text"
@@ -4419,10 +4442,6 @@ msgstr "%s texts"
 #: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s of %s texts"
-
-#: src/features/translations/translations.ui.ts:109
-msgid "Only missing translations"
-msgstr "Only missing translations"
 
 #: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
@@ -4703,7 +4722,7 @@ msgstr "hidden"
 msgid "not shown"
 msgstr "not shown"
 
-#: src/features/view/view.field.ts:203
+#: src/features/view/view.field.ts:202
 msgid "Filter name / label / widget"
 msgstr "Filter name / label / widget"
 
@@ -4835,17 +4854,17 @@ msgstr "Cannot read the Odoo version (%s)."
 msgid "not %s"
 msgstr "not %s"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s field"
 msgstr "%s field"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s fields"
 msgstr "%s fields"
 
-#: src/ui/cards.ts:99
-msgid "%s/%s fields"
-msgstr "%s/%s fields"
+#: src/ui/cards.ts:100
+msgid "%s of %s fields"
+msgstr "%s of %s fields"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"

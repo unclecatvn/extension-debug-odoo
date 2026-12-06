@@ -14,7 +14,7 @@ import { call } from '../../odoo/rpc.ts';
 import { fill } from '../../ui/cards.ts';
 import { empty } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { filterBar, frag, note } from '../../ui/parts.ts';
 import { fieldLabels, menusNamed, myLang, translatableFields, viewsOf, viewTerms, webTerms } from './translations.data.ts';
 import { pagePickText } from './translations.injected.ts';
 import { findWebTerms, normalize } from './translations.logic.ts';
@@ -22,24 +22,28 @@ import type { TranslationsCtx } from './translations.state.ts';
 import { block, text, tpl } from './translations.ui.ts';
 
 export function findView(body: HTMLElement, c: TranslationsCtx) {
-  const r = tpl('find-bar', { form: HTMLFormElement, input: HTMLInputElement, pick: HTMLButtonElement }).refs;
+  const { root: acts, refs: r } = tpl('find-actions', { pick: HTMLButtonElement, go: HTMLButtonElement });
+  const bar = filterBar({ field: _t('Text on the page'), hint: _t('A text shown on the page, e.g. Confirm Order'), actions: [...acts.children] as HTMLElement[] });
+  const input = bar.input;
+  input.spellcheck = false;
   const results = tpl('blocks', { box: HTMLDivElement }).refs.box;
   const run = (q: string) => {
     c.s.query = q;
     if (!normalize(q)) { results.replaceChildren(empty(_t('Type or pick a text on the page to find its source and where to change it.'))); return; }
     fill(results, () => search(normalize(q), c), 'rows');
   };
-  r.input.value = c.s.query;
-  r.form.addEventListener('submit', (e) => { e.preventDefault(); run(r.input.value); });
+  input.value = c.s.query;
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(input.value); } });
+  r.go.addEventListener('click', () => run(input.value));
   r.pick.addEventListener('click', async () => {
     r.pick.disabled = true;
     r.pick.textContent = _t('Click a text on the page… (Esc to cancel)');
     const got = await exec(pagePickText);
     r.pick.disabled = false;
     r.pick.textContent = _t('Pick on Page');
-    if (typeof got === 'string' && got) { r.input.value = got; run(got); }
+    if (typeof got === 'string' && got) { input.value = got; run(got); }
   });
-  body.append(r.form, results);
+  body.append(bar.bar, results);
   run(c.s.query);
 }
 

@@ -14,10 +14,10 @@ import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
 import { takeCallToProfile, type CallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { fill, filterBox } from '../../ui/cards.ts';
+import { fill } from '../../ui/cards.ts';
 import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note, toolbar } from '../../ui/parts.ts';
+import { filterBar, frag, note, viewShell } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import {
   allowProfiling, deleteProfiles, NotAllowedError, enabledUntil, PROFILE_LIMIT, profileCall, profileIdsOf, profilingState, readProfiles, readSessions, setProfiling, type Collector,
@@ -35,11 +35,9 @@ export const perfTab: TabModule = {
     const s = stateOf(page.origin);
     const handed = takeCallToProfile();
     const draw = (call: CallToProfile | null = null) => {
-      section.replaceChildren();
-      const root = box();
-      root.className = 'subview';
-      section.append(root);
-      fill(root, () => build(page, odoo, s, call, () => draw()), 'rows');
+      const shell = viewShell([]); // no views: the recorder first
+      section.replaceChildren(shell.root);
+      fill(shell.body, () => build(page, odoo, s, call, () => draw()), 'rows');
     };
     draw(handed);
   },
@@ -51,8 +49,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   if (!info.is_system) return note(_t('The Perf tab needs Settings rights (base.group_system) to read ir.profile.'));
   const a = odoo.adapter;
   const [recording, until] = await Promise.all([profilingState(), enabledUntil(a).catch(() => null)]);
-  const out = box();
-  out.className = 'subview-body';
+  const out = frag();
   const rec = recorder(recording, until, redraw);
   out.append(rec.root);
 
@@ -86,27 +83,22 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const byId = new Map(rows.map((r) => [r.id, r]));
   const env: RequestEnv = { s, a, origin: page.origin, allowed: !!until, rows: byId, rerender: redraw };
 
-  const bar = toolbar();
-  const count = text('', 'muted');
-  if (options.length > 1) bar.append(select(options, chosen ?? 'all', (v) => { s.session = v; s.selected = null; s.group = null; redraw(); }, _t('Profile session')));
-  const f = filterBox([], _t('Filter requests…'));
+  // the filters, then which session (one at a time), then reading them again
   const again = button('', redraw, 'chip', _t('Read the profiles again'));
   again.classList.add('reload'); // an icon alone (panel.css)
   again.dataset.icon = 'refresh';
-  bar.append(f.input, count, again);
   const grouped = button(_t('Group by method'), () => { s.grouped = !s.grouped; redraw(); }, 'chip',
     _t('Group requests by model and method, or by route when there is none'));
   grouped.setAttribute('aria-pressed', String(s.grouped));
-  bar.append(grouped);
-  if (assets) {
-    const toggle = button(_t('Static files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module'));
-    toggle.setAttribute('aria-pressed', String(s.assets));
-    bar.append(toggle);
-  }
+  const toggle = assets ? button(_t('Static files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module')) : null;
+  toggle?.setAttribute('aria-pressed', String(s.assets));
+  const f = filterBar({ field: _t('Filter requests…'), count: [N_('%s request'), N_('%s requests'), N_('%s of %s requests')], chips: [grouped, ...(toggle ? [toggle] : [])],
+    oneOf: options.length > 1 ? select(options, chosen ?? 'all', (v) => { s.session = v; s.selected = null; s.group = null; redraw(); }, _t('Profile session')) : null,
+    actions: [again] });
 
   if (!rows.length) {
     // nothing profiled at all: the recorder's steps are the empty state, with nothing to filter or to delete
-    if (recording || sessions.length) out.append(bar, note(recording ? _t('Recording: do the slow action on the Odoo page, then ⟳.') : _t('No request in this session.')));
+    if (recording || sessions.length) out.append(f.bar, note(recording ? _t('Recording: do the slow action on the Odoo page, then ⟳.') : _t('No request in this session.')));
     return frag(out, sessions.length ? cleanup(chosen, info.name, rows, s, redraw) : null);
   }
 
@@ -132,7 +124,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       const q = f.input.value.trim().toLowerCase();
       const matches = rows.filter((r) => `${r.name} ${r.id}`.toLowerCase().includes(q));
       const groups = groupProfiles(matches);
-      count.textContent = `${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`;
+      f.say(`${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`);
       setHint(md.pane, note(_t('Open a group, then a request to inspect its SQL, baseline and flame graph.')));
       md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
@@ -152,11 +144,11 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   } else {
     const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane, numeric);
     md.list.append(table);
-    const apply = () => { count.textContent = plural(filterMatrix(table, f.input.value), N_('%s request'), N_('%s requests')); };
+    const apply = () => f.count(filterMatrix(table, f.input.value), rows.length);
     f.input.addEventListener('input', apply);
     apply();
   }
-  out.append(bar, md.root);
+  out.append(f.bar, md.root);
   if (s.grouped) out.append(note(_t('%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time.', loaded.length, PROFILE_LIMIT)),
     note(_t('Routes with no model and method in their URL are grouped by path.')));
   return frag(out, cleanup(chosen, info.name, rows, s, redraw));

@@ -11,10 +11,10 @@
 import type { Json } from '../../contracts/json.ts';
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
-import { fill, filterBox, rememberedOpen } from '../../ui/cards.ts';
+import { fill, rememberedOpen } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
-import { frag, note, segmented, toolbar } from '../../ui/parts.ts';
+import { filterBar, frag, note, segmented } from '../../ui/parts.ts';
 import {
   aclRows, evaluateFor, groupDetail, groupGraph, readAllRules, readModels, usersPerGroup, writeGroups, type GroupGraph, type Simulated,
 } from './security.data.ts';
@@ -64,19 +64,15 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     md.list.append(table);
 
     // filter: the users' groups, or all of them
-    const bar = toolbar();
-    const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
-    const f = filterBox([], _t('Filter groups…'));
     const apply = () => {
       const q = f.input.value.trim();
-      const n = filterMatrix(table, q, (r) => c.s.allGroups || !!q || r.dataset.tags === 'held');
-      count.textContent = plural(n, N_('%s group'), N_('%s groups'));
+      f.count(filterMatrix(table, q, (r) => c.s.allGroups || !!q || r.dataset.tags === 'held'), graph.all.length);
     };
-    f.input.addEventListener('input', apply);
     const scope = () => segmented([['mine', other ? _t('Their groups') : _t('Groups of %s', sim.user.name)], ['all', _t('All groups')]],
       c.s.allGroups ? 'all' : 'mine', (v) => { c.s.allGroups = v === 'all'; apply(); });
     let seg = scope();
-    bar.append(f.input, seg, count);
+    const f = filterBar({ field: _t('Filter groups…'), count: [N_('%s group'), N_('%s groups'), N_('%s of %s groups')], oneOf: seg });
+    f.input.addEventListener('input', apply);
     apply();
 
     /** Opens another group (from a link in a detail): shown in the list first if filtered out. */
@@ -163,7 +159,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       return box(...parts);
     }
 
-    return frag(bar, md.root,
+    return frag(f.bar, md.root,
       legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')),
       out, other && copyBlock(sim, other, graph, c, out), title(_t('Risks of %s', sim.user.name)), findings(userRisks(sim.user, sim.has)));
   }, 'rows');

@@ -7,14 +7,14 @@ import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
-import { countText, fill, filterBox, part } from '../../ui/cards.ts';
+import { fill, FIELDS, part } from '../../ui/cards.ts';
 import { xmlInline } from '../../ui/code.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { archFields, fieldSteps, moduleOf, type Step } from './arch.logic.ts';
 import type { Composition } from './view.data.ts';
 import { pagePick, type FormField, type FormFields, type Modifier } from './view.injected.ts';
 import { inspect, inspectedField, onInspect, revealLine } from './view.state.ts';
-import { frag, note, text } from '../../ui/parts.ts';
+import { filterBar, frag, note, text } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 const MODIFIERS = ['invisible', 'readonly', 'required'] as const;
@@ -197,14 +197,13 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
     r.row.addEventListener('keydown', (e) => { if (e.key === 'Enter') inspect(name); });
     return r.row;
   });
-  const head = tpl('field-list-head', { bar: HTMLDivElement, chips: HTMLSpanElement, count: HTMLSpanElement }).refs;
   const on = new Set<FieldFilter>();
-  const setCount = (v: number) => { head.count.textContent = countText(v, items.length); };
-  const search = filterBox(items, _t('Filter name / label / widget'), setCount, (li) => {
+  const chips = nodes ? [...tpl('field-filters').root.querySelectorAll<HTMLButtonElement>('[data-filter]')] : []; // states: form views only
+  const search = filterBar({ field: _t('Filter name / label / widget'), items, count: FIELDS, chips, keep: (li) => {
     const n = byName.get(li.dataset.name!);
     return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
-  });
-  for (const chip of head.chips.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
+  } });
+  for (const chip of chips) {
     const key = chip.dataset.filter as FieldFilter;
     chip.addEventListener('click', () => {
       if (on.has(key)) on.delete(key); else on.add(key);
@@ -212,11 +211,8 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
       search.refresh();
     });
   }
-  if (!nodes) head.chips.remove(); // states: form views only
-  head.bar.prepend(search.input);
-  setCount(items.length);
   const { list } = tpl('list', { list: HTMLUListElement }).refs;
   list.append(...items);
-  return frag(head.bar, list);
+  return frag(search.bar, list);
 }
 

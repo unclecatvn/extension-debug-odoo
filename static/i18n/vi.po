@@ -58,16 +58,16 @@ msgid "Minimize"
 msgstr "Thu nhỏ"
 
 #: src/entrypoints/panel/index.html:35
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:73
-#: src/features/translations/translations.tab.ts:36
+#: src/features/security/security.tab.ts:58
+#: src/features/translations/translations.find.ts:77
+#: src/features/translations/translations.tab.ts:35
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "Record"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:74
-#: src/features/translations/translations.tab.ts:37
+#: src/features/translations/translations.find.ts:78
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
 msgid "View"
@@ -103,7 +103,7 @@ msgstr "Perf"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "Code"
 msgstr "Code"
 
@@ -178,7 +178,7 @@ msgstr "Phím tắt"
 
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:230
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 #: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "Đổi"
@@ -188,7 +188,7 @@ msgid "Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name.
 msgstr "Mẹo: ⌥/Alt + click vào một field trên trang Odoo để copy tên kỹ thuật."
 
 #: src/entrypoints/popup/index.ts:14
-#: src/features/security/security.tab.ts:65
+#: src/features/security/security.tab.ts:62
 msgid "System"
 msgstr "Hệ thống"
 
@@ -300,8 +300,8 @@ msgid "2 levels"
 msgstr "2 cấp"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:270
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/perf/perf.tab.ts:262
+#: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "Tất cả"
 
@@ -327,13 +327,15 @@ msgstr "Thu sơ đồ vừa chiều ngang"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.modules.ts:34
 #: src/features/view/view.composition.ts:55
 msgid "%s module"
 msgstr "%s module"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:34
+#: src/features/apps/apps.modules.ts:143
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s module"
@@ -406,7 +408,7 @@ msgid "Scheduled actions"
 msgstr "Scheduled action (cron)"
 
 #: src/features/apps/apps.module.ts:48
-#: src/features/security/security.tab.ts:64
+#: src/features/security/security.tab.ts:61
 #: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "Nhóm"
@@ -416,14 +418,14 @@ msgid "Accesses"
 msgstr "Quyền truy cập (ir.access)"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:124
+#: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:29
 #: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "Quyền truy cập (ACL)"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 #: src/features/security/security.model.ts:40
 msgid "Record rules"
 msgstr "Record rule"
@@ -523,7 +525,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "Cập nhật danh sách ứng dụng, rồi cài nó cùng các phụ thuộc"
 
 #: src/features/apps/apps.module.ts:107
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
@@ -622,7 +624,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "Tính như button_install của Odoo: module auto_install được cài theo khi mọi module kích hoạt đã cài; module bản địa hoá còn cần công ty thuộc quốc gia đó."
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:84
+#: src/features/apps/apps.tpl.html:79
 msgid "Dependency diagram"
 msgstr "Sơ đồ phụ thuộc"
 
@@ -704,13 +706,13 @@ msgid "%s · also in %s"
 msgstr "%s · cũng có trong %s"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/security/security.groups.ts:131
+#: src/features/security/security.groups.ts:127
 #: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "Model"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 #: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "Module"
@@ -862,110 +864,110 @@ msgstr "Đã nạp dữ liệu demo"
 
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… và %s nữa"
 
-#: src/features/apps/apps.modules.ts:37
+#: src/features/apps/apps.modules.ts:34
+msgid "%s of %s modules"
+msgstr "%s / %s module"
+
+#: src/features/apps/apps.modules.ts:38
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "Chọn một module: mô tả, phụ thuộc và dữ liệu của nó hiện ở đây."
 
-#: src/features/apps/apps.modules.ts:50
+#: src/features/apps/apps.modules.ts:51
 msgid "Pick %s"
 msgstr "Chọn %s"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 #: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "Module"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "State"
 msgstr "Trạng thái"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "Version"
 msgstr "Phiên bản"
 
-#: src/features/apps/apps.modules.ts:76
-msgid "%s/%s modules"
-msgstr "%s/%s module"
-
-#: src/features/apps/apps.modules.ts:121
+#: src/features/apps/apps.modules.ts:122
 msgid "Pick at least one module."
 msgstr "Chọn ít nhất một module."
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 #: src/features/translations/translations.langs.ts:49
 #: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "Kích hoạt"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "Cập nhật danh sách ứng dụng, rồi cài các module đã chọn cùng các phụ thuộc"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "Nâng cấp các module đã chọn (phải được cài sẵn)"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open Forms"
 msgstr "Mở form"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open each picked module's form in a new tab"
 msgstr "Mở form của từng module đã chọn trong tab mới"
 
-#: src/features/apps/apps.modules.ts:135
-#: src/features/rpc/rpc.tpl.html:7
+#: src/features/apps/apps.modules.ts:136
+#: src/features/rpc/rpc.tpl.html:6
 msgid "Clear"
 msgstr "Xoá"
 
-#: src/features/apps/apps.modules.ts:135
+#: src/features/apps/apps.modules.ts:136
 msgid "Unpick every module"
 msgstr "Bỏ chọn mọi module"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "+ This screen: %s"
 msgstr "+ Màn hình này: %s"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "Chọn các module định nghĩa hoặc mở rộng %s, trừ của Odoo S.A.: %s (tất cả: %s)"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "+ Upgrade needed (%s)"
 msgstr "+ Cần nâng cấp (%s)"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "Chọn các module đã cài có manifest trên đĩa mới hơn database: %s"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Picked:"
 msgstr "Đã chọn:"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "Tick module, hoặc gõ tên rồi Enter, để thao tác."
 
-#: src/features/apps/apps.modules.ts:158
+#: src/features/apps/apps.modules.ts:159
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "Chưa có trong danh sách: Kích hoạt sẽ chạy Cập nhật danh sách ứng dụng trước"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:181
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "Trên đĩa mới hơn (%s): Nâng cấp để áp dụng"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:182
 msgid "Older on disk (%s)"
 msgstr "Trên đĩa cũ hơn (%s)"
 
-#: src/features/apps/apps.modules.ts:189
+#: src/features/apps/apps.modules.ts:188
 msgid "Pending →"
 msgstr "Đang chờ →"
 
@@ -1108,46 +1110,46 @@ msgstr "Không chạy gì: mỗi module trở về đã cài hoặc chưa cài"
 msgid "Waiting for"
 msgstr "Đang chờ"
 
-#: src/features/apps/apps.tab.ts:30
+#: src/features/apps/apps.tab.ts:27
 msgid "The Apps tab needs Settings rights (base.group_system), as Odoo's Apps menu."
 msgstr "Tab Apps cần quyền Settings (base.group_system), giống menu Apps của Odoo."
 
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 msgid "Pending (%s)"
 msgstr "Đang chờ (%s)"
 
-#: src/features/apps/apps.tab.ts:41
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/apps/apps.tab.ts:38
+#: src/features/rpc/rpc.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:152
 #: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "Đang chờ"
 
-#: src/features/apps/apps.tpl.html:14
-#: src/features/apps/apps.tpl.html:14
+#: src/features/apps/apps.tpl.html:10
+#: src/features/apps/apps.tpl.html:10
 msgid "Search modules"
 msgstr "Tìm module"
 
-#: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.tpl.html:16
+#: src/features/apps/apps.tpl.html:11
+#: src/features/apps/apps.tpl.html:11
 #: src/features/apps/apps.ui.ts:96
 msgid "Filters"
 msgstr "Bộ lọc"
 
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:42
-#: src/features/apps/apps.tpl.html:42
-#: src/features/security/security.groups.ts:225
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:37
+#: src/features/apps/apps.tpl.html:37
+#: src/features/security/security.groups.ts:221
 #: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "Bỏ"
 
-#: src/features/apps/apps.tpl.html:48
+#: src/features/apps/apps.tpl.html:43
 msgid "Running…"
 msgstr "Đang chạy…"
 
-#: src/features/apps/apps.tpl.html:75
+#: src/features/apps/apps.tpl.html:70
 msgid "Module description"
 msgstr "Mô tả module"
 
@@ -1376,7 +1378,7 @@ msgid "Table"
 msgstr "Bảng"
 
 #: src/features/code/code.result.ts:140
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
 msgid "Value"
 msgstr "Giá trị"
 
@@ -1505,7 +1507,7 @@ msgid "Output"
 msgstr "Output"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Calls"
 msgstr "Số lần gọi"
 
@@ -1618,7 +1620,7 @@ msgstr "Xoá snippet \"%s\"?"
 #: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Xoá"
@@ -2088,7 +2090,7 @@ msgstr "Số lần"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "Time"
 msgstr "Thời gian"
 
@@ -2269,253 +2271,257 @@ msgstr "Trong SQL"
 msgid "Same repeated statements as the baseline."
 msgstr "Câu lệnh lặp lại giống hệt mốc."
 
-#: src/features/perf/perf.tab.ts:51
+#: src/features/perf/perf.tab.ts:49
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "Tab Perf cần quyền Settings (base.group_system) để đọc ir.profile."
 
-#: src/features/perf/perf.tab.ts:79
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:262
 msgid "Every session"
 msgstr "Mọi phiên"
 
-#: src/features/perf/perf.tab.ts:91
-msgid "Profile session"
-msgstr "Phiên profile"
-
-#: src/features/perf/perf.tab.ts:92
-msgid "Filter requests…"
-msgstr "Lọc request…"
-
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:87
 msgid "Read the profiles again"
 msgstr "Đọc lại các profile"
 
-#: src/features/perf/perf.tab.ts:97
+#: src/features/perf/perf.tab.ts:90
 msgid "Group by method"
 msgstr "Nhóm theo phương thức"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:91
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "Nhóm request theo model và phương thức, hoặc theo route nếu không có"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Static files (%s)"
 msgstr "File tĩnh (%s)"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "Script, ảnh, manifest…: không có gì để tối ưu trong module"
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:95
+msgid "Filter requests…"
+msgstr "Lọc request…"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s request"
+msgstr "%s request"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s requests"
+msgstr "%s request"
+
+#: src/features/perf/perf.tab.ts:95
+msgid "%s of %s requests"
+msgstr "%s / %s request"
+
+#: src/features/perf/perf.tab.ts:96
+msgid "Profile session"
+msgstr "Phiên profile"
+
+#: src/features/perf/perf.tab.ts:101
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "Đang ghi: làm thao tác bị chậm trên trang Odoo, rồi bấm ⟳."
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:101
 msgid "No request in this session."
 msgstr "Phiên này chưa có request nào."
 
-#: src/features/perf/perf.tab.ts:114
+#: src/features/perf/perf.tab.ts:106
 msgid "Click a request to see where its time goes."
 msgstr "Bấm vào một request để xem thời gian của nó tiêu vào đâu."
 
-#: src/features/perf/perf.tab.ts:118
+#: src/features/perf/perf.tab.ts:110
 msgid "baseline"
 msgstr "mốc"
 
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "At"
 msgstr "Lúc"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s nhóm"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s nhóm"
 
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s request"
-msgstr "%s request"
-
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s requests"
-msgstr "%s request"
-
-#: src/features/perf/perf.tab.ts:136
+#: src/features/perf/perf.tab.ts:128
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "Mở một nhóm, rồi chọn request để xem SQL, mốc so sánh và flame graph."
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Method / route"
 msgstr "Phương thức / route"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Sum of times"
 msgstr "Tổng thời gian"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Median"
 msgstr "Trung vị"
 
-#: src/features/perf/perf.tab.ts:146
-#: src/features/perf/perf.tab.ts:153
+#: src/features/perf/perf.tab.ts:138
+#: src/features/perf/perf.tab.ts:145
 msgid "Request"
 msgstr "Request"
 
-#: src/features/perf/perf.tab.ts:160
+#: src/features/perf/perf.tab.ts:152
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "Đã tải %s profile mới nhất (giới hạn %s), không tính request của panel và file tĩnh đang ẩn. Tổng thời gian không phải thời gian tải trang."
 
-#: src/features/perf/perf.tab.ts:161
+#: src/features/perf/perf.tab.ts:153
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "Route không có model và phương thức trong URL được nhóm theo đường dẫn."
 
-#: src/features/perf/perf.tab.ts:174
+#: src/features/perf/perf.tab.ts:166
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "Quay lại và làm mới (⟳): request chậm nhất ở trên cùng; bấm vào một request để xem vì sao."
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Recording"
 msgstr "Đang ghi"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Off"
 msgstr "Tắt"
 
-#: src/features/perf/perf.tab.ts:176
+#: src/features/perf/perf.tab.ts:168
 msgid "since %s"
 msgstr "từ %s"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Stop Profiling"
 msgstr "Tắt profiling"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Start Profiling"
 msgstr "Bật profiling"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:196
 msgid "Collect:"
 msgstr "Thu thập:"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:197
 msgid "Every query, its time and stack: always"
 msgstr "Mọi câu SQL, thời gian và stack: luôn bật"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Python stacks"
 msgstr "Stack Python"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "Lấy mẫu stack Python vài ms một lần, cho flame graph"
 
-#: src/features/perf/perf.tab.ts:207
+#: src/features/perf/perf.tab.ts:199
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "Các directive QWeb được render và thời gian (báo cáo, trang website)"
 
-#: src/features/perf/perf.tab.ts:209
+#: src/features/perf/perf.tab.ts:201
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "Mỗi request của phiên này ghi một ir.profile; request của panel không được liệt kê."
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Allowed on this database until %s."
 msgstr "Database cho phép profiling tới %s."
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "Database chưa cho phép profiling: Bật profiling sẽ hỏi cho phép bao lâu."
 
-#: src/features/perf/perf.tab.ts:218
+#: src/features/perf/perf.tab.ts:210
 msgid "Cannot change what the profiler collects."
 msgstr "Không đổi được các collector của profiler."
 
-#: src/features/perf/perf.tab.ts:224
+#: src/features/perf/perf.tab.ts:216
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "Database chưa cho phép profiling. Cho phép trong:"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "5 minutes"
 msgstr "5 phút"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 hour"
 msgstr "1 giờ"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 day"
 msgstr "1 ngày"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:218
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(ghi base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:223
 msgid "Profiling"
 msgstr "Đang profile"
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:228
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "Đã gửi (HTTP %s), nhưng không tìm thấy profile của nó."
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s câu SQL · đã mở bên dưới"
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s câu SQL · đã mở bên dưới"
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:244
 msgid "Profiled"
 msgstr "Đã profile"
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:251
 msgid "Nothing to delete."
 msgstr "Không có gì để xoá."
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: xoá %s profile (ir.profile)? Gồm cả profile của panel, vốn không hiện trong danh sách."
 
-#: src/features/perf/perf.tab.ts:267
+#: src/features/perf/perf.tab.ts:259
 msgid "Delete profiles:"
 msgstr "Xoá profile:"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session (%s)"
 msgstr "Phiên này (%s)"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session"
 msgstr "Phiên này"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Mine"
 msgstr "Của tôi"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Your sessions"
 msgstr "Các phiên của bạn"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Every session of %s"
 msgstr "Mọi phiên của %s"
 
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:262
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "Mọi profile trong database (dù sao Odoo cũng tự xoá sau 30 ngày)"
 
@@ -2586,7 +2592,7 @@ msgid "Record #%s: %s"
 msgstr "Bản ghi #%s: %s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "Một field compute bị lỗi: chỉ hiện giá trị stored."
 
@@ -2659,29 +2665,29 @@ msgstr "Lọc field"
 msgid "Filter name / label / value / type / module"
 msgstr "Lọc tên / nhãn / giá trị / kiểu / module"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tpl.html:74
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tpl.html:72
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Field"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Type"
 msgstr "Kiểu"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Definition"
 msgstr "Định nghĩa"
 
-#: src/features/record/record.tab.ts:145
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Cột module và index cần quyền Access Rights (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:146
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "Không lấy được module và index: %s"
 
@@ -2702,49 +2708,49 @@ msgstr "Quan hệ"
 msgid "Required"
 msgstr "Bắt buộc"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy as JSON"
 msgstr "Copy dạng JSON"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy the values of the record as JSON"
 msgstr "Copy giá trị của bản ghi dưới dạng JSON"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:51
 msgid "Compare selected"
 msgstr "So sánh bản ghi đang chọn"
 
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:52
 msgid "Compare with pinned"
 msgstr "So sánh với bản ghi đã ghim"
 
-#: src/features/record/record.tpl.html:55
+#: src/features/record/record.tpl.html:53
 msgid "Pin current record"
 msgstr "Ghim bản ghi hiện tại"
 
-#: src/features/record/record.tpl.html:56
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:54
 msgid "Clear pin"
 msgstr "Bỏ ghim"
 
-#: src/features/record/record.tpl.html:58
+#: src/features/record/record.tpl.html:56
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "Chọn 2–5 bản ghi đã lưu trong danh sách hoặc kanban, hoặc ghim một bản ghi rồi mở bản ghi khác. Không so sánh thay đổi chưa lưu; Tải lại dữ liệu sẽ bỏ ghim."
 
-#: src/features/record/record.tpl.html:67
-#: src/features/record/record.tpl.html:67
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Filter field name / label / type"
 msgstr "Lọc tên field / nhãn / kiểu"
 
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tpl.html:67
 msgid "Differences only"
 msgstr "Chỉ hiện khác biệt"
 
-#: src/features/record/record.tpl.html:78
+#: src/features/record/record.tpl.html:76
 msgid "No matching fields."
 msgstr "Không có field phù hợp."
 
-#: src/features/record/record.tpl.html:79
+#: src/features/record/record.tpl.html:77
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Không liệt kê field bạn không có quyền xem. Chỉ hiện khác biệt vẫn giữ giá trị chưa xác định. Dữ liệu nhị phân được so theo kích thước, không theo nội dung."
 
@@ -2756,23 +2762,27 @@ msgstr "Không rõ chữ ký của %s.%s: ids và tên tham số được đoán
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 chỉ nhận tham số có tên: hãy đổi tên %s."
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Slow (≥ 1 s)"
 msgstr "Chậm (≥ 1 giây)"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Errors"
 msgstr "Lỗi"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:43
 msgid "RPC status"
 msgstr "Trạng thái RPC"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:45
+msgid "Filter model / method"
+msgstr "Lọc model / method"
+
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Method · model · duration"
 msgstr "Method · model · thời gian"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Time · route"
 msgstr "Giờ · route"
 
@@ -2825,55 +2835,51 @@ msgstr "call_kw: API JSON-2 (/json/2), API key của user này trong $ODOO_API_K
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API ngoài (execute_kw), API key của user này trong $ODOO_API_KEY. Route khác: cookie session_id trong $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tpl.html:6
-msgid "Filter model / method"
-msgstr "Lọc model / method"
-
-#: src/features/rpc/rpc.tpl.html:8
-#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:7
+#: src/features/rpc/rpc.tpl.html:33
 msgid "New Request"
 msgstr "Request mới"
 
-#: src/features/rpc/rpc.tpl.html:25
+#: src/features/rpc/rpc.tpl.html:24
 msgid "No RPC yet. Use the Odoo page to record some."
 msgstr "Chưa có RPC nào. Thao tác trên trang Odoo để ghi lại."
 
-#: src/features/rpc/rpc.tpl.html:26
+#: src/features/rpc/rpc.tpl.html:25
 msgid "Calls Odoo answers from its cache (views, actions…) are not logged."
 msgstr "Lời gọi Odoo trả lời từ cache (view, action…) không được ghi lại."
 
-#: src/features/rpc/rpc.tpl.html:35
-#: src/features/rpc/rpc.tpl.html:35
+#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:34
 #: src/features/security/security.tpl.html:43
 #: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "Đóng"
 
-#: src/features/rpc/rpc.tpl.html:57
+#: src/features/rpc/rpc.tpl.html:56
 msgid "Why was it blocked? → Security"
 msgstr "Vì sao bị chặn? → Security"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Profile → Perf"
 msgstr "Profile → Perf"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
 msgstr "Gửi lại với profiler của Odoo: SQL, dòng Python sinh ra từng truy vấn, nghi vấn N+1"
 
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:66
 msgid "Route"
 msgstr "Route"
 
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:69
 msgid "Send"
 msgstr "Gửi"
 
-#: src/features/rpc/rpc.tpl.html:71
+#: src/features/rpc/rpc.tpl.html:70
 msgid "Ctrl/⌘ + Enter"
 msgstr "Ctrl/⌘ + Enter"
 
-#: src/features/rpc/rpc.tpl.html:89
+#: src/features/rpc/rpc.tpl.html:88
 msgid "Copy as cURL"
 msgstr "Copy dạng cURL"
 
@@ -2954,13 +2960,13 @@ msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Đang thử %s ở mọi view của tab: chỉ mô phỏng, chưa ghi gì."
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
 msgid "Add %s to %s?"
 msgstr "Thêm %s cho %s?"
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
+#: src/features/security/security.groups.ts:226
 msgid "Add to %s"
 msgstr "Thêm cho %s"
 
@@ -3004,7 +3010,7 @@ msgid "Rules"
 msgstr "Rule"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 #: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "Số user"
@@ -3017,248 +3023,254 @@ msgstr "Khác"
 msgid "%s has %s"
 msgstr "%s có %s"
 
-#: src/features/security/security.groups.ts:69
-msgid "Filter groups…"
-msgstr "Lọc nhóm…"
-
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Their groups"
 msgstr "Nhóm của hai user"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Groups of %s"
 msgstr "Nhóm của %s"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "All groups"
 msgstr "Tất cả nhóm"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:74
+msgid "Filter groups…"
+msgstr "Lọc nhóm…"
+
+#: src/features/security/security.groups.ts:74
+msgid "%s of %s groups"
+msgstr "%s / %s nhóm"
+
+#: src/features/security/security.groups.ts:114
 msgid "Open this group"
 msgstr "Mở nhóm này"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:114
 msgid "none"
 msgstr "không có"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "Inheritance"
 msgstr "Kế thừa"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "brings %s · brought by %s"
 msgstr "kéo theo %s · được kéo theo bởi %s"
 
-#: src/features/security/security.groups.ts:120
+#: src/features/security/security.groups.ts:116
 msgid "Brings (implied groups)"
 msgstr "Kéo theo (nhóm ngầm định)"
 
-#: src/features/security/security.groups.ts:121
+#: src/features/security/security.groups.ts:117
 msgid "Brought by (groups implying it)"
 msgstr "Được kéo theo bởi (nhóm bao gồm nhóm này)"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s model"
 msgstr "%s model"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s models"
 msgstr "%s model"
 
-#: src/features/security/security.groups.ts:125
+#: src/features/security/security.groups.ts:121
 msgid "Reading the ACLs needs Access Rights (base.group_erp_manager)."
 msgstr "Đọc ACL cần quyền Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.groups.ts:126
+#: src/features/security/security.groups.ts:122
 msgid "This group grants no ACL of its own."
 msgstr "Nhóm này không tự cấp ACL nào."
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "This group may %s"
 msgstr "Nhóm này được %s"
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "Not granted by this group"
 msgstr "Nhóm này không cấp"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rule"
 msgstr "%s rule"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rules"
 msgstr "%s rule"
 
-#: src/features/security/security.groups.ts:136
+#: src/features/security/security.groups.ts:132
 msgid "Reading the rules needs Access Rights (base.group_erp_manager)."
 msgstr "Đọc rule cần quyền Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.groups.ts:137
+#: src/features/security/security.groups.ts:133
 msgid "This group carries no record rule."
 msgstr "Nhóm này không có record rule nào."
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 msgid "The rule covers this operation"
 msgstr "Rule áp cho thao tác này"
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 #: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "Rule không áp cho thao tác này"
 
-#: src/features/security/security.groups.ts:144
+#: src/features/security/security.groups.ts:140
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Rule"
 msgstr "Rule"
 
-#: src/features/security/security.groups.ts:145
+#: src/features/security/security.groups.ts:141
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "Bản ghi phải khớp mọi rule toàn cục và một rule nhóm của user. Bấm vào rule để xem domain, đánh giá với %s."
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s user"
 msgstr "%s user"
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s users"
 msgstr "%s user"
 
-#: src/features/security/security.groups.ts:151
+#: src/features/security/security.groups.ts:147
 msgid "%s · look at this user"
 msgstr "%s · xem user này"
 
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 msgid "No user."
 msgstr "Không có user nào."
 
-#: src/features/security/security.groups.ts:156
+#: src/features/security/security.groups.ts:152
 msgid "If added to %s"
 msgstr "Nếu thêm cho %s"
 
-#: src/features/security/security.groups.ts:159
+#: src/features/security/security.groups.ts:155
 msgid "No new right on any model."
 msgstr "Không thêm quyền trên model nào."
 
-#: src/features/security/security.groups.ts:167
+#: src/features/security/security.groups.ts:163
 msgid "● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details."
 msgstr "● đặt trực tiếp cho user · ◐ ngầm định qua nhóm khác · + đang thử · ○ không có. ACL: số model nhóm mở. Bấm vào nhóm để xem chi tiết."
 
-#: src/features/security/security.groups.ts:168
+#: src/features/security/security.groups.ts:164
 msgid "Risks of %s"
 msgstr "Rủi ro của %s"
 
-#: src/features/security/security.groups.ts:198
+#: src/features/security/security.groups.ts:194
 msgid "Being tried"
 msgstr "Đang thử"
 
-#: src/features/security/security.groups.ts:199
+#: src/features/security/security.groups.ts:195
 msgid "Set on %s"
 msgstr "Đặt trực tiếp cho %s"
 
-#: src/features/security/security.groups.ts:200
+#: src/features/security/security.groups.ts:196
 msgid "Implied by %s"
 msgstr "Ngầm định qua %s"
 
-#: src/features/security/security.groups.ts:201
+#: src/features/security/security.groups.ts:197
 #: src/features/security/security.model.ts:24
 #: src/features/security/security.record.ts:77
 #: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s không có nhóm này"
 
-#: src/features/security/security.groups.ts:207
+#: src/features/security/security.groups.ts:203
 msgid "being tried (simulated, nothing written)"
 msgstr "đang thử (chỉ mô phỏng, chưa ghi gì)"
 
-#: src/features/security/security.groups.ts:209
+#: src/features/security/security.groups.ts:205
 msgid "set on them"
 msgstr "đặt trực tiếp"
 
-#: src/features/security/security.groups.ts:210
+#: src/features/security/security.groups.ts:206
 msgid "has it through %s"
 msgstr "có qua %s"
 
-#: src/features/security/security.groups.ts:211
+#: src/features/security/security.groups.ts:207
 msgid "doesn't have it"
 msgstr "không có"
 
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:217
 msgid "Stop trying it"
 msgstr "Thôi thử nhóm này"
 
-#: src/features/security/security.groups.ts:224
+#: src/features/security/security.groups.ts:220
 msgid "To take it away, remove the group bringing it."
 msgstr "Muốn bỏ nhóm này, hãy gỡ nhóm đang kéo theo nó."
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove from %s"
 msgstr "Gỡ khỏi %s"
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove %s from %s?"
 msgstr "Gỡ %s khỏi %s?"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 msgid "Try on %s"
 msgstr "Thử cho %s"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 #: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Mô phỏng nhóm này ở mọi view của tab, không ghi gì"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Copy the groups of %s"
 msgstr "Sao chép nhóm của %s"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Same groups set on both."
 msgstr "Hai user có cùng các nhóm đặt trực tiếp."
 
-#: src/features/security/security.groups.ts:250
+#: src/features/security/security.groups.ts:246
 msgid "Added"
 msgstr "Được thêm"
 
-#: src/features/security/security.groups.ts:251
+#: src/features/security/security.groups.ts:247
 msgid "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 msgstr "Bị gỡ nếu chọn \"Đặt giống hệt\", giữ lại nếu chọn \"Chỉ thêm các nhóm còn thiếu\""
 
-#: src/features/security/security.groups.ts:254
+#: src/features/security/security.groups.ts:250
 msgid "Change the groups of %s?"
 msgstr "Thay đổi nhóm của %s?"
 
-#: src/features/security/security.groups.ts:255
+#: src/features/security/security.groups.ts:251
 msgid "Add: %s"
 msgstr "Thêm: %s"
 
-#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:252
 msgid "Remove: %s"
 msgstr "Gỡ: %s"
 
-#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:253
 msgid "Warning: the user type changes (one is a portal user, the other is not)."
 msgstr "Lưu ý: loại user sẽ thay đổi (một người là user portal, người kia thì không)."
 
-#: src/features/security/security.groups.ts:260
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:256
 msgid "Add only the missing ones (%s)"
 msgstr "Chỉ thêm các nhóm còn thiếu (%s)"
 
-#: src/features/security/security.groups.ts:261
-#: src/features/security/security.groups.ts:261
+#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:257
 msgid "Make them the same (+%s, −%s)"
 msgstr "Đặt giống hệt (+%s, −%s)"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Copy the groups of %s onto %s"
 msgstr "Sao chép nhóm của %s sang %s"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Group set on the user"
 msgstr "Nhóm đặt cho user"
 
@@ -3485,147 +3497,147 @@ msgstr "%s record rule quyết định %s thấy những bản ghi nào"
 msgid "Custom models (no module)"
 msgstr "Model tự tạo (không thuộc module)"
 
-#: src/features/security/security.models.ts:89
-msgid "%s of %s models"
-msgstr "%s / %s model"
+#: src/features/security/security.models.ts:96
+msgid "Only what the tried groups add"
+msgstr "Chỉ phần nhóm đang thử thêm vào"
 
-#: src/features/security/security.models.ts:92
+#: src/features/security/security.models.ts:97
+msgid "Only differences"
+msgstr "Chỉ chỗ khác nhau"
+
+#: src/features/security/security.models.ts:98
 msgid "Filter models or modules…"
 msgstr "Lọc model hoặc module…"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:98
+msgid "%s of %s models"
+msgstr "%s / %s model"
+
+#: src/features/security/security.models.ts:99
 msgid "Expand All"
 msgstr "Mở tất cả"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:99
 msgid "Show the models of every module"
 msgstr "Hiện model của mọi module"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Collapse All"
 msgstr "Thu gọn tất cả"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Fold every module back to its line"
 msgstr "Thu gọn mọi module về một dòng"
 
 #: src/features/security/security.models.ts:103
-msgid "Only what the tried groups add"
-msgstr "Chỉ phần nhóm đang thử thêm vào"
-
-#: src/features/security/security.models.ts:103
-msgid "Only differences"
-msgstr "Chỉ chỗ khác nhau"
-
-#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "Mỗi ô: %s | %s. ✓ có ACL cấp quyền, · không có. Rule: số record rule giới hạn bản ghi. Bấm vào model để xem lý do."
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:104
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ có ACL cấp quyền, · không có, +✓ do nhóm đang thử thêm. Rule: số record rule giới hạn bản ghi. Bấm vào model để xem lý do."
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s every operation"
 msgstr "%s đủ mọi thao tác"
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s read only"
 msgstr "%s chỉ đọc"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s some operations"
 msgstr "%s một số thao tác"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s limited by rules"
 msgstr "%s bị rule giới hạn"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s can %s %s."
 msgstr "%s được %s %s."
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s has no access to %s."
 msgstr "%s không có quyền gì trên %s."
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:125
 msgid "Not %s."
 msgstr "Không được %s."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rule limits the records."
 msgstr "%s record rule giới hạn các bản ghi."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rules limit the records."
 msgstr "%s record rule giới hạn các bản ghi."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "No record rule: every record."
 msgstr "Không có record rule: mọi bản ghi."
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "%s: %s."
 msgstr "%s: %s."
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "no access"
 msgstr "không có quyền"
 
-#: src/features/security/security.models.ts:135
+#: src/features/security/security.models.ts:133
 msgid "Every user (an ACL without a group)"
 msgstr "Mọi user (ACL không gắn nhóm)"
 
-#: src/features/security/security.models.ts:136
+#: src/features/security/security.models.ts:134
 msgid "being tried"
 msgstr "đang thử"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "This ACL grants %s"
 msgstr "ACL này cấp quyền %s"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Not granted by this ACL"
 msgstr "ACL này không cấp"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "global: applies to every user"
 msgstr "toàn cục: áp dụng cho mọi user"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "for the group %s"
 msgstr "cho nhóm %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Limits the records for %s"
 msgstr "Giới hạn bản ghi khi %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Doesn't apply to %s"
 msgstr "Không áp dụng khi %s"
 
-#: src/features/security/security.models.ts:152
+#: src/features/security/security.models.ts:150
 msgid "Access rights (ACL): who grants what"
 msgstr "Quyền truy cập (ACL): ai cấp quyền gì"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "Granted by"
 msgstr "Được cấp bởi"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "Các nhóm của user này không có ACL nào cấp quyền trên model này."
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "Chỉ cần một ACL ở trên cấp quyền là thao tác được phép."
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Record rules: which records"
 msgstr "Record rule: những bản ghi nào"
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "Bản ghi phải khớp mọi rule toàn cục và ít nhất một rule nhóm. Bấm vào rule để xem domain."
 
@@ -3653,7 +3665,7 @@ msgid "Simulating another user or tried groups needs Access Rights (base.group_e
 msgstr "Mô phỏng user khác hoặc nhóm đang thử cần quyền Access Rights (base.group_erp_manager)."
 
 #: src/features/security/security.record.ts:40
-#: src/features/security/security.tab.ts:63
+#: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "Model này"
 
@@ -3938,23 +3950,31 @@ msgstr "Key"
 msgid "Copy the value"
 msgstr "Sao chép giá trị"
 
-#: src/features/security/security.system.ts:95
+#: src/features/security/security.system.ts:93
 msgid "Filter key / value"
 msgstr "Lọc key / giá trị"
 
-#: src/features/security/security.system.ts:96
+#: src/features/security/security.system.ts:93
+msgid "%s parameter"
+msgstr "%s tham số"
+
+#: src/features/security/security.system.ts:93
+msgid "%s parameters"
+msgstr "%s tham số"
+
+#: src/features/security/security.system.ts:93
 msgid "%s of %s parameters"
 msgstr "%s / %s tham số"
 
-#: src/features/security/security.system.ts:107
+#: src/features/security/security.system.ts:104
 msgid "Raw data"
 msgstr "Dữ liệu thô"
 
-#: src/features/security/security.system.ts:108
+#: src/features/security/security.system.ts:105
 msgid "Check Again"
 msgstr "Kiểm tra lại"
 
-#: src/features/security/security.tab.ts:62
+#: src/features/security/security.tab.ts:59
 msgid "By model"
 msgstr "Theo model"
 
@@ -3970,31 +3990,31 @@ msgstr "Áp dụng"
 msgid "Discard"
 msgstr "Bỏ thử"
 
-#: src/features/security/security.tpl.html:61
+#: src/features/security/security.tpl.html:56
 msgid "Diagnose an access error message"
 msgstr "Chẩn đoán thông báo lỗi phân quyền"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "Dán nội dung hộp thoại lỗi (chế độ debug có thêm bản ghi và rule)"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Access error message"
 msgstr "Thông báo lỗi phân quyền"
 
-#: src/features/security/security.tpl.html:64
+#: src/features/security/security.tpl.html:59
 msgid "Diagnose"
 msgstr "Chẩn đoán"
 
-#: src/features/security/security.tpl.html:71
+#: src/features/security/security.tpl.html:66
 msgid "As written"
 msgstr "Domain gốc"
 
-#: src/features/security/security.tpl.html:72
+#: src/features/security/security.tpl.html:67
 msgid "For the user"
 msgstr "Với user"
 
-#: src/features/security/security.tpl.html:90
+#: src/features/security/security.tpl.html:80
 msgid "No issue found."
 msgstr "Không phát hiện vấn đề."
 
@@ -4050,86 +4070,94 @@ msgstr "không đánh giá được: %s"
 msgid "Log in as %s in an incognito window"
 msgstr "Đăng nhập thành %s trong cửa sổ ẩn danh"
 
-#: src/features/translations/translations.find.ts:29
+#: src/features/translations/translations.find.ts:26
+msgid "Text on the page"
+msgstr "Chữ trên trang"
+
+#: src/features/translations/translations.find.ts:26
+msgid "A text shown on the page, e.g. Confirm Order"
+msgstr "Một chữ đang hiện trên trang, vd. Xác nhận đơn"
+
+#: src/features/translations/translations.find.ts:32
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "Gõ hoặc chọn một chữ trên trang để xem nguồn và nơi sửa."
 
-#: src/features/translations/translations.find.ts:36
+#: src/features/translations/translations.find.ts:40
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "Bấm vào một chữ trên trang… (Esc để huỷ)"
 
-#: src/features/translations/translations.find.ts:39
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.find.ts:43
+#: src/features/translations/translations.tpl.html:19
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "Chọn trên trang"
 
-#: src/features/translations/translations.find.ts:58
+#: src/features/translations/translations.find.ts:62
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "Field %s: file .po của module (model:ir.model.fields…), hoặc Cài đặt › Kỹ thuật › Field"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:67
 msgid "Translate the action's name in Odoo or in the module's .po"
 msgstr "Dịch tên action trong Odoo hoặc trong file .po của module"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "contains the text"
 msgstr "có chứa chữ này"
 
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Field label"
 msgstr "Nhãn field"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Selection"
 msgstr "Giá trị selection"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "Menu"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "Dịch tên menu trong Odoo hoặc trong file .po của module"
 
-#: src/features/translations/translations.find.ts:72
+#: src/features/translations/translations.find.ts:76
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "Action"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:77
 msgid "Edit it in Translations › Record"
 msgstr "Sửa ở Translations › Record"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:78
 msgid "Edit it in Translations › View"
 msgstr "Sửa ở Translations › View"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 #: src/features/translations/translations.record.ts:37
 #: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "Nguồn"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "English (source)"
 msgstr "Tiếng Anh (gốc)"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "Where to change it"
 msgstr "Sửa ở đâu"
 
-#: src/features/translations/translations.find.ts:80
+#: src/features/translations/translations.find.ts:84
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "Không tìm thấy trong %s: có thể là chữ trong code chưa dịch, dữ liệu của bản ghi khác, hoặc chữ ghép từ nhiều phần (hãy chọn một phần nhỏ hơn)."
 
-#: src/features/translations/translations.find.ts:81
+#: src/features/translations/translations.find.ts:85
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "Chưa tìm trong view: đọc view cần quyền Settings (base.group_system)."
 
-#: src/features/translations/translations.find.ts:82
+#: src/features/translations/translations.find.ts:86
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "Ngôn ngữ của bạn là tiếng Anh: chữ trong code không có bản dịch. Đổi ở Translations › Ngôn ngữ."
 
@@ -4179,43 +4207,43 @@ msgstr "Bật %s và nạp bản dịch cho mọi module đã cài?"
 msgid "Yours"
 msgstr "Của bạn"
 
-#: src/features/translations/translations.langs.ts:55
+#: src/features/translations/translations.langs.ts:53
 msgid "Find a language to activate…"
 msgstr "Tìm ngôn ngữ để bật…"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s language found"
 msgstr "Tìm thấy %s ngôn ngữ"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s languages found"
 msgstr "Tìm thấy %s ngôn ngữ"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active language"
 msgstr "%s ngôn ngữ đang bật"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active languages"
 msgstr "%s ngôn ngữ đang bật"
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "You are seeing Odoo in %s."
 msgstr "Bạn đang xem Odoo bằng %s."
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "Back to %s"
 msgstr "Trở về %s"
 
-#: src/features/translations/translations.langs.ts:71
+#: src/features/translations/translations.langs.ts:68
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "Số user: user nội bộ dùng ngôn ngữ này. Cập nhật nạp lại bản dịch từ các module, như khi nâng cấp module."
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Active"
 msgstr "Đang bật"
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Not active"
 msgstr "Chưa bật"
 
@@ -4256,7 +4284,7 @@ msgid "base.language.export, tgz"
 msgstr "base.language.export, tgz"
 
 #: src/features/translations/translations.modules.ts:68
-#: src/features/translations/translations.tab.ts:39
+#: src/features/translations/translations.tab.ts:38
 msgid "Languages"
 msgstr "Ngôn ngữ"
 
@@ -4313,7 +4341,7 @@ msgid ", replacing the existing translations"
 msgstr ", ghi đè bản dịch hiện có"
 
 #: src/features/translations/translations.modules.ts:166
-#: src/features/translations/translations.tpl.html:59
+#: src/features/translations/translations.tpl.html:54
 msgid "Import"
 msgstr "Nhập"
 
@@ -4341,72 +4369,67 @@ msgstr "%s · dịch theo từng cụm (%s cụm)"
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ chưa dịch: Odoo hiện giá trị tiếng Anh. Bấm vào một dòng để sửa."
 
-#: src/features/translations/translations.tab.ts:35
+#: src/features/translations/translations.tab.ts:34
 msgid "Find a text"
 msgstr "Tìm một chữ"
 
-#: src/features/translations/translations.tab.ts:38
+#: src/features/translations/translations.tab.ts:37
 msgid "Modules (.po)"
 msgstr "Module (.po)"
 
-#: src/features/translations/translations.tpl.html:23
-msgid "Text on the page"
-msgstr "Chữ trên trang"
-
-#: src/features/translations/translations.tpl.html:23
-#: src/features/translations/translations.tpl.html:23
-msgid "A text shown on the page, e.g. Confirm Order"
-msgstr "Một chữ đang hiện trên trang, vd. Xác nhận đơn"
-
-#: src/features/translations/translations.tpl.html:24
-msgid "Find"
-msgstr "Tìm"
-
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.tpl.html:19
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "Bấm vào một chữ trên trang Odoo (Esc để huỷ)"
 
-#: src/features/translations/translations.tpl.html:34
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.tpl.html:20
+msgid "Find"
+msgstr "Tìm"
+
+#: src/features/translations/translations.tpl.html:29
+#: src/features/translations/translations.ui.ts:49
 msgid "Save Translations"
 msgstr "Lưu bản dịch"
 
-#: src/features/translations/translations.tpl.html:45
-#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:40
+#: src/features/translations/translations.tpl.html:40
 msgid "Add a module: name or title…"
 msgstr "Thêm module: tên kỹ thuật hoặc tên hiển thị…"
 
-#: src/features/translations/translations.tpl.html:56
+#: src/features/translations/translations.tpl.html:51
 msgid ".po file"
 msgstr "File .po"
 
-#: src/features/translations/translations.tpl.html:57
+#: src/features/translations/translations.tpl.html:52
 msgid "Language of the file"
 msgstr "Ngôn ngữ của file"
 
-#: src/features/translations/translations.tpl.html:58
+#: src/features/translations/translations.tpl.html:53
 msgid "Replace the existing translations"
 msgstr "Ghi đè bản dịch hiện có"
 
-#: src/features/translations/translations.ui.ts:26
+#: src/features/translations/translations.ui.ts:25
 msgid "Not translated in %s"
 msgstr "Chưa dịch sang %s"
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:48
 msgid "Nothing changed."
 msgstr "Chưa có gì thay đổi."
 
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.ui.ts:49
 msgid "Save the translations in %s?"
 msgstr "Lưu bản dịch cho %s?"
 
 #: src/features/translations/translations.ui.ts:103
-msgid "Filter the texts…"
-msgstr "Lọc chữ…"
-
-#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "Đã dịch đủ."
+
+#: src/features/translations/translations.ui.ts:105
+msgid "Only missing translations"
+msgstr "Chỉ bản dịch còn thiếu"
+
+#: src/features/translations/translations.ui.ts:107
+msgid "Filter the texts…"
+msgstr "Lọc chữ…"
 
 #: src/features/translations/translations.ui.ts:107
 msgid "%s text"
@@ -4419,10 +4442,6 @@ msgstr "%s chữ"
 #: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s / %s chữ"
-
-#: src/features/translations/translations.ui.ts:109
-msgid "Only missing translations"
-msgstr "Chỉ bản dịch còn thiếu"
 
 #: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
@@ -4703,7 +4722,7 @@ msgstr "ẩn"
 msgid "not shown"
 msgstr "không hiển thị"
 
-#: src/features/view/view.field.ts:203
+#: src/features/view/view.field.ts:202
 msgid "Filter name / label / widget"
 msgstr "Lọc tên / nhãn / widget"
 
@@ -4835,17 +4854,17 @@ msgstr "Không đọc được phiên bản Odoo (%s)."
 msgid "not %s"
 msgstr "trừ %s"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s field"
 msgstr "%s field"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s fields"
 msgstr "%s field"
 
-#: src/ui/cards.ts:99
-msgid "%s/%s fields"
-msgstr "%s/%s field"
+#: src/ui/cards.ts:100
+msgid "%s of %s fields"
+msgstr "%s / %s field"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"

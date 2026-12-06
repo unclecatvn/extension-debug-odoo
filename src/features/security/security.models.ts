@@ -7,14 +7,14 @@
 // their domain). Needs Access Rights (base.group_erp_manager).
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
-import { fill, filterBox } from '../../ui/cards.ts';
-import { note, toolbar } from '../../ui/parts.ts';
+import { fill } from '../../ui/cards.ts';
+import { filterBar, note } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { groupGraph, readAllRules, readDefiningModules, readModels, readModuleTitles, type GroupGraph, type Simulated } from './security.data.ts';
 import { accessLevel, accessSummary, firstModule, modelRights, type AclRow, type ModelRights } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, matrix, type MxRow, type MxSection } from '../../ui/matrix.ts';
-import { box, button, domainDetail, modeHeads, modeLabel, title, tpl } from './security.ui.ts';
+import { box, button, domainDetail, modeHeads, modeLabel, title } from './security.ui.ts';
 
 type RuleRow = NonNullable<Awaited<ReturnType<typeof readAllRules>>>[number];
 
@@ -80,32 +80,30 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     const table = matrix(_t('Model'), [...modeHeads(), _t('Rules')], sections, -1, false, undefined, [modeHeads().length]);
     table.classList.add('by-model');
 
-    // filter, fold / unfold every module, only differences / only what the tried groups add
-    const bar = toolbar();
-    const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
+    // filter, only differences / only what the tried groups add, fold / unfold every module
     let only = '';
     const apply = () => {
-      const n = filterMatrix(table, f.input.value, (r) => !only || (r.dataset.tags ?? '').split(' ').includes(only));
-      count.textContent = _t('%s of %s models', n, ids.length);
+      f.count(filterMatrix(table, f.input.value, (r) => !only || (r.dataset.tags ?? '').split(' ').includes(only)), ids.length);
       if (only) foldAll(false); // what the chip keeps shows at once
     };
-    const f = filterBox([], _t('Filter models or modules…'));
-    f.input.addEventListener('input', apply);
     const foldAll = (fold: boolean) => { for (const t of table.tBodies) if (t.classList.contains('foldable')) t.classList.toggle('folded', fold); };
+    const toggles: HTMLButtonElement[] = [];
     const toggle = (mark: 'added' | 'differs', text: string) => {
-      const b = button(text, () => { only = only === mark ? '' : mark; for (const x of bar.querySelectorAll('.chip[aria-pressed]')) x.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-pressed', String(only === mark)); apply(); }, 'chip');
+      const b = button(text, () => { only = only === mark ? '' : mark; for (const x of toggles) x.setAttribute('aria-pressed', String(x === b && only === mark)); apply(); }, 'chip');
       b.setAttribute('aria-pressed', 'false');
-      return b;
+      toggles.push(b);
     };
-    bar.append(f.input,
+    if (sim.tried.size) toggle('added', _t('Only what the tried groups add'));
+    if (theirs) toggle('differs', _t('Only differences'));
+    const f = filterBar({ field: _t('Filter models or modules…'), count: [N_('%s model'), N_('%s models'), N_('%s of %s models')], chips: toggles, actions: [
       button(_t('Expand All'), () => foldAll(false), 'chip', _t('Show the models of every module')),
-      button(_t('Collapse All'), () => foldAll(true), 'chip', _t('Fold every module back to its line')),
-      ...(sim.tried.size ? [toggle('added', _t('Only what the tried groups add'))] : []), ...(theirs ? [toggle('differs', _t('Only differences'))] : []), count);
+      button(_t('Collapse All'), () => foldAll(true), 'chip', _t('Fold every module back to its line'))] });
+    f.input.addEventListener('input', apply);
     apply();
     const legend = note(theirs ? _t('Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why.', sim.user.name, other!.user.name)
       : _t('✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why.'));
     legend.classList.add('legend');
-    return box(bar, table, legend);
+    return box(f.bar, table, legend);
   }, 'rows');
 }
 

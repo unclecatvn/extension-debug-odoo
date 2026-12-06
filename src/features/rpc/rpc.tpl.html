@@ -1,9 +1,8 @@
 <!-- features/rpc/rpc.tab.ts: the RPC tab (styles: ui/panel.css). data-ref: filled by the code, text only. -->
 
-<!-- Top of the tab: text filter, Clear, New Request; the status filter (segmented) and column names are added by the code. -->
-<template data-tpl="toolbar">
-  <div class="toolbar" data-ref="bar">
-    <input type="search" data-ref="filter" placeholder="Filter model / method" data-i18n="placeholder">
+<!-- The actions of the filter bar on top of the tab (ui/parts.ts → filterBar: the field, the status, then these). -->
+<template data-tpl="actions">
+  <div>
     <button type="button" class="chip" data-ref="clear" data-i18n="text">Clear</button>
     <button type="button" class="chip" aria-expanded="false" data-ref="compose" data-i18n="text">New Request</button>
   </div>

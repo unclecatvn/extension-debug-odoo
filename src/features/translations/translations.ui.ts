@@ -1,15 +1,14 @@
 // Translations tab: the pieces its views share. Markup: translations.tpl.html. A view's parts are blocks as Menus'
 // groups (block()), a table in each: ui/matrix.ts (wide: values in the columns); a missing translation is a ✗ that says
 // so on hover.
-import { N_, translateDom, plural, _t } from '../../i18n/i18n.ts';
+import { N_, translateDom, _t } from '../../i18n/i18n.ts';
 import { errBox } from '../../ui/components.ts';
-import { filterBox } from '../../ui/cards.ts';
 import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
 import { cellText } from './translations.logic.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
-import { box, button, plainList, row, text as plain, title, toolbar } from '../../ui/parts.ts';
+import { box, button, filterBar, plainList, row, text as plain, title } from '../../ui/parts.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 export const tpl = templates(html, translateDom);
@@ -96,20 +95,17 @@ export function filterBlocks(tables: readonly HTMLTableElement[], q: string, kee
   return shown;
 }
 
-/** The filter of a view's translation tables, over all its blocks: a text, and "only missing". → the toolbar. */
+/** The filter bar of a view's translation tables, over all its blocks: a text, and "only missing". */
 export function tableFilter(tables: readonly HTMLTableElement[], total: number): HTMLElement {
-  const bar = toolbar();
-  const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
-  const f = filterBox([], _t('Filter the texts…'));
   let onlyMissing = false;
   const apply = () => {
     const n = filterBlocks(tables, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing'));
-    count.textContent = onlyMissing && !n ? _t('Everything is translated.') : n === total ? plural(total, N_('%s text'), N_('%s texts')) : _t('%s of %s texts', n, total);
+    if (onlyMissing && !n) f.say(_t('Everything is translated.')); else f.count(n, total);
   };
   const missing = button(_t('Only missing translations'), () => { onlyMissing = !onlyMissing; missing.setAttribute('aria-pressed', String(onlyMissing)); apply(); }, 'chip');
   missing.setAttribute('aria-pressed', 'false');
+  const f = filterBar({ field: _t('Filter the texts…'), count: [N_('%s text'), N_('%s texts'), N_('%s of %s texts')], chips: [missing] });
   f.input.addEventListener('input', apply);
-  bar.append(f.input, missing, count);
   apply();
-  return bar;
+  return f.bar;
 }

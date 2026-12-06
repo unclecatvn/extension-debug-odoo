@@ -69,11 +69,11 @@
           <span class="part-tools"></span>
         </summary>
         <div class="card-body">
-          <div class="toolbar">
+          <div class="toolbar filter-bar">
             <input type="search" placeholder="Filter fields" aria-label="Filter fields" value="amount_total" tabindex="-1">
-            <span class="row chips"><button type="button" class="chip" aria-pressed="false" tabindex="-1">Stored</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Computed</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Relational</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">groups</button></span>
+            <span class="muted">1 of 100 fields</span>
+            <button type="button" class="chip" aria-pressed="false" tabindex="-1">Stored</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Computed</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Relational</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">groups</button>
             <button type="button" class="chip" tabindex="-1">Copy as JSON</button>
-            <span class="muted">1/100 fields</span>
             <div class="list-head" aria-hidden="true"><span>Field</span><span>Type</span><span>Value</span><span>Definition</span></div>
           </div>
           <ul class="list field-table">
@@ -180,7 +180,7 @@
             </div>
           </div>
           <div>
-            <div class="toolbar"><input type="search" placeholder="Filter name / label / widget" aria-label="Filter name / label / widget" tabindex="-1"><span class="row chips"><button type="button" class="chip" aria-pressed="false" tabindex="-1">Hidden</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Not shown</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Read-only</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Expression error</button></span><span class="muted">48 fields</span></div>
+            <div class="toolbar filter-bar"><input type="search" placeholder="Filter name / label / widget" aria-label="Filter name / label / widget" tabindex="-1"><span class="muted">48 fields</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Hidden</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Not shown</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Read-only</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Expression error</button></div>
             <ul class="list">
               <li tabindex="-1">
                 <div class="row"><button type="button" class="copy name" tabindex="-1">locked</button><span class="pill">BooleanField</span><span class="grow muted">Locked</span><span class="pill err">hidden</span></div>
@@ -215,8 +215,9 @@
     </section>
 
     <section id="rpc" class="tab" role="tabpanel">
-      <div class="toolbar">
-        <input type="search" placeholder="Filter model / method" tabindex="-1">
+      <div class="toolbar filter-bar">
+        <input type="search" placeholder="Filter model / method" aria-label="Filter model / method" tabindex="-1">
+        <span class="muted"></span>
         <div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Pending</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Slow (≥ 1 s)</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Errors</button></div>
         <button type="button" class="chip" tabindex="-1">Clear</button>
         <button type="button" class="chip" aria-expanded="false" tabindex="-1">New Request</button>
@@ -296,20 +297,22 @@
     </section>
 
     <section id="security" class="tab" role="tabpanel">
-      <div class="sec-bar card">
-        <details class="sec-who">
-          <summary><span class="muted">User</span><span class="who-line">Marc Demo · 10 groups</span><span class="sec-change">Change</span></summary>
-          <dl class="facts">
-            <div class="fact"><dt>User</dt><dd><span class="row who"><button type="button" class="user-name" tabindex="-1">Marc Demo</button><span class="muted">demo · #6 · 10 groups</span><button type="button" class="chip" tabindex="-1">My User</button></span><span class="row user-pick"><span class="user-search"><input type="search" spellcheck="false" placeholder="Search a user by name or login…" aria-label="Search a user by name or login…" tabindex="-1"></span></span></dd></div>
-            <div class="fact"><dt>Compare with</dt><dd><span class="row user-pick"><span class="user-search"><input type="search" spellcheck="false" placeholder="Another user, to compare…" aria-label="Another user, to compare…" tabindex="-1"></span></span></dd></div>
-            <div class="fact"><dt></dt><dd><label class="check archived-box"><input type="checkbox" tabindex="-1"> <span>Archived too</span></label></dd></div>
-          </dl>
-        </details>
-        <div></div>
-      </div>
       <div class="subview">
-        <div class="row subview-head">
+        <div class="subview-head">
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">By model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">This model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Groups</button><button type="button" role="tab" aria-selected="false" tabindex="-1">System</button></div>
+        </div>
+        <div class="subview-bars">
+          <div class="sec-bar card">
+            <details class="sec-who">
+              <summary><span class="muted">User</span><span class="who-line">Marc Demo · 10 groups</span><span class="sec-change">Change</span></summary>
+              <dl class="facts">
+                <div class="fact"><dt>User</dt><dd><span class="row who"><button type="button" class="user-name" tabindex="-1">Marc Demo</button><span class="muted">demo · #6 · 10 groups</span><button type="button" class="chip" tabindex="-1">My User</button></span><span class="row user-pick"><span class="user-search"><input type="search" spellcheck="false" placeholder="Search a user by name or login…" aria-label="Search a user by name or login…" tabindex="-1"></span></span></dd></div>
+                <div class="fact"><dt>Compare with</dt><dd><span class="row user-pick"><span class="user-search"><input type="search" spellcheck="false" placeholder="Another user, to compare…" aria-label="Another user, to compare…" tabindex="-1"></span></span></dd></div>
+                <div class="fact"><dt></dt><dd><label class="check archived-box"><input type="checkbox" tabindex="-1"> <span>Archived too</span></label></dd></div>
+              </dl>
+            </details>
+            <div></div>
+          </div>
         </div>
         <div class="subview-body">
           <div>
@@ -517,11 +520,12 @@
 
     <section id="translations" class="tab" role="tabpanel">
       <div class="subview">
-        <div class="row subview-head">
+        <div class="subview-head">
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Find a text</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">View</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Modules (.po)</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Languages</button></div>
         </div>
+        <div class="subview-bars"></div>
         <div class="subview-body">
-          <form class="row find-bar"><input type="search" placeholder="Text on the page" aria-label="A text shown on the page, e.g. Confirm Order" spellcheck="false" value="Order Date" tabindex="-1"><button type="submit" class="btn primary" tabindex="-1">Find</button><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button></form>
+          <div class="toolbar filter-bar"><input type="search" placeholder="Text on the page" aria-label="Text on the page" spellcheck="false" value="Order Date" tabindex="-1"><span class="muted"></span><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button><button type="button" class="btn primary" tabindex="-1">Find</button></div>
           <div>
             <table class="matrix wide">
               <thead>
@@ -556,92 +560,92 @@
 
     <section id="apps" class="tab" role="tabpanel">
       <div class="subview">
-        <div class="row subview-head">
+        <div class="subview-head">
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Modules</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Pending</button></div>
         </div>
+        <div class="subview-bars"></div>
         <div class="subview-body">
-          <div class="subview-body">
-            <div>
-              <div class="toolbar">
-                <div class="searchbar"><span class="facets"></span><input type="text" placeholder="Search modules" aria-label="Search modules" spellcheck="false" value="website_sale;" tabindex="-1"><span class="muted count-note">1/710 modules</span><button type="button" class="search-toggle" data-icon="chevron-down" aria-label="Filters" aria-expanded="false" tabindex="-1"></button></div>
+          <div>
+            <div class="toolbar filter-bar">
+              <div class="searchbar"><span class="facets"></span><input type="text" placeholder="Search modules" aria-label="Search modules" spellcheck="false" value="website_sale;" tabindex="-1"><button type="button" class="search-toggle" data-icon="chevron-down" aria-label="Filters" aria-expanded="false" tabindex="-1"></button></div>
+              <span class="muted">1 of 710 modules</span>
+            </div>
+            <div class="groups-md showing-detail">
+              <div class="groups-list">
+                <table class="matrix">
+                  <thead>
+                    <tr>
+                      <th>Module</th>
+                      <th class="c">State</th>
+                      <th class="c">Version</th>
+                      <th class="c"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="off opens selected" data-id="672" aria-expanded="true" tabindex="-1">
+                      <td class="mx-label">
+                        <div class="row"><label class="pick-label"><input type="checkbox" class="pick-box" aria-label="Pick website_sale" tabindex="-1"></label>eCommerce</div>
+                        <div class="meta">website_<wbr>sale · Odoo S.<wbr>A.</div>
+                      </td>
+                      <td class="c act"><span class="pill">Not installed</span></td>
+                      <td class="c"></td>
+                      <td class="c act"><a class="btn" target="_blank" aria-label="Open /odoo/action-base.open_module_tree/672"></a></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-              <div class="groups-md showing-detail">
-                <div class="groups-list">
-                  <table class="matrix">
-                    <thead>
-                      <tr>
-                        <th>Module</th>
-                        <th class="c">State</th>
-                        <th class="c">Version</th>
-                        <th class="c"></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr class="off opens selected" data-id="672" aria-expanded="true" tabindex="-1">
-                        <td class="mx-label">
-                          <div class="row"><label class="pick-label"><input type="checkbox" class="pick-box" aria-label="Pick website_sale" tabindex="-1"></label>eCommerce</div>
-                          <div class="meta">website_<wbr>sale · Odoo S.<wbr>A.</div>
-                        </td>
-                        <td class="c act"><span class="pill">Not installed</span></td>
-                        <td class="c"></td>
-                        <td class="c act"><a class="btn" target="_blank" aria-label="Open /odoo/action-base.open_module_tree/672"></a></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <aside class="groups-pane" role="region">
-                  <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
-                  <div>
-                    <div class="group-head module-head">
-                      <div class="row module-title">
-                        <h3>eCommerce</h3>
-                      </div>
-                      <div class="row"><button type="button" class="copy name" tabindex="-1">website_<wbr>sale</button><span class="pill">Not installed</span><span class="pill">App</span><span class="pill">Website</span></div>
-                      <div class="muted">Sell your products online</div>
-                      <div class="row"><button type="button" class="btn primary" tabindex="-1">Install</button><button type="button" class="chip" tabindex="-1">Pick</button><a class="btn" target="_blank">Form</a></div>
+              <aside class="groups-pane" role="region">
+                <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+                <div>
+                  <div class="group-head module-head">
+                    <div class="row module-title">
+                      <h3>eCommerce</h3>
                     </div>
-                    <details class="fold">
-                      <summary><span>Description</span><span class="muted"></span></summary>
-                    </details>
-                    <details class="fold">
-                      <summary><span>Manifest</span><span class="muted"></span></summary>
-                    </details>
-                    <details class="fold" open>
-                      <summary><span>Depends</span><span class="muted"> · 7 declared</span></summary>
-                      <div class="fold-body">
-                        <div>
-                          <h4 class="story-title">Declared in its manifest</h4>
-                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button></div>
-                          <h4 class="story-title">Needs in all (31)</h4>
-                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> portal</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> resource</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sales_team</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> utm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> auth_signup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> html_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> http_routing</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base_setup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> bus</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_tour</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> analytic</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> onboarding</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> product</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> uom</button></div>
-                          <h4 class="story-title" data-focus>Installing it also installs (8)</h4>
-                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button></div>
-                          <h4 class="story-title">And auto-installs (5)</h4>
-                          <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> spreadsheet_dashboard_website_sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sale_autocomplete</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sms</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm_sms</button></div>
-                          <div class="note">Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country.</div>
-                          <div class="note legend"><span class="ic" data-icon="dot">●</span> installed · <span class="ic" data-icon="ring">○</span> not installed · <span class="ic" data-icon="close">✗</span> not on this server. Click a module to open it.</div>
-                        </div>
-                      </div>
-                    </details>
-                    <details class="fold">
-                      <summary><span>Dependency diagram</span><span class="muted"></span></summary>
-                    </details>
-                    <details class="fold">
-                      <summary><span>Used by</span><span class="muted"> · 20 modules</span></summary>
-                    </details>
-                    <details class="fold">
-                      <summary><span>Data (xmlids)</span><span class="muted"></span></summary>
-                    </details>
-                    <details class="fold">
-                      <summary><span>Models</span><span class="muted"></span></summary>
-                    </details>
+                    <div class="row"><button type="button" class="copy name" tabindex="-1">website_<wbr>sale</button><span class="pill">Not installed</span><span class="pill">App</span><span class="pill">Website</span></div>
+                    <div class="muted">Sell your products online</div>
+                    <div class="row"><button type="button" class="btn primary" tabindex="-1">Install</button><button type="button" class="chip" tabindex="-1">Pick</button><a class="btn" target="_blank">Form</a></div>
                   </div>
-                </aside>
-              </div>
-              <div class="pickbar">
-                <div class="row chips"><span class="muted">Tick modules, or type names then Enter, to act on them.</span></div>
-                <div class="row"><button type="button" class="btn primary" disabled tabindex="-1">Activate</button><button type="button" class="btn" disabled tabindex="-1">Upgrade</button><button type="button" class="btn opens-tab" disabled tabindex="-1">Open Forms</button></div>
-              </div>
+                  <details class="fold">
+                    <summary><span>Description</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Manifest</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold" open>
+                    <summary><span>Depends</span><span class="muted"> · 7 declared</span></summary>
+                    <div class="fold-body">
+                      <div>
+                        <h4 class="story-title">Declared in its manifest</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button></div>
+                        <h4 class="story-title">Needs in all (31)</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> portal</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> resource</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sales_team</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> utm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> auth_signup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> html_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> http_routing</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base_setup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> bus</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_tour</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> analytic</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> onboarding</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> product</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> uom</button></div>
+                        <h4 class="story-title" data-focus>Installing it also installs (8)</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button></div>
+                        <h4 class="story-title">And auto-installs (5)</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> spreadsheet_dashboard_website_sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sale_autocomplete</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sms</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm_sms</button></div>
+                        <div class="note">Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country.</div>
+                        <div class="note legend"><span class="ic" data-icon="dot">●</span> installed · <span class="ic" data-icon="ring">○</span> not installed · <span class="ic" data-icon="close">✗</span> not on this server. Click a module to open it.</div>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Dependency diagram</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Used by</span><span class="muted"> · 20 modules</span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Data (xmlids)</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Models</span><span class="muted"></span></summary>
+                  </details>
+                </div>
+              </aside>
+            </div>
+            <div class="pickbar">
+              <div class="row chips"><span class="muted">Tick modules, or type names then Enter, to act on them.</span></div>
+              <div class="row"><button type="button" class="btn primary" disabled tabindex="-1">Activate</button><button type="button" class="btn" disabled tabindex="-1">Upgrade</button><button type="button" class="btn opens-tab" disabled tabindex="-1">Open Forms</button></div>
             </div>
           </div>
         </div>
@@ -717,6 +721,7 @@
 
     <section id="perf" class="tab" role="tabpanel">
       <div class="subview">
+        <div class="subview-bars"></div>
         <div class="subview-body">
           <div class="card perf-recorder">
             <div class="row"><span class="pill">Off</span><span class="grow"></span><span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
@@ -724,7 +729,7 @@
             <div class="muted perf-note">Allowed on this database until 2026-12-04 11:57:26.</div>
             <div></div>
           </div>
-          <div class="toolbar"><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button></div>
+          <div class="toolbar filter-bar"><input type="search" placeholder="Filter requests…" aria-label="Filter requests…" tabindex="-1"><span class="muted">7 requests</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button></div>
           <div class="groups-md showing-detail">
             <div class="groups-list">
               <table class="matrix">
@@ -820,10 +825,10 @@
               </div>
             </aside>
           </div>
-        </div>
-        <div>
-          <div class="row perf-cleanup"><span class="muted">Delete profiles:</span><button type="button" class="chip danger" tabindex="-1">This session (7)</button><button type="button" class="chip danger" tabindex="-1">Mine</button><button type="button" class="chip danger" tabindex="-1">All</button></div>
-          <div></div>
+          <div>
+            <div class="row perf-cleanup"><span class="muted">Delete profiles:</span><button type="button" class="chip danger" tabindex="-1">This session (7)</button><button type="button" class="chip danger" tabindex="-1">Mine</button><button type="button" class="chip danger" tabindex="-1">All</button></div>
+            <div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -842,7 +847,7 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     </div>
     <div tabindex="-1" class="splitter ide-sash-h" role="separator" aria-orientation="horizontal" aria-label="Resize the editor"></div>
     <div class="ide-aside" hidden=""><div class="aside-head"></div><div class="aside-body"></div></div>
-    <div class="ide-panel" aria-live="polite"><div class="ide-result">    <div class="ide-summary" data-fit="line"><div class="ide-ptabs" role="tablist" aria-label="Result"><button tabindex="-1" type="button" role="tab" aria-selected="true">Result</button></div><div class="ide-facts"><div class="ide-sums"><span class="sum ok" data-icon="check">1 row</span><span class="sum">41 ms</span></div><div class="row value-tools"><div class="seg" role="radiogroup" aria-label="Show as"><button tabindex="-1" type="button" role="radio" aria-checked="true" class="on">Table</button><button tabindex="-1" type="button" role="radio" aria-checked="false">JSON</button></div><button tabindex="-1" type="button" class="chip" data-tip="Copy as CSV, Markdown or JSON" aria-label="Copy as CSV, Markdown or JSON" aria-haspopup="menu" aria-expanded="false"><span class="ic" data-icon="copy"></span><span class="ic" data-icon="chevron-down"></span></button><div class="menu" popover="" role="menu" aria-label="Copy"></div><button tabindex="-1" type="button" class="chip icon" data-tip="Download CSV" aria-label="Download CSV" data-icon="download"></button></div></div></div>
+    <div class="ide-panel" aria-live="polite"><div class="ide-result">    <div class="ide-summary" data-fit="line"><div class="subnav ide-ptabs" role="tablist" aria-label="Result"><button tabindex="-1" type="button" role="tab" aria-selected="true">Result</button></div><div class="ide-facts"><div class="ide-sums"><span class="sum ok" data-icon="check">1 row</span><span class="sum">41 ms</span></div><div class="row value-tools"><div class="seg" role="radiogroup" aria-label="Show as"><button tabindex="-1" type="button" role="radio" aria-checked="true" class="on">Table</button><button tabindex="-1" type="button" role="radio" aria-checked="false">JSON</button></div><button tabindex="-1" type="button" class="chip" data-tip="Copy as CSV, Markdown or JSON" aria-label="Copy as CSV, Markdown or JSON" aria-haspopup="menu" aria-expanded="false"><span class="ic" data-icon="copy"></span><span class="ic" data-icon="chevron-down"></span></button><div class="menu" popover="" role="menu" aria-label="Copy"></div><button tabindex="-1" type="button" class="chip icon" data-tip="Download CSV" aria-label="Download CSV" data-icon="download"></button></div></div></div>
     <div class="result-body" role="tabpanel"><div class="value-box"><div><div class="table-wrap"><table class="result-table"><thead><tr><th data-tip="id" aria-label="id"><span>id</span><span class="muted col-type"></span></th><th data-tip="amount_untaxed" aria-label="amount_untaxed" class="num"><span>amount_untaxed</span><span class="muted col-type">float</span></th><th data-tip="amount_total" aria-label="amount_total" class="num"><span>amount_total</span><span class="muted col-type">float</span></th></tr></thead><tbody><tr><td><span class="num">7</span></td><td class="num"><span class="num">1,535.4</span></td><td class="num"><span class="num">1,535.4</span></td></tr></tbody></table></div></div><pre hidden="">[
   {
     "id": 7,

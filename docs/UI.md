@@ -24,6 +24,8 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Record's fields a table on the wide panel (field, type, value, definition; the head in the filter bar); RPC's log two lines a row beside its pane, the call at the start and the duration at the end | ✅ |
 | No toolbar has more than five actions (four at most: Apps' action bar), so none has a "⋯" yet: the rule waits in [A tab's skeleton](#a-tabs-skeleton) | ✅ |
 | The Code console as an IDE: a strip of file tabs (console.py, console.js) with icon-only Snippets, History and Guide, Run a split button whose label says the mode, a status bar under the editor, the result a panel (Result · Output, a summary, Copy, download) beside the code or under it (wide: the strip's toggle, or the result dragged by its tab bar); one menu button (`ui/menu.ts`) for the window mode, the run mode and Copy | ✅ |
+| Bars: two heights, one rule each (a navigation bar 36px: the sub-nav, the Code console's strip, its result's tabs, its aside's title; a tool bar 40px, its field 28px: a filter bar, Security's user bar, the Code result's line); every tab with views opens on its sub-nav (`viewShell()`), Security's user bar under it; every filter bar through `filterBar()` in one order, its count in one wording | ✅ |
+| A section's title line at 36px (Bars): still 44px; a pane's head is not a title bar yet | ⏳ |
 | Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
@@ -106,7 +108,7 @@ Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vecto
 
 - Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the narrow panel's cards, the floating frame, the dialog), 999px (a pill). On the wide panel no section, bar, table or pane is rounded ([The wide panel](#the-wide-panel)).
 - One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner, the flash and a skeleton's pulse stop; the text beside them already says what is happening, and a skeleton still waits its 0.3 s, then appears at once.
-- Three layers: 1–2 a sticky bar (and what sticks inside it), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
+- Three layers: 1–3 a sticky bar (and what sticks inside it: a filter bar 1, or 2 when its field opens a panel over the table, as Apps'; the bars kept under a sub-nav 2, so a user search's suggestions open over the view; the sub-nav 3), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
 
 Sources: Carbon motion · MDN prefers-reduced-motion.
 
@@ -150,12 +152,19 @@ The narrow panel keeps its cards: 8px from the panel's edges, a hairline border,
 
 Sources: VS Code views · Primer data table · Carbon data table.
 
+### Bars
+
+Two heights, one rule each in `panel.css` (Bars, Filter bar).
+
+- A navigation or title bar is a band of 36px, its rule under it: a tab's sub-nav, the Code console's strip, its result's tabs, its aside's title; a section's title line and a pane's title bar too ([Status](#status)).
+- A tool bar is 40px, a field in it 28px and nothing in it taller: a filter bar, Security's user bar, the Code result's line. Its content wraps to more lines rather than shrink.
+
 ### A tab's skeleton
 
 Top to bottom. A tab takes the parts it needs, always in this order:
 
-1. **Sub-nav** (`subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). A band of 36px a line, as the Code console's strip and its result's tabs: the names centred in it, 16px apart, the first on the content's edge, the band as far under the tab bar as Code's strip; the open one in 600 over an accent line as wide as its name, one pointed at in the text's colour, no fill. It wraps when narrow, 36px each line: every view stays in sight. It sticks, the view's filter bar under it.
-2. **Toolbar**: the search or filter field first, then the filters (toggle chips), then the actions at the end: five at most, one of them primary, the rest under "⋯". Sticky under the sub-nav.
+1. **Sub-nav** (`viewShell()`, which holds `subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). The first thing under the tab bar, as far under it as Code's strip: a navigation bar ([Bars](#bars)), the names centred in it, 16px apart, the first on the content's edge (narrow: a block of the surface edge to edge, a rule over and under it, the first name 12px in, as Code's strip); the open one in 600 over an accent line as wide as its name, one pointed at in the text's colour, no fill. It wraps when narrow, 36px each line: every view stays in sight. It sticks. Under it the tool bars that stay whatever the view (Security's user bar: who the tab is about, folded to one line, Change at its end), then the view, whose filter bar sticks under the sub-nav. A tab without views opens on its first bar: RPC its filter bar, Perf its recorder, Record and View their first section's title line, Code its strip; Menus, an index, has none.
+2. **Filter bar** (`filterBar()`): one order, the field first (480px at most), then its count, the toggle chips, a filter with one value at a time (a segmented control: RPC's status, Security's groups; a select: Perf's session), then the actions at the end: five at most, one of them primary and last, the rest under "⋯"; a table's column names on its last line, sticking with it. The count right after the field, in one wording (`countOf()`): "12 fields", and "3 of 12 fields" while some are filtered out. Narrow, the field, its count and the actions make the first line and the filters flow on the next. A tool bar ([Bars](#bars)), sticky under the sub-nav.
 3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › One field: the field and what it is now; Perf: the diagnosis).
 4. **Content**: a list, a table or matrix, a list and its detail, or the console (Code: [the Code console](#the-code-console)).
 5. **Action bar**, at the bottom, sticky: only for actions on a selection (Apps: the ticked modules). It says how many are selected and is disabled when none is.
@@ -219,8 +228,10 @@ One of each. The last column is what merges into it.
 | Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
 | Menu button | `menuButton()` (`ui/menu.ts`), a button and a popover `role=menu`; items are built from entries (radio or check items, a note, a separator) | a menu of choices (the window mode, Copy), or the options of a split button | |
 | Split button | a `.btn` and a menu button side by side, `Run · mode ▾`: the button does, the arrow picks how | one action with a few ways to do it, the way named on the button | |
-| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format: 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit) |
+| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format, or a filter with one value at a time (RPC's status): 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit) |
 | Sub-nav | `subnav()`, a tab list: arrow keys move, Enter opens | the views of a tab | |
+| View shell | `viewShell()`: the sub-nav, a slot for the tool bars kept under it (`bars`), the view (`body`, emptied for the next) | a tab's views, or a tab without (Perf) | the `view` template copied in three tabs, Perf's own `subview` |
+| Filter bar | `filterBar()`: `filterBox()`'s field (or a tab's own: Apps' search bar), the count (`countOf()`), toggle chips, one filter of one value at a time, actions, column names | the filter of a view's list or table | a `toolbar()` and a `filterBox()` assembled by each tab |
 | Alert | `.alert` + `.ok` `.warn` `.err` `.info`: mark, text, an action or two; `errBox()` is the `.err` one | what happened, what is wrong | `.error` stays for a short error beside its field |
 | Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
 | Loading | `loading()`, a skeleton: grey bars in the shape of what is coming, lines of text; `loading('rows')` the rows of a list or table (`fill(body, fn, 'rows')`, `block(…, 'rows')`); the last one of its scrolling area goes on down to the panel's visible bottom, into the room left only | a wait: nothing for 0.3 s, then the bars fade in and pulse | the "Loading…" text |

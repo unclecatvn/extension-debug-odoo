@@ -13,7 +13,7 @@ import { sessionInfo } from '../../odoo/reads.ts';
 import { copyText, errBox, listHead, loading, pill, pre } from '../../ui/components.ts';
 import { editor } from '../../ui/editor.ts';
 import { jsonTokens, openDepthFor } from '../../ui/json.ts';
-import { segmented } from '../../ui/parts.ts';
+import { filterBar, segmented } from '../../ui/parts.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { expandable, masterDetail, resetPane } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
@@ -37,15 +37,16 @@ let clearGeneration = 0;
 export const rpcTab: TabModule = {
   async mount(section, ctx) {
     panel = ctx;
-    const bar = tpl('toolbar', { bar: HTMLDivElement, filter: HTMLInputElement, clear: HTMLButtonElement, compose: HTMLButtonElement }).refs;
-    filter = bar.filter;
-    filter.addEventListener('input', refreshFilters);
     // one status at a time: a segmented control, under the search box when narrow (panel.css)
     const statusSeg = segmented<RpcFilter>([['all', _t('All')], ['pending', _t('Pending')], ['slow', _t('Slow (≥ 1 s)')], ['errors', _t('Errors')]],
       status, (v) => { status = v; refreshFilters(); });
     statusSeg.setAttribute('aria-label', _t('RPC status'));
-    filter.after(statusSeg);
-    bar.clear.addEventListener('click', () => {
+    const { root: acts, refs: act } = tpl('actions', { clear: HTMLButtonElement, compose: HTMLButtonElement });
+    const bar = filterBar({ field: _t('Filter model / method'), oneOf: statusSeg, actions: [...acts.children] as HTMLElement[],
+      head: listHead(_t('Method · model · duration'), _t('Time · route')) });
+    filter = bar.input;
+    filter.addEventListener('input', refreshFilters);
+    act.clear.addEventListener('click', () => {
       clearGeneration++;
       log.clear();
       views.clear();
@@ -55,8 +56,7 @@ export const rpcTab: TabModule = {
       clock();
     });
     const draft = tpl('draft-slot', { slot: HTMLDivElement }).refs.slot; // holds the New Request card while it is open
-    bar.compose.addEventListener('click', () => toggleDraft(draft, bar.compose));
-    bar.bar.append(listHead(_t('Method · model · duration'), _t('Time · route')));
+    act.compose.addEventListener('click', () => toggleDraft(draft, act.compose));
 
     rows = tpl('rows', { list: HTMLUListElement }).refs.list;
     emptyLog = tpl('empty-log').root;

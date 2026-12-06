@@ -50,11 +50,11 @@ export type StepLog = ReturnType<typeof stepLog>;
 
 /**
  * Odoo's search bar: the active filters as facets inside it (× or Backspace in an empty input removes one), the input,
- * the count, and ▾ opening the filters (Installed / Not Installed, Apps / Extra) and the categories. `f` is changed in
- * place; onChange() after each change.
+ * and ▾ opening the filters (Installed / Not Installed, Apps / Extra) and the categories; the field of the view's filter
+ * bar, which counts. `f` is changed in place; onChange() after each change.
  */
 export function searchBar(f: Filters, cats: readonly string[], onChange: () => void) {
-  const r = tpl('searchbar', { root: HTMLDivElement, facets: HTMLSpanElement, input: HTMLInputElement, count: HTMLSpanElement, toggle: HTMLButtonElement, panel: HTMLDivElement }).refs;
+  const r = tpl('searchbar', { root: HTMLDivElement, facets: HTMLSpanElement, input: HTMLInputElement, toggle: HTMLButtonElement, panel: HTMLDivElement }).refs;
   type Key = 'installed' | 'notInstalled' | 'apps' | 'extra';
   const GROUPS: [Key, string][][] = [ // a group is one facet, its ticked options joined by "or" (as in Odoo)
     [['installed', _t('Installed')], ['notInstalled', _t('Not Installed')]],
@@ -107,7 +107,7 @@ export function searchBar(f: Filters, cats: readonly string[], onChange: () => v
   };
   document.addEventListener('pointerdown', outside);
   redraw();
-  return { root: r.root, input: r.input, count: r.count };
+  return { root: r.root, input: r.input };
 }
 
 const STATE_LABEL: Record<ModuleState, string> = {

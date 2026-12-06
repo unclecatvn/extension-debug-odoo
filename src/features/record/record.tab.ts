@@ -10,7 +10,7 @@ import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
-import { block, countText, filterBox } from '../../ui/cards.ts';
+import { block, FIELDS } from '../../ui/cards.ts';
 import { breakable, copyable, copyText, empty, errBox, listHead, odooLink, pill, pre } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code.ts';
 import { jsonView } from '../../ui/json-view.ts';
@@ -21,7 +21,7 @@ import { copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJso
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
 import { readValues } from './record.data.ts';
-import { kv } from '../../ui/parts.ts';
+import { filterBar, kv } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
 let panel: PanelContext | null = null;
@@ -111,29 +111,25 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   });
 
   // search box + quick filters (AND), one count
-  const bar = tpl('fields-toolbar', { bar: HTMLDivElement, chips: HTMLSpanElement, copyJson: HTMLButtonElement, count: HTMLSpanElement }).refs;
+  const { root: filters, refs: { copyJson } } = tpl('fields-filters', { copyJson: HTMLButtonElement });
   const on = new Set<QuickFilter>();
-  const setCount = (n: number) => { bar.count.textContent = countText(n, items.length); };
-  const search = filterBox(items, _t('Filter fields'), setCount, (li) => matchesAll(fields[li.dataset.name!]!, on), _t('Filter name / label / value / type / module'));
-  for (const chip of bar.chips.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
+  const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')].filter((chip) => chip.dataset.filter! in QUICK_FILTERS);
+  const search = filterBar({ field: _t('Filter fields'), hint: _t('Filter name / label / value / type / module'), items,
+    keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, actions: [resId ? copyJson : null], // no record: no values
+    head: resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')) });
+  for (const chip of chips) {
     const key = chip.dataset.filter as QuickFilter;
-    if (!(key in QUICK_FILTERS)) continue;
     chip.addEventListener('click', () => {
       if (on.has(key)) on.delete(key); else on.add(key);
       chip.setAttribute('aria-pressed', String(on.has(key)));
       search.refresh();
     });
   }
-  bar.bar.prepend(search.input);
-  bar.bar.append(resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')));
-  setCount(items.length);
-  if (resId) {
-    bar.copyJson.addEventListener('click', async () => {
-      await copyText(recordJson(values, fields));
-      bar.copyJson.classList.add('copied');
-      setTimeout(() => bar.copyJson.classList.remove('copied'), 1000);
-    });
-  } else bar.copyJson.remove(); // no record: no values
+  copyJson.addEventListener('click', async () => {
+    await copyText(recordJson(values, fields));
+    copyJson.classList.add('copied');
+    setTimeout(() => copyJson.classList.remove('copied'), 1000);
+  });
 
   const notes: HTMLElement[] = [];
   if (read?.error) {
@@ -149,6 +145,6 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   list.classList.toggle('no-values', !resId); // a list or kanban: no column of values
   list.append(...items);
   const out = document.createDocumentFragment();
-  out.append(bar.bar, ...notes, list);
+  out.append(search.bar, ...notes, list);
   return out;
 }

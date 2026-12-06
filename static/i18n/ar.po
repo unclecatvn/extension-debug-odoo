@@ -58,16 +58,16 @@ msgid "Minimize"
 msgstr "تصغير"
 
 #: src/entrypoints/panel/index.html:35
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:73
-#: src/features/translations/translations.tab.ts:36
+#: src/features/security/security.tab.ts:58
+#: src/features/translations/translations.find.ts:77
+#: src/features/translations/translations.tab.ts:35
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "السجل"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:74
-#: src/features/translations/translations.tab.ts:37
+#: src/features/translations/translations.find.ts:78
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
 msgid "View"
@@ -103,7 +103,7 @@ msgstr "الأداء"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "Code"
 msgstr "الكود"
 
@@ -178,7 +178,7 @@ msgstr "الاختصارات"
 
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:230
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 #: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "تغيير"
@@ -188,7 +188,7 @@ msgid "Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name.
 msgstr "تلميح: ⌥/Alt + النقر على حقل في صفحة Odoo ينسخ اسمه التقني."
 
 #: src/entrypoints/popup/index.ts:14
-#: src/features/security/security.tab.ts:65
+#: src/features/security/security.tab.ts:62
 msgid "System"
 msgstr "النظام"
 
@@ -300,8 +300,8 @@ msgid "2 levels"
 msgstr "مستويان"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:270
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/perf/perf.tab.ts:262
+#: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "الكل"
 
@@ -327,13 +327,15 @@ msgstr "ملاءمة المخطط لعرض المساحة"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.modules.ts:34
 #: src/features/view/view.composition.ts:55
 msgid "%s module"
 msgstr "%s تطبيق"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:34
+#: src/features/apps/apps.modules.ts:143
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s تطبيقات"
@@ -406,7 +408,7 @@ msgid "Scheduled actions"
 msgstr "الإجراءات المجدولة"
 
 #: src/features/apps/apps.module.ts:48
-#: src/features/security/security.tab.ts:64
+#: src/features/security/security.tab.ts:61
 #: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "المجموعات"
@@ -416,14 +418,14 @@ msgid "Accesses"
 msgstr "الصلاحيات"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:124
+#: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:29
 #: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "صلاحيات الوصول (ACL)"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 #: src/features/security/security.model.ts:40
 msgid "Record rules"
 msgstr "قواعد السجلات"
@@ -523,7 +525,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "تحديث قائمة التطبيقات، ثم تثبيته مع تبعياته"
 
 #: src/features/apps/apps.module.ts:107
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade"
 msgstr "ترقية"
 
@@ -622,7 +624,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "محسوب مثل button_install في Odoo: ينضم التطبيق ذو auto_install بمجرد تثبيت كل مشغّلاته؛ وتحتاج الأقلمة أيضًا إلى شركة في بلدها."
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:84
+#: src/features/apps/apps.tpl.html:79
 msgid "Dependency diagram"
 msgstr "مخطط التبعيات"
 
@@ -704,13 +706,13 @@ msgid "%s · also in %s"
 msgstr "%s · أيضًا في %s"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/security/security.groups.ts:131
+#: src/features/security/security.groups.ts:127
 #: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "النموذج"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 #: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "التطبيقات"
@@ -862,110 +864,110 @@ msgstr "البيانات التجريبية محمّلة"
 
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… و%s أخرى"
 
-#: src/features/apps/apps.modules.ts:37
+#: src/features/apps/apps.modules.ts:34
+msgid "%s of %s modules"
+msgstr "%s من %s تطبيقات"
+
+#: src/features/apps/apps.modules.ts:38
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "اختر تطبيقًا: يظهر هنا وصفه وتبعياته وبياناته."
 
-#: src/features/apps/apps.modules.ts:50
+#: src/features/apps/apps.modules.ts:51
 msgid "Pick %s"
 msgstr "اختيار %s"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 #: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "التطبيق"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "State"
 msgstr "الحالة"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "Version"
 msgstr "الإصدار"
 
-#: src/features/apps/apps.modules.ts:76
-msgid "%s/%s modules"
-msgstr "%s/%s تطبيقات"
-
-#: src/features/apps/apps.modules.ts:121
+#: src/features/apps/apps.modules.ts:122
 msgid "Pick at least one module."
 msgstr "اختر تطبيقًا واحدًا على الأقل."
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 #: src/features/translations/translations.langs.ts:49
 #: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "تفعيل"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "تحديث قائمة التطبيقات، ثم تثبيت التطبيقات المختارة مع تبعياتها"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "ترقية التطبيقات المختارة (يجب أن تكون مثبتة)"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open Forms"
 msgstr "فتح الاستمارات"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open each picked module's form in a new tab"
 msgstr "فتح استمارة كل تطبيق مختار في علامة تبويب جديدة"
 
-#: src/features/apps/apps.modules.ts:135
-#: src/features/rpc/rpc.tpl.html:7
+#: src/features/apps/apps.modules.ts:136
+#: src/features/rpc/rpc.tpl.html:6
 msgid "Clear"
 msgstr "مسح"
 
-#: src/features/apps/apps.modules.ts:135
+#: src/features/apps/apps.modules.ts:136
 msgid "Unpick every module"
 msgstr "إلغاء اختيار كل التطبيقات"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "+ This screen: %s"
 msgstr "+ هذه الشاشة: %s"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "اختيار التطبيقات غير التابعة لـ Odoo S.A. التي تعرّف %s أو توسّعه: %s (الكل: %s)"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "+ Upgrade needed (%s)"
 msgstr "+ تلزم الترقية (%s)"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "اختيار التطبيقات المثبتة التي ملف manifest الخاص بها على القرص أحدث من قاعدة البيانات: %s"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Picked:"
 msgstr "المختارة:"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "حدّد تطبيقات، أو اكتب أسماءها ثم Enter، لتنفيذ إجراء عليها."
 
-#: src/features/apps/apps.modules.ts:158
+#: src/features/apps/apps.modules.ts:159
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "ليس في القائمة بعد: «تفعيل» يشغّل «تحديث قائمة التطبيقات» أولًا"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:181
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "أحدث على القرص (%s): «ترقية» تطبّقه"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:182
 msgid "Older on disk (%s)"
 msgstr "أقدم على القرص (%s)"
 
-#: src/features/apps/apps.modules.ts:189
+#: src/features/apps/apps.modules.ts:188
 msgid "Pending →"
 msgstr "قيد الانتظار ←"
 
@@ -1108,46 +1110,46 @@ msgstr "لا يُنفَّذ شيء: يعود كل تطبيق إلى مثبت أ�
 msgid "Waiting for"
 msgstr "بانتظار"
 
-#: src/features/apps/apps.tab.ts:30
+#: src/features/apps/apps.tab.ts:27
 msgid "The Apps tab needs Settings rights (base.group_system), as Odoo's Apps menu."
 msgstr "تتطلب علامة تبويب التطبيقات صلاحيات الإعدادات (base.group_system)، مثل قائمة التطبيقات في Odoo."
 
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 msgid "Pending (%s)"
 msgstr "قيد الانتظار (%s)"
 
-#: src/features/apps/apps.tab.ts:41
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/apps/apps.tab.ts:38
+#: src/features/rpc/rpc.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:152
 #: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: src/features/apps/apps.tpl.html:14
-#: src/features/apps/apps.tpl.html:14
+#: src/features/apps/apps.tpl.html:10
+#: src/features/apps/apps.tpl.html:10
 msgid "Search modules"
 msgstr "البحث في التطبيقات"
 
-#: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.tpl.html:16
+#: src/features/apps/apps.tpl.html:11
+#: src/features/apps/apps.tpl.html:11
 #: src/features/apps/apps.ui.ts:96
 msgid "Filters"
 msgstr "عوامل التصفية"
 
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:42
-#: src/features/apps/apps.tpl.html:42
-#: src/features/security/security.groups.ts:225
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:37
+#: src/features/apps/apps.tpl.html:37
+#: src/features/security/security.groups.ts:221
 #: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "إزالة"
 
-#: src/features/apps/apps.tpl.html:48
+#: src/features/apps/apps.tpl.html:43
 msgid "Running…"
 msgstr "جارٍ التشغيل…"
 
-#: src/features/apps/apps.tpl.html:75
+#: src/features/apps/apps.tpl.html:70
 msgid "Module description"
 msgstr "وصف التطبيق"
 
@@ -1376,7 +1378,7 @@ msgid "Table"
 msgstr "جدول"
 
 #: src/features/code/code.result.ts:140
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
 msgid "Value"
 msgstr "القيمة"
 
@@ -1505,7 +1507,7 @@ msgid "Output"
 msgstr "المخرجات"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Calls"
 msgstr "الاستدعاءات"
 
@@ -1618,7 +1620,7 @@ msgstr "حذف المقتطف «%s»؟"
 #: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "حذف"
@@ -2088,7 +2090,7 @@ msgstr "مرات التنفيذ"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "Time"
 msgstr "الوقت"
 
@@ -2269,253 +2271,257 @@ msgstr "في SQL"
 msgid "Same repeated statements as the baseline."
 msgstr "العبارات المتكررة نفسها كما في خط الأساس."
 
-#: src/features/perf/perf.tab.ts:51
+#: src/features/perf/perf.tab.ts:49
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "تتطلب علامة تبويب الأداء صلاحيات الإعدادات (base.group_system) لقراءة ir.profile."
 
-#: src/features/perf/perf.tab.ts:79
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:262
 msgid "Every session"
 msgstr "كل الجلسات"
 
-#: src/features/perf/perf.tab.ts:91
-msgid "Profile session"
-msgstr "جلسة التحليل"
-
-#: src/features/perf/perf.tab.ts:92
-msgid "Filter requests…"
-msgstr "تصفية الطلبات…"
-
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:87
 msgid "Read the profiles again"
 msgstr "إعادة قراءة ملفات التحليل"
 
-#: src/features/perf/perf.tab.ts:97
+#: src/features/perf/perf.tab.ts:90
 msgid "Group by method"
 msgstr "تجميع حسب الطريقة"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:91
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "تجميع الطلبات حسب النموذج والطريقة، أو حسب المسار عند غيابهما"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Static files (%s)"
 msgstr "الملفات الثابتة (%s)"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "سكربتات، صور، manifest…: لا شيء لتحسينه في تطبيق"
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:95
+msgid "Filter requests…"
+msgstr "تصفية الطلبات…"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s request"
+msgstr "%s طلب"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s requests"
+msgstr "%s طلبات"
+
+#: src/features/perf/perf.tab.ts:95
+msgid "%s of %s requests"
+msgstr "%s من %s طلبات"
+
+#: src/features/perf/perf.tab.ts:96
+msgid "Profile session"
+msgstr "جلسة التحليل"
+
+#: src/features/perf/perf.tab.ts:101
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "جارٍ التسجيل: نفّذ الإجراء البطيء في صفحة Odoo، ثم ⟳."
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:101
 msgid "No request in this session."
 msgstr "لا توجد طلبات في هذه الجلسة."
 
-#: src/features/perf/perf.tab.ts:114
+#: src/features/perf/perf.tab.ts:106
 msgid "Click a request to see where its time goes."
 msgstr "انقر على طلب لترى أين يذهب وقته."
 
-#: src/features/perf/perf.tab.ts:118
+#: src/features/perf/perf.tab.ts:110
 msgid "baseline"
 msgstr "خط الأساس"
 
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "At"
 msgstr "الساعة"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s مجموعة"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s مجموعات"
 
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s request"
-msgstr "%s طلب"
-
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s requests"
-msgstr "%s طلبات"
-
-#: src/features/perf/perf.tab.ts:136
+#: src/features/perf/perf.tab.ts:128
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "افتح مجموعة، ثم طلبًا لفحص SQL وخط الأساس ومخطط اللهب الخاص به."
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Method / route"
 msgstr "الطريقة / المسار"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Sum of times"
 msgstr "مجموع الأوقات"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Median"
 msgstr "الوسيط"
 
-#: src/features/perf/perf.tab.ts:146
-#: src/features/perf/perf.tab.ts:153
+#: src/features/perf/perf.tab.ts:138
+#: src/features/perf/perf.tab.ts:145
 msgid "Request"
 msgstr "الطلب"
 
-#: src/features/perf/perf.tab.ts:160
+#: src/features/perf/perf.tab.ts:152
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "حُمّلت أحدث ملفات التحليل: %s (الحد %s)، دون طلبات اللوحة أو الملفات الثابتة المخفية. مجموع الأوقات ليس زمن تحميل الصفحة."
 
-#: src/features/perf/perf.tab.ts:161
+#: src/features/perf/perf.tab.ts:153
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "المسارات التي ليس في URL الخاص بها نموذج وطريقة تُجمَّع حسب path."
 
-#: src/features/perf/perf.tab.ts:174
+#: src/features/perf/perf.tab.ts:166
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "عُد وحدّث (⟳): الطلبات الأبطأ أولًا؛ انقر على أحدها لمعرفة السبب."
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Recording"
 msgstr "قيد التسجيل"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Off"
 msgstr "متوقف"
 
-#: src/features/perf/perf.tab.ts:176
+#: src/features/perf/perf.tab.ts:168
 msgid "since %s"
 msgstr "منذ %s"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Stop Profiling"
 msgstr "إيقاف التحليل"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Start Profiling"
 msgstr "بدء التحليل"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:196
 msgid "Collect:"
 msgstr "جمع:"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:197
 msgid "Every query, its time and stack: always"
 msgstr "كل استعلام ووقته ومكدسه: دائمًا"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Python stacks"
 msgstr "مكدسات Python"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "يأخذ عيّنة من مكدس Python كل بضع ms، لمخطط اللهب"
 
-#: src/features/perf/perf.tab.ts:207
+#: src/features/perf/perf.tab.ts:199
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "توجيهات QWeb المعروضة ووقتها (التقارير، صفحات الموقع الإلكتروني)"
 
-#: src/features/perf/perf.tab.ts:209
+#: src/features/perf/perf.tab.ts:201
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "كل طلب في هذه الجلسة يكتب ir.profile؛ ولا تُسرد طلبات اللوحة نفسها."
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Allowed on this database until %s."
 msgstr "مسموح على قاعدة البيانات هذه حتى %s."
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "غير مسموح على قاعدة البيانات هذه بعد: «بدء التحليل» يسأل عن المدة."
 
-#: src/features/perf/perf.tab.ts:218
+#: src/features/perf/perf.tab.ts:210
 msgid "Cannot change what the profiler collects."
 msgstr "تعذّر تغيير ما تجمعه أداة التحليل."
 
-#: src/features/perf/perf.tab.ts:224
+#: src/features/perf/perf.tab.ts:216
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "التحليل غير مسموح على قاعدة البيانات هذه. اسمح به لمدة:"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "5 minutes"
 msgstr "5 دقائق"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 hour"
 msgstr "ساعة واحدة"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 day"
 msgstr "يوم واحد"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:218
 msgid "(writes base.profiling_enabled_until)"
 msgstr "(يكتب base.profiling_enabled_until)"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:223
 msgid "Profiling"
 msgstr "جارٍ التحليل"
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:228
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "أُرسل (HTTP %s)، لكن لم يُعثر على ملف تحليل له."
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s استعلام · مفتوح أدناه"
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s استعلامات · مفتوح أدناه"
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:244
 msgid "Profiled"
 msgstr "تم التحليل"
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:251
 msgid "Nothing to delete."
 msgstr "لا شيء للحذف."
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s: حذف %s من ملفات التحليل (ir.profile)؟ يشمل ذلك ملفات اللوحة نفسها، وهي غير مسرودة."
 
-#: src/features/perf/perf.tab.ts:267
+#: src/features/perf/perf.tab.ts:259
 msgid "Delete profiles:"
 msgstr "حذف ملفات التحليل:"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session (%s)"
 msgstr "هذه الجلسة (%s)"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session"
 msgstr "هذه الجلسة"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Mine"
 msgstr "جلساتي"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Your sessions"
 msgstr "جلساتك"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Every session of %s"
 msgstr "كل جلسات %s"
 
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:262
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "كل ملفات التحليل في قاعدة البيانات (يحذفها Odoo بعد 30 يومًا على أي حال)"
 
@@ -2586,7 +2592,7 @@ msgid "Record #%s: %s"
 msgstr "السجل #%s: %s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "فشل حقل محسوب: تُعرض القيم المُخزَّنة فقط."
 
@@ -2659,29 +2665,29 @@ msgstr "تصفية الحقول"
 msgid "Filter name / label / value / type / module"
 msgstr "تصفية الاسم / التسمية / القيمة / النوع / التطبيق"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tpl.html:74
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tpl.html:72
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "الحقل"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Type"
 msgstr "النوع"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Definition"
 msgstr "التعريف"
 
-#: src/features/record/record.tab.ts:145
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "التطبيقات والفهارس تتطلب صلاحيات الوصول (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:146
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "التطبيقات والفهارس غير متاحة: %s"
 
@@ -2702,49 +2708,49 @@ msgstr "علائقي"
 msgid "Required"
 msgstr "مطلوب"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy as JSON"
 msgstr "نسخ كـ JSON"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy the values of the record as JSON"
 msgstr "نسخ قيم السجل كـ JSON"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:51
 msgid "Compare selected"
 msgstr "مقارنة المحدد"
 
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:52
 msgid "Compare with pinned"
 msgstr "مقارنة مع المثبَّت"
 
-#: src/features/record/record.tpl.html:55
+#: src/features/record/record.tpl.html:53
 msgid "Pin current record"
 msgstr "تثبيت السجل الحالي"
 
-#: src/features/record/record.tpl.html:56
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:54
 msgid "Clear pin"
 msgstr "إلغاء التثبيت"
 
-#: src/features/record/record.tpl.html:58
+#: src/features/record/record.tpl.html:56
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "حدّد 2–5 سجلات محفوظة في قائمة أو كانبان، أو ثبّت سجلًا وافتح آخر. التعديلات غير المحفوظة لا تُقارن؛ و«إعادة تحميل البيانات» تلغي التثبيت."
 
-#: src/features/record/record.tpl.html:67
-#: src/features/record/record.tpl.html:67
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Filter field name / label / type"
 msgstr "تصفية اسم الحقل / التسمية / النوع"
 
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tpl.html:67
 msgid "Differences only"
 msgstr "الاختلافات فقط"
 
-#: src/features/record/record.tpl.html:78
+#: src/features/record/record.tpl.html:76
 msgid "No matching fields."
 msgstr "لا توجد حقول مطابقة."
 
-#: src/features/record/record.tpl.html:79
+#: src/features/record/record.tpl.html:77
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "الحقول التي لا يمكنك الوصول إليها غير مسرودة. «الاختلافات فقط» يُبقي القيم غير المعروفة. تُقارن الحقول الثنائية بالحجم لا بالمحتوى."
 
@@ -2756,23 +2762,27 @@ msgstr "توقيع %s.%s غير معروف: المعرّفات وأسماء ال
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 يقبل المعاملات المسماة فقط: أعِد تسمية %s."
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Slow (≥ 1 s)"
 msgstr "بطيء (≥ 1 s)"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Errors"
 msgstr "الأخطاء"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:43
 msgid "RPC status"
 msgstr "حالة RPC"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:45
+msgid "Filter model / method"
+msgstr "تصفية النموذج / الطريقة"
+
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Method · model · duration"
 msgstr "الطريقة · النموذج · المدة"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Time · route"
 msgstr "الوقت · المسار"
 
@@ -2825,55 +2835,51 @@ msgstr "call_kw: واجهة JSON-2 البرمجية (/json/2)، ومفتاح API
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: الواجهة البرمجية الخارجية (execute_kw)، ومفتاح API لهذا المستخدم في $ODOO_API_KEY. المسارات الأخرى: ملف تعريف الارتباط session_id في $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tpl.html:6
-msgid "Filter model / method"
-msgstr "تصفية النموذج / الطريقة"
-
-#: src/features/rpc/rpc.tpl.html:8
-#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:7
+#: src/features/rpc/rpc.tpl.html:33
 msgid "New Request"
 msgstr "طلب جديد"
 
-#: src/features/rpc/rpc.tpl.html:25
+#: src/features/rpc/rpc.tpl.html:24
 msgid "No RPC yet. Use the Odoo page to record some."
 msgstr "لا توجد استدعاءات RPC بعد. استخدم صفحة Odoo لتسجيل بعضها."
 
-#: src/features/rpc/rpc.tpl.html:26
+#: src/features/rpc/rpc.tpl.html:25
 msgid "Calls Odoo answers from its cache (views, actions…) are not logged."
 msgstr "الاستدعاءات التي يجيب عنها Odoo من ذاكرته المؤقتة (أدوات العرض، الإجراءات…) لا تُسجَّل."
 
-#: src/features/rpc/rpc.tpl.html:35
-#: src/features/rpc/rpc.tpl.html:35
+#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:34
 #: src/features/security/security.tpl.html:43
 #: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/features/rpc/rpc.tpl.html:57
+#: src/features/rpc/rpc.tpl.html:56
 msgid "Why was it blocked? → Security"
 msgstr "لماذا مُنع؟ ← الأمن"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Profile → Perf"
 msgstr "تحليل ← الأداء"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
 msgstr "إعادة الإرسال مع أداة التحليل في Odoo: SQL، وأسطر Python وراء كل استعلام، والمشتبه بأنها N+1"
 
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:66
 msgid "Route"
 msgstr "المسار"
 
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:69
 msgid "Send"
 msgstr "إرسال"
 
-#: src/features/rpc/rpc.tpl.html:71
+#: src/features/rpc/rpc.tpl.html:70
 msgid "Ctrl/⌘ + Enter"
 msgstr "Ctrl/⌘ + Enter"
 
-#: src/features/rpc/rpc.tpl.html:89
+#: src/features/rpc/rpc.tpl.html:88
 msgid "Copy as cURL"
 msgstr "نسخ كـ cURL"
 
@@ -2954,13 +2960,13 @@ msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "تجربة %s في كل أدوات العرض: محاكاة، لا يُكتب شيء."
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
 msgid "Add %s to %s?"
 msgstr "إضافة %s إلى %s؟"
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
+#: src/features/security/security.groups.ts:226
 msgid "Add to %s"
 msgstr "إضافة إلى %s"
 
@@ -3004,7 +3010,7 @@ msgid "Rules"
 msgstr "القواعد"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 #: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "المستخدمون"
@@ -3017,248 +3023,254 @@ msgstr "أخرى"
 msgid "%s has %s"
 msgstr "%s لديه %s"
 
-#: src/features/security/security.groups.ts:69
-msgid "Filter groups…"
-msgstr "تصفية المجموعات…"
-
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Their groups"
 msgstr "مجموعاتهما"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Groups of %s"
 msgstr "مجموعات %s"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "All groups"
 msgstr "كل المجموعات"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:74
+msgid "Filter groups…"
+msgstr "تصفية المجموعات…"
+
+#: src/features/security/security.groups.ts:74
+msgid "%s of %s groups"
+msgstr "%s من %s مجموعات"
+
+#: src/features/security/security.groups.ts:114
 msgid "Open this group"
 msgstr "فتح هذه المجموعة"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:114
 msgid "none"
 msgstr "لا شيء"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "Inheritance"
 msgstr "الوراثة"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "brings %s · brought by %s"
 msgstr "تجلب %s · تجلبها %s"
 
-#: src/features/security/security.groups.ts:120
+#: src/features/security/security.groups.ts:116
 msgid "Brings (implied groups)"
 msgstr "تجلب (المجموعات المشار إليها ضمنيًا)"
 
-#: src/features/security/security.groups.ts:121
+#: src/features/security/security.groups.ts:117
 msgid "Brought by (groups implying it)"
 msgstr "تجلبها (المجموعات التي تشير إليها ضمنيًا)"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s model"
 msgstr "%s نموذج"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s models"
 msgstr "%s نماذج"
 
-#: src/features/security/security.groups.ts:125
+#: src/features/security/security.groups.ts:121
 msgid "Reading the ACLs needs Access Rights (base.group_erp_manager)."
 msgstr "قراءة سجلات ACL تتطلب صلاحيات الوصول (base.group_erp_manager)."
 
-#: src/features/security/security.groups.ts:126
+#: src/features/security/security.groups.ts:122
 msgid "This group grants no ACL of its own."
 msgstr "لا تمنح هذه المجموعة أي ACL خاص بها."
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "This group may %s"
 msgstr "تسمح هذه المجموعة بـ: %s"
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "Not granted by this group"
 msgstr "لا تمنحه هذه المجموعة"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rule"
 msgstr "%s قاعدة"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rules"
 msgstr "%s قواعد"
 
-#: src/features/security/security.groups.ts:136
+#: src/features/security/security.groups.ts:132
 msgid "Reading the rules needs Access Rights (base.group_erp_manager)."
 msgstr "قراءة القواعد تتطلب صلاحيات الوصول (base.group_erp_manager)."
 
-#: src/features/security/security.groups.ts:137
+#: src/features/security/security.groups.ts:133
 msgid "This group carries no record rule."
 msgstr "لا تحمل هذه المجموعة أي قاعدة سجل."
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 msgid "The rule covers this operation"
 msgstr "القاعدة تشمل هذه العملية"
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 #: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "القاعدة لا تشمل هذه العملية"
 
-#: src/features/security/security.groups.ts:144
+#: src/features/security/security.groups.ts:140
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Rule"
 msgstr "القاعدة"
 
-#: src/features/security/security.groups.ts:145
+#: src/features/security/security.groups.ts:141
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "يجب أن يطابق السجل كل القواعد الشاملة وإحدى قواعد مجموعات المستخدم. انقر على قاعدة لعرض نطاقها، مقيَّمًا لـ %s."
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s user"
 msgstr "%s مستخدم"
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s users"
 msgstr "%s مستخدمين"
 
-#: src/features/security/security.groups.ts:151
+#: src/features/security/security.groups.ts:147
 msgid "%s · look at this user"
 msgstr "%s · عرض هذا المستخدم"
 
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 msgid "No user."
 msgstr "لا يوجد مستخدم."
 
-#: src/features/security/security.groups.ts:156
+#: src/features/security/security.groups.ts:152
 msgid "If added to %s"
 msgstr "إذا أُضيفت إلى %s"
 
-#: src/features/security/security.groups.ts:159
+#: src/features/security/security.groups.ts:155
 msgid "No new right on any model."
 msgstr "لا صلاحية جديدة على أي نموذج."
 
-#: src/features/security/security.groups.ts:167
+#: src/features/security/security.groups.ts:163
 msgid "● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details."
 msgstr "● معيّنة للمستخدم · ◐ ضمنية عبر مجموعة أخرى · + قيد التجربة · ○ لا. ACL: النماذج التي تفتحها. انقر على مجموعة للتفاصيل."
 
-#: src/features/security/security.groups.ts:168
+#: src/features/security/security.groups.ts:164
 msgid "Risks of %s"
 msgstr "مخاطر %s"
 
-#: src/features/security/security.groups.ts:198
+#: src/features/security/security.groups.ts:194
 msgid "Being tried"
 msgstr "قيد التجربة"
 
-#: src/features/security/security.groups.ts:199
+#: src/features/security/security.groups.ts:195
 msgid "Set on %s"
 msgstr "معيّنة لـ %s"
 
-#: src/features/security/security.groups.ts:200
+#: src/features/security/security.groups.ts:196
 msgid "Implied by %s"
 msgstr "ضمنية عبر %s"
 
-#: src/features/security/security.groups.ts:201
+#: src/features/security/security.groups.ts:197
 #: src/features/security/security.model.ts:24
 #: src/features/security/security.record.ts:77
 #: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s ليست لديه هذه المجموعة"
 
-#: src/features/security/security.groups.ts:207
+#: src/features/security/security.groups.ts:203
 msgid "being tried (simulated, nothing written)"
 msgstr "قيد التجربة (محاكاة، لا يُكتب شيء)"
 
-#: src/features/security/security.groups.ts:209
+#: src/features/security/security.groups.ts:205
 msgid "set on them"
 msgstr "معيّنة له"
 
-#: src/features/security/security.groups.ts:210
+#: src/features/security/security.groups.ts:206
 msgid "has it through %s"
 msgstr "لديه عبر %s"
 
-#: src/features/security/security.groups.ts:211
+#: src/features/security/security.groups.ts:207
 msgid "doesn't have it"
 msgstr "ليست لديه"
 
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:217
 msgid "Stop trying it"
 msgstr "إيقاف تجربتها"
 
-#: src/features/security/security.groups.ts:224
+#: src/features/security/security.groups.ts:220
 msgid "To take it away, remove the group bringing it."
 msgstr "لسحبها، أزِل المجموعة التي تجلبها."
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove from %s"
 msgstr "إزالة من %s"
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove %s from %s?"
 msgstr "إزالة %s من %s؟"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 msgid "Try on %s"
 msgstr "تجربة على %s"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 #: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "محاكاة هذه المجموعة في كل أدوات العرض، دون كتابة أي شيء"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Copy the groups of %s"
 msgstr "نسخ مجموعات %s"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Same groups set on both."
 msgstr "المجموعات المعيّنة نفسها لدى الاثنين."
 
-#: src/features/security/security.groups.ts:250
+#: src/features/security/security.groups.ts:246
 msgid "Added"
 msgstr "مضافة"
 
-#: src/features/security/security.groups.ts:251
+#: src/features/security/security.groups.ts:247
 msgid "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 msgstr "تُزال بـ «جعلها متطابقة»، وتبقى بـ «إضافة الناقصة فقط»"
 
-#: src/features/security/security.groups.ts:254
+#: src/features/security/security.groups.ts:250
 msgid "Change the groups of %s?"
 msgstr "تغيير مجموعات %s؟"
 
-#: src/features/security/security.groups.ts:255
+#: src/features/security/security.groups.ts:251
 msgid "Add: %s"
 msgstr "إضافة: %s"
 
-#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:252
 msgid "Remove: %s"
 msgstr "إزالة: %s"
 
-#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:253
 msgid "Warning: the user type changes (one is a portal user, the other is not)."
 msgstr "تحذير: يتغير نوع المستخدم (أحدهما مستخدم بوابة والآخر ليس كذلك)."
 
-#: src/features/security/security.groups.ts:260
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:256
 msgid "Add only the missing ones (%s)"
 msgstr "إضافة الناقصة فقط (%s)"
 
-#: src/features/security/security.groups.ts:261
-#: src/features/security/security.groups.ts:261
+#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:257
 msgid "Make them the same (+%s, −%s)"
 msgstr "جعلها متطابقة (+%s، −%s)"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Copy the groups of %s onto %s"
 msgstr "نسخ مجموعات %s إلى %s"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Group set on the user"
 msgstr "مجموعة معيّنة للمستخدم"
 
@@ -3485,147 +3497,147 @@ msgstr "%s قواعد سجلات تحدد السجلات التي يراها %s"
 msgid "Custom models (no module)"
 msgstr "نماذج مخصصة (بلا تطبيق)"
 
-#: src/features/security/security.models.ts:89
-msgid "%s of %s models"
-msgstr "%s من %s نماذج"
+#: src/features/security/security.models.ts:96
+msgid "Only what the tried groups add"
+msgstr "ما تضيفه المجموعات المُجرَّبة فقط"
 
-#: src/features/security/security.models.ts:92
+#: src/features/security/security.models.ts:97
+msgid "Only differences"
+msgstr "الاختلافات فقط"
+
+#: src/features/security/security.models.ts:98
 msgid "Filter models or modules…"
 msgstr "تصفية النماذج أو التطبيقات…"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:98
+msgid "%s of %s models"
+msgstr "%s من %s نماذج"
+
+#: src/features/security/security.models.ts:99
 msgid "Expand All"
 msgstr "توسيع الكل"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:99
 msgid "Show the models of every module"
 msgstr "عرض نماذج كل تطبيق"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Collapse All"
 msgstr "طي الكل"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Fold every module back to its line"
 msgstr "طي كل تطبيق إلى سطره"
 
 #: src/features/security/security.models.ts:103
-msgid "Only what the tried groups add"
-msgstr "ما تضيفه المجموعات المُجرَّبة فقط"
-
-#: src/features/security/security.models.ts:103
-msgid "Only differences"
-msgstr "الاختلافات فقط"
-
-#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "كل خلية: %s | %s. ✓ يمنحها ACL، · لا يمنحها أي منها. القواعد: عدد قواعد السجلات التي تحدّ من السجلات. انقر على نموذج لمعرفة السبب."
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:104
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ يمنحها ACL، · لا يمنحها أي منها، +✓ أضافتها المجموعات المُجرَّبة. القواعد: عدد قواعد السجلات التي تحدّ من السجلات. انقر على نموذج لمعرفة السبب."
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s every operation"
 msgstr "%s كل العمليات"
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s read only"
 msgstr "%s قراءة فقط"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s some operations"
 msgstr "%s بعض العمليات"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s limited by rules"
 msgstr "%s مقيّدة بقواعد"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s can %s %s."
 msgstr "%s يمكنه %s على %s."
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s has no access to %s."
 msgstr "%s ليس لديه وصول إلى %s."
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:125
 msgid "Not %s."
 msgstr "لا يمكنه %s."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rule limits the records."
 msgstr "%s قاعدة سجل تحدّ من السجلات."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rules limit the records."
 msgstr "%s قواعد سجلات تحدّ من السجلات."
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "No record rule: every record."
 msgstr "لا توجد قاعدة سجل: كل السجلات."
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "%s: %s."
 msgstr "%s: %s."
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "no access"
 msgstr "لا وصول"
 
-#: src/features/security/security.models.ts:135
+#: src/features/security/security.models.ts:133
 msgid "Every user (an ACL without a group)"
 msgstr "كل المستخدمين (ACL بلا مجموعة)"
 
-#: src/features/security/security.models.ts:136
+#: src/features/security/security.models.ts:134
 msgid "being tried"
 msgstr "قيد التجربة"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "This ACL grants %s"
 msgstr "هذا الـACL يمنح %s"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Not granted by this ACL"
 msgstr "لا يمنحه هذا الـACL"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "global: applies to every user"
 msgstr "شاملة: تنطبق على كل المستخدمين"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "for the group %s"
 msgstr "للمجموعة %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Limits the records for %s"
 msgstr "تحدّ من السجلات للعملية: %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Doesn't apply to %s"
 msgstr "لا تنطبق على العملية: %s"
 
-#: src/features/security/security.models.ts:152
+#: src/features/security/security.models.ts:150
 msgid "Access rights (ACL): who grants what"
 msgstr "صلاحيات الوصول (ACL): من يمنح ماذا"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "Granted by"
 msgstr "تمنحها"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "لا يمنح أي ACL من مجموعات هذا المستخدم أي شيء على هذا النموذج."
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "تُسمح العملية عندما يمنحها واحد على الأقل من سجلات ACL هذه."
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Record rules: which records"
 msgstr "قواعد السجلات: أي السجلات"
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "يجب أن يطابق السجل كل القواعد الشاملة وقاعدة مجموعة واحدة على الأقل. انقر على قاعدة لعرض نطاقها."
 
@@ -3653,7 +3665,7 @@ msgid "Simulating another user or tried groups needs Access Rights (base.group_e
 msgstr "محاكاة مستخدم آخر أو مجموعات مُجرَّبة تتطلب صلاحيات الوصول (base.group_erp_manager)."
 
 #: src/features/security/security.record.ts:40
-#: src/features/security/security.tab.ts:63
+#: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "هذا النموذج"
 
@@ -3938,23 +3950,31 @@ msgstr "المفتاح"
 msgid "Copy the value"
 msgstr "نسخ القيمة"
 
-#: src/features/security/security.system.ts:95
+#: src/features/security/security.system.ts:93
 msgid "Filter key / value"
 msgstr "تصفية المفتاح / القيمة"
 
-#: src/features/security/security.system.ts:96
+#: src/features/security/security.system.ts:93
+msgid "%s parameter"
+msgstr "%s معيار"
+
+#: src/features/security/security.system.ts:93
+msgid "%s parameters"
+msgstr "%s معايير"
+
+#: src/features/security/security.system.ts:93
 msgid "%s of %s parameters"
 msgstr "%s من %s معايير"
 
-#: src/features/security/security.system.ts:107
+#: src/features/security/security.system.ts:104
 msgid "Raw data"
 msgstr "البيانات الخام"
 
-#: src/features/security/security.system.ts:108
+#: src/features/security/security.system.ts:105
 msgid "Check Again"
 msgstr "إعادة الفحص"
 
-#: src/features/security/security.tab.ts:62
+#: src/features/security/security.tab.ts:59
 msgid "By model"
 msgstr "حسب النموذج"
 
@@ -3970,31 +3990,31 @@ msgstr "تطبيق"
 msgid "Discard"
 msgstr "إهمال"
 
-#: src/features/security/security.tpl.html:61
+#: src/features/security/security.tpl.html:56
 msgid "Diagnose an access error message"
 msgstr "تشخيص رسالة خطأ وصول"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "الصق رسالة نافذة الخطأ (وضع التصحيح يضيف السجلات والقواعد)"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Access error message"
 msgstr "رسالة خطأ الوصول"
 
-#: src/features/security/security.tpl.html:64
+#: src/features/security/security.tpl.html:59
 msgid "Diagnose"
 msgstr "تشخيص"
 
-#: src/features/security/security.tpl.html:71
+#: src/features/security/security.tpl.html:66
 msgid "As written"
 msgstr "كما هو مكتوب"
 
-#: src/features/security/security.tpl.html:72
+#: src/features/security/security.tpl.html:67
 msgid "For the user"
 msgstr "للمستخدم"
 
-#: src/features/security/security.tpl.html:90
+#: src/features/security/security.tpl.html:80
 msgid "No issue found."
 msgstr "لم يُعثر على أي مشكلة."
 
@@ -4050,86 +4070,94 @@ msgstr "تعذّر التقييم: %s"
 msgid "Log in as %s in an incognito window"
 msgstr "تسجيل الدخول بصفة %s في نافذة تصفح متخفٍّ"
 
-#: src/features/translations/translations.find.ts:29
+#: src/features/translations/translations.find.ts:26
+msgid "Text on the page"
+msgstr "نص في الصفحة"
+
+#: src/features/translations/translations.find.ts:26
+msgid "A text shown on the page, e.g. Confirm Order"
+msgstr "نص ظاهر في الصفحة، مثل: تأكيد الطلب"
+
+#: src/features/translations/translations.find.ts:32
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "اكتب نصًا أو اختره من الصفحة لمعرفة مصدره وأين يُغيَّر."
 
-#: src/features/translations/translations.find.ts:36
+#: src/features/translations/translations.find.ts:40
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "انقر على نص في الصفحة… (Esc للإلغاء)"
 
-#: src/features/translations/translations.find.ts:39
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.find.ts:43
+#: src/features/translations/translations.tpl.html:19
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "اختيار من الصفحة"
 
-#: src/features/translations/translations.find.ts:58
+#: src/features/translations/translations.find.ts:62
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "الحقل %s: ملف .po لتطبيقه (model:ir.model.fields…)، أو الإعدادات › تقني › الحقول"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:67
 msgid "Translate the action's name in Odoo or in the module's .po"
 msgstr "ترجم اسم الإجراء في Odoo أو في ملف .po للتطبيق"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "contains the text"
 msgstr "يحتوي على النص"
 
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Field label"
 msgstr "تسمية الحقل"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Selection"
 msgstr "قائمة خيارات"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "القائمة"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "ترجم اسم القائمة في Odoo أو في ملف .po للتطبيق"
 
-#: src/features/translations/translations.find.ts:72
+#: src/features/translations/translations.find.ts:76
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "الإجراء"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:77
 msgid "Edit it in Translations › Record"
 msgstr "عدّله في الترجمات › السجل"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:78
 msgid "Edit it in Translations › View"
 msgstr "عدّله في الترجمات › العرض"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 #: src/features/translations/translations.record.ts:37
 #: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "المصدر"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "English (source)"
 msgstr "الإنجليزية (المصدر)"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "Where to change it"
 msgstr "أين يُغيَّر"
 
-#: src/features/translations/translations.find.ts:80
+#: src/features/translations/translations.find.ts:84
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "غير موجود في %s: ربما نص كود غير مترجم، أو بيانات سجل آخر، أو نصوص مدمجة (اختر جزءًا أصغر)."
 
-#: src/features/translations/translations.find.ts:81
+#: src/features/translations/translations.find.ts:85
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "لم يُبحث في أدوات العرض: قراءتها تتطلب صلاحيات الإعدادات (base.group_system)."
 
-#: src/features/translations/translations.find.ts:82
+#: src/features/translations/translations.find.ts:86
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "لغتك هي الإنجليزية: نصوص الكود لا ترجمة لها. غيّرها في الترجمات › اللغات."
 
@@ -4179,43 +4207,43 @@ msgstr "تفعيل %s وتحميل ترجماتها لكل تطبيق مثبت؟
 msgid "Yours"
 msgstr "لغتك"
 
-#: src/features/translations/translations.langs.ts:55
+#: src/features/translations/translations.langs.ts:53
 msgid "Find a language to activate…"
 msgstr "ابحث عن لغة لتفعيلها…"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s language found"
 msgstr "%s لغة مطابقة"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s languages found"
 msgstr "%s لغات مطابقة"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active language"
 msgstr "%s لغة نشطة"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active languages"
 msgstr "%s لغات نشطة"
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "You are seeing Odoo in %s."
 msgstr "تشاهد Odoo باللغة %s."
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "Back to %s"
 msgstr "العودة إلى %s"
 
-#: src/features/translations/translations.langs.ts:71
+#: src/features/translations/translations.langs.ts:68
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "المستخدمون: المستخدمون الداخليون بهذه اللغة. «تحديث» يعيد تحميل المصطلحات من التطبيقات، مثل ترقية التطبيق."
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Active"
 msgstr "نشطة"
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Not active"
 msgstr "غير نشطة"
 
@@ -4256,7 +4284,7 @@ msgid "base.language.export, tgz"
 msgstr "base.language.export، tgz"
 
 #: src/features/translations/translations.modules.ts:68
-#: src/features/translations/translations.tab.ts:39
+#: src/features/translations/translations.tab.ts:38
 msgid "Languages"
 msgstr "اللغات"
 
@@ -4313,7 +4341,7 @@ msgid ", replacing the existing translations"
 msgstr "، مع استبدال الترجمات الموجودة"
 
 #: src/features/translations/translations.modules.ts:166
-#: src/features/translations/translations.tpl.html:59
+#: src/features/translations/translations.tpl.html:54
 msgid "Import"
 msgstr "استيراد"
 
@@ -4341,72 +4369,67 @@ msgstr "%s · يُترجم مصطلحًا بمصطلح (%s مصطلحات)"
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ غير مترجم: يعرض Odoo القيمة الإنجليزية. انقر على صف لتعديله."
 
-#: src/features/translations/translations.tab.ts:35
+#: src/features/translations/translations.tab.ts:34
 msgid "Find a text"
 msgstr "البحث عن نص"
 
-#: src/features/translations/translations.tab.ts:38
+#: src/features/translations/translations.tab.ts:37
 msgid "Modules (.po)"
 msgstr "التطبيقات (.po)"
 
-#: src/features/translations/translations.tpl.html:23
-msgid "Text on the page"
-msgstr "نص في الصفحة"
-
-#: src/features/translations/translations.tpl.html:23
-#: src/features/translations/translations.tpl.html:23
-msgid "A text shown on the page, e.g. Confirm Order"
-msgstr "نص ظاهر في الصفحة، مثل: تأكيد الطلب"
-
-#: src/features/translations/translations.tpl.html:24
-msgid "Find"
-msgstr "بحث"
-
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.tpl.html:19
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "انقر على نص في صفحة Odoo (Esc للإلغاء)"
 
-#: src/features/translations/translations.tpl.html:34
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.tpl.html:20
+msgid "Find"
+msgstr "بحث"
+
+#: src/features/translations/translations.tpl.html:29
+#: src/features/translations/translations.ui.ts:49
 msgid "Save Translations"
 msgstr "حفظ الترجمات"
 
-#: src/features/translations/translations.tpl.html:45
-#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:40
+#: src/features/translations/translations.tpl.html:40
 msgid "Add a module: name or title…"
 msgstr "إضافة تطبيق: الاسم أو العنوان…"
 
-#: src/features/translations/translations.tpl.html:56
+#: src/features/translations/translations.tpl.html:51
 msgid ".po file"
 msgstr "ملف .po"
 
-#: src/features/translations/translations.tpl.html:57
+#: src/features/translations/translations.tpl.html:52
 msgid "Language of the file"
 msgstr "لغة الملف"
 
-#: src/features/translations/translations.tpl.html:58
+#: src/features/translations/translations.tpl.html:53
 msgid "Replace the existing translations"
 msgstr "استبدال الترجمات الموجودة"
 
-#: src/features/translations/translations.ui.ts:26
+#: src/features/translations/translations.ui.ts:25
 msgid "Not translated in %s"
 msgstr "غير مترجم في %s"
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:48
 msgid "Nothing changed."
 msgstr "لم يتغير شيء."
 
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.ui.ts:49
 msgid "Save the translations in %s?"
 msgstr "حفظ الترجمات في %s؟"
 
 #: src/features/translations/translations.ui.ts:103
-msgid "Filter the texts…"
-msgstr "تصفية النصوص…"
-
-#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "كل شيء مترجم."
+
+#: src/features/translations/translations.ui.ts:105
+msgid "Only missing translations"
+msgstr "الترجمات الناقصة فقط"
+
+#: src/features/translations/translations.ui.ts:107
+msgid "Filter the texts…"
+msgstr "تصفية النصوص…"
 
 #: src/features/translations/translations.ui.ts:107
 msgid "%s text"
@@ -4419,10 +4442,6 @@ msgstr "%s نصوص"
 #: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s من %s نصوص"
-
-#: src/features/translations/translations.ui.ts:109
-msgid "Only missing translations"
-msgstr "الترجمات الناقصة فقط"
 
 #: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
@@ -4703,7 +4722,7 @@ msgstr "مخفي"
 msgid "not shown"
 msgstr "غير معروض"
 
-#: src/features/view/view.field.ts:203
+#: src/features/view/view.field.ts:202
 msgid "Filter name / label / widget"
 msgstr "تصفية الاسم / التسمية / widget"
 
@@ -4835,17 +4854,17 @@ msgstr "تعذّرت قراءة إصدار Odoo (%s)."
 msgid "not %s"
 msgstr "ليس في %s"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s field"
 msgstr "%s حقل"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s fields"
 msgstr "%s حقول"
 
-#: src/ui/cards.ts:99
-msgid "%s/%s fields"
-msgstr "%s/%s حقول"
+#: src/ui/cards.ts:100
+msgid "%s of %s fields"
+msgstr "%s من %s حقول"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"

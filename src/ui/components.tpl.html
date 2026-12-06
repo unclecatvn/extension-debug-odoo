@@ -207,6 +207,10 @@
 <template data-tpl="subnav-item">
   <button type="button" role="tab" aria-selected="false" data-ref="button"></button>
 </template>
+<!-- A tab's views (parts.ts → viewShell): the sub-nav, the tool bars kept under it whatever the view, the view shown. -->
+<template data-tpl="view-shell">
+  <div class="subview" data-ref="root"><div class="subview-head" data-ref="head"></div><div class="subview-bars" data-ref="bars"></div><div class="subview-body" data-ref="body"></div></div>
+</template>
 
 <!-- A menu (menu.ts → menu): a popover under the button that opens it, filled from its entries on each opening. -->
 <template data-tpl="menu">

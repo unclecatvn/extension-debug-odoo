@@ -1,5 +1,7 @@
 // What the tabs are built with: buttons, boxes and rows, text, links, names and their values, notes, segmented
-// controls, the sub-nav (a tab's cards: cards.ts). Markup in components.tpl.html, styles in panel.css.
+// controls, the sub-nav and the view it shows, the filter bar (a tab's cards: cards.ts). Markup in
+// components.tpl.html, styles in panel.css.
+import { countOf, filterBox, type Count } from './cards.ts';
 import { marks, tpl } from './components.ts';
 import { roving } from './dom.ts';
 import { tip } from './tooltip.ts';
@@ -122,9 +124,45 @@ export function subnav<V extends string>(views: readonly [V, string][], current:
   mark(current);
   nav.append(...buttons.map(([, b]) => b));
   roving(nav, 'button', () => 'x');
-  // it sticks; what sticks under it (a filter bar, a pane) starts at its height, which changes when it wraps (panel.css)
-  new ResizeObserver(() => nav.closest<HTMLElement>('.subview')?.style.setProperty('--subnav-h', `${nav.offsetHeight}px`)).observe(nav);
   return nav;
+}
+
+/**
+ * A tab's views (docs/UI.md → A tab's skeleton): the sub-nav first (none without `views`), then `bars`, the tool bars that
+ * stay whatever the view (Security's user bar), then `body`, the view, emptied before `onPick` draws another. The
+ * sub-nav sticks; what sticks under it (a filter bar, a pane) starts at its height, which changes when it wraps
+ * (--subnav-h, panel.css).
+ */
+export function viewShell<V extends string>(views: readonly [V, string][], current?: V, onPick: (v: V) => void = () => {}) {
+  const r = tpl('view-shell', { root: HTMLDivElement, head: HTMLDivElement, bars: HTMLDivElement, body: HTMLDivElement }).refs;
+  if (views.length && current) {
+    r.head.append(subnav(views, current, (v) => { r.body.replaceChildren(); onPick(v); }));
+    new ResizeObserver(() => r.root.style.setProperty('--subnav-h', `${r.head.offsetHeight}px`)).observe(r.head);
+  } else r.head.remove();
+  return { root: r.root, bars: r.bars, body: r.body };
+}
+
+/**
+ * A view's filter bar (docs/UI.md → A tab's skeleton, step 2), in one order: the field (`field`: its placeholder, a
+ * filterBox() hiding the `items` it doesn't match and those `keep` rejects; or a field of the tab's own, Apps' search
+ * bar), the count (`count`: what it counts, "3 of 12 fields"), the toggle chips, a filter of one value at a time
+ * (`oneOf`: a segmented control, a select), the actions (the primary last), and a table's column names (`head`), which
+ * stick with it. → the bar; `count(shown, total)` writes the count (`say` any other words in its place), `refresh()`
+ * filters the items again.
+ */
+export function filterBar(o: {
+  field: string | HTMLElement; hint?: string; items?: readonly HTMLElement[]; keep?: (item: HTMLElement) => boolean;
+  count?: Count; chips?: readonly HTMLElement[]; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
+}) {
+  const counted = text('', 'muted');
+  const say = (words: string) => { counted.textContent = words; };
+  const count = (shown: number, total: number) => say(o.count ? countOf(shown, total, o.count) : '');
+  const items = o.items;
+  const f = typeof o.field === 'string' ? filterBox(items ?? [], o.field, items && ((n) => count(n, items.length)), o.keep, o.hint) : null;
+  const bar = toolbar(f?.input ?? o.field as HTMLElement, counted, ...(o.chips ?? []), o.oneOf, ...(o.actions ?? []), o.head);
+  bar.classList.add('filter-bar');
+  if (items) count(items.length, items.length);
+  return { bar, input: f?.input ?? bar.querySelector('input')!, refresh: f?.refresh ?? (() => {}), count, say };
 }
 
 export function frag(...nodes: (Node | null | undefined | false)[]): DocumentFragment {

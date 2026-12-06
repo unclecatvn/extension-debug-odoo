@@ -2,11 +2,6 @@
      Five views, each in blocks as Menus' groups, tables in them: find a text's source · this record · this view ·
      modules (.po) · languages. data-ref: filled by the code, text only. -->
 
-<!-- A view: the view switch, then its content. -->
-<template data-tpl="view">
-  <div class="subview" data-ref="view"><div class="row subview-head" data-ref="head"></div><div class="subview-body" data-ref="body"></div></div>
-</template>
-
 <!-- A part of a view (a kind of source, a field, a view, the modules, the active languages…): a block as Menus' groups,
      its title (a note beside it, muted) over what it holds. -->
 <template data-tpl="block">
@@ -17,13 +12,13 @@
   <div class="tr-blocks" data-ref="box"></div>
 </template>
 
-<!-- ① A text to find: typed, or clicked on the page. -->
-<template data-tpl="find-bar">
-  <form class="row find-bar" data-ref="form">
-    <input type="search" data-ref="input" placeholder="Text on the page" title="A text shown on the page, e.g. Confirm Order" aria-label="A text shown on the page, e.g. Confirm Order" data-i18n="placeholder,title,aria-label" spellcheck="false">
-    <button type="submit" class="btn primary" data-ref="go" data-i18n="text">Find</button>
+<!-- ① The actions of the filter bar finding a text (ui/parts.ts → filterBar: the field, then these): pick it on the page,
+     or Find what is typed (Enter too). -->
+<template data-tpl="find-actions">
+  <div>
     <button type="button" class="chip" data-ref="pick" title="Click a text on the Odoo page (Esc to cancel)" data-icon="pick" data-i18n="text,title">Pick on Page</button>
-  </form>
+    <button type="button" class="btn primary" data-ref="go" data-i18n="text">Find</button>
+  </div>
 </template>
 
 <!-- ② ③ A row opened: one input per language, then Save. -->
@@ -65,7 +60,3 @@
   <option data-ref="option"></option>
 </template>
 
-<!-- Small pieces. -->
-<template data-tpl="count">
-  <span class="muted" data-ref="text"></span>
-</template>

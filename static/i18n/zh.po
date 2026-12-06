@@ -58,16 +58,16 @@ msgid "Minimize"
 msgstr "最小化"
 
 #: src/entrypoints/panel/index.html:35
-#: src/features/security/security.tab.ts:61
-#: src/features/translations/translations.find.ts:73
-#: src/features/translations/translations.tab.ts:36
+#: src/features/security/security.tab.ts:58
+#: src/features/translations/translations.find.ts:77
+#: src/features/translations/translations.tab.ts:35
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "记录"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:74
-#: src/features/translations/translations.tab.ts:37
+#: src/features/translations/translations.find.ts:78
+#: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
 msgid "View"
@@ -103,7 +103,7 @@ msgstr "性能"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "Code"
 msgstr "代码"
 
@@ -178,7 +178,7 @@ msgstr "快捷键"
 
 #: src/entrypoints/popup/index.html:33
 #: src/features/perf/perf.request.ts:230
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 #: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "更改"
@@ -188,7 +188,7 @@ msgid "Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name.
 msgstr "提示：在 Odoo 页面上按住 ⌥/Alt 点击字段，即可复制其技术名称。"
 
 #: src/entrypoints/popup/index.ts:14
-#: src/features/security/security.tab.ts:65
+#: src/features/security/security.tab.ts:62
 msgid "System"
 msgstr "系统"
 
@@ -300,8 +300,8 @@ msgid "2 levels"
 msgstr "2 层"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:270
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/perf/perf.tab.ts:262
+#: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "全部"
 
@@ -327,13 +327,15 @@ msgstr "让图适应宽度"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
+#: src/features/apps/apps.modules.ts:34
 #: src/features/view/view.composition.ts:55
 msgid "%s module"
 msgstr "%s 个模块"
 
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:34
+#: src/features/apps/apps.modules.ts:143
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s 个模块"
@@ -406,7 +408,7 @@ msgid "Scheduled actions"
 msgstr "计划的操作"
 
 #: src/features/apps/apps.module.ts:48
-#: src/features/security/security.tab.ts:64
+#: src/features/security/security.tab.ts:61
 #: src/features/view/view.tpl.html:59
 msgid "Groups"
 msgstr "群组"
@@ -416,14 +418,14 @@ msgid "Accesses"
 msgstr "访问控制"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:124
+#: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:29
 #: src/features/security/security.record.ts:87
 msgid "Access rights (ACL)"
 msgstr "访问权限 (ACL)"
 
 #: src/features/apps/apps.module.ts:49
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 #: src/features/security/security.model.ts:40
 msgid "Record rules"
 msgstr "记录规则"
@@ -523,7 +525,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "先更新应用程序列表，再连同其依赖一起安装"
 
 #: src/features/apps/apps.module.ts:107
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade"
 msgstr "升级"
 
@@ -622,7 +624,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "按 Odoo 的 button_install 计算：auto_install 模块在其所有触发模块都安装后加入；本地化模块还需要有一家位于该国家的公司。"
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:84
+#: src/features/apps/apps.tpl.html:79
 msgid "Dependency diagram"
 msgstr "依赖关系图"
 
@@ -704,13 +706,13 @@ msgid "%s · also in %s"
 msgstr "%s · 也在 %s 中"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/security/security.groups.ts:131
+#: src/features/security/security.groups.ts:127
 #: src/features/security/security.models.ts:80
 msgid "Model"
 msgstr "模型"
 
 #: src/features/apps/apps.module.ts:185
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 #: src/features/translations/translations.modules.ts:68
 msgid "Modules"
 msgstr "模块"
@@ -862,110 +864,110 @@ msgstr "已加载演示数据"
 
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 #: src/features/security/security.record.ts:176
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… 另有 %s 个"
 
-#: src/features/apps/apps.modules.ts:37
+#: src/features/apps/apps.modules.ts:34
+msgid "%s of %s modules"
+msgstr "%s / %s 个模块"
+
+#: src/features/apps/apps.modules.ts:38
 msgid "Choose a module: its description, dependencies and data show here."
 msgstr "选择一个模块：其描述、依赖和数据将显示在这里。"
 
-#: src/features/apps/apps.modules.ts:50
+#: src/features/apps/apps.modules.ts:51
 msgid "Pick %s"
 msgstr "选取 %s"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 #: src/features/apps/apps.pending.ts:61
 #: src/features/translations/translations.modules.ts:126
 msgid "Module"
 msgstr "模块"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "State"
 msgstr "状态"
 
-#: src/features/apps/apps.modules.ts:65
+#: src/features/apps/apps.modules.ts:66
 msgid "Version"
 msgstr "版本"
 
-#: src/features/apps/apps.modules.ts:76
-msgid "%s/%s modules"
-msgstr "%s/%s 个模块"
-
-#: src/features/apps/apps.modules.ts:121
+#: src/features/apps/apps.modules.ts:122
 msgid "Pick at least one module."
 msgstr "请至少选取一个模块。"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 #: src/features/translations/translations.langs.ts:49
 #: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "启用"
 
-#: src/features/apps/apps.modules.ts:127
+#: src/features/apps/apps.modules.ts:128
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "先更新应用程序列表，再连同依赖一起安装已选模块"
 
-#: src/features/apps/apps.modules.ts:131
+#: src/features/apps/apps.modules.ts:132
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "升级已选模块（须已安装）"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open Forms"
 msgstr "打开表单"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:133
 msgid "Open each picked module's form in a new tab"
 msgstr "在新标签页中分别打开每个已选模块的表单"
 
-#: src/features/apps/apps.modules.ts:135
-#: src/features/rpc/rpc.tpl.html:7
+#: src/features/apps/apps.modules.ts:136
+#: src/features/rpc/rpc.tpl.html:6
 msgid "Clear"
 msgstr "清除"
 
-#: src/features/apps/apps.modules.ts:135
+#: src/features/apps/apps.modules.ts:136
 msgid "Unpick every module"
 msgstr "取消选取所有模块"
 
-#: src/features/apps/apps.modules.ts:142
+#: src/features/apps/apps.modules.ts:143
 msgid "+ This screen: %s"
 msgstr "+ 当前界面：%s"
 
-#: src/features/apps/apps.modules.ts:145
+#: src/features/apps/apps.modules.ts:146
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "选取定义或扩展 %s 的非 Odoo S.A. 模块：%s（全部：%s）"
 
-#: src/features/apps/apps.modules.ts:148
+#: src/features/apps/apps.modules.ts:149
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 需要升级 (%s)"
 
-#: src/features/apps/apps.modules.ts:151
+#: src/features/apps/apps.modules.ts:152
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "选取磁盘上 manifest 比数据库新的已安装模块：%s"
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Picked:"
 msgstr "已选："
 
-#: src/features/apps/apps.modules.ts:154
+#: src/features/apps/apps.modules.ts:155
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "勾选模块，或输入名称后按 Enter，再对其执行操作。"
 
-#: src/features/apps/apps.modules.ts:158
+#: src/features/apps/apps.modules.ts:159
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "尚不在列表中：“启用”会先执行“更新应用程序列表”"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:181
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "磁盘上较新 (%s)：执行“升级”即可应用"
 
-#: src/features/apps/apps.modules.ts:183
+#: src/features/apps/apps.modules.ts:182
 msgid "Older on disk (%s)"
 msgstr "磁盘上较旧 (%s)"
 
-#: src/features/apps/apps.modules.ts:189
+#: src/features/apps/apps.modules.ts:188
 msgid "Pending →"
 msgstr "待处理 →"
 
@@ -1108,46 +1110,46 @@ msgstr "不执行任何操作：每个模块回到已安装或未安装状态"
 msgid "Waiting for"
 msgstr "等待操作"
 
-#: src/features/apps/apps.tab.ts:30
+#: src/features/apps/apps.tab.ts:27
 msgid "The Apps tab needs Settings rights (base.group_system), as Odoo's Apps menu."
 msgstr "“应用”标签页需要“设置”权限 (base.group_system)，与 Odoo 的“应用”菜单相同。"
 
-#: src/features/apps/apps.tab.ts:41
+#: src/features/apps/apps.tab.ts:38
 msgid "Pending (%s)"
 msgstr "待处理 (%s)"
 
-#: src/features/apps/apps.tab.ts:41
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/apps/apps.tab.ts:38
+#: src/features/rpc/rpc.tab.ts:41
 #: src/features/rpc/rpc.tab.ts:152
 #: src/features/rpc/rpc.tab.ts:186
 msgid "Pending"
 msgstr "待处理"
 
-#: src/features/apps/apps.tpl.html:14
-#: src/features/apps/apps.tpl.html:14
+#: src/features/apps/apps.tpl.html:10
+#: src/features/apps/apps.tpl.html:10
 msgid "Search modules"
 msgstr "搜索模块"
 
-#: src/features/apps/apps.tpl.html:16
-#: src/features/apps/apps.tpl.html:16
+#: src/features/apps/apps.tpl.html:11
+#: src/features/apps/apps.tpl.html:11
 #: src/features/apps/apps.ui.ts:96
 msgid "Filters"
 msgstr "筛选"
 
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:30
-#: src/features/apps/apps.tpl.html:42
-#: src/features/apps/apps.tpl.html:42
-#: src/features/security/security.groups.ts:225
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:25
+#: src/features/apps/apps.tpl.html:37
+#: src/features/apps/apps.tpl.html:37
+#: src/features/security/security.groups.ts:221
 #: src/features/translations/translations.modules.ts:77
 msgid "Remove"
 msgstr "移除"
 
-#: src/features/apps/apps.tpl.html:48
+#: src/features/apps/apps.tpl.html:43
 msgid "Running…"
 msgstr "正在运行…"
 
-#: src/features/apps/apps.tpl.html:75
+#: src/features/apps/apps.tpl.html:70
 msgid "Module description"
 msgstr "模块描述"
 
@@ -1376,7 +1378,7 @@ msgid "Table"
 msgstr "表格"
 
 #: src/features/code/code.result.ts:140
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
 msgid "Value"
 msgstr "值"
 
@@ -1505,7 +1507,7 @@ msgid "Output"
 msgstr "输出"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Calls"
 msgstr "调用数"
 
@@ -1618,7 +1620,7 @@ msgstr "删除代码片段“%s”？"
 #: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:61
 #: src/features/perf/perf.request.ts:62
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 #: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "删除"
@@ -2088,7 +2090,7 @@ msgstr "次数"
 #: src/features/perf/perf.request.ts:89
 #: src/features/perf/perf.request.ts:175
 #: src/features/perf/perf.request.ts:198
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "Time"
 msgstr "耗时"
 
@@ -2269,253 +2271,257 @@ msgstr "SQL 耗时"
 msgid "Same repeated statements as the baseline."
 msgstr "重复语句与基准相同。"
 
-#: src/features/perf/perf.tab.ts:51
+#: src/features/perf/perf.tab.ts:49
 msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile."
 msgstr "“性能”标签页需要“设置”权限 (base.group_system) 才能读取 ir.profile。"
 
-#: src/features/perf/perf.tab.ts:79
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:76
+#: src/features/perf/perf.tab.ts:262
 msgid "Every session"
 msgstr "所有会话"
 
-#: src/features/perf/perf.tab.ts:91
-msgid "Profile session"
-msgstr "性能分析会话"
-
-#: src/features/perf/perf.tab.ts:92
-msgid "Filter requests…"
-msgstr "筛选请求…"
-
-#: src/features/perf/perf.tab.ts:93
+#: src/features/perf/perf.tab.ts:87
 msgid "Read the profiles again"
 msgstr "重新读取性能记录"
 
-#: src/features/perf/perf.tab.ts:97
+#: src/features/perf/perf.tab.ts:90
 msgid "Group by method"
 msgstr "按方法分组"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:91
 msgid "Group requests by model and method, or by route when there is none"
 msgstr "按模型和方法对请求分组，没有时按路由分组"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Static files (%s)"
 msgstr "静态文件 (%s)"
 
-#: src/features/perf/perf.tab.ts:102
+#: src/features/perf/perf.tab.ts:93
 msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "脚本、图片、manifest…：在模块中无可优化"
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:95
+msgid "Filter requests…"
+msgstr "筛选请求…"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s request"
+msgstr "%s 个请求"
+
+#: src/features/perf/perf.tab.ts:95
+#: src/features/perf/perf.tab.ts:127
+#: src/features/perf/perf.tab.ts:137
+msgid "%s requests"
+msgstr "%s 个请求"
+
+#: src/features/perf/perf.tab.ts:95
+msgid "%s of %s requests"
+msgstr "%s / %s 个请求"
+
+#: src/features/perf/perf.tab.ts:96
+msgid "Profile session"
+msgstr "性能分析会话"
+
+#: src/features/perf/perf.tab.ts:101
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "录制中：在 Odoo 页面上执行慢操作，然后点击 ⟳。"
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:101
 msgid "No request in this session."
 msgstr "此会话中没有请求。"
 
-#: src/features/perf/perf.tab.ts:114
+#: src/features/perf/perf.tab.ts:106
 msgid "Click a request to see where its time goes."
 msgstr "单击请求，查看其时间花在哪里。"
 
-#: src/features/perf/perf.tab.ts:118
+#: src/features/perf/perf.tab.ts:110
 msgid "baseline"
 msgstr "基准"
 
-#: src/features/perf/perf.tab.ts:128
+#: src/features/perf/perf.tab.ts:120
 msgid "At"
 msgstr "时间"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s 个群组"
 
-#: src/features/perf/perf.tab.ts:135
+#: src/features/perf/perf.tab.ts:127
 #: src/features/security/security.bar.ts:39
 #: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:73
+#: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s 个群组"
 
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s request"
-msgstr "%s 个请求"
-
-#: src/features/perf/perf.tab.ts:135
-#: src/features/perf/perf.tab.ts:145
-#: src/features/perf/perf.tab.ts:155
-msgid "%s requests"
-msgstr "%s 个请求"
-
-#: src/features/perf/perf.tab.ts:136
+#: src/features/perf/perf.tab.ts:128
 msgid "Open a group, then a request to inspect its SQL, baseline and flame graph."
 msgstr "先打开一个分组，再打开一个请求，查看其 SQL、基准比较和火焰图。"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Method / route"
 msgstr "方法 / 路由"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Sum of times"
 msgstr "耗时总和"
 
-#: src/features/perf/perf.tab.ts:137
+#: src/features/perf/perf.tab.ts:129
 msgid "Median"
 msgstr "中位数"
 
-#: src/features/perf/perf.tab.ts:146
-#: src/features/perf/perf.tab.ts:153
+#: src/features/perf/perf.tab.ts:138
+#: src/features/perf/perf.tab.ts:145
 msgid "Request"
 msgstr "请求"
 
-#: src/features/perf/perf.tab.ts:160
+#: src/features/perf/perf.tab.ts:152
 msgid "%s latest profiles loaded (limit %s), without panel requests or hidden static files. Sum of times is not page load time."
 msgstr "已加载最近 %s 条性能记录（上限 %s），不含面板自身的请求和隐藏的静态文件。耗时总和并非页面加载时间。"
 
-#: src/features/perf/perf.tab.ts:161
+#: src/features/perf/perf.tab.ts:153
 msgid "Routes with no model and method in their URL are grouped by path."
 msgstr "URL 中没有模型和方法的路由按路径分组。"
 
-#: src/features/perf/perf.tab.ts:174
+#: src/features/perf/perf.tab.ts:166
 msgid "Come back and refresh (⟳): slowest requests first; click one to see why."
 msgstr "回来刷新 (⟳)：最慢的请求排在最前；单击即可查看原因。"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Recording"
 msgstr "录制中"
 
-#: src/features/perf/perf.tab.ts:175
+#: src/features/perf/perf.tab.ts:167
 msgid "Off"
 msgstr "已关闭"
 
-#: src/features/perf/perf.tab.ts:176
+#: src/features/perf/perf.tab.ts:168
 msgid "since %s"
 msgstr "自 %s 起"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Stop Profiling"
 msgstr "停止性能分析"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:175
 msgid "Start Profiling"
 msgstr "开始性能分析"
 
-#: src/features/perf/perf.tab.ts:204
+#: src/features/perf/perf.tab.ts:196
 msgid "Collect:"
 msgstr "收集："
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:197
 msgid "Every query, its time and stack: always"
 msgstr "每条查询及其耗时和调用栈：始终收集"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Python stacks"
 msgstr "Python 调用栈"
 
-#: src/features/perf/perf.tab.ts:206
+#: src/features/perf/perf.tab.ts:198
 msgid "Samples the Python stack every few ms, for the flame graph"
 msgstr "每隔几毫秒采样一次 Python 调用栈，用于火焰图"
 
-#: src/features/perf/perf.tab.ts:207
+#: src/features/perf/perf.tab.ts:199
 msgid "The QWeb directives rendered and their time (reports, website pages)"
 msgstr "渲染的 QWeb 指令及其耗时（报表、网站页面）"
 
-#: src/features/perf/perf.tab.ts:209
+#: src/features/perf/perf.tab.ts:201
 msgid "Each request of this session writes an ir.profile; the panel's own are not listed."
 msgstr "此会话的每个请求都会写入一条 ir.profile；面板自身的请求不列出。"
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Allowed on this database until %s."
 msgstr "此数据库允许至 %s。"
 
-#: src/features/perf/perf.tab.ts:210
+#: src/features/perf/perf.tab.ts:202
 msgid "Not allowed on this database yet: Start Profiling asks for how long."
 msgstr "此数据库尚未允许：“开始性能分析”时会询问允许多久。"
 
-#: src/features/perf/perf.tab.ts:218
+#: src/features/perf/perf.tab.ts:210
 msgid "Cannot change what the profiler collects."
 msgstr "无法更改性能分析器的收集项。"
 
-#: src/features/perf/perf.tab.ts:224
+#: src/features/perf/perf.tab.ts:216
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "此数据库不允许性能分析。允许时长："
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "5 minutes"
 msgstr "5 分钟"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 hour"
 msgstr "1 小时"
 
-#: src/features/perf/perf.tab.ts:225
+#: src/features/perf/perf.tab.ts:217
 msgid "1 day"
 msgstr "1 天"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:218
 msgid "(writes base.profiling_enabled_until)"
 msgstr "（写入 base.profiling_enabled_until）"
 
-#: src/features/perf/perf.tab.ts:231
+#: src/features/perf/perf.tab.ts:223
 msgid "Profiling"
 msgstr "正在分析"
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:228
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "已发送 (HTTP %s)，但未找到其性能记录。"
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s 条查询 · 已在下方打开"
 
-#: src/features/perf/perf.tab.ts:240
+#: src/features/perf/perf.tab.ts:232
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s 条查询 · 已在下方打开"
 
-#: src/features/perf/perf.tab.ts:252
+#: src/features/perf/perf.tab.ts:244
 msgid "Profiled"
 msgstr "已分析"
 
-#: src/features/perf/perf.tab.ts:259
+#: src/features/perf/perf.tab.ts:251
 msgid "Nothing to delete."
 msgstr "没有可删除的内容。"
 
-#: src/features/perf/perf.tab.ts:260
+#: src/features/perf/perf.tab.ts:252
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s：删除 %s 条性能记录 (ir.profile)？其中包括未列出的面板自身记录。"
 
-#: src/features/perf/perf.tab.ts:267
+#: src/features/perf/perf.tab.ts:259
 msgid "Delete profiles:"
 msgstr "删除分析记录："
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session (%s)"
 msgstr "此会话 (%s)"
 
-#: src/features/perf/perf.tab.ts:268
+#: src/features/perf/perf.tab.ts:260
 msgid "This session"
 msgstr "此会话"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Mine"
 msgstr "我的"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Your sessions"
 msgstr "你的会话"
 
-#: src/features/perf/perf.tab.ts:269
+#: src/features/perf/perf.tab.ts:261
 msgid "Every session of %s"
 msgstr "%s 的所有会话"
 
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:262
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "数据库中的所有性能记录（Odoo 本来也会在 30 天后删除它们）"
 
@@ -2586,7 +2592,7 @@ msgid "Record #%s: %s"
 msgstr "记录 #%s：%s"
 
 #: src/features/record/record.comparison.ts:142
-#: src/features/record/record.tab.ts:140
+#: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "某个计算字段出错：仅显示存储的值。"
 
@@ -2659,29 +2665,29 @@ msgstr "筛选字段"
 msgid "Filter name / label / value / type / module"
 msgstr "筛选 名称 / 标签 / 值 / 类型 / 模块"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tpl.html:74
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tpl.html:72
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "字段"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Type"
 msgstr "类型"
 
-#: src/features/record/record.tab.ts:128
-#: src/features/record/record.tab.ts:128
+#: src/features/record/record.tab.ts:119
+#: src/features/record/record.tab.ts:119
 msgid "Definition"
 msgstr "定义"
 
-#: src/features/record/record.tab.ts:145
+#: src/features/record/record.tab.ts:141
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "模块和索引需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/record/record.tab.ts:146
+#: src/features/record/record.tab.ts:142
 msgid "Modules and indexes unavailable: %s"
 msgstr "模块和索引不可用：%s"
 
@@ -2702,49 +2708,49 @@ msgstr "关系"
 msgid "Required"
 msgstr "必填"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy as JSON"
 msgstr "复制为 JSON"
 
-#: src/features/record/record.tpl.html:13
+#: src/features/record/record.tpl.html:12
 msgid "Copy the values of the record as JSON"
 msgstr "将记录的值复制为 JSON"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:51
 msgid "Compare selected"
 msgstr "比较所选"
 
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:52
 msgid "Compare with pinned"
 msgstr "与已固定的比较"
 
-#: src/features/record/record.tpl.html:55
+#: src/features/record/record.tpl.html:53
 msgid "Pin current record"
 msgstr "固定当前记录"
 
-#: src/features/record/record.tpl.html:56
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:54
 msgid "Clear pin"
 msgstr "取消固定"
 
-#: src/features/record/record.tpl.html:58
+#: src/features/record/record.tpl.html:56
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "在列表或看板中选择 2–5 条已保存的记录，或固定一条后再打开另一条。未保存的编辑不参与比较；“重新加载数据”会取消固定。"
 
-#: src/features/record/record.tpl.html:67
-#: src/features/record/record.tpl.html:67
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Filter field name / label / type"
 msgstr "筛选 字段名 / 标签 / 类型"
 
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tpl.html:67
 msgid "Differences only"
 msgstr "仅差异"
 
-#: src/features/record/record.tpl.html:78
+#: src/features/record/record.tpl.html:76
 msgid "No matching fields."
 msgstr "没有匹配的字段。"
 
-#: src/features/record/record.tpl.html:79
+#: src/features/record/record.tpl.html:77
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "你无权访问的字段不会列出。“仅差异”会保留未知值。二进制字段按大小而非内容比较。"
 
@@ -2756,23 +2762,27 @@ msgstr "%s.%s 的签名未知：ids 和参数名为推测所得。"
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 只接受命名参数：请重命名 %s。"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Slow (≥ 1 s)"
 msgstr "慢 (≥ 1 s)"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:41
 msgid "Errors"
 msgstr "错误"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:43
 msgid "RPC status"
 msgstr "RPC 状态"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:45
+msgid "Filter model / method"
+msgstr "筛选 模型 / 方法"
+
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Method · model · duration"
 msgstr "方法 · 模型 · 耗时"
 
-#: src/features/rpc/rpc.tab.ts:59
+#: src/features/rpc/rpc.tab.ts:46
 msgid "Time · route"
 msgstr "时间 · 路由"
 
@@ -2825,55 +2835,51 @@ msgstr "call_kw：JSON-2 API (/json/2)，此用户的 API 密钥放在 $ODOO_API
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw：外部 API (execute_kw)，此用户的 API 密钥放在 $ODOO_API_KEY 中。其他路由：session_id cookie 放在 $ODOO_SESSION 中。"
 
-#: src/features/rpc/rpc.tpl.html:6
-msgid "Filter model / method"
-msgstr "筛选 模型 / 方法"
-
-#: src/features/rpc/rpc.tpl.html:8
-#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:7
+#: src/features/rpc/rpc.tpl.html:33
 msgid "New Request"
 msgstr "新建请求"
 
-#: src/features/rpc/rpc.tpl.html:25
+#: src/features/rpc/rpc.tpl.html:24
 msgid "No RPC yet. Use the Odoo page to record some."
 msgstr "还没有 RPC。操作 Odoo 页面即可记录。"
 
-#: src/features/rpc/rpc.tpl.html:26
+#: src/features/rpc/rpc.tpl.html:25
 msgid "Calls Odoo answers from its cache (views, actions…) are not logged."
 msgstr "Odoo 从缓存中响应的调用（视图、动作…）不会被记录。"
 
-#: src/features/rpc/rpc.tpl.html:35
-#: src/features/rpc/rpc.tpl.html:35
+#: src/features/rpc/rpc.tpl.html:34
+#: src/features/rpc/rpc.tpl.html:34
 #: src/features/security/security.tpl.html:43
 #: src/features/security/security.tpl.html:43
 msgid "Close"
 msgstr "关闭"
 
-#: src/features/rpc/rpc.tpl.html:57
+#: src/features/rpc/rpc.tpl.html:56
 msgid "Why was it blocked? → Security"
 msgstr "为什么被拦截？→ 安全"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Profile → Perf"
 msgstr "性能分析 → 性能"
 
-#: src/features/rpc/rpc.tpl.html:60
+#: src/features/rpc/rpc.tpl.html:59
 msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
 msgstr "开启 Odoo 性能分析器重新发送：SQL、每条查询背后的 Python 代码行、疑似 N+1"
 
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:66
 msgid "Route"
 msgstr "路由"
 
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:69
 msgid "Send"
 msgstr "发送"
 
-#: src/features/rpc/rpc.tpl.html:71
+#: src/features/rpc/rpc.tpl.html:70
 msgid "Ctrl/⌘ + Enter"
 msgstr "Ctrl/⌘ + Enter"
 
-#: src/features/rpc/rpc.tpl.html:89
+#: src/features/rpc/rpc.tpl.html:88
 msgid "Copy as cURL"
 msgstr "复制为 cURL"
 
@@ -2954,13 +2960,13 @@ msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "正在所有视图中试用 %s：仅为模拟，不会写入任何内容。"
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
 msgid "Add %s to %s?"
 msgstr "将 %s 添加给 %s？"
 
 #: src/features/security/security.bar.ts:115
-#: src/features/security/security.groups.ts:230
-#: src/features/security/security.groups.ts:230
+#: src/features/security/security.groups.ts:226
+#: src/features/security/security.groups.ts:226
 msgid "Add to %s"
 msgstr "添加给 %s"
 
@@ -3004,7 +3010,7 @@ msgid "Rules"
 msgstr "规则"
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 #: src/features/translations/translations.langs.ts:51
 msgid "Users"
 msgstr "用户"
@@ -3017,248 +3023,254 @@ msgstr "其他"
 msgid "%s has %s"
 msgstr "%s 拥有 %s 个"
 
-#: src/features/security/security.groups.ts:69
-msgid "Filter groups…"
-msgstr "筛选群组…"
-
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Their groups"
 msgstr "他们的群组"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "Groups of %s"
 msgstr "%s 的群组"
 
-#: src/features/security/security.groups.ts:76
+#: src/features/security/security.groups.ts:71
 msgid "All groups"
 msgstr "所有群组"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:74
+msgid "Filter groups…"
+msgstr "筛选群组…"
+
+#: src/features/security/security.groups.ts:74
+msgid "%s of %s groups"
+msgstr "%s / %s 个群组"
+
+#: src/features/security/security.groups.ts:114
 msgid "Open this group"
 msgstr "打开此群组"
 
-#: src/features/security/security.groups.ts:118
+#: src/features/security/security.groups.ts:114
 msgid "none"
 msgstr "无"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "Inheritance"
 msgstr "继承"
 
-#: src/features/security/security.groups.ts:119
+#: src/features/security/security.groups.ts:115
 msgid "brings %s · brought by %s"
 msgstr "带入 %s 个 · 被 %s 个带入"
 
-#: src/features/security/security.groups.ts:120
+#: src/features/security/security.groups.ts:116
 msgid "Brings (implied groups)"
 msgstr "带入（隐含群组）"
 
-#: src/features/security/security.groups.ts:121
+#: src/features/security/security.groups.ts:117
 msgid "Brought by (groups implying it)"
 msgstr "被带入（隐含它的群组）"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s model"
 msgstr "%s 个模型"
 
-#: src/features/security/security.groups.ts:124
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.groups.ts:120
+#: src/features/security/security.models.ts:98
+#: src/features/security/security.models.ts:112
 msgid "%s models"
 msgstr "%s 个模型"
 
-#: src/features/security/security.groups.ts:125
+#: src/features/security/security.groups.ts:121
 msgid "Reading the ACLs needs Access Rights (base.group_erp_manager)."
 msgstr "读取 ACL 需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/security/security.groups.ts:126
+#: src/features/security/security.groups.ts:122
 msgid "This group grants no ACL of its own."
 msgstr "此群组自身未授予任何 ACL。"
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "This group may %s"
 msgstr "此群组可以 %s"
 
-#: src/features/security/security.groups.ts:130
+#: src/features/security/security.groups.ts:126
 msgid "Not granted by this group"
 msgstr "此群组未授予"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rule"
 msgstr "%s 条规则"
 
-#: src/features/security/security.groups.ts:135
+#: src/features/security/security.groups.ts:131
 msgid "%s rules"
 msgstr "%s 条规则"
 
-#: src/features/security/security.groups.ts:136
+#: src/features/security/security.groups.ts:132
 msgid "Reading the rules needs Access Rights (base.group_erp_manager)."
 msgstr "读取规则需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/security/security.groups.ts:137
+#: src/features/security/security.groups.ts:133
 msgid "This group carries no record rule."
 msgstr "此群组没有记录规则。"
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 msgid "The rule covers this operation"
 msgstr "此规则涵盖该操作"
 
-#: src/features/security/security.groups.ts:141
+#: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:44
 #: src/features/security/security.record.ts:102
 msgid "The rule doesn't cover this operation"
 msgstr "此规则不涵盖该操作"
 
-#: src/features/security/security.groups.ts:144
+#: src/features/security/security.groups.ts:140
 #: src/features/security/security.model.ts:49
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Rule"
 msgstr "规则"
 
-#: src/features/security/security.groups.ts:145
+#: src/features/security/security.groups.ts:141
 msgid "A record must match every global rule and one of the user's group rules. Click a rule for its domain, evaluated for %s."
 msgstr "记录必须匹配所有全局规则，以及该用户的群组规则之一。单击规则查看其域（按 %s 求值）。"
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s user"
 msgstr "%s 个用户"
 
-#: src/features/security/security.groups.ts:149
+#: src/features/security/security.groups.ts:145
 msgid "%s users"
 msgstr "%s 个用户"
 
-#: src/features/security/security.groups.ts:151
+#: src/features/security/security.groups.ts:147
 msgid "%s · look at this user"
 msgstr "%s · 查看此用户"
 
-#: src/features/security/security.groups.ts:152
+#: src/features/security/security.groups.ts:148
 msgid "No user."
 msgstr "没有用户。"
 
-#: src/features/security/security.groups.ts:156
+#: src/features/security/security.groups.ts:152
 msgid "If added to %s"
 msgstr "如果添加给 %s"
 
-#: src/features/security/security.groups.ts:159
+#: src/features/security/security.groups.ts:155
 msgid "No new right on any model."
 msgstr "不会在任何模型上新增权限。"
 
-#: src/features/security/security.groups.ts:167
+#: src/features/security/security.groups.ts:163
 msgid "● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details."
 msgstr "● 直接设置在用户上 · ◐ 由其他群组隐含 · + 试用中 · ○ 没有。ACL：它开放的模型数。单击群组查看详情。"
 
-#: src/features/security/security.groups.ts:168
+#: src/features/security/security.groups.ts:164
 msgid "Risks of %s"
 msgstr "%s 的风险"
 
-#: src/features/security/security.groups.ts:198
+#: src/features/security/security.groups.ts:194
 msgid "Being tried"
 msgstr "试用中"
 
-#: src/features/security/security.groups.ts:199
+#: src/features/security/security.groups.ts:195
 msgid "Set on %s"
 msgstr "直接设置在 %s 上"
 
-#: src/features/security/security.groups.ts:200
+#: src/features/security/security.groups.ts:196
 msgid "Implied by %s"
 msgstr "由 %s 隐含"
 
-#: src/features/security/security.groups.ts:201
+#: src/features/security/security.groups.ts:197
 #: src/features/security/security.model.ts:24
 #: src/features/security/security.record.ts:77
 #: src/features/security/security.record.ts:78
 msgid "%s doesn't have this group"
 msgstr "%s 没有此群组"
 
-#: src/features/security/security.groups.ts:207
+#: src/features/security/security.groups.ts:203
 msgid "being tried (simulated, nothing written)"
 msgstr "试用中（模拟，不写入任何内容）"
 
-#: src/features/security/security.groups.ts:209
+#: src/features/security/security.groups.ts:205
 msgid "set on them"
 msgstr "直接设置在其上"
 
-#: src/features/security/security.groups.ts:210
+#: src/features/security/security.groups.ts:206
 msgid "has it through %s"
 msgstr "通过 %s 拥有"
 
-#: src/features/security/security.groups.ts:211
+#: src/features/security/security.groups.ts:207
 msgid "doesn't have it"
 msgstr "没有"
 
-#: src/features/security/security.groups.ts:221
+#: src/features/security/security.groups.ts:217
 msgid "Stop trying it"
 msgstr "停止试用"
 
-#: src/features/security/security.groups.ts:224
+#: src/features/security/security.groups.ts:220
 msgid "To take it away, remove the group bringing it."
 msgstr "要去掉它，请移除带入它的群组。"
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove from %s"
 msgstr "从 %s 移除"
 
-#: src/features/security/security.groups.ts:225
+#: src/features/security/security.groups.ts:221
 msgid "Remove %s from %s?"
 msgstr "将 %s 从 %s 移除？"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 msgid "Try on %s"
 msgstr "在 %s 上试用"
 
-#: src/features/security/security.groups.ts:229
+#: src/features/security/security.groups.ts:225
 #: src/features/security/security.record.ts:168
 msgid "Simulate this group in every view, nothing is written"
 msgstr "在所有视图中模拟此群组，不写入任何内容"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Copy the groups of %s"
 msgstr "复制 %s 的群组"
 
-#: src/features/security/security.groups.ts:248
+#: src/features/security/security.groups.ts:244
 msgid "Same groups set on both."
 msgstr "两者直接设置的群组相同。"
 
-#: src/features/security/security.groups.ts:250
+#: src/features/security/security.groups.ts:246
 msgid "Added"
 msgstr "已添加"
 
-#: src/features/security/security.groups.ts:251
+#: src/features/security/security.groups.ts:247
 msgid "Removed by \"Make them the same\", kept by \"Add only the missing ones\""
 msgstr "“设为相同”会移除，“仅添加缺少的”会保留"
 
-#: src/features/security/security.groups.ts:254
+#: src/features/security/security.groups.ts:250
 msgid "Change the groups of %s?"
 msgstr "更改 %s 的群组？"
 
-#: src/features/security/security.groups.ts:255
+#: src/features/security/security.groups.ts:251
 msgid "Add: %s"
 msgstr "添加：%s"
 
-#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:252
 msgid "Remove: %s"
 msgstr "移除：%s"
 
-#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:253
 msgid "Warning: the user type changes (one is a portal user, the other is not)."
 msgstr "警告：用户类型会改变（一个是门户用户，另一个不是）。"
 
-#: src/features/security/security.groups.ts:260
-#: src/features/security/security.groups.ts:260
+#: src/features/security/security.groups.ts:256
+#: src/features/security/security.groups.ts:256
 msgid "Add only the missing ones (%s)"
 msgstr "仅添加缺少的 (%s)"
 
-#: src/features/security/security.groups.ts:261
-#: src/features/security/security.groups.ts:261
+#: src/features/security/security.groups.ts:257
+#: src/features/security/security.groups.ts:257
 msgid "Make them the same (+%s, −%s)"
 msgstr "设为相同 (+%s, −%s)"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Copy the groups of %s onto %s"
 msgstr "将 %s 的群组复制到 %s"
 
-#: src/features/security/security.groups.ts:264
+#: src/features/security/security.groups.ts:260
 msgid "Group set on the user"
 msgstr "直接设置在用户上的群组"
 
@@ -3485,147 +3497,147 @@ msgstr "%s 条记录规则决定 %s 能看到哪些记录"
 msgid "Custom models (no module)"
 msgstr "自定义模型（无模块）"
 
-#: src/features/security/security.models.ts:89
-msgid "%s of %s models"
-msgstr "%s / %s 个模型"
+#: src/features/security/security.models.ts:96
+msgid "Only what the tried groups add"
+msgstr "仅看试用群组新增的"
 
-#: src/features/security/security.models.ts:92
+#: src/features/security/security.models.ts:97
+msgid "Only differences"
+msgstr "仅差异"
+
+#: src/features/security/security.models.ts:98
 msgid "Filter models or modules…"
 msgstr "筛选模型或模块…"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:98
+msgid "%s of %s models"
+msgstr "%s / %s 个模型"
+
+#: src/features/security/security.models.ts:99
 msgid "Expand All"
 msgstr "全部展开"
 
-#: src/features/security/security.models.ts:101
+#: src/features/security/security.models.ts:99
 msgid "Show the models of every module"
 msgstr "显示每个模块的模型"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Collapse All"
 msgstr "全部折叠"
 
-#: src/features/security/security.models.ts:102
+#: src/features/security/security.models.ts:100
 msgid "Fold every module back to its line"
 msgstr "将每个模块折叠回一行"
 
 #: src/features/security/security.models.ts:103
-msgid "Only what the tried groups add"
-msgstr "仅看试用群组新增的"
-
-#: src/features/security/security.models.ts:103
-msgid "Only differences"
-msgstr "仅差异"
-
-#: src/features/security/security.models.ts:105
 msgid "Each cell: %s | %s. ✓ an ACL grants it, · none does. Rules: how many record rules limit the records. Click a model for why."
 msgstr "每个单元格：%s | %s。✓ 有 ACL 授予，· 没有。规则：限制记录的记录规则数量。单击模型查看原因。"
 
-#: src/features/security/security.models.ts:106
+#: src/features/security/security.models.ts:104
 msgid "✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why."
 msgstr "✓ 有 ACL 授予，· 没有，+✓ 由试用群组新增。规则：限制记录的记录规则数量。单击模型查看原因。"
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s every operation"
 msgstr "全部操作 %s"
 
-#: src/features/security/security.models.ts:114
+#: src/features/security/security.models.ts:112
 msgid "%s read only"
 msgstr "仅读取 %s"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s some operations"
 msgstr "部分操作 %s"
 
-#: src/features/security/security.models.ts:115
+#: src/features/security/security.models.ts:113
 msgid "%s limited by rules"
 msgstr "受规则限制 %s"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s can %s %s."
 msgstr "%s 可以 %s %s。"
 
-#: src/features/security/security.models.ts:126
+#: src/features/security/security.models.ts:124
 msgid "%s has no access to %s."
 msgstr "%s 无权访问 %s。"
 
-#: src/features/security/security.models.ts:127
+#: src/features/security/security.models.ts:125
 msgid "Not %s."
 msgstr "不可 %s。"
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rule limits the records."
 msgstr "%s 条记录规则限制了记录。"
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "%s record rules limit the records."
 msgstr "%s 条记录规则限制了记录。"
 
-#: src/features/security/security.models.ts:128
+#: src/features/security/security.models.ts:126
 msgid "No record rule: every record."
 msgstr "没有记录规则：所有记录。"
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "%s: %s."
 msgstr "%s：%s。"
 
-#: src/features/security/security.models.ts:129
+#: src/features/security/security.models.ts:127
 msgid "no access"
 msgstr "无权限"
 
-#: src/features/security/security.models.ts:135
+#: src/features/security/security.models.ts:133
 msgid "Every user (an ACL without a group)"
 msgstr "所有用户（无群组的 ACL）"
 
-#: src/features/security/security.models.ts:136
+#: src/features/security/security.models.ts:134
 msgid "being tried"
 msgstr "试用中"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "This ACL grants %s"
 msgstr "此 ACL 授予 %s"
 
-#: src/features/security/security.models.ts:137
+#: src/features/security/security.models.ts:135
 msgid "Not granted by this ACL"
 msgstr "此 ACL 未授予"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "global: applies to every user"
 msgstr "全局：适用于所有用户"
 
-#: src/features/security/security.models.ts:144
+#: src/features/security/security.models.ts:142
 msgid "for the group %s"
 msgstr "适用于群组 %s"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Limits the records for %s"
 msgstr "限制 %s 的记录"
 
-#: src/features/security/security.models.ts:145
+#: src/features/security/security.models.ts:143
 msgid "Doesn't apply to %s"
 msgstr "不适用于 %s"
 
-#: src/features/security/security.models.ts:152
+#: src/features/security/security.models.ts:150
 msgid "Access rights (ACL): who grants what"
 msgstr "访问权限 (ACL)：谁授予了什么"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "Granted by"
 msgstr "授予方"
 
-#: src/features/security/security.models.ts:153
+#: src/features/security/security.models.ts:151
 msgid "No ACL of this user's groups grants anything on this model."
 msgstr "此用户群组的 ACL 均未在此模型上授予任何权限。"
 
-#: src/features/security/security.models.ts:154
+#: src/features/security/security.models.ts:152
 msgid "An operation is allowed when at least one of these ACLs grants it."
 msgstr "只要其中至少一条 ACL 授予，该操作即被允许。"
 
-#: src/features/security/security.models.ts:155
+#: src/features/security/security.models.ts:153
 msgid "Record rules: which records"
 msgstr "记录规则：哪些记录"
 
-#: src/features/security/security.models.ts:156
+#: src/features/security/security.models.ts:154
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "记录必须匹配所有全局规则，并至少匹配一条群组规则。单击规则查看其域。"
 
@@ -3653,7 +3665,7 @@ msgid "Simulating another user or tried groups needs Access Rights (base.group_e
 msgstr "模拟其他用户或试用群组需要“访问权限” (base.group_erp_manager)。"
 
 #: src/features/security/security.record.ts:40
-#: src/features/security/security.tab.ts:63
+#: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "此模型"
 
@@ -3938,23 +3950,31 @@ msgstr "键"
 msgid "Copy the value"
 msgstr "复制值"
 
-#: src/features/security/security.system.ts:95
+#: src/features/security/security.system.ts:93
 msgid "Filter key / value"
 msgstr "筛选 键 / 值"
 
-#: src/features/security/security.system.ts:96
+#: src/features/security/security.system.ts:93
+msgid "%s parameter"
+msgstr "%s 个参数"
+
+#: src/features/security/security.system.ts:93
+msgid "%s parameters"
+msgstr "%s 个参数"
+
+#: src/features/security/security.system.ts:93
 msgid "%s of %s parameters"
 msgstr "%s / %s 个参数"
 
-#: src/features/security/security.system.ts:107
+#: src/features/security/security.system.ts:104
 msgid "Raw data"
 msgstr "原始数据"
 
-#: src/features/security/security.system.ts:108
+#: src/features/security/security.system.ts:105
 msgid "Check Again"
 msgstr "重新检查"
 
-#: src/features/security/security.tab.ts:62
+#: src/features/security/security.tab.ts:59
 msgid "By model"
 msgstr "按模型"
 
@@ -3970,31 +3990,31 @@ msgstr "应用"
 msgid "Discard"
 msgstr "放弃"
 
-#: src/features/security/security.tpl.html:61
+#: src/features/security/security.tpl.html:56
 msgid "Diagnose an access error message"
 msgstr "诊断访问错误消息"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Paste the error dialog's message (debug mode adds records and rules)"
 msgstr "粘贴错误对话框中的消息（调试模式下会附带记录和规则）"
 
-#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:58
 msgid "Access error message"
 msgstr "访问错误消息"
 
-#: src/features/security/security.tpl.html:64
+#: src/features/security/security.tpl.html:59
 msgid "Diagnose"
 msgstr "诊断"
 
-#: src/features/security/security.tpl.html:71
+#: src/features/security/security.tpl.html:66
 msgid "As written"
 msgstr "原始写法"
 
-#: src/features/security/security.tpl.html:72
+#: src/features/security/security.tpl.html:67
 msgid "For the user"
 msgstr "对该用户求值"
 
-#: src/features/security/security.tpl.html:90
+#: src/features/security/security.tpl.html:80
 msgid "No issue found."
 msgstr "未发现问题。"
 
@@ -4050,86 +4070,94 @@ msgstr "无法求值：%s"
 msgid "Log in as %s in an incognito window"
 msgstr "在无痕窗口中以 %s 的身份登录"
 
-#: src/features/translations/translations.find.ts:29
+#: src/features/translations/translations.find.ts:26
+msgid "Text on the page"
+msgstr "页面上的文本"
+
+#: src/features/translations/translations.find.ts:26
+msgid "A text shown on the page, e.g. Confirm Order"
+msgstr "页面上显示的文本，例如 确认订单"
+
+#: src/features/translations/translations.find.ts:32
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "输入或在页面上选取一段文本，查找其来源以及修改位置。"
 
-#: src/features/translations/translations.find.ts:36
+#: src/features/translations/translations.find.ts:40
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "单击页面上的文本…（按 Esc 取消）"
 
-#: src/features/translations/translations.find.ts:39
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.find.ts:43
+#: src/features/translations/translations.tpl.html:19
 #: src/features/view/view.tpl.html:44
 msgid "Pick on Page"
 msgstr "在页面上选取"
 
-#: src/features/translations/translations.find.ts:58
+#: src/features/translations/translations.find.ts:62
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "字段 %s：其模块的 .po (model:ir.model.fields…)，或 设置 › 技术 › 字段"
 
-#: src/features/translations/translations.find.ts:63
+#: src/features/translations/translations.find.ts:67
 msgid "Translate the action's name in Odoo or in the module's .po"
 msgstr "在 Odoo 中或模块的 .po 中翻译动作名称"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:71
 msgid "contains the text"
 msgstr "包含该文本"
 
-#: src/features/translations/translations.find.ts:69
+#: src/features/translations/translations.find.ts:73
 msgid "Field label"
 msgstr "字段标签"
 
-#: src/features/translations/translations.find.ts:70
+#: src/features/translations/translations.find.ts:74
 msgid "Selection"
 msgstr "选择值"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "菜单"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:75
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "在 Odoo 中或模块的 .po 中翻译菜单名称"
 
-#: src/features/translations/translations.find.ts:72
+#: src/features/translations/translations.find.ts:76
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "动作"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:77
 msgid "Edit it in Translations › Record"
 msgstr "在 翻译 › 记录 中编辑"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:78
 msgid "Edit it in Translations › View"
 msgstr "在 翻译 › 视图 中编辑"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 #: src/features/translations/translations.record.ts:37
 #: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "来源"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "English (source)"
 msgstr "英文（源文本）"
 
-#: src/features/translations/translations.find.ts:79
+#: src/features/translations/translations.find.ts:83
 msgid "Where to change it"
 msgstr "修改位置"
 
-#: src/features/translations/translations.find.ts:80
+#: src/features/translations/translations.find.ts:84
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "在 %s 中未找到：可能是未翻译的代码文本、其他记录的数据，或拼接而成的文本（请选取更小的片段）。"
 
-#: src/features/translations/translations.find.ts:81
+#: src/features/translations/translations.find.ts:85
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "未搜索视图：读取视图需要“设置”权限 (base.group_system)。"
 
-#: src/features/translations/translations.find.ts:82
+#: src/features/translations/translations.find.ts:86
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "你的语言是英语：代码文本没有翻译。请在 翻译 › 语言 中切换。"
 
@@ -4179,43 +4207,43 @@ msgstr "启用 %s 并为所有已安装模块加载其翻译？"
 msgid "Yours"
 msgstr "你的"
 
-#: src/features/translations/translations.langs.ts:55
+#: src/features/translations/translations.langs.ts:53
 msgid "Find a language to activate…"
 msgstr "查找要启用的语言…"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s language found"
 msgstr "找到 %s 种语言"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s languages found"
 msgstr "找到 %s 种语言"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active language"
 msgstr "%s 种已启用的语言"
 
-#: src/features/translations/translations.langs.ts:59
+#: src/features/translations/translations.langs.ts:57
 msgid "%s active languages"
 msgstr "%s 种已启用的语言"
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "You are seeing Odoo in %s."
 msgstr "你当前看到的 Odoo 语言为 %s。"
 
-#: src/features/translations/translations.langs.ts:65
+#: src/features/translations/translations.langs.ts:62
 msgid "Back to %s"
 msgstr "切回 %s"
 
-#: src/features/translations/translations.langs.ts:71
+#: src/features/translations/translations.langs.ts:68
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "用户：使用此语言的内部用户数。“更新”会像模块升级一样，从模块重新加载词条。"
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Active"
 msgstr "已启用"
 
-#: src/features/translations/translations.langs.ts:73
+#: src/features/translations/translations.langs.ts:70
 msgid "Not active"
 msgstr "未启用"
 
@@ -4256,7 +4284,7 @@ msgid "base.language.export, tgz"
 msgstr "base.language.export，tgz"
 
 #: src/features/translations/translations.modules.ts:68
-#: src/features/translations/translations.tab.ts:39
+#: src/features/translations/translations.tab.ts:38
 msgid "Languages"
 msgstr "语言"
 
@@ -4313,7 +4341,7 @@ msgid ", replacing the existing translations"
 msgstr "，并替换现有翻译"
 
 #: src/features/translations/translations.modules.ts:166
-#: src/features/translations/translations.tpl.html:59
+#: src/features/translations/translations.tpl.html:54
 msgid "Import"
 msgstr "导入"
 
@@ -4341,72 +4369,67 @@ msgstr "%s · 按词条翻译（%s 个词条）"
 msgid "✗ not translated: Odoo shows the English value. Click a row to edit."
 msgstr "✗ 未翻译：Odoo 显示英文值。单击行即可编辑。"
 
-#: src/features/translations/translations.tab.ts:35
+#: src/features/translations/translations.tab.ts:34
 msgid "Find a text"
 msgstr "查找文本"
 
-#: src/features/translations/translations.tab.ts:38
+#: src/features/translations/translations.tab.ts:37
 msgid "Modules (.po)"
 msgstr "模块 (.po)"
 
-#: src/features/translations/translations.tpl.html:23
-msgid "Text on the page"
-msgstr "页面上的文本"
-
-#: src/features/translations/translations.tpl.html:23
-#: src/features/translations/translations.tpl.html:23
-msgid "A text shown on the page, e.g. Confirm Order"
-msgstr "页面上显示的文本，例如 确认订单"
-
-#: src/features/translations/translations.tpl.html:24
-msgid "Find"
-msgstr "查找"
-
-#: src/features/translations/translations.tpl.html:25
+#: src/features/translations/translations.tpl.html:19
 msgid "Click a text on the Odoo page (Esc to cancel)"
 msgstr "单击 Odoo 页面上的文本（按 Esc 取消）"
 
-#: src/features/translations/translations.tpl.html:34
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.tpl.html:20
+msgid "Find"
+msgstr "查找"
+
+#: src/features/translations/translations.tpl.html:29
+#: src/features/translations/translations.ui.ts:49
 msgid "Save Translations"
 msgstr "保存翻译"
 
-#: src/features/translations/translations.tpl.html:45
-#: src/features/translations/translations.tpl.html:45
+#: src/features/translations/translations.tpl.html:40
+#: src/features/translations/translations.tpl.html:40
 msgid "Add a module: name or title…"
 msgstr "添加模块：名称或标题…"
 
-#: src/features/translations/translations.tpl.html:56
+#: src/features/translations/translations.tpl.html:51
 msgid ".po file"
 msgstr ".po 文件"
 
-#: src/features/translations/translations.tpl.html:57
+#: src/features/translations/translations.tpl.html:52
 msgid "Language of the file"
 msgstr "文件的语言"
 
-#: src/features/translations/translations.tpl.html:58
+#: src/features/translations/translations.tpl.html:53
 msgid "Replace the existing translations"
 msgstr "替换现有翻译"
 
-#: src/features/translations/translations.ui.ts:26
+#: src/features/translations/translations.ui.ts:25
 msgid "Not translated in %s"
 msgstr "%s 中未翻译"
 
-#: src/features/translations/translations.ui.ts:49
+#: src/features/translations/translations.ui.ts:48
 msgid "Nothing changed."
 msgstr "没有任何更改。"
 
-#: src/features/translations/translations.ui.ts:50
+#: src/features/translations/translations.ui.ts:49
 msgid "Save the translations in %s?"
 msgstr "保存 %s 的翻译？"
 
 #: src/features/translations/translations.ui.ts:103
-msgid "Filter the texts…"
-msgstr "筛选文本…"
-
-#: src/features/translations/translations.ui.ts:107
 msgid "Everything is translated."
 msgstr "全部已翻译。"
+
+#: src/features/translations/translations.ui.ts:105
+msgid "Only missing translations"
+msgstr "仅缺失的翻译"
+
+#: src/features/translations/translations.ui.ts:107
+msgid "Filter the texts…"
+msgstr "筛选文本…"
 
 #: src/features/translations/translations.ui.ts:107
 msgid "%s text"
@@ -4419,10 +4442,6 @@ msgstr "%s 条文本"
 #: src/features/translations/translations.ui.ts:107
 msgid "%s of %s texts"
 msgstr "%s / %s 条文本"
-
-#: src/features/translations/translations.ui.ts:109
-msgid "Only missing translations"
-msgstr "仅缺失的翻译"
 
 #: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
@@ -4703,7 +4722,7 @@ msgstr "隐藏"
 msgid "not shown"
 msgstr "未显示"
 
-#: src/features/view/view.field.ts:203
+#: src/features/view/view.field.ts:202
 msgid "Filter name / label / widget"
 msgstr "筛选 名称 / 标签 / widget"
 
@@ -4835,17 +4854,17 @@ msgstr "无法读取 Odoo 版本 (%s)。"
 msgid "not %s"
 msgstr "非 %s"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s field"
 msgstr "%s 个字段"
 
-#: src/ui/cards.ts:99
+#: src/ui/cards.ts:100
 msgid "%s fields"
 msgstr "%s 个字段"
 
-#: src/ui/cards.ts:99
-msgid "%s/%s fields"
-msgstr "%s/%s 个字段"
+#: src/ui/cards.ts:100
+msgid "%s of %s fields"
+msgstr "%s / %s 个字段"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"

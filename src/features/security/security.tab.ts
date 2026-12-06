@@ -1,5 +1,5 @@
-// Security tab: who can do what, and why, as permission tables. A bar (security.bar.ts: the user, their companies, the
-// user compared, the groups being tried), then one of five views:
+// Security tab: who can do what, and why, as permission tables. Its five views (the sub-nav), the bar under it whatever
+// the view (security.bar.ts: the user, their companies, the user compared, the groups being tried), then the view:
 //   Record      security.record.ts   the checks Odoo runs on the record (ACL, rules) × the operations, and the result
 //   By model    security.models.ts   the user's rights across the database, one row per model, by module
 //   This model  security.model.ts    the model's ACLs, rules, restricted fields, configuration check
@@ -10,7 +10,7 @@
 import { _t } from '../../i18n/i18n.ts';
 import { takeAccessProblem } from '../../odoo/access-error.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { subnav } from '../../ui/parts.ts';
+import { viewShell } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { securityBar } from './security.bar.ts';
 import { assess, modelSecurity, readAllAcls, simulate, type ModelSecurity, type Simulated } from './security.data.ts';
@@ -21,7 +21,6 @@ import { modelsView } from './security.models.ts';
 import { recordView } from './security.record.ts';
 import { forgetAll, stateOf, type SecurityCtx, type Subject, type View } from './security.state.ts';
 import { systemView } from './security.system.ts';
-import { tpl } from './security.ui.ts';
 
 const RENDER: Record<View, (body: HTMLElement, c: SecurityCtx) => void> = {
   record: recordView, models: modelsView, model: modelView, groups: groupsView, system: systemView,
@@ -55,8 +54,6 @@ export const securityTab: TabModule = {
         allAcls: () => (acls ??= readAllAcls(c.a)),
         rerender: draw,
       };
-      securityBar(section, c);
-
       const views: [View, string][] = [
         ...(subject ? [['record', _t('Record')] as [View, string]] : []), // a view is named by its role: which record, the header says
         ['models', _t('By model')],
@@ -66,10 +63,10 @@ export const securityTab: TabModule = {
       ];
       const fallback: View = subject?.resId || subject?.problem ? 'record' : subject ? 'model' : 'models';
       const shown = views.some(([v]) => v === s.view) ? s.view! : fallback;
-      const r = tpl('view', { view: HTMLDivElement, head: HTMLDivElement, body: HTMLDivElement }).refs;
-      const show = (v: View) => { s.view = v; r.body.replaceChildren(); RENDER[v](r.body, c); };
-      r.head.append(subnav(views, shown, show));
-      section.append(r.view);
+      const show = (v: View) => { s.view = v; RENDER[v](shell.body, c); };
+      const shell = viewShell(views, shown, show);
+      securityBar(shell.bars, c);
+      section.append(shell.root);
       show(shown);
     };
     draw();

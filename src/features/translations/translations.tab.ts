@@ -8,7 +8,7 @@
 // translations.data.ts reads and writes, translations.logic.ts is pure. 18.0 / 19.0: the code translations' route
 // (odoo/adapter.ts → i18n), the rest is the same.
 import { _t } from '../../i18n/i18n.ts';
-import { subnav } from '../../ui/parts.ts';
+import { viewShell } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { readLangs } from './translations.data.ts';
 import { findView } from './translations.find.ts';
@@ -16,7 +16,6 @@ import { langsView } from './translations.langs.ts';
 import { modulesView } from './translations.modules.ts';
 import { recordView } from './translations.record.ts';
 import { forgetAll, stateOf, type TranslationsCtx, type View } from './translations.state.ts';
-import { tpl } from './translations.ui.ts';
 import { viewView } from './translations.view.ts';
 
 const RENDER: Record<View, (body: HTMLElement, c: TranslationsCtx) => void> = {
@@ -39,10 +38,9 @@ export const translationsTab: TabModule = {
         ['langs', _t('Languages')],
       ];
       const shown = views.some(([v]) => v === s.view) ? s.view! : 'find';
-      const r = tpl('view', { view: HTMLDivElement, head: HTMLDivElement, body: HTMLDivElement }).refs;
-      const show = (v: View) => { s.view = v; r.body.replaceChildren(); RENDER[v](r.body, c); };
-      r.head.append(subnav(views, shown, show));
-      section.append(r.view);
+      const show = (v: View) => { s.view = v; RENDER[v](shell.body, c); };
+      const shell = viewShell(views, shown, show);
+      section.append(shell.root);
       show(shown);
     };
     draw();

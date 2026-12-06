@@ -311,7 +311,7 @@ export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promis
   const open = (v: View) => { t.value.hidden = v !== 'result'; t.prints.hidden = v !== 'output'; t.calls.hidden = v !== 'calls'; tools.hidden = v !== 'result'; refit(); };
   const first: View = r.ok && !r.hasValue && r.out.length ? 'output' : 'result'; // nothing returned: what it printed
   const nav = subnav(views, first, open);
-  nav.className = 'ide-ptabs';
+  nav.classList.add('ide-ptabs'); // a sub-nav, in the result's line
   nav.setAttribute('aria-label', _t('Result'));
   const counts: Record<View, number> = { result: 0, output: r.out.length, calls: r.calls.length };
   views.forEach(([v], i) => { if (counts[v]) nav.children[i]!.append(pill(String(counts[v]))); });
@@ -327,7 +327,7 @@ export async function resultView(r: RunResult, f: Fmt, o: ResultOptions): Promis
 export function plainView(ok: boolean, facts: readonly string[], body: readonly Node[]): HTMLElement {
   const t = tpl('result', { root: HTMLDivElement, summary: HTMLDivElement, facts: HTMLDivElement, sums: HTMLDivElement, value: HTMLDivElement, prints: HTMLDivElement, calls: HTMLDivElement }).refs;
   const nav = subnav<View>([['result', _t('Result')]], 'result', () => {});
-  nav.className = 'ide-ptabs';
+  nav.classList.add('ide-ptabs'); // a sub-nav, in the result's line
   nav.setAttribute('aria-label', _t('Result'));
   const head = text(ok ? _t('ok') : _t('error'), ok ? 'sum ok' : 'sum err');
   head.dataset.icon = ok ? 'check' : 'error';
