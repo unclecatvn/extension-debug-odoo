@@ -31,7 +31,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | A pane's head as a title bar (Bars); the folds of Apps' and Perf's panes still `.fold`, not sections | ⏳ |
 | The narrow panel in blocks ([The narrow panel](#the-narrow-panel)): every tab as Menus' groups and the Code console, the content 12px in (`--in`), no card, no boxed table, nothing on the bare canvas; a view a block under its sub-nav, its bands to its sides; a list's detail and its Back bar on the block's surface | ✅ |
 | Inside the narrow panel's panes: a fold's title after its chevron, a fold's table 24px in, a finding's text after its 3px stripe (15px) | ⏳ |
-| Popup (the narrow panel's blocks: sections of rows edge to edge, a switch, menu buttons for the language and theme, the shortcuts as keys) and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
+| Popup (the narrow panel's blocks: sections of rows edge to edge, a switch, menu buttons for the language and theme, the shortcuts as keys) and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied by `npm run website`), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
 ## Principles
