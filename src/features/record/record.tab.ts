@@ -3,17 +3,18 @@
 // the whole record as JSON. Same on 18.0, 19.0 and 20.0 (get_metadata, fields_get, ir.model.fields: checked in the
 // sources) but how a binary is read without its content (adapter: orm.binaryRead). Markup: record.tpl.html; pure part:
 // record.logic.ts.
-import { _t, N_, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { cached } from '../../extension/page-cache.ts';
 import type { IrModelField } from '../../odoo/models.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
-import { block, countText, filterBox } from '../../ui/cards.ts';
-import { copyable, copyText, empty, errBox, kv, listHead, odooLink, pill, pre } from '../../ui/components.ts';
-import { xmlCode } from '../../ui/code.ts';
-import { jsonView } from '../../ui/json-view.ts';
+import { block } from '../../ui/sections.ts';
+import { copyFlash } from '../../ui/clipboard.ts';
+import { breakable, copyable, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
+import { xmlCode } from '../../ui/code-view.ts';
+import { jsonView } from '../../ui/json.ts';
 import { expandable } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
@@ -21,6 +22,7 @@ import { copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJso
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
 import { readValues } from './record.data.ts';
+import { FIELDS, filterBar, kv } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
 let panel: PanelContext | null = null;
@@ -34,8 +36,8 @@ export const recordTab: TabModule = {
     const current = () => view === generation && (!panel || panel.state() === state);
     const { model, resId, origin } = state;
     if (!model) { section.append(empty(_t('No model on this screen.'))); return; }
-    block(section, 'identity', _t('Identity & metadata'), () => identity(model, resId ?? null));
-    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin));
+    block(section, 'identity', _t('About this record'), () => identity(model, resId ?? null), true);
+    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin), true, 'rows');
     block(section, 'compare', _t('Compare saved records'), () => comparisonPanel(state, context, current)); // an occasional task: last
   },
 };
@@ -67,9 +69,9 @@ const irFields = (model: string): Promise<{ rows: IrModelField[]; error?: unknow
 /** A field's value once its row opens, as fits its type (record.logic.ts → valueDisplay). */
 function valueView(type: string, v: unknown): Node {
   const how = valueDisplay(type, v);
-  if (how === 'code') return xmlCode(v as string).root;
-  if (how === 'text') return pre(v as string);
-  return jsonView(v);
+  if (how === 'code') return withCopy(xmlCode(v as string).root, () => v as string, _t('Copy XML'));
+  if (how === 'text') return withCopy(pre(v as string), () => v as string);
+  return withCopy(jsonView(v), () => JSON.stringify(v, null, 2), _t('Copy JSON'));
 }
 
 function note(text: string) {
@@ -98,7 +100,11 @@ async function fieldList(model: string, resId: number | null, origin: string) {
     // groups=: on the main line (the description only shows once the row is open), by group name; the spec as written on hover
     const lock = f.groups ? pill(groupsLabel(f.groups, names), 'info') : null;
     if (lock && f.groups) { lock.classList.add('lock'); lock.title = `groups ${f.groups}`; }
-    line.append(copyable(name), pill(f.type), ...(lock ? [lock] : []), value, ...(target ? [odooLink(origin, target)] : []));
+    const type = pill('');
+    type.replaceChildren(...breakable(f.type)); // many2one_reference: two lines in the wide panel's type column, not over the value
+    const { cell } = tpl('value', { cell: HTMLSpanElement }).refs;
+    cell.append(value, ...(target ? [odooLink(origin, target)] : []));
+    line.append(copyable(name), type, ...(lock ? [lock] : []), cell);
     meta.textContent = describeField(f, irByName.get(name), recompute.get(name));
     li.dataset.q = [name, f.string, f.type, irByName.get(name)?.modules || '', shown].join(' ').toLowerCase();
     li.dataset.name = name;
@@ -106,29 +112,14 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   });
 
   // search box + quick filters (AND), one count
-  const bar = tpl('fields-toolbar', { bar: HTMLDivElement, chips: HTMLSpanElement, copyJson: HTMLButtonElement, count: HTMLSpanElement }).refs;
+  const { root: filters, refs: { copyJson } } = tpl('fields-filters', { copyJson: HTMLButtonElement });
   const on = new Set<QuickFilter>();
-  const setCount = (n: number) => { bar.count.textContent = countText(n, items.length, N_('%s fields'), N_('%s/%s fields')); };
-  const search = filterBox(items, _t('Filter name / label / value / type / module'), setCount, (li) => matchesAll(fields[li.dataset.name!]!, on));
-  for (const chip of bar.chips.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
-    const key = chip.dataset.filter as QuickFilter;
-    if (!(key in QUICK_FILTERS)) continue;
-    chip.addEventListener('click', () => {
-      if (on.has(key)) on.delete(key); else on.add(key);
-      chip.setAttribute('aria-pressed', String(on.has(key)));
-      search.refresh();
-    });
-  }
-  bar.bar.prepend(search.input);
-  bar.bar.append(listHead(_t('Field · type · value'), _t('Label · storage · compute · module')));
-  setCount(items.length);
-  if (resId) {
-    bar.copyJson.addEventListener('click', async () => {
-      await copyText(recordJson(values, fields));
-      bar.copyJson.classList.add('copied');
-      setTimeout(() => bar.copyJson.classList.remove('copied'), 1000);
-    });
-  } else bar.copyJson.remove(); // no record: no values
+  const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')].filter((chip) => chip.dataset.filter! in QUICK_FILTERS);
+  const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label, value, type or module'), key: 'record.fields' }, items,
+    keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, on, actions: [resId ? copyJson : null], // no record: no values
+    head: resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')) });
+
+  copyJson.addEventListener('click', () => { void copyFlash(copyJson, recordJson(values, fields)); });
 
   const notes: HTMLElement[] = [];
   if (read?.error) {
@@ -141,8 +132,9 @@ async function fieldList(model: string, resId: number | null, origin: string) {
       : _t('Modules and indexes unavailable: %s', (ir.error as Error)?.message ?? ir.error)));
   }
   const { list } = tpl('fields', { list: HTMLUListElement }).refs;
+  list.classList.toggle('no-values', !resId); // a list or kanban: no column of values
   list.append(...items);
   const out = document.createDocumentFragment();
-  out.append(bar.bar, ...notes, list);
+  out.append(search.bar, ...notes, search.none, list); // a filter hiding every field: said in the list's place
   return out;
 }

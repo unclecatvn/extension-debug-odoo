@@ -1,37 +1,31 @@
-// View tab, part ① Overview: what is on screen, in a few facts read at a glance. Which view (and its file), how many
+// View tab, Screen summary: what is on screen, in a few facts read at a glance. Which view (and its file), how many
 // views and modules build it, where it was opened from (menu, action, or a URL), the record and the state of its
 // fields, the other views of the action.
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, part } from '../../ui/sections.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import type { FormFields } from './view.injected.ts';
 import { moduleOf } from './arch.logic.ts';
 import { actionRef, actionXmlId, menusOf, type Composition } from './view.data.ts';
-import { frag, part } from '../../ui/parts.ts';
+import { facts, frag } from '../../ui/parts.ts';
 import { tpl } from './view.ui.ts';
 
 const MODULES_SHOWN = 8;
 
 export function overviewPart(parent: HTMLElement, state: PageState, main: Promise<Composition | null> | null,
   search: Promise<Composition | null> | null, form: Promise<FormFields | null> | null) {
-  const p = part(parent, 'overview', '1', _t('Overview'));
+  const p = part(parent, 'overview', _t('Screen summary'));
   p.lazy(() => fill(p.body, async () => {
     const [comp, searchComp, fields] = await Promise.all([main, search, form].map((x) => x?.catch(() => null) ?? null)) as
       [Composition | null, Composition | null, FormFields | null];
-    const { list } = tpl('facts', { list: HTMLDListElement }).refs;
-    const fact = (label: string, ...value: (Node | string | null | false | undefined)[]) => {
-      const r = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
-      r.label.textContent = label;
-      r.value.append(...value.filter((v): v is Node | string => !!v));
-      list.append(r.label.parentElement!);
-    };
+    const { list, fact } = facts();
 
     // the view on screen
     const views = comp?.views ?? null;
     const current = views?.find((v) => v.view.id === comp?.view.id)?.view;
     if (comp) {
-      fact(_t('View'), pill(comp.type, 'accent'), current?.xml_id ? copyable(current.xml_id) : `#${comp.view.id}`,
+      fact(_t('View'), pill(comp.type), current?.xml_id ? copyable(current.xml_id) : `#${comp.view.id}`,
         current && pill(current.name), current?.xml_id && `#${comp.view.id}`);
       if (current?.arch_fs) fact(_t('File'), copyable(current.arch_fs, 'mono'));
     } else if (!state.viewType) fact(_t('View'), _t('none: a client action (%s)', String(state.action?.tag ?? state.action?.type ?? '?')));

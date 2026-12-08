@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   appFrame, callerOf, compare, describeQuery, diagnose, FRAMEWORK_CALLER, delta, frameText, hotspots, isAsset, isOwnRequest, isSessionOf, ms, normalizeQuery, parseSamples,
-  parseSql, requestName, sessionLabel, shortFile, sqlSummary, type Frame, type ProfileRow, type SqlEntry,
+  parseSql, requestMeta, requestName, sessionLabel, shortFile, sqlSummary, type Frame, type ProfileRow, type SqlEntry,
 } from '../../../../src/features/perf/perf.logic.ts';
 
 const ORM: Frame = ['/srv/odoo/odoo/orm/models.py', 3000, 'read', ''];
@@ -126,4 +126,10 @@ test('hotspots: a sample lasts until the next one; the stdlib and the ORM are sk
     [['_compute', 0.3, 0.15, 2, ['call_kw']], ['call_kw', 0.1, 0, 0, []]]);
   assert.deepEqual(parseSamples('[{"start":1,"stack":[]},{"x":1}]'), [{ start: 1, stack: [] }]);
   assert.deepEqual(parseSamples('not json'), []);
+});
+
+test('requestMeta: the time once, the session carrying its own', () => {
+  const r = { id: 7, create_date: '2026-12-04 08:36:25', name: '/web/dataset/call_kw/sale.order/web_read?' };
+  assert.equal(requestMeta({ ...r, session: '2026-12-04 08:36:21 Mitchell Admin' }), '#7 · 2026-12-04 08:36:21 Mitchell Admin · /web/dataset/call_kw/sale.order/web_read?');
+  assert.equal(requestMeta({ ...r, session: 'my session' }), '#7 · 08:36:25 · my session · /web/dataset/call_kw/sale.order/web_read?');
 });

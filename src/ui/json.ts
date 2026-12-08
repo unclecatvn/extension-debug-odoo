@@ -1,73 +1,76 @@
-// JSON for reading: how a value shows in the JSON viewer (json-view.ts), how JSON text is coloured in an editor
-// (editor.ts). Pure: tested by tests/unit/ui/json.test.ts.
+// A JSON value to read in the panel: a tree, coloured by JSON type like the code blocks (tok-* classes of panel.css,
+// they follow the theme), its arrays and objects folding (open down to `openDepth`, the deeper ones built when opened),
+// long arrays shown 200 entries at a time. Markup: components.tpl.html (json, json-branch, json-leaf, json-more).
+import { N_, plural, _t } from '../i18n/i18n.ts';
+import { tok, tpl } from './components.ts';
+import { clipString, jsonCount, jsonEntries, jsonKind, jsonPreview, jsonScalar, type JsonKind } from './json.logic.ts';
 
-export type JsonKind = 'string' | 'number' | 'boolean' | 'null' | 'array' | 'object' | 'other';
+const PAGE = 200;
+const SCALAR_CLASS: Partial<Record<JsonKind, string>> = { string: 'tok-string', number: 'tok-number', boolean: 'tok-kw', null: 'tok-kw', other: 'tok-comment' };
 
-/** The JSON kind of a value (undefined, functions…: 'other', shown as text). */
-export function jsonKind(v: unknown): JsonKind {
-  if (v === null) return 'null';
-  if (Array.isArray(v)) return 'array';
-  const t = typeof v;
-  return t === 'string' || t === 'number' || t === 'boolean' ? t : t === 'object' ? 'object' : 'other';
+export function jsonView(value: unknown, openDepth = 2): HTMLElement {
+  const { json } = tpl('json', { json: HTMLDivElement }).refs;
+  json.append(node(null, value, 0, true, openDepth));
+  return json;
 }
 
-/** A scalar as JSON writes it ("text" quoted and escaped, 1.5, true, null). */
-export function jsonScalar(v: unknown): string {
-  if (typeof v === 'number' && !Number.isFinite(v)) return String(v); // NaN / Infinity: not JSON, shown as they are
-  return JSON.stringify(v) ?? String(v);
-}
 
-/** What a folded array / object says about itself: "3 items", "1 key"… */
-export function jsonCount(v: unknown[] | Record<string, unknown>): { n: number; unit: 'items' | 'keys' } {
-  return Array.isArray(v) ? { n: v.length, unit: 'items' } : { n: Object.keys(v).length, unit: 'keys' };
-}
+/** `"key": ` before a value of an object (nothing for an array item). */
+const keyOf = (key: string | null): Node[] => (key == null ? [] : [tok('tok-fn', JSON.stringify(key)), tok('tok-punct', ': ')]);
 
-/** The entries of an array or object, as [key (null for an array item), value]. */
-export function jsonEntries(v: unknown[] | Record<string, unknown>): [string | null, unknown][] {
-  return Array.isArray(v) ? v.map((x) => [null, x]) : Object.entries(v);
-}
-
-/** A string value shown in full only up to `max` characters (base64 images, attachments): its head, and how many
- * characters are left out (0: shown whole). */
-export function clipString(s: string, max = 300): { head: string; rest: number } {
-  return s.length > max ? { head: s.slice(0, max), rest: s.length - max } : { head: s, rest: 0 };
-}
-
-/** How far a JSON tree opens by itself: two levels, one for a big value (a search_read of many records). */
-export const openDepthFor = (v: unknown, bigChars = 20_000): number => ((JSON.stringify(v)?.length ?? 0) > bigChars ? 1 : 2);
-
-const PREVIEW_KEYS = ['id', 'display_name', 'name']; // how Odoo records are told apart
-
-/** What a folded object shows of itself: its identifying scalars (id, display_name, name), else its first ones, as
- * `key: value` pairs, within `max` characters. '' when it has no scalar. */
-export function jsonPreview(obj: Record<string, unknown>, max = 60): string {
-  const scalars = Object.entries(obj).filter(([, v]) => { const k = jsonKind(v); return k !== 'array' && k !== 'object' && k !== 'other'; });
-  const picked = [...scalars.filter(([k]) => PREVIEW_KEYS.includes(k)).sort(([a], [b]) => PREVIEW_KEYS.indexOf(a) - PREVIEW_KEYS.indexOf(b)),
-    ...scalars.filter(([k]) => !PREVIEW_KEYS.includes(k))].slice(0, 3);
-  let out = '';
-  for (const [k, v] of picked) {
-    const part = `${out ? ', ' : ''}${k}: ${jsonScalar(v)}`;
-    if (out && (out + part).length > max) break;
-    out += part;
+function node(key: string | null, value: unknown, depth: number, last: boolean, openDepth: number): HTMLElement {
+  const kind = jsonKind(value);
+  const comma = last ? '' : ',';
+  if (kind !== 'array' && kind !== 'object') {
+    const { leaf } = tpl('json-leaf', { leaf: HTMLDivElement }).refs;
+    const clip = kind === 'string' ? clipString(value as string) : null;
+    if (clip?.rest) { // a long string (base64, an attachment): its head, the rest on demand
+      const head = tok('tok-string', `${jsonScalar(clip.head).slice(0, -1)}…"`);
+      const { button } = tpl('json-more', { button: HTMLButtonElement }).refs;
+      button.textContent = _t('Show %s more characters', clip.rest);
+      button.addEventListener('click', () => { head.textContent = jsonScalar(value); button.remove(); });
+      leaf.append(...keyOf(key), head, ...(comma ? [tok('tok-punct', comma)] : []), ' ', button);
+      return leaf;
+    }
+    leaf.append(...keyOf(key), tok(SCALAR_CLASS[kind]!, kind === 'other' ? String(value) : jsonScalar(value)), ...(comma ? [tok('tok-punct', comma)] : []));
+    return leaf;
   }
-  return out.length > max ? `${out.slice(0, max - 1)}…` : out;
-}
-
-const JSON_TOKEN = /("(?:[^"\\\n]|\\.)*"?)(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b|([{}[\],:])/g;
-
-/** JSON text → [type, text] covering all of it, coloured as the JSON viewer does (keys fn, strings, numbers, true /
- * false / null kw, punctuation). Never throws on half-typed JSON. */
-export function jsonTokens(text: string): [string, string][] {
-  const out: [string, string][] = [];
-  let at = 0;
-  for (const m of text.matchAll(JSON_TOKEN)) {
-    if (m.index > at) out.push(['', text.slice(at, m.index)]);
-    at = m.index + m[0].length;
-    const [all, str, colon, num, word] = m;
-    if (str) out.push([colon ? 'fn' : 'string', str], ...(colon ? [['punct', colon] as [string, string]] : []));
-    else out.push([num ? 'number' : word ? 'kw' : 'punct', all]);
+  const v = value as unknown[] | Record<string, unknown>;
+  const [open, close] = kind === 'array' ? ['[', ']'] : ['{', '}'];
+  const { n, unit } = jsonCount(v);
+  if (!n) {
+    const { leaf } = tpl('json-leaf', { leaf: HTMLDivElement }).refs;
+    leaf.append(...keyOf(key), tok('tok-punct', `${open}${close}${comma}`));
+    return leaf;
   }
-  if (at < text.length) out.push(['', text.slice(at)]);
-  return out;
-}
+  const r = tpl('json-branch', { branch: HTMLDetailsElement, key: HTMLSpanElement, open: HTMLSpanElement, count: HTMLSpanElement, preview: HTMLSpanElement,
+    folded: HTMLSpanElement, children: HTMLDivElement, close: HTMLSpanElement }).refs;
+  if (kind === 'object') r.preview.textContent = jsonPreview(v as Record<string, unknown>); // folded: tells it apart (id, name…)
+  r.key.append(...keyOf(key));
+  r.open.textContent = open;
+  r.count.textContent = unit === 'items' ? plural(n, N_('%s item'), N_('%s items')) : plural(n, N_('%s key'), N_('%s keys'));
+  r.folded.textContent = `…${close}${comma}`;
+  r.close.textContent = `${close}${comma}`;
 
+  const entries = jsonEntries(v);
+  // an array of scalars (ids, tags…) flows like text instead of one entry per line
+  if (kind === 'array' && entries.every(([, x]) => { const k = jsonKind(x); return k !== 'array' && k !== 'object'; })) r.children.classList.add('json-inline');
+  let shown = 0;
+  const more = () => {
+    const next = entries.slice(shown, shown + PAGE);
+    r.children.append(...next.map(([k, x], i) => node(k, x, depth + 1, shown + i === entries.length - 1, openDepth)));
+    shown += next.length;
+    if (shown < entries.length) {
+      const { button } = tpl('json-more', { button: HTMLButtonElement }).refs;
+      button.textContent = _t('Show %s more (of %s)', Math.min(PAGE, entries.length - shown), entries.length);
+      button.addEventListener('click', () => { button.remove(); more(); });
+      r.children.append(button);
+    }
+  };
+  // children built on first opening: a folded branch of a big value costs nothing
+  const build = () => { if (!shown && r.branch.open) more(); };
+  r.branch.addEventListener('toggle', build);
+  r.branch.open = depth < openDepth;
+  build();
+  return r.branch;
+}

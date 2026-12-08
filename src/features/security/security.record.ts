@@ -4,41 +4,44 @@
 //   group rules          the record must match one of the user's
 //   parent rules         an _inherits parent's rules, through its link, as one more global rule
 //   result               what the user gets; the user compared; the server's own answer (yourself)
-// A rule opens its domain, as written and as evaluated for the user. Under the table, the groups that would allow what
-// is refused (fewest first, what each allows, what else it opens), and an error message to paste.
-import { parseAccessError } from '../../odoo/access-error.ts';
+// A rule opens its domain, as written and as evaluated for the user. Beside the table (wide; under it when narrow), the
+// groups that would allow what is refused (fewest first, what each allows, what else it opens).
 import { MODES } from '../../odoo/models.ts';
-import { sessionInfo } from '../../odoo/reads.ts';
 import { _t } from '../../i18n/i18n.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/sections.ts';
 import { copyable, pill } from '../../ui/components.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
-import { matrix, type Cell, type MxRow, type MxSection } from '../../ui/matrix.ts';
-import { box, button, domainDetail, mark, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
+import { split } from '../../ui/lists.ts';
+import type { Cell, MxRow, MxSection } from '../../ui/matrix.ts';
+import { domainDetail, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
 
 const SHOWN_FIXES = 4;
 const SHOWN_MODELS = 40;
 
 export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
-  body.append(subjectLine(c, subject));
-  const tables = box();
-  body.append(tables, paste(c));
-  fill(tables, async () => {
+  if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
+  const answer = section(''); // the answer, no title: the table says it
+  const sides = split([answer.root], []); // beside it (wide): the groups that would allow what is refused
+  body.append(sides.root);
+  fill(answer.body, async () => {
     const [sim, x, graph, other, ox] = await Promise.all([c.sim, c.assessment!, groupGraph(c.a), c.other, c.otherAssessment]);
     const focus = subject.mode ? MODES.indexOf(subject.mode) : -1;
     if (!x.rights || !x.input) {
       const rows: MxRow[] = x.server ? [{ label: [_t('Server (has_access)')], cells: x.server.map((v) => ({ v, title: v ? _t('Odoo says: allowed') : _t('Odoo says: refused') })), kind: 'result' }] : [];
-      return frag(rows.length ? matrix('', modeHeads(), [{ rows }], focus) : null,
+      return frag(rows.length ? marksTable('', modeHeads(), [{ rows }], { focus }) : null,
         note(x.server ? _t('Only the server\'s answer for you: the reasons need Access Rights (base.group_erp_manager).')
           : _t('Simulating another user or tried groups needs Access Rights (base.group_erp_manager).')));
     }
-    return frag(matrix(subject.resId ? `${subject.model} #${subject.resId}` : subject.model, modeHeads(), sections(sim, x, graph, other, ox), focus),
-      legend(sim, other), fixList(sim, x, graph, c));
-  });
+    // this page's record: the header names it; another one (from an error) is named here
+    const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
+    const fix = fixList(sim, x, graph, c);
+    if (fix) sides.inner.prepend(fix);
+    return frag(marksTable(what, modeHeads(), sections(sim, x, graph, other, ox), { focus }), legend(sim, other));
+  }, 'rows');
 }
 
 function subjectLine(c: SecurityCtx, subject: Subject) {
@@ -84,16 +87,17 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
   });
   out.push({ title: _t('Access rights (ACL)'), note: _t('one is enough'), rows: [
     ...acls.map((a): MxRow => ({
-      label: [...marks(a.group_id ? [a.group_id[0]] : [], !a.group_id), a.group_id ? a.group_id[1] : _t('every user')],
+      marks: marks(a.group_id ? [a.group_id[0]] : [], !a.group_id),
+      label: [a.group_id ? a.group_id[1] : _t('every user')],
       sub: a.name,
       cells: MODES.map((m) => (a[`perm_${m}`] ? { v: true, title: _t('This ACL grants it') } : { v: 'na' as const, title: _t('This ACL doesn\'t grant it') })),
       kind: !a.group_id || sim.groupIds.has(a.group_id[0]) ? undefined : 'off',
     })),
     ...(acls.length ? [] : [{ label: [_t('No ACL: only the superuser')], cells: MODES.map(() => ({ v: 'na' as const })), kind: 'off' as const }]),
-    { label: [_t('→ for the user')], cells: aclSum, kind: 'sum' },
+    { label: [_t('Result for the user')], cells: aclSum, kind: 'sum' },
   ] });
 
-  if (resId == null) return [...out, result(sim, x, other, ox)];
+  if (resId == null) return [result(sim, x, other, ox), ...out]; // the answer first, its reasons under it (docs/UI.md → Principles)
 
   const own = input.rules.filter((r) => !r.via);
   const cellsOf = (r: Rule): Cell[] => MODES.map((m) => {
@@ -102,7 +106,8 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
     return { v, title: v === true ? _t('The record matches this rule') : v === false ? _t('The record doesn\'t match this rule') : _t('Could not be checked: open the rule') };
   });
   const ruleRow = (r: Rule, applies: boolean): MxRow => ({
-    label: [...marks(r.groups, r.global), r.name],
+    marks: marks(r.groups, r.global),
+    label: [r.name],
     sub: r.global ? _t('every user') : r.groups.map((g) => graph.name(g)).join(', '),
     cells: cellsOf(r),
     kind: applies ? undefined : 'off',
@@ -116,7 +121,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
   if (groupRules.length) {
     out.push({ title: _t('Group rules'), note: _t('the record must match one of the user\'s'), rows: [
       ...groupRules.map((r) => ruleRow(r, has(sim, r.groups))),
-      { label: [_t('→ for the user')], kind: 'sum', cells: MODES.map((m) => {
+      { label: [_t('Result for the user')], kind: 'sum', cells: MODES.map((m) => {
         const mine = rulesFor(groupRules, input.groupIds, m);
         const v = mine.length ? groupRulesVerdict(mine, passed) : true;
         return { v, title: !mine.length ? _t('The user has no group rule for this operation: no restriction')
@@ -132,20 +137,21 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
     const link = rs[0]!.via!.link;
     out.push({ title: _t('Rules of %s, through %s', model, link), note: _t('counted as one global rule'), rows: [
       ...rs.map((r) => ruleRow(r, r.global || has(sim, r.groups))),
-      { label: [_t('→ for the user')], kind: 'sum', cells: MODES.map((m) => { const v = rulesVerdict(rulesFor(rs.map(({ via: _, ...r }) => r), input.groupIds, m), passed, input.groupRulesRequired);
+      { label: [_t('Result for the user')], kind: 'sum', cells: MODES.map((m) => { const v = rulesVerdict(rulesFor(rs.map(({ via: _, ...r }) => r), input.groupIds, m), passed, input.groupRulesRequired);
         return { v, title: v === true ? _t('The parent record passes its rules') : v === false ? _t('The parent record doesn\'t pass its rules: refused') : _t('Could not be checked') }; }) },
     ] });
   }
-  return [...out, result(sim, x, other, ox)];
+  return [result(sim, x, other, ox), ...out];
 }
 
 function result(sim: Simulated, x: Assessment, other: Simulated | null, ox: Assessment | null): MxSection {
   const res = (ok: Tri, who: string) => ({ v: ok, title: ok === true ? _t('%s can do it', who) : ok === false ? _t('%s is refused', who) : _t('Not certain: a rule could not be checked') });
-  const rows: MxRow[] = [{ label: [_t('Result'), other ? `(${sim.user.name})` : ''], cells: x.verdicts.map((v) => res(v.ok, sim.user.name)), kind: 'result' }];
-  if (other && ox?.verdicts.length) rows.push({ label: [_t('Result'), `(${other.user.name})`], cells: ox.verdicts.map((v) => res(v.ok, other.user.name)), kind: 'result' });
+  // one text, not two nodes: two texts side by side in the label's line would run together ("Result(Marc Demo)")
+  const rows: MxRow[] = [{ label: [other ? `${_t('Result')} (${sim.user.name})` : _t('Result')], cells: x.verdicts.map((v) => res(v.ok, sim.user.name)), kind: 'result' }];
+  if (other && ox?.verdicts.length) rows.push({ label: [`${_t('Result')} (${other.user.name})`], cells: ox.verdicts.map((v) => res(v.ok, other.user.name)), kind: 'result' });
   if (x.server) rows.push({ label: [_t('Server (has_access)')], sub: _t('Odoo\'s own answer for you, same companies'), kind: 'sum',
     cells: x.server.map((v, i) => ({ v, title: v !== x.verdicts[i]?.ok ? _t('The server disagrees with the simulation') : v ? _t('Odoo says: allowed') : _t('Odoo says: refused') })) });
-  return { title: _t('Result'), rows };
+  return { rows }; // no section title: its rows are named Result
 }
 
 function legend(sim: Simulated, other: Simulated | null) {
@@ -155,11 +161,11 @@ function legend(sim: Simulated, other: Simulated | null) {
   return n;
 }
 
-/** The groups that would allow what is refused, as a table: what each allows; Try; what else it opens. */
+/** The groups that would allow what is refused, as a section of a table: what each allows; Try; what else it opens. */
 function fixList(sim: Simulated, x: Assessment, graph: GroupGraph, c: SecurityCtx): Node | null {
   if (!x.verdicts.some((v) => v.ok === false)) return null;
   const found = fixes(x.input!, (id) => graph.closure(id));
-  if (!found.length) return frag(title(_t('To allow it')), note(_t('No single group allows it.')));
+  if (!found.length) return section(_t('To allow it'), [note(_t('No single group allows it.'))]).root;
   const rows: MxRow[] = found.slice(0, SHOWN_FIXES).map((f) => {
     const extra = f.adds.filter((g) => g !== f.id);
     return {
@@ -176,26 +182,8 @@ function fixList(sim: Simulated, x: Assessment, graph: GroupGraph, c: SecurityCt
       },
     };
   });
-  return frag(title(_t('To allow it')), matrix(_t('Group to add'), modeHeads(), [{ rows }]),
+  return section(_t('To allow it'), [marksTable(_t('Group to add'), modeHeads(), [{ rows }]),
     note(found.length > SHOWN_FIXES ? _t('Fewest new groups first; %s more not shown. Click a group for what else it opens.', found.length - SHOWN_FIXES)
-      : _t('Fewest new groups first. Click a group for what else it opens.')));
-}
-
-/** An AccessError pasted from a user's screen: its model, records, operation and user become what the tab checks. */
-function paste(c: SecurityCtx): HTMLElement {
-  const { root, refs } = tpl('paste', { text: HTMLTextAreaElement, go: HTMLButtonElement, error: HTMLSpanElement });
-  refs.go.addEventListener('click', async () => {
-    const pr = parseAccessError(refs.text.value);
-    if (!pr?.model) { refs.error.textContent = _t('No model found in this message: is it an access error?'); return; }
-    const me = (await sessionInfo()).uid;
-    c.s.subject = { model: pr.model, resId: pr.ids[0] ?? (c.page.model === pr.model ? c.page.resId ?? null : null), ids: pr.ids, mode: pr.mode, problem: pr };
-    if (pr.user) c.s.uid = pr.user.id === me ? null : pr.user.id;
-    c.s.tried.clear();
-    c.s.baseline = null;
-    c.s.companies = null;
-    c.s.view = 'record';
-    c.rerender();
-  });
-  return root;
+      : _t('Fewest new groups first. Click a group for what else it opens.'))]).root;
 }
 

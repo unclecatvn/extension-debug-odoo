@@ -3,19 +3,21 @@
 // terms, how many are translated, missing, fuzzy; a module opens the missing ones per language. "Download" saves every
 // file to Downloads/<module>/i18n/ (<module>.pot, <lang>.po). Below, a .po imported into the database
 // (base.language.import), to try it without upgrading the module. Settings rights (base.group_system).
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { IrModule } from '../../odoo/models.ts';
 import { installedModules } from '../../odoo/reads.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { formValues, saveForm } from '../../ui/form-state.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { box, button, frag, note, plainList, row, title } from '../../ui/parts.ts';
+import { searchField } from '../../ui/search.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { download, exportPo, importPo, type Lang } from './translations.data.ts';
 import { bytesToB64, NEW_LANG, parsePo, poPath, poStats, type PoEntry, type PoStats } from './translations.logic.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
+import { block, text, tpl } from './translations.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 const FORM = 'translations';
 const SHOWN_MISSING = 40;
@@ -35,7 +37,7 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
 
     const results = box();
     const picker = modulePicker(mods, chosen, () => { save(); results.replaceChildren(); });
-    const langChips = row(tip(pill(_t('Template (.pot)'), 'accent'), _t('Always exported: the empty template, <module>.pot')),
+    const langChips = row(tip(pill(_t('Template (.pot)')), _t('Always exported: the empty template, <module>.pot')),
       ...active.map((l) => {
         const b = button(l.code, () => {
           if (picked.has(l.code)) picked.delete(l.code); else picked.add(l.code);
@@ -63,36 +65,25 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
     });
     const actions = row(button(_t('Check Coverage'), () => run('check')), button(_t('Download .pot / .po'), () => run('download')),
       tip(pill(_t('Odoo\'s export wizard: one run per language'), ''), _t('base.language.export, tgz')));
-    return frag(title(_t('Modules')), picker, title(_t('Languages')), langChips, actions, results,
-      title(_t('Import a .po into the database')), importForm(active));
+    // the results under the actions that made them, in the same section: what was checked or saved, for these languages
+    return frag(block(_t('Modules'), [picker]), block(_t('Languages'), [langChips, actions, results]),
+      // English alone: no language to import into, a dropdown with nothing to choose, so no form
+      active.length ? block(_t('Import a .po into the database'), [importForm(active)]) : null);
   });
 }
 
-/** Search the installed modules (name or title), click to add; the chosen ones as chips (× removes). */
+/** Search the installed modules (name or title: a pick, ui/search.ts), Enter or a click adds one; the chosen ones as
+ * chips (× removes). */
 function modulePicker(mods: IrModule[], chosen: Set<string>, changed: () => void): HTMLElement {
-  const r = tpl('module-picker', { root: HTMLDivElement, input: HTMLInputElement, list: HTMLUListElement, chips: HTMLDivElement }).refs;
+  const r = tpl('module-picker', { root: HTMLDivElement, field: HTMLDivElement, chips: HTMLDivElement }).refs;
   const drawChips = () => r.chips.replaceChildren(...[...chosen].sort().map((name) => button(`${name} ×`, () => { chosen.delete(name); drawChips(); changed(); }, 'chip', _t('Remove'))),
     ...(chosen.size ? [] : [text(_t('No module yet.'), 'muted')]));
-  const search = () => {
-    const q = r.input.value.trim().toLowerCase();
-    const found = q ? mods.filter((m) => !chosen.has(m.name) && `${m.name} ${m.shortdesc}`.toLowerCase().includes(q)).slice(0, 20) : [];
-    r.list.replaceChildren(...found.map((m) => {
-      const it = tpl('suggest-item', { item: HTMLLIElement, name: HTMLSpanElement, meta: HTMLSpanElement }).refs;
-      it.name.textContent = m.name;
-      it.meta.textContent = m.shortdesc;
-      it.item.addEventListener('mousedown', (e) => { e.preventDefault(); chosen.add(m.name); r.input.value = ''; r.list.hidden = true; drawChips(); changed(); });
-      return it.item;
-    }));
-    r.list.hidden = !found.length;
-  };
-  r.input.addEventListener('input', search);
-  r.input.addEventListener('blur', () => { r.list.hidden = true; });
-  r.input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    const exact = mods.find((m) => m.name === r.input.value.trim());
-    if (exact) { chosen.add(exact.name); r.input.value = ''; r.list.hidden = true; drawChips(); changed(); }
-  });
+  r.field.append(searchField<IrModule>({
+    kind: 'pick', placeholder: _t('Search a module to add'), hint: _t('Technical name or title'),
+    source: (q) => mods.filter((m) => !chosen.has(m.name) && `${m.name} ${m.shortdesc}`.toLowerCase().includes(q.toLowerCase())),
+    show: (m) => ({ name: m.name, meta: m.shortdesc }),
+    onPick: (m) => { chosen.add(m.name); drawChips(); changed(); },
+  }).root);
   drawChips();
   return r.root;
 }
@@ -114,7 +105,7 @@ function coverage(files: { name: string; data: Uint8Array }[], modules: string[]
     const total = m?.get(NEW_LANG)?.stats.total ?? 0;
     return {
       label: [name],
-      cells: [total ? _t('%s terms', total) : '—', ...langs.map((l) => cell(m?.get(l)?.stats, total))],
+      cells: [total ? plural(total, N_('%s term'), N_('%s terms')) : '—', ...langs.map((l) => cell(m?.get(l)?.stats, total))],
       detail: () => missing(m, langs),
     };
   });
@@ -160,7 +151,7 @@ function importForm(active: Lang[]): HTMLElement {
     const file = r.file.files?.[0];
     const lang = active.find((l) => l.code === r.lang.value);
     if (!file || !lang) { r.out.replaceChildren(note(_t('Choose a .po file and its language.'))); return; }
-    if (!confirm(_t('Import %s into %s%s?', file.name, lang.name, r.overwrite.checked ? _t(', replacing the existing translations') : ''))) return;
+    if (!await confirmAction(_t('Import %s into %s%s?', file.name, lang.name, r.overwrite.checked ? _t(', replacing the existing translations') : ''), _t('Import'))) return;
     r.go.disabled = true;
     try {
       const terms = parsePo(await file.text()).length;

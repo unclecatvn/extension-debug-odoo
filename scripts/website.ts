@@ -1,8 +1,11 @@
-// npm run website: writes website/<lang>/index.html for each website/i18n/<lang>.json, so each language of the landing
-// page has its own URL for search engines (the hreflang links of index.html list them). A page is index.html with its
+// npm run website: copies src/ui/panel.css to website/panel/panel.css (the demo's stylesheet, kept in git), and writes
+// website/<lang>/index.html for each website/i18n/<lang>.json, so each language of the landing page has its own URL for
+// search engines (the hreflang links of index.html list them). A page is index.html with its
 // data-i18n elements, title and description in that language; a missing key stays English, as the README says.
 // Not committed: the Pages workflow runs this before it publishes.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+
+copyFileSync(new URL('../src/ui/panel.css', import.meta.url), new URL('../website/panel/panel.css', import.meta.url));
 
 const SITE = 'https://odoo-debug.unclecatvn.com/';
 const dir = new URL('../website/', import.meta.url);

@@ -13,3 +13,17 @@ export function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
 }
 export const uncache = (key: string) => cache.delete(key);
 export const clearCache = () => cache.clear();
+
+/** A tab's state per Odoo (the panel moves between instances): `stateOf(origin)`, made by `init` the first time;
+ * `forgetAll` on ⟳ Reload Data. */
+export function perOrigin<S>(init: () => S) {
+  const states = new Map<string, S>();
+  return {
+    stateOf(origin: string): S {
+      let s = states.get(origin);
+      if (!s) states.set(origin, s = init());
+      return s;
+    },
+    forgetAll: () => states.clear(),
+  };
+}

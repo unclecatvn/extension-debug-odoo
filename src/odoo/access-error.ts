@@ -85,8 +85,3 @@ export function modeOfCall(method: string, args: unknown): Mode | null {
   if (method === 'unlink' || method === 'web_unlink') return 'unlink'; // web_unlink: 20's webclient delete
   return READS.has(method) ? 'read' : WRITES.has(method) ? 'write' : CREATES.has(method) ? 'create' : null;
 }
-
-// The RPC tab hands an AccessError it recorded to the Security tab ("Why?"), which takes it when it renders.
-let pending: AccessProblem | null = null;
-export const reportAccessProblem = (p: AccessProblem) => { pending = p; };
-export const takeAccessProblem = (): AccessProblem | null => { const p = pending; pending = null; return p; };

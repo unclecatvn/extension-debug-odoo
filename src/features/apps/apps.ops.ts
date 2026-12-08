@@ -1,7 +1,7 @@
 // Apps tab: the module operations, step by step in a log (the Modules view's picked modules, or the module opened).
 // Each refuses to start while modules wait for an operation: 19.0 would refuse it anyway, 18.0 and 20.0 would run the
 // waiting ones along with it (odoo/adapter.ts → modules.refusesWhilePending). On success the Odoo page reloads.
-import { _t } from '../../i18n/i18n.ts';
+import { N_, _t, plural } from '../../i18n/i18n.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { call } from '../../odoo/rpc.ts';
 import { immediate, openForms, readPending, reloadPage, updateList } from './apps.data.ts';
@@ -28,6 +28,7 @@ async function guardPending(a: OdooAdapter) {
 /** Runs `fn` with the log, a failure ending its current step; the buttons `lock` are disabled meanwhile. */
 export async function run(log: StepLog, lock: readonly HTMLButtonElement[], fn: (begin: (label: string) => ReturnType<StepLog['step']>) => Promise<void>) {
   log.clear();
+  log.busy(true);
   for (const b of lock) b.disabled = true;
   const current: { step: ReturnType<StepLog['step']> | null } = { step: null };
   try {
@@ -36,6 +37,7 @@ export async function run(log: StepLog, lock: readonly HTMLButtonElement[], fn: 
     current.step?.fail();
     log.error(e);
   } finally {
+    log.busy(false);
     for (const b of lock) b.disabled = false;
   }
 }
@@ -95,7 +97,7 @@ export async function openModuleForms(list: readonly string[], origin: string, b
   const rows = await readByNames(list);
   const found = list.map((n) => rows.find((m) => m.name === n)).filter((m): m is Row => !!m);
   await openForms(origin, found.map((m) => formPath(m.id)));
-  if (found.length) begin(_t('Opened %s tab(s): %s', found.length, names(found))).done();
+  if (found.length) begin(plural(found.length, N_('Opened %s tab: %s'), N_('Opened %s tabs: %s'), found.length, names(found))).done();
   const missing = list.filter((n) => !rows.some((m) => m.name === n));
   if (missing.length) throw new Error(_t('Not found: %s (Activate runs Update Apps List first)', missing.join(', ')));
 }

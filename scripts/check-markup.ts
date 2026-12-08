@@ -1,6 +1,7 @@
 // npm run check:markup — markup lives in *.tpl.html (and the extension pages), styles in *.css, never in .ts: no HTML
 // built with innerHTML / insertAdjacentHTML / outerHTML, no element created by hand. The few createElement calls that
-// are not UI (a shadow host, an off-screen textarea) carry a `markup-ok:` comment saying why.
+// are not UI (a shadow host, an off-screen textarea) carry a `markup-ok:` comment saying why. And one search field:
+// type="search" and a list of suggestions only in ui/search.ts's templates.
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -21,3 +22,17 @@ if (problems.length) {
   process.exit(1);
 }
 console.log('✓ no markup in .ts files');
+
+// One search field (docs/UI.md → Components, Search field): type="search" only in its template, and no tab builds its own
+// list of suggestions (role="listbox"): a pick has them. The Code editor's list under the caret is not a search.
+const SEARCH: Record<string, readonly string[]> = { 'type="search"': ['ui/components.tpl.html'], 'role="listbox"': ['ui/components.tpl.html', 'features/code/code.tpl.html'] };
+const searches: string[] = [];
+for (const f of (await readdir('src', { recursive: true })).filter((x) => /\.(ts|html)$/.test(x)).sort()) {
+  const text = await readFile(join('src', f), 'utf8');
+  for (const [what, where] of Object.entries(SEARCH)) if (text.includes(what) && !where.includes(f)) searches.push(`src/${f}: ${what}`);
+}
+if (searches.length) {
+  console.error(`A search built outside ui/search.ts (use searchField(), filterBar()):\n${searches.join('\n')}`);
+  process.exit(1);
+}
+console.log('✓ one search field');

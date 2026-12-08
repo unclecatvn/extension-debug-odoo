@@ -25,23 +25,27 @@ await page.waitForSelector('.o_form_view');
 let panel = await openPanel(page);
 await panel.waitForFunction(() => document.querySelector('#status')?.textContent.includes('sale.order'), { timeout: 15_000 });
 
-/** Shows `tab` with its cards `keys` open (all of them: none given), loaded; then waits for `ready` (a selector). */
+/** Shows `tab` with its sections `keys` open (all of them: none given), loaded; then waits for `ready` (a selector). */
 async function show(tab, keys = null, ready = null) {
   await click(`.tabs [data-tab="${tab}"]`);
-  await panel.$$eval(`#${tab} details.card`, (cs, keys) => cs.forEach((c) => {
+  await panel.$$eval(`#${tab} details.section`, (cs, keys) => cs.forEach((c) => {
     const open = !keys || keys.includes(c.dataset.key);
     if (c.open !== open) { c.open = open; c.dispatchEvent(new Event('toggle')); }
   }), keys);
-  await panel.waitForFunction((t) => [...document.querySelectorAll(`#${t} .card-body`)].filter((b) => b.closest('details')?.open ?? true)
+  await panel.waitForFunction((t) => [...document.querySelectorAll(`#${t} .section-body`)].filter((b) => b.closest('details')?.open ?? true)
     .every((b) => b.childElementCount && !b.querySelector(':scope > .loading')), { timeout: 30_000 }, tab);
   if (ready) await panel.waitForSelector(ready, { timeout: 30_000 });
   await panel.$eval('main', (m) => { m.scrollTop = 0; });
 }
 
+/** Full screen (on) or back to the floating panel (off), from the window mode's menu. */
 async function full(on) {
-  const now = await panel.$eval('#full', (b) => b.getAttribute('aria-pressed') === 'true');
-  if (now !== on) await click('#full');
-  await panel.waitForFunction((on) => document.querySelector('#full').getAttribute('aria-pressed') === String(on), {}, on);
+  const mode = on ? 'full' : 'floating';
+  if (await panel.$eval('#win-mode', (b) => b.dataset.mode) === mode) return;
+  await click('#win-mode');
+  await click(`#win-menu [data-mode="${mode}"]`);
+  await panel.waitForFunction((mode) => document.querySelector('#win-mode').dataset.mode === mode, {}, mode);
+  await panel.$eval('#win-mode', (b) => b.blur()); // the menu gives the focus back: no ring or tooltip left in the shots
 }
 
 async function shot(name) {
@@ -56,12 +60,12 @@ async function shot(name) {
 // ---------- beside the form ----------
 await show('record', ['identity', 'fields']);
 // a field and what recomputes it: the website's Record card
-const filterFields = (q) => panel.$eval('#record details.card[data-key=fields] input[type=search]', (i, q) => { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
+const filterFields = (q) => panel.$eval('#record details.section[data-key=fields] input[type=search]', (i, q) => { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
 await filterFields('amount_total');
 await sleep(400);
 await panel.$$eval('#record .list > li:not([hidden])', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'amount_total')?.querySelector('.pill')?.click());
 await sleep(700);
-await card('record', await shot(), '#record details.card[data-key=fields] .card-body', { maxH: 300 });
+await card('record', await shot(), '#record details.section[data-key=fields] .section-body', { maxH: 300 });
 await panel.$$eval('#record .list > li.open .pill', (ps) => ps.forEach((p) => p.click()));
 await filterFields('');
 await sleep(400);
@@ -75,27 +79,27 @@ console.log('overview');
 
 // View: the customer picked on the page, why it is read-only and which views it goes through
 await show('view', ['overview', 'composition', 'field']);
-await clickText('#view details.card[data-key=field] button', '⌖ Pick on Page');
+await clickText('#view details.section[data-key=field] button', 'Pick on Page');
 await sleep(400);
 await pickOnPage(await page.$eval('.o_field_widget[name=partner_id]', (n) => { const b = n.getBoundingClientRect(); return [b.x + 30, b.y + b.height / 2]; }));
-await panel.waitForFunction(() => /state in \['cancel', 'sale'\]/.test(document.querySelector('#view details.card[data-key=field]')?.textContent || ''), { timeout: 15_000 });
+await panel.waitForFunction(() => /state in \['cancel', 'sale'\]/.test(document.querySelector('#view details.section[data-key=field]')?.textContent || ''), { timeout: 15_000 });
 // a wheel first: the panel gives up putting back the tab's last scroll position, which would undo this one
 await panel.$eval('main', (m) => m.dispatchEvent(new WheelEvent('wheel')));
-await panel.$eval('#view details.card[data-key=field]', (c) => [...c.querySelectorAll('h4')].find((h) => /^now/i.test(h.textContent.trim()))?.scrollIntoView({ block: 'start' }));
-await card('view', await shot('side-view'), '#view details.card[data-key=field]', { from: 'Now', maxH: 360 });
+await panel.$eval('#view details.section[data-key=field]', (c) => [...c.querySelectorAll('h4')].find((h) => /^current state/i.test(h.textContent.trim()))?.scrollIntoView({ block: 'start' }));
+await card('view', await shot('side-view'), '#view details.section[data-key=field]', { from: 'Current state', maxH: 360 });
 
 // i18n: "Order Date" picked on the page: where it comes from, where to change it (shown full screen below)
 await show('translations', null, '#translations .subview-body');
-await clickText('#translations button', '⌖ Pick on Page');
+await clickText('#translations button', 'Pick on Page');
 await sleep(400);
 await pickOnPage(await page.$$eval('.o_form_view label', (ls) => { const b = ls.find((x) => x.textContent.trim().startsWith('Order Date')).getBoundingClientRect(); return [b.x + 30, b.y + b.height / 2]; }));
 await panel.waitForFunction(() => /date_order/.test(document.querySelector('#translations .subview-body')?.textContent || ''), { timeout: 15_000 });
 
 await show('menus', null, '#menus .list.menus li');
-await card('menus', await shot('side-menus'), '#menus .list.menus', { maxH: 250 });
+await card('menus', await shot('side-menus'), '#menus .menu-groups', { maxH: 250 });
 
 await show('rpc'); // the form's web_read, edited and sent again right in its detail: its answer under the editor
-await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.dataset.q === 'sale.order web_read').click());
+await panel.$$eval('#rpc .list > li', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'web_read' && /sale\.order/.test(li.textContent)).click());
 await panel.waitForSelector('#rpc .detail form.composer textarea'); // editable right away
 await panel.$eval('#rpc .detail form.composer textarea', (t) => { // a smaller specification: the answer fits beside it
   const body = JSON.parse(t.value);
@@ -108,15 +112,18 @@ await panel.$eval('#rpc .detail form.composer textarea', (t) => { t.rows = 8; })
 await card('rpc', await shot('side-rpc'), '#rpc .detail form.composer', { maxH: 420 });
 
 await show('code'); // a change tried in a Python dry run: the new totals, then everything rolled back
-await clickText('#code .seg button', 'Python');
-await clickText('#code .seg button', 'Dry run');
+await clickText('#code .ide-tabs button', 'console.py');
+await click('#code .run-mode'); // the mode: a menu under Run's ▾
+await clickText('#code .menu [role=menuitemradio]', 'Dry run');
 await panel.$eval('#code textarea.code', (t) => {
   t.value = "record.order_line.write({'discount': 10})\nreturn record.read(['amount_untaxed', 'amount_total'])";
   t.dispatchEvent(new Event('input')); // the editor paints on input
 });
-await click('#code .console-acts .btn.primary');
-await panel.waitForFunction(() => document.querySelector('#code .output table'), { timeout: 15_000 });
-await card('code', await shot('side-code'), '#code .output', { maxH: 300 });
+await click('#code .run-split > .btn.primary');
+await panel.waitForFunction(() => document.querySelector('#code .ide-panel table'), { timeout: 15_000 });
+await panel.$eval('#code .run-mode', (b) => b.blur()); // no focus ring or tooltip left on the mode button
+await sleep(300);
+await card('code', await shot('side-code'), '#code .ide', { maxH: 430 });
 
 await settings({ theme: 'dark' });
 await sleep(1200);
@@ -126,9 +133,10 @@ await settings({ theme: 'light' });
 await sleep(1200);
 
 // Security: why Marc Demo can't open this order (the rule refusing), and the group that would let him
-await panel.$eval('#security .user-search input', (i) => i.focus());
+await panel.$eval('#security .sec-who', (d) => { d.open = true; }); // who the tab is about folds to one line: its searches are under Change
+await panel.$eval('#security .sec-bar .search input', (i) => i.focus()); // the first search: the user
 await page.keyboard.type('marc', { delay: 40 });
-await panel.waitForSelector('#security .user-search .suggest:not([hidden]) li', { timeout: 15_000 });
+await panel.waitForSelector('#security .sec-bar .search .suggest:not([hidden]) li:not(.none)', { timeout: 15_000 });
 await page.keyboard.press('Enter');
 await panel.waitForFunction(() => /Personal Orders/.test(document.querySelector('#security .subview table.matrix')?.textContent || ''), { timeout: 20_000 });
 await sleep(800);
@@ -149,9 +157,9 @@ await show('translations');
 await card('i18n', await shot('full-i18n'), '#translations .subview-body table.matrix', { maxH: 200 });
 
 // Apps: what installing website_sale brings, as Odoo computes it
-await show('apps', null, '#apps .searchbar input');
-for (const x of await panel.$$('#apps .searchbar .facet-x')) await x.evaluate((b) => b.click()); // every module
-await panel.$eval('#apps .searchbar input', (i) => { i.value = 'website_sale;'; i.dispatchEvent(new Event('input', { bubbles: true })); });
+await show('apps', null, '#apps .search input');
+for (const x of await panel.$$('#apps .search .facet-x')) await x.evaluate((b) => b.click()); // every module
+await panel.$eval('#apps .search input', (i) => { i.value = 'website_sale;'; i.dispatchEvent(new Event('input', { bubbles: true })); });
 await sleep(600);
 await panel.$$eval('#apps table.matrix tr[data-id]', (rs) => rs.find((r) => !r.hidden && /^website_sale ·/.test(r.querySelector('.mx-label')?.innerText.split('\n').at(-1) || ''))?.querySelector('.mx-label').click());
 await panel.waitForFunction(() => /website_sale/.test(document.querySelector('#apps .groups-pane')?.textContent || ''), { timeout: 15_000 });
@@ -169,13 +177,13 @@ await show('perf', null, '#perf .perf-recorder');
 await clickText('#perf .perf-recorder .btn', 'Start Profiling');
 await sleep(800);
 await clickText('#perf .perf-recorder .chip', '5 minutes'); // not allowed on the database yet: for 5 minutes
-await panel.waitForFunction(() => /RECORDING/.test(document.querySelector('#perf .perf-recorder')?.textContent || ''), { timeout: 15_000 });
+await panel.waitForFunction(() => /Recording/.test(document.querySelector('#perf .perf-recorder')?.textContent || ''), { timeout: 15_000 });
 await page.reload();
 await page.waitForSelector('.o_form_view');
 panel = await page.waitForFrame(isPanel, { timeout: 15_000 });
 await panel.waitForFunction(() => document.querySelector('#status')?.textContent.includes('sale.order'), { timeout: 15_000 });
 await sleep(1500); // the chatter's requests
-await clickText('#perf .toolbar .chip', '⟳');
+await click('#perf .toolbar .chip.reload');
 await panel.waitForFunction(() => document.querySelectorAll('#perf table.matrix tr[data-id]').length > 3, { timeout: 20_000 });
 await panel.$$eval('#perf table.matrix tr[data-id]', (rs) => (rs.find((r) => /web_read/.test(r.textContent)) ?? rs[0]).click());
 await panel.waitForSelector('#perf .groups-pane .perf-diag', { timeout: 15_000 });

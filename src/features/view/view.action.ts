@@ -1,14 +1,14 @@
-// View tab, part ④ Action & context: how the screen was opened, the context and domain it got. Collapsible: read
-// once the view itself is understood.
+// View tab, Opening action: the action, the context and domain it got. Collapsible: read once the view
+// itself is understood.
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
-import { block } from '../../ui/cards.ts';
-import { details, kv, odooLink, pre } from '../../ui/components.ts';
+import { block } from '../../ui/sections.ts';
+import { details, odooLink, pre } from '../../ui/components.ts';
 import { actionRef, actionXmlId, menusOf } from './view.data.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { frag, kv, note } from '../../ui/parts.ts';
 
 export function actionPart(parent: HTMLElement, state: PageState) {
-  block(parent, 'action', _t('Action & context'), async () => {
+  block(parent, 'action', _t('Opening action'), async () => {
     const { action } = state;
     const ref = actionRef(action);
     const [menus, xmlId] = ref ? await Promise.all([menusOf(ref), actionXmlId(ref, action?.xml_id)]) : [[], ''];
@@ -20,10 +20,10 @@ export function actionPart(parent: HTMLElement, state: PageState) {
         target: action.target ?? '—', ...(action.path ? { path: `/odoo/${String(action.path)}` } : {}), views: views || '—',
         ...(menus.length ? { [_t('menu')]: menus.map((m) => m.split('/').join(' › ')).join(' · ') } : {}),
       }),
-      ref && odooLink(state.origin, `${ref.type}/${ref.id}`, _t('Open Action Record ↗')),
+      ref && odooLink(state.origin, `${ref.type}/${ref.id}`, _t('Open Action Record')),
       details(_t('Context'), pre(state.context ?? {})),
       details(_t('Domain'), pre(state.domain ?? [])),
       action && details(_t('Full action (JSON)'), pre(action)),
     );
-  }, '4');
+  });
 }

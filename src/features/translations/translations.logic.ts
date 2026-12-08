@@ -21,6 +21,12 @@ export function resolveLangs(wanted: readonly string[], active: readonly string[
 /** Text as a person compares it: whitespace collapsed, trimmed. */
 export const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+/** A table cell's text, whitespace collapsed, whole; `hint`: its first 600 characters for the tooltip, only when it is long. */
+export function cellText(value: string, long = 90): { flat: string; hint: string } {
+  const flat = normalize(value);
+  return { flat, hint: flat.length > long ? flat.slice(0, 600) : '' };
+}
+
 // ---------- .po ----------
 
 export interface PoEntry {
@@ -137,20 +143,22 @@ export function untar(tar: Uint8Array): { name: string; data: Uint8Array }[] {
 // ---------- a field's translations ----------
 
 /** What get_field_translations returns: per language, the value (translate=True: the whole value, null when
- * missing) or, for a field translated by terms (html / xml), one entry per term ('' when missing). */
-export interface FieldTranslation { lang: string; source: string; value: string | false | null }
+ * missing) or, for a field translated by terms (html / xml), one entry per term ('' when missing). An empty field
+ * comes back with source and value false: nothing to translate. */
+export interface FieldTranslation { lang: string; source: string | false; value: string | false | null }
 
 /** One row per term (a field translated whole: one row, its source the en_US value), a value per language; a missing
- * translation is null. */
+ * translation is null. An empty field (source false) has nothing to translate: no row, not a missing translation. */
 export function translationRows(list: readonly FieldTranslation[], byTerm: boolean): { source: string; values: Map<string, string | null> }[] {
   const rows = new Map<string, Map<string, string | null>>();
+  list = list.filter((t) => t.source !== false);
   for (const t of list) {
-    const key = byTerm ? t.source : '';
+    const key = byTerm ? t.source as string : '';
     const values = rows.get(key) ?? new Map<string, string | null>();
     values.set(t.lang, t.value === false || t.value == null || (byTerm && t.value === '') ? null : t.value);
     rows.set(key, values);
   }
-  return [...rows].map(([source, values]) => ({ source: byTerm ? source : list.find((t) => t.lang === 'en_US')?.source ?? list[0]?.source ?? '', values }));
+  return [...rows].map(([source, values]) => ({ source: byTerm ? source : list.find((t) => t.lang === 'en_US')?.source || list[0]?.source || '', values }));
 }
 
 /** How many languages miss a translation in these rows (en_US, the source, never does). */

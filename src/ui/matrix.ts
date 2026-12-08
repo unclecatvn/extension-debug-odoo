@@ -3,8 +3,8 @@
 // `wide`, columns of text. Rows group under section titles (folding when asked), open a detail below them, and filter.
 // Every symbol explains itself on hover (tooltip.ts). Markup: components.tpl.html (matrix, mx-*, sym).
 import { N_, _t } from '../i18n/i18n.ts';
-import { errBox, loading, tpl } from './components.ts';
-import { WIDE } from './lists.ts';
+import { breakable, errBox, loading, marks, tpl } from './components.ts';
+import { WIDE, closePane, openIn, opensOn, reveal, setPane, stickyAbove } from './lists.ts';
 import { tip } from './tooltip.ts';
 
 /** true / false / null: could not be told. */
@@ -14,6 +14,8 @@ export type Tri = boolean | null;
 export type Cell = { v: Tri | 'na'; b?: Tri | 'na'; plus?: boolean; /** what it means here, on hover */ title?: string; titleB?: string } | string | Node;
 export interface MxRow {
   label: (Node | string)[];
+  /** before the name, in a slot of their own (a user's relation to the row's group): its second line starts under it */
+  marks?: Node[];
   sub?: string;
   cells: Cell[];
   /** off: doesn't apply to the user (muted); sum: the line concluding a section; result: the answer */
@@ -24,8 +26,11 @@ export interface MxRow {
   q?: string;
   /** what a filter can keep it by (filterMatrix's `keep`) */
   tags?: string[];
-  /** its detail open from the start */
-  open?: boolean;
+  /** its detail open from the start: `true` when the user chose it (it stays open when the tab is drawn again, and
+   * replaces the list on the narrow panel), 'default' when it is only there to fill the pane (wide panel) */
+  open?: boolean | 'default';
+  /** called when the user opens this row's detail in the pane (true) or leaves it (false) */
+  choose?: (on: boolean) => void;
   /** found again by it: tr[data-id] */
   id?: string;
 }
@@ -40,7 +45,7 @@ const SYMBOL_TIP = { yes: N_('Allowed / matches'), no: N_('Refused / doesn\'t ma
 export function symbol(v: Tri | 'na', plus = false, text = ''): HTMLSpanElement {
   const { sym: s } = tpl('sym', { sym: HTMLSpanElement }).refs;
   s.className = `sym ${CLASS(v)}${plus ? ' plus' : ''}`;
-  s.textContent = `${plus && v === true ? '+' : ''}${SYMBOL(v)}`;
+  s.append(...marks(`${plus && v === true ? '+' : ''}${SYMBOL(v)}`));
   return tip(s, text || (plus && v === true ? _t('Added by the groups being tried') : _t(SYMBOL_TIP[CLASS(v)])));
 }
 
@@ -54,18 +59,22 @@ function fillCell(td: HTMLTableCellElement, c: Cell) {
 /**
  * A table: `heads` name the columns after the first; `sections` group the rows under a title line (folding by it when
  * asked). `focus`: a column to underline (the operation an error named). A row with a detail opens it below on click.
+ * With a `pane` (lists.ts → tablePane) it opens there instead: beside the table, or in its place when narrow.
+ * `numeric`: the indexes (in `heads`) of the columns of numbers, aligned to the end, head and cells alike.
  */
 export function matrix(first: string, heads: readonly string[], sections: readonly MxSection[], focus = -1, wide = false,
-  /** a pane beside the table: on a wide panel a row's detail shows there (one at a time) instead of under the row */
-  pane?: HTMLElement): HTMLTableElement {
+  /** a pane for the row's detail (one at a time) instead of under the row */
+  pane?: HTMLElement, numeric: readonly number[] = []): HTMLTableElement {
   const t = tpl('matrix', { head: HTMLTableRowElement, first: HTMLTableCellElement }).refs;
   const table = t.head.closest('table')!;
   if (wide) table.classList.add('wide'); // text in the columns: they share the width, left aligned
+  table.style.setProperty('--mx-n', String(heads.length)); // its tracks' width, when it has them (panel.css: .tracks)
   t.first.textContent = first;
   heads.forEach((h, i) => {
     const { cell } = tpl('mx-th', { cell: HTMLTableCellElement }).refs;
     cell.textContent = h;
     if (i === focus) cell.classList.add('focus');
+    if (numeric.includes(i)) cell.classList.add('n');
     t.head.append(cell);
   });
   const span = heads.length + 1;
@@ -81,30 +90,11 @@ export function matrix(first: string, heads: readonly string[], sections: readon
         sec.row.addEventListener('click', () => sec.body.classList.toggle('folded'));
       }
     } else sec.row.remove();
-    for (const r of s.rows) sec.body.append(...row(r, span, focus, table, pane));
+    for (const r of s.rows) sec.body.append(...row(r, span, focus, table, pane, numeric));
     table.append(sec.body);
   }
   stickHead(table);
-  if (pane) followLayout(table);
   return table;
-}
-
-/** Full screen on / off (lists.ts: WIDE) with a pane: the detail open moves between under its row and the pane, never
- * shown in both. */
-function followLayout(table: HTMLTableElement) {
-  const sync = () => {
-    if (!table.isConnected) { WIDE.removeEventListener('change', sync); return; } // re-rendered away
-    if (WIDE.matches) {
-      const open = [...table.querySelectorAll<HTMLTableRowElement>('tr.opens.open')];
-      for (const r of open) { r.classList.remove('open'); if (r.nextElementSibling?.classList.contains('mx-detail')) (r.nextElementSibling as HTMLElement).hidden = true; }
-      open[0]?.click(); // into the pane
-    } else {
-      const selected = table.querySelector<HTMLTableRowElement>('tr.selected');
-      selected?.classList.remove('selected');
-      selected?.click(); // unfolds under it
-    }
-  };
-  WIDE.addEventListener('change', sync);
 }
 
 /** The column names stay in sight while the table scrolls by: under the sticky bar above the table if there is one (a
@@ -123,22 +113,12 @@ function stickHead(table: HTMLTableElement) {
   ro.observe(table);
 }
 
-/** The nearest element sticking above `el`: a sticky earlier sibling of it or of one of its ancestors, within its tab
- * and its scrolling box (a bar outside a pane that scrolls by itself does not cover the pane's top). */
-function stickyAbove(el: Element): HTMLElement | null {
-  for (let n: Element | null = el; n && !n.classList.contains('tab'); n = n.parentElement) {
-    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
-      if (s instanceof HTMLElement && getComputedStyle(s).position === 'sticky') return s;
-    }
-    if (n.parentElement && /auto|scroll/.test(getComputedStyle(n.parentElement).overflowY)) return null;
-  }
-  return null;
-}
-
-function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane?: HTMLElement): HTMLTableRowElement[] {
-  const x = tpl('mx-row', { row: HTMLTableRowElement, main: HTMLDivElement, sub: HTMLDivElement }).refs;
+function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pane: HTMLElement | undefined, numeric: readonly number[]): HTMLTableRowElement[] {
+  const x = tpl('mx-row', { row: HTMLTableRowElement, marks: HTMLSpanElement, main: HTMLDivElement, sub: HTMLDivElement }).refs;
+  if (r.marks?.length) x.marks.append(...r.marks);
+  else x.marks.remove();
   x.main.append(...r.label);
-  if (r.sub) x.sub.textContent = r.sub;
+  if (r.sub) x.sub.append(...breakable(r.sub)); // often an identifier (a field, a technical name): it wraps after a _ or a .
   else x.sub.remove();
   if (r.kind) x.row.classList.add(r.kind);
   if (r.q) x.row.dataset.q = r.q.toLowerCase();
@@ -148,23 +128,28 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
     const { cell } = tpl('mx-cell', { cell: HTMLTableCellElement }).refs;
     fillCell(cell, c);
     if (i === focus) cell.classList.add('focus');
+    if (numeric.includes(i)) cell.classList.add('n');
     x.row.append(cell);
   });
   if (!r.detail) return [x.row];
   const build = r.detail;
   x.row.classList.add('opens');
   x.row.tabIndex = 0;
+  x.row.setAttribute('aria-expanded', 'false');
   let d: HTMLTableRowElement | null = null;
-  const toggle = () => {
-    if (pane && WIDE.matches) { // master / detail: the row selected, its detail in the pane
-      for (const o of table.querySelectorAll('tr.selected')) o.classList.remove('selected');
+  const toggle = (user = true, scroll = user) => {
+    if (pane) { // master / detail: the row selected, its detail in the pane
+      const own = x.row.classList.contains('selected');
+      for (const o of table.querySelectorAll('tr.selected')) { o.classList.remove('selected'); o.setAttribute('aria-expanded', 'false'); }
+      if (!opensOn(pane, own)) { r.choose?.(false); closePane(pane); return; }
       x.row.classList.add('selected');
-      pane.replaceChildren(loading());
-      Promise.resolve().then(build).then((n) => pane.replaceChildren(n), (e: unknown) => pane.replaceChildren(errBox(e)));
+      x.row.setAttribute('aria-expanded', 'true');
+      const back = () => { x.row.classList.remove('selected'); x.row.setAttribute('aria-expanded', 'false'); r.choose?.(false); closePane(pane); };
+      openIn(pane, loading(), x.row, back, user, scroll);
+      if (user) r.choose?.(true);
+      const show = (n: Node) => { if (!x.row.classList.contains('selected')) return; setPane(pane, n, x.main.textContent ?? ''); if (user) reveal(pane); };
+      Promise.resolve().then(build).then(show, (e: unknown) => show(errBox(e)));
       return;
-    }
-    if (pane && (!d || d.hidden)) { // master / detail on a narrow panel: one row open at a time, like the pane
-      for (const o of table.querySelectorAll<HTMLTableRowElement>('tr.open')) if (o !== x.row) o.click();
     }
     if (!d) {
       const dt = tpl('mx-detail', { row: HTMLTableRowElement, cell: HTMLTableCellElement }).refs;
@@ -175,10 +160,19 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
       x.row.after(d);
     } else d.hidden = !d.hidden;
     x.row.classList.toggle('open', !d.hidden);
+    x.row.setAttribute('aria-expanded', String(!d.hidden));
   };
-  x.row.addEventListener('click', (e) => { if (!(e.target as Element).closest('button, a, input')) toggle(); });
+  x.row.addEventListener('click', (e) => { if (!(e.target as Element).closest('button, a, input, label')) toggle(); });
   x.row.addEventListener('keydown', (e) => { if (e.target === x.row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
-  if (r.open) queueMicrotask(toggle); // once the row is in its table
+  if (r.open === true) queueMicrotask(() => toggle(true, false)); // once the row is in its table
+  else if (r.open && pane) { // only there to fill the pane: wide, not narrow (where it would replace the list)
+    queueMicrotask(() => { if (WIDE.matches) toggle(false); });
+    const onWide = () => {
+      if (!table.isConnected) WIDE.removeEventListener('change', onWide); // drawn again
+      else if (WIDE.matches && !table.querySelector('tr.selected')) toggle(false);
+    };
+    WIDE.addEventListener('change', onWide);
+  }
   return [x.row];
 }
 

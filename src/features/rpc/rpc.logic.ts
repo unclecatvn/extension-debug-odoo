@@ -1,5 +1,6 @@
 // RPC tab, pure part: recorded calls parsed for the log, answers parsed, requests turned into cURL commands for the
 // version's external API (odoo/adapter.ts → ExternalApi). Tested by tests/unit/features/rpc/rpc.logic.test.ts.
+import { isObject } from '../../contracts/json.ts';
 import type { RawRpc } from '../../contracts/messages.ts';
 import { _t } from '../../i18n/i18n.ts';
 import type { ExternalApi, MethodSignature } from '../../odoo/adapter.ts';
@@ -93,8 +94,6 @@ export class RpcLog {
     return true;
   }
 }
-
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** Raw entry from the recorder → log entry (request + answer parsed), or null if it isn't an Odoo RPC. */
 export function parseRpc(raw: RawRpc): RpcEntry | null {

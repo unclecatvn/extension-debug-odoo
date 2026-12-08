@@ -6,27 +6,53 @@
 import { isExtMessage, type ExtMessage } from '../../contracts/messages.ts';
 import { clearCache } from '../../extension/page-cache.ts';
 import { exec, isExecError, setTab, tabId } from '../../extension/run-in-tab.ts';
-import { loadSettings } from '../../extension/settings.ts';
+import { bootPage } from '../../extension/settings.ts';
 import { TABS, TAB_NAMES, isTabName, type PanelContext, type TabName } from '../../features/registry.ts';
-import { RTL, _t, lang, loadLang, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
-import { $ } from '../../ui/dom.ts';
-import { clearForms } from '../../ui/form-state.ts';
+import { $, roving } from '../../ui/dom.ts';
+import { clearForms, readJson, writeJson } from '../../ui/form-state.ts';
+import { forgetSearches, slashToSearch } from '../../ui/search.ts';
+import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
-import { startTooltips } from '../../ui/tooltip.ts';
+import { startTooltips, tip } from '../../ui/tooltip.ts';
+import { menuButton } from '../../ui/menu.ts';
+import { onLeaveFullScreen } from '../../ui/window-mode.ts';
 import html from './panel.tpl.html';
 
-const settings = await loadSettings();
-await loadLang(settings.lang); // before anything renders: every _t() below needs the catalog
-Object.assign(document.documentElement, { lang, dir: RTL.has(lang) ? 'rtl' : 'ltr' });
-translateDom();
+// the rail's toggle: pressed, the icons alone (the names in the tooltips); kept for every panel (localStorage).
+// Read before the first await: the rail is drawn in its kept state, the names never flash in.
+const RAIL_KEY = 'odoo-debug-rail';
+const railBtn = $('#rail-toggle');
+const iconsOnly = (on: boolean) => railBtn.setAttribute('aria-pressed', String(on));
+try { iconsOnly(localStorage.getItem(RAIL_KEY) === 'icons'); } catch { /* storage off: the names */ }
+await bootPage(); // before anything renders: every _t() below needs the catalog
 startTooltips();
 const tpl = templates(html, translateDom);
 /** In its own window: the tab it inspects (?tab=), else null (in the page; a page framing it never picks the tab: web-accessible). */
 const ownWindowOf = (window.top === window && Number(new URLSearchParams(location.search).get('tab'))) || null;
-for (const b of document.querySelectorAll<HTMLButtonElement>('.tabs button')) b.title = b.firstChild?.textContent?.trim() || ''; // narrow panel: icons only, the name on hover
+// each tab's tooltip: its whole name (cut or hidden on the narrow panel; a soft hyphen breaks it in the rail) and its key, 1–9
+for (const [i, b] of document.querySelectorAll<HTMLButtonElement>('.tabs button').entries()) {
+  const name = b.firstChild?.textContent?.replace(/\u00ad/g, '').trim() || '';
+  if (name !== b.firstChild?.textContent?.trim()) b.setAttribute('aria-label', name); // read whole, not as the rail breaks it
+  b.dataset.tip = `${name} (${i + 1})`;
+  b.setAttribute('aria-keyshortcuts', String(i + 1));
+}
+// a strip of tabs under 480px (← →), a column from there, the rail and the wide sidebar (↑ ↓); Enter opens the tab the focus is on
+const STRIP = matchMedia('(max-width: 479.98px)');
+const tablist = $('.tabs');
+const orient = () => tablist.setAttribute('aria-orientation', STRIP.matches ? 'horizontal' : 'vertical');
+orient();
+STRIP.addEventListener('change', orient);
+WIDE.addEventListener('change', showVersion);
+roving(tablist, '[role=tab]', () => (STRIP.matches ? 'x' : 'y'));
+railBtn.addEventListener('click', () => {
+  const on = railBtn.getAttribute('aria-pressed') !== 'true';
+  iconsOnly(on);
+  try { if (on) localStorage.setItem(RAIL_KEY, 'icons'); else localStorage.removeItem(RAIL_KEY); } catch { /* storage off */ }
+});
 
 let state: PageState = { url: '', origin: '', loadedAt: 0, odoo: false, debug: '' };
 let ctx: OdooContext | null = null;
@@ -56,8 +82,7 @@ function renderActive() {
 // ---------- each tab's scroll position, back after a reload / re-render (sessionStorage, like the tab) ----------
 const SCROLL_KEY = 'odoo-debug-scroll';
 const main = $('main');
-let scrolls: Partial<Record<TabName, number>> = {};
-try { scrolls = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || '{}') as typeof scrolls; } catch { /* storage off or bad value */ }
+const scrolls = readJson<Partial<Record<TabName, number>>>(SCROLL_KEY, {}, true);
 let restoring: { tab: TabName; y: number; until: number } | null = null; // cards load async: the target is re-applied as the content grows
 function restoreScroll(tab: TabName) {
   restoring = { tab, y: scrolls[tab] || 0, until: Date.now() + 10_000 };
@@ -74,7 +99,7 @@ for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) main.addEv
 main.addEventListener('scroll', () => {
   if (restoring) return; // our own scrolling (or the content shrinking during a re-render) is not a position to keep
   scrolls[active] = main.scrollTop;
-  try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify(scrolls)); } catch { /* storage off */ }
+  writeJson(SCROLL_KEY, scrolls, true);
 }, { passive: true });
 
 /** render = false: only select it (at startup, before the first refresh() has anything to render). */
@@ -84,10 +109,20 @@ function showTab(name: TabName, render = true) {
   for (const b of document.querySelectorAll<HTMLElement>('.tabs button')) {
     b.classList.toggle('active', b.dataset.tab === name);
     b.setAttribute('aria-selected', String(b.dataset.tab === name));
+    b.tabIndex = b.dataset.tab === name ? 0 : -1; // one Tab stop: the open tab (arrow keys reach the others, roving())
   }
   for (const s of document.querySelectorAll('.tab')) s.classList.toggle('active', s.id === name);
+  flag(name, '');
   restoreScroll(name);
   if (render) renderActive();
+}
+
+/** A dot on the tab `name` while it is not the open one, `why` its description (RPC: "New errors"); opening it, or no `why`, clears it. */
+function flag(name: TabName, why: string) {
+  const b = $(`#tab-${name}`);
+  const on = !!why && name !== active;
+  b.toggleAttribute('data-new', on);
+  if (on) b.setAttribute('aria-description', why); else b.removeAttribute('aria-description');
 }
 
 /** The Odoo version in the header, flagged when the panel can't vouch for it (see odoo/version.ts → Support). */
@@ -102,7 +137,9 @@ function showVersion() {
       mismatches.map((m) => `${m.model}.${m.field} (${m.usedBy})`).join(', ')),
   ].filter((w): w is string => !!w);
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
-  const p = pill(`Odoo ${short}${warnings.length ? ' ⚠' : ''}`, warnings.length ? 'med' : '');
+  // narrow: the number alone, the header line is short of room (its tooltip says Odoo)
+  const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
+  if (warnings.length) p.dataset.icon = 'warning';
   p.title = warnings.join('\n') || _t('Odoo %s, supported', version.label);
   box.replaceChildren(p);
 }
@@ -112,6 +149,7 @@ function statusParts(): HTMLElement[] {
   if (!state.odoo) return [tpl('status-not-odoo').root];
   const { model, resId, viewType, action } = state;
   const parts: HTMLElement[] = [model ? copyable(model, 'model') : tpl('status-no-model').root];
+  if (model) parts[0]!.title = `${model} · ${parts[0]!.title}`; // a long name is cut on the narrow panel: whole here, and when copied
   if (resId) parts.push(pill(`#${resId}`, 'accent'));
   if (viewType) parts.push(pill(viewType));
   if (typeof action?.name === 'string') {
@@ -150,7 +188,7 @@ async function refresh() {
 }
 
 // ---------- tabs ----------
-const panel: PanelContext = { state: () => state, odoo: () => ctx, showTab, rerender: (name) => { rendered.delete(name); showTab(name); } };
+const panel: PanelContext = { state: () => state, odoo: () => ctx, showTab, rerender: (name) => { rendered.delete(name); showTab(name); }, flag };
 // before mounting: the RPC log reads what the page recorded already
 setTab(ownWindowOf != null ? await chrome.tabs.get(ownWindowOf).catch(() => undefined) : await chrome.tabs.getCurrent());
 // Mount prologues initialize DOM synchronously. Listen before awaiting the RPC snapshot: a completion arriving
@@ -182,6 +220,7 @@ for (const b of document.querySelectorAll<HTMLElement>('.tabs button')) {
 $('#refresh').addEventListener('click', () => { // every tab re-renders, forms (and what tabs keep) empty
   clearCache();
   clearForms();
+  forgetSearches();
   for (const name of TAB_NAMES) TABS[name]?.reset?.();
   void refresh();
 });
@@ -199,29 +238,70 @@ $('#minimize').addEventListener('click', () => {
   if (tabId != null) chrome.tabs.sendMessage(tabId, { type: 'odoo-toggle', open: false } satisfies ExtMessage).catch(() => {});
 });
 
-// ---------- full screen: the frame belongs to the launcher, which answers with the resulting state ----------
-const fullBtn = $('#full');
-const isFull = () => fullBtn.getAttribute('aria-pressed') === 'true';
+// ---------- the window mode: one button, its icon where the panel is, its menu where it can go ----------
+// Floating, docked to the side and full screen are the launcher's (it owns the frame and answers each change with the
+// resulting state); its own window is the background's. The launcher keeps docked under full screen (full screen is
+// per tab, docked per Odoo): what is seen is full screen, and leaving it goes back to docked.
+const modeBtn = $<HTMLButtonElement>('#win-mode');
+const menu = $('#win-menu');
+const attachBtn = $<HTMLButtonElement>('#attach');
+let full = false;
+let docked = false;
+function showMode() {
+  const mode = full ? 'full' : docked ? 'docked' : 'floating';
+  modeBtn.dataset.mode = mode;
+  modeBtn.dataset.icon = { floating: 'floating', docked: 'dock', full: 'expand' }[mode];
+  for (const item of menu.querySelectorAll<HTMLElement>('[role=menuitemradio]')) item.setAttribute('aria-checked', String(item.dataset.mode === mode));
+  tip(modeBtn, _t('Window Mode: %s', menu.querySelector(`[data-mode=${mode}] > span`)?.textContent?.trim() ?? ''));
+}
 const setFull = (on?: boolean) => {
   if (tabId == null) return;
-  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => {
-    fullBtn.setAttribute('aria-pressed', String(!!now));
-    fullBtn.textContent = now ? '⤡' : '⤢';
+  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-full', on }).then((now) => { full = !!now; showMode(); }, () => {});
+};
+const setDock = (on?: boolean) => {
+  if (tabId == null) return;
+  chrome.tabs.sendMessage<ExtMessage, boolean>(tabId, { type: 'odoo-dock', on }).then((now) => {
+    docked = !!now;
+    if (now && on) full = false; // docking leaves full screen
+    showMode();
   }, () => {});
 };
-fullBtn.addEventListener('click', () => setFull(!isFull()));
-addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is clearing a search box
-  if (e.key === 'Escape' && isFull() && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+onLeaveFullScreen(() => { if (full) setFull(false); });
+// Esc leaves full screen, unless closing the menu or in a field holding text; a search field keeps its own Esc
+// (closes its suggestions, clears it, leaves it: ui/search.ts), so the Esc after it, on nothing, leaves full screen
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && full && !e.defaultPrevented && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+});
+slashToSearch(() => section(active)); // "/" goes to the open tab's first filter
+// 1–9 open the tab in that place (no Ctrl, Alt or ⌘; not while typing in a field, a select or the Code editor), as "/" does
+addEventListener('keydown', (e) => {
+  const name = TAB_NAMES[Number(e.key) - 1];
+  if (!name || !/^[1-9]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.defaultPrevented) return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable=false]), dialog, [role=menu]')) return; // nor under a dialog or a menu
+  e.preventDefault();
+  showTab(name);
+  if (document.activeElement?.closest('.tabs')) $(`#tab-${name}`).focus(); // the focus on a tab follows the one opened
 });
 
-// ---------- its own window: open it (from the page), back into the page (from the window) ----------
-const detachBtn = $('#detach');
-const attachBtn = $('#attach');
+menuButton(modeBtn, menu); // ui/menu.ts: opens on the mode chosen, Esc closes the menu only (full screen stays)
+menu.addEventListener('click', (e) => {
+  const mode = (e.target as Element).closest<HTMLElement>('[data-mode]')?.dataset.mode;
+  if (!mode) return;
+  if (menu.matches(':popover-open')) menu.hidePopover();
+  if (mode === 'floating') { setDock(false); setFull(false); } // undocked first: full screen does not come down onto the docked panel
+  else if (mode === 'docked') setDock(true);
+  else if (mode === 'full') setFull(true);
+  else if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {});
+});
+showMode();
+
+// ---------- its own window: back into the page ----------
+// disabled in the markup: a click before the tab is known would do nothing, silently
+if (tabId != null) for (const b of [modeBtn, attachBtn, $<HTMLButtonElement>('#minimize')]) b.disabled = false;
 // removed, not hidden: .icon-btn's display would win over [hidden]
-if (ownWindowOf != null) { detachBtn.remove(); $('#full').remove(); $('#minimize').remove(); } else attachBtn.remove();
-detachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-detach', tabId } satisfies ExtMessage).catch(() => {}); });
+if (ownWindowOf != null) { modeBtn.remove(); menu.remove(); $('#minimize').remove(); } else attachBtn.remove();
 attachBtn.addEventListener('click', () => { if (tabId != null) chrome.runtime.sendMessage({ type: 'odoo-attach', tabId } satisfies ExtMessage).catch(() => {}); });
 if (ownWindowOf != null) chrome.tabs.onRemoved.addListener((id) => { if (id === ownWindowOf) window.close(); }); // nothing left to inspect
 
-if (ownWindowOf == null) setFull(); // no argument: just read the state (full screen survives a reload)
+if (ownWindowOf == null) { setFull(); setDock(); } // no argument: just read the state (full screen survives a reload, docked is kept per Odoo)
 void refresh();

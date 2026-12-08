@@ -6,12 +6,12 @@
 //   Used by         the modules depending on it, one level or more
 // The hubs (base, web, mail…: most modules stand on them) are left out unless asked. A click on a module highlights the
 // chain linking it to the one opened and says why it is there; a double click opens it. Ctrl + wheel or − / + zoom.
-import { N_, _t } from '../../i18n/i18n.ts';
-import { segmented } from '../../ui/parts.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
+import { button, segmented, text } from '../../ui/parts.ts';
 import { clip, depLayout, edgeKey, edgePath, NODE_H, NODE_W, pathBetween, type GraphMode, type Layout, type NodeKind } from './apps.graph.logic.ts';
 import { isInstalled, type AppModule, type ModuleGraph } from './apps.logic.ts';
 import type { ModuleEnv } from './apps.module.ts';
-import { button, stateLabel, text, tpl } from './apps.ui.ts';
+import { stateLabel, tpl } from './apps.ui.ts';
 
 /** A module nearly everything stands on (base, web, mail, bus, portal…: more than this share of the database depends on
  * it, transitively): left out by default, unless the install brings it. account or product (about 60%) stay. */
@@ -61,7 +61,7 @@ export function dependencyDiagram(m: AppModule, e: ModuleEnv): Node {
     scale = f === 'fit' ? Math.min(1, (r.scroll.clientWidth - 2) / layout.width) : Math.min(2, Math.max(0.2, scale * f));
     size();
   };
-  /** The diagram over the whole tab (Esc or ⤢ again: back in its part). */
+  /** The diagram over the whole tab (Esc or its button again: back in its part). */
   const expand = (on: boolean) => {
     r.root.classList.toggle('full', on);
     full.setAttribute('aria-pressed', String(on));
@@ -69,7 +69,8 @@ export function dependencyDiagram(m: AppModule, e: ModuleEnv): Node {
     requestAnimationFrame(showCenter);
   };
   const onEsc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); expand(false); } };
-  const full = button('⤢', () => expand(!r.root.classList.contains('full')), 'chip', _t('Expand to the whole tab (Esc to exit)'));
+  const full = button('', () => expand(!r.root.classList.contains('full')), 'chip', _t('Expand to the whole tab (Esc to exit)'));
+  full.dataset.icon = 'expand';
   const count = text('', 'muted');
   r.bar.append(segmented(modes, mode, (v) => { mode = v; draw(); }), depthSeg, instLabel, hubLabel,
     button('−', () => zoom(1 / 1.25), 'chip', _t('Zoom out (Ctrl + wheel)')), button('+', () => zoom(1.25), 'chip', _t('Zoom in (Ctrl + wheel)')),
@@ -122,7 +123,7 @@ export function dependencyDiagram(m: AppModule, e: ModuleEnv): Node {
       shapes.set(n.name, g.node);
       return g.node;
     }));
-    count.textContent = _t('%s modules', layout.nodes.length);
+    count.textContent = plural(layout.nodes.length, N_('%s module'), N_('%s modules'));
     size();
     describe(null);
     if (r.root.isConnected) requestAnimationFrame(showCenter);

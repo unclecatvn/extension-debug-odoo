@@ -4,7 +4,7 @@
 // clicked on that screen gets as record / records / model — then deleted. Its code (code.logic.ts → pythonProgram)
 // returns the value and the prints through `action`; a dry run rolls the transaction back before. Creating a server
 // action with code needs Settings rights (base.group_system).
-import { exec, isExecError } from '../../extension/run-in-tab.ts';
+import { exec, execOrError, execOrThrow, isExecError, NO_ANSWER } from '../../extension/run-in-tab.ts';
 import { pageState } from '../../injected/page-state.ts';
 import { pageRecordSelection } from '../../injected/record-selection.ts';
 import { _t } from '../../i18n/i18n.ts';
@@ -20,9 +20,7 @@ export interface Screen { model: string | null; resId: number | null; ids: numbe
 export async function screenOf(page: RunPageIdentity): Promise<Screen> {
   // Identity and IDs must come from the same actual-page snapshot. The shell's navigation event is debounced, so
   // pairing pageSelectedIds() with the cached panel identity can target another model's IDs before its next render.
-  const current = await exec(pageRecordSelection);
-  if (!current) throw new Error(_t('No response — is this an Odoo page?'));
-  if (isExecError(current)) throw new Error(current.error);
+  const current = await execOrThrow(pageRecordSelection, NO_ANSWER);
   if (!sameRunPage(page, current)) throw new Error(_t('The screen changed before the run. Run again.'));
   return { model: current.model, resId: current.resId,
     ids: current.ids.filter((id): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0) };
@@ -31,10 +29,8 @@ export async function screenOf(page: RunPageIdentity): Promise<Screen> {
 export async function runJs(code: string, mode: RunMode, a: OdooAdapter, screen: Screen, context: Record<string, unknown>, uid: number, page: RunPageIdentity): Promise<RunResult> {
   const opts: RunOptions = { mode, context, uid, readMethods: [...a.orm.readMethods], modelMethods: [...a.orm.modelMethods],
     groupMethod: a.orm.groupMethod, screen, page };
-  const r = await exec(pageRunCode, code, opts as never);
-  if (!r) throw new Error(_t('No response — is this an Odoo page?'));
-  if (isExecError(r)) throw new Error(_t(r.error));
-  return r as RunResult;
+  const r = await execOrThrow(pageRunCode, NO_ANSWER, code, opts as never);
+  return JSON.parse(r as string) as RunResult;
 }
 
 /** The name of the temporary server actions: one left behind by a run that couldn't delete it is deleted by the next. */
@@ -85,9 +81,7 @@ export async function runPython(code: string, mode: RunMode, screen: Screen, pag
 
 /** Reloads the data of the view on screen (Odoo's soft_reload), after a run that wrote. */
 export async function softReload(page: RunPageIdentity): Promise<{ ok: true } | { error: string }> {
-  const r = await exec(pageSoftReload, page as never);
-  if (!r) return { error: _t('No response — is this an Odoo page?') };
-  return isExecError(r) ? { error: _t(r.error) } : r;
+  return execOrError(pageSoftReload, NO_ANSWER, page as never);
 }
 
 /** The models of the installed modules (suggestions after env['). */

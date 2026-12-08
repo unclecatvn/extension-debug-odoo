@@ -2,21 +2,22 @@
 // as they happen), any of them edited and sent again, a new one, or copied as a cURL command for the external API of
 // the Odoo version (odoo/adapter.ts → api). Markup: rpc.tpl.html; pure part: rpc.logic.ts.
 import type { ExtMessage } from '../../contracts/messages.ts';
-import { exec, isExecError } from '../../extension/run-in-tab.ts';
-import { _t, translateDom } from '../../i18n/i18n.ts';
-import { idsOfCall, modeOfCall, parseAccessError, reportAccessProblem } from '../../odoo/access-error.ts';
+import { exec, execOrError, isExecError, NO_ANSWER } from '../../extension/run-in-tab.ts';
+import { N_, _t, translateDom } from '../../i18n/i18n.ts';
+import { idsOfCall, modeOfCall, parseAccessError } from '../../odoo/access-error.ts';
 import { odoo } from '../../odoo/detect.ts';
 import { pageSend } from '../../injected/json-rpc.ts';
 import { methodSignature } from '../../odoo/method-doc.ts';
-import { reportCallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { copyText, errBox, listHead, loading, pill, pre } from '../../ui/components.ts';
+import { copyFlash } from '../../ui/clipboard.ts';
+import { errBox, listHead, loading, pill, pre, withCopy } from '../../ui/components.ts';
 import { editor } from '../../ui/editor.ts';
-import { jsonTokens, openDepthFor } from '../../ui/json.ts';
-import { segmented } from '../../ui/parts.ts';
-import { jsonView } from '../../ui/json-view.ts';
+import { jsonTokens, openDepthFor } from '../../ui/json.logic.ts';
+import { filterBar, segmented } from '../../ui/parts.ts';
+import { jsonView } from '../../ui/json.ts';
 import { expandable, masterDetail, resetPane } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
+import { reportAccessProblem, reportCallToProfile } from '../handoff.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
 import { pageRpcLog } from './rpc.injected.ts';
 import { callTarget, elapsedRpc, matchesRpc, parseRpc, parseRpcResponse, prettyJson, RpcLog, toCurl, type RpcEntry, type RpcFilter } from './rpc.logic.ts';
@@ -28,7 +29,7 @@ const views = new Map<RpcEntry, { li: HTMLLIElement; update(now: number): void }
 
 let panel: PanelContext;
 let rows: HTMLUListElement;
-let filter: HTMLInputElement;
+let filter: ReturnType<typeof filterBar>;
 let emptyLog: HTMLElement;
 let status: RpcFilter = 'all';
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -37,15 +38,16 @@ let clearGeneration = 0;
 export const rpcTab: TabModule = {
   async mount(section, ctx) {
     panel = ctx;
-    const bar = tpl('toolbar', { bar: HTMLDivElement, filter: HTMLInputElement, clear: HTMLButtonElement, compose: HTMLButtonElement }).refs;
-    filter = bar.filter;
-    filter.addEventListener('input', refreshFilters);
     // one status at a time: a segmented control, under the search box when narrow (panel.css)
     const statusSeg = segmented<RpcFilter>([['all', _t('All')], ['pending', _t('Pending')], ['slow', _t('Slow (≥ 1 s)')], ['errors', _t('Errors')]],
       status, (v) => { status = v; refreshFilters(); });
     statusSeg.setAttribute('aria-label', _t('RPC status'));
-    filter.after(statusSeg);
-    bar.clear.addEventListener('click', () => {
+    const { root: acts, refs: act } = tpl('actions', { clear: HTMLButtonElement, compose: HTMLButtonElement });
+    const bar = filterBar({ field: { placeholder: _t('Filter calls'), hint: _t('Model or method') }, count: [N_('%s call'), N_('%s calls'), N_('%s of %s calls')],
+      oneOf: statusSeg, actions: [...acts.children] as HTMLElement[], head: listHead(_t('Method · model · duration'), _t('Time · route')) });
+    filter = bar;
+    bar.input.addEventListener('input', refreshFilters);
+    act.clear.addEventListener('click', () => {
       clearGeneration++;
       log.clear();
       views.clear();
@@ -55,12 +57,11 @@ export const rpcTab: TabModule = {
       clock();
     });
     const draft = tpl('draft-slot', { slot: HTMLDivElement }).refs.slot; // holds the New Request card while it is open
-    bar.compose.addEventListener('click', () => toggleDraft(draft, bar.compose));
-    bar.bar.append(listHead(_t('Method · model · duration'), _t('Time · route')));
+    act.compose.addEventListener('click', () => toggleDraft(draft, act.compose));
 
     rows = tpl('rows', { list: HTMLUListElement }).refs.list;
     emptyLog = tpl('empty-log').root;
-    section.append(bar.bar, draft, masterDetail(rows, _t('Select a call to edit it, resend it and see its result.')), emptyLog);
+    section.append(bar.bar, draft, bar.none, masterDetail(rows, _t('Select a call to edit it, resend it and see its result.')), emptyLog);
     await reload();
   },
   onMessage(msg: ExtMessage) {
@@ -70,6 +71,7 @@ export const rpcTab: TabModule = {
   pageObserved(_previous, next) {
     const now = Date.now();
     for (const e of log.observeDocument(next.loadedAt, next.observedAt ?? now)) views.get(e)?.update(now);
+    count();
     clock();
   },
 };
@@ -88,6 +90,7 @@ function add(raw: unknown) {
   let e: RpcEntry | null;
   try { e = parseRpc(typeof raw === 'string' ? JSON.parse(raw) : raw); } catch { return; }
   if (!e || !(e = log.add(e))) return;
+  if (e.error !== undefined) panel.flag('rpc', _t('New errors')); // a dot on the tab while another is open
   let view = views.get(e);
   if (!view) {
     view = row(e);
@@ -106,13 +109,17 @@ function add(raw: unknown) {
   clock();
 }
 
-function count() { emptyLog.hidden = log.entries.length > 0; }
-
-function applyFilter(e: RpcEntry, li: HTMLElement, now = Date.now()) {
-  li.hidden = !matchesRpc(e, filter.value, status, now);
+/** Nothing logged yet, or the calls the filters keep: counted. */
+function count() {
+  emptyLog.hidden = log.entries.length > 0;
+  filter.count([...views.values()].filter((v) => !v.li.hidden).length, views.size);
 }
 
-function refreshFilters() { for (const [e, view] of views) applyFilter(e, view.li); }
+function applyFilter(e: RpcEntry, li: HTMLElement, now = Date.now()) {
+  li.hidden = !matchesRpc(e, filter.input.value, status, now);
+}
+
+function refreshFilters() { for (const [e, view] of views) applyFilter(e, view.li); count(); }
 
 /** One clock for the bounded log, never a timer per request; no work remains after completion or Clear. */
 function clock() {
@@ -123,10 +130,17 @@ function clock() {
     if (!rows.isConnected) { clearInterval(timer); timer = undefined; return; }
     const now = Date.now();
     for (const [e, view] of views) if (e.phase === 'pending') view.update(now);
+    if (status === 'slow') count(); // a call turning slow joins the list
   }, 250);
 }
 
 const isAccessDenied = (e: RpcEntry) => !!e.errorType?.endsWith('AccessError');
+/** A failed call's error type; a refused access shows the lock. */
+function errorPill(e: RpcEntry): HTMLSpanElement {
+  const p = pill(e.errorType?.split('.').pop() || _t('error'), 'err');
+  if (isAccessDenied(e)) p.dataset.icon = 'lock';
+  return p;
+}
 
 function row(e: RpcEntry) {
   const { row: li, method, model, ms, meta, state } = tpl('call', {
@@ -144,7 +158,7 @@ function row(e: RpcEntry) {
       lastPhase = e.phase;
       li.classList.toggle('is-err', e.error !== undefined);
       state.replaceChildren(...(e.phase !== 'complete' ? [pill(e.phase === 'pending' ? _t('Pending') : _t('Response unavailable'), 'med')] : e.error !== undefined
-        ? [pill(isAccessDenied(e) ? '🔒 AccessError' : e.errorType?.split('.').pop() || _t('error'), 'err')] : []));
+        ? [errorPill(e)] : []));
     }
     opened?.update(now);
     applyFilter(e, li, now);
@@ -206,7 +220,7 @@ function cutNote(cut: boolean): Node[] {
 /** A request's parameters or an answer, as fits it: a JSON tree (opening less for a big one), or text when it isn't
  * JSON (a body cut by the recorder, an HTML error page). */
 function readable(v: unknown): Node {
-  return typeof v === 'string' ? pre(v) : jsonView(v, openDepthFor(v));
+  return typeof v === 'string' ? withCopy(pre(v), () => v) : withCopy(jsonView(v, openDepthFor(v)), () => JSON.stringify(v, null, 2), _t('Copy JSON'));
 }
 
 /** New Request: a card above the log, a search_read on the page's model to start from. */
@@ -220,7 +234,7 @@ function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
     slot.replaceChildren(root);
     slot.querySelector('textarea')?.focus();
   } else slot.replaceChildren();
-  button.setAttribute('aria-pressed', String(on));
+  button.setAttribute('aria-expanded', String(on)); // it opens the card under the bar: a button, not a filter
 }
 
 /** A request as sent, editable (route, JSON body): Send (or Ctrl/⌘ + Enter) posts it with the page's session, the answer
@@ -245,9 +259,9 @@ function composer(route: string, body: string, answer: Node[] = [], extra: HTMLE
     try { JSON.parse(text.value); } catch (err) { out.replaceChildren(errBox({ message: _t('Invalid JSON: %s', (err as Error).message) })); return; }
     send.disabled = true;
     out.replaceChildren(loading());
-    const r = await exec(pageSend, path.value.trim(), text.value);
+    const r = await execOrError(pageSend, NO_ANSWER, path.value.trim(), text.value);
     send.disabled = false;
-    if (!r || isExecError(r)) { out.replaceChildren(errBox({ message: r?.error || _t('No response — is this an Odoo page?') })); return; }
+    if (isExecError(r)) { out.replaceChildren(errBox({ message: r.error })); return; }
     const a = parseRpcResponse(r.text, r.status);
     const head = tpl('sent-head', { pill: HTMLSpanElement, info: HTMLSpanElement });
     head.refs.pill.replaceWith(a.error ? pill(a.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'));
@@ -277,11 +291,9 @@ function curlButton(req: () => { route: string; body: string }): HTMLButtonEleme
       const target = callTarget(r.route, r.body);
       const signature = target ? await methodSignature(adapter, target.model, target.method) : null;
       const { text, warnings } = toCurl({ origin: panel.state().origin, ...r, db, uid, api: adapter.api, signature });
-      await copyText(text);
       button.classList.toggle('warn', warnings.length > 0);
       if (warnings.length) button.title = warnings.join('\n');
-      button.classList.add('copied');
-      setTimeout(() => button.classList.remove('copied'), 1000);
+      await copyFlash(button, text);
     } catch (e) {
       button.title = String((e as Error)?.message ?? e);
     }

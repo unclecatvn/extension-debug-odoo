@@ -6,33 +6,59 @@
   <link rel="stylesheet" href="../panel.css">
 </head>
 <body class="popup">
-  <!-- Toolbar popup (click the icon on an Odoo page) and options page (right-click → Options): the same page. -->
+  <!-- Toolbar popup (click the icon on an Odoo page) and options page (right-click → Options): the same page. index.ts fills
+       what is blank here: the page's host, version and database, the values of the two menus, the shortcuts (popup.tpl.html). -->
   <header class="pop-head">
-    <img src="../icons/icon-32.png" width="22" height="22" alt="">
+    <img src="../icons/icon-32.png" width="20" height="20" alt="">
     <strong>Odoo Debug</strong>
     <span class="spacer"></span>
     <span id="version" class="muted"></span>
   </header>
-  <section id="page" class="pop-section" hidden>
-    <div class="pop-label" data-i18n="text">This page</div>
-    <div id="page-info" class="mono one-line"></div>
-    <div class="pop-label mt" data-i18n="text">Debug Mode</div>
-    <div id="debug" class="seg" role="radiogroup" aria-label="Debug Mode" data-i18n="aria-label"></div>
-    <label class="pop-check"><input type="checkbox" id="keep"> <span data-i18n="text">Keep it on for this Odoo</span></label>
+  <section id="page" class="section" aria-labelledby="page-title" hidden>
+    <div class="section-head"><h3 id="page-title" data-i18n="text">This page</h3></div>
+    <div class="section-body pop-rows">
+      <div id="host-row" class="pop-row pop-info" hidden>
+        <span data-icon="globe" data-i18n="text">Host</span>
+        <button type="button" id="host" class="mono pop-value"></button>
+      </div>
+      <div id="version-row" class="pop-row pop-info" hidden>
+        <span data-icon="tag" data-i18n="text">Version</span>
+        <button type="button" id="odoo-version" class="mono pop-value"></button>
+      </div>
+      <div id="db-row" class="pop-row pop-info" hidden>
+        <span data-icon="database" data-i18n="text">Database</span>
+        <button type="button" id="db" class="mono pop-value"></button>
+      </div>
+      <div class="pop-row">
+        <div id="debug" class="seg" role="radiogroup" aria-label="Debug Mode" data-i18n="aria-label"></div>
+      </div>
+      <label class="pop-row">
+        <span data-i18n="text">Keep it on for this Odoo</span>
+        <input type="checkbox" id="keep" role="switch">
+      </label>
+    </div>
   </section>
-  <section class="pop-section">
-    <div class="pop-label" data-i18n="text">Language</div>
-    <select id="lang" class="pop-select" aria-label="Language" data-i18n="aria-label"></select>
+  <section class="section" aria-labelledby="settings-title">
+    <div class="section-head"><h3 id="settings-title" data-i18n="text">Settings</h3></div>
+    <div class="section-body pop-rows">
+      <div class="pop-row">
+        <span id="lang-label" data-i18n="text">Language</span>
+        <button type="button" id="lang" class="pop-select" data-icon="chevron-down" aria-labelledby="lang-label lang"><span></span></button>
+      </div>
+      <div class="pop-row">
+        <span id="theme-label" data-i18n="text">Theme</span>
+        <button type="button" id="theme" class="pop-select" data-icon="chevron-down" aria-labelledby="theme-label theme"><span></span></button>
+      </div>
+    </div>
   </section>
-  <section class="pop-section">
-    <div class="pop-label" data-i18n="text">Theme</div>
-    <select id="theme" class="pop-select" aria-label="Theme" data-i18n="aria-label"></select>
+  <section class="section" aria-labelledby="keys-title">
+    <div class="section-head">
+      <h3 id="keys-title" data-i18n="text">Shortcuts</h3>
+      <div class="section-tools"><button type="button" id="edit-shortcuts" class="pop-link opens-tab" aria-describedby="keys-title" data-i18n="text">Change</button></div>
+    </div>
+    <dl id="shortcuts" class="section-body pop-rows pop-keys"></dl>
+    <p class="pop-tip" data-icon="info" data-i18n="text">⌥/Alt + click a field to copy its technical name.</p>
   </section>
-  <section class="pop-section">
-    <div class="pop-label" data-i18n="text">Shortcuts</div>
-    <div class="row"><span id="shortcuts" class="grow"></span><button id="edit-shortcuts" class="chip" data-i18n="text">Change</button></div>
-  </section>
-  <p class="note pop-section" data-i18n="text">Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name.</p>
   <script type="module" src="index.js"></script>
 </body>
 </html>

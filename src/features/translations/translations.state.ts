@@ -2,6 +2,7 @@
 // had before trying another (to come back to it). The modules and languages of the export are kept as a form
 // (ui/form-state.ts). Forgotten on ⟳ Reload Data.
 import type { PageState } from '../../injected/page-state.ts';
+import { perOrigin } from '../../extension/page-cache.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import type { Lang } from './translations.data.ts';
 
@@ -15,13 +16,7 @@ export interface TranslationsState {
   previousLang: string | null;
 }
 
-const states = new Map<string, TranslationsState>();
-export function stateOf(origin: string): TranslationsState {
-  let s = states.get(origin);
-  if (!s) states.set(origin, s = { view: null, query: '', previousLang: null });
-  return s;
-}
-export const forgetAll = () => states.clear();
+export const { stateOf, forgetAll } = perOrigin<TranslationsState>(() => ({ view: null, query: '', previousLang: null }));
 
 /** What a render gives each view. */
 export interface TranslationsCtx {

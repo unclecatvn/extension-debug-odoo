@@ -1,100 +1,51 @@
 // Apps tab: the pieces its views share. Markup: apps.tpl.html. Tables: ui/matrix.ts.
 import { N_, translateDom, _t } from '../../i18n/i18n.ts';
-import { fill, rememberedOpen } from '../../ui/cards.ts';
+import { fold as foldPart } from '../../ui/sections.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { stateKind, type Filters, type ModuleState } from './apps.logic.ts';
 import html from './apps.tpl.html';
+import { plainList } from '../../ui/parts.ts';
+import { searchField, type SearchField } from '../../ui/search.ts';
 
 export const tpl = templates(html, translateDom);
 
-export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
-  const { button: b } = tpl(kind === 'btn' ? 'button' : 'chip', { button: HTMLButtonElement }).refs;
-  b.textContent = text;
-  if (title) tip(b, title);
-  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
-  return b;
-}
-
-export function box(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { box: b } = tpl('box', { box: HTMLDivElement }).refs;
-  b.append(...nodes.filter((n): n is Node | string => !!n));
-  return b;
-}
-
-export function row(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { row: r } = tpl('row', { row: HTMLDivElement }).refs;
-  r.append(...nodes.filter((n): n is Node | string => !!n));
-  return r;
-}
-
-export const title = (text: string) => { const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs; t.textContent = text; return t; };
-
-export function text(value: string, cls = '', hint = ''): HTMLSpanElement {
-  const { text: t } = tpl('text', { text: HTMLSpanElement }).refs;
-  t.textContent = value;
-  if (cls) t.className = cls;
-  if (hint) tip(t, hint);
-  return t;
-}
-
-/** A link opening `href` (on the inspected Odoo) in a new tab. */
-export function link(label: string, href: string, hint = ''): HTMLAnchorElement {
-  const { link: a } = tpl('link', { link: HTMLAnchorElement }).refs;
-  a.href = href;
-  a.textContent = label;
-  if (hint) tip(a, hint);
-  return a;
-}
-
-export function plainList(items: readonly (string | Node)[]): HTMLUListElement {
-  const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
-  for (const x of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.append(x); list.append(item); }
-  return list;
-}
-
-/** A part of the module opened: folded unless the user left it open last time (remembered per part), built on the first
- * opening. `open`: its default. */
-export function fold(key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false): HTMLDetailsElement {
-  const r = tpl('fold', { title: HTMLSpanElement, count: HTMLSpanElement, body: HTMLDivElement }).refs;
-  const d = r.title.closest('details')!;
-  r.title.textContent = name;
-  r.count.textContent = count ? ` · ${count}` : '';
-  const state = rememberedOpen(`apps:module-${key}`, open);
-  let built = false;
-  const load = () => { if (d.open && !built) { built = true; fill(r.body, build); } };
-  d.addEventListener('toggle', () => { state.remember(d.open); load(); });
-  d.open = state.open;
-  load();
-  return d;
-}
+/** A part of the module opened (sections.ts → fold), remembered per part. */
+export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>
+  foldPart(`apps:module-${key}`, name, count, build, open);
 
 /** A log of steps, each with its outcome on the right (Running… → ✓ or error). */
 export function stepLog(log: HTMLUListElement) {
   return {
     clear: () => log.replaceChildren(),
+    busy: (on: boolean) => log.setAttribute('aria-busy', String(on)), // an operation is running: Odoo answers when it is done
     step(label: string) {
       const r = tpl('step', { item: HTMLLIElement, text: HTMLSpanElement, outcome: HTMLSpanElement }).refs;
       r.text.textContent = label;
       log.append(r.item);
+      r.item.scrollIntoView({ block: 'nearest' }); // a log far down a long pane (Uninstall's) shows where the run is
       return {
         done: (outcome = '✓', kind: 'ok' | 'med' = 'ok') => r.outcome.replaceWith(pill(outcome, kind)),
         fail: () => r.outcome.replaceWith(pill(_t('error'), 'err')),
       };
     },
-    error(e: unknown) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.append(errBox(e)); log.append(item); },
+    error(e: unknown) { log.append(...plainList([errBox(e)]).children); log.lastElementChild?.scrollIntoView({ block: 'nearest' }); },
   };
 }
 export type StepLog = ReturnType<typeof stepLog>;
 
 /**
- * Odoo's search bar: the active filters as facets inside it (× or Backspace in an empty input removes one), the input,
- * the count, and ▾ opening the filters (Installed / Not Installed, Apps / Extra) and the categories. `f` is changed in
- * place; onChange() after each change.
+ * Odoo's search bar, the search field of the view's filter bar (ui/search.ts, a filter): the active filters as facets
+ * inside it before the text (× or Backspace in an empty text removes one), ▾ at its end opening the filters (Installed /
+ * Not Installed, Apps / Extra) and the categories. `f` is changed in place; onChange() after each change. `onEnter`:
+ * what Enter does with the text (picks the names typed).
  */
-export function searchBar(f: Filters, cats: readonly string[], onChange: () => void) {
-  const r = tpl('searchbar', { root: HTMLDivElement, facets: HTMLSpanElement, input: HTMLInputElement, count: HTMLSpanElement, toggle: HTMLButtonElement, panel: HTMLDivElement }).refs;
+export function searchBar(f: Filters, cats: readonly string[], onChange: () => void, onEnter: (q: string) => void): SearchField {
+  const r = tpl('searchbar', { facets: HTMLSpanElement, toggle: HTMLButtonElement, panel: HTMLDivElement }).refs;
+  const field = searchField({ placeholder: _t('Filter modules'), hint: _t('Name, title, summary or author. Names with ; then Enter pick them.'),
+    inside: [r.facets], end: [r.toggle, r.panel], onEnter });
+  const input = field.input;
   type Key = 'installed' | 'notInstalled' | 'apps' | 'extra';
   const GROUPS: [Key, string][][] = [ // a group is one facet, its ticked options joined by "or" (as in Odoo)
     [['installed', _t('Installed')], ['notInstalled', _t('Not Installed')]],
@@ -137,17 +88,24 @@ export function searchBar(f: Filters, cats: readonly string[], onChange: () => v
         ...g.map(([k, label]) => item(!!f[k], label, () => { f[k] = !f[k]; }))])),
       cats2);
   }
-  r.input.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Backspace' && !r.input.value && r.facets.lastElementChild) { ev.preventDefault(); r.facets.lastElementChild.querySelector<HTMLButtonElement>('.facet-x')?.click(); }
-    if (ev.key === 'Escape' && !r.panel.hidden) { ev.preventDefault(); ev.stopPropagation(); open(false); }
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Backspace' && !input.value && r.facets.lastElementChild) { ev.preventDefault(); r.facets.lastElementChild.querySelector<HTMLButtonElement>('.facet-x')?.click(); }
   });
+  // Esc closes the panel first (the field's own Esc, which clears the text, waits for the next one)
+  field.root.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || r.panel.hidden) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (r.panel.contains(document.activeElement)) r.toggle.focus(); // from a filter in it: back on ▾
+    open(false);
+  }, true);
   const outside = (ev: PointerEvent) => {
-    if (!r.root.isConnected) { document.removeEventListener('pointerdown', outside); return; } // re-rendered away
-    if (!r.panel.hidden && !r.root.contains(ev.target as Node)) open(false);
+    if (!field.root.isConnected) { document.removeEventListener('pointerdown', outside); return; } // re-rendered away
+    if (!r.panel.hidden && !field.root.contains(ev.target as Node)) open(false);
   };
   document.addEventListener('pointerdown', outside);
   redraw();
-  return { root: r.root, input: r.input, count: r.count };
+  return field;
 }
 
 const STATE_LABEL: Record<ModuleState, string> = {

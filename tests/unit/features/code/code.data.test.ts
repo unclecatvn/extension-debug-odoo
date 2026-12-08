@@ -65,7 +65,7 @@ test('JavaScript rechecks actual identity inside the execution injection, after 
   const opts = { page, mode: 'write', context: {}, uid: 7, readMethods: [], modelMethods: [], groupMethod: 'read_group', screen: { model: 'res.partner', resId: null, ids: [4, 5] } };
   await assert.rejects(runInNewContext(`(${pageRunCode.toString()})('return 42', ${JSON.stringify(opts)})`, context) as Promise<unknown>, /screen changed/i);
   context.window.odoo.__WOWL_DEBUG__.root.env.services.action.currentController.props.resModel = 'res.partner';
-  const result = await runInNewContext(`(${pageRunCode.toString()})('return 42', ${JSON.stringify(opts)})`, context);
+  const result = JSON.parse(await runInNewContext(`(${pageRunCode.toString()})('return 42', ${JSON.stringify(opts)})`, context) as string);
   assert.equal(result.ok, true);
   assert.equal(result.value, 42);
 });
@@ -79,7 +79,7 @@ test('Python rechecks actual identity after async action setup and before execut
     const params = args[1] as { method: string };
     methods.push(params.method);
     const result = params.method === 'create' ? 12 : params.method === 'search_read' ? [{ id: 1 }] : [];
-    return [{ result: { result } }];
+    return [{ result: { json: JSON.stringify(result) } }];
   } } } as unknown as typeof chrome;
   setTab({ id: 1 } as chrome.tabs.Tab);
   try {

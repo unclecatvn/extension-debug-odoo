@@ -1,23 +1,32 @@
-// Security tab, the bar above every view: the user the tab is about (searched on the server, yourself by default),
-// the companies their switcher has on (record rules read them), the user compared with, the groups being tried
-// (simulated until applied), and what the last write changed.
-import { _t } from '../../i18n/i18n.ts';
+// Security tab, the bar under the sub-nav whatever the view: the user the tab is about (searched on the server, yourself
+// by default), the companies their switcher has on (record rules read them), the user compared with, the groups being
+// tried (simulated until applied), and what the last write changed.
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { pill } from '../../ui/components.ts';
+import { marks, pill } from '../../ui/components.ts';
 import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
 import { afterWrite, stopTrying, type SecurityCtx } from './security.state.ts';
-import { box, button, errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
+import { errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
+import { box, button, facts } from '../../ui/parts.ts';
 
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
-  const r = tpl('bar', { bar: HTMLDivElement, facts: HTMLDListElement }).refs;
-  const fact = (label: string) => {
-    const f = tpl('fact', { label: HTMLElement, value: HTMLElement }).refs;
-    f.label.textContent = label;
-    r.facts.append(f.label.parentElement!);
-    return f.value;
-  };
+  const r = tpl('bar', { bar: HTMLDivElement, fold: HTMLDetailsElement, summary: HTMLSpanElement, facts: HTMLDListElement }).refs;
+  // set once, the settings fold to one line: the answer below comes first (docs/UI.md → Principles). Unfolded, the line
+  // gives way to the facts, which say who it is (once); Close folds them back
+  r.fold.open = !!s.barOpen;
+  const head = r.fold.querySelector('summary')!;
+  let byUser = false;
+  head.addEventListener('click', () => { byUser = true; });
+  r.fold.addEventListener('toggle', () => {
+    s.barOpen = r.fold.open;
+    if (r.fold.open && byUser) r.bar.querySelector<HTMLInputElement>('.search input')?.focus(); // the line clicked is gone: on to the search
+    byUser = false;
+  });
+  const { list, fact } = facts();
+  r.facts.replaceWith(list);
   const archived = { value: s.archived, set: (v: boolean) => { s.archived = v; } };
   const out = box();
 
@@ -27,12 +36,15 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     s.uid = uid;
     if (s.compare === uid) s.compare = null; // not compared with themselves
     s.tried.clear(); s.baseline = null; s.companies = null; s.before = null;
+    s.barOpen = false;
     c.rerender();
   };
-  user.append(userSearch(c.a, archived, _t('Search a user by name or login…'), pick));
+  user.append(userSearch(c.a, archived, _t('Search a user'), pick));
   const comps = fact(_t('Companies')); // under the user: their switcher; removed when they have one company
   void c.sim.then(async (sim) => {
     const w = await who(sim, c, out);
+    const other = c.other ? await c.other.catch(() => null) : null;
+    r.summary.textContent = [sim.user.name, sim.isMe && `(${_t('me')})`, plural(sim.groupIds.size, N_('%s group'), N_('%s groups')), other && `↔ ${other.user.name}`].filter(Boolean).join(' · ');
     if (!sim.isMe) w.append(button(_t('My User'), () => { s.uid = null; if (s.compare === sim.user.id) s.compare = null; s.tried.clear(); s.baseline = null; s.companies = null; c.rerender(); }, 'chip'));
     user.prepend(w);
     if (sim.user.company_ids.length > 1) companies(comps, sim, c);
@@ -44,12 +56,14 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   if (c.other) {
     void c.other.then(async (o) => {
       const w = await who(o, c, out);
-      w.append(button('×', () => { s.compare = null; c.rerender(); }, 'chip', _t('Stop comparing')));
+      const stop = button('', () => { s.compare = null; c.rerender(); }, 'chip', _t('Stop comparing'));
+      stop.dataset.icon = 'close';
+      w.append(stop);
       cmp.append(w);
     }, () => {});
   } else {
-    cmp.append(userSearch(c.a, archived, _t('Another user, to compare…'), (uid) => {
-      void c.sim.then((sim) => { if (uid !== sim.user.id) { s.compare = uid; c.rerender(); } });
+    cmp.append(userSearch(c.a, archived, _t('Search a user to compare'), (uid) => {
+      void c.sim.then((sim) => { if (uid !== sim.user.id) { s.compare = uid; s.barOpen = false; c.rerender(); } });
     }));
   }
   // archived users too, in both searches: one box under them
@@ -57,7 +71,9 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   arch.box.checked = archived.value;
   arch.box.addEventListener('change', () => archived.set(arch.box.checked));
   arch.label.title = _t('Include archived users in both searches');
-  fact('').append(arch.label);
+  const close = button(_t('Close'), () => { r.fold.open = false; head.focus(); }, 'chip');
+  close.classList.add('sec-close');
+  fact('').append(arch.label, close);
 
   parent.append(r.bar);
   void c.sim.then(async (sim) => {
@@ -74,7 +90,7 @@ async function who(sim: Simulated, c: SecurityCtx, out: HTMLElement) {
   const u = sim.user;
   if (!sim.isMe && u.active) r.name.replaceWith(loginAs(u.name, u.login, (await sessionInfo()).db, c.page.url, out));
   else { r.name.textContent = u.name; r.name.classList.add('strong'); }
-  r.meta.textContent = _t('%s · #%s · %s groups', u.login, u.id, sim.groupIds.size);
+  r.meta.textContent = plural(sim.groupIds.size, N_('%s · #%s · %s group'), N_('%s · #%s · %s groups'), u.login, u.id, sim.groupIds.size);
   r.meta.title = r.meta.textContent; // one line under the name, cut when long (panel.css)
   r.root.append(...[
     sim.isMe && pill(_t('me'), 'accent'),
@@ -105,8 +121,8 @@ async function tryBar(sim: Simulated, c: SecurityCtx, out: HTMLElement) {
   const r = tpl('trybar', { text: HTMLSpanElement, apply: HTMLButtonElement, discard: HTMLButtonElement }).refs;
   const names = [...sim.tried].map((g) => graph.name(g)).join(', ');
   r.text.textContent = _t('Trying %s in every view: simulated, nothing is written.', names);
-  r.apply.addEventListener('click', () => {
-    if (confirm(_t('Add %s to %s?', names, sim.user.name))) {
+  r.apply.addEventListener('click', async () => {
+    if (await confirmAction(_t('Add %s to %s?', names, sim.user.name), _t('Add to %s', sim.user.name))) {
       afterWrite(c, sim.user.id, () => writeGroups(sim.user.id, [...sim.tried].map((g) => [4, g]), c.a)).catch((e: unknown) => errBoxTo(out, e));
     }
   });
@@ -125,8 +141,8 @@ function appliedLine(c: SecurityCtx, sim: Simulated) {
     const now = x.verdicts.length ? x.verdicts.map((v) => v.ok) : x.server ?? [];
     const sym = (v: boolean | null | undefined) => (v === true ? '✓' : v === false ? '✗' : '?');
     const changes = MODES.flatMap((m, i) => (before.verdicts[i] !== now[i] ? [`${modeLabel(m)} ${sym(before.verdicts[i])} → ${sym(now[i])}`] : []));
-    r.text.textContent = changes.length ? _t('Applied on %s: %s', `${before.model}${before.resId ? ` #${before.resId}` : ''}`, changes.join(' · '))
-      : _t('Applied: access to this record didn\'t change.');
+    r.text.replaceChildren(...marks(changes.length ? _t('Applied on %s: %s', `${before.model}${before.resId ? ` #${before.resId}` : ''}`, changes.join(' · '))
+      : _t('Applied: access to this record didn\'t change.')));
   });
   r.close.addEventListener('click', () => r.text.parentElement!.remove());
   return r.text.parentElement!;

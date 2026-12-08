@@ -1,31 +1,28 @@
-// View tab, part ③ One field: the question asked most while debugging a screen, "why does this field look like that".
-// Who it is; how it is now (each modifier with the values its expression read, form views); its story through the
-// views, in the order Odoo applies them (each step links to its line in part ②); the groups it is limited to. Below,
-// the fields of the view, to pick one (or type it, or pick it on the page).
+// View tab, Inspect a field: the question asked most while debugging a screen, "why does this field look like that".
+// Who it is; its current state (each modifier with the values its expression read, form views); what each view does to
+// it, in the order Odoo applies them (each step links to its line in View inheritance); who can see it
+// (the groups it is limited to). Below, the fields of the view, to find and pick one (or pick it on the page).
 import { exec } from '../../extension/run-in-tab.ts';
-import { _t, N_ } from '../../i18n/i18n.ts';
+import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
-import { countText, fill, filterBox } from '../../ui/cards.ts';
-import { xmlInline } from '../../ui/code.ts';
+import { fill, part } from '../../ui/sections.ts';
+import { xmlInline } from '../../ui/code-view.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { archFields, fieldSteps, moduleOf, type Step } from './arch.logic.ts';
 import type { Composition } from './view.data.ts';
 import { pagePick, type FormField, type FormFields, type Modifier } from './view.injected.ts';
 import { inspect, inspectedField, onInspect, revealLine } from './view.state.ts';
-import { frag, note, part } from '../../ui/parts.ts';
+import { FIELDS, filterBar, frag, note, text } from '../../ui/parts.ts';
 import { shortName, tpl } from './view.ui.ts';
 
 const MODIFIERS = ['invisible', 'readonly', 'required'] as const;
 
 export function fieldPart(parent: HTMLElement, model: string, comps: { type: string; promise: Promise<Composition | null> }[], form: Promise<FormFields | null> | null) {
-  const p = part(parent, 'field', '3', _t('One field'));
-  const tools = tpl('field-tools', { input: HTMLInputElement, options: HTMLDataListElement, pick: HTMLButtonElement }).refs;
-  p.tools.append(tools.input.parentElement!);
-  tools.input.value = inspectedField();
-  tools.input.addEventListener('change', () => inspect(tools.input.value.trim()));
-  tools.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') inspect(tools.input.value.trim()); });
+  const p = part(parent, 'field', _t('Inspect a field'));
+  const tools = tpl('field-tools', { pick: HTMLButtonElement }).refs;
+  p.tools.append(tools.pick.parentElement!);
   tools.pick.addEventListener('click', () => { tools.pick.textContent = _t('Picking… (Esc to cancel)'); void exec(pagePick); });
   if (!form) tools.pick.remove(); // the page picker reads form fields
 
@@ -37,15 +34,14 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
     ...comps.map((c) => c.promise.catch(() => null))]) as Promise<[FieldsGet, FormFields | null, ...(Composition | null)[]]>;
 
   const show = (field: string) => {
-    tools.input.value = field;
     fill(holder, async () => {
-      if (!field) return note(_t('Type a field name, or pick one on the page or in the list below.'));
+      if (!field) return null; // nothing inspected yet: the list below says it all
       const [fields, formFields, ...composed] = await loaded;
       return inspectionOf(field, fields, formFields && 'fields' in formFields ? formFields.fields : null,
         composed.map((c, i) => ({ type: comps[i]!.type, comp: c })));
     });
   };
-  // a field inspected from elsewhere (part ②, the page picker): this part unfolds to tell its story
+  // a field inspected from elsewhere (the views that make up the screen, the page picker): this section unfolds to tell its story
   onInspect((f) => {
     if (p.part.open) show(f); else p.open(); // unfolding builds it, with the field
     p.part.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -56,26 +52,20 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
     const [fields, formFields, first] = await loaded;
     const nodes = formFields && 'fields' in formFields ? formFields.fields : null;
     const names = nodes ? nodes.map((f) => f.name) : first ? archFields(first.view.arch) : [];
-    tools.options.replaceChildren(...[...new Set(names)].map((n) => {
-      const { option } = tpl('field-option', { option: HTMLOptionElement }).refs;
-      option.value = n;
-      option.label = fields[n]?.string ?? '';
-      return option;
-    }));
-    return fieldList(nodes, names, fields);
-  });
+    return fieldList(nodes, [...new Set(names)], fields);
+  }, 'rows');
   p.lazy(() => { show(inspectedField()); fieldsList(); }); // last: show and fieldsList are defined by now
 }
 
-/** The inspected field: identity, now, story, groups. */
+/** The inspected field: who it is, its current state, what each view does to it, who can see it. */
 async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[] | null, composed: { type: string; comp: Composition | null }[]) {
   const r = tpl('inspection', { id: HTMLDivElement, nowTitle: HTMLElement, now: HTMLDivElement, story: HTMLOListElement, groupsTitle: HTMLElement, groups: HTMLDivElement }).refs;
   const def = fields[field];
   const node = nodes?.find((n) => n.name === field) ?? null;
-  r.id.append(copyable(field), ...(def ? [pill(def.type), def.string] : [pill(_t('not a field of this model'), 'med')]),
-    ...(def?.relation ? [`→ ${def.relation}`] : []), ...(node?.widget ? [pill(node.widget)] : []));
+  r.id.append(copyable(field), ...(def ? [pill(def.type), text(def.string)] : [pill(_t('not a field of this model'), 'med')]),
+    ...(def?.relation ? [text(`→ ${def.relation}`)] : []), ...(node?.widget ? [pill(node.widget)] : []));
 
-  // now: the modifiers as the webclient evaluates them, on this record
+  // its current state: the modifiers as the webclient evaluates them, on this record
   if (node) {
     const notShown = !node.invisible.value && !node.inDom;
     r.now.append(...MODIFIERS.map((k) => modifierRow(k, node[k], node.vars)));
@@ -85,11 +75,11 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
     if (nodes) r.now.append(note(_t('Not on this form.')));
   }
 
-  // its story through the views, in the order Odoo applies them
+  // what each view does to it, in the order Odoo applies them
   const restricts: { who: string; spec: string }[] = [];
   let no = 0;
   const unreadable = composed.some(({ comp }) => comp && !comp.views); // ir.ui.view: Settings only
-  if (unreadable) r.story.replaceWith(note(_t('The story through the views needs Settings rights (base.group_system).')));
+  if (unreadable) r.story.replaceWith(note(_t('Changes by view need Settings rights (base.group_system).')));
   for (const { type, comp } of composed) {
     if (!comp?.views) continue;
     for (const cv of comp.views) {
@@ -112,7 +102,7 @@ async function inspectionOf(field: string, fields: FieldsGet, nodes: FormField[]
   }
   if (!unreadable && !no) r.story.replaceWith(note(_t('No view of this screen places or changes it.')));
 
-  // its groups: on the field itself (Python), and from the views
+  // who can see it: the groups on the field itself (Python), and from the views
   const specs = [...(def?.groups ? [def.groups] : []), ...restricts.map((x) => x.spec)];
   const names = await groupNames([...new Set(specs.flatMap((s) => parseGroups(s).map((g) => g.xmlid)))]);
   if (def?.groups) r.groups.append(groupRow(_t('on the field'), def.groups, names));
@@ -197,26 +187,27 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
     r.row.addEventListener('keydown', (e) => { if (e.key === 'Enter') inspect(name); });
     return r.row;
   });
-  const head = tpl('field-list-head', { bar: HTMLDivElement, chips: HTMLSpanElement, count: HTMLSpanElement }).refs;
   const on = new Set<FieldFilter>();
-  const setCount = (v: number) => { head.count.textContent = countText(v, items.length, N_('%s fields'), N_('%s/%s fields')); };
-  const search = filterBox(items, _t('Filter name / label / widget'), setCount, (li) => {
-    const n = byName.get(li.dataset.name!);
-    return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
-  });
-  for (const chip of head.chips.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
-    const key = chip.dataset.filter as FieldFilter;
-    chip.addEventListener('click', () => {
-      if (on.has(key)) on.delete(key); else on.add(key);
-      chip.setAttribute('aria-pressed', String(on.has(key)));
-      search.refresh();
-    });
-  }
-  if (!nodes) head.chips.remove(); // states: form views only
-  head.bar.prepend(search.input);
-  setCount(items.length);
+  const chips = nodes ? [...tpl('field-filters').root.querySelectorAll<HTMLButtonElement>('[data-filter]')] : []; // states: form views only
+  // Enter inspects: the row named exactly as typed, else the first one left, else the text itself (any field of the model)
+  const enter = (q: string) => {
+    const typed = q.trim();
+    if (!typed) return;
+    const shown = items.filter((li) => !li.hidden);
+    const row = shown.find((li) => li.dataset.name!.toLowerCase() === typed.toLowerCase()) ?? shown[0];
+    inspect(row ? row.dataset.name! : typed);
+  };
+  const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label or widget. Enter inspects the field.'), key: 'view.fields', onEnter: enter },
+    items, count: FIELDS, chips, on, keep: (li) => {
+      const n = byName.get(li.dataset.name!);
+      return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
+    } });
+  // the inspected field's row is the current one, now and after each inspect
+  const mark = (field: string) => { for (const li of items) { if (li.dataset.name === field) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); } };
+  mark(inspectedField());
+  onInspect(mark);
   const { list } = tpl('list', { list: HTMLUListElement }).refs;
   list.append(...items);
-  return frag(head.bar, list);
+  return frag(search.bar, search.none, list);
 }
 

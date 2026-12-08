@@ -2,18 +2,20 @@
 // the modules as a table (state, version installed; ⚠ when the manifest on disk is newer), the module opened beside it
 // (apps.module.ts). Modules are picked by their box, by typing names then Enter (sale; stock), or as "this screen's
 // modules"; the picked ones get Activate (Update Apps List, then install with dependencies), Upgrade, Open Forms.
-import { _t } from '../../i18n/i18n.ts';
-import { fill } from '../../ui/cards.ts';
+import { N_, _t } from '../../i18n/i18n.ts';
+import { fill } from '../../ui/sections.ts';
 import { odooLink } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { note } from '../../ui/parts.ts';
+import { box, button, filterBar, note, text } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { modulesOfModel } from './apps.data.ts';
 import { isInstalled, moduleFilter, moduleGraph, pendingOf, searchText, simulateInstall, splitNames, versionDrift, type AppModule } from './apps.logic.ts';
 import { moduleDetail, type ModuleEnv } from './apps.module.ts';
 import { activate, formPath, openModuleForms, run, upgrade } from './apps.ops.ts';
 import { keepForm, loadForm, type AppsCtx } from './apps.state.ts';
-import { box, button, searchBar, statePill, stepLog, text, tpl } from './apps.ui.ts';
+import { searchBar, statePill, stepLog, tpl } from './apps.ui.ts';
+import { waitingText } from './apps.pending.ts';
+import { tablePane } from '../../ui/lists.ts';
 
 export function modulesView(body: HTMLElement, c: AppsCtx) {
   fill(body, async () => {
@@ -27,13 +29,13 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     const picked = new Set(form.picked);
     const cats = [...new Set(mods.flatMap((m) => (m.category_id ? [m.category_id[1]] : [])))].sort((a, b) => a.localeCompare(b));
     let keep = moduleFilter(f);
-    const bar = searchBar(f, cats, () => { keep = moduleFilter(f); save(); apply(); });
+    const bar = searchBar(f, cats, () => { keep = moduleFilter(f); save(); apply(); }, (q) => enter(q));
     bar.input.value = form.query;
+    const tools = filterBar({ field: bar, count: [N_('%s module'), N_('%s modules'), N_('%s of %s modules')] });
     const save = () => keepForm({ query: bar.input.value, filters: f, picked: [...picked] });
 
     // ---------- the list, the module opened beside it ----------
-    const md = tpl('apps-md', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-    md.pane.append(note(_t('Choose a module: its description, dependencies and data show here.')));
+    const md = tablePane(_t('Choose a module: its description, dependencies and data show here.'));
     const boxes = new Map<string, HTMLInputElement>();
     const opened = c.s.module != null && byId.has(c.s.module) ? c.s.module : null;
     const drifted = mods.filter((m) => isInstalled(m) && versionDrift(m.latest_version, disk.get(m.id)) === 'disk-newer');
@@ -44,20 +46,21 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       open: (n) => openModule(n),
     };
     const rows: MxRow[] = mods.map((m) => {
-      const { box: cb } = tpl('pick', { box: HTMLInputElement }).refs;
+      const { box: cb, label: pickLabel } = tpl('pick', { box: HTMLInputElement, label: HTMLLabelElement }).refs;
       cb.checked = picked.has(m.name);
       cb.setAttribute('aria-label', _t('Pick %s', m.name));
       cb.addEventListener('change', () => setPicked(m.name, cb.checked));
       boxes.set(m.name, cb);
       return {
         id: String(m.id),
-        label: [cb, m.shortdesc || m.name],
+        label: [pickLabel, m.shortdesc || m.name],
         sub: m.author ? `${m.name} · ${m.author}` : m.name,
         q: searchText(m),
         kind: isInstalled(m) ? undefined : 'off',
         cells: [statePill(m.state), versionCell(m, disk.get(m.id)), odooLink(c.page.origin, formPath(m.id))],
         open: m.id === opened,
         detail: () => { c.s.module = m.id; return moduleDetail(m, env); },
+        choose: (on) => { if (!on) c.s.module = null; },
       };
     });
     const table = matrix(_t('Module'), [_t('State'), _t('Version'), ''], [{ rows }], -1, false, md.pane);
@@ -71,13 +74,11 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
         const m = byId.get(Number(tr.dataset.id));
         return !!m && (picked.has(m.name) || (names ? names.has(m.name) : keep(m)));
       });
-      bar.count.textContent = _t('%s/%s modules', n, mods.length);
+      tools.count(n, mods.length);
     }
     bar.input.addEventListener('input', () => { save(); apply(); });
-    bar.input.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'Enter') return;
-      ev.preventDefault();
-      const q = bar.input.value.trim();
+    function enter(typedText: string) {
+      const q = typedText.trim();
       const typed = splitNames(q);
       const shown = [...table.querySelectorAll<HTMLTableRowElement>('tr[data-id]:not([hidden])')].map((tr) => byId.get(Number(tr.dataset.id))!);
       // names typed (known or not: Activate runs Update Apps List first), an exact name, or the only module shown
@@ -88,7 +89,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       save();
       drawPicked();
       apply();
-    });
+    }
 
     function setPicked(name: string, on: boolean, redraw = true) {
       if (on) picked.add(name); else picked.delete(name);
@@ -111,6 +112,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     // ---------- the modules picked, the actions ----------
     const p = tpl('pickbar', { bar: HTMLDivElement, chips: HTMLDivElement, actions: HTMLDivElement, log: HTMLUListElement }).refs;
     const log = stepLog(p.log);
+    new ResizeObserver(() => md.pane.style.setProperty('--pick-h', `${p.bar.offsetHeight}px`)).observe(p.bar); // the pane ends above this bar, whatever its height (picked chips wrap, a log grows)
     const ops: HTMLButtonElement[] = [];
     const op = (label: string, hint: string, fn: (list: string[], begin: Parameters<Parameters<typeof run>[2]>[0]) => Promise<void>) => {
       const b = button(label, () => {
@@ -121,11 +123,14 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       ops.push(b);
       return b;
     };
+    const activateBtn = op(_t('Activate'), _t('Update Apps List, then install the picked modules with their dependencies'), (list, begin) => activate(list, c.a, simulate, begin));
+    activateBtn.classList.add('primary'); // the main action on the picked modules
     p.actions.append(
-      op(_t('Activate'), _t('Update Apps List, then install the picked modules with their dependencies'), (list, begin) => activate(list, c.a, simulate, begin)),
+      activateBtn,
       op(_t('Upgrade'), _t('Upgrade the picked modules (must be installed)'), (list, begin) => upgrade(list, c.a, begin)),
-      op(_t('Open Forms ↗'), _t('Open each picked module\'s form in a new tab'), (list, begin) => openModuleForms(list, c.page.origin, begin)),
+      op(_t('Open Forms'), _t('Open each picked module\'s form in a new tab'), (list, begin) => openModuleForms(list, c.page.origin, begin)),
     );
+    ops.at(-1)!.classList.add('opens-tab'); // its arrow after its label, as on a link (panel.css)
     const clear = button(_t('Clear'), () => { for (const n of [...picked]) setPicked(n, false, false); save(); drawPicked(); apply(); }, 'chip', _t('Unpick every module'));
     p.actions.append(clear);
     // the modules defining or extending the screen's model not by Odoo S.A.: the ones being worked on, usually
@@ -154,16 +159,15 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
           return x.chip;
         }));
       clear.hidden = !picked.size;
+      for (const b of ops) b.disabled = !picked.size; // nothing picked: nothing to act on (docs/UI.md → A tab's skeleton)
     }
     drawPicked();
     apply();
 
     const pending = pendingOf(mods);
     const warn = pending.length ? waitingLine(pending, c) : null;
-    const { bar: tools } = tpl('toolbar', { bar: HTMLDivElement }).refs;
-    tools.append(bar.root);
-    return box(tools, warn, md.root, p.bar);
-  });
+    return box(tools.bar, warn, tools.none, md.root, p.bar);
+  }, 'rows');
 }
 
 /** The version installed; ⚠ when the manifest on disk is newer (the code changed, not upgraded) or older. */
@@ -178,7 +182,7 @@ function versionCell(m: AppModule, disk: string | false | undefined): Node | str
 
 function waitingLine(pending: readonly AppModule[], c: AppsCtx): HTMLElement {
   const r = tpl('warn', { bar: HTMLDivElement, text: HTMLSpanElement }).refs;
-  r.text.textContent = _t('%s modules wait for an operation (%s): Odoo runs them at its next one.', pending.length, pending.map((m) => m.name).join(', '));
+  r.text.textContent = waitingText(pending.length, c.a);
   r.bar.append(button(_t('Pending →'), () => c.show('pending'), 'chip'));
   return r.bar;
 }

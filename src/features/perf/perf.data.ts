@@ -2,9 +2,9 @@
 // web/controllers/profiling.py, the same in 18.0 and 19.0 but for the columns and speedscope: odoo/adapter.ts):
 // /web/set_profiling switches it for the session (cookie): every request of the session then writes one ir.profile row,
 // named after its path, the panel's own reads too. Settings rights (base.group_system).
-import { exec, isExecError } from '../../extension/run-in-tab.ts';
+import { execOrThrow, NO_ANSWER } from '../../extension/run-in-tab.ts';
 import { pageSend } from '../../injected/json-rpc.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, _t } from '../../i18n/i18n.ts';
 import type { Json } from '../../contracts/json.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { call, rpc } from '../../odoo/rpc.ts';
@@ -40,8 +40,7 @@ export async function allowProfiling(duration: 'minutes_5' | 'hours_1' | 'days_1
 /** /web/set_profiling: on (with these collectors) or off. → the profile session, or 'not-allowed' when the database
  * doesn't allow it (Odoo answers with its "enable profiling" wizard). */
 export async function setProfiling(on: boolean, collectors: readonly Collector[] = ['sql', 'traces_async']): Promise<string | null | 'not-allowed'> {
-  const r = await exec(pageGet, `/web/set_profiling?profile=${on ? 1 : 0}&collectors=${collectors.join(',')}`);
-  if (!r || isExecError(r)) throw new Error(r?.error || _t('Cannot call /web/set_profiling'));
+  const r = await execOrThrow(pageGet, N_('Cannot call /web/set_profiling'), `/web/set_profiling?profile=${on ? 1 : 0}&collectors=${collectors.join(',')}`);
   if (r.status !== 200) throw new Error(r.text.replace(/^error: /, '') || `HTTP ${r.status}`);
   const st = JSON.parse(r.text) as { session?: string | null; type?: string };
   return st.type ? 'not-allowed' : st.session ?? null;
@@ -91,8 +90,7 @@ export async function profileCall(route: string, body: string, collectors: reado
   try {
     // the newest profile before sending: the page's own call of that route may be profiled too (profiling already on)
     const [last] = await call<number[]>('ir.profile', 'search', [[]], { limit: 1, order: 'id desc' });
-    const r = await exec(pageSend, route, body);
-    if (!r || isExecError(r)) throw new Error(r?.error || _t('No response — is this an Odoo page?'));
+    const r = await execOrThrow(pageSend, NO_ANSWER, route, body);
     const rows = await call<ProfileRow[]>('ir.profile', 'search_read', [[['session', '=', session], ['name', '=like', `${route}%`], ['id', '>', last ?? 0]]],
       { fields: ['name', 'session', 'duration', 'sql_count', 'create_date'], limit: 1, order: 'id desc' });
     return { row: rows[0] ?? null, status: r.status, ms: r.ms, session };

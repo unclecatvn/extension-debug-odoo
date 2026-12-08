@@ -2,6 +2,7 @@
 // page with an ORM-like env (code.injected.ts), Python run on the server by a temporary server action — share: the
 // editor's colours and smart typing, the suggestions, and the typed values a run returns (recordsets, rows of a model,
 // dates…), shown by code.result.ts and exported here (CSV, Markdown).
+import { isObject } from '../../contracts/json.ts';
 
 export type Lang = 'js' | 'python';
 /** read-only: a call that writes is refused (JS) · dry: writes are not kept (JS: not sent; Python: rolled back) ·
@@ -19,9 +20,8 @@ export interface RecordsetValue { $recordset: string; ids: number[]; names?: str
 export interface RowsValue { $rows: string; rows: Record<string, unknown>[] }
 export type Typed = RecordsetValue | RowsValue | { $date: string } | { $datetime: string } | { $bytes: number } | { $repr: string };
 
-const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
-export const isRecordset = (v: unknown): v is RecordsetValue => isObj(v) && typeof v.$recordset === 'string' && Array.isArray(v.ids);
-export const isRows = (v: unknown): v is RowsValue => isObj(v) && typeof v.$rows === 'string' && Array.isArray(v.rows);
+export const isRecordset = (v: unknown): v is RecordsetValue => isObject(v) && typeof v.$recordset === 'string' && Array.isArray(v.ids);
+export const isRows = (v: unknown): v is RowsValue => isObject(v) && typeof v.$rows === 'string' && Array.isArray(v.rows);
 
 /** What a value is, for how to show it. */
 export type ValueKind = 'recordset' | 'rows' | 'table' | 'date' | 'datetime' | 'bytes' | 'repr' | 'null' | 'boolean' | 'number'
@@ -31,10 +31,10 @@ export function kindOf(v: unknown): ValueKind {
   if (typeof v === 'boolean') return 'boolean';
   if (typeof v === 'number') return 'number';
   if (typeof v === 'string') return 'string';
-  if (Array.isArray(v)) return v.length && v.every((r) => isObj(r) && !isTypedObj(r)) ? 'table' : 'list';
+  if (Array.isArray(v)) return v.length && v.every((r) => isObject(r) && !isTypedObj(r)) ? 'table' : 'list';
   if (isRecordset(v)) return 'recordset';
   if (isRows(v)) return 'rows';
-  if (isObj(v)) {
+  if (isObject(v)) {
     if (typeof v.$date === 'string') return 'date';
     if (typeof v.$datetime === 'string') return 'datetime';
     if (typeof v.$bytes === 'number') return 'bytes';
@@ -59,12 +59,17 @@ export function columnType(name: string, values: readonly unknown[]): ColumnType
   if (all((v) => Array.isArray(v) && v.every((x) => Number.isInteger(x)))) return 'ids';
   if (all((v) => Number.isInteger(v))) return 'integer';
   if (all((v) => typeof v === 'number')) return 'float';
-  if (all((v) => isObj(v) && typeof v.$date === 'string') || all((v) => typeof v === 'string' && DATE.test(v))) return 'date';
-  if (all((v) => isObj(v) && typeof v.$datetime === 'string') || all((v) => typeof v === 'string' && DATETIME.test(v))) return 'datetime';
+  if (all((v) => isObject(v) && typeof v.$date === 'string') || all((v) => typeof v === 'string' && DATE.test(v))) return 'date';
+  if (all((v) => isObject(v) && typeof v.$datetime === 'string') || all((v) => typeof v === 'string' && DATETIME.test(v))) return 'datetime';
   if (all((v) => isRecordset(v))) return 'recordset';
   if (all((v) => typeof v === 'string')) return 'text';
   return 'json';
 }
+
+/** The type a column's title shows after its name: none when it would only repeat a name of the column (its key or its
+ * label, any case: `id`, a column `date` of dates). */
+export const shownType = (type: string, ...names: readonly string[]): string =>
+  type && !names.some((n) => n.toLowerCase() === type.toLowerCase()) ? type : '';
 
 /** The columns of rows, in first-seen order, id first. */
 export function columnsOf(rows: readonly Record<string, unknown>[]): string[] {
@@ -86,7 +91,7 @@ export function plainCell(v: unknown): string {
     return JSON.stringify(v);
   }
   if (isRecordset(v)) return `${v.$recordset}(${v.ids.join(', ')})`;
-  if (isObj(v)) {
+  if (isObject(v)) {
     if (typeof v.$date === 'string') return v.$date;
     if (typeof v.$datetime === 'string') return v.$datetime;
     if (typeof v.$repr === 'string') return v.$repr;
@@ -108,6 +113,11 @@ export function toMarkdown(rows: readonly Record<string, unknown>[], cols = colu
 
 /** A value as JSON, the typed markers kept (what Copy JSON gives). */
 export const toJson = (v: unknown) => JSON.stringify(v, null, 2) ?? 'null';
+/** A value's JSON to read (the result's JSON view): toJson's, a text over `max` characters cut to its start and "…" (a
+ * base64 image or attachment: rows and rows of nothing to read). ponytail: no "show the rest" in this view (the tree has
+ * one): Copy ▸ JSON gives the text whole. */
+export const jsonToRead = (v: unknown, max = 1000) =>
+  JSON.stringify(v, (_, x: unknown) => (typeof x === 'string' && x.length > max ? `${x.slice(0, max)}…` : x), 2) ?? 'null';
 
 /** Calls summary: how many, how many write, failed, wrote and succeeded (the page then shows stale data), were held
  * back by a dry run. */
@@ -331,6 +341,13 @@ export function rankSuggestions(items: readonly Suggestion[], prefix: string, ma
 
 // ---------- the editor: colours and smart typing ----------
 
+/** Line and column (both from 1, a column counted in characters) of `offset` in `text`: the status bar's Ln, Col. */
+export function lineCol(text: string, offset: number): { line: number; col: number } {
+  const before = text.slice(0, offset);
+  const lines = before.split('\n');
+  return { line: lines.length, col: lines[lines.length - 1]!.length + 1 };
+}
+
 const KEYWORDS: Record<Lang, Set<string>> = {
   js: new Set(['const', 'let', 'var', 'await', 'async', 'return', 'for', 'of', 'in', 'if', 'else', 'while', 'break', 'continue', 'new',
     'function', 'throw', 'try', 'catch', 'finally', 'typeof', 'true', 'false', 'null', 'undefined', 'this']),
@@ -357,7 +374,7 @@ const TOKEN: Record<Lang, RegExp> = {
   ].join('|'), 'g'),
 };
 
-export type TokenType = '' | 'comment' | 'string' | 'number' | 'kw' | 'builtin' | 'fn' | 'prop';
+export type TokenType = '' | 'comment' | 'string' | 'number' | 'kw' | 'builtin' | 'type' | 'fn' | 'prop';
 /** Source → [[type, text]] covering all of it, to colour. Never throws on half-typed code. */
 export function tokenize(code: string, lang: Lang = 'js'): [TokenType, string][] {
   const out: [TokenType, string][] = [];
@@ -376,7 +393,7 @@ export function tokenize(code: string, lang: Lang = 'js'): [TokenType, string][]
     else if (number) push('number', text);
     else if (code[m.index - 1] === '.') push(code[at] === '(' ? 'fn' : 'prop', text);
     else if (KEYWORDS[lang].has(word!)) push('kw', text);
-    else if (BUILTINS[lang].has(word!)) push('builtin', text);
+    else if (BUILTINS[lang].has(word!)) push(/^[A-Z]/.test(word!) ? 'type' : code[at] === '(' ? 'fn' : 'builtin', text); // Command, UserError: classes; print(…): a call
     else push(code[at] === '(' ? 'fn' : '', text);
   }
   push('', code.slice(at));
@@ -439,4 +456,34 @@ export function smartEdit(value: string, start: number, end: number, key: string
   if (quotes.includes(key) && /[\w$]/.test(before)) return null;
   if (next && !/[\s)\]}.,;:]/.test(next)) return null;
   return { from: start, to: end, text: key + close, select: [start + 1, start + 1] };
+}
+
+// ---------- the result's summary row ----------
+
+/** How the result's first row is laid out (code.result.ts, panel.css `[data-fit]`): `line` the tabs, the facts and the tools
+ * on one row; `bar` the tabs and the tools on the first row, the facts a status line under it; `stack` the tabs alone on the
+ * first row, the facts and the tools under it. */
+export type SummaryFit = 'line' | 'bar' | 'stack';
+
+/** The widest layout the row's `room` allows, from the widths of its parts (each one's own, whatever the layout): the
+ * facts never wrap on a `line`; the tabs and the tools share a `bar`'s row; else they have a row each. `gap` is the space
+ * between two parts of a row. */
+export function summaryFit(tabsW: number, factsW: number, toolsW: number, room: number, gap = 12): SummaryFit {
+  if (tabsW + factsW + toolsW + 2 * gap <= room) return 'line';
+  if (tabsW + toolsW + gap <= room) return 'bar';
+  return 'stack';
+}
+
+// ---------- where the result is (code.dock.ts) ----------
+
+/** The result's place on the wide panel: `side` beside the code, at its inline end (the default); `bottom` under it. */
+export type Dock = 'side' | 'bottom';
+
+/** Where the result dragged by its tab bar lands, the pointer at (`u`, `v`) in the room the code and the result share:
+ * fractions of its width from its inline start and of its height from its top. Over the code's own quarter (the start
+ * half of the top half) or outside: nowhere, the drop moves nothing. Else the edge the pointer is nearer to, each
+ * measured in its own axis: the inline end (`side`) or the bottom. */
+export function dockTarget(u: number, v: number): Dock | null {
+  if (!(u >= 0 && u <= 1 && v >= 0 && v <= 1) || (u < 0.5 && v < 0.5)) return null;
+  return v > u ? 'bottom' : 'side';
 }

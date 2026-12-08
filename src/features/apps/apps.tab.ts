@@ -7,26 +7,23 @@
 // (base.group_system), as the Apps menu. 18.0 / 19.0: the uninstall wizard and the waiting modules (odoo/adapter.ts).
 import { _t } from '../../i18n/i18n.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { fill } from '../../ui/cards.ts';
-import { note, segmented } from '../../ui/parts.ts';
+import { fill } from '../../ui/sections.ts';
+import { note, viewShell } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { readCompanyCountries, readDependencies, readDiskVersions, readModules } from './apps.data.ts';
 import { isInstalled, pendingOf } from './apps.logic.ts';
 import { modulesView } from './apps.modules.ts';
 import { pendingView } from './apps.pending.ts';
 import { forgetAll, stateOf, type AppsCtx, type View } from './apps.state.ts';
-import { box, tpl } from './apps.ui.ts';
 
 const RENDER: Record<View, (body: HTMLElement, c: AppsCtx) => void> = { modules: modulesView, pending: pendingView };
 
 export const appsTab: TabModule = {
   render(section, page, odoo) {
     const s = stateOf(page.origin);
+    // the views drawn once the modules are read: Pending says how many wait
     const draw = () => {
-      section.replaceChildren();
-      const r = tpl('view', { view: HTMLDivElement, head: HTMLDivElement, body: HTMLDivElement }).refs;
-      section.append(r.view);
-      fill(r.body, async () => {
+      fill(section, async () => {
         if (!(await sessionInfo()).is_system) return note(_t('The Apps tab needs Settings rights (base.group_system), as Odoo\'s Apps menu.'));
         const modules = readModules();
         const c: AppsCtx = {
@@ -39,13 +36,10 @@ export const appsTab: TabModule = {
         };
         const waiting = pendingOf(await modules).length;
         const views: [View, string][] = [['modules', _t('Modules')], ['pending', waiting ? _t('Pending (%s)', waiting) : _t('Pending')]];
-        const out = box();
-        out.className = 'subview-body';
-        const show = (v: View) => { s.view = v; out.replaceChildren(); RENDER[v](out, c); };
-        r.head.append(segmented(views, s.view ?? 'modules', show));
-        show(s.view ?? 'modules');
-        return out;
-      });
+        const shell = viewShell(views, { state: s, render: RENDER, ctx: c, fallback: 'modules' });
+        shell.show();
+        return shell.root;
+      }, 'rows');
     };
     draw();
   },

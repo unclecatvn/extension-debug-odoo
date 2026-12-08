@@ -5,8 +5,10 @@
 // it: the panel's own calls stay out of the RPC log.
 import type { Json } from '../contracts/json.ts';
 
-/** JSON-RPC answer, flattened: the result, or the server error with its traceback and exception type. */
-export type PageRpcResult = { result: unknown } | { error: string; traceback?: string; errorType?: string };
+/** JSON-RPC answer, flattened: the result as JSON text (chrome.scripting returns an object with its keys sorted: a row's
+ * columns would come back alphabetical, not as the server sent them), or the server error with its traceback and
+ * exception type. */
+export type PageRpcResult = { json: string } | { error: string; traceback?: string; errorType?: string };
 
 export async function pageRpc(route: string, params: { [key: string]: Json | undefined }): Promise<PageRpcResult> {
   const f = window.__odooDebugHook?.fetch || window.fetch;
@@ -18,7 +20,7 @@ export async function pageRpc(route: string, params: { [key: string]: Json | und
     });
     const j = (await r.json()) as { result?: unknown; error?: { message: string; data?: { message?: string; debug?: string; name?: string } } };
     if (j.error) return { error: j.error.data?.message || j.error.message, traceback: j.error.data?.debug, errorType: j.error.data?.name };
-    return { result: j.result };
+    return { json: JSON.stringify(j.result ?? null) };
   } catch (e) {
     return { error: String(e) };
   }

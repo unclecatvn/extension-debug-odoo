@@ -1,53 +1,22 @@
-// Translations tab: the pieces its views share. Markup: translations.tpl.html. Tables: ui/matrix.ts (wide: values in
-// the columns); a missing translation is a ✗ that says so on hover.
-import { translateDom, _t } from '../../i18n/i18n.ts';
+// Translations tab: the pieces its views share. Markup: translations.tpl.html. A view's parts are sections (block()), a
+// table in each: ui/matrix.ts (wide: values in the columns); a missing translation is a ✗ that says so on hover.
+import { N_, translateDom, _t } from '../../i18n/i18n.ts';
+import { section } from '../../ui/sections.ts';
 import { errBox } from '../../ui/components.ts';
-import { filterBox } from '../../ui/cards.ts';
 import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
+import { cellText } from './translations.logic.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
+import { button, filterBar, frag, text as plain } from '../../ui/parts.ts';
+import { confirmAction } from '../../ui/dialog.ts';
 
 export const tpl = templates(html, translateDom);
 
-export function button(text: string, onClick: () => void, kind: 'btn' | 'chip' = 'btn', title = ''): HTMLButtonElement {
-  const { button: b } = tpl(kind === 'btn' ? 'button' : 'chip', { button: HTMLButtonElement }).refs;
-  b.textContent = text;
-  if (title) tip(b, title);
-  b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
-  return b;
-}
-
-export function box(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { box: b } = tpl('box', { box: HTMLDivElement }).refs;
-  b.append(...nodes.filter((n): n is Node | string => !!n));
-  return b;
-}
-
-export function row(...nodes: (Node | string | null | undefined | false)[]): HTMLDivElement {
-  const { row: r } = tpl('row', { row: HTMLDivElement }).refs;
-  r.append(...nodes.filter((n): n is Node | string => !!n));
-  return r;
-}
-
-export const title = (text: string) => { const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs; t.textContent = text; return t; };
-
-export function plainList(items: readonly string[]): HTMLUListElement {
-  const { list } = tpl('plain-list', { list: HTMLUListElement }).refs;
-  for (const text of items) { const { item } = tpl('plain-item', { item: HTMLLIElement }).refs; item.textContent = text; list.append(item); }
-  return list;
-}
-
-const CLIP = 90;
-
-/** A text in a cell: clipped, the whole of it on hover. */
+/** A text in a cell: all of it, wrapped (the stylesheet shows four lines of it on the narrow panel: .clamp); a long one also on hover. */
 export function text(value: string, cls = ''): HTMLSpanElement {
-  const { text: t } = tpl('text', { text: HTMLSpanElement }).refs;
-  const flat = value.replace(/\s+/g, ' ').trim();
-  t.textContent = flat.length > CLIP ? `${flat.slice(0, CLIP)}…` : flat;
-  if (cls) t.className = cls;
-  if (flat.length > CLIP) tip(t, flat.slice(0, 600));
-  return t;
+  const { flat, hint } = cellText(value);
+  return plain(flat, `clamp ${cls}`.trim(), hint);
 }
 
 /** A translation in a table: its text, or ✗ when missing. */
@@ -60,7 +29,7 @@ export const valueCell = (v: string | null | undefined, lang: string): Node => (
 export function editor(source: string, langs: readonly string[], values: ReadonlyMap<string, string | null>,
   save: (changed: Map<string, string>) => Promise<unknown>): HTMLElement {
   const r = tpl('editor', { form: HTMLFormElement, source: HTMLDivElement, fields: HTMLDivElement, save: HTMLButtonElement, error: HTMLSpanElement }).refs;
-  r.source.append(text(source, 'mono'));
+  r.source.append(plain(cellText(source).flat, 'mono')); // read whole: it is what is being translated
   const inputs = new Map<string, HTMLTextAreaElement>();
   for (const lang of langs) {
     const f = tpl('editor-field', { lang: HTMLSpanElement, input: HTMLTextAreaElement }).refs;
@@ -75,7 +44,7 @@ export function editor(source: string, langs: readonly string[], values: Readonl
     e.preventDefault();
     const changed = new Map([...inputs].filter(([l, i]) => !i.disabled && i.value !== (values.get(l) ?? '')).map(([l, i]) => [l, i.value]));
     if (!changed.size) { r.error.textContent = _t('Nothing changed.'); return; }
-    if (!confirm(_t('Save the translations in %s?', [...changed.keys()].join(', ')))) return;
+    if (!await confirmAction(_t('Save the translations in %s?', [...changed.keys()].join(', ')), _t('Save Translations'))) return;
     r.save.disabled = true;
     r.error.textContent = '';
     try { await save(changed); } catch (err) { r.error.replaceChildren(errBox(err)); } finally { r.save.disabled = false; }
@@ -103,20 +72,31 @@ export function translationMxRows(rows: { source: string; values: Map<string, st
   });
 }
 
-/** The filter of a translations table: a text, and "only missing". → the toolbar. */
-export function tableFilter(table: HTMLTableElement, total: number): HTMLElement {
-  const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
-  const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
-  const f = filterBox([], _t('Filter the texts…'));
+/** A part of a view: a section (ui/sections.ts), its title and a muted note beside it over `nodes`. */
+export const block = (title: string, nodes: readonly (Node | null | undefined | false)[], note = ''): HTMLElement => section(title, nodes, note).root;
+
+/** filterMatrix on each table of a view (one per section): the section of a table left without a row hides. → the rows shown in all. */
+export function filterBlocks(tables: readonly HTMLTableElement[], q: string, keep?: (row: HTMLTableRowElement) => boolean): number {
+  let shown = 0;
+  for (const t of tables) {
+    const n = filterMatrix(t, q, keep);
+    const b = t.closest<HTMLElement>('.section');
+    if (b) b.hidden = !n;
+    shown += n;
+  }
+  return shown;
+}
+
+/** The filter bar of a view's translation tables, over all its sections: a text, and "only missing"; `key`: the view
+ * (its text kept while the panel is open). → the bar, and under it what it says when every section hid. */
+export function tableFilter(tables: readonly HTMLTableElement[], total: number, key: string): DocumentFragment {
   let onlyMissing = false;
-  const apply = () => {
-    const n = filterMatrix(table, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing'));
-    count.textContent = onlyMissing && !n ? _t('Everything is translated.') : n === total ? _t('%s texts', total) : _t('%s of %s texts', n, total);
-  };
+  const apply = () => f.count(filterBlocks(tables, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing')), total);
   const missing = button(_t('Only missing translations'), () => { onlyMissing = !onlyMissing; missing.setAttribute('aria-pressed', String(onlyMissing)); apply(); }, 'chip');
   missing.setAttribute('aria-pressed', 'false');
+  const f = filterBar({ field: { placeholder: _t('Filter texts'), hint: _t('Source or translation'), key }, count: [N_('%s text'), N_('%s texts'), N_('%s of %s texts')],
+    chips: [missing], noneText: () => (onlyMissing ? _t('Everything is translated.') : '') });
   f.input.addEventListener('input', apply);
-  bar.append(f.input, missing, count);
   apply();
-  return bar;
+  return frag(f.bar, f.none);
 }

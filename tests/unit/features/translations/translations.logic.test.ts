@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { test } from 'node:test';
 import {
-  b64ToBytes, bytesToB64, findWebTerms, gunzip, missingIn, normalize, parsePo, poPath, poStats, resolveLangs, translationRows, untar,
+  b64ToBytes, bytesToB64, cellText, findWebTerms, gunzip, missingIn, normalize, parsePo, poPath, poStats, resolveLangs, translationRows, untar,
 } from '../../../../src/features/translations/translations.logic.ts';
 
 const PO = `# Translation of Odoo Server.
@@ -69,9 +69,28 @@ test("a field's translations: whole or by term, missing ones", () => {
   assert.equal(missingIn(whole, ['en_US', 'vi_VN', 'fr_FR']), 1);
 });
 
+test('a field translations: an empty field (source and value false, as Odoo returns it) has no row, it is not a missing translation', () => {
+  const empty = [{ lang: 'en_US', source: false as const, value: false as const }, { lang: 'vi_VN', source: false as const, value: false as const }];
+  const desk = [{ lang: 'en_US', source: 'Desk', value: 'Desk' }, { lang: 'vi_VN', source: 'Desk', value: 'Bàn' }];
+  assert.deepEqual(translationRows(empty, false), []);
+  assert.deepEqual(translationRows(empty, true), []);
+  assert.deepEqual(translationRows([...empty, ...desk], false).map((r) => r.source), ['Desk']);
+  assert.equal(missingIn(translationRows(empty, false), ['en_US', 'vi_VN']), 0);
+});
+
 test('a text found among the code translations: exact, else containing it', () => {
   const modules = { sale: { messages: [{ id: 'Confirm Order', string: 'Xác nhận đơn' }, { id: 'Send', string: 'Gửi' }] }, web: { messages: [{ id: 'Discard', string: 'Huỷ bỏ' }] } };
   assert.deepEqual(findWebTerms(modules, ' Xác nhận   đơn '), [{ module: 'sale', msgid: 'Confirm Order', msgstr: 'Xác nhận đơn', exact: true }]);
   assert.deepEqual(findWebTerms(modules, 'nhận').map((t) => [t.msgid, t.exact]), [['Confirm Order', false]]);
   assert.deepEqual(findWebTerms(modules, ''), []);
+});
+
+test('a cell\'s text: whole, whitespace collapsed; a tooltip only when it is long', () => {
+  assert.deepEqual(cellText('  Order\n  Reference '), { flat: 'Order Reference', hint: '' });
+  const long = `${'word '.repeat(30)}end`;
+  const c = cellText(long);
+  assert.equal(c.flat, long.replace(/ +/g, ' '));
+  assert.equal(c.hint, c.flat);
+  assert.equal(cellText('x'.repeat(700)).flat.length, 700);
+  assert.equal(cellText('x'.repeat(700)).hint.length, 600);
 });

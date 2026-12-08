@@ -1,13 +1,14 @@
 // Saved-record comparison UI. Pinning keeps an ID (not stale values) for this panel's session; comparison rereads it.
 import { exec, isExecError } from '../../extension/run-in-tab.ts';
-import { _t, N_, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageRecordSelection } from '../../injected/record-selection.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, sessionInfo } from '../../odoo/reads.ts';
-import { countText } from '../../ui/cards.ts';
+import { FIELDS } from '../../ui/parts.ts';
 import { copyable, empty, errBox, loading, odooLink, pill } from '../../ui/components.ts';
+import { filterBar } from '../../ui/parts.ts';
 import { templates } from '../../ui/template.ts';
 import { compareRows, comparisonScope, pinForScope, validateCompareIds, type ComparisonCell, type PinnedRecord } from './record.compare.logic.ts';
 import { readComparisonRecords, type ComparedRecord } from './record.data.ts';
@@ -97,7 +98,7 @@ export function comparisonPanel(state: PageState, context: OdooContext, current:
     busy = true;
     sync();
     refs.status.replaceChildren();
-    refs.output.replaceChildren(loading());
+    refs.output.replaceChildren(loading('rows')); // a table of the records' fields
     try {
       const snapshot = await screen();
       if (!fresh()) return;
@@ -127,9 +128,14 @@ export function comparisonPanel(state: PageState, context: OdooContext, current:
 
 function comparisonMatrix(fields: FieldsGet, records: ComparedRecord[], origin: string, model: string): HTMLElement {
   const { root, refs } = tpl('comparison-matrix', {
-    search: HTMLInputElement, differences: HTMLButtonElement, count: HTMLSpanElement,
-    columns: HTMLTableRowElement, rows: HTMLTableSectionElement, notes: HTMLDivElement, empty: HTMLDivElement,
+    root: HTMLDivElement, differences: HTMLButtonElement, wrap: HTMLDivElement,
+    columns: HTMLTableRowElement, rows: HTMLTableSectionElement, notes: HTMLDivElement,
   });
+  let differences = false;
+  const f = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label or type'), key: 'record.compare' }, count: FIELDS, chips: [refs.differences],
+    noneText: () => _t('These records hold the same values.') });
+  refs.root.prepend(f.bar);
+  refs.wrap.before(f.none); // a filter hiding every field: said in the table's place
   for (const record of records) {
     const { cell, head, name, status } = tpl('comparison-column', { cell: HTMLTableCellElement, head: HTMLSpanElement, name: HTMLSpanElement, status: HTMLSpanElement }).refs;
     const label = record.values.display_name || record.values.name;
@@ -147,9 +153,8 @@ function comparisonMatrix(fields: FieldsGet, records: ComparedRecord[], origin: 
       refs.notes.append(empty(_t('Record #%s: could not read the size of %s.', record.id, Object.keys(record.fieldErrors!).join(', '))));
     }
   }
-  let differences = false;
   const render = () => {
-    const rows = compareRows(fields, records, refs.search.value, differences);
+    const rows = compareRows(fields, records, f.input.value, differences);
     refs.rows.replaceChildren(...rows.map(({ name, field, cells, status }) => {
       const { row, field: heading, label, equality } = tpl('comparison-row', {
         row: HTMLTableRowElement, field: HTMLSpanElement, label: HTMLDivElement, equality: HTMLSpanElement,
@@ -173,10 +178,9 @@ function comparisonMatrix(fields: FieldsGet, records: ComparedRecord[], origin: 
       }
       return row;
     }));
-    refs.count.textContent = countText(rows.length, Object.keys(fields).length, N_('%s fields'), N_('%s/%s fields'));
-    refs.empty.hidden = rows.length > 0;
+    f.count(rows.length, Object.keys(fields).length);
   };
-  refs.search.addEventListener('input', render);
+  f.input.addEventListener('input', render);
   refs.differences.addEventListener('click', () => {
     differences = !differences;
     refs.differences.setAttribute('aria-pressed', String(differences));

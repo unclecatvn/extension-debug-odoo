@@ -6,21 +6,23 @@
 //            brings and the ones bringing it; its ACLs (model × operations); its record rules (a rule opens its domain
 //            as written and as evaluated for the user); its users (a click looks at that user); what adding it to the
 //            user would open on other models.
-// Below the list: copying the compared user's groups (previewed) and the user's risks. Writing groups needs Access
-// Rights (base.group_erp_manager): asked to confirm, a refusal shows here.
+// Below the list, a section each: copying the compared user's groups (previewed), the user's risks. Writing groups
+// needs Access Rights (base.group_erp_manager): asked to confirm, a refusal shows here.
 import type { Json } from '../../contracts/json.ts';
-import { _t } from '../../i18n/i18n.ts';
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
-import { fill, filterBox, rememberedOpen } from '../../ui/cards.ts';
+import { fill, part, section } from '../../ui/sections.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
-import { frag, note, segmented } from '../../ui/parts.ts';
+import { box, button, filterBar, frag, note, plainList, segmented, title } from '../../ui/parts.ts';
 import {
   aclRows, evaluateFor, groupDetail, groupGraph, readAllRules, readModels, usersPerGroup, writeGroups, type GroupGraph, type Simulated,
 } from './security.data.ts';
 import { byApp, copyGroups, directGroups, impliedBy, newGrants, shortGroupName, userRisks, type AclRow } from './security.logic.ts';
 import { afterWrite, stopTrying, tryGroup, type SecurityCtx } from './security.state.ts';
-import { box, button, domainDetail, errBoxTo, findings, mark, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
+import { domainDetail, errBoxTo, findings, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
+import { confirmAction } from '../../ui/dialog.ts';
+import { tablePane } from '../../ui/lists.ts';
 
 const SHOWN_USERS = 60;
 
@@ -34,16 +36,15 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     const rulesPer = new Map<number, number>();
     for (const r of rules ?? []) for (const g of r.groups) rulesPer.set(g, (rulesPer.get(g) ?? 0) + 1);
     const held = (id: number) => people.some((u) => u.groupIds.has(id));
-    const opened = c.s.group != null && graph.byId.has(c.s.group) ? c.s.group
-      : graph.all.find((g) => directOf(sim, graph, c).has(g.id))?.id ?? graph.all[0]?.id;
+    const chosen = c.s.group != null && graph.byId.has(c.s.group); // by the user: kept when the tab is drawn again
+    const opened = chosen ? c.s.group : graph.all.find((g) => directOf(sim, graph, c).has(g.id))?.id ?? graph.all[0]?.id;
 
-    const md = tpl('groups-md', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-    md.pane.append(note(_t('Pick a group to see its rights, rules and users.')));
+    const md = tablePane(_t('Pick a group to see its rights, rules and users.'));
     const num = (n: number | undefined) => (n ? String(n) : '·');
     // applications folded (but the one holding the group opened): their title says how many groups, how many the user has
     const table = matrix(_t('Group'), [...people.map((u) => u.user.name), 'ACL', _t('Rules'), _t('Users')], byApp(graph.all).map(({ app, groups }) => ({
       title: app || _t('Other'),
-      note: [_t('%s groups', groups.length), ...people.map((u) => {
+      note: [plural(groups.length, N_('%s group'), N_('%s groups')), ...people.map((u) => {
         const n = groups.filter((g) => u.groupIds.has(g.id)).length;
         return n ? _t('%s has %s', u.user.name, n) : '';
       })].filter(Boolean).join(' · '),
@@ -55,26 +56,23 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
         tags: held(g.id) ? ['held'] : [],
         kind: sim.groupIds.has(g.id) ? undefined : 'off',
         cells: [...status.map((s): Cell => s(g.id)), num(aclModels?.get(g.id)), num(rulesPer.get(g.id)), num(users.get(g.id))],
-        open: g.id === opened,
+        open: g.id === opened && (chosen || 'default'), // else the user's first group fills the pane beside the list, not the narrow panel
+        choose: (on) => { c.s.group = on ? g.id : null; },
         detail: () => detail(g.id),
       })),
-    })), -1, false, md.pane);
+    })), -1, false, md.pane, [people.length, people.length + 1, people.length + 2]); // ACL, Rules, Users
     md.list.append(table);
 
     // filter: the users' groups, or all of them
-    const { bar } = tpl('toolbar', { bar: HTMLDivElement }).refs;
-    const { text: count } = tpl('count', { text: HTMLSpanElement }).refs;
-    const f = filterBox([], _t('Filter groups…'));
     const apply = () => {
       const q = f.input.value.trim();
-      const n = filterMatrix(table, q, (r) => c.s.allGroups || !!q || r.dataset.tags === 'held');
-      count.textContent = _t('%s groups', n);
+      f.count(filterMatrix(table, q, (r) => c.s.allGroups || !!q || r.dataset.tags === 'held'), graph.all.length);
     };
-    f.input.addEventListener('input', apply);
     const scope = () => segmented([['mine', other ? _t('Their groups') : _t('Groups of %s', sim.user.name)], ['all', _t('All groups')]],
       c.s.allGroups ? 'all' : 'mine', (v) => { c.s.allGroups = v === 'all'; apply(); });
     let seg = scope();
-    bar.append(f.input, seg, count);
+    const f = filterBar({ field: { placeholder: _t('Filter groups'), hint: _t('Group or application'), key: 'security.groups' }, count: [N_('%s group'), N_('%s groups'), N_('%s of %s groups')], oneOf: seg });
+    f.input.addEventListener('input', apply);
     apply();
 
     /** Opens another group (from a link in a detail): shown in the list first if filtered out. */
@@ -83,7 +81,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       if (!tr) return;
       if (tr.hidden || tr.closest('tbody')?.hidden) { // filtered out: every group shows
         c.s.allGroups = true;
-        f.input.value = '';
+        f.field.set('');
         const next = scope();
         seg.replaceWith(next);
         seg = next;
@@ -95,7 +93,6 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     };
 
     async function detail(id: number): Promise<Node> {
-      c.s.group = id;
       const g = graph.byId.get(id)!;
       const d = await groupDetail(id, c.a);
       const h = tpl('group-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, comment: HTMLDivElement, status: HTMLDivElement, actions: HTMLDivElement }).refs;
@@ -120,18 +117,18 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
         title(_t('Brought by (groups implying it)')), box(...links(broughtBy))));
 
       // its ACLs
-      parts.push(fold('acl', _t('Access rights (ACL)'), d.acls ? _t('%s models', d.acls.length) : '', async () => {
+      parts.push(fold('acl', _t('Access rights (ACL)'), d.acls ? plural(d.acls.length, N_('%s model'), N_('%s models')) : '', async () => {
         if (!d.acls) return note(_t('Reading the ACLs needs Access Rights (base.group_erp_manager).'));
         if (!d.acls.length) return note(_t('This group grants no ACL of its own.'));
         const tech = new Map(((await readModels([...new Set(d.acls.flatMap((a) => (a.model_id ? [a.model_id[0]] : [])))])) ?? []).map((m) => [m.id, m.model]));
         const rows: MxRow[] = d.acls.filter((a) => a.model_id).sort((x, y) => (x.model_id ? x.model_id[1] : '').localeCompare(y.model_id ? y.model_id[1] : ''))
           .map((a) => ({ label: [a.model_id ? a.model_id[1] : '?'], sub: a.model_id ? tech.get(a.model_id[0]) : undefined,
             cells: MODES.map((m) => (a[`perm_${m}`] ? { v: true, title: _t('This group may %s', modeLabel(m).toLowerCase()) } : { v: 'na' as const, title: _t('Not granted by this group') })) }));
-        return matrix(_t('Model'), modeHeads(), [{ rows }]);
+        return marksTable(_t('Model'), modeHeads(), [{ rows }]);
       }));
 
       // its record rules, their domains evaluated for the user
-      parts.push(fold('rules', _t('Record rules'), d.rules ? _t('%s rules', d.rules.length) : '', async () => {
+      parts.push(fold('rules', _t('Record rules'), d.rules ? plural(d.rules.length, N_('%s rule'), N_('%s rules')) : '', async () => {
         if (!d.rules) return note(_t('Reading the rules needs Access Rights (base.group_erp_manager).'));
         if (!d.rules.length) return note(_t('This group carries no record rule.'));
         const evaluated = await evaluateFor(sim, d.rules, c.a);
@@ -140,12 +137,12 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
           cells: MODES.map((m) => (r[`perm_${m}`] ? { v: true, title: _t('The rule covers this operation') } : { v: 'na' as const, title: _t('The rule doesn\'t cover this operation') })),
           detail: () => domainDetail(r.domain_force || '[]', evaluated.get(r.id)),
         }));
-        return frag(matrix(_t('Rule'), modeHeads(), [{ rows }]),
+        return frag(marksTable(_t('Rule'), modeHeads(), [{ rows }]),
           legend(_t('A record must match every global rule and one of the user\'s group rules. Click a rule for its domain, evaluated for %s.', sim.user.name)));
       }));
 
       // its users
-      parts.push(fold('users', _t('Users'), _t('%s users', d.users.length), () => (d.users.length ? box(
+      parts.push(fold('users', _t('Users'), plural(d.users.length, N_('%s user'), N_('%s users')), () => (d.users.length ? box(
         box(...d.users.slice(0, SHOWN_USERS).map((u) => button(u.name, () => { c.s.uid = u.id; c.s.tried.clear(); c.s.baseline = null; c.s.companies = null; c.rerender(); }, 'chip',
           _t('%s · look at this user', u.login)))),
         d.users.length > SHOWN_USERS && note(_t('… and %s more', d.users.length - SHOWN_USERS))) : note(_t('No user.')))));
@@ -162,28 +159,24 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       return box(...parts);
     }
 
-    return frag(bar, md.root,
-      legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')),
-      out, other && copyBlock(sim, other, graph, c, out), title(_t('Risks of %s', sim.user.name)), findings(userRisks(sim.user, sim.has)));
-  });
+    // the list, a section with no title (its filter bar says what it is; what a write answers under it), then a section per task
+    const list = section('', [f.bar, f.none, md.root,
+      legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')), out]);
+    return frag(list.root, other && copyBlock(sim, other, graph, c, out),
+      section(_t('Risks of %s', sim.user.name), [findings(userRisks(sim.user, sim.has))]).root);
+  }, 'rows');
 }
 
 const legend = (text: string) => { const n = note(text); n.classList.add('legend'); return n; };
 
-/** A part of the group opened: folded unless the user left it open last time (remembered per part), its content
- * built on the first opening. */
+/** A part of the group opened: a section folding by its title line (sections.ts → part), folded unless the user left it
+ * open last time (remembered per part), its content built on the first opening. */
 function fold(key: string, name: string, count: string, build: () => Node | Promise<Node>): HTMLElement {
-  const r = tpl('fold', { title: HTMLSpanElement, count: HTMLSpanElement, body: HTMLDivElement }).refs;
-  const d = r.title.closest('details')!;
-  r.title.textContent = name;
-  r.count.textContent = count ? ` · ${count}` : '';
-  const state = rememberedOpen(`security:group-${key}`, false);
-  let built = false;
-  const load = () => { if (d.open && !built) { built = true; fill(r.body, build); } };
-  d.addEventListener('toggle', () => { state.remember(d.open); load(); });
-  d.open = state.open;
-  load();
-  return d;
+  const p = part(box(), key, name, false, `security:group-${key}`); // put in the pane's box by the caller, in its order
+  if (count) p.note.textContent = count;
+  else p.note.remove();
+  p.lazy(() => fill(p.body, build));
+  return p.part;
 }
 
 const directOf = (u: Simulated, graph: GroupGraph, c: SecurityCtx) =>
@@ -221,12 +214,12 @@ function actions(sim: Simulated, id: number, graph: GroupGraph, c: SecurityCtx, 
   if (sim.real.has(id)) {
     const implied = impliedBy(sim.real, (g) => graph.implied(g)).has(id);
     if (!directOf(sim, graph, c).has(id) || implied) return [note(_t('To take it away, remove the group bringing it.'))];
-    return [button(_t('Remove from %s', sim.user.name), () => { if (confirm(_t('Remove %s from %s?', name, sim.user.name))) write(c, out, sim.user.id, [[3, id]]); })];
+    return [button(_t('Remove from %s', sim.user.name), async () => { if (await confirmAction(_t('Remove %s from %s?', name, sim.user.name), _t('Remove'))) write(c, out, sim.user.id, [[3, id]]); })];
   }
   if (sim.groupIds.has(id)) return [];
   return [
     button(_t('Try on %s', sim.user.name), () => void tryGroup(c, id), 'chip', _t('Simulate this group in every view, nothing is written')),
-    button(_t('Add to %s', sim.user.name), () => { if (confirm(_t('Add %s to %s?', name, sim.user.name))) write(c, out, sim.user.id, [[4, id]]); }),
+    button(_t('Add to %s', sim.user.name), async () => { if (await confirmAction(_t('Add %s to %s?', name, sim.user.name), _t('Add to %s', sim.user.name))) write(c, out, sim.user.id, [[4, id]]); }),
   ];
 }
 
@@ -240,11 +233,11 @@ function modelsPerGroup(rows: readonly AclRow[]): Map<number, number> {
   return new Map([...sets].map(([g, s]) => [g, s.size]));
 }
 
-/** The compared user's groups copied onto this one, previewed as a table: what is added, what is removed. */
+/** The compared user's groups copied onto this one, previewed as a section of a table: what is added, what is removed. */
 function copyBlock(sim: Simulated, other: Simulated, graph: GroupGraph, c: SecurityCtx, out: HTMLElement): Node | null {
   const add = copyGroups(sim.user.write, other.user.write, 'add');
   const same = copyGroups(sim.user.write, other.user.write, 'same');
-  if (!same.adds.length && !same.removes.length) return frag(title(_t('Copy the groups of %s', other.user.name)), note(_t('Same groups set on both.')));
+  if (!same.adds.length && !same.removes.length) return section(_t('Copy the groups of %s', other.user.name), [note(_t('Same groups set on both.'))]).root;
   const rows: MxRow[] = [
     ...same.adds.map((id): MxRow => ({ label: [graph.name(id)], cells: [{ v: true, plus: true, title: _t('Added') }] })),
     ...same.removes.map((id): MxRow => ({ label: [graph.name(id)], cells: [{ v: false, title: _t('Removed by "Make them the same", kept by "Add only the missing ones"') }] })),
@@ -256,9 +249,9 @@ function copyBlock(sim: Simulated, other: Simulated, graph: GroupGraph, c: Secur
     sim.user.share !== other.user.share && _t('Warning: the user type changes (one is a portal user, the other is not).'),
   ].filter((x) => x !== false).join('\n');
   const actionsRow = box(
-    add.adds.length > 0 && button(_t('Add only the missing ones (%s)', add.adds.length), () => { if (confirm(confirmText(add))) write(c, out, sim.user.id, add.commands); }),
-    button(_t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length), () => { if (confirm(confirmText(same))) write(c, out, sim.user.id, same.commands); }),
+    add.adds.length > 0 && button(_t('Add only the missing ones (%s)', add.adds.length), async () => { if (await confirmAction(confirmText(add), _t('Add only the missing ones (%s)', add.adds.length))) write(c, out, sim.user.id, add.commands); }),
+    button(_t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length), async () => { if (await confirmAction(confirmText(same), _t('Make them the same (+%s, −%s)', same.adds.length, same.removes.length))) write(c, out, sim.user.id, same.commands); }),
   );
   actionsRow.className = 'row';
-  return frag(title(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name)), matrix(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow);
+  return section(_t('Copy the groups of %s onto %s', other.user.name, sim.user.name), [marksTable(_t('Group set on the user'), [_t('Change')], [{ rows }]), actionsRow]).root;
 }
