@@ -1244,6 +1244,10 @@ msgstr "押すとコードの下、押さないと横に表示。結果のタブ
 msgid "Result below the code"
 msgstr "結果をコードの下に表示"
 
+#: src/features/code/code.editor.ts:70
+msgid "Copy the code"
+msgstr "コードをコピー"
+
 #: src/features/code/code.history.ts:21
 #: src/features/code/code.result.ts:293
 #: src/features/view/view.overview.ts:58
@@ -1408,11 +1412,14 @@ msgid "Copy as CSV, Markdown or JSON"
 msgstr "CSV、Markdown、JSON としてコピー"
 
 #: src/features/code/code.result.ts:142
+#: src/features/record/record.tab.ts:73
+#: src/features/rpc/rpc.tab.ts:222
+#: src/features/security/security.system.ts:60
 msgid "Copy JSON"
 msgstr "JSON をコピー"
 
 #: src/features/code/code.result.ts:145
-#: src/features/view/view.tpl.html:34
+#: src/ui/components.ts:102
 msgid "Copy"
 msgstr "コピー"
 
@@ -1709,7 +1716,7 @@ msgstr "Odoo のサンドボックス：`import` 不可、`__dunder__` 名は不
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:79
+#: src/features/view/view.tpl.html:77
 msgid "Read-only"
 msgstr "読み取り専用"
 
@@ -2719,6 +2726,12 @@ msgstr "作成者"
 msgid "last updated by"
 msgstr "最終更新者"
 
+#: src/features/record/record.tab.ts:71
+#: src/features/view/view.arch.ts:22
+#: src/features/view/view.composition.ts:138
+msgid "Copy XML"
+msgstr "XML をコピー"
+
 #: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "クリックで値をコピー"
@@ -2766,7 +2779,7 @@ msgid "Relational"
 msgstr "リレーション"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:80
+#: src/features/view/view.tpl.html:78
 msgid "Required"
 msgstr "必須"
 
@@ -4168,7 +4181,7 @@ msgstr "ページ上のテキストをクリック…（Esc でキャンセル�
 
 #: src/features/translations/translations.find.ts:42
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:38
 msgid "Pick on Page"
 msgstr "ページで選択"
 
@@ -4586,16 +4599,16 @@ msgstr "ドメイン"
 msgid "Full action (JSON)"
 msgstr "アクション全体 (JSON)"
 
-#: src/features/view/view.arch.ts:13
+#: src/features/view/view.arch.ts:14
 msgid "Final XML"
 msgstr "最終 XML"
 
-#: src/features/view/view.arch.ts:17
+#: src/features/view/view.arch.ts:18
 #: src/features/view/view.composition.ts:51
 msgid "No %s view."
 msgstr "%s ビューがありません。"
 
-#: src/features/view/view.arch.ts:19
+#: src/features/view/view.arch.ts:21
 msgid "View #%s with all extensions applied, as the webclient gets it: elements of groups you're not in are removed."
 msgstr "すべての拡張を適用したビュー #%s（Web クライアントが受け取る形）：所属していないグループの要素は除去されています。"
 
@@ -4649,51 +4662,51 @@ msgstr "変更 (%s)"
 msgid "Restricted to groups (%s)"
 msgstr "グループで制限（%s）"
 
-#: src/features/view/view.composition.ts:144
+#: src/features/view/view.composition.ts:138
 msgid "Its own XML (view #%s)"
 msgstr "自身の XML（ビュー #%s）"
 
-#: src/features/view/view.composition.ts:151
+#: src/features/view/view.composition.ts:145
 msgid "base view · %s field"
 msgstr "基本ビュー · %s 個のフィールド"
 
-#: src/features/view/view.composition.ts:151
+#: src/features/view/view.composition.ts:145
 msgid "base view · %s fields"
 msgstr "基本ビュー · %s 個のフィールド"
 
-#: src/features/view/view.composition.ts:153
+#: src/features/view/view.composition.ts:147
 msgid "+%s field"
 msgstr "+%s フィールド"
 
-#: src/features/view/view.composition.ts:153
+#: src/features/view/view.composition.ts:147
 msgid "+%s fields"
 msgstr "+%s フィールド"
 
-#: src/features/view/view.composition.ts:154
+#: src/features/view/view.composition.ts:148
 msgid "%s moved"
 msgstr "%s 個移動"
 
-#: src/features/view/view.composition.ts:155
+#: src/features/view/view.composition.ts:149
 msgid "%s attribute changed"
 msgstr "%s 個の属性を変更"
 
-#: src/features/view/view.composition.ts:155
+#: src/features/view/view.composition.ts:149
 msgid "%s attributes changed"
 msgstr "%s 個の属性を変更"
 
-#: src/features/view/view.composition.ts:156
+#: src/features/view/view.composition.ts:150
 msgid "%s removed"
 msgstr "%s 個削除"
 
-#: src/features/view/view.composition.ts:157
+#: src/features/view/view.composition.ts:151
 msgid "+%s element"
 msgstr "+%s 要素"
 
-#: src/features/view/view.composition.ts:157
+#: src/features/view/view.composition.ts:151
 msgid "+%s elements"
 msgstr "+%s 要素"
 
-#: src/features/view/view.composition.ts:159
+#: src/features/view/view.composition.ts:153
 msgid "changes nothing visible"
 msgstr "表示上の変更なし"
 
@@ -4900,35 +4913,35 @@ msgstr "検索ビュー：%s"
 
 #: src/features/view/view.tpl.html:17
 #: src/features/view/view.tpl.html:24
-#: src/features/view/view.tpl.html:70
+#: src/features/view/view.tpl.html:68
 msgid "Show this line in the view's own XML"
 msgstr "ビュー自身の XML でこの行を表示"
 
-#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:38
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Odoo ページ上のフィールドをクリック（Esc でキャンセル）"
 
-#: src/features/view/view.tpl.html:48
+#: src/features/view/view.tpl.html:46
 msgid "Current state"
 msgstr "現在の状態"
 
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:48
 msgid "Changes by view"
 msgstr "ビューごとの変更"
 
-#: src/features/view/view.tpl.html:52
+#: src/features/view/view.tpl.html:50
 msgid "Who can see it"
 msgstr "閲覧できるユーザー"
 
-#: src/features/view/view.tpl.html:77
+#: src/features/view/view.tpl.html:75
 msgid "Hidden"
 msgstr "非表示"
 
-#: src/features/view/view.tpl.html:78
+#: src/features/view/view.tpl.html:76
 msgid "Not shown"
 msgstr "未表示"
 
-#: src/features/view/view.tpl.html:81
+#: src/features/view/view.tpl.html:79
 msgid "Expression error"
 msgstr "式エラー"
 
@@ -4968,11 +4981,11 @@ msgstr "読み込み中…"
 msgid "Clear Filter"
 msgstr "絞り込みをクリア"
 
-#: src/ui/components.tpl.html:218
+#: src/ui/components.tpl.html:222
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/components.ts:153
+#: src/ui/components.ts:160
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s を開く"
 

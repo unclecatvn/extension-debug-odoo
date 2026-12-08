@@ -11,7 +11,7 @@ import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
 import { block, FIELDS } from '../../ui/cards.ts';
-import { breakable, copyable, copyText, empty, errBox, listHead, odooLink, pill, pre } from '../../ui/components.ts';
+import { breakable, copyable, copyText, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { expandable } from '../../ui/lists.ts';
@@ -68,9 +68,9 @@ const irFields = (model: string): Promise<{ rows: IrModelField[]; error?: unknow
 /** A field's value once its row opens, as fits its type (record.logic.ts → valueDisplay). */
 function valueView(type: string, v: unknown): Node {
   const how = valueDisplay(type, v);
-  if (how === 'code') return xmlCode(v as string).root;
-  if (how === 'text') return pre(v as string);
-  return jsonView(v);
+  if (how === 'code') return withCopy(xmlCode(v as string).root, () => v as string, _t('Copy XML'));
+  if (how === 'text') return withCopy(pre(v as string), () => v as string);
+  return withCopy(jsonView(v), () => JSON.stringify(v, null, 2), _t('Copy JSON'));
 }
 
 function note(text: string) {

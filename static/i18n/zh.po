@@ -1244,6 +1244,10 @@ msgstr "按下时在代码下方，否则在旁边。也可以拖动结果的标
 msgid "Result below the code"
 msgstr "结果显示在代码下方"
 
+#: src/features/code/code.editor.ts:70
+msgid "Copy the code"
+msgstr "复制代码"
+
 #: src/features/code/code.history.ts:21
 #: src/features/code/code.result.ts:293
 #: src/features/view/view.overview.ts:58
@@ -1408,11 +1412,14 @@ msgid "Copy as CSV, Markdown or JSON"
 msgstr "复制为 CSV、Markdown 或 JSON"
 
 #: src/features/code/code.result.ts:142
+#: src/features/record/record.tab.ts:73
+#: src/features/rpc/rpc.tab.ts:222
+#: src/features/security/security.system.ts:60
 msgid "Copy JSON"
 msgstr "复制 JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/features/view/view.tpl.html:34
+#: src/ui/components.ts:102
 msgid "Copy"
 msgstr "复制"
 
@@ -1709,7 +1716,7 @@ msgstr "Odoo 沙箱：不能 `import`，不能用 `__dunder__` 名称"
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:79
+#: src/features/view/view.tpl.html:77
 msgid "Read-only"
 msgstr "只读"
 
@@ -2719,6 +2726,12 @@ msgstr "创建人"
 msgid "last updated by"
 msgstr "最后更新人"
 
+#: src/features/record/record.tab.ts:71
+#: src/features/view/view.arch.ts:22
+#: src/features/view/view.composition.ts:138
+msgid "Copy XML"
+msgstr "复制 XML"
+
 #: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "单击复制值"
@@ -2766,7 +2779,7 @@ msgid "Relational"
 msgstr "关系"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:80
+#: src/features/view/view.tpl.html:78
 msgid "Required"
 msgstr "必填"
 
@@ -4168,7 +4181,7 @@ msgstr "单击页面上的文本…（按 Esc 取消）"
 
 #: src/features/translations/translations.find.ts:42
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:38
 msgid "Pick on Page"
 msgstr "在页面上选取"
 
@@ -4586,16 +4599,16 @@ msgstr "域"
 msgid "Full action (JSON)"
 msgstr "完整动作 (JSON)"
 
-#: src/features/view/view.arch.ts:13
+#: src/features/view/view.arch.ts:14
 msgid "Final XML"
 msgstr "最终 XML"
 
-#: src/features/view/view.arch.ts:17
+#: src/features/view/view.arch.ts:18
 #: src/features/view/view.composition.ts:51
 msgid "No %s view."
 msgstr "没有 %s 视图。"
 
-#: src/features/view/view.arch.ts:19
+#: src/features/view/view.arch.ts:21
 msgid "View #%s with all extensions applied, as the webclient gets it: elements of groups you're not in are removed."
 msgstr "应用了所有扩展的视图 #%s，即 webclient 实际拿到的结果：你不属于的群组的元素已被移除。"
 
@@ -4649,51 +4662,51 @@ msgstr "改动 (%s)"
 msgid "Restricted to groups (%s)"
 msgstr "限定群组 (%s)"
 
-#: src/features/view/view.composition.ts:144
+#: src/features/view/view.composition.ts:138
 msgid "Its own XML (view #%s)"
 msgstr "自身 XML（视图 #%s）"
 
-#: src/features/view/view.composition.ts:151
+#: src/features/view/view.composition.ts:145
 msgid "base view · %s field"
 msgstr "基础视图 · %s 个字段"
 
-#: src/features/view/view.composition.ts:151
+#: src/features/view/view.composition.ts:145
 msgid "base view · %s fields"
 msgstr "基础视图 · %s 个字段"
 
-#: src/features/view/view.composition.ts:153
+#: src/features/view/view.composition.ts:147
 msgid "+%s field"
 msgstr "+%s 个字段"
 
-#: src/features/view/view.composition.ts:153
+#: src/features/view/view.composition.ts:147
 msgid "+%s fields"
 msgstr "+%s 个字段"
 
-#: src/features/view/view.composition.ts:154
+#: src/features/view/view.composition.ts:148
 msgid "%s moved"
 msgstr "移动 %s 个"
 
-#: src/features/view/view.composition.ts:155
+#: src/features/view/view.composition.ts:149
 msgid "%s attribute changed"
 msgstr "更改 %s 个属性"
 
-#: src/features/view/view.composition.ts:155
+#: src/features/view/view.composition.ts:149
 msgid "%s attributes changed"
 msgstr "更改 %s 个属性"
 
-#: src/features/view/view.composition.ts:156
+#: src/features/view/view.composition.ts:150
 msgid "%s removed"
 msgstr "移除 %s 个"
 
-#: src/features/view/view.composition.ts:157
+#: src/features/view/view.composition.ts:151
 msgid "+%s element"
 msgstr "+%s 个元素"
 
-#: src/features/view/view.composition.ts:157
+#: src/features/view/view.composition.ts:151
 msgid "+%s elements"
 msgstr "+%s 个元素"
 
-#: src/features/view/view.composition.ts:159
+#: src/features/view/view.composition.ts:153
 msgid "changes nothing visible"
 msgstr "没有可见的改动"
 
@@ -4900,35 +4913,35 @@ msgstr "搜索：%s"
 
 #: src/features/view/view.tpl.html:17
 #: src/features/view/view.tpl.html:24
-#: src/features/view/view.tpl.html:70
+#: src/features/view/view.tpl.html:68
 msgid "Show this line in the view's own XML"
 msgstr "在视图自身的 XML 中显示此行"
 
-#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:38
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "单击 Odoo 页面上的字段（按 Esc 取消）"
 
-#: src/features/view/view.tpl.html:48
+#: src/features/view/view.tpl.html:46
 msgid "Current state"
 msgstr "当前状态"
 
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:48
 msgid "Changes by view"
 msgstr "各视图的改动"
 
-#: src/features/view/view.tpl.html:52
+#: src/features/view/view.tpl.html:50
 msgid "Who can see it"
 msgstr "谁能看到"
 
-#: src/features/view/view.tpl.html:77
+#: src/features/view/view.tpl.html:75
 msgid "Hidden"
 msgstr "隐藏"
 
-#: src/features/view/view.tpl.html:78
+#: src/features/view/view.tpl.html:76
 msgid "Not shown"
 msgstr "未显示"
 
-#: src/features/view/view.tpl.html:81
+#: src/features/view/view.tpl.html:79
 msgid "Expression error"
 msgstr "表达式错误"
 
@@ -4968,11 +4981,11 @@ msgstr "正在加载…"
 msgid "Clear Filter"
 msgstr "清除筛选"
 
-#: src/ui/components.tpl.html:218
+#: src/ui/components.tpl.html:222
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/components.ts:153
+#: src/ui/components.ts:160
 msgid "Open /odoo/%s"
 msgstr "打开 /odoo/%s"
 

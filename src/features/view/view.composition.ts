@@ -6,7 +6,7 @@ import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { groupNames } from '../../odoo/reads.ts';
 import { fill, part } from '../../ui/cards.ts';
 import { xmlCode, xmlInline, type CodeBlock, type LineMark } from '../../ui/code.ts';
-import { copyable, copyText, details, odooLink, pill } from '../../ui/components.ts';
+import { copyable, details, odooLink, pill, withCopy } from '../../ui/components.ts';
 import { expandable, masterDetail, openByDefault, WIDE } from '../../ui/lists.ts';
 import { fieldSteps, moduleOf, specsOf, type ViewSummary } from './arch.logic.ts';
 import type { ComposedView, Composition } from './view.data.ts';
@@ -135,13 +135,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       }
       out.push(open(details(_t('Restricted to groups (%s)', cv.restricted.length), list)));
     }
-    const { button } = tpl('copy-arch', { button: HTMLButtonElement }).refs;
-    button.addEventListener('click', async () => {
-      await copyText(cv.arch);
-      button.classList.add('copied');
-      setTimeout(() => button.classList.remove('copied'), 1000);
-    });
-    out.push(details(_t('Its own XML (view #%s)', cv.view.id), button, code.root));
+    out.push(details(_t('Its own XML (view #%s)', cv.view.id), withCopy(code.root, () => cv.arch, _t('Copy XML'))));
     return frag(...out);
   }
 }

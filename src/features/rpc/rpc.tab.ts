@@ -10,7 +10,7 @@ import { pageSend } from '../../injected/json-rpc.ts';
 import { methodSignature } from '../../odoo/method-doc.ts';
 import { reportCallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { copyText, errBox, listHead, loading, pill, pre } from '../../ui/components.ts';
+import { copyText, errBox, listHead, loading, pill, pre, withCopy } from '../../ui/components.ts';
 import { editor } from '../../ui/editor.ts';
 import { jsonTokens, openDepthFor } from '../../ui/json.ts';
 import { filterBar, segmented } from '../../ui/parts.ts';
@@ -219,7 +219,7 @@ function cutNote(cut: boolean): Node[] {
 /** A request's parameters or an answer, as fits it: a JSON tree (opening less for a big one), or text when it isn't
  * JSON (a body cut by the recorder, an HTML error page). */
 function readable(v: unknown): Node {
-  return typeof v === 'string' ? pre(v) : jsonView(v, openDepthFor(v));
+  return typeof v === 'string' ? withCopy(pre(v), () => v) : withCopy(jsonView(v, openDepthFor(v)), () => JSON.stringify(v, null, 2), _t('Copy JSON'));
 }
 
 /** New Request: a card above the log, a search_read on the page's model to start from. */

@@ -3,6 +3,7 @@
 // make up this screen.
 import { _t } from '../../i18n/i18n.ts';
 import { block, fill } from '../../ui/cards.ts';
+import { withCopy } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code.ts';
 import { prettyXml } from '../../ui/xml.ts';
 import type { Composition } from './view.data.ts';
@@ -15,9 +16,10 @@ export function archPart(parent: HTMLElement, comps: { type: string; promise: Pr
     const show = (type: string) => fill(slot, async () => {
       const comp = await comps.find((c) => c.type === type)!.promise;
       if (!comp) return note(_t('No %s view.', type));
+      const xml = prettyXml(comp.view.arch);
       // Odoo returns it combined, its indentation a mix of every view's: re-indented to be read
       return frag(note(_t('View #%s with all extensions applied, as the webclient gets it: elements of groups you\'re not in are removed.', comp.view.id)),
-        xmlCode(prettyXml(comp.view.arch)).root);
+        withCopy(xmlCode(xml).root, () => xml, _t('Copy XML')));
     });
     show(comps[0]!.type);
     return frag(comps.length > 1 ? segmented(comps.map((c) => [c.type, c.type] as [string, string]), comps[0]!.type, show) : null, slot);

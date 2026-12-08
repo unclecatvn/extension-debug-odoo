@@ -11,7 +11,7 @@ import { pageGo } from '../../injected/navigation.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import { fill, section } from '../../ui/cards.ts';
-import { copyable, details, empty, odooLink, pre } from '../../ui/components.ts';
+import { copyable, details, empty, odooLink, pre, withCopy } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { split } from '../../ui/lists.ts';
 import { filterBar, frag, note, text } from '../../ui/parts.ts';
@@ -57,7 +57,7 @@ async function session(s: Section): Promise<Node> {
       ['is_admin', i.is_admin], ['is_system', i.is_system],
       ['web.base.url', i['web.base.url']], ['test_mode', !!i.test_mode], // test_mode = odoo.conf test_enable
     ], true),
-    title('user_context'), jsonView(i.user_context, 1),
+    title('user_context'), withCopy(jsonView(i.user_context, 1), () => JSON.stringify(i.user_context, null, 2), _t('Copy JSON')),
     await companies(i.user_companies),
   );
 }

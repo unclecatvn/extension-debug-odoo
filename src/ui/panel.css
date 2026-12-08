@@ -707,7 +707,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .example pre { padding-inline-end: 32px; }
 /* copyButton() (components.ts): an icon at the top right of a block (an SQL query), ✓ once copied; its tooltip: tooltip.ts */
 .copy-btn { position: absolute; top: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
-  border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+  border: 0; border-radius: 4px; background: var(--bg); color: var(--muted); cursor: pointer; } /* the blocks' own background: the code under it hidden */
 .copy-btn:hover, .copy-btn:focus-visible { background: var(--line); color: var(--fg); text-decoration: none; }
 .copy-btn.copied { color: var(--ok); }
 .copy-btn.copied::after { content: none; } /* its own icon turns into the check */
@@ -1533,6 +1533,7 @@ textarea.code { max-height: none; }
 /* the code: the editor's painting with no textarea, its lines always wrapped as the narrow editor's (the number on a
    line's first row), numbers on the pane's edge */
 #code .code-view { border-block: 1px solid var(--line); }
+#code .example > .copy-btn { background: var(--surface); top: 6px; inset-inline-end: 6px; }
 #code .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--in) + 12px); max-height: calc(12lh + 16px); overflow: auto; scrollbar-width: thin; }
 #code .code-view .editor-body:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 #code .code-view .editor-body pre.hl { position: static; overflow: visible; padding: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;

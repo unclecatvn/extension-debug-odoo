@@ -1244,6 +1244,10 @@ msgstr "Sous le code si activé, à côté sinon. Ou faites glisser le résultat
 msgid "Result below the code"
 msgstr "Résultat sous le code"
 
+#: src/features/code/code.editor.ts:70
+msgid "Copy the code"
+msgstr "Copier le code"
+
 #: src/features/code/code.history.ts:21
 #: src/features/code/code.result.ts:293
 #: src/features/view/view.overview.ts:58
@@ -1408,11 +1412,14 @@ msgid "Copy as CSV, Markdown or JSON"
 msgstr "Copier en CSV, Markdown ou JSON"
 
 #: src/features/code/code.result.ts:142
+#: src/features/record/record.tab.ts:73
+#: src/features/rpc/rpc.tab.ts:222
+#: src/features/security/security.system.ts:60
 msgid "Copy JSON"
 msgstr "Copier en JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/features/view/view.tpl.html:34
+#: src/ui/components.ts:102
 msgid "Copy"
 msgstr "Copier"
 
@@ -1709,7 +1716,7 @@ msgstr "bac à sable d'Odoo : pas d'`import`, pas de noms `__dunder__`"
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:79
+#: src/features/view/view.tpl.html:77
 msgid "Read-only"
 msgstr "Lecture seule"
 
@@ -2719,6 +2726,12 @@ msgstr "créé par"
 msgid "last updated by"
 msgstr "mis à jour par"
 
+#: src/features/record/record.tab.ts:71
+#: src/features/view/view.arch.ts:22
+#: src/features/view/view.composition.ts:138
+msgid "Copy XML"
+msgstr "Copier le XML"
+
 #: src/features/record/record.tab.ts:97
 msgid "Click to copy the value"
 msgstr "Cliquer pour copier la valeur"
@@ -2766,7 +2779,7 @@ msgid "Relational"
 msgstr "Relationnel"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:80
+#: src/features/view/view.tpl.html:78
 msgid "Required"
 msgstr "Requis"
 
@@ -4168,7 +4181,7 @@ msgstr "Cliquez sur un texte de la page… (Esc pour annuler)"
 
 #: src/features/translations/translations.find.ts:42
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:38
 msgid "Pick on Page"
 msgstr "Choisir sur la page"
 
@@ -4586,16 +4599,16 @@ msgstr "Domaine"
 msgid "Full action (JSON)"
 msgstr "Action complète (JSON)"
 
-#: src/features/view/view.arch.ts:13
+#: src/features/view/view.arch.ts:14
 msgid "Final XML"
 msgstr "XML final"
 
-#: src/features/view/view.arch.ts:17
+#: src/features/view/view.arch.ts:18
 #: src/features/view/view.composition.ts:51
 msgid "No %s view."
 msgstr "Aucune vue %s."
 
-#: src/features/view/view.arch.ts:19
+#: src/features/view/view.arch.ts:21
 msgid "View #%s with all extensions applied, as the webclient gets it: elements of groups you're not in are removed."
 msgstr "Vue #%s avec toutes les extensions appliquées, telle que le webclient la reçoit : les éléments des groupes dont vous n'êtes pas membre sont retirés."
 
@@ -4649,51 +4662,51 @@ msgstr "Changements (%s)"
 msgid "Restricted to groups (%s)"
 msgstr "Restreint à des groupes (%s)"
 
-#: src/features/view/view.composition.ts:144
+#: src/features/view/view.composition.ts:138
 msgid "Its own XML (view #%s)"
 msgstr "Son propre XML (vue #%s)"
 
-#: src/features/view/view.composition.ts:151
+#: src/features/view/view.composition.ts:145
 msgid "base view · %s field"
 msgstr "vue de base · %s champ"
 
-#: src/features/view/view.composition.ts:151
+#: src/features/view/view.composition.ts:145
 msgid "base view · %s fields"
 msgstr "vue de base · %s champs"
 
-#: src/features/view/view.composition.ts:153
+#: src/features/view/view.composition.ts:147
 msgid "+%s field"
 msgstr "+%s champ"
 
-#: src/features/view/view.composition.ts:153
+#: src/features/view/view.composition.ts:147
 msgid "+%s fields"
 msgstr "+%s champs"
 
-#: src/features/view/view.composition.ts:154
+#: src/features/view/view.composition.ts:148
 msgid "%s moved"
 msgstr "%s déplacés"
 
-#: src/features/view/view.composition.ts:155
+#: src/features/view/view.composition.ts:149
 msgid "%s attribute changed"
 msgstr "%s attribut modifié"
 
-#: src/features/view/view.composition.ts:155
+#: src/features/view/view.composition.ts:149
 msgid "%s attributes changed"
 msgstr "%s attributs modifiés"
 
-#: src/features/view/view.composition.ts:156
+#: src/features/view/view.composition.ts:150
 msgid "%s removed"
 msgstr "%s supprimés"
 
-#: src/features/view/view.composition.ts:157
+#: src/features/view/view.composition.ts:151
 msgid "+%s element"
 msgstr "+%s élément"
 
-#: src/features/view/view.composition.ts:157
+#: src/features/view/view.composition.ts:151
 msgid "+%s elements"
 msgstr "+%s éléments"
 
-#: src/features/view/view.composition.ts:159
+#: src/features/view/view.composition.ts:153
 msgid "changes nothing visible"
 msgstr "ne change rien de visible"
 
@@ -4900,35 +4913,35 @@ msgstr "recherche : %s"
 
 #: src/features/view/view.tpl.html:17
 #: src/features/view/view.tpl.html:24
-#: src/features/view/view.tpl.html:70
+#: src/features/view/view.tpl.html:68
 msgid "Show this line in the view's own XML"
 msgstr "Afficher cette ligne dans le XML propre de la vue"
 
-#: src/features/view/view.tpl.html:40
+#: src/features/view/view.tpl.html:38
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Cliquez sur un champ de la page Odoo (Esc pour annuler)"
 
-#: src/features/view/view.tpl.html:48
+#: src/features/view/view.tpl.html:46
 msgid "Current state"
 msgstr "État actuel"
 
-#: src/features/view/view.tpl.html:50
+#: src/features/view/view.tpl.html:48
 msgid "Changes by view"
 msgstr "Changements par vue"
 
-#: src/features/view/view.tpl.html:52
+#: src/features/view/view.tpl.html:50
 msgid "Who can see it"
 msgstr "Qui peut le voir"
 
-#: src/features/view/view.tpl.html:77
+#: src/features/view/view.tpl.html:75
 msgid "Hidden"
 msgstr "Masqué"
 
-#: src/features/view/view.tpl.html:78
+#: src/features/view/view.tpl.html:76
 msgid "Not shown"
 msgstr "Non affiché"
 
-#: src/features/view/view.tpl.html:81
+#: src/features/view/view.tpl.html:79
 msgid "Expression error"
 msgstr "Erreur d'expression"
 
@@ -4968,11 +4981,11 @@ msgstr "Chargement…"
 msgid "Clear Filter"
 msgstr "Effacer le filtre"
 
-#: src/ui/components.tpl.html:218
+#: src/ui/components.tpl.html:222
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/ui/components.ts:153
+#: src/ui/components.ts:160
 msgid "Open /odoo/%s"
 msgstr "Ouvrir /odoo/%s"
 

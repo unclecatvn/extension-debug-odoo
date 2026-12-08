@@ -98,6 +98,13 @@ export function copyButton(text: () => string, hint: string): HTMLButtonElement 
   return button;
 }
 
+/** `block` (code, JSON, text to read) with copyButton at its top right: copying `text()`, `hint` its name. */
+export function withCopy(block: HTMLElement, text: () => string, hint = _t('Copy')): HTMLElement {
+  const { box } = tpl('copy-wrap', { box: HTMLDivElement }).refs;
+  box.append(block, copyButton(text, hint));
+  return box;
+}
+
 /** What a wait looks like (docs/UI.md → States and feedback): lines of text, or the rows of a list or table. */
 export type Wait = 'text' | 'rows';
 /** A skeleton in the shape of what is coming, shown only once the wait passes 0.3 s; "Loading…" to a screen reader. */
