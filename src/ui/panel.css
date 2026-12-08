@@ -598,10 +598,9 @@ summary:hover { color: var(--fg); }
 .copy { border: 0; background: none; padding: 0; color: inherit; cursor: copy; text-align: start; overflow-wrap: anywhere; }
 .copy:hover { text-decoration: underline dotted; }
 
-/* toolbar popup + options page (entrypoints/popup/): a short settings sheet, not the panel. Groups of rows, each group a
-   block of the surface on the canvas (the one place a block is rounded, docs/UI.md → Shape), a hairline between its rows,
-   its title over it as a muted caption. One edge for every text: 24px from the popup's side (the block 12px in, its rows
-   12px in again); the header and the blocks' own sides on the 12px edge. */
+/* toolbar popup + options page (entrypoints/popup/): a short settings sheet in the narrow panel's blocks: each group a
+   .section (above: the surface edge to edge, a rule over and under, 12px apart, a 36px title line in the accent), its
+   body's rows bands to the sides with a hairline between them. One edge for every text: 12px (--in) from the popup's side. */
 .pop-head strong { font-size: var(--fs-md); font-weight: 600; letter-spacing: -.01em; }
 .popup .seg { display: flex; }
 .popup .seg button { flex: 1; padding: 4px 8px; font-size: var(--fs-sm); }
@@ -610,22 +609,23 @@ body.popup { width: 320px; height: auto; display: block; padding: 0 0 12px; back
 .pop-head { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pop-head > #version { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 
-/* a group: its caption (and at its end the group's one action: Shortcuts' Change), then its block */
-.pop-group { margin: 12px 12px 0; }
-.pop-group-head { display: flex; align-items: center; gap: 8px; min-height: 24px; padding-inline: 12px 8px; }
-.pop-group-head > h2 { flex: 1; margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
-.pop-card { margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: clip; }
-.pop-card > * + * { border-top: 1px solid var(--line); }
+/* the blocks, 12px under the header and one another (the Change action at the end of Shortcuts' title line: .section-tools) */
+body.popup > .section { margin-top: 12px; --in: 12px; border-top: 1px solid var(--line); } /* a block however wide the options tab is: not the wide panel's band */
+.popup .section-head h3 { font-size: var(--fs-sm); }
+.popup .section-body { padding-block: 12px; }
+/* a body of rows: bands to the sides (not the section body's padding), one hairline between two */
+section.section > .pop-rows { display: block; gap: 0; margin: 0; padding: 0; }
+.pop-rows > * + * { border-top: 1px solid var(--line); }
 
 /* a row: what it is at the start, its control or value at the end; 40px, a 28px control in it */
-.pop-row { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 12px; margin: 0; font-size: var(--fs-sm); }
+.pop-row { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px var(--in); margin: 0; font-size: var(--fs-sm); }
 .pop-row > :first-child { flex: 1; min-width: 0; }
 label.pop-row { cursor: pointer; transition: background-color 150ms; } /* the whole row is the switch's label: a target as wide as the popup */
 label.pop-row:hover { background: var(--hover); }
 
 /* This page: the host on its own line (the block's title), under it the Odoo version's tag and the database, cut with …
    (the whole value in its tooltip); the debug mode the whole width under them */
-.pop-site { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; padding: 12px; }
+.pop-site { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; padding: 12px var(--in); }
 .pop-site::before { grid-area: 1 / 1; --ic: 14px; color: var(--muted); } /* globe, in a column of its own: the line under the host starts under its text */
 .pop-host { grid-area: 1 / 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md); font-weight: 600; }
 .pop-meta { grid-area: 2 / 2; display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: var(--fs-xs); }
@@ -674,8 +674,8 @@ kbd.pop-combo > kbd { display: inline-grid; place-items: center; min-width: 20px
 .pop-link { display: inline-flex; align-items: center; min-height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--accent); font-size: var(--fs-sm); }
 .pop-link:hover { text-decoration: underline; }
 
-/* the tip: one muted line under the blocks, its text on the rows' edge, after the info mark */
-.pop-tip { display: flex; align-items: flex-start; gap: 6px; margin: 12px 24px 0; color: var(--muted); font-size: var(--fs-xs); }
+/* the tip: a block of its own with no title (a section's body alone), one muted line, its text on the rows' edge, after the info mark */
+.pop-tip { display: flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: var(--fs-xs); }
 .pop-tip::before { --ic: 12px; margin-top: 2px; }
 
 .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }

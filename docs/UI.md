@@ -31,7 +31,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | A pane's head as a title bar (Bars); the folds of Apps' and Perf's panes still `.fold`, not sections | ⏳ |
 | The narrow panel in blocks ([The narrow panel](#the-narrow-panel)): every tab as Menus' groups and the Code console, the content 12px in (`--in`), no card, no boxed table, nothing on the bare canvas; a view a block under its sub-nav, its bands to its sides; a list's detail and its Back bar on the block's surface | ✅ |
 | Inside the narrow panel's panes: a fold's title after its chevron, a fold's table 24px in, a finding's text after its 3px stripe (15px) | ⏳ |
-| Popup (groups of rows on the canvas, a switch, menu buttons for the language and theme, the shortcuts as keys) and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
+| Popup (the narrow panel's blocks: sections of rows edge to edge, a switch, menu buttons for the language and theme, the shortcuts as keys) and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
 ## Principles
@@ -112,7 +112,7 @@ Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vecto
 
 ### Shape, motion, layers
 
-- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the floating frame, the dialog), 999px (a pill). No section, bar, table or pane is rounded, on either panel ([The wide panel](#the-wide-panel), [The narrow panel](#the-narrow-panel)). The popup is the one place a block is rounded: a short settings sheet, not the panel, its groups blocks of `--surface` on `--bg`, 8px, a hairline between their rows.
+- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the floating frame, the dialog), 999px (a pill). No section, bar, table or pane is rounded, on either panel ([The wide panel](#the-wide-panel), [The narrow panel](#the-narrow-panel)).
 - One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner, the flash and a skeleton's pulse stop; the text beside them already says what is happening, and a skeleton still waits its 0.3 s, then appears at once.
 - Three layers: 1–3 a sticky bar (and what sticks inside it: a filter bar 1, or 2 when its field opens a panel over the table, as Apps'; the bars kept under a sub-nav 2, so a pick's suggestions open over the view; the sub-nav 3), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
 
