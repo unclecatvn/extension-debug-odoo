@@ -89,6 +89,7 @@ function add(raw: unknown) {
   let e: RpcEntry | null;
   try { e = parseRpc(typeof raw === 'string' ? JSON.parse(raw) : raw); } catch { return; }
   if (!e || !(e = log.add(e))) return;
+  if (e.error !== undefined) panel.flag('rpc', _t('New errors')); // a dot on the tab while another is open
   let view = views.get(e);
   if (!view) {
     view = row(e);

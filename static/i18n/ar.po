@@ -83,7 +83,7 @@ msgid "Security"
 msgstr "الأمن"
 
 #: src/entrypoints/panel/index.html:39
-msgid "Translations"
+msgid "Trans­la­tions"
 msgstr "الترجمات"
 
 #: src/entrypoints/panel/index.html:40
@@ -107,36 +107,41 @@ msgstr "الأداء"
 msgid "Code"
 msgstr "الكود"
 
-#: src/entrypoints/panel/index.ts:60
-#: src/entrypoints/panel/index.ts:61
+#: src/entrypoints/panel/index.html:46
+#: src/entrypoints/panel/index.html:46
+msgid "Hide Tab Names"
+msgstr "إخفاء أسماء علامات التبويب"
+
+#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:79
 msgid "Cannot read this page: %s"
 msgstr "تعذّرت قراءة هذه الصفحة: %s"
 
-#: src/entrypoints/panel/index.ts:60
+#: src/entrypoints/panel/index.ts:78
 msgid "The current tab is not an Odoo page."
 msgstr "علامة التبويب الحالية ليست صفحة Odoo."
 
-#: src/entrypoints/panel/index.ts:63
+#: src/entrypoints/panel/index.ts:81
 msgid "Not available on Odoo %s: %s"
 msgstr "غير متاح على Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:111
+#: src/entrypoints/panel/index.ts:138
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s غير مُختبَر: يُستخدم دعم Odoo %s، وقد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:112
+#: src/entrypoints/panel/index.ts:139
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s أقدم من كل الإصدارات المدعومة: قد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:113
+#: src/entrypoints/panel/index.ts:140
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "تفتقد قاعدة البيانات هذه حقولًا تتوقعها اللوحة في Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:120
+#: src/entrypoints/panel/index.ts:147
 msgid "Odoo %s, supported"
 msgstr "Odoo %s، مدعوم"
 
-#: src/entrypoints/panel/index.ts:232
+#: src/entrypoints/panel/index.ts:259
 msgid "Window Mode: %s"
 msgstr "وضع النافذة: %s"
 
@@ -1120,8 +1125,8 @@ msgstr "قيد الانتظار (%s)"
 
 #: src/features/apps/apps.tab.ts:38
 #: src/features/rpc/rpc.tab.ts:41
-#: src/features/rpc/rpc.tab.ts:158
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:159
+#: src/features/rpc/rpc.tab.ts:193
 msgid "Pending"
 msgstr "قيد الانتظار"
 
@@ -1152,9 +1157,9 @@ msgstr "وصف التطبيق"
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:332
 #: src/features/code/code.result.ts:360
-#: src/features/rpc/rpc.tab.ts:138
-#: src/features/rpc/rpc.tab.ts:193
-#: src/features/rpc/rpc.tab.ts:265
+#: src/features/rpc/rpc.tab.ts:139
+#: src/features/rpc/rpc.tab.ts:194
+#: src/features/rpc/rpc.tab.ts:266
 msgid "error"
 msgstr "خطأ"
 
@@ -1203,7 +1208,7 @@ msgstr "بانتظار التثبيت"
 #: src/features/code/code.data.ts:89
 #: src/features/menus/menus.tab.ts:39
 #: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:262
+#: src/features/rpc/rpc.tab.ts:263
 #: src/odoo/rpc.ts:30
 msgid "No response — is this an Odoo page?"
 msgstr "لا توجد استجابة — هل هذه صفحة Odoo؟"
@@ -2838,48 +2843,52 @@ msgstr "الوقت · المسار"
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "حدّد استدعاءً لتعديله وإعادة إرساله ورؤية نتيجته."
 
-#: src/features/rpc/rpc.tab.ts:158
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:92
+msgid "New errors"
+msgstr "أخطاء جديدة"
+
+#: src/features/rpc/rpc.tab.ts:159
+#: src/features/rpc/rpc.tab.ts:193
 msgid "Response unavailable"
 msgstr "الاستجابة غير متاحة"
 
-#: src/features/rpc/rpc.tab.ts:174
+#: src/features/rpc/rpc.tab.ts:175
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "اقتطع المسجِّل المحتوى عند 200 KB: لا يمكن تحليله."
 
-#: src/features/rpc/rpc.tab.ts:198
+#: src/features/rpc/rpc.tab.ts:199
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "تغيّرت الصفحة قبل وصول الاستجابة؛ نتيجة الخادم غير معروفة."
 
-#: src/features/rpc/rpc.tab.ts:203
+#: src/features/rpc/rpc.tab.ts:204
 msgid "Waiting for response · %s ms"
 msgstr "بانتظار الاستجابة · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:204
+#: src/features/rpc/rpc.tab.ts:205
 msgid "Observed wait · %s ms"
 msgstr "الانتظار المرصود · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:204
+#: src/features/rpc/rpc.tab.ts:205
 msgid "Recorded at %s · %s ms"
 msgstr "سُجّل في %s · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:214
+#: src/features/rpc/rpc.tab.ts:215
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "اقتطعه المسجِّل عند 200 KB: لم تُحفظ إلا بدايته."
 
-#: src/features/rpc/rpc.tab.ts:246
+#: src/features/rpc/rpc.tab.ts:247
 msgid "Body (JSON)"
 msgstr "المحتوى (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:257
+#: src/features/rpc/rpc.tab.ts:258
 msgid "Invalid JSON: %s"
 msgstr "JSON غير صالح: %s"
 
-#: src/features/rpc/rpc.tab.ts:281
+#: src/features/rpc/rpc.tab.ts:282
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: واجهة JSON-2 البرمجية (/json/2)، ومفتاح API لهذا المستخدم في $ODOO_API_KEY. المسارات الأخرى: ملف تعريف الارتباط session_id في $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tab.ts:282
+#: src/features/rpc/rpc.tab.ts:283
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: الواجهة البرمجية الخارجية (execute_kw)، ومفتاح API لهذا المستخدم في $ODOO_API_KEY. المسارات الأخرى: ملف تعريف الارتباط session_id في $ODOO_SESSION."
 

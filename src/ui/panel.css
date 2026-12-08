@@ -78,8 +78,10 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; } /* only <main> scrolls: the header never scrolls away */
-/* Header fixed, only <main> scrolls: toolbars can then stick to its top. */
-body { --sans: var(--fs-sm)/var(--lh) var(--font); display: flex; flex-direction: column; font: var(--sans); background: var(--bg); color: var(--fg); }
+/* The shell (docs/UI.md → Shell): the header line, under it the tabs' column (--rail: the narrow rail, the wide sidebar)
+   and <main> beside it, the rail's toggle at the column's end. Header fixed, only <main> scrolls: toolbars can then stick to its top. */
+body { --sans: var(--fs-sm)/var(--lh) var(--font); --rail: 68px; display: grid; grid-template: "top top" auto "nav main" minmax(0, 1fr) "fold main" auto / var(--rail) minmax(0, 1fr);
+  font: var(--sans); background: var(--bg); color: var(--fg); }
 button, input, select { font: inherit; color: inherit; }
 b, strong, h1, h2, h3, h4 { font-weight: 600; } /* the browser's bold is 700: the panel has two weights, 400 and 600 */
 button { cursor: pointer; }
@@ -99,9 +101,10 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [dir=rtl] .val { text-align: right; } /* a value filling its row (Record) stays beside its type: the row's start, whatever its own text's direction (start would follow the text's) */
 
 /* ---------- header ---------- */
-.top { flex: none; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top { display: contents; }
 /* brand, buttons; the status (model, id, view) wraps to its own line below them (full screen: it sits beside the brand) */
-.brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding-block: 8px; padding-inline: 12px 8px; }
+.brand-row { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding-block: 8px; padding-inline: 12px 8px;
+  background: var(--surface); border-bottom: 1px solid var(--line); }
 .win-btns { display: flex; gap: 2px; padding-inline-start: 6px; border-inline-start: 1px solid var(--line); } /* kept together, apart from ⟳ */
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand strong { font-size: var(--fs-md); font-weight: 600; letter-spacing: -.01em; }
@@ -113,6 +116,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .icon-btn { display: grid; place-items: center; border: 0; background: none; border-radius: var(--r); width: 28px; height: 28px; padding: 0; font-size: 0; color: var(--muted); }
 .icon-btn:disabled { opacity: .4; pointer-events: none; } /* the window buttons, until the panel knows its tab */
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
+.icon-btn[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); } /* a toggle, on (Code's strip, the rail's names) */
 .icon-btn.spin::before { animation: spin .8s linear infinite; }
 /* the window mode: one button, its icon the mode the panel is in, a chevron for its menu (docs/UI.md → Shell) */
 #win-mode { grid-auto-flow: column; gap: 1px; width: auto; padding-inline: 4px 2px; }
@@ -161,18 +165,22 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
-/* tabs: a segmented bar of icons, the active tab also shows its name (all in sight on the narrow panel, nothing to scroll) */
-.tabs { display: flex; gap: 2px; margin: 0 8px 8px; padding: 2px; border-radius: var(--r); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
-.tabs button { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 30px; padding: 0 6px;
-  border: 0; border-radius: 4px; background: none; color: var(--muted); font-size: 0; white-space: nowrap; transition: flex-grow .15s, color .15s; }
-.tabs button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } /* no room left: "Transl…", never out of the button */
+/* tabs: a column of --bg at the start, under the header line, scrolling by itself when short; the open tab selected as a
+   row is: the tint, its icon in the accent, the accent's line at its start */
+.tabs { grid-area: nav; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; background: var(--bg); }
+.tabs button { position: relative; flex: none; display: flex; align-items: center; min-width: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); }
+.tabs button > span { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; } /* no room left: cut with …, never out of the button */
 .tabs button:hover:not(.active) { color: var(--fg); background: var(--hover); }
-.tabs button.active { flex: 0 1 auto; min-width: 28px; padding: 0 8px; color: var(--fg); font-size: var(--fs-sm); font-weight: 600; background: var(--accent-soft); } /* selected, as a row is: the tint, and the icon in the accent */
+.tabs button.active { color: var(--fg); font-weight: 600; background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
 .tabs button.active::before { background: var(--accent); }
-.tabs button.active { box-shadow: inset 0 -2px var(--accent); } /* and the accent's line, as under a tab's open view */
-/* Narrow panel (docs/UI.md → Shell): two rows above the content. The header line: the mark, the context (model, id, view
-   type; a long model ellipsises, the action's name gives way first), the Odoo version, the window buttons. The tab strip:
-   nine icon slots that never move, the open tab's name written at the end of the strip (its own label, placed there). */
+/* a dot at the icon's corner: something new in a tab not open (RPC: a call failed), until it is opened (index.ts → flag) */
+.tabs button[data-new]::after { content: ''; position: absolute; top: 4px; inset-inline-start: calc(50% + 4px); width: 6px; height: 6px; border-radius: 999px; background: var(--err); box-shadow: 0 0 0 2px var(--bg); }
+#rail-toggle { grid-area: fold; justify-self: center; margin-block: 4px 8px; }
+/* Narrow panel (docs/UI.md → Shell): the header line, then the tabs: a strip under it (under 480px), a rail beside the
+   content (480px to 899px). The header line: the mark, the context (model, id, view type; a long model ellipsises, the
+   action's name gives way first), the Odoo version, the window buttons. The rail (Material's navigation rail): each tab's
+   icon over its name (two lines at most, then …), or, its toggle pressed, the icons alone, their names in the tooltips and
+   still each tab's accessible name (.visually-hidden). */
 @media (max-width: 899.98px) {
   .brand-row { flex-wrap: nowrap; }
   .brand strong, .brand-row > .spacer { display: none; }
@@ -182,10 +190,29 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
   .brand-row, .context { gap: 4px; }
   .context > .model wbr { display: none; } /* one line here: a long name is cut with …, not broken after a dot (a <wbr> breaks even where nothing wraps) */
   .context > .status-text { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tabs { position: relative; }
-  .tabs button, .tabs button.active { flex: 0 1 32px; min-width: 24px; padding: 0; font-size: 0; transition: color .15s; }
-  .tabs button.active > span { position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; max-width: calc(100% - 320px);
-    font-size: var(--fs-sm); font-weight: 600; color: var(--fg); white-space: nowrap; pointer-events: none; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  main { border-inline-start: 1px solid var(--line); } /* the rail's rule, beside its toggle too */
+  .tabs { align-items: center; padding-block: 8px; }
+  .tabs button { flex-direction: column; justify-content: center; gap: 2px; width: 60px; min-height: 46px; padding: 4px 2px; font-size: var(--fs-xs); text-align: center; }
+  .tabs button > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; hyphens: auto; overflow-wrap: break-word; }
+  body:has(#rail-toggle[aria-pressed=true]) { --rail: 44px; }
+  body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: 36px; min-height: 40px; }
+  body:has(#rail-toggle[aria-pressed=true]) .tabs button > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Under 480px (docked, 420px by default; 340px at least): the content the whole width, the tabs a strip under the header
+   line, on its surface: nine icons filling a sunken track, the open one tinted, its icon in the accent, the accent's line
+   under it; each name hidden (its tooltip and accessible name still), no toggle */
+@media (max-width: 479.98px) {
+  body { grid-template: "top" auto "main" minmax(0, 1fr) / minmax(0, 1fr); }
+  .top { display: block; grid-area: top; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .brand-row { border-bottom: 0; }
+  .tabs { flex-direction: row; margin: 0 8px 8px; padding: 2px; overflow: visible; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+  .tabs button { flex: 1 1 0; justify-content: center; height: 36px; padding: 0; }
+  .tabs button > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+  .tabs button.active { box-shadow: inset 0 -2px var(--accent); }
+  .tabs button[data-new]::after { top: 6px; }
+  #rail-toggle { display: none; }
 }
 /* Icons (docs/UI.md → Icons): one set, Lucide (ISC), each drawn once here on its 24px grid, its stroke 1.5px at every
    size (non-scaling-stroke: a small icon is not a thin one), painted as a mask: an icon takes the colour of the text it
@@ -203,7 +230,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 :is(.chip, .pill)[data-icon]:not(:empty)::before, .pill.lock::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, tbody.foldable .mx-section th::before { margin-inline-end: 4px; }
 .copied::after, a[target=_blank]:not(:empty)::after, .opens-tab::after { margin-inline-start: 4px; } /* the new-tab arrow follows its label, on a link and on a button alike */
 .copied::after { color: var(--ok); }
-[dir=rtl] :is(a[target=_blank], .opens-tab)::after, [dir=rtl] :is([data-icon=external], [data-icon=detach], [data-icon=back])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there */
+[dir=rtl] :is(a[target=_blank], .opens-tab)::after, [dir=rtl] :is([data-icon=external], [data-icon=detach], [data-icon=back], [data-icon=panel-left-close])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there, the rail on the right */
 .tabs button::before, .icon-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
 .popup .info::before { color: var(--muted); }
 [data-icon=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"); }
@@ -223,6 +250,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=floating] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4'/><rect width='10' height='7' x='12' y='13' rx='2'/></svg>"); }
 [data-icon=dock] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M15 3v18'/></svg>"); }
 [data-icon=panel-bottom] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 15h18'/></svg>"); } /* panel-bottom: Code's result under the editor */
+[data-icon=panel-left-close] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M9 3v18'/><path d='m16 15-3-3 3-3'/></svg>"); } /* panel-left-close: the narrow rail, its names hidden */
 [data-icon=attach] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6'/><path d='m3 3 9 9'/><path d='M3 9V3h6'/></svg>"); }
 [data-icon=external], a[target=_blank], .opens-tab { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>"); }
 [data-icon=close], .facet-x { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>"); }
@@ -265,7 +293,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 [data-icon=mail] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'/><rect x='2' y='4' width='20' height='16' rx='2'/></svg>"); } /* mail: a mail template (Menus) */
 
 /* ---------- content ---------- */
-main { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; } /* container: lists turn into tables when wide */
+main { grid-area: main; min-height: 0; overflow: auto; container-type: inline-size; } /* container: lists turn into tables when wide */
 .tab { display: none; padding: 4px 0 12px; } /* no side padding: blocks go edge to edge. On .tab, not <main>: sticky would stop that far from the top */
 .tab.active { display: block; }
 /* A section (cards.ts → section, part, block; docs/UI.md → Components, Section): a title line of 36px (Bars), its title
@@ -688,17 +716,16 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 /* Wide panel (full screen), like an editor (last in the file: it overrides the rules above): one header line, the tabs in a
    sidebar on the left, the content on one surface beside it (docs/UI.md → Layout, Wide). */
 @media (min-width: 900px) {
-  body { display: grid; grid-template: "top top" auto "nav main" minmax(0, 1fr) / 208px minmax(0, 1fr); }
-  .top { display: contents; }
+  body { --rail: 208px; }
   /* the brand heads the sidebar: a column of the sidebar's color, over the header's bottom line */
-  .brand-row { grid-area: top; flex-wrap: nowrap; gap: 8px; height: 52px; padding: 0; padding-inline-end: 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .brand-row { flex-wrap: nowrap; gap: 8px; height: 52px; padding: 0; padding-inline-end: 12px; }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
   .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 16px; } /* 24px in, as the content under it */
-  .tabs { grid-area: nav; flex-direction: column; gap: 2px; margin: 0; padding: 12px 8px; overflow-y: auto; border-radius: 0; background: var(--bg); box-shadow: none; border-inline-end: 1px solid var(--line); }
-  .tabs button { flex: none; justify-content: flex-start; gap: 8px; height: 34px; padding: 0 8px; font-size: var(--fs-md); transition: none; }
-  .tabs button.active { flex: none; font-size: var(--fs-md); font-weight: 600; box-shadow: inset var(--stripe) 0 var(--accent); } /* a sidebar: the line at its start, as on a selected row */
-  .tabs button:hover:not(.active) { background: var(--hover); }
-  main { grid-area: main; background: var(--surface); }
+  .tabs { padding: 12px 8px; border-inline-end: 1px solid var(--line); }
+  .tabs button { gap: 8px; height: 34px; padding: 0 8px; font-size: var(--fs-md); white-space: nowrap; }
+  .tabs button[data-new]::after { top: 50%; translate: 0 -50%; inset-inline: auto 8px; } /* at the name's end */
+  #rail-toggle { display: none; } /* the sidebar has room for every name */
+  main { background: var(--surface); }
 
   /* The content: one surface, not cards on a canvas. Bands run edge to edge, their content 24px in, a 1px rule under
      each: a section (its title line, then its body), a bar (the sub-nav, a filter bar; the action bar has its rule over
@@ -1160,7 +1187,6 @@ button[data-tip] { cursor: pointer; }
 #code .ide-ptabs { padding-inline: var(--in); } /* the result's tabs: a sub-nav (Sub-nav), the first on the content's edge */
 #code .ide-ptabs .pill { padding: 0 6px; }
 #code .ide-acts { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; padding-inline: 4px; }
-#code .icon-btn[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); }
 /* Run: one split button, red when it writes (docs/UI.md → Actions and safety); its ▾ opens the modes */
 #code .run-split { display: inline-flex; align-items: stretch; align-self: center; flex: none; }
 #code .run-split > .btn { padding-block: 2px; border-color: var(--accent); white-space: nowrap; }

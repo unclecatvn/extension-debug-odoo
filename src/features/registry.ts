@@ -25,6 +25,8 @@ export interface PanelContext {
   showTab(name: TabName): void;
   /** Shows the tab `name`, rendered anew (something was handed to it). */
   rerender(name: TabName): void;
+  /** A dot on the tab `name` until it is opened (nothing when it is open), `why` read as its description. */
+  flag(name: TabName, why: string): void;
 }
 
 export interface TabModule {

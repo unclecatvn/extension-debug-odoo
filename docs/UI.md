@@ -17,7 +17,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | One section (`section()`; `part()` the one that folds, `block()` its use with a body built on opening), one facts list (`facts()`, and `kv()` its use for plain values), `aria-expanded` on a list's row that opens | ✅ |
 | One pane for a list's detail and a table's (`ui/lists.ts`: beside the list when wide, in its place under a Back bar when narrow); a list's row and a table's row both say `aria-expanded` | ✅ |
 | Left as it is, on purpose: two kinds of rows open a pane (a `<ul>`'s through `masterDetail()`, a `<table>`'s through `tablePane()`), and a list's row carries `aria-expanded` itself where the strict pattern is a button of its own in each row | — |
-| Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
+| Shell: the narrow panel's header line, then the tabs: a strip of icons under it below 480px (← →), the rail beside the content from 480px (each icon over its name, or the icons alone, kept), the sidebar from 900px (↑ ↓); 1–9 open a tab; a dot on RPC when a call fails | ✅ |
 | One search field (`searchField()`, [Search field](#search-field)): every filter, find and pick of the panel in one look (a pill, 28px, 32px on the wide panel; a light edge, the focus ring inside it; the magnifier, ✕ while it holds text, "/" while empty), its words in three patterns, its tooltip what it matches; the count right after it in every filter bar (RPC and Languages too); one empty result with Clear Filter; Esc and "/" the same everywhere; a filter's text kept while the panel is open; `npm run check:markup` fails on a search built elsewhere | ✅ |
 | Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 600px at most, a table of marks on its tracks (Security: `marksTable()`) | ✅ |
 | The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |
@@ -124,20 +124,22 @@ Sources: Carbon motion · MDN prefers-reduced-motion.
 
 The panel is used docked (420px by default, 340px at least) and wide (full screen or its own window). Everything works at 340px without scrolling sideways; code, JSON and tables scroll inside their own box.
 
-Two breakpoints, no more: the shell reads the viewport (900px: the tab strip becomes the sidebar), a component reads its container (`@container`, 760px: a list gains columns, a list and its detail sit side by side).
+Three breakpoints, no more: the shell reads the viewport (480px: the tab strip becomes the rail; 900px: the rail becomes the sidebar), a component reads its container (`@container`, 760px: a list gains columns, a list and its detail sit side by side).
 
 Sources: WCAG 1.4.10.
 
 ### Shell
 
-- **Narrow:** two rows above the content, the header line and the tab strip. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
+- **Narrow:** the header line, then the tabs: a strip under it below 480px (the docked panel; the content the whole width under it), the rail beside the content from 480px. The header line reads: the mark, the context (model, id, view type; the action's name when there is room), the Odoo version's number, the window buttons. A long model name ellipsises; its full name is in its tooltip and is what its click copies.
 - **Window mode:** one button, then −. Its icon is where the panel is (floating, docked to the side, full screen), its tooltip and name say it; it opens a menu of those three (the one in use ticked) and, apart, Open in Its Own Window. Esc closes the menu and nothing else; a second Esc leaves full screen. Full screen covers the panel docked or not: leaving it goes back to where it was. In its own window the header has only Back into the Odoo Page.
-- **Tab strip (narrow):** nine icon slots of equal width. A slot never moves or resizes when the selection changes. The open tab has two cues (accent icon, tinted background) and its name written at the end of the strip. Every tab has a tooltip and an accessible name.
+- **Strip (under 480px):** the nine tabs as icons (16px) in a row under the header line, on its surface: a sunken track (`--bg`, an inset `--line`), 8px from the sides, each tab an equal share of it and 36px tall (34px wide at 340px). The open tab: the tint, the icon in the accent, the accent's line under it. No name written, no toggle: each name is the tab's tooltip and accessible name.
+- **Rail (480px to 899px):** a column of `--bg` at the start, a rule at its end, as the wide sidebar. Each tab its icon (16px) over its name (`--fs-xs`), 60px wide, 46px tall at least; a long name takes two lines, broken with a hyphen (a soft hyphen, U+00AD, in the string where the browser has no dictionary for it: Translations in English and Vietnamese, Terjemahan in Indonesian), then ends in …. Its toggle at the column's end, Hide Tab Names (pressed: the icons alone, the column 44px), is kept for every panel. The open tab as the sidebar's: the tint, the icon in the accent, the accent's line at its start. A tab never moves when the selection changes. The column scrolls by itself when the panel is short. Every tab has a tooltip (its whole name and its key: "Record (1)") and an accessible name, the name hidden or not.
+- **A dot:** on a tab that is not open, a dot of `--err` at its icon's corner (wide: at its name's end) says something new there (RPC: a call failed), and its description says it ("New errors"); opening the tab clears it.
 - **Wide:** the tabs are a sidebar, icon and name, under the brand: one column of `--bg`, a rule at its end. The header is one line, a rule under it, the context 24px in as the content. The content sits beside, on one surface ([The wide panel](#the-wide-panel)).
-- **Keyboard:** the tabs are one tab stop; ← → (↑ ↓ in the sidebar) move, Home and End jump, each tab has `aria-controls`.
+- **Keyboard:** the tabs are one tab stop, a tablist: horizontal on the strip (← →), vertical on the rail and the sidebar (↑ ↓); Home and End jump, each tab has `aria-controls`. 1 to 9 open the tab in that place (no modifier; not while typing in a field, a select or the Code editor), each tab's `aria-keyshortcuts`.
 - Two levels of navigation in the whole panel: the tabs, then a tab's sub-nav. Anything deeper is a disclosure or a list and its detail.
 
-Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA APG tabs · VS Code sidebars.
+Sources: NN/g tabs · NN/g progressive disclosure · Primer UnderlineNav · ARIA APG tabs · VS Code sidebars · Material navigation rail · JetBrains tool windows.
 
 ### The wide panel
 

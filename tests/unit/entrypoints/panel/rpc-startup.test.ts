@@ -31,7 +31,7 @@ test('runtime completion received while initial RPC snapshot is pending is merge
     view: { onMessage() { otherCalls++; } },
   };
   const running = runInNewContext(`(async () => { ${startup} })()`, {
-    state: {}, ctx: null, showTab: noOp, rendered: new Set(), ownWindowOf: null, tabId: 7,
+    state: {}, ctx: null, showTab: noOp, flag: noOp, rendered: new Set(), ownWindowOf: null, tabId: 7,
     TABS: tabs, TAB_NAMES: Object.keys(tabs), section: () => el, setTab: noOp,
     chrome: { tabs: { getCurrent: async () => ({ id: 7 }), onUpdated: { addListener: noOp } }, runtime: { onMessage: { addListener: (f: (typeof listeners)[number]) => listeners.push(f) } } },
     sessionStorage: { getItem: () => null }, TAB_KEY: 'tab', isTabName: () => false,

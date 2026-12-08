@@ -22,6 +22,12 @@ import { menuButton } from '../../ui/menu.ts';
 import { onLeaveFullScreen } from '../../ui/window-mode.ts';
 import html from './panel.tpl.html';
 
+// the rail's toggle: pressed, the icons alone (the names in the tooltips); kept for every panel (localStorage).
+// Read before the first await: the rail is drawn in its kept state, the names never flash in.
+const RAIL_KEY = 'odoo-debug-rail';
+const railBtn = $('#rail-toggle');
+const iconsOnly = (on: boolean) => railBtn.setAttribute('aria-pressed', String(on));
+try { iconsOnly(localStorage.getItem(RAIL_KEY) === 'icons'); } catch { /* storage off: the names */ }
 const settings = await loadSettings();
 await loadLang(settings.lang); // before anything renders: every _t() below needs the catalog
 Object.assign(document.documentElement, { lang, dir: RTL.has(lang) ? 'rtl' : 'ltr' });
@@ -30,14 +36,26 @@ startTooltips();
 const tpl = templates(html, translateDom);
 /** In its own window: the tab it inspects (?tab=), else null (in the page; a page framing it never picks the tab: web-accessible). */
 const ownWindowOf = (window.top === window && Number(new URLSearchParams(location.search).get('tab'))) || null;
-for (const b of document.querySelectorAll<HTMLButtonElement>('.tabs button')) b.title = b.firstChild?.textContent?.trim() || ''; // narrow panel: icons only, the name on hover
-// a row of tabs on the narrow panel (← →), a sidebar on the wide one (↑ ↓); Enter opens the tab the focus is on
+// each tab's tooltip: its whole name (cut or hidden on the narrow panel; a soft hyphen breaks it in the rail) and its key, 1–9
+for (const [i, b] of document.querySelectorAll<HTMLButtonElement>('.tabs button').entries()) {
+  const name = b.firstChild?.textContent?.replace(/\u00ad/g, '').trim() || '';
+  if (name !== b.firstChild?.textContent?.trim()) b.setAttribute('aria-label', name); // read whole, not as the rail breaks it
+  b.dataset.tip = `${name} (${i + 1})`;
+  b.setAttribute('aria-keyshortcuts', String(i + 1));
+}
+// a strip of tabs under 480px (← →), a column from there, the rail and the wide sidebar (↑ ↓); Enter opens the tab the focus is on
+const STRIP = matchMedia('(max-width: 479.98px)');
 const tablist = $('.tabs');
-const orient = () => tablist.setAttribute('aria-orientation', WIDE.matches ? 'vertical' : 'horizontal');
+const orient = () => tablist.setAttribute('aria-orientation', STRIP.matches ? 'horizontal' : 'vertical');
 orient();
-WIDE.addEventListener('change', orient);
+STRIP.addEventListener('change', orient);
 WIDE.addEventListener('change', showVersion);
-roving(tablist, '[role=tab]', () => (WIDE.matches ? 'y' : 'x'));
+roving(tablist, '[role=tab]', () => (STRIP.matches ? 'x' : 'y'));
+railBtn.addEventListener('click', () => {
+  const on = railBtn.getAttribute('aria-pressed') !== 'true';
+  iconsOnly(on);
+  try { if (on) localStorage.setItem(RAIL_KEY, 'icons'); else localStorage.removeItem(RAIL_KEY); } catch { /* storage off */ }
+});
 
 let state: PageState = { url: '', origin: '', loadedAt: 0, odoo: false, debug: '' };
 let ctx: OdooContext | null = null;
@@ -98,8 +116,17 @@ function showTab(name: TabName, render = true) {
     b.tabIndex = b.dataset.tab === name ? 0 : -1; // one Tab stop: the open tab (arrow keys reach the others, roving())
   }
   for (const s of document.querySelectorAll('.tab')) s.classList.toggle('active', s.id === name);
+  flag(name, '');
   restoreScroll(name);
   if (render) renderActive();
+}
+
+/** A dot on the tab `name` while it is not the open one, `why` its description (RPC: "New errors"); opening it, or no `why`, clears it. */
+function flag(name: TabName, why: string) {
+  const b = $(`#tab-${name}`);
+  const on = !!why && name !== active;
+  b.toggleAttribute('data-new', on);
+  if (on) b.setAttribute('aria-description', why); else b.removeAttribute('aria-description');
 }
 
 /** The Odoo version in the header, flagged when the panel can't vouch for it (see odoo/version.ts → Support). */
@@ -165,7 +192,7 @@ async function refresh() {
 }
 
 // ---------- tabs ----------
-const panel: PanelContext = { state: () => state, odoo: () => ctx, showTab, rerender: (name) => { rendered.delete(name); showTab(name); } };
+const panel: PanelContext = { state: () => state, odoo: () => ctx, showTab, rerender: (name) => { rendered.delete(name); showTab(name); }, flag };
 // before mounting: the RPC log reads what the page recorded already
 setTab(ownWindowOf != null ? await chrome.tabs.get(ownWindowOf).catch(() => undefined) : await chrome.tabs.getCurrent());
 // Mount prologues initialize DOM synchronously. Listen before awaiting the RPC snapshot: a completion arriving
@@ -250,6 +277,15 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && full && !e.defaultPrevented && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
 slashToSearch(() => section(active)); // "/" goes to the open tab's first filter
+// 1–9 open the tab in that place (no Ctrl, Alt or ⌘; not while typing in a field, a select or the Code editor), as "/" does
+addEventListener('keydown', (e) => {
+  const name = TAB_NAMES[Number(e.key) - 1];
+  if (!name || !/^[1-9]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.defaultPrevented) return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable=false]), dialog, [role=menu]')) return; // nor under a dialog or a menu
+  e.preventDefault();
+  showTab(name);
+  if (document.activeElement?.closest('.tabs')) $(`#tab-${name}`).focus(); // the focus on a tab follows the one opened
+});
 
 menuButton(modeBtn, menu); // ui/menu.ts: opens on the mode chosen, Esc closes the menu only (full screen stays)
 menu.addEventListener('click', (e) => {
