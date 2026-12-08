@@ -59,7 +59,7 @@ Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no 
 | `--border` | the edge of a field: input, select, textarea, editor; a search field's under the pointer | 3:1 on `--bg` and `--surface` |
 | `--field-edge` | a search field's edge at rest (`--muted` 25% into `--surface`) | no minimum: the field is found by its magnifier and placeholder (WCAG 1.4.11) |
 | `--focus` | the focus ring | 3:1 on `--bg` and `--surface` |
-| `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection, links · text on it · the selected row, a pressed chip | 4.5:1 as text, and for `--on-accent` on `--accent` |
+| `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection (the open tab, a selected row: filled), links · text and marks on it · a pressed chip, a highlighted suggestion | 4.5:1 as text, and for `--on-accent` on `--accent` |
 | `--ok` `--warn` `--err` `--info`, each with `-soft` | an outcome, and its tint behind | 4.5:1 on `--bg`, `--surface` and its own tint |
 | `--kw` | code only | 4.5:1 on `--surface` |
 | `--tint` | a faint step from `--surface` (`--fg` 3%): a table's head, the caret's line in the editor | `--fg` and `--muted` 4.5:1 on it |
@@ -73,7 +73,7 @@ Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no 
 - Never colour alone: an outcome also has a mark or a word.
 - No colour is written outside `:root` ✓: a shadow, a tint, a mix is a token.
 - The dark theme is not the light one inverted: a surface gets lighter as it rises, accents are less saturated.
-- An editor theme (GitHub, Solarized, Nord…) reproduces a published palette. Its text, borders and focus ring must pass like everyone's; the palette's own accent, status and keyword colours are kept as published, and listed by the check as notes with the secondary text on a selected row's tint. In an editor theme the `--code-*` colours fall back to the theme's own tokens (`--kw`, `--info`, `--ok`, `--warn`, `--muted`), so the editor reads in the theme's palette.
+- An editor theme (GitHub, Solarized, Nord…) reproduces a published palette. Its text, borders and focus ring must pass like everyone's; the palette's own accent, status and keyword colours are kept as published, and listed by the check as notes with the secondary text on the accent's tint (a highlighted suggestion). In an editor theme the `--code-*` colours fall back to the theme's own tokens (`--kw`, `--info`, `--ok`, `--warn`, `--muted`), so the editor reads in the theme's palette.
 
 Sources: WCAG 1.4.3, 1.4.11, 1.4.1 · Radix Colors · Primer primitives · Material dark theme.
 
@@ -222,6 +222,7 @@ One implementation (`masterDetail()`), in every tab that has one.
 - A row unfolds in place only for a few short facts (a field's definition). Anything with its own actions or its own scrolling opens as the detail.
 - Beside its pane a list has two fifths of the width: a row keeps two lines, not columns (RPC: the call at the start of the first and its duration at the end, the time and the route under them), which would cut the call's name.
 - A table of marks beside its pane (Security › By model: `tablePane(hint, true)`) keeps its tracks and the pane takes the rest, half each at least in a small window.
+- A selected row (the row whose detail is open, the field inspected in View, the run picked in Code › History) is filled with `--accent`, as the open tab, over its rule; everything on it is `--on-accent`: its text, its secondary text, its marks and icons. A state is then said by its mark's shape (✓ ✗ ● ◐ ○ +) or its words, not its colour: no status colour, and no mix of `--on-accent` with `--accent`, keeps its contrast on every theme's accent. A tag keeps its own ground (a grey tag on `--surface`); a ticked box is `--on-accent`. The pointer over it changes nothing.
 
 Sources: Primer navigation (narrow viewports) · NN/g data tables.
 
@@ -231,7 +232,7 @@ Sources: Primer navigation (narrow viewports) · NN/g data tables.
 - The header row sticks. The first column is the readable name. Columns in order of importance.
 - A list that is a table when wide (Record's fields) has the same tracks in every row and in its head, which sticks in the filter bar: a filter that hides rows moves no column. A column empty in every row (no record, no value) is not drawn.
 - Text wraps. An identifier or a path the user must read is never cut; where a cut is unavoidable, the full text is on hover and on focus.
-- Rows are separated by a 1px `--line` and tinted on hover. No stripes.
+- Rows are separated by a 1px `--line` and tinted on hover, the selected one filled ([A list and its detail](#a-list-and-its-detail)). No stripes.
 - A row shows its one or two actions always, not only on hover; more go under "⋯".
 - An empty cell is empty. "Does not apply" is "·" among marks, "—" among values.
 - Narrow: the least important columns move into the row's detail before the table scrolls sideways.
@@ -322,7 +323,7 @@ Sources: NN/g response times · NN/g empty states · NN/g error messages · JetB
 ## Accessibility
 
 - **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1. One exception, which WCAG 1.4.11 allows: a search field's edge at rest (`--field-edge`) is light, the field being identified by its magnifier (3:1 and more) and its placeholder; under the pointer and with the focus its edge passes.
-- **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. One exception: the open tab in the rail and the sidebar is filled with `--accent`, so its ring takes `--on-accent`, drawn 4px inside the fill. `outline: none` only with that replacement, or in a search field, whose edge turns `--focus` and 2px thick inside its box ([Search field](#search-field)), or in the Code editor, whose focus shows as the caret's line tinted and its number bright (the ring only when reached with Tab), or on a splitter, whose line turns 2px `--focus` (a ring around 8px would hide the rule). A sticky bar never covers the focused element.
+- **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. One exception: the open tab in the rail and the sidebar and a selected row are filled with `--accent`, so their ring takes `--on-accent`, drawn 4px inside the fill; a control on a selected row (a name to copy, a link, a box) keeps its ring where it is, in `--on-accent`. `outline: none` only with that replacement, or in a search field, whose edge turns `--focus` and 2px thick inside its box ([Search field](#search-field)), or in the Code editor, whose focus shows as the caret's line tinted and its number bright (the ring only when reached with Tab), or on a splitter, whose line turns 2px `--focus` (a ring around 8px would hide the rule). A sticky bar never covers the focused element.
 - **Targets:** 24 × 24px at least, chips, segmented options, ✕ and a checkbox with its label included (padding counts). Two exceptions, as WCAG has them: a link or a value to copy inside a line of text is as tall as the line, and so is a line of a JSON tree or of code.
 - **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog (a confirmation; a help button's popover, not modal), menu button (the window mode, the run mode, Copy, the popup's language and theme: ↓ ↑ Enter or Space open it), switch (Space turns it on or off), combobox (a pick, [Search field](#search-field)), window splitter (Code's splitters).
 - **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
@@ -337,7 +338,7 @@ Sources: WCAG 1.4.3, 1.4.11, 2.5.8, 2.4.11, 2.4.13 · ARIA APG tabs, dialog, dis
 - A section title is a few words (about 3 to 4), so that it fits on its line with its note and its tools on the narrow panel, in every language; longer explanations go behind a help button or in the note under it.
 - A mark has one meaning in the whole panel: ✓ yes or allowed, ✗ no or refused, ● has it, ◐ has it through another, ○ has not, ⚠ needs a look, ★ the current one, ⟳ read again; "·" does not apply, "?" unknown. A matrix has its legend beside it. A mark stays a character in the page (copied, read aloud, written in a translated legend) and is drawn as the set's icon ([Icons](#icons-)), so the legend and the table show the same drawing.
 - Ten languages. A label can be two to three times its English length: no fixed width on a labelled control, text wraps.
-- Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right (names in the code font too: "/mail/data", never "mail/data/"); a value, a time, a number and its unit take the direction of their own text ("159 ms", an Arabic value right to left); what points (▸, →, a selection stripe) flips.
+- Logical properties only (`inline-start`, never `left`). `dir="rtl"` is set on `<html>`; code and identifiers stay left to right (names in the code font too: "/mail/data", never "mail/data/"); a value, a time, a number and its unit take the direction of their own text ("159 ms", an Arabic value right to left); what points (▸, →) flips.
 
 Sources: W3C text size in translation · MDN logical properties · W3C declaring direction · Codex and Spectrum bidirectionality.
 

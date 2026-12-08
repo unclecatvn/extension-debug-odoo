@@ -39,12 +39,10 @@
   --shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / .08), rgb(0 0 0 / .4)); /* raised: the open tab, the chosen option */
   --shadow-2: 0 8px 24px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .5)); /* over the content: suggestions, tooltip, a menu */
   --paper: #fff; /* a module's description (Apps) is written for a white page, whatever the theme */
-  --stripe: 3px; /* the bar at the start of a selected row (an inset shadow: its side flips right to left) */
   --r: 8px; /* corner radius of controls */
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
-:root[dir=rtl] { --stripe: -3px; }
 /* Editor color themes: base colors only, the soft backgrounds are mixed from them. Code: string = ok, number = warn, keyword = kw, function and type = info, a name = the text. */
 :root:where([data-theme]:not([data-theme=light], [data-theme=dark])) { /* specificity of :root alone, so an editor theme's own block below overrides a tint */
   --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface)); --ok-soft: color-mix(in srgb, var(--ok) 15%, var(--surface));
@@ -545,8 +543,8 @@ li.open > .detail { display: block; }
   .toolbar:has(~ .field-table) > .list-head > span { padding-inline-start: 0; border-inline-start: 0; }
 }
 .ms { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; align-self: center; }
-.is-err .dot { background: var(--err); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; color: var(--ok); flex: none; align-self: center; } /* its colour a text colour: a selected row's takes the row's */
+.is-err .dot { color: var(--err); }
 .is-err .name { color: var(--err); }
 li.inactive { color: var(--muted); } /* its "inactive" tag says why */
 
@@ -836,8 +834,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .master-detail > .list { align-self: stretch; border-inline-end: 1px solid var(--line); } /* the line runs the whole height, beside a longer pane too */
   .master-detail > .list > li:not([hidden]) { display: block; }
   .master-detail > .list > li > :not(.row, .detail) { padding-inline-start: 0; }
-  .master-detail > .list > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
-  .master-detail > .list > li.open .pill.accent { background: var(--surface); } /* a tag of the accent's tint ("This page") kept a tag on the row of that tint */
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
   #rpc .row > .grow + :not(:empty), #rpc .row > .grow + :empty + .ms { margin-inline-start: auto; } /* a call's state and duration at the line's end, under a long call too */
   .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block, both measured (lists.ts → stickUnder); 52px: the header, in full screen */
@@ -846,7 +842,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .btn.warn { color: var(--warn); } /* rpc.tab.ts: Copy as cURL wrote warnings (unnamed JSON-2 arguments); its title lists them */
 .pill.lock { white-space: normal; text-align: start; } /* record.tab.ts: a field's groups=, by name: long names wrap */
 /* a view under the one it extends: the corner of a tree, drawn (a └ from the font sat lower and thinner than the tag it points to) */
-.branch { flex: none; align-self: center; width: 8px; height: 8px; margin-inline-start: 2px; border: solid var(--muted); border-width: 0 0 1.5px 1.5px; font-size: 0; translate: 0 -3px; }
+.branch { flex: none; align-self: center; width: 8px; height: 8px; margin-inline-start: 2px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; font-size: 0; translate: 0 -3px; }
 [dir=rtl] .branch { border-width: 0 1.5px 1.5px 0; }
 /* View › View inheritance: a view's link to its form keeps the row's corner, whatever wraps beside it */
 .view-row { position: relative; }
@@ -884,7 +880,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .field-tools .chip > span { display: none; }
   .field-tools .chip:has(> span)::before { margin: 0; }
 }
-.list > li[aria-current=true] { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); } /* the field being inspected, as a selected row */
 .inspection { display: grid; gap: 4px; }
 .field-id { flex-wrap: wrap; gap: 6px; font-weight: 600; }
 .story-title { margin: 12px 0 4px; font-size: var(--fs-sm); font-weight: 600; } /* a sub-title inside a section or a pane (title()): sentence case, the text's colour */
@@ -1002,9 +997,9 @@ tbody.folded tr:not(.mx-section) { display: none; }
 .matrix tr.off .sym.yes { color: var(--muted); }
 .matrix tr.sum td { color: var(--muted); font-size: var(--fs-xs); }
 .matrix tr.sum .sym { font-size: var(--fs-sm); }
-.matrix tr.result td { background: var(--hover); font-weight: 600; } /* the answer: bold on a neutral tint (the accent's tint says selected) */
+.matrix tr.result td { background: var(--hover); font-weight: 600; } /* the answer: bold on a neutral tint (the accent says selected) */
 .matrix tr.opens { cursor: pointer; }
-.matrix tr.opens:hover td, .matrix tr.open td { background: var(--hover); }
+.matrix tr.opens:not(.selected):hover td, .matrix tr.open td { background: var(--hover); } /* the selected row keeps its fill under the pointer (below) */
 .mx-detail td { background: var(--bg); padding: 12px; }
 .sym { display: inline-block; min-width: 14px; font-weight: 600; }
 .sym.yes { color: var(--ok); }
@@ -1019,6 +1014,21 @@ td.two.diff { background: var(--warn-soft); }
 .mark.implied { color: color-mix(in srgb, var(--accent) 55%, var(--muted)); }
 .mark.no { color: var(--muted); }
 .mark.tried { font-weight: 600; }
+/* A selected row (docs/UI.md → A list and its detail), as the open tab: the row whose detail is open beside its list
+   (lists.ts → masterDetail, matrix.ts → a table's pane), the field inspected (View), the run picked (Code › History).
+   Filled with --accent over its rule, everything on it in --on-accent: its secondary text too (no mix of the two keeps
+   4.5:1 in Solarized), and every mark, a state then said by its shape (✓ ✗ ? · ● ◐ ○ +), its words or its tag, since no
+   status colour reads on every accent. A tag keeps its own ground (a grey tag's is see-through: the surface's, under its
+   --muted); a ticked box is --on-accent. The pointer changes nothing; the keyboard's ring takes --on-accent, the row's 4px
+   inside it. After the lists and tables it overrides (a cell's tint: td.c.focus, td.two.diff). */
+:is(.master-detail > .list > li.open, .list > li[aria-current=true], .matrix tr.selected > td, .history-entry[aria-pressed=true]) {
+  border-top-color: transparent; background: var(--accent); color: var(--on-accent); accent-color: var(--on-accent); }
+:is(.master-detail > .list > li.open, .list > li[aria-current=true], .matrix tr.selected, .history-entry[aria-pressed=true])
+  :is(.muted, .meta, .ms, .name, .sym, .mark, .drift, .ok-text, .err-text, .dot, a.btn:empty, input),
+:is(.master-detail > .list > li.open, .list > li[aria-current=true], .matrix tr.selected, .history-entry[aria-pressed=true]) .copied::after { color: inherit; accent-color: inherit; }
+:where(.master-detail > .list > li.open, .list > li[aria-current=true], .matrix tr.selected, .history-entry[aria-pressed=true]) .pill { background: var(--surface); }
+:is(.master-detail > .list > li.open, .list > li[aria-current=true], .matrix tr.selected, .history-entry[aria-pressed=true]):focus-visible { outline-color: var(--on-accent); outline-offset: -4px; }
+:is(.master-detail > .list > li.open, .list > li[aria-current=true], .matrix tr.selected, .history-entry[aria-pressed=true]) :focus-visible { outline-color: var(--on-accent); }
 .rule-detail { display: flex; flex-direction: column; gap: 6px; }
 .kv-line { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .kv-line code { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -1105,8 +1115,6 @@ button[data-tip] { cursor: pointer; }
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
   .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
 }
-.matrix tr.selected td { background: var(--accent-soft); }
-.matrix tr.selected td:first-child { box-shadow: inset var(--stripe) 0 var(--accent); }
 .group-head { display: flex; flex-direction: column; gap: 8px; } /* no rule of its own: its first fold's is under it (two, 16px apart, on the narrow panel) */
 .group-head h3 { margin: 0; font-size: var(--fs-md); }
 .group-status { display: flex; flex-direction: column; gap: 4px; }
@@ -1519,7 +1527,6 @@ textarea.code { max-height: none; }
   border: 0; border-top: 1px solid var(--line); background: none; color: var(--fg); text-align: start; }
 .history-entry:first-child { border-top: 0; }
 .history-entry:hover { background: var(--hover); }
-.history-entry[aria-pressed=true] { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
 .history-entry > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
 .history-detail > .muted { padding-inline: var(--in); } /* Choose a run… */
 .history-run { display: flex; flex-direction: column; }
