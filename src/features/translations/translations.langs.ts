@@ -9,10 +9,10 @@ import { pageReload } from '../../injected/navigation.ts';
 import { fill } from '../../ui/cards.ts';
 import { errBox } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { filterBar, frag, note } from '../../ui/parts.ts';
+import { box, button, filterBar, frag, note, row } from '../../ui/parts.ts';
 import { installLang, myLang, setMyLang, usersPerLang, type Lang } from './translations.data.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { block, box, button, filterBlocks, row } from './translations.ui.ts';
+import { block, filterBlocks } from './translations.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const PREVIOUS = 'odoo-debug-previous-lang'; // sessionStorage: survives the page reload "Use" causes

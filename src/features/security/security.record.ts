@@ -10,13 +10,13 @@ import { MODES } from '../../odoo/models.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { fill, section } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
 import { split } from '../../ui/lists.ts';
 import type { Cell, MxRow, MxSection } from '../../ui/matrix.ts';
-import { button, domainDetail, mark, marksTable, modeHeads, modeLabel, plainList, tpl } from './security.ui.ts';
+import { domainDetail, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
 
 const SHOWN_FIXES = 4;
 const SHOWN_MODELS = 40;

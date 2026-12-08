@@ -1,7 +1,7 @@
 // The panel's small components: markup in components.tpl.html, styles in panel.css. Odoo data only ever goes through
 // textContent. List widgets: lists.ts.
 import { _t, translateDom } from '../i18n/i18n.ts';
-import { copyFlash, copyText } from './clipboard.ts';
+import { copyFlash } from './clipboard.ts';
 import { markPieces } from './dom.ts';
 import { templates } from './template.ts';
 import html from './components.tpl.html';
@@ -74,7 +74,6 @@ export function errBox(e: unknown): HTMLElement {
   return root;
 }
 
-export { copyFlash, copyText }; // the panel's tabs import them from here
 
 /** `text` with a place to break after each _ and . : a long identifier wraps there, not in the middle of a word. */
 export const breakable = (text: string): (string | Node)[] => text.split(/(?<=[_.])/).flatMap((piece, i) => (i ? [tpl('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece]));

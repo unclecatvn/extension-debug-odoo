@@ -14,7 +14,7 @@ import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { call } from '../../odoo/rpc.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { facts, frag, note, title } from '../../ui/parts.ts';
+import { box, button, facts, frag, note, text, title } from '../../ui/parts.ts';
 import { helpButton } from '../../ui/menu.ts';
 import { deleteProfiles, speedscopeUrl } from './perf.data.ts';
 import {
@@ -22,7 +22,7 @@ import {
   type Frame, type Hotspot, type ProfileRow, type SqlEntry, type SqlSummary,
 } from './perf.logic.ts';
 import { samplesOf, sqlOf, type PerfState } from './perf.state.ts';
-import { box, button, fold, link, queryDetail, text, total, tpl } from './perf.ui.ts';
+import { fold, link, queryDetail, total, tpl } from './perf.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 /** Over this many queries a request is worth a look (the RPC tab and the list mark it). */

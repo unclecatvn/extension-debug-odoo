@@ -13,7 +13,7 @@ import { sessionInfo } from '../../odoo/reads.ts';
 import { errBox, loading } from '../../ui/components.ts';
 import { WIDE } from '../../ui/lists.ts';
 import { menu, menuButton, type MenuEntry } from '../../ui/menu.ts';
-import { subnav } from '../../ui/parts.ts';
+import { subnav, text } from '../../ui/parts.ts';
 import { splitter } from '../../ui/splitter.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
@@ -28,7 +28,7 @@ import { failureView, resultView, type Fmt } from './code.result.ts';
 import { guide, saveSnippet, snippetList, type Snippet } from './code.snippets.ts';
 import { forgetRun, history, keepAutoRefresh, keepLang, keepSplit, last, loadCode, saveCode, selectScope, split } from './code.state.ts';
 import { suggester } from './code.suggest.ts';
-import { text, tpl } from './code.ui.ts';
+import { tpl } from './code.ui.ts';
 import { askText } from '../../ui/dialog.ts';
 
 const PLACEHOLDER: Record<Lang, string> = {

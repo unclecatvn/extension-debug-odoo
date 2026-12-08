@@ -11,13 +11,13 @@ import { MODES, type Mode } from '../../odoo/models.ts';
 import { fill, section } from '../../ui/cards.ts';
 import { copyable } from '../../ui/components.ts';
 import { tablePane } from '../../ui/lists.ts';
-import { filterBar, note } from '../../ui/parts.ts';
+import { box, button, filterBar, note, title } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { groupGraph, readAllRules, readDefiningModules, readModels, readModuleTitles, type GroupGraph, type Simulated } from './security.data.ts';
 import { accessLevel, accessSummary, firstModule, modelRights, type AclRow, type ModelRights } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, type MxRow, type MxSection } from '../../ui/matrix.ts';
-import { box, button, domainDetail, marksTable, modeHeads, modeLabel, title, tpl } from './security.ui.ts';
+import { domainDetail, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
 
 type RuleRow = NonNullable<Awaited<ReturnType<typeof readAllRules>>>[number];
 

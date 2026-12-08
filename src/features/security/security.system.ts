@@ -14,12 +14,12 @@ import { fill, section } from '../../ui/cards.ts';
 import { copyable, details, empty, odooLink, pre, withCopy } from '../../ui/components.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { split } from '../../ui/lists.ts';
-import { filterBar, frag, note, text } from '../../ui/parts.ts';
+import { box, button, filterBar, frag, note, text, title } from '../../ui/parts.ts';
 import { pageCompanies, pageProbe } from './security.injected.ts';
 import { checkInstance, companyTree, managerState, type UserCompanies } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { box, button, facts, findings, marksTable, title } from './security.ui.ts';
+import { facts, findings, marksTable } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuristic: the value still shows when the row opens

@@ -10,13 +10,13 @@ import { fill } from '../../ui/cards.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { formValues, saveForm } from '../../ui/form-state.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { box, button, frag, note, plainList, row, title } from '../../ui/parts.ts';
 import { searchField } from '../../ui/search.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { download, exportPo, importPo, type Lang } from './translations.data.ts';
 import { bytesToB64, NEW_LANG, parsePo, poPath, poStats, type PoEntry, type PoStats } from './translations.logic.ts';
 import type { TranslationsCtx } from './translations.state.ts';
-import { block, box, button, plainList, row, text, title, tpl } from './translations.ui.ts';
+import { block, text, tpl } from './translations.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const FORM = 'translations';

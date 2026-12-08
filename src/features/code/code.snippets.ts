@@ -2,7 +2,8 @@
 // ones saved for this Odoo (localStorage of the panel, per origin: a per-viewer convenience); and the guide.
 import { N_, _t } from '../../i18n/i18n.ts';
 import type { Lang } from './code.logic.ts';
-import { button, tpl } from './code.ui.ts';
+import { tpl } from './code.ui.ts';
+import { button } from '../../ui/parts.ts';
 import { readCode } from './code.editor.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 import { readJson, writeJson } from '../../ui/form-state.ts';

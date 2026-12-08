@@ -6,13 +6,13 @@ import { N_, _t, plural } from '../../i18n/i18n.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { fill } from '../../ui/cards.ts';
 import { empty } from '../../ui/components.ts';
-import { frag, note } from '../../ui/parts.ts';
+import { box, button, frag, note, row } from '../../ui/parts.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { reloadPage, scheduled } from './apps.data.ts';
 import { pendingOf } from './apps.logic.ts';
 import { run } from './apps.ops.ts';
 import type { AppsCtx } from './apps.state.ts';
-import { box, button, row, stateLabel, statePill, stepLog, tpl } from './apps.ui.ts';
+import { stateLabel, statePill, stepLog, tpl } from './apps.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 /** What the waiting modules mean on this Odoo version (the Modules view's warning says it too). */

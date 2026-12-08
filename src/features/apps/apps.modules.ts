@@ -6,14 +6,14 @@ import { N_, _t } from '../../i18n/i18n.ts';
 import { fill } from '../../ui/cards.ts';
 import { odooLink } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { filterBar, note } from '../../ui/parts.ts';
+import { box, button, filterBar, note, text } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { modulesOfModel } from './apps.data.ts';
 import { isInstalled, moduleFilter, moduleGraph, pendingOf, searchText, simulateInstall, splitNames, versionDrift, type AppModule } from './apps.logic.ts';
 import { moduleDetail, type ModuleEnv } from './apps.module.ts';
 import { activate, formPath, openModuleForms, run, upgrade } from './apps.ops.ts';
 import { keepForm, loadForm, type AppsCtx } from './apps.state.ts';
-import { box, button, searchBar, statePill, stepLog, text, tpl } from './apps.ui.ts';
+import { searchBar, statePill, stepLog, tpl } from './apps.ui.ts';
 import { waitingText } from './apps.pending.ts';
 import { tablePane } from '../../ui/lists.ts';
 

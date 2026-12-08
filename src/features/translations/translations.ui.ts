@@ -8,12 +8,10 @@ import { templates } from '../../ui/template.ts';
 import { cellText } from './translations.logic.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
-import { box, button, filterBar, frag, plainList, row, text as plain, title } from '../../ui/parts.ts';
+import { button, filterBar, frag, text as plain } from '../../ui/parts.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 export const tpl = templates(html, translateDom);
-
-export { box, button, plainList, row, title };
 
 /** A text in a cell: all of it, wrapped (the stylesheet shows four lines of it on the narrow panel: .clamp); a long one also on hover. */
 export function text(value: string, cls = ''): HTMLSpanElement {

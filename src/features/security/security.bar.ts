@@ -7,9 +7,9 @@ import { sessionInfo } from '../../odoo/reads.ts';
 import { marks, pill } from '../../ui/components.ts';
 import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
 import { afterWrite, stopTrying, type SecurityCtx } from './security.state.ts';
-import { box, button, errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
+import { errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
-import { facts } from '../../ui/parts.ts';
+import { box, button, facts } from '../../ui/parts.ts';
 
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;

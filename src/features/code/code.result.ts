@@ -9,7 +9,8 @@ import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { fieldsOf } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
-import { copyFlash, errBox, icon, marks, pill, pre } from '../../ui/components.ts';
+import { copyFlash } from '../../ui/clipboard.ts';
+import { errBox, icon, marks, pill, pre } from '../../ui/components.ts';
 import { menu, menuButton } from '../../ui/menu.ts';
 import { codeView } from '../../ui/editor.ts';
 import { jsonTokens } from '../../ui/json.ts';
@@ -19,8 +20,8 @@ import type { RunResult } from './code.injected.ts';
 import {
   callStats, columnType, columnsOf, shownType, isRecordset, jsonToRead, kindOf, summaryFit, toCsv, toJson, toMarkdown, type ColumnType, type Lang, type RecordsetValue,
 } from './code.logic.ts';
-import { box, button, link, row, text, tpl } from './code.ui.ts';
-import { facts, segmented, subnav } from '../../ui/parts.ts';
+import { link, tpl } from './code.ui.ts';
+import { box, button, facts, row, segmented, subnav, text } from '../../ui/parts.ts';
 
 export const MAX_ROWS = 500;
 

@@ -6,11 +6,9 @@ import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { frameText, type Frame, type SqlEntry } from './perf.logic.ts';
 import html from './perf.tpl.html';
-import { box, button, link as newTab, row, text, title } from '../../ui/parts.ts';
+import { link as newTab } from '../../ui/parts.ts';
 
 export const tpl = templates(html, translateDom);
-
-export { box, button, row, text, title };
 
 /** A link opening `href` in a new tab, as a button. */
 export const link = (label: string, href: string, hint = '') => newTab(label, href, hint, 'btn');

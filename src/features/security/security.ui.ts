@@ -11,12 +11,10 @@ import { tip } from '../../ui/tooltip.ts';
 import { keyGroups, searchUsers } from './security.data.ts';
 import { shortError, type Finding, type Level } from './security.logic.ts';
 import html from './security.tpl.html';
-import { box, button, facts as factList, plainList, title } from '../../ui/parts.ts';
+import { button, facts as factList } from '../../ui/parts.ts';
 import { searchField } from '../../ui/search.ts';
 
 export const tpl = templates(html, translateDom);
-
-export { box, button, plainList, title };
 
 const MODE_LABEL: Record<Mode, string> = { read: N_('Read'), write: N_('Write'), create: N_('Create'), unlink: N_('Delete') };
 export const modeLabel = (m: Mode) => _t(MODE_LABEL[m]);

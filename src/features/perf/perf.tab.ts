@@ -19,7 +19,7 @@ import { sessionInfo } from '../../odoo/reads.ts';
 import { fill } from '../../ui/cards.ts';
 import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
-import { facts, filterBar, frag, note, title, viewShell } from '../../ui/parts.ts';
+import { box, button, facts, filterBar, frag, note, row, text, title, viewShell } from '../../ui/parts.ts';
 import { helpButton } from '../../ui/menu.ts';
 import type { TabModule } from '../registry.ts';
 import {
@@ -29,7 +29,7 @@ import { pageGet } from './perf.injected.ts';
 import { groupProfiles, isAsset, isOwnRequest, isSessionOf, ms, requestName, sessionLabel, type ProfileRow } from './perf.logic.ts';
 import { MANY_SQL, nameNodes, requestDetail, type RequestEnv } from './perf.request.ts';
 import { collectors, forgetAll, keepCollectors, stateOf, type PerfState } from './perf.state.ts';
-import { box, button, row, select, text, tpl } from './perf.ui.ts';
+import { select, tpl } from './perf.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 import { setHint, tablePane } from '../../ui/lists.ts';
 

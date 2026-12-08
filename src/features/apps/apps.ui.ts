@@ -6,12 +6,10 @@ import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { stateKind, type Filters, type ModuleState } from './apps.logic.ts';
 import html from './apps.tpl.html';
-import { box, button, link, plainList, row, text, title } from '../../ui/parts.ts';
+import { plainList } from '../../ui/parts.ts';
 import { searchField, type SearchField } from '../../ui/search.ts';
 
 export const tpl = templates(html, translateDom);
-
-export { box, button, link, plainList, row, text, title };
 
 /** A part of the module opened (cards.ts → fold), remembered per part. */
 export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>

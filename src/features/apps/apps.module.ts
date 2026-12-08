@@ -14,14 +14,14 @@
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { copyable, marks, odooLink, pill } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
-import { frag, kv, note } from '../../ui/parts.ts';
+import { box, button, frag, kv, link, note, plainList, row, text, title } from '../../ui/parts.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { dependencyDiagram } from './apps.graph.ts';
 import { hasIndexHtml, readDetail, readModels, readXmlIds, uninstallPreview, type ModuleDetail } from './apps.data.ts';
 import { byKind, definingModule, descriptionDoc, isInstalled, versionDrift, type AppModule, type InstallSim, type ModuleGraph, type XmlIdRow } from './apps.logic.ts';
 import { activate, formPath, run, uninstall, upgrade } from './apps.ops.ts';
 import type { AppsCtx } from './apps.state.ts';
-import { box, button, fold, link, plainList, row, stateLabel, statePill, stepLog, text, title, tpl } from './apps.ui.ts';
+import { fold, stateLabel, statePill, stepLog, tpl } from './apps.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 const SHOWN_XMLIDS = 300;

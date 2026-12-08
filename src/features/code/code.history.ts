@@ -5,7 +5,8 @@ import { errBox, loading, marks } from '../../ui/components.ts';
 import type { HistoryEntry } from './code.history.logic.ts';
 import { readCode } from './code.editor.ts';
 import { plainView, resultView } from './code.result.ts';
-import { button, text, tpl } from './code.ui.ts';
+import { tpl } from './code.ui.ts';
+import { button, text } from '../../ui/parts.ts';
 
 export interface HistoryActions {
   select(id: number): void;

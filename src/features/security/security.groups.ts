@@ -14,13 +14,13 @@ import { MODES } from '../../odoo/models.ts';
 import { fill, part, section } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
-import { filterBar, frag, note, segmented } from '../../ui/parts.ts';
+import { box, button, filterBar, frag, note, plainList, segmented, title } from '../../ui/parts.ts';
 import {
   aclRows, evaluateFor, groupDetail, groupGraph, readAllRules, readModels, usersPerGroup, writeGroups, type GroupGraph, type Simulated,
 } from './security.data.ts';
 import { byApp, copyGroups, directGroups, impliedBy, newGrants, shortGroupName, userRisks, type AclRow } from './security.logic.ts';
 import { afterWrite, stopTrying, tryGroup, type SecurityCtx } from './security.state.ts';
-import { box, button, domainDetail, errBoxTo, findings, mark, marksTable, modeHeads, modeLabel, plainList, title, tpl } from './security.ui.ts';
+import { domainDetail, errBoxTo, findings, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 import { tablePane } from '../../ui/lists.ts';
 
