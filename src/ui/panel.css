@@ -626,14 +626,10 @@ label.pop-row:hover { background: var(--hover); }
 
 /* This page: the host on its own line (the block's title), under it the Odoo version's tag and the database, cut with …
    (the whole value in its tooltip); the debug mode the whole width under them */
-.pop-site { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; padding: 12px var(--in); }
-.pop-site::before { grid-area: 1 / 1; --ic: 14px; color: var(--muted); } /* globe, in a column of its own: the line under the host starts under its text */
-.pop-host { grid-area: 1 / 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md); font-weight: 600; }
-.pop-meta { grid-area: 2 / 2; display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: var(--fs-xs); }
-.pop-meta > .pill { flex: none; unicode-bidi: isolate; }
-.pop-db { display: flex; align-items: center; gap: 4px; min-width: 0; --ic: 12px; }
-.pop-db > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
-[dir=rtl] .pop-host { direction: ltr; text-align: end; } /* a host is read left to right, cut at its end, on the start side */
+.pop-info > :first-child { flex: none; display: inline-flex; align-items: center; gap: 8px; } /* icon and name: the column does not shrink */
+.pop-info > :first-child::before { --ic: 14px; color: var(--muted); }
+.pop-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; direction: ltr; unicode-bidi: isolate; } /* host, version, database: read left to right, cut at their end */
+[dir=rtl] .pop-value { text-align: start; } /* ltr text at the row's end: the physical left of an rtl popup */
 .pop-row > .seg { flex: 1; }
 .popup .pop-row > .seg button { min-height: 28px; }
 
@@ -667,7 +663,7 @@ body.popup .menu { max-height: calc(100vh - 16px); overflow-y: auto; position-tr
 
 /* Shortcuts: a row per command, its keys as caps (the ⌥ ⇧ of macOS, Alt Shift elsewhere: the shortcut split on "+"),
    left to right in every language; one not set says so in words. Change: a quiet link, the new tab's arrow after it */
-.pop-keys > .pop-row { min-height: 32px; padding-block: 4px; } /* read, not set here: denser than the rows of controls */
+.pop-keys > .pop-row, .pop-row.pop-info { min-height: 32px; padding-block: 4px; } /* read, not set here: denser than the rows of controls */
 .pop-keys dd { flex: none; margin: 0; color: var(--muted); }
 kbd.pop-combo { display: inline-flex; gap: 4px; direction: ltr; font: inherit; } /* ⌥ ⇧ 0 in this order whatever the language */
 kbd.pop-combo > kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px;

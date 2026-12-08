@@ -17,9 +17,17 @@
   <section id="page" class="section" aria-labelledby="page-title" hidden>
     <div class="section-head"><h3 id="page-title" data-i18n="text">This page</h3></div>
     <div class="section-body pop-rows">
-      <div class="pop-site" data-icon="globe">
-        <span id="host" class="pop-host"></span>
-        <span id="page-meta" class="pop-meta"></span>
+      <div id="host-row" class="pop-row pop-info" hidden>
+        <span data-icon="globe" data-i18n="text">Host</span>
+        <span id="host" class="mono pop-value"></span>
+      </div>
+      <div id="version-row" class="pop-row pop-info" hidden>
+        <span data-icon="tag" data-i18n="text">Version</span>
+        <span id="odoo-version" class="mono pop-value"></span>
+      </div>
+      <div id="db-row" class="pop-row pop-info" hidden>
+        <span data-icon="database" data-i18n="text">Database</span>
+        <span id="db" class="mono pop-value"></span>
       </div>
       <div class="pop-row">
         <div id="debug" class="seg" role="radiogroup" aria-label="Debug Mode" data-i18n="aria-label"></div>

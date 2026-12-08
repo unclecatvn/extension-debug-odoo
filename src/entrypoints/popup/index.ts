@@ -87,23 +87,15 @@ const [tab] = chrome.extension.getViews({ type: 'popup' }).includes(window) ? aw
 if (tab?.id != null) {
   const tabId = tab.id;
   setTab(tab); // sessionInfo() / rpc() below run in this tab, with its session
-  // the host is the block's title, under it the version and the database; the full value on hover
-  const host = tab.url ? new URL(tab.url).host : '';
-  $('#host').textContent = host;
-  $('#host').title = `${_t('Host')}: ${host}`;
-  const versionTag = (version: string) => {
-    const { pill } = tpl('version', { pill: HTMLSpanElement }).refs;
-    pill.textContent = version;
-    pill.title = `${_t('Odoo version')}: ${version}`;
-    return pill;
+  // the page's host, Odoo version and database: a row each, the full value on hover
+  const setRow = (row: string, id: string, value?: string) => {
+    const el = $(`#${id}`);
+    el.textContent = value ?? '';
+    el.title = value ?? '';
+    $(`#${row}`).hidden = !value;
   };
-  const dbTag = (db: string) => {
-    const { db: root, text } = tpl('db', { db: HTMLSpanElement, text: HTMLSpanElement }).refs;
-    text.textContent = db;
-    root.title = `${_t('Database')}: ${db}`;
-    return root;
-  };
-  const show = (version?: string, db?: string) => $('#page-meta').replaceChildren(...(version ? [versionTag(version)] : []), ...(db ? [dbTag(db)] : []));
+  setRow('host-row', 'host', tab.url ? new URL(tab.url).host : '');
+  const show = (version?: string, db?: string) => { setRow('version-row', 'odoo-version', version); setRow('db-row', 'db', db); };
   show('…');
   // Logged in: the session info has both. Logged out (login page): the version only, the database comes with a session.
   sessionInfo().then((i) => show(i.server_version, i.db),
