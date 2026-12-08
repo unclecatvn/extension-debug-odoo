@@ -785,6 +785,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .story-steps { list-style: none; margin: 4px 0 0; margin-inline-start: 24px; padding: 0; padding-inline-start: 8px; border-inline-start: 2px solid var(--line); display: grid; gap: 4px; }
 .story-steps > li { gap: 8px; align-items: baseline; }
 .padded { padding: 12px; }
+.padded:empty { display: none; } /* View › Inspect a field before a field is picked: no blank gap */
 .modifier > .pill:nth-child(2) { min-width: 32px; text-align: center; }
 
 /* json-view.ts: a JSON value as a foldable tree, coloured with the theme's tok-* colours */

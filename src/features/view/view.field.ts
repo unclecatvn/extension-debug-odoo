@@ -35,7 +35,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
 
   const show = (field: string) => {
     fill(holder, async () => {
-      if (!field) return note(form ? _t('Pick a field in the list below, or on the page.') : _t('Pick a field in the list below.'));
+      if (!field) return null; // nothing inspected yet: the list below says it all
       const [fields, formFields, ...composed] = await loaded;
       return inspectionOf(field, fields, formFields && 'fields' in formFields ? formFields.fields : null,
         composed.map((c, i) => ({ type: comps[i]!.type, comp: c })));
