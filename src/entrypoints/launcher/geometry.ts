@@ -13,7 +13,8 @@ export type Anchor = 'top' | 'bottom';
 export const DEFAULT_SIZE: Size = { w: 420, h: 720 };
 export const MIN_SIZE: Size = { w: 340, h: 320 };
 
-const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
+/** `v` within [min, max]; `min` when there is no room (max < min). */
+export const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
 
 /** The largest frame that keeps `gap` to every window edge. */
 export const maxSize = (vp: Viewport, gap: number): Size => ({ w: vp.w - 2 * gap, h: vp.h - 2 * gap });

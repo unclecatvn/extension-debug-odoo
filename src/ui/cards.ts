@@ -1,6 +1,7 @@
 // A tab's sections and filtered lists. Markup in components.tpl.html, styles in panel.css (.section, .toolbar).
 import { N_, _t, plural } from '../i18n/i18n.ts';
 import { errBox, loading, tpl, type Wait } from './components.ts';
+import { readJson, writeJson } from './form-state.ts';
 import { stickyAbove } from './lists.ts';
 
 /** What a section shows: built when it opens (may be async); a failure shows its error in that section only. */
@@ -12,8 +13,8 @@ export type Builder = () => Node | null | undefined | Promise<Node | null | unde
 // left open stays open.)
 const OPENED = 'odoo-debug-open-cards';
 const CLOSED = 'odoo-debug-closed-cards';
-const readIds = (key: string): Set<string> => { try { return new Set(JSON.parse(localStorage.getItem(key) || '[]') as string[]); } catch { return new Set(); } };
-const writeIds = (key: string, ids: Set<string>) => { try { localStorage.setItem(key, JSON.stringify([...ids])); } catch { /* storage off: defaults */ } };
+const readIds = (key: string): Set<string> => new Set(readJson<string[]>(key, []));
+const writeIds = (key: string, ids: Set<string>) => writeJson(key, [...ids]); // storage off: defaults
 
 /** Whether the section or fold `id` is open (its default unless the user changed it), and how to remember a change. */
 export function rememberedOpen(id: string, openByDefault: boolean): { open: boolean; remember(open: boolean): void } {
@@ -26,6 +27,21 @@ export function rememberedOpen(id: string, openByDefault: boolean): { open: bool
       writeIds(key, ids);
     },
   };
+}
+
+/** A part of a pane (a module, a request opened) that folds: closed unless the user left it open last time (remembered
+ * as `id`), built on the first opening. `count`: after its name; `open`: its default. */
+export function fold(id: string, name: string, count: string, build: () => Node | Promise<Node>, open = false): HTMLDetailsElement {
+  const r = tpl('fold-part', { details: HTMLDetailsElement, title: HTMLSpanElement, count: HTMLSpanElement, body: HTMLDivElement }).refs;
+  r.title.textContent = name;
+  r.count.textContent = count ? ` · ${count}` : '';
+  const state = rememberedOpen(id, open);
+  let built = false;
+  const load = () => { if (r.details.open && !built) { built = true; fill(r.body, build); } };
+  r.details.addEventListener('toggle', () => { state.remember(r.details.open); load(); });
+  r.details.open = state.open;
+  load();
+  return r.details;
 }
 
 /** `body` shows a skeleton in the shape `wait` (lines of text, or the rows of a list or table), then what `fn` builds,

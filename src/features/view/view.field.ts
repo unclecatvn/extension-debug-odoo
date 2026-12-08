@@ -198,18 +198,11 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
     inspect(row ? row.dataset.name! : typed);
   };
   const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label or widget. Enter inspects the field.'), key: 'view.fields', onEnter: enter },
-    items, count: FIELDS, chips, keep: (li) => {
+    items, count: FIELDS, chips, on, keep: (li) => {
       const n = byName.get(li.dataset.name!);
       return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
     } });
-  for (const chip of chips) {
-    const key = chip.dataset.filter as FieldFilter;
-    chip.addEventListener('click', () => {
-      if (on.has(key)) on.delete(key); else on.add(key);
-      chip.setAttribute('aria-pressed', String(on.has(key)));
-      search.refresh();
-    });
-  }
+
   // the inspected field's row is the current one, now and after each inspect
   const mark = (field: string) => { for (const li of items) { if (li.dataset.name === field) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); } };
   mark(inspectedField());

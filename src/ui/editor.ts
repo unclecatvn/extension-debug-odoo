@@ -6,7 +6,7 @@
 // code.editor.ts adds its languages and smart typing), the RPC request bodies. codeView paints code to read the same way,
 // with no textarea (Code › History: the code a run ran; a result's JSON, a page at a time, folding). Markup: components.tpl.html.
 import { N_, plural, _t } from '../i18n/i18n.ts';
-import { tpl } from './components.ts';
+import { tok, tpl } from './components.ts';
 import { jsonEntryCount, jsonFolds, shownLines } from './json.ts';
 import { tip } from './tooltip.ts';
 
@@ -27,8 +27,7 @@ function paintLines(text: string, tokens: Tokenizer): HTMLElement[] {
     chunk.split('\n').forEach((part, i) => {
       if (i) lines.push(tpl('hl-line', { line: HTMLDivElement }).refs.line);
       if (!part) return;
-      if (type) { const { tok } = tpl('tok', { tok: HTMLSpanElement }).refs; tok.className = `tok-${type}`; tok.textContent = part; lines[lines.length - 1]!.append(tok); }
-      else lines[lines.length - 1]!.append(part);
+      lines[lines.length - 1]!.append(tok(type ? `tok-${type}` : null, part));
     });
   }
   for (const line of lines) {

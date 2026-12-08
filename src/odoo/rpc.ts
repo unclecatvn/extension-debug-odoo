@@ -1,7 +1,7 @@
 // Odoo's JSON-RPC, called from the panel through the inspected tab (its session, its cookies): /web/dataset/call_kw and
 // the other JSON routes. Errors keep the server's traceback and exception class.
 import type { Json } from '../contracts/json.ts';
-import { exec } from '../extension/run-in-tab.ts';
+import { exec, NO_ANSWER } from '../extension/run-in-tab.ts';
 import { pageRpc } from '../injected/json-rpc.ts';
 import { _t } from '../i18n/i18n.ts';
 
@@ -27,7 +27,7 @@ export const PANEL_MARK = 'odoo_debug_panel=1';
 
 export async function rpc<T = unknown>(route: string, params: { [key: string]: Json | undefined }): Promise<T> {
   const r = await exec(pageRpc, `${route}${route.includes('?') ? '&' : '?'}${PANEL_MARK}`, params);
-  if (!r) throw new Error(_t('No response — is this an Odoo page?'));
+  if (!r) throw new Error(_t(NO_ANSWER));
   if ('error' in r) {
     const { traceback, errorType } = r as { traceback?: string; errorType?: string }; // absent when exec() itself failed
     throw new RpcError(r.error, traceback, errorType);

@@ -9,7 +9,7 @@ import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { fieldsOf } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
-import { copyText, errBox, icon, marks, pill, pre } from '../../ui/components.ts';
+import { copyFlash, errBox, icon, marks, pill, pre } from '../../ui/components.ts';
 import { menu, menuButton } from '../../ui/menu.ts';
 import { codeView } from '../../ui/editor.ts';
 import { jsonTokens } from '../../ui/json.ts';
@@ -141,7 +141,7 @@ function valueTools(value: unknown, typed: HTMLElement, json: HTMLElement, rows:
   seg.setAttribute('aria-label', _t('Show as'));
   const copy = button('', () => {}, 'chip', rows ? _t('Copy as CSV, Markdown or JSON') : _t('Copy JSON'));
   copy.append(icon('copy'), icon('chevron-down')); // icon only: the tooltip and the name say what it copies
-  const copied = (make: () => string) => () => { void copyText(make()).then(() => { copy.classList.add('copied'); setTimeout(() => copy.classList.remove('copied'), 1000); }); };
+  const copied = (make: () => string) => () => { void copyFlash(copy, make()); };
   const list = menu(_t('Copy'));
   menuButton(copy, list, () => [
     ...(rows ? [{ label: 'CSV', pick: copied(() => toCsv(rows)) }, { label: 'Markdown', pick: copied(() => toMarkdown(rows)) }] : []),

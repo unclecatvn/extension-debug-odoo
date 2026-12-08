@@ -2,7 +2,7 @@
 // they follow the theme), its arrays and objects folding (open down to `openDepth`, the deeper ones built when opened),
 // long arrays shown 200 entries at a time. Markup: components.tpl.html (json, json-branch, json-leaf, json-more).
 import { N_, plural, _t } from '../i18n/i18n.ts';
-import { tpl } from './components.ts';
+import { tok, tpl } from './components.ts';
 import { clipString, jsonCount, jsonEntries, jsonKind, jsonPreview, jsonScalar, type JsonKind } from './json.ts';
 
 const PAGE = 200;
@@ -14,12 +14,6 @@ export function jsonView(value: unknown, openDepth = 2): HTMLElement {
   return json;
 }
 
-function tok(cls: string, text: string): HTMLSpanElement {
-  const { tok: t } = tpl('tok', { tok: HTMLSpanElement }).refs;
-  t.className = cls;
-  t.textContent = text;
-  return t;
-}
 
 /** `"key": ` before a value of an object (nothing for an array item). */
 const keyOf = (key: string | null): Node[] => (key == null ? [] : [tok('tok-fn', JSON.stringify(key)), tok('tok-punct', ': ')]);

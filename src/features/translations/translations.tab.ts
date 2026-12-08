@@ -37,11 +37,9 @@ export const translationsTab: TabModule = {
         ['modules', _t('Modules (.po)')],
         ['langs', _t('Languages')],
       ];
-      const shown = views.some(([v]) => v === s.view) ? s.view! : 'find';
-      const show = (v: View) => { s.view = v; RENDER[v](shell.body, c); };
-      const shell = viewShell(views, shown, show);
+      const shell = viewShell(views, { state: s, render: RENDER, ctx: c, fallback: 'find' });
       section.append(shell.root);
-      show(shown);
+      shell.show();
     };
     draw();
   },

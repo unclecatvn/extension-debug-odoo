@@ -2,6 +2,7 @@
 // the modules picked are kept as a form (ui/form-state.ts: across reloads, as the Apps menu keeps its facets). Forgotten
 // on ⟳ Reload Data.
 import type { PageState } from '../../injected/page-state.ts';
+import { perOrigin } from '../../extension/page-cache.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { formValues, saveForm } from '../../ui/form-state.ts';
 import type { AppModule, DepRow, Filters } from './apps.logic.ts';
@@ -15,13 +16,7 @@ export interface AppsState {
   module: number | null;
 }
 
-const states = new Map<string, AppsState>();
-export function stateOf(origin: string): AppsState {
-  let s = states.get(origin);
-  if (!s) states.set(origin, s = { view: null, module: null });
-  return s;
-}
-export const forgetAll = () => states.clear();
+export const { stateOf, forgetAll } = perOrigin<AppsState>(() => ({ view: null, module: null }));
 
 /** The form of the Modules view, kept across reloads: the search, Odoo's filters (the list opens on the installed
  * modules, as the Apps menu opens on Apps), the modules picked for an action. */

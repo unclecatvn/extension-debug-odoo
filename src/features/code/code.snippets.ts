@@ -5,6 +5,7 @@ import type { Lang } from './code.logic.ts';
 import { button, tpl } from './code.ui.ts';
 import { readCode } from './code.editor.ts';
 import { confirmAction } from '../../ui/dialog.ts';
+import { readJson, writeJson } from '../../ui/form-state.ts';
 
 export interface Snippet { name: string; lang: Lang; code: string; desc?: string; builtin?: boolean }
 
@@ -48,11 +49,10 @@ const BUILTIN: Snippet[] = [
 
 const KEY = (origin: string) => `odoo-debug-snippets:${origin}`;
 export function savedSnippets(origin: string): Snippet[] {
-  try { return (JSON.parse(localStorage.getItem(KEY(origin)) || '[]') as Snippet[]).filter((s) => s && typeof s.code === 'string'); } catch { return []; }
+  const list = readJson<Snippet[]>(KEY(origin), []);
+  return Array.isArray(list) ? list.filter((s) => s && typeof s.code === 'string') : [];
 }
-function writeSaved(origin: string, list: readonly Snippet[]) {
-  try { localStorage.setItem(KEY(origin), JSON.stringify(list)); } catch { /* storage off */ }
-}
+const writeSaved = (origin: string, list: readonly Snippet[]) => writeJson(KEY(origin), list);
 export function saveSnippet(origin: string, s: Snippet) {
   writeSaved(origin, [...savedSnippets(origin).filter((x) => !(x.name === s.name && x.lang === s.lang)), s]);
 }

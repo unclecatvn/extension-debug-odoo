@@ -87,7 +87,7 @@ msgid "Trans­la­tions"
 msgstr "翻译"
 
 #: src/entrypoints/panel/index.html:40
-#: src/features/apps/apps.ui.ts:66
+#: src/features/apps/apps.ui.ts:54
 msgid "Apps"
 msgstr "应用"
 
@@ -112,36 +112,36 @@ msgstr "代码"
 msgid "Hide Tab Names"
 msgstr "隐藏标签页名称"
 
-#: src/entrypoints/panel/index.ts:78
-#: src/entrypoints/panel/index.ts:79
+#: src/entrypoints/panel/index.ts:75
+#: src/entrypoints/panel/index.ts:76
 msgid "Cannot read this page: %s"
 msgstr "无法读取此页面：%s"
 
-#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:75
 msgid "The current tab is not an Odoo page."
 msgstr "当前标签页不是 Odoo 页面。"
 
-#: src/entrypoints/panel/index.ts:81
+#: src/entrypoints/panel/index.ts:78
 msgid "Not available on Odoo %s: %s"
 msgstr "在 Odoo %s 上不可用：%s"
 
-#: src/entrypoints/panel/index.ts:138
+#: src/entrypoints/panel/index.ts:134
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s 未经测试：将使用 Odoo %s 的适配，部分卡片可能出错。"
 
-#: src/entrypoints/panel/index.ts:139
+#: src/entrypoints/panel/index.ts:135
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s 早于所有受支持的版本：部分卡片可能出错。"
 
-#: src/entrypoints/panel/index.ts:140
+#: src/entrypoints/panel/index.ts:136
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "此数据库缺少面板在 Odoo %s 上所需的字段：%s"
 
-#: src/entrypoints/panel/index.ts:147
+#: src/entrypoints/panel/index.ts:143
 msgid "Odoo %s, supported"
 msgstr "Odoo %s，受支持"
 
-#: src/entrypoints/panel/index.ts:259
+#: src/entrypoints/panel/index.ts:255
 msgid "Window Mode: %s"
 msgstr "窗口模式：%s"
 
@@ -180,7 +180,7 @@ msgid "Settings"
 msgstr "设置"
 
 #: src/entrypoints/popup/index.html:45
-#: src/entrypoints/popup/index.ts:55
+#: src/entrypoints/popup/index.ts:52
 #: src/features/code/code.tab.ts:167
 #: src/features/translations/translations.langs.ts:51
 #: src/features/translations/translations.langs.ts:52
@@ -188,7 +188,7 @@ msgid "Language"
 msgstr "语言"
 
 #: src/entrypoints/popup/index.html:49
-#: src/entrypoints/popup/index.ts:62
+#: src/entrypoints/popup/index.ts:59
 msgid "Theme"
 msgstr "主题"
 
@@ -220,27 +220,27 @@ msgstr "浅色"
 msgid "Dark"
 msgstr "深色"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Show / hide the panel"
 msgstr "显示/隐藏面板"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Open the panel in its own window"
 msgstr "在独立窗口中打开面板"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Debug mode on / off"
 msgstr "开启/关闭调试模式"
 
-#: src/entrypoints/popup/index.ts:75
+#: src/entrypoints/popup/index.ts:72
 msgid "Not set"
 msgstr "未设置"
 
-#: src/entrypoints/popup/index.ts:95
+#: src/entrypoints/popup/index.ts:92
 msgid "Double-click to copy"
 msgstr "双击复制"
 
-#: src/entrypoints/popup/index.ts:132
+#: src/entrypoints/popup/index.ts:129
 msgid "Turn Debug Off"
 msgstr "关闭调试"
 
@@ -248,13 +248,17 @@ msgstr "关闭调试"
 msgid "No tab is open."
 msgstr "没有打开的标签页。"
 
+#: src/extension/run-in-tab.ts:26
+msgid "No response — is this an Odoo page?"
+msgstr "无响应 — 这是 Odoo 页面吗？"
+
 #: src/features/apps/apps.graph.ts:30
 msgid "The module opened"
 msgstr "当前打开的模块"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:65
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:53
+#: src/features/apps/apps.ui.ts:114
 msgid "Installed"
 msgstr "已安装"
 
@@ -272,7 +276,7 @@ msgid "Not on this server"
 msgstr "此服务器上没有"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:114
 msgid "Not installed"
 msgstr "未安装"
 
@@ -639,7 +643,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "按 Odoo 的 button_install 计算：auto_install 模块在其所有触发模块都安装后加入；本地化模块还需要有一家位于该国家的公司。"
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:78
+#: src/features/apps/apps.tpl.html:75
 msgid "Dependency diagram"
 msgstr "依赖关系图"
 
@@ -846,8 +850,8 @@ msgid "License"
 msgstr "许可证"
 
 #: src/features/apps/apps.module.ts:254
-#: src/features/apps/apps.ui.ts:95
-#: src/features/apps/apps.ui.ts:97
+#: src/features/apps/apps.ui.ts:83
+#: src/features/apps/apps.ui.ts:85
 msgid "Category"
 msgstr "类别"
 
@@ -1140,7 +1144,7 @@ msgstr "待处理"
 
 #: src/features/apps/apps.tpl.html:10
 #: src/features/apps/apps.tpl.html:10
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:89
 msgid "Filters"
 msgstr "筛选"
 
@@ -1157,11 +1161,11 @@ msgstr "移除"
 msgid "Running…"
 msgstr "正在运行…"
 
-#: src/features/apps/apps.tpl.html:69
+#: src/features/apps/apps.tpl.html:66
 msgid "Module description"
 msgstr "模块描述"
 
-#: src/features/apps/apps.ui.ts:44
+#: src/features/apps/apps.ui.ts:32
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:332
 #: src/features/code/code.result.ts:360
@@ -1171,68 +1175,58 @@ msgstr "模块描述"
 msgid "error"
 msgstr "错误"
 
-#: src/features/apps/apps.ui.ts:60
+#: src/features/apps/apps.ui.ts:48
 msgid "Filter modules"
 msgstr "筛选模块"
 
-#: src/features/apps/apps.ui.ts:60
+#: src/features/apps/apps.ui.ts:48
 msgid "Name, title, summary or author. Names with ; then Enter pick them."
 msgstr "名称、标题、摘要或作者。用 ; 分隔名称后按 Enter 选中它们。"
 
-#: src/features/apps/apps.ui.ts:65
+#: src/features/apps/apps.ui.ts:53
 msgid "Not Installed"
 msgstr "未安装"
 
-#: src/features/apps/apps.ui.ts:66
+#: src/features/apps/apps.ui.ts:54
 msgid "Extra"
 msgstr "额外"
 
-#: src/features/apps/apps.ui.ts:94
+#: src/features/apps/apps.ui.ts:82
 msgid " or "
 msgstr " 或 "
 
-#: src/features/apps/apps.ui.ts:97
+#: src/features/apps/apps.ui.ts:85
 msgid "All Categories"
 msgstr "所有类别"
 
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:114
 msgid "Not installable"
 msgstr "不可安装"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To upgrade"
 msgstr "待升级"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To uninstall"
 msgstr "待移除"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To install"
 msgstr "待安装"
 
 #: src/features/code/code.data.ts:24
-#: src/features/code/code.data.ts:35
-#: src/features/code/code.data.ts:89
-#: src/features/menus/menus.tab.ts:39
-#: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:263
-#: src/odoo/rpc.ts:30
-msgid "No response — is this an Odoo page?"
-msgstr "无响应 — 这是 Odoo 页面吗？"
-
-#: src/features/code/code.data.ts:26
-#: src/features/code/code.data.ts:71
+#: src/features/code/code.data.ts:67
 #: src/features/code/code.injected.ts:64
 #: src/features/code/code.tab.ts:272
 msgid "The screen changed before the run. Run again."
 msgstr "运行前界面已变化。请重新运行。"
 
-#: src/features/code/code.data.ts:49
+#: src/features/code/code.data.ts:45
 msgid "Unknown model: %s"
 msgstr "未知模型：%s"
 
-#: src/features/code/code.data.ts:74
+#: src/features/code/code.data.ts:70
 msgid "The server action returned nothing: was it run as code?"
 msgstr "服务器动作没有返回任何内容：它是以代码方式运行的吗？"
 
@@ -1419,7 +1413,7 @@ msgid "Copy JSON"
 msgstr "复制 JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/ui/components.ts:102
+#: src/ui/components.ts:105
 msgid "Copy"
 msgstr "复制"
 
@@ -1441,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s 行"
 
 #: src/features/code/code.result.ts:198
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s item"
 msgstr "%s 项"
 
 #: src/features/code/code.result.ts:198
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s items"
 msgstr "%s 项"
 
 #: src/features/code/code.result.ts:206
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s key"
 msgstr "%s 个键"
 
 #: src/features/code/code.result.ts:206
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s keys"
 msgstr "%s 个键"
 
@@ -1563,80 +1557,80 @@ msgstr "未发送"
 msgid "write"
 msgstr "写入"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 #: src/features/security/security.record.ts:40
 msgid "This record"
 msgstr "此记录"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "every field of the record opened"
 msgstr "已打开记录的所有字段"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Selected records"
 msgstr "所选记录"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "the records ticked in the list, else the one opened"
 msgstr "列表中勾选的记录，否则为已打开的记录"
 
-#: src/features/code/code.snippets.ts:14
-#: src/features/code/code.snippets.ts:30
+#: src/features/code/code.snippets.ts:15
+#: src/features/code/code.snippets.ts:31
 msgid "Count by a field"
 msgstr "按字段计数"
 
-#: src/features/code/code.snippets.ts:14
-#: src/features/code/code.snippets.ts:30
+#: src/features/code/code.snippets.ts:15
+#: src/features/code/code.snippets.ts:31
 msgid "records per state on this model (swap state for any field)"
 msgstr "此模型上按 state 统计的记录数（可将 state 换成任意字段）"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "Empty field"
 msgstr "空字段"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "records missing a value"
 msgstr "缺少值的记录"
 
-#: src/features/code/code.snippets.ts:20
-#: src/features/code/code.snippets.ts:34
+#: src/features/code/code.snippets.ts:21
+#: src/features/code/code.snippets.ts:35
 msgid "My access to this record"
 msgstr "我对此记录的权限"
 
-#: src/features/code/code.snippets.ts:20
-#: src/features/code/code.snippets.ts:34
+#: src/features/code/code.snippets.ts:21
+#: src/features/code/code.snippets.ts:35
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink：是否允许"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Record of an xmlid"
 msgstr "xmlid 对应的记录"
 
-#: src/features/code/code.snippets.ts:25
-#: src/features/code/code.snippets.ts:40
+#: src/features/code/code.snippets.ts:26
+#: src/features/code/code.snippets.ts:41
 msgid "Change a field (dry run first)"
 msgstr "修改字段（先试运行）"
 
-#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:26
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value 即写入，与 Python 中一样"
 
-#: src/features/code/code.snippets.ts:40
+#: src/features/code/code.snippets.ts:41
 msgid "a dry run rolls it back: see what it would do"
 msgstr "试运行会回滚：先看看它会做什么"
 
-#: src/features/code/code.snippets.ts:43
+#: src/features/code/code.snippets.ts:44
 msgid "Time a piece of code"
 msgstr "为一段代码计时"
 
-#: src/features/code/code.snippets.ts:43
+#: src/features/code/code.snippets.ts:44
 msgid "how long a call takes on the server"
 msgstr "一次调用在服务器上耗时多久"
 
@@ -2002,7 +1996,7 @@ msgstr "需要“访问权限” (base.group_erp_manager)。"
 msgid "Profiling is not allowed on this database: allow it first."
 msgstr "此数据库不允许性能分析：请先允许。"
 
-#: src/features/perf/perf.data.ts:44
+#: src/features/perf/perf.data.ts:43
 msgid "Cannot call /web/set_profiling"
 msgstr "无法调用 /web/set_profiling"
 
@@ -2596,7 +2590,7 @@ msgstr "数据库中的所有性能记录（Odoo 本来也会在 30 天后删除
 msgid "Find out why a screen is slow, in three steps:"
 msgstr "三步找出页面变慢的原因："
 
-#: src/features/perf/perf.ui.ts:46
+#: src/features/perf/perf.ui.ts:35
 msgid "Copy the query"
 msgstr "复制查询"
 
@@ -2665,7 +2659,7 @@ msgid "Record #%s: %s"
 msgstr "记录 #%s：%s"
 
 #: src/features/record/record.comparison.ts:148
-#: src/features/record/record.tab.ts:136
+#: src/features/record/record.tab.ts:125
 msgid "A computed field failed: only stored values are shown."
 msgstr "某个计算字段出错：仅显示存储的值。"
 
@@ -2758,11 +2752,11 @@ msgstr "类型"
 msgid "Definition"
 msgstr "定义"
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:130
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "模块和索引需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/record/record.tab.ts:142
+#: src/features/record/record.tab.ts:131
 msgid "Modules and indexes unavailable: %s"
 msgstr "模块和索引不可用：%s"
 
@@ -2820,11 +2814,11 @@ msgstr "仅差异"
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "你无权访问的字段不会列出。“仅差异”会保留未知值。二进制字段按大小而非内容比较。"
 
-#: src/features/rpc/rpc.logic.ts:226
+#: src/features/rpc/rpc.logic.ts:225
 msgid "Signature of %s.%s unknown: ids and argument names are guessed."
 msgstr "%s.%s 的签名未知：ids 和参数名为推测所得。"
 
-#: src/features/rpc/rpc.logic.ts:227
+#: src/features/rpc/rpc.logic.ts:226
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 只接受命名参数：请重命名 %s。"
 
@@ -4953,15 +4947,15 @@ msgstr "无法读取 Odoo 版本 (%s)。"
 msgid "not %s"
 msgstr "非 %s"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s field"
 msgstr "%s 个字段"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s fields"
 msgstr "%s 个字段"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s of %s fields"
 msgstr "%s / %s 个字段"
 
@@ -4981,51 +4975,51 @@ msgstr "正在加载…"
 msgid "Clear Filter"
 msgstr "清除筛选"
 
-#: src/ui/components.tpl.html:222
+#: src/ui/components.tpl.html:226
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/components.ts:160
+#: src/ui/components.ts:163
 msgid "Open /odoo/%s"
 msgstr "打开 /odoo/%s"
 
-#: src/ui/domain-view.ts:36
+#: src/ui/domain-view.ts:29
 msgid "always true"
 msgstr "恒为真"
 
-#: src/ui/domain-view.ts:36
+#: src/ui/domain-view.ts:29
 msgid "always false"
 msgstr "恒为假"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "all of"
 msgstr "全部满足"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "any of"
 msgstr "任一满足"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "not"
 msgstr "非"
 
-#: src/ui/editor.ts:61
+#: src/ui/editor.ts:60
 msgid "Unfold"
 msgstr "展开"
 
-#: src/ui/editor.ts:61
+#: src/ui/editor.ts:60
 msgid "Fold"
 msgstr "折叠"
 
-#: src/ui/editor.ts:87
+#: src/ui/editor.ts:86
 msgid "Lines 1–%s of %s"
 msgstr "第 1–%s 行，共 %s 行"
 
-#: src/ui/json-view.ts:36
+#: src/ui/json-view.ts:30
 msgid "Show %s more characters"
 msgstr "再显示 %s 个字符"
 
-#: src/ui/json-view.ts:71
+#: src/ui/json-view.ts:65
 msgid "Show %s more (of %s)"
 msgstr "再显示 %s 个（共 %s 个）"
 
@@ -5053,11 +5047,11 @@ msgstr "未知：无法检查"
 msgid "Added by the groups being tried"
 msgstr "由试用中的群组新增"
 
-#: src/ui/parts.ts:169
+#: src/ui/parts.ts:175
 msgid "Nothing matches “%s”."
 msgstr "没有与“%s”匹配的内容。"
 
-#: src/ui/parts.ts:169
+#: src/ui/parts.ts:175
 msgid "Nothing matches these filters."
 msgstr "没有与这些筛选条件匹配的内容。"
 

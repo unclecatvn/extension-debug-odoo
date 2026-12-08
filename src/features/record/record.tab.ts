@@ -11,7 +11,7 @@ import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
 import { block, FIELDS } from '../../ui/cards.ts';
-import { breakable, copyable, copyText, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
+import { breakable, copyable, copyFlash, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code.ts';
 import { jsonView } from '../../ui/json-view.ts';
 import { expandable } from '../../ui/lists.ts';
@@ -115,21 +115,10 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   const on = new Set<QuickFilter>();
   const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')].filter((chip) => chip.dataset.filter! in QUICK_FILTERS);
   const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label, value, type or module'), key: 'record.fields' }, items,
-    keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, actions: [resId ? copyJson : null], // no record: no values
+    keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, on, actions: [resId ? copyJson : null], // no record: no values
     head: resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')) });
-  for (const chip of chips) {
-    const key = chip.dataset.filter as QuickFilter;
-    chip.addEventListener('click', () => {
-      if (on.has(key)) on.delete(key); else on.add(key);
-      chip.setAttribute('aria-pressed', String(on.has(key)));
-      search.refresh();
-    });
-  }
-  copyJson.addEventListener('click', async () => {
-    await copyText(recordJson(values, fields));
-    copyJson.classList.add('copied');
-    setTimeout(() => copyJson.classList.remove('copied'), 1000);
-  });
+
+  copyJson.addEventListener('click', () => { void copyFlash(copyJson, recordJson(values, fields)); });
 
   const notes: HTMLElement[] = [];
   if (read?.error) {

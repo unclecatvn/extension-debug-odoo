@@ -2,6 +2,7 @@
 // page with an ORM-like env (code.injected.ts), Python run on the server by a temporary server action — share: the
 // editor's colours and smart typing, the suggestions, and the typed values a run returns (recordsets, rows of a model,
 // dates…), shown by code.result.ts and exported here (CSV, Markdown).
+import { isObject } from '../../contracts/json.ts';
 
 export type Lang = 'js' | 'python';
 /** read-only: a call that writes is refused (JS) · dry: writes are not kept (JS: not sent; Python: rolled back) ·
@@ -19,9 +20,8 @@ export interface RecordsetValue { $recordset: string; ids: number[]; names?: str
 export interface RowsValue { $rows: string; rows: Record<string, unknown>[] }
 export type Typed = RecordsetValue | RowsValue | { $date: string } | { $datetime: string } | { $bytes: number } | { $repr: string };
 
-const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
-export const isRecordset = (v: unknown): v is RecordsetValue => isObj(v) && typeof v.$recordset === 'string' && Array.isArray(v.ids);
-export const isRows = (v: unknown): v is RowsValue => isObj(v) && typeof v.$rows === 'string' && Array.isArray(v.rows);
+export const isRecordset = (v: unknown): v is RecordsetValue => isObject(v) && typeof v.$recordset === 'string' && Array.isArray(v.ids);
+export const isRows = (v: unknown): v is RowsValue => isObject(v) && typeof v.$rows === 'string' && Array.isArray(v.rows);
 
 /** What a value is, for how to show it. */
 export type ValueKind = 'recordset' | 'rows' | 'table' | 'date' | 'datetime' | 'bytes' | 'repr' | 'null' | 'boolean' | 'number'
@@ -31,10 +31,10 @@ export function kindOf(v: unknown): ValueKind {
   if (typeof v === 'boolean') return 'boolean';
   if (typeof v === 'number') return 'number';
   if (typeof v === 'string') return 'string';
-  if (Array.isArray(v)) return v.length && v.every((r) => isObj(r) && !isTypedObj(r)) ? 'table' : 'list';
+  if (Array.isArray(v)) return v.length && v.every((r) => isObject(r) && !isTypedObj(r)) ? 'table' : 'list';
   if (isRecordset(v)) return 'recordset';
   if (isRows(v)) return 'rows';
-  if (isObj(v)) {
+  if (isObject(v)) {
     if (typeof v.$date === 'string') return 'date';
     if (typeof v.$datetime === 'string') return 'datetime';
     if (typeof v.$bytes === 'number') return 'bytes';
@@ -59,8 +59,8 @@ export function columnType(name: string, values: readonly unknown[]): ColumnType
   if (all((v) => Array.isArray(v) && v.every((x) => Number.isInteger(x)))) return 'ids';
   if (all((v) => Number.isInteger(v))) return 'integer';
   if (all((v) => typeof v === 'number')) return 'float';
-  if (all((v) => isObj(v) && typeof v.$date === 'string') || all((v) => typeof v === 'string' && DATE.test(v))) return 'date';
-  if (all((v) => isObj(v) && typeof v.$datetime === 'string') || all((v) => typeof v === 'string' && DATETIME.test(v))) return 'datetime';
+  if (all((v) => isObject(v) && typeof v.$date === 'string') || all((v) => typeof v === 'string' && DATE.test(v))) return 'date';
+  if (all((v) => isObject(v) && typeof v.$datetime === 'string') || all((v) => typeof v === 'string' && DATETIME.test(v))) return 'datetime';
   if (all((v) => isRecordset(v))) return 'recordset';
   if (all((v) => typeof v === 'string')) return 'text';
   return 'json';
@@ -91,7 +91,7 @@ export function plainCell(v: unknown): string {
     return JSON.stringify(v);
   }
   if (isRecordset(v)) return `${v.$recordset}(${v.ids.join(', ')})`;
-  if (isObj(v)) {
+  if (isObject(v)) {
     if (typeof v.$date === 'string') return v.$date;
     if (typeof v.$datetime === 'string') return v.$datetime;
     if (typeof v.$repr === 'string') return v.$repr;

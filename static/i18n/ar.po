@@ -87,7 +87,7 @@ msgid "Trans­la­tions"
 msgstr "الترجمات"
 
 #: src/entrypoints/panel/index.html:40
-#: src/features/apps/apps.ui.ts:66
+#: src/features/apps/apps.ui.ts:54
 msgid "Apps"
 msgstr "التطبيقات"
 
@@ -112,36 +112,36 @@ msgstr "الكود"
 msgid "Hide Tab Names"
 msgstr "إخفاء أسماء علامات التبويب"
 
-#: src/entrypoints/panel/index.ts:78
-#: src/entrypoints/panel/index.ts:79
+#: src/entrypoints/panel/index.ts:75
+#: src/entrypoints/panel/index.ts:76
 msgid "Cannot read this page: %s"
 msgstr "تعذّرت قراءة هذه الصفحة: %s"
 
-#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:75
 msgid "The current tab is not an Odoo page."
 msgstr "علامة التبويب الحالية ليست صفحة Odoo."
 
-#: src/entrypoints/panel/index.ts:81
+#: src/entrypoints/panel/index.ts:78
 msgid "Not available on Odoo %s: %s"
 msgstr "غير متاح على Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:138
+#: src/entrypoints/panel/index.ts:134
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s غير مُختبَر: يُستخدم دعم Odoo %s، وقد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:139
+#: src/entrypoints/panel/index.ts:135
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s أقدم من كل الإصدارات المدعومة: قد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:140
+#: src/entrypoints/panel/index.ts:136
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "تفتقد قاعدة البيانات هذه حقولًا تتوقعها اللوحة في Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:147
+#: src/entrypoints/panel/index.ts:143
 msgid "Odoo %s, supported"
 msgstr "Odoo %s، مدعوم"
 
-#: src/entrypoints/panel/index.ts:259
+#: src/entrypoints/panel/index.ts:255
 msgid "Window Mode: %s"
 msgstr "وضع النافذة: %s"
 
@@ -180,7 +180,7 @@ msgid "Settings"
 msgstr "الإعدادات"
 
 #: src/entrypoints/popup/index.html:45
-#: src/entrypoints/popup/index.ts:55
+#: src/entrypoints/popup/index.ts:52
 #: src/features/code/code.tab.ts:167
 #: src/features/translations/translations.langs.ts:51
 #: src/features/translations/translations.langs.ts:52
@@ -188,7 +188,7 @@ msgid "Language"
 msgstr "اللغة"
 
 #: src/entrypoints/popup/index.html:49
-#: src/entrypoints/popup/index.ts:62
+#: src/entrypoints/popup/index.ts:59
 msgid "Theme"
 msgstr "السمة"
 
@@ -220,27 +220,27 @@ msgstr "فاتح"
 msgid "Dark"
 msgstr "داكن"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Show / hide the panel"
 msgstr "إظهار/إخفاء اللوحة"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Open the panel in its own window"
 msgstr "فتح اللوحة في نافذة مستقلة"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Debug mode on / off"
 msgstr "تشغيل/إيقاف وضع التصحيح"
 
-#: src/entrypoints/popup/index.ts:75
+#: src/entrypoints/popup/index.ts:72
 msgid "Not set"
 msgstr "غير معيّن"
 
-#: src/entrypoints/popup/index.ts:95
+#: src/entrypoints/popup/index.ts:92
 msgid "Double-click to copy"
 msgstr "انقر مرتين للنسخ"
 
-#: src/entrypoints/popup/index.ts:132
+#: src/entrypoints/popup/index.ts:129
 msgid "Turn Debug Off"
 msgstr "إيقاف وضع التصحيح"
 
@@ -248,13 +248,17 @@ msgstr "إيقاف وضع التصحيح"
 msgid "No tab is open."
 msgstr "لا توجد علامة تبويب مفتوحة."
 
+#: src/extension/run-in-tab.ts:26
+msgid "No response — is this an Odoo page?"
+msgstr "لا توجد استجابة — هل هذه صفحة Odoo؟"
+
 #: src/features/apps/apps.graph.ts:30
 msgid "The module opened"
 msgstr "التطبيق المفتوح"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:65
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:53
+#: src/features/apps/apps.ui.ts:114
 msgid "Installed"
 msgstr "مثبت"
 
@@ -272,7 +276,7 @@ msgid "Not on this server"
 msgstr "غير موجود على هذا الخادم"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:114
 msgid "Not installed"
 msgstr "غير مثبت"
 
@@ -639,7 +643,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "محسوب مثل button_install في Odoo: ينضم التطبيق ذو auto_install بمجرد تثبيت كل مشغّلاته؛ وتحتاج الأقلمة أيضًا إلى شركة في بلدها."
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:78
+#: src/features/apps/apps.tpl.html:75
 msgid "Dependency diagram"
 msgstr "مخطط التبعيات"
 
@@ -846,8 +850,8 @@ msgid "License"
 msgstr "الرخصة"
 
 #: src/features/apps/apps.module.ts:254
-#: src/features/apps/apps.ui.ts:95
-#: src/features/apps/apps.ui.ts:97
+#: src/features/apps/apps.ui.ts:83
+#: src/features/apps/apps.ui.ts:85
 msgid "Category"
 msgstr "الفئة"
 
@@ -1140,7 +1144,7 @@ msgstr "قيد الانتظار"
 
 #: src/features/apps/apps.tpl.html:10
 #: src/features/apps/apps.tpl.html:10
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:89
 msgid "Filters"
 msgstr "عوامل التصفية"
 
@@ -1157,11 +1161,11 @@ msgstr "إزالة"
 msgid "Running…"
 msgstr "جارٍ التشغيل…"
 
-#: src/features/apps/apps.tpl.html:69
+#: src/features/apps/apps.tpl.html:66
 msgid "Module description"
 msgstr "وصف التطبيق"
 
-#: src/features/apps/apps.ui.ts:44
+#: src/features/apps/apps.ui.ts:32
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:332
 #: src/features/code/code.result.ts:360
@@ -1171,68 +1175,58 @@ msgstr "وصف التطبيق"
 msgid "error"
 msgstr "خطأ"
 
-#: src/features/apps/apps.ui.ts:60
+#: src/features/apps/apps.ui.ts:48
 msgid "Filter modules"
 msgstr "تصفية التطبيقات"
 
-#: src/features/apps/apps.ui.ts:60
+#: src/features/apps/apps.ui.ts:48
 msgid "Name, title, summary or author. Names with ; then Enter pick them."
 msgstr "الاسم أو العنوان أو الملخص أو المؤلف. أسماء مفصولة بـ ; ثم Enter لاختيارها."
 
-#: src/features/apps/apps.ui.ts:65
+#: src/features/apps/apps.ui.ts:53
 msgid "Not Installed"
 msgstr "غير مثبت"
 
-#: src/features/apps/apps.ui.ts:66
+#: src/features/apps/apps.ui.ts:54
 msgid "Extra"
 msgstr "إضافي"
 
-#: src/features/apps/apps.ui.ts:94
+#: src/features/apps/apps.ui.ts:82
 msgid " or "
 msgstr " أو "
 
-#: src/features/apps/apps.ui.ts:97
+#: src/features/apps/apps.ui.ts:85
 msgid "All Categories"
 msgstr "كل الفئات"
 
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:114
 msgid "Not installable"
 msgstr "غير قابل للتثبيت"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To upgrade"
 msgstr "بانتظار الترقية"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To uninstall"
 msgstr "بانتظار الإزالة"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To install"
 msgstr "بانتظار التثبيت"
 
 #: src/features/code/code.data.ts:24
-#: src/features/code/code.data.ts:35
-#: src/features/code/code.data.ts:89
-#: src/features/menus/menus.tab.ts:39
-#: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:263
-#: src/odoo/rpc.ts:30
-msgid "No response — is this an Odoo page?"
-msgstr "لا توجد استجابة — هل هذه صفحة Odoo؟"
-
-#: src/features/code/code.data.ts:26
-#: src/features/code/code.data.ts:71
+#: src/features/code/code.data.ts:67
 #: src/features/code/code.injected.ts:64
 #: src/features/code/code.tab.ts:272
 msgid "The screen changed before the run. Run again."
 msgstr "تغيّرت الشاشة قبل التشغيل. شغّل مجددًا."
 
-#: src/features/code/code.data.ts:49
+#: src/features/code/code.data.ts:45
 msgid "Unknown model: %s"
 msgstr "نموذج غير معروف: %s"
 
-#: src/features/code/code.data.ts:74
+#: src/features/code/code.data.ts:70
 msgid "The server action returned nothing: was it run as code?"
 msgstr "لم يُرجع إجراء الخادم شيئًا: هل شُغّل ككود؟"
 
@@ -1419,7 +1413,7 @@ msgid "Copy JSON"
 msgstr "نسخ JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/ui/components.ts:102
+#: src/ui/components.ts:105
 msgid "Copy"
 msgstr "نسخ"
 
@@ -1441,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s صفوف"
 
 #: src/features/code/code.result.ts:198
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s item"
 msgstr "%s عنصر"
 
 #: src/features/code/code.result.ts:198
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s items"
 msgstr "%s عناصر"
 
 #: src/features/code/code.result.ts:206
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s key"
 msgstr "%s مفتاح"
 
 #: src/features/code/code.result.ts:206
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s keys"
 msgstr "%s مفاتيح"
 
@@ -1563,80 +1557,80 @@ msgstr "لم يُرسل"
 msgid "write"
 msgstr "كتابة"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 #: src/features/security/security.record.ts:40
 msgid "This record"
 msgstr "هذا السجل"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "every field of the record opened"
 msgstr "كل حقول السجل المفتوح"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Selected records"
 msgstr "السجلات المحددة"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "the records ticked in the list, else the one opened"
 msgstr "السجلات المحددة في القائمة، وإلا فالسجل المفتوح"
 
-#: src/features/code/code.snippets.ts:14
-#: src/features/code/code.snippets.ts:30
+#: src/features/code/code.snippets.ts:15
+#: src/features/code/code.snippets.ts:31
 msgid "Count by a field"
 msgstr "العدّ حسب حقل"
 
-#: src/features/code/code.snippets.ts:14
-#: src/features/code/code.snippets.ts:30
+#: src/features/code/code.snippets.ts:15
+#: src/features/code/code.snippets.ts:31
 msgid "records per state on this model (swap state for any field)"
 msgstr "عدد السجلات لكل state في هذا النموذج (استبدل state بأي حقل)"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "Empty field"
 msgstr "حقل فارغ"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "records missing a value"
 msgstr "سجلات تنقصها قيمة"
 
-#: src/features/code/code.snippets.ts:20
-#: src/features/code/code.snippets.ts:34
+#: src/features/code/code.snippets.ts:21
+#: src/features/code/code.snippets.ts:35
 msgid "My access to this record"
 msgstr "صلاحياتي على هذا السجل"
 
-#: src/features/code/code.snippets.ts:20
-#: src/features/code/code.snippets.ts:34
+#: src/features/code/code.snippets.ts:21
+#: src/features/code/code.snippets.ts:35
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink: مسموح أم لا"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Record of an xmlid"
 msgstr "سجل xmlid"
 
-#: src/features/code/code.snippets.ts:25
-#: src/features/code/code.snippets.ts:40
+#: src/features/code/code.snippets.ts:26
+#: src/features/code/code.snippets.ts:41
 msgid "Change a field (dry run first)"
 msgstr "تغيير حقل (تشغيل تجريبي أولًا)"
 
-#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:26
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value يكتبه، كما في Python"
 
-#: src/features/code/code.snippets.ts:40
+#: src/features/code/code.snippets.ts:41
 msgid "a dry run rolls it back: see what it would do"
 msgstr "التشغيل التجريبي يتراجع عنه: لترى ما سيفعله"
 
-#: src/features/code/code.snippets.ts:43
+#: src/features/code/code.snippets.ts:44
 msgid "Time a piece of code"
 msgstr "قياس زمن جزء من الكود"
 
-#: src/features/code/code.snippets.ts:43
+#: src/features/code/code.snippets.ts:44
 msgid "how long a call takes on the server"
 msgstr "المدة التي يستغرقها استدعاء على الخادم"
 
@@ -2002,7 +1996,7 @@ msgstr "يتطلب صلاحيات الوصول (base.group_erp_manager)."
 msgid "Profiling is not allowed on this database: allow it first."
 msgstr "التحليل غير مسموح على قاعدة البيانات هذه: اسمح به أولًا."
 
-#: src/features/perf/perf.data.ts:44
+#: src/features/perf/perf.data.ts:43
 msgid "Cannot call /web/set_profiling"
 msgstr "تعذّر استدعاء /web/set_profiling"
 
@@ -2596,7 +2590,7 @@ msgstr "كل ملفات التحليل في قاعدة البيانات (يحذ�
 msgid "Find out why a screen is slow, in three steps:"
 msgstr "اعرف سبب بطء الشاشة في ثلاث خطوات:"
 
-#: src/features/perf/perf.ui.ts:46
+#: src/features/perf/perf.ui.ts:35
 msgid "Copy the query"
 msgstr "نسخ الاستعلام"
 
@@ -2665,7 +2659,7 @@ msgid "Record #%s: %s"
 msgstr "السجل #%s: %s"
 
 #: src/features/record/record.comparison.ts:148
-#: src/features/record/record.tab.ts:136
+#: src/features/record/record.tab.ts:125
 msgid "A computed field failed: only stored values are shown."
 msgstr "فشل حقل محسوب: تُعرض القيم المُخزَّنة فقط."
 
@@ -2758,11 +2752,11 @@ msgstr "النوع"
 msgid "Definition"
 msgstr "التعريف"
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:130
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "التطبيقات والفهارس تتطلب صلاحيات الوصول (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:142
+#: src/features/record/record.tab.ts:131
 msgid "Modules and indexes unavailable: %s"
 msgstr "التطبيقات والفهارس غير متاحة: %s"
 
@@ -2820,11 +2814,11 @@ msgstr "الاختلافات فقط"
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "الحقول التي لا يمكنك الوصول إليها غير مسرودة. «الاختلافات فقط» يُبقي القيم غير المعروفة. تُقارن الحقول الثنائية بالحجم لا بالمحتوى."
 
-#: src/features/rpc/rpc.logic.ts:226
+#: src/features/rpc/rpc.logic.ts:225
 msgid "Signature of %s.%s unknown: ids and argument names are guessed."
 msgstr "توقيع %s.%s غير معروف: المعرّفات وأسماء المعاملات مُخمَّنة."
 
-#: src/features/rpc/rpc.logic.ts:227
+#: src/features/rpc/rpc.logic.ts:226
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 يقبل المعاملات المسماة فقط: أعِد تسمية %s."
 
@@ -4953,15 +4947,15 @@ msgstr "تعذّرت قراءة إصدار Odoo (%s)."
 msgid "not %s"
 msgstr "ليس في %s"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s field"
 msgstr "%s حقل"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s fields"
 msgstr "%s حقول"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s of %s fields"
 msgstr "%s من %s حقول"
 
@@ -4981,51 +4975,51 @@ msgstr "جارٍ التحميل…"
 msgid "Clear Filter"
 msgstr "مسح التصفية"
 
-#: src/ui/components.tpl.html:222
+#: src/ui/components.tpl.html:226
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/ui/components.ts:160
+#: src/ui/components.ts:163
 msgid "Open /odoo/%s"
 msgstr "فتح /odoo/%s"
 
-#: src/ui/domain-view.ts:36
+#: src/ui/domain-view.ts:29
 msgid "always true"
 msgstr "صحيح دائمًا"
 
-#: src/ui/domain-view.ts:36
+#: src/ui/domain-view.ts:29
 msgid "always false"
 msgstr "خاطئ دائمًا"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "all of"
 msgstr "جميع ما يلي"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "any of"
 msgstr "أيٌّ مما يلي"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "not"
 msgstr "ليس"
 
-#: src/ui/editor.ts:61
+#: src/ui/editor.ts:60
 msgid "Unfold"
 msgstr "توسيع"
 
-#: src/ui/editor.ts:61
+#: src/ui/editor.ts:60
 msgid "Fold"
 msgstr "طيّ"
 
-#: src/ui/editor.ts:87
+#: src/ui/editor.ts:86
 msgid "Lines 1–%s of %s"
 msgstr "الأسطر 1–%s من %s"
 
-#: src/ui/json-view.ts:36
+#: src/ui/json-view.ts:30
 msgid "Show %s more characters"
 msgstr "عرض %s أحرف أخرى"
 
-#: src/ui/json-view.ts:71
+#: src/ui/json-view.ts:65
 msgid "Show %s more (of %s)"
 msgstr "عرض %s أخرى (من %s)"
 
@@ -5053,11 +5047,11 @@ msgstr "غير معروف: تعذّر التحقق"
 msgid "Added by the groups being tried"
 msgstr "أضافتها المجموعات قيد التجربة"
 
-#: src/ui/parts.ts:169
+#: src/ui/parts.ts:175
 msgid "Nothing matches “%s”."
 msgstr "لا شيء يطابق “%s”."
 
-#: src/ui/parts.ts:169
+#: src/ui/parts.ts:175
 msgid "Nothing matches these filters."
 msgstr "لا شيء يطابق هذه المرشحات."
 

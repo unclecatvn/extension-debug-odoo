@@ -5,6 +5,7 @@
 // `measure` reads the size and its bounds from the layout, `resize` draws a size (a custom property, the layout's CSS
 // does the rest) and keeps it when `done`.
 import { tpl } from './components.ts';
+import { clamp } from './dom.ts';
 
 export interface SplitterOptions {
   /** its accessible name: what it resizes */
@@ -34,8 +35,7 @@ export function splitter(o: SplitterOptions): HTMLDivElement {
     bar.setAttribute('aria-valuemax', pct(Math.max(m.min, m.max), m.total));
     bar.setAttribute('aria-valuenow', pct(m.size, m.total));
   };
-  const clamp = (px: number) => { const m = o.measure(); return Math.round(Math.min(Math.max(px, m.min), Math.max(m.min, m.max))); };
-  const set = (px: number, done: boolean) => { o.resize(clamp(px), done); describe(); };
+  const set = (px: number, done: boolean) => { const m = o.measure(); o.resize(Math.round(clamp(px, m.min, m.max)), done); describe(); };
   const reset = () => { o.reset(); requestAnimationFrame(describe); };
 
   let drag: { from: number; size: number; moved: boolean } | null = null;

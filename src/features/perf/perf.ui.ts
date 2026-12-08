@@ -1,6 +1,6 @@
 // Perf tab: the pieces its parts share. Markup: perf.tpl.html. Tables: ui/matrix.ts.
 import { _t, translateDom } from '../../i18n/i18n.ts';
-import { fill, rememberedOpen } from '../../ui/cards.ts';
+import { fold as foldPart } from '../../ui/cards.ts';
 import { copyButton } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
@@ -24,20 +24,9 @@ export function total(value: string, label: string, hint = ''): HTMLSpanElement 
   return r.box;
 }
 
-/** A part of the request opened: folded unless the user left it open (remembered per part), built when first opened. */
-export function fold(key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false): HTMLDetailsElement {
-  const r = tpl('fold', { title: HTMLSpanElement, count: HTMLSpanElement, body: HTMLDivElement }).refs;
-  const d = r.title.closest('details')!;
-  r.title.textContent = name;
-  r.count.textContent = count ? ` · ${count}` : '';
-  const state = rememberedOpen(`perf:${key}`, open);
-  let built = false;
-  const load = () => { if (d.open && !built) { built = true; fill(r.body, build); } };
-  d.addEventListener('toggle', () => { state.remember(d.open); load(); });
-  d.open = state.open;
-  load();
-  return d;
-}
+/** A part of the request opened (cards.ts → fold), remembered per part. */
+export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>
+  foldPart(`perf:${key}`, name, count, build, open);
 
 /** A query opened: as run (its values in), then its stack, innermost last. */
 export function queryDetail(e: SqlEntry): HTMLElement {

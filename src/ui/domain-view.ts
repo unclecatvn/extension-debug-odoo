@@ -2,17 +2,10 @@
 // tree of all of / any of / not, each term "field operator value"). Markup: components.tpl.html; logic: domain.ts.
 import { _t } from '../i18n/i18n.ts';
 import { domainTree, formatPyDomain, pyTokens, type DomainNode, type PyTokenType } from './domain.ts';
-import { pre, tpl } from './components.ts';
+import { pre, tok, tpl } from './components.ts';
 
 const CLASS: Record<PyTokenType, string | null> = { string: 'tok-string', number: 'tok-number', kw: 'tok-kw', punct: 'tok-punct', name: null, space: null };
 
-function tok(cls: string | null, text: string): Node {
-  if (!cls) return document.createTextNode(text);
-  const { tok: t } = tpl('tok', { tok: HTMLSpanElement }).refs;
-  t.className = cls;
-  t.textContent = text;
-  return t;
-}
 
 /** A domain (or any Python expression) as written, one term per line, coloured. */
 export function pyCode(src: string): HTMLElement {

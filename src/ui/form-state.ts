@@ -3,13 +3,23 @@
 
 const FORM = 'odoo-debug-form:';
 
-export const formValues = <T extends object>(key: string): Partial<T> => {
-  try { return (JSON.parse(localStorage.getItem(FORM + key) || 'null') as Partial<T> | null) || {}; } catch { return {}; }
-};
+/** The value kept as JSON under `key` (localStorage, or sessionStorage if `session`), else `fallback`: none kept, not
+ * JSON, or storage off. */
+export function readJson<T>(key: string, fallback: T, session = false): T {
+  try {
+    const v = (session ? sessionStorage : localStorage).getItem(key);
+    return v ? (JSON.parse(v) as T | null) ?? fallback : fallback;
+  } catch { return fallback; }
+}
 
-export const saveForm = (key: string, values: object) => {
-  try { localStorage.setItem(FORM + key, JSON.stringify(values)); } catch { /* storage off */ }
-};
+/** Keeps `value` as JSON under `key` (localStorage, or sessionStorage if `session`); storage off: nothing kept. */
+export function writeJson(key: string, value: unknown, session = false) {
+  try { (session ? sessionStorage : localStorage).setItem(key, JSON.stringify(value)); } catch { /* storage off */ }
+}
+
+export const formValues = <T extends object>(key: string): Partial<T> => readJson<Partial<T>>(FORM + key, {});
+
+export const saveForm = (key: string, values: object) => writeJson(FORM + key, values);
 
 export function clearForms() {
   try { for (const k of Object.keys(localStorage)) if (k.startsWith(FORM)) localStorage.removeItem(k); } catch { /* storage off */ }

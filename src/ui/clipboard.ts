@@ -25,3 +25,10 @@ export async function copyText(text: string): Promise<boolean> {
   ta.remove();
   return ok;
 }
+
+/** Copies `text`, then marks `el` copied (✓) for a second. */
+export async function copyFlash(el: Element, text: string): Promise<void> {
+  await copyText(text);
+  el.classList.add('copied');
+  setTimeout(() => el.classList.remove('copied'), 1000);
+}

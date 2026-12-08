@@ -1,13 +1,13 @@
 // Toolbar popup (only enabled on Odoo pages, see entrypoints/background) and options page: language, theme, shortcuts, and
 // (popup only) the page's host, Odoo version, database, debug mode, keep it on.
-import { applyTheme, isTheme, loadSettings, type Theme } from '../../extension/settings.ts';
-import { LANGS, N_, RTL, _t, lang, loadLang, translateDom } from '../../i18n/i18n.ts';
+import { applyTheme, bootPage, isTheme, type Theme } from '../../extension/settings.ts';
+import { LANGS, N_, _t, lang, translateDom } from '../../i18n/i18n.ts';
 import { pageDebug, pageDebugMode } from '../../injected/debug-mode.ts';
 import { setTab } from '../../extension/run-in-tab.ts';
 import type { Json } from '../../contracts/json.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { rpc } from '../../odoo/rpc.ts';
-import { copyText } from '../../ui/clipboard.ts';
+import { copyFlash } from '../../ui/clipboard.ts';
 import { $, roving } from '../../ui/dom.ts';
 import { menu, menuButton, type MenuEntry } from '../../ui/menu.ts';
 import { templates } from '../../ui/template.ts';
@@ -19,10 +19,7 @@ const EDITOR_THEMES: [Theme, string][][] = [[['github-light', 'GitHub Light'], [
   [['github-dark', 'GitHub Dark'], ['dracula', 'Dracula'], ['monokai', 'Monokai'], ['one-dark', 'One Dark Pro'], ['nord', 'Nord'], ['solarized-dark', 'Solarized Dark'],
     ['catppuccin', 'Catppuccin Mocha']]];
 
-const saved = await loadSettings();
-await loadLang(saved.lang);
-Object.assign(document.documentElement, { lang, dir: RTL.has(lang) ? 'rtl' : 'ltr' });
-translateDom();
+const saved = await bootPage();
 const tpl = templates(html, translateDom);
 $('#version').textContent = `v${chrome.runtime.getManifest().version}`;
 
@@ -97,7 +94,7 @@ if (tab?.id != null) {
   };
   // double-click a value (Enter / Space on it: a keyboard click has detail 0) to copy it; ✓ on its row for a second
   for (const [row, id] of [['host-row', 'host'], ['version-row', 'odoo-version'], ['db-row', 'db']] as const) {
-    const copy = () => { const el = $(`#${id}`); void copyText(el.textContent ?? '').then(() => { $(`#${row}`).classList.add('copied'); setTimeout(() => $(`#${row}`).classList.remove('copied'), 1000); }); };
+    const copy = () => { void copyFlash($(`#${row}`), $(`#${id}`).textContent ?? ''); };
     $(`#${id}`).addEventListener('dblclick', copy);
     $(`#${id}`).addEventListener('click', (e) => { if (e.detail === 0) copy(); });
   }

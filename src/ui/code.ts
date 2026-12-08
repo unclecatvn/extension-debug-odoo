@@ -1,7 +1,7 @@
 // Code to read in the panel: XML with its line numbers, coloured like an editor (tok-* classes of panel.css, which
 // follow the theme), some lines marked, any line revealed on demand. Markup: components.tpl.html (code, code-line, tok);
 // tokens: xml.ts. Text only through textContent / text nodes.
-import { tpl } from './components.ts';
+import { tok, tpl } from './components.ts';
 import { xmlTokens, type XmlTokenType } from './xml.ts';
 
 const CLASS: Record<XmlTokenType, string | null> = {
@@ -19,14 +19,7 @@ export interface CodeBlock {
 
 /** Appends the coloured tokens of `xml` to `el` (newlines kept as they are). */
 function appendTokens(el: HTMLElement, xml: string) {
-  for (const t of xmlTokens(xml)) {
-    const cls = CLASS[t.type];
-    if (!cls) { el.append(document.createTextNode(t.text)); continue; }
-    const { tok } = tpl('tok', { tok: HTMLSpanElement }).refs;
-    tok.className = cls;
-    tok.textContent = t.text;
-    el.append(tok);
-  }
+  el.append(...xmlTokens(xml).map((t) => tok(CLASS[t.type], t.text)));
 }
 
 /** A short piece of XML in a line of text (a tag quoted in a list), coloured like the code blocks. */
@@ -55,13 +48,7 @@ export function xmlCode(xml: string, marks: ReadonlyMap<number, LineMark> = new 
   for (const t of xmlTokens(xml)) {
     t.text.split('\n').forEach((part, i) => {
       if (i) newLine(); // a token over several lines (a comment, a domain) continues on the next ones
-      if (!part) return;
-      const cls = CLASS[t.type];
-      if (!cls) { src.append(document.createTextNode(part)); return; }
-      const { tok } = tpl('tok', { tok: HTMLSpanElement }).refs;
-      tok.className = cls;
-      tok.textContent = part;
-      src.append(tok);
+      if (part) src.append(tok(CLASS[t.type], part));
     });
   }
   return {

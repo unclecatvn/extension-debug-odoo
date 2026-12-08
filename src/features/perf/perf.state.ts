@@ -1,6 +1,7 @@
 // Perf tab: what the tab keeps between renders, per Odoo: the session shown, the request opened, the baseline the
 // others are compared with, the SQL already read. The collectors are kept as a form (ui/form-state.ts). Forgotten on
 // ⟳ Reload Data.
+import { perOrigin } from '../../extension/page-cache.ts';
 import { formValues, saveForm } from '../../ui/form-state.ts';
 import { COLLECTORS, readSamples, readSql, type Collector } from './perf.data.ts';
 import type { Sample, SqlEntry } from './perf.logic.ts';
@@ -23,13 +24,9 @@ export interface PerfState {
   profiled: { label: string; text: string } | null;
 }
 
-const states = new Map<string, PerfState>();
-export function stateOf(origin: string): PerfState {
-  let s = states.get(origin);
-  if (!s) states.set(origin, s = { session: null, selected: null, baseline: null, sql: new Map(), samples: new Map(), assets: false, grouped: false, group: null, profiled: null });
-  return s;
-}
-export const forgetAll = () => states.clear();
+export const { stateOf, forgetAll } = perOrigin<PerfState>(() => ({
+  session: null, selected: null, baseline: null, sql: new Map(), samples: new Map(), assets: false, grouped: false, group: null, profiled: null,
+}));
 
 /** A request's SQL, read once. */
 export function sqlOf(s: PerfState, id: number): Promise<SqlEntry[]> {

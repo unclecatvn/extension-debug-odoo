@@ -36,9 +36,8 @@ export const appsTab: TabModule = {
         };
         const waiting = pendingOf(await modules).length;
         const views: [View, string][] = [['modules', _t('Modules')], ['pending', waiting ? _t('Pending (%s)', waiting) : _t('Pending')]];
-        const show = (v: View) => { s.view = v; RENDER[v](shell.body, c); };
-        const shell = viewShell(views, s.view ?? 'modules', show);
-        show(s.view ?? 'modules');
+        const shell = viewShell(views, { state: s, render: RENDER, ctx: c, fallback: 'modules' });
+        shell.show();
         return shell.root;
       }, 'rows');
     };

@@ -153,6 +153,10 @@
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
 </template>
+<!-- A part of a pane that folds (cards.ts → fold): its name, a count, its body built on the first opening. -->
+<template data-tpl="fold-part">
+  <details class="fold" data-ref="details"><summary><span data-ref="title"></span><span class="muted" data-ref="count"></span></summary><div class="fold-body" data-ref="body"></div></details>
+</template>
 <!-- A fold's chevron, in the gutter of the line opening it (editor.ts → codeView with fold): aria-expanded, its name
      (Fold, Unfold) set with its tooltip. -->
 <template data-tpl="fold">

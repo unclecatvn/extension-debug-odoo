@@ -62,12 +62,10 @@ export const securityTab: TabModule = {
         ['system', _t('System')],
       ];
       const fallback: View = subject?.resId || subject?.problem ? 'record' : subject ? 'model' : 'models';
-      const shown = views.some(([v]) => v === s.view) ? s.view! : fallback;
-      const show = (v: View) => { s.view = v; RENDER[v](shell.body, c); };
-      const shell = viewShell(views, shown, show);
+      const shell = viewShell(views, { state: s, render: RENDER, ctx: c, fallback });
       securityBar(shell.bars, c);
       section.append(shell.root);
-      show(shown);
+      shell.show();
     };
     draw();
   },

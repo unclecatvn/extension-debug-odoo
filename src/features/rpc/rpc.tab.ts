@@ -2,7 +2,7 @@
 // as they happen), any of them edited and sent again, a new one, or copied as a cURL command for the external API of
 // the Odoo version (odoo/adapter.ts → api). Markup: rpc.tpl.html; pure part: rpc.logic.ts.
 import type { ExtMessage } from '../../contracts/messages.ts';
-import { exec, isExecError } from '../../extension/run-in-tab.ts';
+import { exec, execOrError, isExecError, NO_ANSWER } from '../../extension/run-in-tab.ts';
 import { N_, _t, translateDom } from '../../i18n/i18n.ts';
 import { idsOfCall, modeOfCall, parseAccessError, reportAccessProblem } from '../../odoo/access-error.ts';
 import { odoo } from '../../odoo/detect.ts';
@@ -10,7 +10,7 @@ import { pageSend } from '../../injected/json-rpc.ts';
 import { methodSignature } from '../../odoo/method-doc.ts';
 import { reportCallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { copyText, errBox, listHead, loading, pill, pre, withCopy } from '../../ui/components.ts';
+import { copyFlash, errBox, listHead, loading, pill, pre, withCopy } from '../../ui/components.ts';
 import { editor } from '../../ui/editor.ts';
 import { jsonTokens, openDepthFor } from '../../ui/json.ts';
 import { filterBar, segmented } from '../../ui/parts.ts';
@@ -258,9 +258,9 @@ function composer(route: string, body: string, answer: Node[] = [], extra: HTMLE
     try { JSON.parse(text.value); } catch (err) { out.replaceChildren(errBox({ message: _t('Invalid JSON: %s', (err as Error).message) })); return; }
     send.disabled = true;
     out.replaceChildren(loading());
-    const r = await exec(pageSend, path.value.trim(), text.value);
+    const r = await execOrError(pageSend, NO_ANSWER, path.value.trim(), text.value);
     send.disabled = false;
-    if (!r || isExecError(r)) { out.replaceChildren(errBox({ message: r?.error || _t('No response — is this an Odoo page?') })); return; }
+    if (isExecError(r)) { out.replaceChildren(errBox({ message: r.error })); return; }
     const a = parseRpcResponse(r.text, r.status);
     const head = tpl('sent-head', { pill: HTMLSpanElement, info: HTMLSpanElement });
     head.refs.pill.replaceWith(a.error ? pill(a.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'));
@@ -290,11 +290,9 @@ function curlButton(req: () => { route: string; body: string }): HTMLButtonEleme
       const target = callTarget(r.route, r.body);
       const signature = target ? await methodSignature(adapter, target.model, target.method) : null;
       const { text, warnings } = toCurl({ origin: panel.state().origin, ...r, db, uid, api: adapter.api, signature });
-      await copyText(text);
       button.classList.toggle('warn', warnings.length > 0);
       if (warnings.length) button.title = warnings.join('\n');
-      button.classList.add('copied');
-      setTimeout(() => button.classList.remove('copied'), 1000);
+      await copyFlash(button, text);
     } catch (e) {
       button.title = String((e as Error)?.message ?? e);
     }

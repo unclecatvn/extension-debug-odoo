@@ -1,6 +1,6 @@
 // Apps tab: the pieces its views share. Markup: apps.tpl.html. Tables: ui/matrix.ts.
 import { N_, translateDom, _t } from '../../i18n/i18n.ts';
-import { fill, rememberedOpen } from '../../ui/cards.ts';
+import { fold as foldPart } from '../../ui/cards.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
@@ -13,21 +13,9 @@ export const tpl = templates(html, translateDom);
 
 export { box, button, link, plainList, row, text, title };
 
-/** A part of the module opened: folded unless the user left it open last time (remembered per part), built on the first
- * opening. `open`: its default. */
-export function fold(key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false): HTMLDetailsElement {
-  const r = tpl('fold', { title: HTMLSpanElement, count: HTMLSpanElement, body: HTMLDivElement }).refs;
-  const d = r.title.closest('details')!;
-  r.title.textContent = name;
-  r.count.textContent = count ? ` · ${count}` : '';
-  const state = rememberedOpen(`apps:module-${key}`, open);
-  let built = false;
-  const load = () => { if (d.open && !built) { built = true; fill(r.body, build); } };
-  d.addEventListener('toggle', () => { state.remember(d.open); load(); });
-  d.open = state.open;
-  load();
-  return d;
-}
+/** A part of the module opened (cards.ts → fold), remembered per part. */
+export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>
+  foldPart(`apps:module-${key}`, name, count, build, open);
 
 /** A log of steps, each with its outcome on the right (Running… → ✓ or error). */
 export function stepLog(log: HTMLUListElement) {

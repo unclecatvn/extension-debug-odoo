@@ -7,6 +7,7 @@ import type { RunResult } from './code.injected.ts';
 import type { Dock, Lang, RunMode } from './code.logic.ts';
 import { createHistory } from './code.history.logic.ts';
 import type { Fmt } from './code.result.ts';
+import { readJson, writeJson } from '../../ui/form-state.ts';
 
 const LANG_KEY = 'odoo-debug-code-lang';
 const REFRESH_KEY = 'odoo-debug-auto-refresh';
@@ -52,13 +53,9 @@ export const keepAutoRefresh = (on: boolean) => { last.autoRefresh = on; write(R
 export interface Split { ed: number | null; aside: number | null; height: number | null; below: number | null; dock: Dock }
 const SPLIT_KEY = 'odoo-debug-code-split';
 const share = (v: unknown) => (typeof v === 'number' && v > 0 && v < 1 ? v : null);
-export const split: Split = (() => {
-  try {
-    const s = JSON.parse(read(SPLIT_KEY) ?? '{}') as Record<string, unknown>;
-    return { ed: share(s.ed), aside: share(s.aside), height: share(s.height), below: share(s.below), dock: s.dock === 'bottom' ? 'bottom' : 'side' };
-  } catch { return { ed: null, aside: null, height: null, below: null, dock: 'side' }; }
-})();
-export const keepSplit = (s: Partial<Split>) => { Object.assign(split, s); write(SPLIT_KEY, JSON.stringify(split)); };
+const saved = readJson<Record<string, unknown>>(SPLIT_KEY, {});
+export const split: Split = { ed: share(saved.ed), aside: share(saved.aside), height: share(saved.height), below: share(saved.below), dock: saved.dock === 'bottom' ? 'bottom' : 'side' };
+export const keepSplit = (s: Partial<Split>) => { Object.assign(split, s); writeJson(SPLIT_KEY, split); };
 
 export function forgetRun() {
   if (last.running) return; // the run in flight still ends where it should

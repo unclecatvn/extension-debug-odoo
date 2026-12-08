@@ -87,7 +87,7 @@ msgid "Trans­la­tions"
 msgstr "Traduções"
 
 #: src/entrypoints/panel/index.html:40
-#: src/features/apps/apps.ui.ts:66
+#: src/features/apps/apps.ui.ts:54
 msgid "Apps"
 msgstr "Aplicativos"
 
@@ -112,36 +112,36 @@ msgstr "Código"
 msgid "Hide Tab Names"
 msgstr "Ocultar os nomes das abas"
 
-#: src/entrypoints/panel/index.ts:78
-#: src/entrypoints/panel/index.ts:79
+#: src/entrypoints/panel/index.ts:75
+#: src/entrypoints/panel/index.ts:76
 msgid "Cannot read this page: %s"
 msgstr "Não é possível ler esta página: %s"
 
-#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:75
 msgid "The current tab is not an Odoo page."
 msgstr "A aba atual não é uma página do Odoo."
 
-#: src/entrypoints/panel/index.ts:81
+#: src/entrypoints/panel/index.ts:78
 msgid "Not available on Odoo %s: %s"
 msgstr "Indisponível no Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:138
+#: src/entrypoints/panel/index.ts:134
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s não testado: usando o suporte ao Odoo %s, alguns cartões podem falhar."
 
-#: src/entrypoints/panel/index.ts:139
+#: src/entrypoints/panel/index.ts:135
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "O Odoo %s é anterior a todas as versões suportadas: alguns cartões podem falhar."
 
-#: src/entrypoints/panel/index.ts:140
+#: src/entrypoints/panel/index.ts:136
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "Faltam nesta base de dados campos que o painel espera no Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:147
+#: src/entrypoints/panel/index.ts:143
 msgid "Odoo %s, supported"
 msgstr "Odoo %s, suportado"
 
-#: src/entrypoints/panel/index.ts:259
+#: src/entrypoints/panel/index.ts:255
 msgid "Window Mode: %s"
 msgstr "Modo da janela: %s"
 
@@ -180,7 +180,7 @@ msgid "Settings"
 msgstr "Configurações"
 
 #: src/entrypoints/popup/index.html:45
-#: src/entrypoints/popup/index.ts:55
+#: src/entrypoints/popup/index.ts:52
 #: src/features/code/code.tab.ts:167
 #: src/features/translations/translations.langs.ts:51
 #: src/features/translations/translations.langs.ts:52
@@ -188,7 +188,7 @@ msgid "Language"
 msgstr "Idioma"
 
 #: src/entrypoints/popup/index.html:49
-#: src/entrypoints/popup/index.ts:62
+#: src/entrypoints/popup/index.ts:59
 msgid "Theme"
 msgstr "Tema"
 
@@ -220,27 +220,27 @@ msgstr "Claro"
 msgid "Dark"
 msgstr "Escuro"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Show / hide the panel"
 msgstr "Mostrar/ocultar o painel"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Open the panel in its own window"
 msgstr "Abrir o painel em janela própria"
 
-#: src/entrypoints/popup/index.ts:67
+#: src/entrypoints/popup/index.ts:64
 msgid "Debug mode on / off"
 msgstr "Modo de desenvolvedor ligado/desligado"
 
-#: src/entrypoints/popup/index.ts:75
+#: src/entrypoints/popup/index.ts:72
 msgid "Not set"
 msgstr "Não definido"
 
-#: src/entrypoints/popup/index.ts:95
+#: src/entrypoints/popup/index.ts:92
 msgid "Double-click to copy"
 msgstr "Clique duas vezes para copiar"
 
-#: src/entrypoints/popup/index.ts:132
+#: src/entrypoints/popup/index.ts:129
 msgid "Turn Debug Off"
 msgstr "Desativar o modo de desenvolvedor"
 
@@ -248,13 +248,17 @@ msgstr "Desativar o modo de desenvolvedor"
 msgid "No tab is open."
 msgstr "Nenhuma aba aberta."
 
+#: src/extension/run-in-tab.ts:26
+msgid "No response — is this an Odoo page?"
+msgstr "Sem resposta — esta é uma página do Odoo?"
+
 #: src/features/apps/apps.graph.ts:30
 msgid "The module opened"
 msgstr "O módulo aberto"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:65
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:53
+#: src/features/apps/apps.ui.ts:114
 msgid "Installed"
 msgstr "Instalado"
 
@@ -272,7 +276,7 @@ msgid "Not on this server"
 msgstr "Ausente neste servidor"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:114
 msgid "Not installed"
 msgstr "Não instalado"
 
@@ -639,7 +643,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "Calculado como o button_install do Odoo: um módulo auto_install entra quando todos os seus gatilhos estão instalados; uma localização também exige uma empresa no seu país."
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:78
+#: src/features/apps/apps.tpl.html:75
 msgid "Dependency diagram"
 msgstr "Diagrama de dependências"
 
@@ -846,8 +850,8 @@ msgid "License"
 msgstr "Licença"
 
 #: src/features/apps/apps.module.ts:254
-#: src/features/apps/apps.ui.ts:95
-#: src/features/apps/apps.ui.ts:97
+#: src/features/apps/apps.ui.ts:83
+#: src/features/apps/apps.ui.ts:85
 msgid "Category"
 msgstr "Categoria"
 
@@ -1140,7 +1144,7 @@ msgstr "Pendente"
 
 #: src/features/apps/apps.tpl.html:10
 #: src/features/apps/apps.tpl.html:10
-#: src/features/apps/apps.ui.ts:101
+#: src/features/apps/apps.ui.ts:89
 msgid "Filters"
 msgstr "Filtros"
 
@@ -1157,11 +1161,11 @@ msgstr "Remover"
 msgid "Running…"
 msgstr "Executando…"
 
-#: src/features/apps/apps.tpl.html:69
+#: src/features/apps/apps.tpl.html:66
 msgid "Module description"
 msgstr "Descrição do módulo"
 
-#: src/features/apps/apps.ui.ts:44
+#: src/features/apps/apps.ui.ts:32
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:332
 #: src/features/code/code.result.ts:360
@@ -1171,68 +1175,58 @@ msgstr "Descrição do módulo"
 msgid "error"
 msgstr "erro"
 
-#: src/features/apps/apps.ui.ts:60
+#: src/features/apps/apps.ui.ts:48
 msgid "Filter modules"
 msgstr "Filtrar módulos"
 
-#: src/features/apps/apps.ui.ts:60
+#: src/features/apps/apps.ui.ts:48
 msgid "Name, title, summary or author. Names with ; then Enter pick them."
 msgstr "Nome, título, resumo ou autor. Nomes separados por ; e depois Enter os selecionam."
 
-#: src/features/apps/apps.ui.ts:65
+#: src/features/apps/apps.ui.ts:53
 msgid "Not Installed"
 msgstr "Não instalado"
 
-#: src/features/apps/apps.ui.ts:66
+#: src/features/apps/apps.ui.ts:54
 msgid "Extra"
 msgstr "Extra"
 
-#: src/features/apps/apps.ui.ts:94
+#: src/features/apps/apps.ui.ts:82
 msgid " or "
 msgstr " ou "
 
-#: src/features/apps/apps.ui.ts:97
+#: src/features/apps/apps.ui.ts:85
 msgid "All Categories"
 msgstr "Todas as categorias"
 
-#: src/features/apps/apps.ui.ts:126
+#: src/features/apps/apps.ui.ts:114
 msgid "Not installable"
 msgstr "Não instalável"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To upgrade"
 msgstr "A ser atualizado"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To uninstall"
 msgstr "A ser removido"
 
-#: src/features/apps/apps.ui.ts:127
+#: src/features/apps/apps.ui.ts:115
 msgid "To install"
 msgstr "A ser instalado"
 
 #: src/features/code/code.data.ts:24
-#: src/features/code/code.data.ts:35
-#: src/features/code/code.data.ts:89
-#: src/features/menus/menus.tab.ts:39
-#: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:263
-#: src/odoo/rpc.ts:30
-msgid "No response — is this an Odoo page?"
-msgstr "Sem resposta — esta é uma página do Odoo?"
-
-#: src/features/code/code.data.ts:26
-#: src/features/code/code.data.ts:71
+#: src/features/code/code.data.ts:67
 #: src/features/code/code.injected.ts:64
 #: src/features/code/code.tab.ts:272
 msgid "The screen changed before the run. Run again."
 msgstr "A tela mudou antes da execução. Execute de novo."
 
-#: src/features/code/code.data.ts:49
+#: src/features/code/code.data.ts:45
 msgid "Unknown model: %s"
 msgstr "Modelo desconhecido: %s"
 
-#: src/features/code/code.data.ts:74
+#: src/features/code/code.data.ts:70
 msgid "The server action returned nothing: was it run as code?"
 msgstr "A ação de servidor não retornou nada: ela foi executada como código?"
 
@@ -1419,7 +1413,7 @@ msgid "Copy JSON"
 msgstr "Copiar JSON"
 
 #: src/features/code/code.result.ts:145
-#: src/ui/components.ts:102
+#: src/ui/components.ts:105
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1441,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s linhas"
 
 #: src/features/code/code.result.ts:198
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s item"
 msgstr "%s item"
 
 #: src/features/code/code.result.ts:198
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s items"
 msgstr "%s itens"
 
 #: src/features/code/code.result.ts:206
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s key"
 msgstr "%s chave"
 
 #: src/features/code/code.result.ts:206
-#: src/ui/editor.ts:68
-#: src/ui/json-view.ts:57
+#: src/ui/editor.ts:67
+#: src/ui/json-view.ts:51
 msgid "%s keys"
 msgstr "%s chaves"
 
@@ -1563,80 +1557,80 @@ msgstr "não enviado"
 msgid "write"
 msgstr "gravação"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 #: src/features/security/security.record.ts:40
 msgid "This record"
 msgstr "Este registro"
 
-#: src/features/code/code.snippets.ts:12
-#: src/features/code/code.snippets.ts:28
+#: src/features/code/code.snippets.ts:13
+#: src/features/code/code.snippets.ts:29
 msgid "every field of the record opened"
 msgstr "todos os campos do registro aberto"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "Selected records"
 msgstr "Registros selecionados"
 
-#: src/features/code/code.snippets.ts:13
-#: src/features/code/code.snippets.ts:29
+#: src/features/code/code.snippets.ts:14
+#: src/features/code/code.snippets.ts:30
 msgid "the records ticked in the list, else the one opened"
 msgstr "os registros marcados na lista, senão o aberto"
 
-#: src/features/code/code.snippets.ts:14
-#: src/features/code/code.snippets.ts:30
+#: src/features/code/code.snippets.ts:15
+#: src/features/code/code.snippets.ts:31
 msgid "Count by a field"
 msgstr "Contar por um campo"
 
-#: src/features/code/code.snippets.ts:14
-#: src/features/code/code.snippets.ts:30
+#: src/features/code/code.snippets.ts:15
+#: src/features/code/code.snippets.ts:31
 msgid "records per state on this model (swap state for any field)"
 msgstr "registros por state neste modelo (troque state por qualquer campo)"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "Empty field"
 msgstr "Campo vazio"
 
-#: src/features/code/code.snippets.ts:19
-#: src/features/code/code.snippets.ts:33
+#: src/features/code/code.snippets.ts:20
+#: src/features/code/code.snippets.ts:34
 msgid "records missing a value"
 msgstr "registros sem valor"
 
-#: src/features/code/code.snippets.ts:20
-#: src/features/code/code.snippets.ts:34
+#: src/features/code/code.snippets.ts:21
+#: src/features/code/code.snippets.ts:35
 msgid "My access to this record"
 msgstr "Meu acesso a este registro"
 
-#: src/features/code/code.snippets.ts:20
-#: src/features/code/code.snippets.ts:34
+#: src/features/code/code.snippets.ts:21
+#: src/features/code/code.snippets.ts:35
 msgid "read / write / create / unlink: allowed or not"
 msgstr "read / write / create / unlink: permitido ou não"
 
-#: src/features/code/code.snippets.ts:24
-#: src/features/code/code.snippets.ts:39
+#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:40
 msgid "Record of an xmlid"
 msgstr "Registro de um xmlid"
 
-#: src/features/code/code.snippets.ts:25
-#: src/features/code/code.snippets.ts:40
+#: src/features/code/code.snippets.ts:26
+#: src/features/code/code.snippets.ts:41
 msgid "Change a field (dry run first)"
 msgstr "Alterar um campo (simulação antes)"
 
-#: src/features/code/code.snippets.ts:25
+#: src/features/code/code.snippets.ts:26
 msgid "rec.field = value writes it, like in Python"
 msgstr "rec.field = value grava o campo, como em Python"
 
-#: src/features/code/code.snippets.ts:40
+#: src/features/code/code.snippets.ts:41
 msgid "a dry run rolls it back: see what it would do"
 msgstr "uma simulação reverte tudo: veja o que aconteceria"
 
-#: src/features/code/code.snippets.ts:43
+#: src/features/code/code.snippets.ts:44
 msgid "Time a piece of code"
 msgstr "Cronometrar um trecho de código"
 
-#: src/features/code/code.snippets.ts:43
+#: src/features/code/code.snippets.ts:44
 msgid "how long a call takes on the server"
 msgstr "quanto tempo uma chamada leva no servidor"
 
@@ -2002,7 +1996,7 @@ msgstr "Requer Direitos de acesso (base.group_erp_manager)."
 msgid "Profiling is not allowed on this database: allow it first."
 msgstr "A criação de perfil não está permitida nesta base de dados: permita-a antes."
 
-#: src/features/perf/perf.data.ts:44
+#: src/features/perf/perf.data.ts:43
 msgid "Cannot call /web/set_profiling"
 msgstr "Não é possível chamar /web/set_profiling"
 
@@ -2596,7 +2590,7 @@ msgstr "Todos os perfis da base de dados (o Odoo os exclui após 30 dias de qual
 msgid "Find out why a screen is slow, in three steps:"
 msgstr "Descubra por que uma tela está lenta, em três passos:"
 
-#: src/features/perf/perf.ui.ts:46
+#: src/features/perf/perf.ui.ts:35
 msgid "Copy the query"
 msgstr "Copiar a consulta"
 
@@ -2665,7 +2659,7 @@ msgid "Record #%s: %s"
 msgstr "Registro #%s: %s"
 
 #: src/features/record/record.comparison.ts:148
-#: src/features/record/record.tab.ts:136
+#: src/features/record/record.tab.ts:125
 msgid "A computed field failed: only stored values are shown."
 msgstr "Um campo calculado falhou: só os valores armazenados são exibidos."
 
@@ -2758,11 +2752,11 @@ msgstr "Tipo"
 msgid "Definition"
 msgstr "Definição"
 
-#: src/features/record/record.tab.ts:141
+#: src/features/record/record.tab.ts:130
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Módulos e índices requerem Direitos de acesso (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:142
+#: src/features/record/record.tab.ts:131
 msgid "Modules and indexes unavailable: %s"
 msgstr "Módulos e índices indisponíveis: %s"
 
@@ -2820,11 +2814,11 @@ msgstr "Só diferenças"
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Campos que você não pode acessar não são listados. Só diferenças mantém valores desconhecidos. Binários são comparados pelo tamanho, não pelo conteúdo."
 
-#: src/features/rpc/rpc.logic.ts:226
+#: src/features/rpc/rpc.logic.ts:225
 msgid "Signature of %s.%s unknown: ids and argument names are guessed."
 msgstr "Assinatura de %s.%s desconhecida: ids e nomes de argumentos são deduzidos."
 
-#: src/features/rpc/rpc.logic.ts:227
+#: src/features/rpc/rpc.logic.ts:226
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 só aceita argumentos nomeados: renomeie %s."
 
@@ -4953,15 +4947,15 @@ msgstr "Não é possível ler a versão do Odoo (%s)."
 msgid "not %s"
 msgstr "não %s"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s field"
 msgstr "%s campo"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s fields"
 msgstr "%s campos"
 
-#: src/ui/cards.ts:120
+#: src/ui/cards.ts:136
 msgid "%s of %s fields"
 msgstr "%s de %s campos"
 
@@ -4981,51 +4975,51 @@ msgstr "Carregando…"
 msgid "Clear Filter"
 msgstr "Limpar filtro"
 
-#: src/ui/components.tpl.html:222
+#: src/ui/components.tpl.html:226
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/ui/components.ts:160
+#: src/ui/components.ts:163
 msgid "Open /odoo/%s"
 msgstr "Abrir /odoo/%s"
 
-#: src/ui/domain-view.ts:36
+#: src/ui/domain-view.ts:29
 msgid "always true"
 msgstr "sempre verdadeiro"
 
-#: src/ui/domain-view.ts:36
+#: src/ui/domain-view.ts:29
 msgid "always false"
 msgstr "sempre falso"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "all of"
 msgstr "todos"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "any of"
 msgstr "qualquer um"
 
-#: src/ui/domain-view.ts:41
+#: src/ui/domain-view.ts:34
 msgid "not"
 msgstr "não"
 
-#: src/ui/editor.ts:61
+#: src/ui/editor.ts:60
 msgid "Unfold"
 msgstr "Expandir"
 
-#: src/ui/editor.ts:61
+#: src/ui/editor.ts:60
 msgid "Fold"
 msgstr "Recolher"
 
-#: src/ui/editor.ts:87
+#: src/ui/editor.ts:86
 msgid "Lines 1–%s of %s"
 msgstr "Linhas 1–%s de %s"
 
-#: src/ui/json-view.ts:36
+#: src/ui/json-view.ts:30
 msgid "Show %s more characters"
 msgstr "Mostrar mais %s caracteres"
 
-#: src/ui/json-view.ts:71
+#: src/ui/json-view.ts:65
 msgid "Show %s more (of %s)"
 msgstr "Mostrar mais %s (de %s)"
 
@@ -5053,11 +5047,11 @@ msgstr "Desconhecido: não foi possível verificar"
 msgid "Added by the groups being tried"
 msgstr "Adicionado pelos grupos em teste"
 
-#: src/ui/parts.ts:169
+#: src/ui/parts.ts:175
 msgid "Nothing matches “%s”."
 msgstr "Nada corresponde a “%s”."
 
-#: src/ui/parts.ts:169
+#: src/ui/parts.ts:175
 msgid "Nothing matches these filters."
 msgstr "Nada corresponde a estes filtros."
 

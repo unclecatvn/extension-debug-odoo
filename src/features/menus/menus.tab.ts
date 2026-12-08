@@ -6,7 +6,7 @@
 // Markup: menus.tpl.html; pure part: menus.logic.ts.
 import { _t, translateDom } from '../../i18n/i18n.ts';
 import { cached } from '../../extension/page-cache.ts';
-import { exec, isExecError } from '../../extension/run-in-tab.ts';
+import { execOrError, isExecError, NO_ANSWER } from '../../extension/run-in-tab.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import { fill } from '../../ui/cards.ts';
@@ -30,13 +30,13 @@ export const menusTab: TabModule = {
       const r = tpl('menus', { root: HTMLDivElement, groups: HTMLDivElement, error: HTMLDivElement }).refs;
       const open = async (action: string) => {
         r.error.hidden = true;
-        const res = await exec(pageOpenAction, action);
-        if (res && !isExecError(res)) {
+        const res = await execOrError(pageOpenAction, NO_ANSWER, action);
+        if (!isExecError(res)) {
           // full screen covers the page: back beside it, the screen just opened in sight
           leaveFullScreen();
           return;
         }
-        r.error.replaceChildren(errBox(new Error(res?.error || _t('No response — is this an Odoo page?'))));
+        r.error.replaceChildren(errBox(new Error(res.error)));
         r.error.hidden = false;
       };
       for (const g of byGroup(availableMenus(MENUS, rows))) {

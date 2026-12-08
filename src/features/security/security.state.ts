@@ -1,6 +1,7 @@
 // Security tab: what the tab keeps between renders, per Odoo (the panel moves between instances): the user it is
 // about, the groups being tried on them, the companies selected, the user compared with, the record or error being
 // diagnosed, and the verdicts before an Apply (to show what it changed). Forgotten on ⟳ Reload Data.
+import { perOrigin } from '../../extension/page-cache.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import type { AccessProblem } from '../../odoo/access-error.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
@@ -48,15 +49,9 @@ export interface SecurityState {
   before: { uid: number; model: string; resId: number | null; verdicts: Tri[] } | null;
 }
 
-const states = new Map<string, SecurityState>();
-
-export function stateOf(origin: string): SecurityState {
-  let s = states.get(origin);
-  if (!s) states.set(origin, s = { view: null, group: null, allGroups: false, uid: null, tried: new Set(), companies: null, compare: null, subject: null, archived: false, baseline: null, before: null });
-  return s;
-}
-
-export const forgetAll = () => states.clear();
+export const { stateOf, forgetAll } = perOrigin<SecurityState>(() => ({
+  view: null, group: null, allGroups: false, uid: null, tried: new Set(), companies: null, compare: null, subject: null, archived: false, baseline: null, before: null,
+}));
 
 /** What a render gives each part: the reads it started once, shared (the user simulated, the model's rights, the
  * verdicts), and how to re-render after a change. */

@@ -7,6 +7,10 @@ export function $<E extends Element = HTMLElement>(selector: string): E {
   return n;
 }
 
+/** `v` within [min, max]; `min` when there is no room (max < min). (The launcher, a content script, has its own:
+ * entrypoints/launcher/geometry.ts.) */
+export const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
+
 /** The marks a text may hold, and the icon of the set (panel.css → Icons) that draws each. */
 const MARKS: Record<string, string> = { '✓': 'check', '✗': 'close', '●': 'dot', '◐': 'half', '○': 'ring', '⚠': 'warning', '★': 'star', '⟳': 'refresh' };
 

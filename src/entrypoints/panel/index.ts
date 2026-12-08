@@ -6,14 +6,14 @@
 import { isExtMessage, type ExtMessage } from '../../contracts/messages.ts';
 import { clearCache } from '../../extension/page-cache.ts';
 import { exec, isExecError, setTab, tabId } from '../../extension/run-in-tab.ts';
-import { loadSettings } from '../../extension/settings.ts';
+import { bootPage } from '../../extension/settings.ts';
 import { TABS, TAB_NAMES, isTabName, type PanelContext, type TabName } from '../../features/registry.ts';
-import { RTL, _t, lang, loadLang, translateDom } from '../../i18n/i18n.ts';
+import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { $, roving } from '../../ui/dom.ts';
-import { clearForms } from '../../ui/form-state.ts';
+import { clearForms, readJson, writeJson } from '../../ui/form-state.ts';
 import { forgetSearches, slashToSearch } from '../../ui/search.ts';
 import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
@@ -28,10 +28,7 @@ const RAIL_KEY = 'odoo-debug-rail';
 const railBtn = $('#rail-toggle');
 const iconsOnly = (on: boolean) => railBtn.setAttribute('aria-pressed', String(on));
 try { iconsOnly(localStorage.getItem(RAIL_KEY) === 'icons'); } catch { /* storage off: the names */ }
-const settings = await loadSettings();
-await loadLang(settings.lang); // before anything renders: every _t() below needs the catalog
-Object.assign(document.documentElement, { lang, dir: RTL.has(lang) ? 'rtl' : 'ltr' });
-translateDom();
+await bootPage(); // before anything renders: every _t() below needs the catalog
 startTooltips();
 const tpl = templates(html, translateDom);
 /** In its own window: the tab it inspects (?tab=), else null (in the page; a page framing it never picks the tab: web-accessible). */
@@ -85,8 +82,7 @@ function renderActive() {
 // ---------- each tab's scroll position, back after a reload / re-render (sessionStorage, like the tab) ----------
 const SCROLL_KEY = 'odoo-debug-scroll';
 const main = $('main');
-let scrolls: Partial<Record<TabName, number>> = {};
-try { scrolls = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || '{}') as typeof scrolls; } catch { /* storage off or bad value */ }
+const scrolls = readJson<Partial<Record<TabName, number>>>(SCROLL_KEY, {}, true);
 let restoring: { tab: TabName; y: number; until: number } | null = null; // cards load async: the target is re-applied as the content grows
 function restoreScroll(tab: TabName) {
   restoring = { tab, y: scrolls[tab] || 0, until: Date.now() + 10_000 };
@@ -103,7 +99,7 @@ for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) main.addEv
 main.addEventListener('scroll', () => {
   if (restoring) return; // our own scrolling (or the content shrinking during a re-render) is not a position to keep
   scrolls[active] = main.scrollTop;
-  try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify(scrolls)); } catch { /* storage off */ }
+  writeJson(SCROLL_KEY, scrolls, true);
 }, { passive: true });
 
 /** render = false: only select it (at startup, before the first refresh() has anything to render). */

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cached, clearCache } from '../../../src/extension/page-cache.ts';
+import { cached, clearCache, perOrigin } from '../../../src/extension/page-cache.ts';
 
 let n = 0;
 const fail = () => { n++; return Promise.reject(new Error('x')); };
@@ -20,3 +20,11 @@ const fresh = cached('r', async () => 'new');
 reject(new Error('old'));
 await assert.rejects(old);
 assert.equal(cached('r', async () => 'other'), fresh);
+
+// a state per origin, made once, forgotten all at once
+const { stateOf, forgetAll } = perOrigin(() => ({ n: 0 }));
+stateOf('a').n = 1;
+assert.equal(stateOf('a').n, 1);
+assert.equal(stateOf('b').n, 0);
+forgetAll();
+assert.equal(stateOf('a').n, 0);

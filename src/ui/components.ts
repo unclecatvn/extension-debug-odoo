@@ -1,7 +1,7 @@
 // The panel's small components: markup in components.tpl.html, styles in panel.css. Odoo data only ever goes through
 // textContent. List widgets: lists.ts.
 import { _t, translateDom } from '../i18n/i18n.ts';
-import { copyText } from './clipboard.ts';
+import { copyFlash, copyText } from './clipboard.ts';
 import { markPieces } from './dom.ts';
 import { templates } from './template.ts';
 import html from './components.tpl.html';
@@ -23,6 +23,15 @@ export function icon(name: string, char = ''): HTMLSpanElement {
 /** `text` as nodes, the marks in it (✓ ✗ ● ◐ ○ ⚠ ★ ⟳) drawn as icons of the set: a legend, a table's cell, a sentence
  * starting with one. The same mark is the same drawing everywhere, whatever the system's fonts. */
 export const marks = (text: string): (string | HTMLSpanElement)[] => markPieces(text).map(([piece, name]) => (name ? icon(name, piece) : piece));
+
+/** `text` in a code colour (`cls`: a tok-* class of panel.css, they follow the theme); no class: plain text. */
+export function tok(cls: string | null, text: string): Node {
+  if (!cls) return document.createTextNode(text);
+  const { tok: t } = tpl('tok', { tok: HTMLSpanElement }).refs;
+  t.className = cls;
+  t.textContent = text;
+  return t;
+}
 
 export function pill(text: string, kind: PillKind = ''): HTMLSpanElement {
   const { pill: p } = tpl('pill', { pill: HTMLSpanElement }).refs;
@@ -65,7 +74,7 @@ export function errBox(e: unknown): HTMLElement {
   return root;
 }
 
-export { copyText }; // the panel's tabs import it from here
+export { copyFlash, copyText }; // the panel's tabs import them from here
 
 /** `text` with a place to break after each _ and . : a long identifier wraps there, not in the middle of a word. */
 export const breakable = (text: string): (string | Node)[] => text.split(/(?<=[_.])/).flatMap((piece, i) => (i ? [tpl('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece]));
@@ -75,11 +84,7 @@ export function copyable(text: string, cls = 'name', label = text): HTMLButtonEl
   const { button } = tpl('copy', { button: HTMLButtonElement }).refs;
   button.classList.add(...cls.split(/\s+/).filter(Boolean));
   button.append(...breakable(label));
-  button.addEventListener('click', async () => {
-    await copyText(text);
-    button.classList.add('copied');
-    setTimeout(() => button.classList.remove('copied'), 1000);
-  });
+  button.addEventListener('click', () => { void copyFlash(button, text); });
   return button;
 }
 
@@ -89,11 +94,9 @@ export function copyButton(text: () => string, hint: string): HTMLButtonElement 
   const { button } = tpl('copy-btn', { button: HTMLButtonElement }).refs;
   button.dataset.tip = hint; // tooltip.ts
   button.setAttribute('aria-label', hint);
-  button.addEventListener('click', async (e) => {
+  button.addEventListener('click', (e) => {
     e.stopPropagation();
-    await copyText(text());
-    button.classList.add('copied');
-    setTimeout(() => button.classList.remove('copied'), 1000);
+    void copyFlash(button, text());
   });
   return button;
 }

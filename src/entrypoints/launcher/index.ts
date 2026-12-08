@@ -9,7 +9,7 @@ import { isExtMessage, type ExtMessage } from '../../contracts/messages.ts';
 import { templates } from '../../ui/template.ts';
 import html from './launcher.tpl.html';
 import css from './launcher.css';
-import { DEFAULT_SIZE, MIN_SIZE, maxSize, placeFrame, readSize, resized, type Anchor, type Grip, type Side, type Size } from './geometry.ts';
+import { clamp, DEFAULT_SIZE, MIN_SIZE, maxSize, placeFrame, readSize, resized, type Anchor, type Grip, type Side, type Size } from './geometry.ts';
 
 const tpl = templates(html); // no translation: the page is not in the panel's language
 
@@ -149,7 +149,6 @@ type Pos = { x: number; bottom: true } | { x: number; y: number; bottom: false }
   function place() {
     if (!mounted || !innerWidth) return; // no layout yet (e.g. a tab opened in the background): the resize listener comes back
     const { btn, frame } = mounted;
-    const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), Math.max(min, max));
     const p: Pos = pos && Number.isFinite(pos.x) ? pos : { x: innerWidth - SIZE - 16, bottom: true }; // default: bottom right
     p.x = clamp(p.x, GAP, innerWidth - SIZE - GAP);
     pos = p;

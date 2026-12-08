@@ -132,17 +132,21 @@ export function subnav<V extends string>(views: readonly [V, string][], current:
 
 /**
  * A tab's views (docs/UI.md → A tab's skeleton): the sub-nav first (none without `views`), then `bars`, the tool bars that
- * stay whatever the view (Security's user bar), then `body`, the view, emptied before `onPick` draws another. The
- * sub-nav sticks; what sticks under it (a filter bar, a pane) starts at its height, which changes when it wraps
- * (--subnav-h, panel.css).
+ * stay whatever the view (Security's user bar), then `body`, the view, emptied before another is drawn: `o.render[v]`
+ * with `o.ctx`, the view kept in `o.state.view`. `show()` draws the view kept, or `o.fallback` when it isn't one of
+ * `views`. The sub-nav sticks; what sticks under it (a filter bar, a pane) starts at its height, which changes when it
+ * wraps (--subnav-h, panel.css).
  */
-export function viewShell<V extends string>(views: readonly [V, string][], current?: V, onPick: (v: V) => void = () => {}) {
+export function viewShell<V extends string, C>(views: readonly [V, string][],
+  o?: { state: { view: V | null }; render: Record<V, (body: HTMLElement, c: C) => void>; ctx: C; fallback: V }) {
   const r = tpl('view-shell', { root: HTMLDivElement, head: HTMLDivElement, bars: HTMLDivElement, body: HTMLDivElement }).refs;
-  if (views.length && current) {
-    r.head.append(subnav(views, current, (v) => { r.body.replaceChildren(); onPick(v); }));
+  const shown = o && views.some(([v]) => v === o.state.view) ? o.state.view! : o?.fallback;
+  const show = (v: V) => { o!.state.view = v; o!.render[v](r.body, o!.ctx); };
+  if (views.length && shown) {
+    r.head.append(subnav(views, shown, (v) => { r.body.replaceChildren(); show(v); }));
     new ResizeObserver(() => r.root.style.setProperty('--subnav-h', `${r.head.offsetHeight}px`)).observe(r.head);
   } else r.head.remove();
-  return { root: r.root, bars: r.bars, body: r.body };
+  return { root: r.root, bars: r.bars, body: r.body, show: () => { if (shown) show(shown); } };
 }
 
 /**
@@ -154,10 +158,12 @@ export function viewShell<V extends string>(views: readonly [V, string][], curre
  * → the bar, its field, `count(shown, total)` (the count, and `none` when every row is hidden), `refresh()` (the items
  * again), `none`: what the list's place says when the filter hides every row (“Nothing matches “abc”.” and Clear
  * Filter; with no text typed, `noneText()`, else "Nothing matches these filters."), placed by the tab after its list.
+ * Given `on`, the chips are quick filters: a click adds or takes the chip's data-filter from `on` (aria-pressed with it)
+ * and filters again.
  */
 export function filterBar(o: {
   field: TextSearch | SearchField; items?: readonly HTMLElement[]; keep?: (item: HTMLElement) => boolean;
-  count?: Count; noneText?: () => string; chips?: readonly HTMLElement[]; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
+  count?: Count; noneText?: () => string; chips?: readonly HTMLElement[]; on?: Set<string>; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
 }) {
   const field = 'root' in o.field ? o.field : searchField(o.field);
   const counted = text('', 'muted');
@@ -180,6 +186,15 @@ export function filterBar(o: {
     count(items.filter((li) => !li.hidden).length, items.length);
   };
   if (items) field.input.addEventListener('input', refresh);
+  const on = o.on;
+  if (on) for (const chip of o.chips ?? []) {
+    const key = chip.dataset.filter!;
+    chip.addEventListener('click', () => {
+      if (on.has(key)) on.delete(key); else on.add(key);
+      chip.setAttribute('aria-pressed', String(on.has(key)));
+      refresh();
+    });
+  }
   const bar = toolbar(field.root, counted, ...(o.chips ?? []), o.oneOf, ...(o.actions ?? []), o.head);
   bar.classList.add('filter-bar');
   refresh(); // a filter kept from before (search.ts → key) applies at once

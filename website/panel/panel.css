@@ -95,6 +95,9 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .mono { word-break: break-word; }
 .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; } /* a long text in a cell: four lines, its end on hover (translations.ui.ts) */
 @media (min-width: 900px) { .clamp { display: inline; -webkit-line-clamp: unset; overflow: visible; } } /* the wide panel has room for all of it */
+/* one line, cut with … at its end */
+.pop-value, .pop-select > span, .suggest li .muted, .search-item, .module-picker label.pick > .muted, .who-line, .sec-bar .who > .muted,
+.history-entry > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* right to left (Arabic): code and technical names stay left to right, one unit inside the sentence */
 [dir=rtl] :is(code, pre, kbd, .mono, .editor, .json, .code-line, .model, .name, .perf-loc) { direction: ltr; unicode-bidi: isolate; } /* names in the code font too ("/mail/data", not "mail/data/"); the header's model cut at its end */
 [dir=rtl] :is(.val, .ms, .matrix td.c) { unicode-bidi: plaintext; } /* a value, a time, a number and its unit: in the direction of their own text ("159 ms", not "ms 159"; an Arabic value stays right to left) */
@@ -631,7 +634,7 @@ label.pop-row:hover { background: var(--hover); }
    (the whole value in its tooltip); the debug mode the whole width under them */
 .pop-info > :first-child { flex: none; display: inline-flex; align-items: center; gap: 8px; } /* icon and name: the column does not shrink */
 .pop-info > :first-child::before { --ic: 14px; color: var(--muted); }
-.pop-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; direction: ltr; unicode-bidi: isolate; } /* host, version, database: read left to right, cut at their end */
+.pop-value { flex: 1; min-width: 0; text-align: end; direction: ltr; unicode-bidi: isolate; } /* host, version, database: read left to right, cut at their end */
 button.pop-value { padding: 0; border: 0; background: none; cursor: copy; } /* a plain value that copies on a double click (its font: .mono, over the base button rule) */
 [dir=rtl] .pop-value { text-align: start; } /* ltr text at the row's end: the physical left of an rtl popup */
 .pop-row > .seg { flex: 1; }
@@ -655,7 +658,7 @@ button.pop-value { padding: 0; border: 0; background: none; cursor: copy; } /* a
 .pop-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; width: 50%; min-height: 28px; padding-block: 4px; padding-inline: 8px 6px;
   border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); font-size: var(--fs-sm); font-weight: 400; text-align: start;
   transition: background-color 150ms, border-color 150ms; }
-.pop-select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pop-select > span { min-width: 0; }
 .pop-select::before { order: 1; --ic: 14px; color: var(--muted); } /* chevron-down, after the value */
 .pop-select:is(:hover, [aria-expanded=true]) { background: var(--hover); border-color: var(--border); }
 /* The popup is a window as tall as its content: a menu cannot hang out of it (the top layer does not grow the window).
@@ -721,7 +724,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-2); }
 .suggest li { display: flex; gap: 8px; align-items: baseline; padding: 2px 8px; cursor: pointer; }
 .suggest li .name { white-space: nowrap; }
-.suggest li .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggest li .muted { min-width: 0; }
 .suggest li[aria-selected=true] { background: var(--accent-soft); }
 /* Translations tab: installed modules to tick, scrolling inside the form */
 .module-picker { margin-top: 4px; }
@@ -751,14 +754,14 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .search-col.cats { max-height: 260px; overflow-y: auto; border-inline-start: 1px solid var(--line); padding-inline-start: 8px; }
 .search-col hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
 .search-head { font-weight: 600; margin-bottom: 4px; }
-.search-item { flex: none; border: 0; background: none; text-align: start; padding: 4px 6px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-item { flex: none; border: 0; background: none; text-align: start; padding: 4px 6px; border-radius: 4px; }
 .search-item:hover { background: var(--hover); }
 .search-item[aria-pressed=true] { color: var(--accent); font-weight: 600; }
 .picker-head > input { flex: 1; min-width: 0; }
 .module-picker .list { max-height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; }
 .module-picker label.pick { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; cursor: pointer; font-weight: normal; }
 .module-picker label.pick > .name { flex: none; }
-.module-picker label.pick > .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line per module */
+.module-picker label.pick > .muted { min-width: 0; } /* one line per module */
 .module-picker .list > li:not([hidden]) { display: block; } /* one line even in the wide 2-column layout */
 
 /* A list and its detail (lists.ts → masterDetail, tablePane): wide, the pane is beside the list; narrow, the pane only shows
@@ -857,7 +860,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .list > li.untouched:hover, .list > li.untouched.open { opacity: 1; }
 
 /* code.ts: code to read (XML archs), with line numbers; tokens use the tok-* colours of the theme */
-.code { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); max-height: 60vh; overflow: auto; padding: 6px 0; }
+.code, .json { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); max-height: 60vh; overflow: auto; } /* json: json-view.ts */
+.code { padding: 6px 0; }
 .code-line { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); }
 .code-line .ln { color: var(--muted); text-align: end; padding-inline-end: 8px; user-select: none; }
 .code-line .src { white-space: pre-wrap; word-break: break-word; padding-inline-end: 8px; }
@@ -900,7 +904,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .modifier > .pill:nth-child(2) { min-width: 32px; text-align: center; }
 
 /* json-view.ts: a JSON value as a foldable tree, coloured with the theme's tok-* colours */
-.json { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; padding-inline-start: 24px; max-height: 60vh; overflow: auto; }
+.json { padding: 8px 12px; padding-inline-start: 24px; } /* its box: .code's */
 .json-branch > summary { display: block; list-style: none; cursor: pointer; position: relative; }
 .json-branch > summary::-webkit-details-marker { display: none; }
 .json-branch > summary::before { position: absolute; inset-inline-start: -16px; top: 3px; color: var(--muted); transition: rotate .15s; }
@@ -929,7 +933,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .sec-who > summary { display: flex; align-items: center; gap: 8px; padding: 0; color: var(--fg); list-style: none; }
 .sec-who > summary::-webkit-details-marker { display: none; }
 .sec-who > summary > .muted { flex: none; font-size: var(--fs-xs); }
-.who-line { flex: 0 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who-line { flex: 0 1 auto; min-width: 0; font-weight: 600; }
 .sec-change { flex: none; color: var(--accent); font-size: var(--fs-xs); }
 .sec-who[open] > summary { display: none; }
 .sec-close { margin-inline-start: auto; }
@@ -939,7 +943,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .sec-bar dd > .search { flex: 1 1 260px; }
 .sec-bar .archived-box { font-size: var(--fs-xs); color: var(--muted); margin-top: -4px; } /* close under the searches it is about */
 .who { align-items: center; }
-.sec-bar .who > .muted { order: 9; flex-basis: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); } /* login · id · groups: its own line, cut when long */
+.sec-bar .who > .muted { order: 9; flex-basis: 100%; min-width: 0; font-size: var(--fs-xs); } /* login · id · groups: its own line, cut when long */
 .who .strong { font-weight: 600; }
 label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; cursor: pointer; }
 /* Bars (docs/UI.md → Bars): two heights. A navigation or title bar is a band of 36px, its rule under it: a tab's sub-nav
@@ -1520,7 +1524,7 @@ textarea.code { max-height: none; }
 .history-entry:first-child { border-top: 0; }
 .history-entry:hover { background: var(--hover); }
 .history-entry[aria-pressed=true] { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
-.history-entry > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
+.history-entry > code { font-size: var(--fs-xs); }
 .history-detail > .muted { padding-inline: var(--in); } /* Choose a run… */
 .history-run { display: flex; flex-direction: column; }
 .history-run > .loading { padding: 12px var(--in); }
