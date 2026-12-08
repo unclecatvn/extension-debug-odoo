@@ -605,12 +605,13 @@ summary:hover { color: var(--fg); }
 .popup .seg { display: flex; }
 .popup .seg button { flex: 1; padding: 4px 8px; font-size: var(--fs-sm); }
 /* the canvas, the blocks on it; the header a bar of the surface, as the panel's header line */
-body.popup { width: 320px; height: auto; display: block; padding: 0 0 12px; background: var(--bg); }
+body.popup { width: 320px; height: auto; display: block; padding: 0; background: var(--bg); }
 .pop-head { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pop-head > #version { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 
 /* the blocks, 12px under the header and one another (the Change action at the end of Shortcuts' title line: .section-tools) */
 body.popup > .section { margin-top: 12px; --in: 12px; border-top: 1px solid var(--line); } /* a block however wide the options tab is: not the wide panel's band */
+body.popup > .section:last-of-type { border-bottom: 0; } /* the last block ends on the window's edge: no rule, no canvas under it */
 .popup .section-head h3 { font-size: var(--fs-sm); }
 .popup .section-body { padding-block: 12px; }
 /* a body of rows: bands to the sides (not the section body's padding), one hairline between two */
