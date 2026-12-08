@@ -674,8 +674,8 @@ kbd.pop-combo > kbd { display: inline-grid; place-items: center; min-width: 20px
 .pop-link { display: inline-flex; align-items: center; min-height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--accent); font-size: var(--fs-sm); }
 .pop-link:hover { text-decoration: underline; }
 
-/* the tip: a block of its own with no title (a section's body alone), one muted line, its text on the rows' edge, after the info mark */
-.pop-tip { display: flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: var(--fs-xs); }
+/* the tip: a note at the end of Shortcuts, under its rows (another shortcut, by the mouse), muted, its text on the rows' edge after the info mark */
+.pop-tip { display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 8px var(--in); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-xs); }
 .pop-tip::before { --ic: 12px; margin-top: 2px; }
 
 .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
