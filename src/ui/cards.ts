@@ -115,23 +115,6 @@ export function block(parent: HTMLElement, key: string, title: string, fn: Build
   return p.part;
 }
 
-/** A search box hiding the `items` (with a data-q text) not matching it, and those `keep` rejects; `onCount(visible)`
- * after each change. `refresh()` re-applies it (when `keep` changed). */
-export function filterBox(items: readonly HTMLElement[], placeholder: string, onCount?: (visible: number) => void,
-  keep: (item: HTMLElement) => boolean = () => true, hint?: string): { input: HTMLInputElement; refresh: () => void } {
-  const { input } = tpl('filter', { input: HTMLInputElement }).refs;
-  input.placeholder = placeholder;
-  input.setAttribute('aria-label', placeholder);
-  if (hint) input.title = hint; // what the placeholder is too short to say
-  const refresh = () => {
-    const q = input.value.toLowerCase();
-    for (const li of items) li.hidden = !(li.dataset.q || '').includes(q) || !keep(li);
-    onCount?.(items.filter((li) => !li.hidden).length);
-  };
-  input.addEventListener('input', refresh);
-  return { input, refresh };
-}
-
 /** What a filter bar counts, as N_() literals: one, many, and some of many ("%s of %s fields"). */
 export type Count = readonly [one: string, many: string, some: string];
 export const FIELDS: Count = [N_('%s field'), N_('%s fields'), N_('%s of %s fields')];

@@ -1,9 +1,11 @@
 // What the tabs are built with: buttons, boxes and rows, text, links, names and their values, notes, segmented
-// controls, the sub-nav and the view it shows, the filter bar (a tab's sections: cards.ts). Markup in
-// components.tpl.html, styles in panel.css.
-import { countOf, filterBox, type Count } from './cards.ts';
+// controls, the sub-nav and the view it shows, the filter bar (a tab's sections: cards.ts; the search field:
+// search.ts). Markup in components.tpl.html, styles in panel.css.
+import { _t } from '../i18n/i18n.ts';
+import { countOf, type Count } from './cards.ts';
 import { marks, tpl } from './components.ts';
 import { roving } from './dom.ts';
+import { searchField, type SearchField, type TextSearch } from './search.ts';
 import { tip } from './tooltip.ts';
 
 type Child = Node | string | null | undefined | false;
@@ -144,26 +146,44 @@ export function viewShell<V extends string>(views: readonly [V, string][], curre
 }
 
 /**
- * A view's filter bar (docs/UI.md → A tab's skeleton, step 2), in one order: the field (`field`: its placeholder, a
- * filterBox() hiding the `items` it doesn't match and those `keep` rejects; or a field of the tab's own, Apps' search
- * bar), the count (`count`: what it counts, "3 of 12 fields"), the toggle chips, a filter of one value at a time
- * (`oneOf`: a segmented control, a select), the actions (the primary last), and a table's column names (`head`), which
- * stick with it. → the bar; `count(shown, total)` writes the count (`say` any other words in its place), `refresh()`
- * filters the items again.
+ * A view's filter bar (docs/UI.md → A tab's skeleton, step 2), in one order: the field (`field`: a search field's
+ * words, or one built by the tab: Apps' holds its filters), the count (`count`: what it counts, "3 of 12 fields"), the
+ * toggle chips, a filter of one value at a time (`oneOf`: a segmented control, a select), the actions (the primary
+ * last), and a table's column names (`head`), which stick with it. Given `items`, the bar hides those whose data-q
+ * doesn't hold the text, and those `keep` rejects; else the tab filters on the field's input events and calls `count`.
+ * → the bar, its field, `count(shown, total)` (the count, and `none` when every row is hidden), `refresh()` (the items
+ * again), `none`: what the list's place says when the filter hides every row (“Nothing matches “abc”.” and Clear
+ * Filter; with no text typed, `noneText()`, else "Nothing matches these filters."), placed by the tab after its list.
  */
 export function filterBar(o: {
-  field: string | HTMLElement; hint?: string; items?: readonly HTMLElement[]; keep?: (item: HTMLElement) => boolean;
-  count?: Count; chips?: readonly HTMLElement[]; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
+  field: TextSearch | SearchField; items?: readonly HTMLElement[]; keep?: (item: HTMLElement) => boolean;
+  count?: Count; noneText?: () => string; chips?: readonly HTMLElement[]; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
 }) {
+  const field = 'root' in o.field ? o.field : searchField(o.field);
   const counted = text('', 'muted');
-  const say = (words: string) => { counted.textContent = words; };
-  const count = (shown: number, total: number) => say(o.count ? countOf(shown, total, o.count) : '');
+  const n = tpl('filter-none', { root: HTMLDivElement, text: HTMLSpanElement, clear: HTMLButtonElement }).refs;
+  n.clear.addEventListener('click', () => field.clear());
+  const count = (shown: number, total: number) => {
+    if (o.count) counted.textContent = countOf(shown, total, o.count);
+    const q = field.input.value.trim();
+    const why = !total || shown ? '' : q ? _t('Nothing matches “%s”.', q) : o.noneText?.() || _t('Nothing matches these filters.');
+    n.root.hidden = !why;
+    n.text.textContent = why;
+    n.clear.hidden = !q;
+  };
   const items = o.items;
-  const f = typeof o.field === 'string' ? filterBox(items ?? [], o.field, items && ((n) => count(n, items.length)), o.keep, o.hint) : null;
-  const bar = toolbar(f?.input ?? o.field as HTMLElement, counted, ...(o.chips ?? []), o.oneOf, ...(o.actions ?? []), o.head);
+  const keep = o.keep ?? (() => true);
+  const refresh = () => {
+    if (!items) return;
+    const q = field.input.value.trim().toLowerCase();
+    for (const li of items) li.hidden = !(li.dataset.q || '').includes(q) || !keep(li);
+    count(items.filter((li) => !li.hidden).length, items.length);
+  };
+  if (items) field.input.addEventListener('input', refresh);
+  const bar = toolbar(field.root, counted, ...(o.chips ?? []), o.oneOf, ...(o.actions ?? []), o.head);
   bar.classList.add('filter-bar');
-  if (items) count(items.length, items.length);
-  return { bar, input: f?.input ?? bar.querySelector('input')!, refresh: f?.refresh ?? (() => {}), count, say };
+  refresh(); // a filter kept from before (search.ts → key) applies at once
+  return { bar, field, input: field.input, refresh, count, none: n.root };
 }
 
 export function frag(...nodes: (Node | null | undefined | false)[]): DocumentFragment {

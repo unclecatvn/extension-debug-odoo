@@ -44,5 +44,6 @@ export function startTooltips(root: HTMLElement = document.body) {
   root.addEventListener('pointerleave', hide);
   root.addEventListener('focusin', (e) => { const el = target(e); if (el) show(el); });
   root.addEventListener('focusout', hide);
+  root.addEventListener('input', hide); // typing: out of the way (a search field's hint, over the line above it)
   addEventListener('scroll', hide, true);
 }

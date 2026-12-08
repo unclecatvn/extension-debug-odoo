@@ -29,17 +29,12 @@
   <label class="editor-field"><span class="mono" data-ref="lang"></span><textarea rows="1" data-ref="input" spellcheck="false"></textarea></label>
 </template>
 
-<!-- ④ The modules chosen (search the installed ones, click to add), the languages, the actions. -->
+<!-- ④ The modules chosen (a search of the installed ones, ui/search.ts: a pick adds one), the languages, the actions. -->
 <template data-tpl="module-picker">
   <div class="mod-chooser" data-ref="root">
-    <div class="row">
-      <span class="user-search grow"><input type="search" data-ref="input" placeholder="Add a module: name or title…" aria-label="Add a module: name or title…" data-i18n="placeholder,aria-label" spellcheck="false" autocomplete="off"><ul class="suggest" role="listbox" data-ref="list" hidden></ul></span>
-    </div>
+    <div class="row" data-ref="field"></div>
     <div class="row chips" data-ref="chips"></div>
   </div>
-</template>
-<template data-tpl="suggest-item">
-  <li role="option" data-ref="item"><span class="name" data-ref="name"></span><span class="muted" data-ref="meta"></span></li>
 </template>
 <template data-tpl="import-form">
   <form class="import-form" data-ref="form">

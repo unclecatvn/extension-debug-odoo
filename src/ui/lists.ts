@@ -70,7 +70,7 @@ export function openIn(pane: HTMLElement, node: Node, row: HTMLElement, back: ()
     const typed = (ev: Event) => {
       if (!pane.isConnected) { tab.removeEventListener('input', typed); return; }
       const t = ev.target as Element;
-      if (showing(pane) && t.closest('input[type=search], .searchbar') && !pane.parentElement!.contains(t)) slots.get(pane)?.back();
+      if (showing(pane) && t.closest('.search') && !pane.parentElement!.contains(t)) slots.get(pane)?.back();
     };
     tab.addEventListener('input', typed);
   }

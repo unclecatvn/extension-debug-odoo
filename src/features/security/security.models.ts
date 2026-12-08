@@ -106,7 +106,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     };
     if (sim.tried.size) toggle('added', _t('Only what the tried groups add'));
     if (theirs) toggle('differs', _t('Only differences'));
-    const f = filterBar({ field: _t('Filter models or modules…'), count: [N_('%s model'), N_('%s models'), N_('%s of %s models')], chips: toggles, actions: [
+    const f = filterBar({ field: { placeholder: _t('Filter models'), hint: _t('Model, technical name or module'), key: 'security.models' }, count: [N_('%s model'), N_('%s models'), N_('%s of %s models')], chips: toggles, actions: [
       button(_t('Expand All'), () => foldAll(false), 'chip', _t('Show the models of every module')),
       button(_t('Collapse All'), () => foldAll(true), 'chip', _t('Fold every module back to its line'))] });
     f.input.addEventListener('input', apply);
@@ -115,7 +115,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
       : _t('✓ an ACL grants it, · none does, +✓ added by the tried groups. Rules: how many record rules limit the records. Click a model for why.'));
     legend.classList.add('legend');
     // a section with no title, as Groups' list: its filter bar says what it is; the model opened beside the table (wide)
-    return section('', [f.bar, md.root, legend]).root;
+    return section('', [f.bar, f.none, md.root, legend]).root;
   }, 'rows');
 }
 

@@ -134,9 +134,9 @@ await sleep(1200);
 
 // Security: why Marc Demo can't open this order (the rule refusing), and the group that would let him
 await panel.$eval('#security .sec-who', (d) => { d.open = true; }); // who the tab is about folds to one line: its searches are under Change
-await panel.$eval('#security .user-search input', (i) => i.focus());
+await panel.$eval('#security .sec-bar .search input', (i) => i.focus()); // the first search: the user
 await page.keyboard.type('marc', { delay: 40 });
-await panel.waitForSelector('#security .user-search .suggest:not([hidden]) li', { timeout: 15_000 });
+await panel.waitForSelector('#security .sec-bar .search .suggest:not([hidden]) li:not(.none)', { timeout: 15_000 });
 await page.keyboard.press('Enter');
 await panel.waitForFunction(() => /Personal Orders/.test(document.querySelector('#security .subview table.matrix')?.textContent || ''), { timeout: 20_000 });
 await sleep(800);
@@ -157,9 +157,9 @@ await show('translations');
 await card('i18n', await shot('full-i18n'), '#translations .subview-body table.matrix', { maxH: 200 });
 
 // Apps: what installing website_sale brings, as Odoo computes it
-await show('apps', null, '#apps .searchbar input');
-for (const x of await panel.$$('#apps .searchbar .facet-x')) await x.evaluate((b) => b.click()); // every module
-await panel.$eval('#apps .searchbar input', (i) => { i.value = 'website_sale;'; i.dispatchEvent(new Event('input', { bubbles: true })); });
+await show('apps', null, '#apps .search input');
+for (const x of await panel.$$('#apps .search .facet-x')) await x.evaluate((b) => b.click()); // every module
+await panel.$eval('#apps .search input', (i) => { i.value = 'website_sale;'; i.dispatchEvent(new Event('input', { bubbles: true })); });
 await sleep(600);
 await panel.$$eval('#apps table.matrix tr[data-id]', (rs) => rs.find((r) => !r.hidden && /^website_sale ·/.test(r.querySelector('.mx-label')?.innerText.split('\n').at(-1) || ''))?.querySelector('.mx-label').click());
 await panel.waitForFunction(() => /website_sale/.test(document.querySelector('#apps .groups-pane')?.textContent || ''), { timeout: 15_000 });

@@ -35,6 +35,6 @@ export function viewView(body: HTMLElement, c: TranslationsCtx) {
     const blocks = parts.map((p, i) => block(p.title, [tables[i]], p.note));
     const legend = note(_t('✗ not translated: the screen shows the English text. Click a row to edit.'));
     legend.classList.add('legend');
-    return frag(tableFilter(tables, total), ...blocks, legend);
+    return frag(tableFilter(tables, total, 'translations.view'), ...blocks, legend);
   }, 'rows');
 }

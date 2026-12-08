@@ -14,6 +14,7 @@ import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { $, roving } from '../../ui/dom.ts';
 import { clearForms } from '../../ui/form-state.ts';
+import { forgetSearches, slashToSearch } from '../../ui/search.ts';
 import { WIDE } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import { startTooltips, tip } from '../../ui/tooltip.ts';
@@ -196,6 +197,7 @@ for (const b of document.querySelectorAll<HTMLElement>('.tabs button')) {
 $('#refresh').addEventListener('click', () => { // every tab re-renders, forms (and what tabs keep) empty
   clearCache();
   clearForms();
+  forgetSearches();
   for (const name of TAB_NAMES) TABS[name]?.reset?.();
   void refresh();
 });
@@ -242,9 +244,12 @@ const setDock = (on?: boolean) => {
   }, () => {});
 };
 onLeaveFullScreen(() => { if (full) setFull(false); });
-addEventListener('keydown', (e) => { // Esc leaves full screen, unless it is clearing a search box or closing the menu
-  if (e.key === 'Escape' && full && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+// Esc leaves full screen, unless closing the menu or in a field holding text; a search field keeps its own Esc
+// (closes its suggestions, clears it, leaves it: ui/search.ts), so the Esc after it, on nothing, leaves full screen
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && full && !e.defaultPrevented && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
+slashToSearch(() => section(active)); // "/" goes to the open tab's first filter
 
 menuButton(modeBtn, menu); // ui/menu.ts: opens on the mode chosen, Esc closes the menu only (full screen stays)
 menu.addEventListener('click', (e) => {

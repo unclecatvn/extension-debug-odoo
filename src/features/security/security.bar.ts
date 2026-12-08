@@ -22,7 +22,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   head.addEventListener('click', () => { byUser = true; });
   r.fold.addEventListener('toggle', () => {
     s.barOpen = r.fold.open;
-    if (r.fold.open && byUser) r.bar.querySelector<HTMLInputElement>('.user-search input')?.focus(); // the line clicked is gone: on to the search
+    if (r.fold.open && byUser) r.bar.querySelector<HTMLInputElement>('.search input')?.focus(); // the line clicked is gone: on to the search
     byUser = false;
   });
   const { list, fact } = facts();
@@ -39,7 +39,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     s.barOpen = false;
     c.rerender();
   };
-  user.append(userSearch(c.a, archived, _t('Search a user by name or login…'), pick));
+  user.append(userSearch(c.a, archived, _t('Search a user'), pick));
   const comps = fact(_t('Companies')); // under the user: their switcher; removed when they have one company
   void c.sim.then(async (sim) => {
     const w = await who(sim, c, out);
@@ -62,7 +62,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
       cmp.append(w);
     }, () => {});
   } else {
-    cmp.append(userSearch(c.a, archived, _t('Another user, to compare…'), (uid) => {
+    cmp.append(userSearch(c.a, archived, _t('Search a user to compare'), (uid) => {
       void c.sim.then((sim) => { if (uid !== sim.user.id) { s.compare = uid; s.barOpen = false; c.rerender(); } });
     }));
   }

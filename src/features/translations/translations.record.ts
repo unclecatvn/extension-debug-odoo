@@ -42,6 +42,6 @@ export function recordView(body: HTMLElement, c: TranslationsCtx) {
     const blocks = parts.map((p, i) => block(p.title, [tables[i]], p.note));
     const legend = note(_t('✗ not translated: Odoo shows the English value. Click a row to edit.'));
     legend.classList.add('legend');
-    return frag(tableFilter(tables, total), ...blocks, legend);
+    return frag(tableFilter(tables, total, 'translations.record'), ...blocks, legend);
   }, 'rows');
 }

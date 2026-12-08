@@ -2,12 +2,11 @@
      Two views: the modules (Odoo's search bar, the list, the module opened beside it) · the operations waiting.
      data-ref: filled by the code, text only. -->
 
-<!-- Odoo's search bar, the field of the view's filter bar: the filters as facets inside it, the input, ▾ opening the
-     filters and categories. -->
+<!-- Odoo's search bar, held by the search field of the view's filter bar (apps.ui.ts → searchBar): the filters as facets
+     before its text, ▾ at its end opening the filters and categories in a panel under it. -->
 <template data-tpl="searchbar">
-  <div class="searchbar" data-ref="root">
+  <div>
     <span class="facets" data-ref="facets"></span>
-    <input type="text" data-ref="input" placeholder="Search modules" aria-label="Search modules" data-i18n="placeholder,aria-label" spellcheck="false" autocomplete="off">
     <button type="button" class="search-toggle" data-icon="chevron-down" data-ref="toggle" title="Filters" aria-label="Filters" aria-expanded="false" data-i18n="title,aria-label"></button>
     <div class="search-panel" data-ref="panel" hidden></div>
   </div>

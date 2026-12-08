@@ -7,6 +7,7 @@ import { tip } from '../../ui/tooltip.ts';
 import { stateKind, type Filters, type ModuleState } from './apps.logic.ts';
 import html from './apps.tpl.html';
 import { box, button, link, plainList, row, text, title } from '../../ui/parts.ts';
+import { searchField, type SearchField } from '../../ui/search.ts';
 
 export const tpl = templates(html, translateDom);
 
@@ -49,12 +50,16 @@ export function stepLog(log: HTMLUListElement) {
 export type StepLog = ReturnType<typeof stepLog>;
 
 /**
- * Odoo's search bar: the active filters as facets inside it (× or Backspace in an empty input removes one), the input,
- * and ▾ opening the filters (Installed / Not Installed, Apps / Extra) and the categories; the field of the view's filter
- * bar, which counts. `f` is changed in place; onChange() after each change.
+ * Odoo's search bar, the search field of the view's filter bar (ui/search.ts, a filter): the active filters as facets
+ * inside it before the text (× or Backspace in an empty text removes one), ▾ at its end opening the filters (Installed /
+ * Not Installed, Apps / Extra) and the categories. `f` is changed in place; onChange() after each change. `onEnter`:
+ * what Enter does with the text (picks the names typed).
  */
-export function searchBar(f: Filters, cats: readonly string[], onChange: () => void) {
-  const r = tpl('searchbar', { root: HTMLDivElement, facets: HTMLSpanElement, input: HTMLInputElement, toggle: HTMLButtonElement, panel: HTMLDivElement }).refs;
+export function searchBar(f: Filters, cats: readonly string[], onChange: () => void, onEnter: (q: string) => void): SearchField {
+  const r = tpl('searchbar', { facets: HTMLSpanElement, toggle: HTMLButtonElement, panel: HTMLDivElement }).refs;
+  const field = searchField({ placeholder: _t('Filter modules'), hint: _t('Name, title, summary or author. Names with ; then Enter pick them.'),
+    inside: [r.facets], end: [r.toggle, r.panel], onEnter });
+  const input = field.input;
   type Key = 'installed' | 'notInstalled' | 'apps' | 'extra';
   const GROUPS: [Key, string][][] = [ // a group is one facet, its ticked options joined by "or" (as in Odoo)
     [['installed', _t('Installed')], ['notInstalled', _t('Not Installed')]],
@@ -97,17 +102,24 @@ export function searchBar(f: Filters, cats: readonly string[], onChange: () => v
         ...g.map(([k, label]) => item(!!f[k], label, () => { f[k] = !f[k]; }))])),
       cats2);
   }
-  r.input.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Backspace' && !r.input.value && r.facets.lastElementChild) { ev.preventDefault(); r.facets.lastElementChild.querySelector<HTMLButtonElement>('.facet-x')?.click(); }
-    if (ev.key === 'Escape' && !r.panel.hidden) { ev.preventDefault(); ev.stopPropagation(); open(false); }
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Backspace' && !input.value && r.facets.lastElementChild) { ev.preventDefault(); r.facets.lastElementChild.querySelector<HTMLButtonElement>('.facet-x')?.click(); }
   });
+  // Esc closes the panel first (the field's own Esc, which clears the text, waits for the next one)
+  field.root.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || r.panel.hidden) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (r.panel.contains(document.activeElement)) r.toggle.focus(); // from a filter in it: back on ▾
+    open(false);
+  }, true);
   const outside = (ev: PointerEvent) => {
-    if (!r.root.isConnected) { document.removeEventListener('pointerdown', outside); return; } // re-rendered away
-    if (!r.panel.hidden && !r.root.contains(ev.target as Node)) open(false);
+    if (!field.root.isConnected) { document.removeEventListener('pointerdown', outside); return; } // re-rendered away
+    if (!r.panel.hidden && !field.root.contains(ev.target as Node)) open(false);
   };
   document.addEventListener('pointerdown', outside);
   redraw();
-  return { root: r.root, input: r.input };
+  return field;
 }
 
 const STATE_LABEL: Record<ModuleState, string> = {

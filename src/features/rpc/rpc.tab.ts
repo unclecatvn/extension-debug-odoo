@@ -3,7 +3,7 @@
 // the Odoo version (odoo/adapter.ts → api). Markup: rpc.tpl.html; pure part: rpc.logic.ts.
 import type { ExtMessage } from '../../contracts/messages.ts';
 import { exec, isExecError } from '../../extension/run-in-tab.ts';
-import { _t, translateDom } from '../../i18n/i18n.ts';
+import { N_, _t, translateDom } from '../../i18n/i18n.ts';
 import { idsOfCall, modeOfCall, parseAccessError, reportAccessProblem } from '../../odoo/access-error.ts';
 import { odoo } from '../../odoo/detect.ts';
 import { pageSend } from '../../injected/json-rpc.ts';
@@ -28,7 +28,7 @@ const views = new Map<RpcEntry, { li: HTMLLIElement; update(now: number): void }
 
 let panel: PanelContext;
 let rows: HTMLUListElement;
-let filter: HTMLInputElement;
+let filter: ReturnType<typeof filterBar>;
 let emptyLog: HTMLElement;
 let status: RpcFilter = 'all';
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -42,10 +42,10 @@ export const rpcTab: TabModule = {
       status, (v) => { status = v; refreshFilters(); });
     statusSeg.setAttribute('aria-label', _t('RPC status'));
     const { root: acts, refs: act } = tpl('actions', { clear: HTMLButtonElement, compose: HTMLButtonElement });
-    const bar = filterBar({ field: _t('Filter model / method'), oneOf: statusSeg, actions: [...acts.children] as HTMLElement[],
-      head: listHead(_t('Method · model · duration'), _t('Time · route')) });
-    filter = bar.input;
-    filter.addEventListener('input', refreshFilters);
+    const bar = filterBar({ field: { placeholder: _t('Filter calls'), hint: _t('Model or method') }, count: [N_('%s call'), N_('%s calls'), N_('%s of %s calls')],
+      oneOf: statusSeg, actions: [...acts.children] as HTMLElement[], head: listHead(_t('Method · model · duration'), _t('Time · route')) });
+    filter = bar;
+    bar.input.addEventListener('input', refreshFilters);
     act.clear.addEventListener('click', () => {
       clearGeneration++;
       log.clear();
@@ -60,7 +60,7 @@ export const rpcTab: TabModule = {
 
     rows = tpl('rows', { list: HTMLUListElement }).refs.list;
     emptyLog = tpl('empty-log').root;
-    section.append(bar.bar, draft, masterDetail(rows, _t('Select a call to edit it, resend it and see its result.')), emptyLog);
+    section.append(bar.bar, draft, bar.none, masterDetail(rows, _t('Select a call to edit it, resend it and see its result.')), emptyLog);
     await reload();
   },
   onMessage(msg: ExtMessage) {
@@ -70,6 +70,7 @@ export const rpcTab: TabModule = {
   pageObserved(_previous, next) {
     const now = Date.now();
     for (const e of log.observeDocument(next.loadedAt, next.observedAt ?? now)) views.get(e)?.update(now);
+    count();
     clock();
   },
 };
@@ -106,13 +107,17 @@ function add(raw: unknown) {
   clock();
 }
 
-function count() { emptyLog.hidden = log.entries.length > 0; }
-
-function applyFilter(e: RpcEntry, li: HTMLElement, now = Date.now()) {
-  li.hidden = !matchesRpc(e, filter.value, status, now);
+/** Nothing logged yet, or the calls the filters keep: counted. */
+function count() {
+  emptyLog.hidden = log.entries.length > 0;
+  filter.count([...views.values()].filter((v) => !v.li.hidden).length, views.size);
 }
 
-function refreshFilters() { for (const [e, view] of views) applyFilter(e, view.li); }
+function applyFilter(e: RpcEntry, li: HTMLElement, now = Date.now()) {
+  li.hidden = !matchesRpc(e, filter.input.value, status, now);
+}
+
+function refreshFilters() { for (const [e, view] of views) applyFilter(e, view.li); count(); }
 
 /** One clock for the bounded log, never a timer per request; no work remains after completion or Clear. */
 function clock() {
@@ -123,6 +128,7 @@ function clock() {
     if (!rows.isConnected) { clearInterval(timer); timer = undefined; return; }
     const now = Date.now();
     for (const [e, view] of views) if (e.phase === 'pending') view.update(now);
+    if (status === 'slow') count(); // a call turning slow joins the list
   }, 250);
 }
 

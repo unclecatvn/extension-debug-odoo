@@ -59,14 +59,14 @@ msgstr "最小化"
 
 #: src/entrypoints/panel/index.html:35
 #: src/features/security/security.tab.ts:58
-#: src/features/translations/translations.find.ts:77
+#: src/features/translations/translations.find.ts:76
 #: src/features/translations/translations.tab.ts:35
 #: src/features/view/view.overview.ts:58
 msgid "Record"
 msgstr "レコード"
 
 #: src/entrypoints/panel/index.html:36
-#: src/features/translations/translations.find.ts:78
+#: src/features/translations/translations.find.ts:77
 #: src/features/translations/translations.tab.ts:36
 #: src/features/view/view.overview.ts:28
 #: src/features/view/view.overview.ts:31
@@ -87,7 +87,7 @@ msgid "Translations"
 msgstr "翻訳"
 
 #: src/entrypoints/panel/index.html:40
-#: src/features/apps/apps.ui.ts:61
+#: src/features/apps/apps.ui.ts:66
 msgid "Apps"
 msgstr "アプリ"
 
@@ -103,40 +103,40 @@ msgstr "性能"
 
 #: src/entrypoints/panel/index.html:43
 #: src/features/code/code.tab.ts:77
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:70
 msgid "Code"
 msgstr "コード"
 
-#: src/entrypoints/panel/index.ts:59
 #: src/entrypoints/panel/index.ts:60
+#: src/entrypoints/panel/index.ts:61
 msgid "Cannot read this page: %s"
 msgstr "このページを読み取れません：%s"
 
-#: src/entrypoints/panel/index.ts:59
+#: src/entrypoints/panel/index.ts:60
 msgid "The current tab is not an Odoo page."
 msgstr "現在のタブは Odoo のページではありません。"
 
-#: src/entrypoints/panel/index.ts:62
+#: src/entrypoints/panel/index.ts:63
 msgid "Not available on Odoo %s: %s"
 msgstr "Odoo %s では利用できません：%s"
 
-#: src/entrypoints/panel/index.ts:110
+#: src/entrypoints/panel/index.ts:111
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s は未検証です：Odoo %s 向けの対応で動作するため、一部のカードが失敗する可能性があります。"
 
-#: src/entrypoints/panel/index.ts:111
+#: src/entrypoints/panel/index.ts:112
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s はどのサポート対象バージョンよりも古いため、一部のカードが失敗する可能性があります。"
 
-#: src/entrypoints/panel/index.ts:112
+#: src/entrypoints/panel/index.ts:113
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "このデータベースには、パネルが Odoo %s で想定するフィールドがありません：%s"
 
-#: src/entrypoints/panel/index.ts:119
+#: src/entrypoints/panel/index.ts:120
 msgid "Odoo %s, supported"
 msgstr "Odoo %s（サポート対象）"
 
-#: src/entrypoints/panel/index.ts:230
+#: src/entrypoints/panel/index.ts:232
 msgid "Window Mode: %s"
 msgstr "ウィンドウモード: %s"
 
@@ -236,8 +236,8 @@ msgid "The module opened"
 msgstr "開いているモジュール"
 
 #: src/features/apps/apps.graph.ts:30
-#: src/features/apps/apps.ui.ts:60
-#: src/features/apps/apps.ui.ts:114
+#: src/features/apps/apps.ui.ts:65
+#: src/features/apps/apps.ui.ts:126
 msgid "Installed"
 msgstr "インストール済"
 
@@ -255,7 +255,7 @@ msgid "Not on this server"
 msgstr "このサーバに存在しない"
 
 #: src/features/apps/apps.graph.ts:31
-#: src/features/apps/apps.ui.ts:114
+#: src/features/apps/apps.ui.ts:126
 msgid "Not installed"
 msgstr "未インストール"
 
@@ -299,7 +299,7 @@ msgid "2 levels"
 msgstr "2 階層"
 
 #: src/features/apps/apps.graph.ts:59
-#: src/features/perf/perf.tab.ts:288
+#: src/features/perf/perf.tab.ts:289
 #: src/features/rpc/rpc.tab.ts:41
 msgid "All"
 msgstr "すべて"
@@ -334,7 +334,7 @@ msgstr "%s 個のモジュール"
 #: src/features/apps/apps.graph.ts:126
 #: src/features/apps/apps.module.ts:151
 #: src/features/apps/apps.modules.ts:34
-#: src/features/apps/apps.modules.ts:143
+#: src/features/apps/apps.modules.ts:141
 #: src/features/view/view.composition.ts:55
 msgid "%s modules"
 msgstr "%s 個のモジュール"
@@ -523,7 +523,7 @@ msgid "Update Apps List, then install it with its dependencies"
 msgstr "アプリリストを更新してから、依存モジュールと一緒にインストール"
 
 #: src/features/apps/apps.module.ts:107
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:130
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -622,7 +622,7 @@ msgid "Computed like Odoo's button_install: an auto_install module joins once al
 msgstr "Odoo の button_install と同じ方法で算出：auto_install モジュールはトリガーがすべてインストールされると加わり、ローカライゼーションはその国の会社も必要です。"
 
 #: src/features/apps/apps.module.ts:147
-#: src/features/apps/apps.tpl.html:79
+#: src/features/apps/apps.tpl.html:78
 msgid "Dependency diagram"
 msgstr "依存関係図"
 
@@ -711,7 +711,7 @@ msgstr "モデル"
 
 #: src/features/apps/apps.module.ts:185
 #: src/features/apps/apps.tab.ts:38
-#: src/features/translations/translations.modules.ts:68
+#: src/features/translations/translations.modules.ts:69
 msgid "Modules"
 msgstr "モジュール"
 
@@ -829,8 +829,8 @@ msgid "License"
 msgstr "ライセンス"
 
 #: src/features/apps/apps.module.ts:254
-#: src/features/apps/apps.ui.ts:90
-#: src/features/apps/apps.ui.ts:92
+#: src/features/apps/apps.ui.ts:95
+#: src/features/apps/apps.ui.ts:97
 msgid "Category"
 msgstr "カテゴリ"
 
@@ -864,7 +864,7 @@ msgstr "デモデータ読込済"
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:148
 #: src/features/security/security.record.ts:180
-#: src/features/translations/translations.modules.ts:142
+#: src/features/translations/translations.modules.ts:130
 msgid "… and %s more"
 msgstr "… ほか %s 件"
 
@@ -882,7 +882,7 @@ msgstr "%s を選択"
 
 #: src/features/apps/apps.modules.ts:66
 #: src/features/apps/apps.pending.ts:61
-#: src/features/translations/translations.modules.ts:126
+#: src/features/translations/translations.modules.ts:114
 msgid "Module"
 msgstr "モジュール"
 
@@ -894,78 +894,80 @@ msgstr "ステータス"
 msgid "Version"
 msgstr "バージョン"
 
-#: src/features/apps/apps.modules.ts:122
+#: src/features/apps/apps.modules.ts:120
 msgid "Pick at least one module."
 msgstr "モジュールを 1 つ以上選択してください。"
 
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.modules.ts:126
 #: src/features/translations/translations.langs.ts:49
 #: src/features/translations/translations.langs.ts:49
 msgid "Activate"
 msgstr "有効化"
 
-#: src/features/apps/apps.modules.ts:128
+#: src/features/apps/apps.modules.ts:126
 msgid "Update Apps List, then install the picked modules with their dependencies"
 msgstr "アプリリストを更新してから、選択したモジュールを依存モジュールと一緒にインストール"
 
-#: src/features/apps/apps.modules.ts:132
+#: src/features/apps/apps.modules.ts:130
 msgid "Upgrade the picked modules (must be installed)"
 msgstr "選択したモジュールをアップグレード（インストール済のもののみ）"
 
-#: src/features/apps/apps.modules.ts:133
+#: src/features/apps/apps.modules.ts:131
 msgid "Open Forms"
 msgstr "フォームを開く"
 
-#: src/features/apps/apps.modules.ts:133
+#: src/features/apps/apps.modules.ts:131
 msgid "Open each picked module's form in a new tab"
 msgstr "選択した各モジュールのフォームを新しいタブで開く"
 
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:134
 #: src/features/rpc/rpc.tpl.html:6
+#: src/ui/components.tpl.html:99
+#: src/ui/components.tpl.html:99
 msgid "Clear"
 msgstr "クリア"
 
-#: src/features/apps/apps.modules.ts:136
+#: src/features/apps/apps.modules.ts:134
 msgid "Unpick every module"
 msgstr "すべてのモジュールの選択を解除"
 
-#: src/features/apps/apps.modules.ts:143
+#: src/features/apps/apps.modules.ts:141
 msgid "+ This screen: %s"
 msgstr "+ この画面：%s"
 
-#: src/features/apps/apps.modules.ts:146
+#: src/features/apps/apps.modules.ts:144
 msgid "Pick the non-Odoo S.A. modules defining or extending %s: %s (all: %s)"
 msgstr "%s を定義・拡張している Odoo S.A. 以外のモジュールを選択：%s（全体：%s）"
 
-#: src/features/apps/apps.modules.ts:149
+#: src/features/apps/apps.modules.ts:147
 msgid "+ Upgrade needed (%s)"
 msgstr "+ 要アップグレード（%s）"
 
-#: src/features/apps/apps.modules.ts:152
+#: src/features/apps/apps.modules.ts:150
 msgid "Pick the installed modules whose manifest on disk is newer than the database: %s"
 msgstr "ディスク上のマニフェストがデータベースより新しいインストール済モジュールを選択：%s"
 
-#: src/features/apps/apps.modules.ts:155
+#: src/features/apps/apps.modules.ts:153
 msgid "Picked:"
 msgstr "選択中："
 
-#: src/features/apps/apps.modules.ts:155
+#: src/features/apps/apps.modules.ts:153
 msgid "Tick modules, or type names then Enter, to act on them."
 msgstr "モジュールにチェックを入れるか、名前を入力して Enter を押すと操作対象になります。"
 
-#: src/features/apps/apps.modules.ts:159
+#: src/features/apps/apps.modules.ts:157
 msgid "Not in the list yet: Activate runs Update Apps List first"
 msgstr "まだ一覧にありません：有効化すると最初にアプリリストを更新します"
 
-#: src/features/apps/apps.modules.ts:181
+#: src/features/apps/apps.modules.ts:179
 msgid "Newer on disk (%s): Upgrade applies it"
 msgstr "ディスク上の方が新しい（%s）：アップグレードで反映されます"
 
-#: src/features/apps/apps.modules.ts:182
+#: src/features/apps/apps.modules.ts:180
 msgid "Older on disk (%s)"
 msgstr "ディスク上の方が古い（%s）"
 
-#: src/features/apps/apps.modules.ts:188
+#: src/features/apps/apps.modules.ts:186
 msgid "Pending →"
 msgstr "保留中 →"
 
@@ -1118,78 +1120,81 @@ msgstr "保留中（%s）"
 
 #: src/features/apps/apps.tab.ts:38
 #: src/features/rpc/rpc.tab.ts:41
-#: src/features/rpc/rpc.tab.ts:152
-#: src/features/rpc/rpc.tab.ts:186
+#: src/features/rpc/rpc.tab.ts:158
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Pending"
 msgstr "保留中"
 
 #: src/features/apps/apps.tpl.html:10
 #: src/features/apps/apps.tpl.html:10
-msgid "Search modules"
-msgstr "モジュールを検索"
-
-#: src/features/apps/apps.tpl.html:11
-#: src/features/apps/apps.tpl.html:11
-#: src/features/apps/apps.ui.ts:96
+#: src/features/apps/apps.ui.ts:101
 msgid "Filters"
 msgstr "フィルタ"
 
-#: src/features/apps/apps.tpl.html:25
-#: src/features/apps/apps.tpl.html:25
-#: src/features/apps/apps.tpl.html:37
-#: src/features/apps/apps.tpl.html:37
+#: src/features/apps/apps.tpl.html:24
+#: src/features/apps/apps.tpl.html:24
+#: src/features/apps/apps.tpl.html:36
+#: src/features/apps/apps.tpl.html:36
 #: src/features/security/security.groups.ts:217
-#: src/features/translations/translations.modules.ts:77
+#: src/features/translations/translations.modules.ts:79
 msgid "Remove"
 msgstr "削除"
 
-#: src/features/apps/apps.tpl.html:43
+#: src/features/apps/apps.tpl.html:42
 msgid "Running…"
 msgstr "実行中…"
 
-#: src/features/apps/apps.tpl.html:70
+#: src/features/apps/apps.tpl.html:69
 msgid "Module description"
 msgstr "モジュールの説明"
 
-#: src/features/apps/apps.ui.ts:43
+#: src/features/apps/apps.ui.ts:44
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:332
 #: src/features/code/code.result.ts:360
-#: src/features/rpc/rpc.tab.ts:132
-#: src/features/rpc/rpc.tab.ts:187
-#: src/features/rpc/rpc.tab.ts:259
+#: src/features/rpc/rpc.tab.ts:138
+#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:265
 msgid "error"
 msgstr "エラー"
 
 #: src/features/apps/apps.ui.ts:60
+msgid "Filter modules"
+msgstr "モジュールを絞り込み"
+
+#: src/features/apps/apps.ui.ts:60
+msgid "Name, title, summary or author. Names with ; then Enter pick them."
+msgstr "名前、タイトル、概要または作成者。; で区切った名前を入力し Enter で選択します。"
+
+#: src/features/apps/apps.ui.ts:65
 msgid "Not Installed"
 msgstr "未インストール"
 
-#: src/features/apps/apps.ui.ts:61
+#: src/features/apps/apps.ui.ts:66
 msgid "Extra"
 msgstr "その他"
 
-#: src/features/apps/apps.ui.ts:89
+#: src/features/apps/apps.ui.ts:94
 msgid " or "
 msgstr " または "
 
-#: src/features/apps/apps.ui.ts:92
+#: src/features/apps/apps.ui.ts:97
 msgid "All Categories"
 msgstr "すべてのカテゴリ"
 
-#: src/features/apps/apps.ui.ts:114
+#: src/features/apps/apps.ui.ts:126
 msgid "Not installable"
 msgstr "インストール不可"
 
-#: src/features/apps/apps.ui.ts:115
+#: src/features/apps/apps.ui.ts:127
 msgid "To upgrade"
 msgstr "アップグレード待ち"
 
-#: src/features/apps/apps.ui.ts:115
+#: src/features/apps/apps.ui.ts:127
 msgid "To uninstall"
 msgstr "アンインストール待ち"
 
-#: src/features/apps/apps.ui.ts:115
+#: src/features/apps/apps.ui.ts:127
 msgid "To install"
 msgstr "インストール待ち"
 
@@ -1198,7 +1203,7 @@ msgstr "インストール待ち"
 #: src/features/code/code.data.ts:89
 #: src/features/menus/menus.tab.ts:39
 #: src/features/perf/perf.data.ts:95
-#: src/features/rpc/rpc.tab.ts:256
+#: src/features/rpc/rpc.tab.ts:262
 #: src/odoo/rpc.ts:30
 msgid "No response — is this an Odoo page?"
 msgstr "応答がありません — Odoo のページですか？"
@@ -1461,10 +1466,12 @@ msgid "ok"
 msgstr "成功"
 
 #: src/features/code/code.result.ts:297
+#: src/features/rpc/rpc.tab.ts:45
 msgid "%s call"
 msgstr "%s 回の呼び出し"
 
 #: src/features/code/code.result.ts:297
+#: src/features/rpc/rpc.tab.ts:45
 msgid "%s calls"
 msgstr "%s 回の呼び出し"
 
@@ -1507,7 +1514,7 @@ msgid "Output"
 msgstr "出力"
 
 #: src/features/code/code.result.ts:309
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "Calls"
 msgstr "呼び出し数"
 
@@ -1620,8 +1627,8 @@ msgstr "スニペット「%s」を削除しますか？"
 #: src/features/code/code.snippets.ts:73
 #: src/features/perf/perf.request.ts:64
 #: src/features/perf/perf.request.ts:65
-#: src/features/perf/perf.tab.ts:278
-#: src/features/security/security.ui.ts:20
+#: src/features/perf/perf.tab.ts:279
+#: src/features/security/security.ui.ts:21
 msgid "Delete"
 msgstr "削除"
 
@@ -2093,8 +2100,8 @@ msgstr "実行回数"
 #: src/features/perf/perf.request.ts:92
 #: src/features/perf/perf.request.ts:189
 #: src/features/perf/perf.request.ts:211
-#: src/features/perf/perf.tab.ts:123
-#: src/features/perf/perf.tab.ts:182
+#: src/features/perf/perf.tab.ts:124
+#: src/features/perf/perf.tab.ts:183
 msgid "Time"
 msgstr "時間"
 
@@ -2299,7 +2306,7 @@ msgid "The Perf tab needs Settings rights (base.group_system) to read ir.profile
 msgstr "性能タブで ir.profile を読み取るには管理設定権限 (base.group_system) が必要です。"
 
 #: src/features/perf/perf.tab.ts:79
-#: src/features/perf/perf.tab.ts:288
+#: src/features/perf/perf.tab.ts:289
 msgid "Every session"
 msgstr "全セッション"
 
@@ -2308,7 +2315,7 @@ msgid "Read the profiles again"
 msgstr "プロファイルを再読み込み"
 
 #: src/features/perf/perf.tab.ts:93
-#: src/features/perf/perf.tab.ts:184
+#: src/features/perf/perf.tab.ts:185
 msgid "Group by method"
 msgstr "メソッド別にグループ化"
 
@@ -2325,257 +2332,243 @@ msgid "Scripts, images, manifest…: nothing to optimise in a module"
 msgstr "スクリプト、画像、マニフェスト…：モジュール側で最適化するものはありません"
 
 #: src/features/perf/perf.tab.ts:98
-msgid "Filter requests…"
-msgstr "リクエストを絞り込み…"
+msgid "Filter requests"
+msgstr "リクエストを絞り込み"
 
 #: src/features/perf/perf.tab.ts:98
-#: src/features/perf/perf.tab.ts:130
-#: src/features/perf/perf.tab.ts:140
+msgid "Route, model, method or id"
+msgstr "ルート、モデル、メソッドまたは ID"
+
+#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:141
 msgid "%s request"
 msgstr "%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:98
-#: src/features/perf/perf.tab.ts:130
-#: src/features/perf/perf.tab.ts:140
+#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:141
 msgid "%s requests"
 msgstr "%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:98
+#: src/features/perf/perf.tab.ts:99
 msgid "%s of %s requests"
 msgstr "%s/%s 件のリクエスト"
 
-#: src/features/perf/perf.tab.ts:99
+#: src/features/perf/perf.tab.ts:100
 msgid "Profile session"
 msgstr "プロファイルセッション"
 
-#: src/features/perf/perf.tab.ts:104
+#: src/features/perf/perf.tab.ts:105
 msgid "Recording: do the slow action on the Odoo page, then ⟳."
 msgstr "記録中：Odoo ページで遅い操作を行ってから ⟳ を押してください。"
 
-#: src/features/perf/perf.tab.ts:104
+#: src/features/perf/perf.tab.ts:105
 msgid "No request in this session."
 msgstr "このセッションにはリクエストがありません。"
 
-#: src/features/perf/perf.tab.ts:109
+#: src/features/perf/perf.tab.ts:110
 msgid "Click a request to see where its time goes."
 msgstr "リクエストをクリックすると、時間の内訳を表示します。"
 
-#: src/features/perf/perf.tab.ts:113
+#: src/features/perf/perf.tab.ts:114
 msgid "baseline"
 msgstr "ベースライン"
 
-#: src/features/perf/perf.tab.ts:123
+#: src/features/perf/perf.tab.ts:124
 msgid "At"
 msgstr "時刻"
 
-#: src/features/perf/perf.tab.ts:130
-#: src/features/security/security.bar.ts:47
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s group"
-msgstr "%s 個のグループ"
-
-#: src/features/perf/perf.tab.ts:130
-#: src/features/security/security.bar.ts:47
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s groups"
-msgstr "%s 個のグループ"
-
-#: src/features/perf/perf.tab.ts:131
+#: src/features/perf/perf.tab.ts:132
 msgid "Open a group, then one of its requests."
 msgstr "グループを開き、その中のリクエストを選びます。"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "Method / route"
 msgstr "メソッド / ルート"
 
-#: src/features/perf/perf.tab.ts:132
-#: src/features/perf/perf.tab.ts:185
+#: src/features/perf/perf.tab.ts:133
+#: src/features/perf/perf.tab.ts:186
 msgid "Sum of times"
 msgstr "合計時間"
 
-#: src/features/perf/perf.tab.ts:132
+#: src/features/perf/perf.tab.ts:133
 msgid "Median"
 msgstr "中央値"
 
-#: src/features/perf/perf.tab.ts:141
-#: src/features/perf/perf.tab.ts:148
+#: src/features/perf/perf.tab.ts:142
+#: src/features/perf/perf.tab.ts:149
 msgid "Request"
 msgstr "リクエスト"
 
-#: src/features/perf/perf.tab.ts:155
+#: src/features/perf/perf.tab.ts:156
 msgid "Only the latest %s profiles are read."
 msgstr "最新の %s 件のプロファイルのみ読み込みます。"
 
-#: src/features/perf/perf.tab.ts:166
+#: src/features/perf/perf.tab.ts:167
 msgid "Press Start Profiling."
 msgstr "「プロファイリング開始」を押します。"
 
-#: src/features/perf/perf.tab.ts:166
+#: src/features/perf/perf.tab.ts:167
 msgid "Do the slow action on the Odoo page: open the record, save, confirm…"
 msgstr "Odoo ページで遅い操作を行います：レコードを開く、保存、確認…"
 
-#: src/features/perf/perf.tab.ts:167
+#: src/features/perf/perf.tab.ts:168
 msgid "Come back and press ⟳: the slowest request is on top. Open it to see why."
 msgstr "戻って ⟳ を押します：最も遅いリクエストが一番上に来ます。開いて原因を確認します。"
 
-#: src/features/perf/perf.tab.ts:181
+#: src/features/perf/perf.tab.ts:182
 msgid "How many queries the request ran."
 msgstr "リクエストが実行したクエリの数。"
 
-#: src/features/perf/perf.tab.ts:182
+#: src/features/perf/perf.tab.ts:183
 msgid "How long the server took to answer it."
 msgstr "サーバーが応答するまでにかかった時間。"
 
-#: src/features/perf/perf.tab.ts:183
+#: src/features/perf/perf.tab.ts:184
 msgid "Processor time on the server (Odoo 19)."
 msgstr "サーバーでの CPU 時間（Odoo 19）。"
 
-#: src/features/perf/perf.tab.ts:184
+#: src/features/perf/perf.tab.ts:185
 msgid "Requests of the same model and method together; a route without them, by its path."
 msgstr "同じモデルとメソッドのリクエストをまとめます。それがないルートはパスでまとめます。"
 
-#: src/features/perf/perf.tab.ts:185
+#: src/features/perf/perf.tab.ts:186
 msgid "A group's requests added up. Not the page's load time: requests run side by side."
 msgstr "グループ内のリクエストの合計。ページの読み込み時間ではありません：リクエストは並行して実行されます。"
 
-#: src/features/perf/perf.tab.ts:186
-#: src/features/perf/perf.tab.ts:186
+#: src/features/perf/perf.tab.ts:187
+#: src/features/perf/perf.tab.ts:187
 msgid "How Perf works"
 msgstr "性能タブの仕組み"
 
-#: src/features/perf/perf.tab.ts:187
+#: src/features/perf/perf.tab.ts:188
 msgid "Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks."
 msgstr "性能タブは Odoo 内蔵のプロファイラを読みます。記録中、Odoo はブラウザが送る各リクエスト（ir.profile レコード）を保存します：その SQL クエリと、収集する場合は Python スタックです。"
 
-#: src/features/perf/perf.tab.ts:189
+#: src/features/perf/perf.tab.ts:190
 msgid "Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them."
 msgstr "管理設定権限が必要で、データベースがプロファイリングを許可している必要があります：「プロファイリング開始」で期間を尋ねます。一覧にないもの：パネル自身のリクエスト、および表示しない限り静的ファイル。"
 
-#: src/features/perf/perf.tab.ts:196
+#: src/features/perf/perf.tab.ts:197
 msgid "Recording"
 msgstr "記録中"
 
-#: src/features/perf/perf.tab.ts:196
+#: src/features/perf/perf.tab.ts:197
 msgid "Off"
 msgstr "オフ"
 
-#: src/features/perf/perf.tab.ts:197
+#: src/features/perf/perf.tab.ts:198
 msgid "since %s"
 msgstr "%s から"
 
-#: src/features/perf/perf.tab.ts:198
+#: src/features/perf/perf.tab.ts:199
 msgid "profiling allowed until %s"
 msgstr "%s までプロファイリング可"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Stop Profiling"
 msgstr "プロファイリング停止"
 
-#: src/features/perf/perf.tab.ts:205
+#: src/features/perf/perf.tab.ts:206
 msgid "Start Profiling"
 msgstr "プロファイリング開始"
 
-#: src/features/perf/perf.tab.ts:226
+#: src/features/perf/perf.tab.ts:227
 msgid "Collect:"
 msgstr "収集："
 
-#: src/features/perf/perf.tab.ts:227
+#: src/features/perf/perf.tab.ts:228
 msgid "Every query, its time and the code that sent it. Always on."
 msgstr "すべてのクエリ、その時間と送信したコード。常にオン。"
 
-#: src/features/perf/perf.tab.ts:228
+#: src/features/perf/perf.tab.ts:229
 msgid "Python stacks"
 msgstr "Python スタック"
 
-#: src/features/perf/perf.tab.ts:228
+#: src/features/perf/perf.tab.ts:229
 msgid "Where Python spends its time, sampled about every 10 ms: for Time by function and the flame graph."
 msgstr "Python が時間を使っている場所。約 10 ms ごとにサンプリング：「関数別の時間」とフレームグラフ用。"
 
-#: src/features/perf/perf.tab.ts:229
+#: src/features/perf/perf.tab.ts:230
 msgid "Time spent rendering QWeb templates (reports, website pages)."
 msgstr "QWeb テンプレートの描画にかかった時間（レポート、Web サイトのページ）。"
 
-#: src/features/perf/perf.tab.ts:236
+#: src/features/perf/perf.tab.ts:237
 msgid "Cannot change what the profiler collects."
 msgstr "プロファイラの収集対象を変更できません。"
 
-#: src/features/perf/perf.tab.ts:242
+#: src/features/perf/perf.tab.ts:243
 msgid "Writes base.profiling_enabled_until, as Odoo's own \"Enable profiling\" does"
 msgstr "Odoo 自身の「Enable profiling」と同じく base.profiling_enabled_until を書き込みます"
 
-#: src/features/perf/perf.tab.ts:243
+#: src/features/perf/perf.tab.ts:244
 msgid "Profiling is not allowed on this database. Allow it for:"
 msgstr "このデータベースではプロファイリングが許可されていません。許可する期間："
 
-#: src/features/perf/perf.tab.ts:244
+#: src/features/perf/perf.tab.ts:245
 msgid "5 minutes"
 msgstr "5 分"
 
-#: src/features/perf/perf.tab.ts:244
+#: src/features/perf/perf.tab.ts:245
 msgid "1 hour"
 msgstr "1 時間"
 
-#: src/features/perf/perf.tab.ts:244
+#: src/features/perf/perf.tab.ts:245
 msgid "1 day"
 msgstr "1 日"
 
-#: src/features/perf/perf.tab.ts:249
+#: src/features/perf/perf.tab.ts:250
 msgid "Profiling"
 msgstr "プロファイリング"
 
-#: src/features/perf/perf.tab.ts:254
+#: src/features/perf/perf.tab.ts:255
 msgid "Sent (HTTP %s), but no profile of it was found."
 msgstr "送信しました（HTTP %s）が、そのプロファイルが見つかりません。"
 
-#: src/features/perf/perf.tab.ts:258
+#: src/features/perf/perf.tab.ts:259
 msgid "HTTP %s · %s · %s query · opened below"
 msgstr "HTTP %s · %s · %s 件のクエリ · 下に表示"
 
-#: src/features/perf/perf.tab.ts:258
+#: src/features/perf/perf.tab.ts:259
 msgid "HTTP %s · %s · %s queries · opened below"
 msgstr "HTTP %s · %s · %s 件のクエリ · 下に表示"
 
-#: src/features/perf/perf.tab.ts:270
+#: src/features/perf/perf.tab.ts:271
 msgid "Profiled"
 msgstr "プロファイル済"
 
-#: src/features/perf/perf.tab.ts:277
+#: src/features/perf/perf.tab.ts:278
 msgid "Nothing to delete."
 msgstr "削除するものはありません。"
 
-#: src/features/perf/perf.tab.ts:278
+#: src/features/perf/perf.tab.ts:279
 msgid "%s: delete %s profiles (ir.profile)? This includes the panel's own, which are not listed."
 msgstr "%s：%s 件のプロファイル (ir.profile) を削除しますか？一覧に表示されないパネル自身のものも含まれます。"
 
-#: src/features/perf/perf.tab.ts:285
+#: src/features/perf/perf.tab.ts:286
 msgid "Delete profiles:"
 msgstr "プロファイルを削除:"
 
-#: src/features/perf/perf.tab.ts:286
+#: src/features/perf/perf.tab.ts:287
 msgid "This session (%s)"
 msgstr "このセッション（%s）"
 
-#: src/features/perf/perf.tab.ts:286
+#: src/features/perf/perf.tab.ts:287
 msgid "This session"
 msgstr "このセッション"
 
-#: src/features/perf/perf.tab.ts:287
+#: src/features/perf/perf.tab.ts:288
 msgid "Mine"
 msgstr "自分の分"
 
-#: src/features/perf/perf.tab.ts:287
+#: src/features/perf/perf.tab.ts:288
 msgid "Your sessions"
 msgstr "自分のセッション"
 
-#: src/features/perf/perf.tab.ts:287
+#: src/features/perf/perf.tab.ts:288
 msgid "Every session of %s"
 msgstr "%s の全セッション"
 
-#: src/features/perf/perf.tab.ts:288
+#: src/features/perf/perf.tab.ts:289
 msgid "Every profile of the database (Odoo deletes them after 30 days anyway)"
 msgstr "データベースの全プロファイル（Odoo はいずれにせよ 30 日後に削除します）"
 
@@ -2587,86 +2580,100 @@ msgstr "画面が遅い理由を 3 ステップで調べます："
 msgid "Copy the query"
 msgstr "クエリをコピー"
 
-#: src/features/record/record.comparison.ts:45
+#: src/features/record/record.comparison.ts:46
 msgid "Pinned: %s (#%s)"
 msgstr "ピン留め：%s（#%s）"
 
-#: src/features/record/record.comparison.ts:52
+#: src/features/record/record.comparison.ts:53
 msgid "Could not read the selected records."
 msgstr "選択したレコードを読み取れませんでした。"
 
-#: src/features/record/record.comparison.ts:55
+#: src/features/record/record.comparison.ts:56
 msgid "The screen changed. Reload Data before comparing records."
 msgstr "画面が変わりました。レコードを比較する前にデータを再読み込みしてください。"
 
-#: src/features/record/record.comparison.ts:65
+#: src/features/record/record.comparison.ts:66
 msgid "Could not identify the database and user: comparison is off."
 msgstr "データベースとユーザを特定できません：比較は無効です。"
 
-#: src/features/record/record.comparison.ts:85
+#: src/features/record/record.comparison.ts:86
 msgid "Open a saved record before pinning it."
 msgstr "ピン留めする前に、保存済みのレコードを開いてください。"
 
-#: src/features/record/record.comparison.ts:104
+#: src/features/record/record.comparison.ts:105
 msgid "Select 2–5 individual records, not every record matching the search."
 msgstr "検索に一致する全レコードではなく、個別のレコードを 2～5 件選択してください。"
 
-#: src/features/record/record.comparison.ts:105
+#: src/features/record/record.comparison.ts:106
 msgid "Could not read the selection. Select records in a list or kanban, or pin one."
 msgstr "選択を読み取れませんでした。リストまたはかんばんでレコードを選択するか、1 件をピン留めしてください。"
 
-#: src/features/record/record.comparison.ts:109
+#: src/features/record/record.comparison.ts:110
 msgid "Only saved records can be compared."
 msgstr "比較できるのは保存済みのレコードのみです。"
 
-#: src/features/record/record.comparison.ts:110
+#: src/features/record/record.comparison.ts:111
 msgid "Select 2–5 different saved records of this model."
 msgstr "このモデルの異なる保存済みレコードを 2～5 件選択してください。"
 
-#: src/features/record/record.comparison.ts:138
+#: src/features/record/record.comparison.ts:135
+#: src/features/record/record.tab.ts:117
+#: src/features/view/view.field.ts:200
+msgid "Filter fields"
+msgstr "フィールドを絞り込み"
+
+#: src/features/record/record.comparison.ts:135
+msgid "Name, label or type"
+msgstr "名前、ラベルまたはタイプ"
+
+#: src/features/record/record.comparison.ts:136
+msgid "These records hold the same values."
+msgstr "これらのレコードは同じ値です。"
+
+#: src/features/record/record.comparison.ts:144
 msgid "Partial: stored values only"
 msgstr "一部のみ：保存値だけ"
 
-#: src/features/record/record.comparison.ts:138
-#: src/features/record/record.comparison.ts:142
-#: src/features/record/record.comparison.ts:192
+#: src/features/record/record.comparison.ts:144
+#: src/features/record/record.comparison.ts:148
+#: src/features/record/record.comparison.ts:196
 msgid "Record unreadable"
 msgstr "レコードを読み取れません"
 
-#: src/features/record/record.comparison.ts:142
+#: src/features/record/record.comparison.ts:148
 msgid "Record #%s: %s"
 msgstr "レコード #%s：%s"
 
-#: src/features/record/record.comparison.ts:142
+#: src/features/record/record.comparison.ts:148
 #: src/features/record/record.tab.ts:136
 msgid "A computed field failed: only stored values are shown."
 msgstr "計算フィールドが失敗しました：保存されている値のみ表示しています。"
 
-#: src/features/record/record.comparison.ts:147
+#: src/features/record/record.comparison.ts:153
 msgid "Record #%s: could not read the size of %s."
 msgstr "レコード #%s：%s のサイズを読み取れませんでした。"
 
-#: src/features/record/record.comparison.ts:159
+#: src/features/record/record.comparison.ts:164
 msgid "Different"
 msgstr "相違"
 
-#: src/features/record/record.comparison.ts:159
+#: src/features/record/record.comparison.ts:164
 msgid "Unknown"
 msgstr "不明"
 
-#: src/features/record/record.comparison.ts:164
+#: src/features/record/record.comparison.ts:169
 msgid "(unset)"
 msgstr "（未設定）"
 
-#: src/features/record/record.comparison.ts:191
+#: src/features/record/record.comparison.ts:195
 msgid "Restricted / not returned"
 msgstr "制限あり／返されず"
 
-#: src/features/record/record.comparison.ts:193
+#: src/features/record/record.comparison.ts:197
 msgid "Value unavailable"
 msgstr "値を取得できません"
 
-#: src/features/record/record.comparison.ts:194
+#: src/features/record/record.comparison.ts:198
 msgid "Not returned"
 msgstr "返されず"
 
@@ -2704,16 +2711,12 @@ msgid "Click to copy the value"
 msgstr "クリックで値をコピー"
 
 #: src/features/record/record.tab.ts:117
-msgid "Filter fields"
-msgstr "フィールドを絞り込み"
-
-#: src/features/record/record.tab.ts:117
-msgid "Filter name / label / value / type / module"
-msgstr "名前 / ラベル / 値 / タイプ / モジュールで絞り込み"
+msgid "Name, label, value, type or module"
+msgstr "名前、ラベル、値、タイプまたはモジュール"
 
 #: src/features/record/record.tab.ts:119
 #: src/features/record/record.tab.ts:119
-#: src/features/record/record.tpl.html:72
+#: src/features/record/record.tpl.html:69
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
@@ -2784,19 +2787,10 @@ msgid "Select 2–5 saved records in a list or kanban, or pin one and open anoth
 msgstr "リストまたはかんばんで保存済みレコードを 2～5 件選択するか、1 件をピン留めして別のレコードを開いてください。未保存の編集は比較されません。データを再読み込みするとピン留めは解除されます。"
 
 #: src/features/record/record.tpl.html:65
-#: src/features/record/record.tpl.html:65
-msgid "Filter field name / label / type"
-msgstr "フィールド名 / ラベル / タイプで絞り込み"
-
-#: src/features/record/record.tpl.html:67
 msgid "Differences only"
 msgstr "差分のみ"
 
-#: src/features/record/record.tpl.html:76
-msgid "No matching fields."
-msgstr "一致するフィールドはありません。"
-
-#: src/features/record/record.tpl.html:77
+#: src/features/record/record.tpl.html:73
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "アクセスできないフィールドは表示されません。「差分のみ」でも不明な値は残ります。バイナリは内容ではなくサイズで比較します。"
 
@@ -2821,8 +2815,16 @@ msgid "RPC status"
 msgstr "RPC ステータス"
 
 #: src/features/rpc/rpc.tab.ts:45
-msgid "Filter model / method"
-msgstr "モデル / メソッドで絞り込み"
+msgid "Filter calls"
+msgstr "呼び出しを絞り込み"
+
+#: src/features/rpc/rpc.tab.ts:45
+msgid "Model or method"
+msgstr "モデルまたはメソッド"
+
+#: src/features/rpc/rpc.tab.ts:45
+msgid "%s of %s calls"
+msgstr "%s/%s 回の呼び出し"
 
 #: src/features/rpc/rpc.tab.ts:46
 msgid "Method · model · duration"
@@ -2836,48 +2838,48 @@ msgstr "時刻 · ルート"
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "呼び出しを選択すると、編集・再送信して結果を確認できます。"
 
-#: src/features/rpc/rpc.tab.ts:152
-#: src/features/rpc/rpc.tab.ts:186
+#: src/features/rpc/rpc.tab.ts:158
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Response unavailable"
 msgstr "レスポンス取得不可"
 
-#: src/features/rpc/rpc.tab.ts:168
+#: src/features/rpc/rpc.tab.ts:174
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "記録時に本文が 200 KB で切り詰められたため、プロファイルできません。"
 
-#: src/features/rpc/rpc.tab.ts:192
+#: src/features/rpc/rpc.tab.ts:198
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "レスポンスが届く前にページが変わったため、サーバ側の結果は不明です。"
 
-#: src/features/rpc/rpc.tab.ts:197
+#: src/features/rpc/rpc.tab.ts:203
 msgid "Waiting for response · %s ms"
 msgstr "レスポンス待ち · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:198
+#: src/features/rpc/rpc.tab.ts:204
 msgid "Observed wait · %s ms"
 msgstr "観測した待ち時間 · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:198
+#: src/features/rpc/rpc.tab.ts:204
 msgid "Recorded at %s · %s ms"
 msgstr "%s に記録 · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:208
+#: src/features/rpc/rpc.tab.ts:214
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "記録時に 200 KB で切り詰め：先頭部分のみ保持しています。"
 
-#: src/features/rpc/rpc.tab.ts:240
+#: src/features/rpc/rpc.tab.ts:246
 msgid "Body (JSON)"
 msgstr "本文 (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:251
+#: src/features/rpc/rpc.tab.ts:257
 msgid "Invalid JSON: %s"
 msgstr "無効な JSON：%s"
 
-#: src/features/rpc/rpc.tab.ts:275
+#: src/features/rpc/rpc.tab.ts:281
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: JSON-2 API (/json/2)、このユーザの API キーは $ODOO_API_KEY に。その他のルート：session_id クッキーは $ODOO_SESSION に。"
 
-#: src/features/rpc/rpc.tab.ts:276
+#: src/features/rpc/rpc.tab.ts:282
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: 外部 API (execute_kw)、このユーザの API キーは $ODOO_API_KEY に。その他のルート：session_id クッキーは $ODOO_SESSION に。"
 
@@ -2897,8 +2899,8 @@ msgstr "Odoo がキャッシュから応答する呼び出し（ビュー、ア�
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/security/security.bar.ts:74
-#: src/features/security/security.tpl.html:43
-#: src/features/security/security.tpl.html:43
+#: src/features/security/security.tpl.html:31
+#: src/features/security/security.tpl.html:31
 msgid "Close"
 msgstr "閉じる"
 
@@ -2936,8 +2938,8 @@ msgid "User"
 msgstr "ユーザ"
 
 #: src/features/security/security.bar.ts:42
-msgid "Search a user by name or login…"
-msgstr "名前またはログインでユーザを検索…"
+msgid "Search a user"
+msgstr "ユーザを検索"
 
 #: src/features/security/security.bar.ts:43
 #: src/features/security/security.system.ts:69
@@ -2949,6 +2951,20 @@ msgstr "会社"
 #: src/features/security/security.bar.ts:96
 msgid "me"
 msgstr "自分"
+
+#: src/features/security/security.bar.ts:47
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s 個のグループ"
+
+#: src/features/security/security.bar.ts:47
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s 個のグループ"
 
 #: src/features/security/security.bar.ts:48
 msgid "My User"
@@ -2963,8 +2979,8 @@ msgid "Stop comparing"
 msgstr "比較をやめる"
 
 #: src/features/security/security.bar.ts:65
-msgid "Another user, to compare…"
-msgstr "比較する別のユーザ…"
+msgid "Search a user to compare"
+msgstr "比較するユーザを検索"
 
 #: src/features/security/security.bar.ts:73
 msgid "Include archived users in both searches"
@@ -2983,17 +2999,17 @@ msgid "superuser"
 msgstr "スーパーユーザ"
 
 #: src/features/security/security.bar.ts:98
-#: src/features/security/security.ui.ts:125
+#: src/features/security/security.ui.ts:112
 msgid "public"
 msgstr "公開"
 
 #: src/features/security/security.bar.ts:98
-#: src/features/security/security.ui.ts:125
+#: src/features/security/security.ui.ts:112
 msgid "portal"
 msgstr "ポータル"
 
 #: src/features/security/security.bar.ts:99
-#: src/features/security/security.ui.ts:125
+#: src/features/security/security.ui.ts:113
 msgid "archived"
 msgstr "アーカイブ済"
 
@@ -3082,8 +3098,12 @@ msgid "All groups"
 msgstr "全グループ"
 
 #: src/features/security/security.groups.ts:74
-msgid "Filter groups…"
-msgstr "グループを絞り込み…"
+msgid "Filter groups"
+msgstr "グループを絞り込み"
+
+#: src/features/security/security.groups.ts:74
+msgid "Group or application"
+msgstr "グループまたはアプリケーション"
 
 #: src/features/security/security.groups.ts:74
 msgid "%s of %s groups"
@@ -3561,8 +3581,12 @@ msgid "Only differences"
 msgstr "差分のみ"
 
 #: src/features/security/security.models.ts:109
-msgid "Filter models or modules…"
-msgstr "モデルまたはモジュールを絞り込み…"
+msgid "Filter models"
+msgstr "モデルを絞り込み"
+
+#: src/features/security/security.models.ts:109
+msgid "Model, technical name or module"
+msgstr "モデル、技術名またはモジュール"
 
 #: src/features/security/security.models.ts:109
 msgid "%s of %s models"
@@ -3998,8 +4022,12 @@ msgid "Copy the value"
 msgstr "値をコピー"
 
 #: src/features/security/security.system.ts:101
-msgid "Filter key / value"
-msgstr "キー / 値で絞り込み"
+msgid "Filter parameters"
+msgstr "パラメータを絞り込み"
+
+#: src/features/security/security.system.ts:101
+msgid "Key or value"
+msgstr "キーまたは値"
 
 #: src/features/security/security.system.ts:101
 msgid "%s parameter"
@@ -4025,85 +4053,89 @@ msgstr "再チェック"
 msgid "By model"
 msgstr "モデル別"
 
-#: src/features/security/security.tpl.html:27
+#: src/features/security/security.tpl.html:18
 msgid "Archived too"
 msgstr "アーカイブ済も含む"
 
-#: src/features/security/security.tpl.html:38
+#: src/features/security/security.tpl.html:26
 msgid "Apply"
 msgstr "適用"
 
-#: src/features/security/security.tpl.html:39
+#: src/features/security/security.tpl.html:27
 msgid "Discard"
 msgstr "破棄"
 
-#: src/features/security/security.tpl.html:57
+#: src/features/security/security.tpl.html:45
 msgid "As written"
 msgstr "元のドメイン"
 
-#: src/features/security/security.tpl.html:58
+#: src/features/security/security.tpl.html:46
 msgid "For the user"
 msgstr "ユーザで評価後"
 
-#: src/features/security/security.tpl.html:71
+#: src/features/security/security.tpl.html:59
 msgid "No issue found."
 msgstr "問題は見つかりませんでした。"
 
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:21
 msgid "Read"
 msgstr "読取"
 
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:21
 msgid "Write"
 msgstr "書込"
 
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:21
 msgid "Create"
 msgstr "作成"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:25
 msgid "High"
 msgstr "高"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:25
 msgid "Medium"
 msgstr "中"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:25
 msgid "Low"
 msgstr "低"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:25
 msgid "Info"
 msgstr "情報"
 
-#: src/features/security/security.ui.ts:43
+#: src/features/security/security.ui.ts:44
 msgid "Has this group: set on the user"
 msgstr "このグループに所属：ユーザに直接設定"
 
-#: src/features/security/security.ui.ts:44
+#: src/features/security/security.ui.ts:45
 msgid "Has this group through another one (implied)"
 msgstr "他のグループ経由でこのグループに所属（内包）"
 
-#: src/features/security/security.ui.ts:45
+#: src/features/security/security.ui.ts:46
 msgid "Doesn't have this group"
 msgstr "このグループに未所属"
 
-#: src/features/security/security.ui.ts:46
+#: src/features/security/security.ui.ts:47
 msgid "Being tried: simulated, nothing written"
 msgstr "試行中：シミュレーションのみ、書き込みなし"
 
-#: src/features/security/security.ui.ts:64
+#: src/features/security/security.ui.ts:65
 msgid "cannot evaluate: %s"
 msgstr "評価できません：%s"
 
-#: src/features/security/security.ui.ts:153
+#: src/features/security/security.ui.ts:104
+msgid "Name or login"
+msgstr "名前またはログイン"
+
+#: src/features/security/security.ui.ts:128
 msgid "Log in as %s in an incognito window"
 msgstr "シークレットウィンドウで %s としてログイン"
 
 #: src/features/translations/translations.find.ts:26
-msgid "Text on the page"
-msgstr "ページ上のテキスト"
+msgid "Find a text on the page"
+msgstr "ページ上のテキストを検索"
 
 #: src/features/translations/translations.find.ts:26
 msgid "A text shown on the page, e.g. Confirm Order"
@@ -4113,82 +4145,82 @@ msgstr "ページに表示されているテキスト（例：確定）"
 msgid "Type or pick a text on the page to find its source and where to change it."
 msgstr "ページ上のテキストを入力または選択すると、その出所と変更場所を探します。"
 
-#: src/features/translations/translations.find.ts:40
+#: src/features/translations/translations.find.ts:39
 msgid "Click a text on the page… (Esc to cancel)"
 msgstr "ページ上のテキストをクリック…（Esc でキャンセル）"
 
-#: src/features/translations/translations.find.ts:43
+#: src/features/translations/translations.find.ts:42
 #: src/features/translations/translations.tpl.html:15
 #: src/features/view/view.tpl.html:40
 msgid "Pick on Page"
 msgstr "ページで選択"
 
-#: src/features/translations/translations.find.ts:62
+#: src/features/translations/translations.find.ts:61
 msgid "Field %s: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields"
 msgstr "フィールド %s：そのモジュールの .po (model:ir.model.fields…)、または 管理設定 › 技術設定 › フィールド"
 
-#: src/features/translations/translations.find.ts:67
+#: src/features/translations/translations.find.ts:66
 msgid "Translate the action's name in Odoo or in the module's .po"
 msgstr "アクション名を Odoo 上またはモジュールの .po で翻訳"
 
-#: src/features/translations/translations.find.ts:71
+#: src/features/translations/translations.find.ts:70
 msgid "contains the text"
 msgstr "テキストを含む"
 
-#: src/features/translations/translations.find.ts:73
+#: src/features/translations/translations.find.ts:72
 msgid "Field label"
 msgstr "フィールドラベル"
 
-#: src/features/translations/translations.find.ts:74
+#: src/features/translations/translations.find.ts:73
 msgid "Selection"
 msgstr "選択肢"
 
-#: src/features/translations/translations.find.ts:75
+#: src/features/translations/translations.find.ts:74
 #: src/features/view/view.overview.ts:51
 msgid "Menu"
 msgstr "メニュー"
 
-#: src/features/translations/translations.find.ts:75
+#: src/features/translations/translations.find.ts:74
 msgid "Translate the menu's name in Odoo or in the module's .po"
 msgstr "メニュー名を Odoo 上またはモジュールの .po で翻訳"
 
-#: src/features/translations/translations.find.ts:76
+#: src/features/translations/translations.find.ts:75
 #: src/features/view/view.overview.ts:52
 #: src/features/view/view.overview.ts:53
 msgid "Action"
 msgstr "アクション"
 
-#: src/features/translations/translations.find.ts:77
+#: src/features/translations/translations.find.ts:76
 msgid "Edit it in Translations › Record"
 msgstr "翻訳 › レコード で編集"
 
-#: src/features/translations/translations.find.ts:78
+#: src/features/translations/translations.find.ts:77
 msgid "Edit it in Translations › View"
 msgstr "翻訳 › ビュー で編集"
 
-#: src/features/translations/translations.find.ts:83
+#: src/features/translations/translations.find.ts:82
 #: src/features/translations/translations.record.ts:37
 #: src/features/translations/translations.view.ts:34
 msgid "Source"
 msgstr "出所"
 
-#: src/features/translations/translations.find.ts:83
+#: src/features/translations/translations.find.ts:82
 msgid "English (source)"
 msgstr "英語（原文）"
 
-#: src/features/translations/translations.find.ts:83
+#: src/features/translations/translations.find.ts:82
 msgid "Where to change it"
 msgstr "変更場所"
 
-#: src/features/translations/translations.find.ts:84
+#: src/features/translations/translations.find.ts:83
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "%s では見つかりません：翻訳されていないコードのテキスト、別レコードのデータ、または連結されたテキストの可能性があります（より短い部分を選択してください）。"
 
-#: src/features/translations/translations.find.ts:85
+#: src/features/translations/translations.find.ts:84
 msgid "Views not searched: reading them needs Settings rights (base.group_system)."
 msgstr "ビューは検索していません：読み取りには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/translations/translations.find.ts:86
+#: src/features/translations/translations.find.ts:85
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "あなたの言語は英語です：コードのテキストには翻訳がありません。翻訳 › 言語 で切り替えてください。"
 
@@ -4239,144 +4271,152 @@ msgid "Yours"
 msgstr "自分"
 
 #: src/features/translations/translations.langs.ts:53
-msgid "Find a language to activate…"
-msgstr "有効化する言語を検索…"
+msgid "Filter languages"
+msgstr "言語を絞り込み"
 
-#: src/features/translations/translations.langs.ts:57
-msgid "%s language found"
-msgstr "%s 個の言語が見つかりました"
+#: src/features/translations/translations.langs.ts:53
+msgid "Name or code. The languages not active show too."
+msgstr "名前またはコード。有効でない言語も表示されます。"
 
-#: src/features/translations/translations.langs.ts:57
-msgid "%s languages found"
-msgstr "%s 個の言語が見つかりました"
+#: src/features/translations/translations.langs.ts:54
+msgid "%s language"
+msgstr "%s 個の言語"
 
-#: src/features/translations/translations.langs.ts:57
-msgid "%s active language"
-msgstr "%s 個の有効な言語"
+#: src/features/translations/translations.langs.ts:54
+msgid "%s languages"
+msgstr "%s 個の言語"
 
-#: src/features/translations/translations.langs.ts:57
-msgid "%s active languages"
-msgstr "%s 個の有効な言語"
+#: src/features/translations/translations.langs.ts:54
+msgid "%s of %s languages"
+msgstr "%s/%s 個の言語"
 
-#: src/features/translations/translations.langs.ts:62
+#: src/features/translations/translations.langs.ts:63
 msgid "You are seeing Odoo in %s."
 msgstr "Odoo を %s で表示しています。"
 
-#: src/features/translations/translations.langs.ts:62
+#: src/features/translations/translations.langs.ts:63
 msgid "Back to %s"
 msgstr "%s に戻す"
 
-#: src/features/translations/translations.langs.ts:68
+#: src/features/translations/translations.langs.ts:69
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "ユーザ：この言語を使う内部ユーザ。更新は、モジュールのアップグレードと同様にモジュールから用語を再読み込みします。"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:71
 msgid "Active"
 msgstr "有効"
 
-#: src/features/translations/translations.langs.ts:70
+#: src/features/translations/translations.langs.ts:71
 msgid "Not active"
 msgstr "無効"
 
-#: src/features/translations/translations.modules.ts:30
+#: src/features/translations/translations.modules.ts:31
 msgid "Exporting translations needs Settings rights (base.group_system)."
 msgstr "翻訳のエクスポートには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/translations/translations.modules.ts:39
+#: src/features/translations/translations.modules.ts:40
 msgid "Template (.pot)"
 msgstr "テンプレート (.pot)"
 
-#: src/features/translations/translations.modules.ts:39
+#: src/features/translations/translations.modules.ts:40
 msgid "Always exported: the empty template, <module>.pot"
 msgstr "常にエクスポート：空のテンプレート <module>.pot"
 
-#: src/features/translations/translations.modules.ts:50
+#: src/features/translations/translations.modules.ts:51
 msgid "Add at least one module."
 msgstr "モジュールを 1 つ以上追加してください。"
 
-#: src/features/translations/translations.modules.ts:61
+#: src/features/translations/translations.modules.ts:62
 msgid "%s files saved to Downloads/<module>/i18n/."
 msgstr "%s 個のファイルを Downloads/<module>/i18n/ に保存しました。"
 
-#: src/features/translations/translations.modules.ts:65
+#: src/features/translations/translations.modules.ts:66
 msgid "Check Coverage"
 msgstr "翻訳率を確認"
 
-#: src/features/translations/translations.modules.ts:65
+#: src/features/translations/translations.modules.ts:66
 msgid "Download .pot / .po"
 msgstr ".pot / .po をダウンロード"
 
-#: src/features/translations/translations.modules.ts:66
+#: src/features/translations/translations.modules.ts:67
 msgid "Odoo's export wizard: one run per language"
 msgstr "Odoo のエクスポートウィザード：言語ごとに 1 回実行"
 
-#: src/features/translations/translations.modules.ts:66
+#: src/features/translations/translations.modules.ts:67
 msgid "base.language.export, tgz"
 msgstr "base.language.export、tgz"
 
-#: src/features/translations/translations.modules.ts:68
+#: src/features/translations/translations.modules.ts:69
 #: src/features/translations/translations.tab.ts:38
 msgid "Languages"
 msgstr "言語"
 
-#: src/features/translations/translations.modules.ts:70
+#: src/features/translations/translations.modules.ts:71
 msgid "Import a .po into the database"
 msgstr ".po をデータベースにインポート"
 
-#: src/features/translations/translations.modules.ts:78
+#: src/features/translations/translations.modules.ts:80
 msgid "No module yet."
 msgstr "モジュールはまだありません。"
 
-#: src/features/translations/translations.modules.ts:120
+#: src/features/translations/translations.modules.ts:82
+msgid "Search a module to add"
+msgstr "追加するモジュールを検索"
+
+#: src/features/translations/translations.modules.ts:82
+msgid "Technical name or title"
+msgstr "技術名またはタイトル"
+
+#: src/features/translations/translations.modules.ts:108
 msgid "%s term"
 msgstr "%s 件の用語"
 
-#: src/features/translations/translations.modules.ts:120
+#: src/features/translations/translations.modules.ts:108
 msgid "%s terms"
 msgstr "%s 件の用語"
 
-#: src/features/translations/translations.modules.ts:124
+#: src/features/translations/translations.modules.ts:112
 msgid "Share of template terms translated (fuzzy = not translated). Click a module to list the missing ones."
 msgstr "テンプレートの用語のうち翻訳済の割合（fuzzy は未翻訳扱い）。モジュールをクリックすると未翻訳の用語を一覧表示します。"
 
-#: src/features/translations/translations.modules.ts:126
+#: src/features/translations/translations.modules.ts:114
 msgid "Template"
 msgstr "テンプレート"
 
-#: src/features/translations/translations.modules.ts:131
+#: src/features/translations/translations.modules.ts:119
 msgid "no file"
 msgstr "ファイルなし"
 
-#: src/features/translations/translations.modules.ts:134
+#: src/features/translations/translations.modules.ts:122
 msgid "%s translated, %s missing, %s fuzzy, of %s"
 msgstr "翻訳済 %s、未翻訳 %s、fuzzy %s／全 %s"
 
-#: src/features/translations/translations.modules.ts:143
+#: src/features/translations/translations.modules.ts:131
 msgid "Missing in %s (%s)"
 msgstr "%s で未翻訳（%s）"
 
-#: src/features/translations/translations.modules.ts:145
+#: src/features/translations/translations.modules.ts:133
 msgid "Nothing missing."
 msgstr "未翻訳はありません。"
 
-#: src/features/translations/translations.modules.ts:165
+#: src/features/translations/translations.modules.ts:153
 msgid "Choose a .po file and its language."
 msgstr ".po ファイルとその言語を選択してください。"
 
-#: src/features/translations/translations.modules.ts:166
+#: src/features/translations/translations.modules.ts:154
 msgid "Import %s into %s%s?"
 msgstr "%s を %s にインポートしますか？%s"
 
-#: src/features/translations/translations.modules.ts:166
+#: src/features/translations/translations.modules.ts:154
 msgid ", replacing the existing translations"
 msgstr "（既存の翻訳を置き換えます）"
 
-#: src/features/translations/translations.modules.ts:166
-#: src/features/translations/translations.tpl.html:50
+#: src/features/translations/translations.modules.ts:154
+#: src/features/translations/translations.tpl.html:45
 msgid "Import"
 msgstr "インポート"
 
-#: src/features/translations/translations.modules.ts:171
+#: src/features/translations/translations.modules.ts:159
 msgid "Imported: %s terms in %s. Reload the page to see them."
 msgstr "インポート完了：%s 件の用語（%s）。表示するにはページを再読み込みしてください。"
 
@@ -4421,20 +4461,15 @@ msgstr "検索"
 msgid "Save Translations"
 msgstr "翻訳を保存"
 
-#: src/features/translations/translations.tpl.html:36
-#: src/features/translations/translations.tpl.html:36
-msgid "Add a module: name or title…"
-msgstr "モジュールを追加：名前またはタイトル…"
-
-#: src/features/translations/translations.tpl.html:47
+#: src/features/translations/translations.tpl.html:42
 msgid ".po file"
 msgstr ".po ファイル"
 
-#: src/features/translations/translations.tpl.html:48
+#: src/features/translations/translations.tpl.html:43
 msgid "Language of the file"
 msgstr "ファイルの言語"
 
-#: src/features/translations/translations.tpl.html:49
+#: src/features/translations/translations.tpl.html:44
 msgid "Replace the existing translations"
 msgstr "既存の翻訳を置き換える"
 
@@ -4451,28 +4486,32 @@ msgid "Save the translations in %s?"
 msgstr "%s の翻訳を保存しますか？"
 
 #: src/features/translations/translations.ui.ts:97
-msgid "Everything is translated."
-msgstr "すべて翻訳済です。"
-
-#: src/features/translations/translations.ui.ts:99
 msgid "Only missing translations"
 msgstr "未翻訳のみ"
 
-#: src/features/translations/translations.ui.ts:101
-msgid "Filter the texts…"
-msgstr "テキストを絞り込み…"
+#: src/features/translations/translations.ui.ts:99
+msgid "Filter texts"
+msgstr "テキストを絞り込み"
 
-#: src/features/translations/translations.ui.ts:101
+#: src/features/translations/translations.ui.ts:99
+msgid "Source or translation"
+msgstr "原文または翻訳"
+
+#: src/features/translations/translations.ui.ts:99
 msgid "%s text"
 msgstr "%s 件のテキスト"
 
-#: src/features/translations/translations.ui.ts:101
+#: src/features/translations/translations.ui.ts:99
 msgid "%s texts"
 msgstr "%s 件のテキスト"
 
-#: src/features/translations/translations.ui.ts:101
+#: src/features/translations/translations.ui.ts:99
 msgid "%s of %s texts"
 msgstr "%s / %s 件のテキスト"
+
+#: src/features/translations/translations.ui.ts:100
+msgid "Everything is translated."
+msgstr "すべて翻訳済です。"
 
 #: src/features/translations/translations.view.ts:17
 msgid "This screen has no view."
@@ -4753,9 +4792,9 @@ msgstr "非表示"
 msgid "not shown"
 msgstr "未表示"
 
-#: src/features/view/view.field.ts:192
-msgid "Find a field: name, label, widget"
-msgstr "フィールドを検索: 名前、ラベル、ウィジェット"
+#: src/features/view/view.field.ts:200
+msgid "Name, label or widget. Enter inspects the field."
+msgstr "名前、ラベルまたはウィジェット。Enter でフィールドを調べます。"
 
 #: src/features/view/view.injected.ts:42
 msgid "Webclient internals are not reachable."
@@ -4884,15 +4923,15 @@ msgstr "Odoo のバージョンを読み取れません（%s）。"
 msgid "not %s"
 msgstr "%s 以外"
 
-#: src/ui/cards.ts:106
+#: src/ui/cards.ts:120
 msgid "%s field"
 msgstr "%s 個のフィールド"
 
-#: src/ui/cards.ts:106
+#: src/ui/cards.ts:120
 msgid "%s fields"
 msgstr "%s 個のフィールド"
 
-#: src/ui/cards.ts:106
+#: src/ui/cards.ts:120
 msgid "%s of %s fields"
 msgstr "%s/%s 個のフィールド"
 
@@ -4908,7 +4947,11 @@ msgstr "クリックでコピー"
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/ui/components.tpl.html:198
+#: src/ui/components.tpl.html:117
+msgid "Clear Filter"
+msgstr "絞り込みをクリア"
+
+#: src/ui/components.tpl.html:218
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -4979,3 +5022,15 @@ msgstr "不明：確認できません"
 #: src/ui/matrix.ts:49
 msgid "Added by the groups being tried"
 msgstr "試行中のグループで追加"
+
+#: src/ui/parts.ts:169
+msgid "Nothing matches “%s”."
+msgstr "「%s」に一致するものはありません。"
+
+#: src/ui/parts.ts:169
+msgid "Nothing matches these filters."
+msgstr "これらの絞り込みに一致するものはありません。"
+
+#: src/ui/search.ts:158
+msgid "No match for “%s”"
+msgstr "「%s」に一致なし"

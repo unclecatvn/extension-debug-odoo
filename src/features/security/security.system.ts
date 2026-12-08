@@ -98,11 +98,11 @@ async function params(origin: string): Promise<Node> {
       };
     }),
   }], -1, true);
-  const f = filterBar({ field: _t('Filter key / value'), count: [N_('%s parameter'), N_('%s parameters'), N_('%s of %s parameters')] });
+  const f = filterBar({ field: { placeholder: _t('Filter parameters'), hint: _t('Key or value'), key: 'security.system' }, count: [N_('%s parameter'), N_('%s parameters'), N_('%s of %s parameters')] });
   const apply = () => f.count(filterMatrix(table, f.input.value), rows.length);
   f.input.addEventListener('input', apply);
   apply();
-  return frag(f.bar, table);
+  return frag(f.bar, f.none, table);
 }
 
 async function instanceCheck(c: SecurityCtx, again: () => void): Promise<Node> {

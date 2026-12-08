@@ -12,6 +12,7 @@ import { keyGroups, searchUsers } from './security.data.ts';
 import { shortError, type Finding, type Level } from './security.logic.ts';
 import html from './security.tpl.html';
 import { box, button, facts as factList, plainList, title } from '../../ui/parts.ts';
+import { searchField } from '../../ui/search.ts';
 
 export const tpl = templates(html, translateDom);
 
@@ -93,52 +94,26 @@ export function facts(entries: [string, unknown][], codeKeys = false): HTMLEleme
 // ---------- users ----------
 
 /**
- * A user search box: typing searches res.users on the server (name or login, 20 matches, archived too when ticked);
- * ↑ ↓ Enter or a click picks one. 250 ms between searches; an older answer never replaces a newer one.
+ * A user search (ui/search.ts, a pick): typing searches res.users on the server (name or login, 20 matches, archived
+ * too when the bar's box is ticked); ↑ ↓ Enter or a click picks one.
  */
-/** `archived`: archived users too (the bar's box, shared by its searches). */
 export function userSearch(a: OdooAdapter, archived: { value: boolean }, placeholder: string, onPick: (uid: number) => void): HTMLElement {
-  const r = tpl('user-search', { root: HTMLSpanElement, input: HTMLInputElement, list: HTMLUListElement }).refs;
-  r.input.placeholder = placeholder;
-  r.input.setAttribute('aria-label', placeholder);
-  let shown: { id: number }[] = [];
-  let sel = 0;
-  let seq = 0;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const markSel = () => [...r.list.children].forEach((li, i) => {
-    li.setAttribute('aria-selected', String(i === sel));
-    if (i === sel) li.scrollIntoView({ block: 'nearest' });
-  });
-  const search = async () => {
-    const q = r.input.value.trim();
-    const n = ++seq;
-    if (!q) { shown = []; r.list.hidden = true; return; }
-    const [users, keys] = await Promise.all([searchUsers(q, archived.value, a).catch(() => []), keyGroups()]);
-    if (n !== seq) return;
-    const publicId = keys.get('base.group_public');
-    shown = users;
-    sel = 0;
-    r.list.replaceChildren(...users.map((u) => {
-      const it = tpl('suggest-item', { item: HTMLLIElement, name: HTMLSpanElement, meta: HTMLSpanElement }).refs;
-      it.name.textContent = u.name;
+  type User = Awaited<ReturnType<typeof searchUsers>>[number];
+  let publicId: number | undefined;
+  return searchField<User>({
+    kind: 'pick', placeholder, hint: _t('Name or login'), server: true,
+    source: async (q) => {
+      const [users, keys] = await Promise.all([searchUsers(q, archived.value, a), keyGroups()]);
+      publicId = keys.get('base.group_public');
+      return users;
+    },
+    show: (u) => {
       const groups = (u[a.users.allGroupsField] as number[] | undefined) ?? [];
-      it.meta.textContent = [u.login, u.share && (publicId != null && groups.includes(publicId) ? _t('public') : _t('portal')), !u.active && _t('archived')].filter(Boolean).join(' · ');
-      it.item.addEventListener('mousedown', (e) => { e.preventDefault(); onPick(u.id); }); // before the blur hides the list
-      return it.item;
-    }));
-    r.list.hidden = !users.length;
-    markSel();
-  };
-  r.input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
-  r.input.addEventListener('focus', () => { if (shown.length) r.list.hidden = false; });
-  r.input.addEventListener('blur', () => { r.list.hidden = true; });
-  r.input.addEventListener('keydown', (e) => {
-    if (r.list.hidden || !shown.length) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length; markSel(); }
-    else if (e.key === 'Enter') { const hit = shown[sel]; if (hit) onPick(hit.id); }
-    else if (e.key === 'Escape') { e.stopPropagation(); r.list.hidden = true; } // not the panel's Esc (leave full screen)
-  });
-  return r.root;
+      const kind = u.share && (publicId != null && groups.includes(publicId) ? _t('public') : _t('portal'));
+      return { name: u.name, meta: [u.login, kind, !u.active && _t('archived')].filter(Boolean).join(' · '), names: [u.name, u.login] };
+    },
+    onPick: (u) => onPick(u.id),
+  }).root;
 }
 
 /** Logs in as `login` in an incognito window (its own cookies: your session here stays), on Odoo's login page with

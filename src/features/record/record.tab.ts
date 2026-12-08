@@ -114,7 +114,7 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   const { root: filters, refs: { copyJson } } = tpl('fields-filters', { copyJson: HTMLButtonElement });
   const on = new Set<QuickFilter>();
   const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')].filter((chip) => chip.dataset.filter! in QUICK_FILTERS);
-  const search = filterBar({ field: _t('Filter fields'), hint: _t('Filter name / label / value / type / module'), items,
+  const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label, value, type or module'), key: 'record.fields' }, items,
     keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, actions: [resId ? copyJson : null], // no record: no values
     head: resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')) });
   for (const chip of chips) {
@@ -145,6 +145,6 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   list.classList.toggle('no-values', !resId); // a list or kanban: no column of values
   list.append(...items);
   const out = document.createDocumentFragment();
-  out.append(search.bar, ...notes, list);
+  out.append(search.bar, ...notes, search.none, list); // a filter hiding every field: said in the list's place
   return out;
 }

@@ -189,10 +189,19 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
   });
   const on = new Set<FieldFilter>();
   const chips = nodes ? [...tpl('field-filters').root.querySelectorAll<HTMLButtonElement>('[data-filter]')] : []; // states: form views only
-  const search = filterBar({ field: _t('Find a field: name, label, widget'), items, count: FIELDS, chips, keep: (li) => {
-    const n = byName.get(li.dataset.name!);
-    return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
-  } });
+  // Enter inspects: the row named exactly as typed, else the first one left, else the text itself (any field of the model)
+  const enter = (q: string) => {
+    const typed = q.trim();
+    if (!typed) return;
+    const shown = items.filter((li) => !li.hidden);
+    const row = shown.find((li) => li.dataset.name!.toLowerCase() === typed.toLowerCase()) ?? shown[0];
+    inspect(row ? row.dataset.name! : typed);
+  };
+  const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label or widget. Enter inspects the field.'), key: 'view.fields', onEnter: enter },
+    items, count: FIELDS, chips, keep: (li) => {
+      const n = byName.get(li.dataset.name!);
+      return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
+    } });
   for (const chip of chips) {
     const key = chip.dataset.filter as FieldFilter;
     chip.addEventListener('click', () => {
@@ -201,21 +210,12 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
       search.refresh();
     });
   }
-  // Enter inspects: the row named exactly as typed, else the first one left, else the text itself (any field of the model)
-  search.input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
-    const typed = search.input.value.trim();
-    if (!typed) return;
-    const shown = items.filter((li) => !li.hidden);
-    const row = shown.find((li) => li.dataset.name!.toLowerCase() === typed.toLowerCase()) ?? shown[0];
-    inspect(row ? row.dataset.name! : typed);
-  });
   // the inspected field's row is the current one, now and after each inspect
   const mark = (field: string) => { for (const li of items) { if (li.dataset.name === field) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); } };
   mark(inspectedField());
   onInspect(mark);
   const { list } = tpl('list', { list: HTMLUListElement }).refs;
   list.append(...items);
-  return frag(search.bar, list);
+  return frag(search.bar, search.none, list);
 }
 

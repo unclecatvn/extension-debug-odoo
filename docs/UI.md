@@ -18,13 +18,14 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | One pane for a list's detail and a table's (`ui/lists.ts`: beside the list when wide, in its place under a Back bar when narrow); a list's row and a table's row both say `aria-expanded` | ✅ |
 | Left as it is, on purpose: two kinds of rows open a pane (a `<ul>`'s through `masterDetail()`, a `<table>`'s through `tablePane()`), and a list's row carries `aria-expanded` itself where the strict pattern is a button of its own in each row | — |
 | Shell: the narrow panel's two rows, the tab strip's fixed slots | ✅ |
-| Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 480px at most, a table of marks on its tracks (Security: `marksTable()`) | ✅ |
+| One search field (`searchField()`, [Search field](#search-field)): every filter, find and pick of the panel in one look (a pill, 28px, 32px on the wide panel; a light edge, the focus ring inside it; the magnifier, ✕ while it holds text, "/" while empty), its words in three patterns, its tooltip what it matches; the count right after it in every filter bar (RPC and Languages too); one empty result with Clear Filter; Esc and "/" the same everywhere; a filter's text kept while the panel is open; `npm run check:markup` fails on a search built elsewhere | ✅ |
+| Skeleton: the sub-nav sticks, a view's filter bar under it; on the wide panel one left edge for every tab, a search field of 600px at most, a table of marks on its tracks (Security: `marksTable()`) | ✅ |
 | The wide panel flat: one surface, sections and bars as bands with one rule between them, a list and its detail divided by one line; no card, no shadow, no radius on a section, a bar, a table or a pane | ✅ |
 | The tabs on the skeleton: Security (the result first, the record said once; wide, what fixes or explains the answer in an aside beside its tables: Record, This model, System; By model a table and its pane), Perf (the three steps only while nothing is profiled, what the tab is and how to read a request behind a help button, deleting in red), View (its sections named for what they hold, no number; the page's view opens beside the list, one column of links), category tags neutral, no label in capitals | ✅ |
 | Record's fields a table on the wide panel (field, type, value, definition; the head in the filter bar); RPC's log two lines a row beside its pane, the call at the start and the duration at the end | ✅ |
 | No toolbar has more than five actions (four at most: Apps' action bar), so none has a "⋯" yet: the rule waits in [A tab's skeleton](#a-tabs-skeleton) | ✅ |
 | The Code console as an IDE: a strip of file tabs (console.py, console.js) with icon-only Snippets, History and Guide, Run a split button whose label says the mode, a status bar under the editor, the result a panel (Result · Output, a summary, Copy, download) beside the code or under it (wide: the strip's toggle, or the result dragged by its tab bar); one menu button (`ui/menu.ts`) for the window mode, the run mode and Copy | ✅ |
-| Bars: two heights, one rule each (a navigation bar 36px: the sub-nav, the Code console's strip, its result's tabs, its aside's title; a tool bar 40px, its field 28px: a filter bar, Security's user bar, the Code result's line); every tab with views opens on its sub-nav (`viewShell()`), Security's user bar under it; every filter bar through `filterBar()` in one order, its count in one wording | ✅ |
+| Bars: two heights, one rule each (a navigation bar 36px: the sub-nav, the Code console's strip, its result's tabs, its aside's title; a tool bar 40px, its field 28px (a search field 32px on the wide panel): a filter bar, Security's user bar, the Code result's line); every tab with views opens on its sub-nav (`viewShell()`), Security's user bar under it; every filter bar through `filterBar()` in one order, its count in one wording | ✅ |
 | One section everywhere ([Components](#components), Section): a band on the wide panel, a block on the narrow one; a title line of 36px, its title in the accent (`--fs-md` wide, `--fs-sm` narrow), its text on the content's edge (24px wide, 12px narrow); a table in it runs to its sides, its first column on that edge. Record, View, Security's views (a section per titled table: This model, System, Record's fixes, Groups' risks; a list or an answer a section with no title), every view of Translations; Menus' groups take the same title line | ✅ |
 | A table of marks on its tracks in every Security view (`marksTable()`), By model's in a section beside its pane, a group's parts sections in its pane | ✅ |
 | A pane's head as a title bar (Bars); the folds of Apps' and Perf's panes still `.fold`, not sections | ⏳ |
@@ -55,7 +56,8 @@ Every value lives in the `:root` block of `src/ui/panel.css`. No build step, no 
 | `--bg` · `--surface` | the canvas (the wide panel's sidebar) · blocks, fields, the raised option, the wide panel's content | |
 | `--fg` · `--muted` | text · secondary text (still text) | 4.5:1 on `--bg` and `--surface` |
 | `--line` | separators, a block's rules: decoration | no minimum |
-| `--border` | the edge of a field: input, select, textarea, editor | 3:1 on `--bg` and `--surface` |
+| `--border` | the edge of a field: input, select, textarea, editor; a search field's under the pointer | 3:1 on `--bg` and `--surface` |
+| `--field-edge` | a search field's edge at rest (`--muted` 25% into `--surface`) | no minimum: the field is found by its magnifier and placeholder (WCAG 1.4.11) |
 | `--focus` | the focus ring | 3:1 on `--bg` and `--surface` |
 | `--accent` · `--on-accent` · `--accent-soft` | the main action, the selection, links · text on it · the selected row, a pressed chip | 4.5:1 as text, and for `--on-accent` on `--accent` |
 | `--ok` `--warn` `--err` `--info`, each with `-soft` | an outcome, and its tint behind | 4.5:1 on `--bg`, `--surface` and its own tint |
@@ -112,7 +114,7 @@ Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vecto
 
 - Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the floating frame, the dialog), 999px (a pill). No section, bar, table or pane is rounded, on either panel ([The wide panel](#the-wide-panel), [The narrow panel](#the-narrow-panel)).
 - One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner, the flash and a skeleton's pulse stop; the text beside them already says what is happening, and a skeleton still waits its 0.3 s, then appears at once.
-- Three layers: 1–3 a sticky bar (and what sticks inside it: a filter bar 1, or 2 when its field opens a panel over the table, as Apps'; the bars kept under a sub-nav 2, so a user search's suggestions open over the view; the sub-nav 3), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
+- Three layers: 1–3 a sticky bar (and what sticks inside it: a filter bar 1, or 2 when its field opens a panel over the table, as Apps'; the bars kept under a sub-nav 2, so a pick's suggestions open over the view; the sub-nav 3), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
 
 Sources: Carbon motion · MDN prefers-reduced-motion.
 
@@ -176,14 +178,14 @@ Sources: VS Code views · Primer navigation (narrow viewports).
 Two heights, one rule each in `panel.css` (Bars, Filter bar).
 
 - A navigation or title bar is a band of 36px, its rule under it: a tab's sub-nav, the Code console's strip, its result's tabs, its aside's title, a section's title line (Menus' groups too); a pane's title bar too ([Status](#status)).
-- A tool bar is 40px, a field in it 28px and nothing in it taller: a filter bar, Security's user bar, the Code result's line. Its content wraps to more lines rather than shrink.
+- A tool bar is 40px, a field in it 28px (a search field 32px on the wide panel) and nothing in it taller: a filter bar, Security's user bar, the Code result's line. Its content wraps to more lines rather than shrink.
 
 ### A tab's skeleton
 
 Top to bottom. A tab takes the parts it needs, always in this order:
 
 1. **Sub-nav** (`viewShell()`, which holds `subnav()`): the tab's views (Security: Record · By model · This model · Groups · System). An item names a role, never data ("This model", not "sale.order"). The first thing under the tab bar, as far under it as Code's strip: a navigation bar ([Bars](#bars)), the names centred in it, 16px apart, the first on the content's edge (narrow: a block of the surface edge to edge, a rule over and under it, the first name 12px in, as Code's strip); the open one in 600 over an accent line as wide as its name, one pointed at in the text's colour, no fill. It wraps when narrow, 36px each line: every view stays in sight. It sticks. Under it the tool bars that stay whatever the view (Security's user bar: who the tab is about, folded to one line, Change right after it; unfolded, the line gives way to its searches, whose first line says who it is, once, and Close ends them; narrow, in the sub-nav's block), then the view (narrow, a block of its own), whose filter bar sticks under the sub-nav. A tab without views opens on its first bar: RPC its filter bar, Perf its recorder, Record and View their first section's title line, Code its strip; Menus, an index, has none.
-2. **Filter bar** (`filterBar()`): one order, the field first (480px at most), then its count, the toggle chips, a filter with one value at a time (a segmented control: RPC's status, Security's groups; a select: Perf's session), then the actions at the end: five at most, one of them primary and last, the rest under "⋯"; a table's column names on its last line, sticking with it. The count right after the field, in one wording (`countOf()`): "12 fields", and "3 of 12 fields" while some are filtered out. Narrow, the field, its count and the actions make the first line and the filters flow on the next. A tool bar ([Bars](#bars)), sticky under the sub-nav.
+2. **Filter bar** (`filterBar()`): one order, the field first (a filter, [Search field](#search-field): wide, from 320px to 600px, as much as the line leaves), then its count, the toggle chips, a filter with one value at a time (a segmented control: RPC's status, Security's groups; a select: Perf's session), then the actions at the end: five at most, one of them primary and last, the rest under "⋯"; a table's column names on its last line, sticking with it. The count right after the field, in one wording (`countOf()`): "12 fields", and "3 of 12 fields" while some are filtered out. A filter that leaves nothing says so in the list's place: “Nothing matches “abc”.” and Clear Filter (with no text typed, what the chips left out: “Nothing matches these filters.”, or the view's own words). Narrow, the field, its count and the actions make the first line and the filters flow on the next. A tool bar ([Bars](#bars)), sticky under the sub-nav.
 3. **Verdict**: what this is about and the answer, one strip (Security: the user and the result; View › Inspect a field: the field and its current state; Perf: the diagnosis).
 4. **Content**: a list, a table or matrix, a list and its detail, or the console (Code: [the Code console](#the-code-console)).
 5. **Action bar**, at the bottom, sticky: only for actions on a selection (Apps: the ticked modules). It says how many are selected and is disabled when none is.
@@ -254,7 +256,8 @@ One of each. The last column is what merges into it.
 | Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format, or a filter with one value at a time (RPC's status): 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit) |
 | Sub-nav | `subnav()`, a tab list: arrow keys move, Enter opens | the views of a tab | |
 | View shell | `viewShell()`: the sub-nav, a slot for the tool bars kept under it (`bars`), the view (`body`, emptied for the next) | a tab's views, or a tab without (Perf) | the `view` template copied in three tabs, Perf's own `subview` |
-| Filter bar | `filterBar()`: `filterBox()`'s field (or a tab's own: Apps' search bar), the count (`countOf()`), toggle chips, one filter of one value at a time, actions, column names | the filter of a view's list or table | a `toolbar()` and a `filterBox()` assembled by each tab |
+| Search field | `searchField()` (`ui/search.ts`): a filter, a find or a pick ([Search field](#search-field)) | every search, filter and lookup | `filterBox()`, Security's user search, Translations' module search, Apps' search bar, Find a text's field |
+| Filter bar | `filterBar()`: a filter (a search field; Apps' holds its facets and ▾), the count (`countOf()`), toggle chips, one filter of one value at a time, actions, column names; the empty result | the filter of a view's list or table | a `toolbar()` and a `filterBox()` assembled by each tab, each tab's "No matching …" line |
 | Alert | `.alert` + `.ok` `.warn` `.err` `.info`: mark, text, an action or two; `errBox()` is the `.err` one | what happened, what is wrong | `.error` stays for a short error beside its field |
 | Empty state | `empty()` | nothing to show: why, and one way forward | `note()` and muted text used for it |
 | Loading | `loading()`, a skeleton: grey bars in the shape of what is coming, lines of text; `loading('rows')` the rows of a list or table (`fill(body, fn, 'rows')`, `block(…, 'rows')`); the last one of its scrolling area goes on down to the panel's visible bottom, into the room left only | a wait: nothing for 0.3 s, then the bars fade in and pulse | the "Loading…" text |
@@ -274,6 +277,24 @@ One of each. The last column is what merges into it.
 A component that is missing is added to `src/ui/` and to this table, not to a tab.
 
 Sources: Primer segmented control · Primer UnderlineNav · VS Code views.
+
+### Search field
+
+One component, `searchField()` (`ui/search.ts`; its markup in `components.tpl.html`, `npm run check:markup` fails on an `input[type=search]` or a listbox built anywhere else), in three kinds:
+
+| Kind | Does | Placeholder | Where |
+|---|---|---|---|
+| filter | filters the list in sight as you type; Enter may act on what it shows (View: inspects the field) | "Filter <things>": "Filter fields", "Filter calls" | every filter bar (`filterBar()`) |
+| find | asks the server on Enter or its button; nothing happens while typing | "Find a text on the page" | Translations › Find a text |
+| pick | a combobox (ARIA APG, list autocomplete): suggestions from a list or the server (asked 250 ms after the last key, an older answer never replacing a newer one), 20 at most, the part typed in 600, "No match for “x”" when none; ↑ ↓ move, Enter or a click picks, Tab and Esc close; it keeps no text | "Search a <thing>": "Search a user", "Search a user to compare", "Search a module to add" | Security's user bar, Translations › Modules |
+
+- **Look:** a wrapper draws the field (`.search`), a pill on `--surface`. Its edge is 1px of `--field-edge` at rest, light as Odoo's, `--border` under the pointer; while the focus is in it the edge turns `--focus` and 2px thick, inside the box (no ring around it). The magnifier at its start (muted), ✕ at its end (24px) while it holds text, the browser's own ✕ hidden; a faint "/" (muted text, no key cap) while a filter or a find is empty and the focus elsewhere. Narrow: 28px, its text 12px, the magnifier 14px; it fills the first line of its bar. Wide, as Odoo's search: 32px, its text 13px (`--fs-md`), the magnifier 16px, 600px at most; in a filter bar from 320px to 600px, as much as the line leaves, the count and the filters after it. Apps' ▾ is a segment at the pill's end, its facets inside it. A pick's suggestions open under it, over what follows (layer 20).
+- **Words:** the placeholder says what it is for and is its name (`aria-label`); its tooltip (and `aria-description`) says what it matches ("Name, label or type"), on hover or focus over its text, and goes once typing starts.
+- **Count and empty result:** a filter's count right after it, in `countOf()`'s wording; nothing left, the empty result of [A tab's skeleton](#a-tabs-skeleton) (`filterBar()` draws both).
+- **Keys:** Esc closes the suggestions, else empties the field, else leaves it, and goes no further: an Esc on nothing leaves full screen. "/" (not while typing in a field) puts the focus in the open tab's first filter or find in sight, its text selected (`aria-keyshortcuts="/"`).
+- **Memory:** a filter's text is kept, by its key, while the panel is open: the view drawn again (another tab and back, a record changed) filters as it was left. Reload Data forgets it. Apps keeps its text with its facets in its form (`keepForm()`), as before; a pick keeps nothing.
+
+Sources: ARIA APG combobox · WCAG 1.4.11 · Odoo 20's search bar (`web/static/src/search/search_bar/`: the pill, its light edge, 600px at most).
 
 ## Actions and safety
 
@@ -297,10 +318,10 @@ Sources: NN/g response times · NN/g empty states · NN/g error messages · JetB
 
 ## Accessibility
 
-- **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1.
-- **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement, or in the Code editor, whose focus shows as the caret's line tinted and its number bright (the ring only when reached with Tab), or on a splitter, whose line turns 2px `--focus` (a ring around 8px would hide the rule). A sticky bar never covers the focused element.
+- **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1. One exception, which WCAG 1.4.11 allows: a search field's edge at rest (`--field-edge`) is light, the field being identified by its magnifier (3:1 and more) and its placeholder; under the pointer and with the focus its edge passes.
+- **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement, or in a search field, whose edge turns `--focus` and 2px thick inside its box ([Search field](#search-field)), or in the Code editor, whose focus shows as the caret's line tinted and its number bright (the ring only when reached with Tab), or on a splitter, whose line turns 2px `--focus` (a ring around 8px would hide the rule). A sticky bar never covers the focused element.
 - **Targets:** 24 × 24px at least, chips, segmented options, ✕ and a checkbox with its label included (padding counts). Two exceptions, as WCAG has them: a link or a value to copy inside a line of text is as tall as the line, and so is a line of a JSON tree or of code.
-- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog (a confirmation; a help button's popover, not modal), menu button (the window mode, the run mode, Copy), combobox (a search with suggestions), window splitter (Code's splitters).
+- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog (a confirmation; a help button's popover, not modal), menu button (the window mode, the run mode, Copy), combobox (a pick, [Search field](#search-field)), window splitter (Code's splitters).
 - **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
 - **Motion:** see Foundations.
 

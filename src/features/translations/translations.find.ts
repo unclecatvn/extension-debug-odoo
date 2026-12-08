@@ -23,9 +23,9 @@ import { block, text, tpl } from './translations.ui.ts';
 
 export function findView(body: HTMLElement, c: TranslationsCtx) {
   const { root: acts, refs: r } = tpl('find-actions', { pick: HTMLButtonElement, go: HTMLButtonElement });
-  const bar = filterBar({ field: _t('Text on the page'), hint: _t('A text shown on the page, e.g. Confirm Order'), actions: [...acts.children] as HTMLElement[] });
+  const bar = filterBar({ field: { kind: 'find', placeholder: _t('Find a text on the page'), hint: _t('A text shown on the page, e.g. Confirm Order'),
+    onEnter: (q) => run(q), onClear: () => run('') }, actions: [...acts.children] as HTMLElement[] });
   const input = bar.input;
-  input.spellcheck = false;
   const results = tpl('blocks', { box: HTMLDivElement }).refs.box;
   const run = (q: string) => {
     c.s.query = q;
@@ -33,7 +33,6 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
     fill(results, () => search(normalize(q), c), 'rows');
   };
   input.value = c.s.query;
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(input.value); } });
   r.go.addEventListener('click', () => run(input.value));
   r.pick.addEventListener('click', async () => {
     r.pick.disabled = true;

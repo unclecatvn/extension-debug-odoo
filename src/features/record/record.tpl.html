@@ -58,22 +58,18 @@
     <div class="compare-out" data-ref="output"></div>
   </div>
 </template>
-<!-- The table: the filter bar on top (as ui/parts.ts → filterBar lays one out), a column per record, the field names kept in sight while it scrolls sideways. -->
+<!-- The table: the filter bar on top (ui/parts.ts → filterBar, its chip here), a column per record, the field names kept
+     in sight while it scrolls sideways. -->
 <template data-tpl="comparison-matrix">
-  <div>
-    <div class="toolbar filter-bar">
-      <input type="search" class="filter" data-ref="search" placeholder="Filter field name / label / type" aria-label="Filter field name / label / type" data-i18n="placeholder,aria-label">
-      <span class="muted" data-ref="count"></span>
-      <button type="button" class="chip" aria-pressed="false" data-ref="differences" data-i18n="text">Differences only</button>
-    </div>
+  <div data-ref="root">
+    <button type="button" class="chip" aria-pressed="false" data-ref="differences" data-i18n="text">Differences only</button>
     <div class="pad-x" data-ref="notes"></div>
-    <div class="table-wrap compare-wrap">
+    <div class="table-wrap compare-wrap" data-ref="wrap">
       <table class="matrix compare-table">
         <thead><tr data-ref="columns"><th scope="col" data-i18n="text">Field</th></tr></thead>
         <tbody data-ref="rows"></tbody>
       </table>
     </div>
-    <div class="empty" data-ref="empty" data-i18n="text">No matching fields.</div>
     <p class="note pad-x" data-i18n="text">Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content.</p>
   </div>
 </template>

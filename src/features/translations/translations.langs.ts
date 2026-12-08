@@ -4,7 +4,7 @@
 // switches back). Not active, only while the filter searches: Activate (its terms loaded for every installed module).
 // Activating and updating need Settings rights.
 import { exec } from '../../extension/run-in-tab.ts';
-import { N_, plural, _t } from '../../i18n/i18n.ts';
+import { N_, _t } from '../../i18n/i18n.ts';
 import { pageReload } from '../../injected/navigation.ts';
 import { fill } from '../../ui/cards.ts';
 import { errBox } from '../../ui/components.ts';
@@ -50,11 +50,12 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     ] });
     const on = matrix(_t('Language'), [_t('Yours'), _t('Users'), ''], [{ rows: active.map(activeRow) }], -1, false, undefined, [1]);
     const off = matrix(_t('Language'), [''], [{ rows: langs.filter((l) => !l.active).map(offRow) }]);
-    const f = filterBar({ field: _t('Find a language to activate…') });
+    const f = filterBar({ field: { placeholder: _t('Filter languages'), hint: _t('Name or code. The languages not active show too.'), key: 'translations.langs' },
+      count: [N_('%s language'), N_('%s languages'), N_('%s of %s languages')] });
     const apply = () => {
       const q = f.input.value.trim();
       const n = filterBlocks([on], q) + filterBlocks([off], q, () => !!q); // the ones not active only when searched
-      f.say(q ? plural(n, N_('%s language found'), N_('%s languages found')) : plural(n, N_('%s active language'), N_('%s active languages')));
+      f.count(n, q ? langs.length : n); // no text: the active ones; a text: among them all
     };
     f.input.addEventListener('input', apply);
     const back = previous();
@@ -69,6 +70,6 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     legend.classList.add('legend');
     const blocks = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
     apply(); // once the tables are in their sections: a section left empty hides
-    return frag(banner, f.bar, ...blocks, legend, out);
+    return frag(banner, f.bar, f.none, ...blocks, legend, out);
   }, 'rows');
 }

@@ -71,7 +71,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     const scope = () => segmented([['mine', other ? _t('Their groups') : _t('Groups of %s', sim.user.name)], ['all', _t('All groups')]],
       c.s.allGroups ? 'all' : 'mine', (v) => { c.s.allGroups = v === 'all'; apply(); });
     let seg = scope();
-    const f = filterBar({ field: _t('Filter groups…'), count: [N_('%s group'), N_('%s groups'), N_('%s of %s groups')], oneOf: seg });
+    const f = filterBar({ field: { placeholder: _t('Filter groups'), hint: _t('Group or application'), key: 'security.groups' }, count: [N_('%s group'), N_('%s groups'), N_('%s of %s groups')], oneOf: seg });
     f.input.addEventListener('input', apply);
     apply();
 
@@ -81,7 +81,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
       if (!tr) return;
       if (tr.hidden || tr.closest('tbody')?.hidden) { // filtered out: every group shows
         c.s.allGroups = true;
-        f.input.value = '';
+        f.field.set('');
         const next = scope();
         seg.replaceWith(next);
         seg = next;
@@ -160,7 +160,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
     }
 
     // the list, a section with no title (its filter bar says what it is; what a write answers under it), then a section per task
-    const list = section('', [f.bar, md.root,
+    const list = section('', [f.bar, f.none, md.root,
       legend(_t('● set on the user · ◐ implied by another group · + being tried · ○ not. ACL: models it opens. Click a group for details.')), out]);
     return frag(list.root, other && copyBlock(sim, other, graph, c, out),
       section(_t('Risks of %s', sim.user.name), [findings(userRisks(sim.user, sim.has))]).root);

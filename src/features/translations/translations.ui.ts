@@ -8,7 +8,7 @@ import { templates } from '../../ui/template.ts';
 import { cellText } from './translations.logic.ts';
 import { tip } from '../../ui/tooltip.ts';
 import html from './translations.tpl.html';
-import { box, button, filterBar, plainList, row, text as plain, title } from '../../ui/parts.ts';
+import { box, button, filterBar, frag, plainList, row, text as plain, title } from '../../ui/parts.ts';
 import { confirmAction } from '../../ui/dialog.ts';
 
 export const tpl = templates(html, translateDom);
@@ -89,17 +89,16 @@ export function filterBlocks(tables: readonly HTMLTableElement[], q: string, kee
   return shown;
 }
 
-/** The filter bar of a view's translation tables, over all its sections: a text, and "only missing". */
-export function tableFilter(tables: readonly HTMLTableElement[], total: number): HTMLElement {
+/** The filter bar of a view's translation tables, over all its sections: a text, and "only missing"; `key`: the view
+ * (its text kept while the panel is open). → the bar, and under it what it says when every section hid. */
+export function tableFilter(tables: readonly HTMLTableElement[], total: number, key: string): DocumentFragment {
   let onlyMissing = false;
-  const apply = () => {
-    const n = filterBlocks(tables, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing'));
-    if (onlyMissing && !n) f.say(_t('Everything is translated.')); else f.count(n, total);
-  };
+  const apply = () => f.count(filterBlocks(tables, f.input.value, (r) => !onlyMissing || (r.dataset.tags ?? '').includes('missing')), total);
   const missing = button(_t('Only missing translations'), () => { onlyMissing = !onlyMissing; missing.setAttribute('aria-pressed', String(onlyMissing)); apply(); }, 'chip');
   missing.setAttribute('aria-pressed', 'false');
-  const f = filterBar({ field: _t('Filter the texts…'), count: [N_('%s text'), N_('%s texts'), N_('%s of %s texts')], chips: [missing] });
+  const f = filterBar({ field: { placeholder: _t('Filter texts'), hint: _t('Source or translation'), key }, count: [N_('%s text'), N_('%s texts'), N_('%s of %s texts')],
+    chips: [missing], noneText: () => (onlyMissing ? _t('Everything is translated.') : '') });
   f.input.addEventListener('input', apply);
   apply();
-  return f.bar;
+  return frag(f.bar, f.none);
 }

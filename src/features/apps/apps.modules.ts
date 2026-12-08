@@ -29,9 +29,9 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
     const picked = new Set(form.picked);
     const cats = [...new Set(mods.flatMap((m) => (m.category_id ? [m.category_id[1]] : [])))].sort((a, b) => a.localeCompare(b));
     let keep = moduleFilter(f);
-    const bar = searchBar(f, cats, () => { keep = moduleFilter(f); save(); apply(); });
+    const bar = searchBar(f, cats, () => { keep = moduleFilter(f); save(); apply(); }, (q) => enter(q));
     bar.input.value = form.query;
-    const tools = filterBar({ field: bar.root, count: [N_('%s module'), N_('%s modules'), N_('%s of %s modules')] });
+    const tools = filterBar({ field: bar, count: [N_('%s module'), N_('%s modules'), N_('%s of %s modules')] });
     const save = () => keepForm({ query: bar.input.value, filters: f, picked: [...picked] });
 
     // ---------- the list, the module opened beside it ----------
@@ -77,10 +77,8 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       tools.count(n, mods.length);
     }
     bar.input.addEventListener('input', () => { save(); apply(); });
-    bar.input.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'Enter') return;
-      ev.preventDefault();
-      const q = bar.input.value.trim();
+    function enter(typedText: string) {
+      const q = typedText.trim();
       const typed = splitNames(q);
       const shown = [...table.querySelectorAll<HTMLTableRowElement>('tr[data-id]:not([hidden])')].map((tr) => byId.get(Number(tr.dataset.id))!);
       // names typed (known or not: Activate runs Update Apps List first), an exact name, or the only module shown
@@ -91,7 +89,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
       save();
       drawPicked();
       apply();
-    });
+    }
 
     function setPicked(name: string, on: boolean, redraw = true) {
       if (on) picked.add(name); else picked.delete(name);
@@ -168,7 +166,7 @@ export function modulesView(body: HTMLElement, c: AppsCtx) {
 
     const pending = pendingOf(mods);
     const warn = pending.length ? waitingLine(pending, c) : null;
-    return box(tools.bar, warn, md.root, p.bar);
+    return box(tools.bar, warn, tools.none, md.root, p.bar);
   }, 'rows');
 }
 

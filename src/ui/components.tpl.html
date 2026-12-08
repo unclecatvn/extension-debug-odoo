@@ -92,9 +92,29 @@
   <div class="split" data-ref="root"><div class="split-main" data-ref="main"></div><aside class="split-aside"><div class="split-inner" data-ref="inner"></div></aside></div>
 </template>
 
-<!-- Search box of a filtered list (cards.ts → filterBox); placeholder set by the code. -->
-<template data-tpl="filter">
-  <input type="search" data-ref="input">
+<!-- The search field (search.ts; docs/UI.md → Components, Search field), the panel's only one: the magnifier (its
+     data-icon), the text, the "/" that reaches a filter or a find (shown while it is empty and left), ✕ (shown while it
+     holds text). Its placeholder, name and tooltip set by the code; a pick's suggestions after them. -->
+<template data-tpl="search">
+  <span class="search" data-icon="search" data-ref="root"><input type="search" spellcheck="false" autocomplete="off" data-ref="input"><kbd class="search-key" aria-hidden="true" data-ref="key">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" data-ref="clear"></button></span>
+</template>
+<!-- A pick's suggestions, over what follows: an option per line, the part matching what is typed in 600 (search-hit);
+     nothing found, one muted line saying so. -->
+<template data-tpl="search-list">
+  <ul class="suggest" role="listbox" data-ref="list" hidden></ul>
+</template>
+<template data-tpl="search-option">
+  <li role="option" aria-selected="false" data-ref="item"><span class="name" data-ref="name"></span><span class="muted" data-ref="meta"></span></li>
+</template>
+<template data-tpl="search-hit">
+  <b data-ref="hit"></b>
+</template>
+<template data-tpl="search-nothing">
+  <li class="muted none" role="option" aria-disabled="true" data-ref="item"></li>
+</template>
+<!-- A filter that hid every row (parts.ts → filterBar): said in the list's place, and Clear Filter puts it back. -->
+<template data-tpl="filter-none">
+  <div class="empty filter-none" data-ref="root" hidden><span data-ref="text"></span><button type="button" class="btn" data-ref="clear" data-i18n="text">Clear Filter</button></div>
 </template>
 
 <!-- Opens /odoo/<path> of the inspected Odoo in a new tab (components.ts → odooLink). -->

@@ -95,7 +95,8 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   grouped.setAttribute('aria-pressed', String(s.grouped));
   const toggle = assets ? button(_t('Static files (%s)', assets), () => { s.assets = !s.assets; redraw(); }, 'chip', _t('Scripts, images, manifest…: nothing to optimise in a module')) : null;
   toggle?.setAttribute('aria-pressed', String(s.assets));
-  const f = filterBar({ field: _t('Filter requests…'), count: [N_('%s request'), N_('%s requests'), N_('%s of %s requests')], chips: [grouped, ...(toggle ? [toggle] : [])],
+  const f = filterBar({ field: { placeholder: _t('Filter requests'), hint: _t('Route, model, method or id'), key: 'perf.requests' },
+    count: [N_('%s request'), N_('%s requests'), N_('%s of %s requests')], chips: [grouped, ...(toggle ? [toggle] : [])],
     oneOf: options.length > 1 ? select(options, chosen ?? 'all', (v) => { s.session = v; s.selected = null; s.group = null; redraw(); }, _t('Profile session')) : null,
     actions: [again] });
 
@@ -127,7 +128,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       const q = f.input.value.trim().toLowerCase();
       const matches = rows.filter((r) => `${r.name} ${r.id}`.toLowerCase().includes(q));
       const groups = groupProfiles(matches);
-      f.say(`${plural(groups.length, N_('%s group'), N_('%s groups'))} · ${plural(matches.length, N_('%s request'), N_('%s requests'))}`);
+      f.count(matches.length, rows.length); // the requests, grouped or not
       setHint(md.pane, note(_t('Open a group, then one of its requests.')));
       md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
@@ -151,7 +152,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
     f.input.addEventListener('input', apply);
     apply();
   }
-  out.append(f.bar, md.root);
+  out.append(f.bar, f.none, md.root);
   if (loaded.length >= PROFILE_LIMIT) out.append(note(_t('Only the latest %s profiles are read.', PROFILE_LIMIT))); // older ones are left out of the list and its sums
   return frag(out, cleanup(chosen, info.name, rows, s, redraw));
 }

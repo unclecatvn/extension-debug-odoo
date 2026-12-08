@@ -11,6 +11,7 @@ import { errBox, pill } from '../../ui/components.ts';
 import { formValues, saveForm } from '../../ui/form-state.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
+import { searchField } from '../../ui/search.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { download, exportPo, importPo, type Lang } from './translations.data.ts';
 import { bytesToB64, NEW_LANG, parsePo, poPath, poStats, type PoEntry, type PoStats } from './translations.logic.ts';
@@ -71,31 +72,18 @@ export function modulesView(body: HTMLElement, c: TranslationsCtx) {
   });
 }
 
-/** Search the installed modules (name or title), click to add; the chosen ones as chips (× removes). */
+/** Search the installed modules (name or title: a pick, ui/search.ts), Enter or a click adds one; the chosen ones as
+ * chips (× removes). */
 function modulePicker(mods: IrModule[], chosen: Set<string>, changed: () => void): HTMLElement {
-  const r = tpl('module-picker', { root: HTMLDivElement, input: HTMLInputElement, list: HTMLUListElement, chips: HTMLDivElement }).refs;
+  const r = tpl('module-picker', { root: HTMLDivElement, field: HTMLDivElement, chips: HTMLDivElement }).refs;
   const drawChips = () => r.chips.replaceChildren(...[...chosen].sort().map((name) => button(`${name} ×`, () => { chosen.delete(name); drawChips(); changed(); }, 'chip', _t('Remove'))),
     ...(chosen.size ? [] : [text(_t('No module yet.'), 'muted')]));
-  const search = () => {
-    const q = r.input.value.trim().toLowerCase();
-    const found = q ? mods.filter((m) => !chosen.has(m.name) && `${m.name} ${m.shortdesc}`.toLowerCase().includes(q)).slice(0, 20) : [];
-    r.list.replaceChildren(...found.map((m) => {
-      const it = tpl('suggest-item', { item: HTMLLIElement, name: HTMLSpanElement, meta: HTMLSpanElement }).refs;
-      it.name.textContent = m.name;
-      it.meta.textContent = m.shortdesc;
-      it.item.addEventListener('mousedown', (e) => { e.preventDefault(); chosen.add(m.name); r.input.value = ''; r.list.hidden = true; drawChips(); changed(); });
-      return it.item;
-    }));
-    r.list.hidden = !found.length;
-  };
-  r.input.addEventListener('input', search);
-  r.input.addEventListener('blur', () => { r.list.hidden = true; });
-  r.input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    const exact = mods.find((m) => m.name === r.input.value.trim());
-    if (exact) { chosen.add(exact.name); r.input.value = ''; r.list.hidden = true; drawChips(); changed(); }
-  });
+  r.field.append(searchField<IrModule>({
+    kind: 'pick', placeholder: _t('Search a module to add'), hint: _t('Technical name or title'),
+    source: (q) => mods.filter((m) => !chosen.has(m.name) && `${m.name} ${m.shortdesc}`.toLowerCase().includes(q.toLowerCase())),
+    show: (m) => ({ name: m.name, meta: m.shortdesc }),
+    onPick: (m) => { chosen.add(m.name); drawChips(); changed(); },
+  }).root);
   drawChips();
   return r.root;
 }
