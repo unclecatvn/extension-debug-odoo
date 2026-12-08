@@ -64,7 +64,7 @@ export function compositionPart(parent: HTMLElement, origin: string, comps: { ty
       const touches = pill('', 'accent');
       touches.hidden = true;
       r.head.append(pill(moduleOf(view.xml_id) ?? '—'), view.xml_id ? copyable(view.xml_id, 'name', shortName(view.xml_id, view.id)) : `#${view.id}`,
-        ...(view.id === comp.view.id ? [pill(_t('On screen'), 'accent')] : []), // the view the screen uses; the accent's fill says which row is open
+        ...(view.id === comp.view.id ? [pill(_t('On screen'), 'accent')] : []), // the view the screen uses; the tint says which row is open
         ...(view.mode === 'primary' ? [pill(_t('primary'))] : []),
         ...(cv.restricted.length ? [lock(String(cv.restricted.length), _t('%s elements restricted to groups', cv.restricted.length))] : []),
         ...(view.active ? [] : [pill(_t('inactive'))]), touches);

@@ -19,8 +19,8 @@ const STATUS = ['ok', 'warn', 'err', 'info'];
     foreground, background, minimum, required of every theme (else: of the light and dark themes, a note elsewhere) */
 const PAIRS: [fg: string, bg: string, min: number, core: boolean][] = [
   ['--fg', '--surface', TEXT, true], ['--fg', '--bg', TEXT, true],
-  ['--muted', '--surface', TEXT, true], ['--muted', '--bg', TEXT, true], ['--muted', '--accent-soft', TEXT, false], // a highlighted suggestion's meta, a marked line's number
-  ['--on-accent', '--accent', TEXT, true], // a main button's label, the open tab, a selected row: all its text, its marks and its focus ring
+  ['--muted', '--surface', TEXT, true], ['--muted', '--bg', TEXT, true], ['--muted', '--accent-soft', TEXT, false], // a selected row's meta
+  ['--on-accent', '--accent', TEXT, true],
   ['--border', '--surface', UI, true], ['--border', '--bg', UI, true],
   ['--focus', '--surface', UI, true], ['--focus', '--bg', UI, true],
   ...['accent', ...STATUS].flatMap((c) => ['--surface', '--bg', `--${c}-soft`].map((bg): [string, string, number, boolean] => [`--${c}`, bg, TEXT, false])),
