@@ -105,7 +105,9 @@ try {
   // Aggregates and drilldown use the existing request details, including the baseline action.
   await click('[data-tab="perf"]');
   await clickText('#perf button', 'Group by method');
-  await includes('#perf', '2 groups · 3 requests');
+  // the filter bar counts the requests; the groups are the rows
+  await includes('#perf', '3 requests');
+  assert.equal(await panel.$$eval('#perf tr[data-id^="method:"]', (ns) => ns.length), 2, 'two groups');
   const values = await panel.$eval('#perf tr[data-id="method:fixture.record/read"]', (r) => [...r.cells].slice(1).map((c) => c.textContent));
   assert.deepEqual(values, ['2', '1.20 s', '600 ms', '12']);
   await click('#perf tr[data-id="method:fixture.record/read"]');
@@ -303,7 +305,8 @@ try {
   // Drills into the grouped request UI (the panel full screen here, narrow below).
   await pickMode('full');
   await click('[data-tab="perf"]');
-  await includes('#perf', '2 groups · 3 requests');
+  await includes('#perf', '3 requests');
+  assert.equal(await panel.$$eval('#perf tr[data-id^="method:"]', (ns) => ns.length), 2, 'two groups');
   await panel.waitForSelector('#perf tr[data-id="method:fixture.record/search"]');
   await click('#perf tr[data-id="method:fixture.record/search"]');
   await panel.waitForSelector('#perf tr[data-id="1"]');
@@ -322,7 +325,8 @@ try {
   await settings({lang:'vi'});
   await panel.waitForFunction(() => document.documentElement.lang === 'vi');
   await clickText('#perf button', 'Nhóm theo phương thức');
-  await includes('#perf', '2 nhóm · 3 request');
+  await includes('#perf', '3 request');
+  assert.equal(await panel.$$eval('#perf tr[data-id^="method:"]', (ns) => ns.length), 2, 'two groups');
   await click('[data-tab="code"]');
   await panel.waitForSelector('#code [data-aside="history"]');
   assert.equal(await panel.$eval('#code [data-aside="history"]', (n) => n.getAttribute('aria-label')), 'Lịch sử');
@@ -340,7 +344,8 @@ try {
   detached.on('pageerror', (e) => errors.push(String(e)));
   await detached.waitForSelector('#rpc .seg');
   await detached.$eval('[data-tab="rpc"]', (n) => n.click());
-  await detached.$eval('#rpc [data-ref="clear"]', (n) => n.click());
+  // the Clear chip (the search box has its own small data-ref="clear" button)
+  await detached.$$eval('#rpc button', (ns) => ns.find((n) => n.textContent.trim() === 'Clear').click());
   await startRequest();
   await detached.waitForSelector('#rpc .list > li [data-ref="state"] .pill');
   await waitForPending();
