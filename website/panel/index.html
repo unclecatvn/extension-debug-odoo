@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Odoo Debug panel (demo)</title>
-<!-- The website's demo of the panel. The stylesheet is the extension's own (panel.css, a copy of src/ui/panel.css: copy it
-     again when the panel's look changes). The markup follows what the built panel draws, tab by tab (taken from its DOM
+<!-- The website's demo of the panel. The stylesheet is the extension's own (panel.css, a copy of src/ui/panel.css that
+     npm run website makes). The markup follows what the built panel draws, tab by tab (taken from its DOM
      on a sale order of a real Odoo 18), filled with the sample of the screenshots: sale.order #7 of Odoo's demo
      data. Nothing here talks to an Odoo; only the tabs are wired. -->
 <link rel="stylesheet" href="panel.css">
 <style>
   summary.section-head, .list > li, .copy, .chip, .btn, .icon-btn, .line-link, .seg button, label.check, .matrix tr.opens, .facet-x { cursor: default; }
-  .tabs button { cursor: pointer; }
+  .tabs button, #rail-toggle, #win-mode { cursor: pointer; }
   main { scrollbar-width: thin; }
   input, textarea, select { pointer-events: none; }
 </style>
@@ -22,28 +22,36 @@
     <div class="brand-row">
       <div class="brand"><img src="icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
       <div id="status" class="context"><button type="button" class="copy model" tabindex="-1">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
-      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span id="odoo-version"><span class="pill" title="Odoo 18.0, supported">18.0</span></span>
       <span class="spacer"></span>
-      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Reload Data" tabindex="-1"></button>
+      <button id="refresh" class="icon-btn" data-icon="refresh" title="Reload Data" aria-label="Reload Data" tabindex="-1"></button>
       <span class="win-btns">
-        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating" tabindex="-1"></button>
-        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Minimize" tabindex="-1"></button>
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating" title="Window Mode: Floating" popovertarget="win-menu" tabindex="-1"></button>
+        <div id="win-menu" class="menu" popover role="menu" aria-label="Window Mode">
+          <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-mode="floating" data-icon="floating"><span>Floating</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="docked" data-icon="dock"><span>Docked to the Side</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="full" data-icon="expand"><span>Full Screen</span><kbd>Esc</kbd></button>
+          <div role="separator"></div>
+          <button type="button" role="menuitem" tabindex="-1" data-mode="window" data-icon="detach" title="Open in Its Own Window (for a second screen)"><span>Open in Its Own Window</span></button>
+        </div>
+        <button id="minimize" class="icon-btn" data-icon="minimize" title="Minimize (the Odoo Debug button reopens it)" aria-label="Minimize" tabindex="-1"></button>
       </span>
     </div>
     <nav class="tabs" role="tablist" aria-orientation="horizontal">
-      <button role="tab" data-tab="record" data-icon="record" class="active" aria-selected="true" tabindex="-1"><span>Record</span></button>
-      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
-      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
-      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
-      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Translations</span></button>
-      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
-      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menus</span></button>
-      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
-      <button role="tab" data-tab="code" data-icon="code" aria-selected="false" tabindex="-1"><span>Code</span></button>
+      <button role="tab" id="tab-record" data-tab="record" data-icon="record" aria-controls="record" class="active" aria-selected="true" tabindex="-1" title="Record (1)" aria-keyshortcuts="1"><span>Record</span></button>
+      <button role="tab" id="tab-view" data-tab="view" data-icon="view" aria-controls="view" aria-selected="false" tabindex="-1" title="View (2)" aria-keyshortcuts="2"><span>View</span></button>
+      <button role="tab" id="tab-rpc" data-tab="rpc" data-icon="rpc" aria-controls="rpc" aria-selected="false" tabindex="-1" title="RPC (3)" aria-keyshortcuts="3"><span>RPC</span></button>
+      <button role="tab" id="tab-security" data-tab="security" data-icon="security" aria-controls="security" aria-selected="false" tabindex="-1" title="Security (4)" aria-keyshortcuts="4"><span>Security</span></button>
+      <button role="tab" id="tab-translations" data-tab="translations" data-icon="translations" aria-controls="translations" aria-selected="false" tabindex="-1" aria-label="Translations" title="Translations (5)" aria-keyshortcuts="5"><span>Trans&#173;la&#173;tions</span></button>
+      <button role="tab" id="tab-apps" data-tab="apps" data-icon="apps" aria-controls="apps" aria-selected="false" tabindex="-1" title="Apps (6)" aria-keyshortcuts="6"><span>Apps</span></button>
+      <button role="tab" id="tab-menus" data-tab="menus" data-icon="menus" aria-controls="menus" aria-selected="false" tabindex="-1" title="Menus (7)" aria-keyshortcuts="7"><span>Menus</span></button>
+      <button role="tab" id="tab-perf" data-tab="perf" data-icon="perf" aria-controls="perf" aria-selected="false" tabindex="-1" title="Perf (8)" aria-keyshortcuts="8"><span>Perf</span></button>
+      <button role="tab" id="tab-code" data-tab="code" data-icon="code" aria-controls="code" aria-selected="false" tabindex="-1" title="Code (9)" aria-keyshortcuts="9"><span>Code</span></button>
     </nav>
+    <button id="rail-toggle" class="icon-btn" data-icon="panel-left-close" aria-pressed="false" title="Hide Tab Names" aria-label="Hide Tab Names" tabindex="-1"></button>
   </header>
   <main>
-    <section id="record" class="tab active" role="tabpanel">
+    <section id="record" class="tab active" role="tabpanel" aria-labelledby="tab-record">
       <details class="section" data-key="identity" open>
         <summary class="section-head">
           <h3>About this record</h3>
@@ -81,9 +89,9 @@
               <div class="row"><button type="button" class="copy name" tabindex="-1">amount_<wbr>total</button><span class="pill">monetary</span><span class="value-cell"><button type="button" class="copy grow val" tabindex="-1">1706</button></span></div>
               <div class="meta">Total · stored · ƒ order_line.price_subtotal, currency_id, company_id, payment_term_id · readonly · [sale] · change → recomputes partner_credit_warning</div>
               <div class="detail">
-                <div class="json">
+                <div class="example"><div class="json">
                   <div class="json-leaf"><span class="tok-number">1706</span></div>
-                </div>
+                </div><button type="button" class="copy-btn" data-icon="copy" title="Copy JSON" aria-label="Copy JSON" tabindex="-1"></button></div>
               </div>
             </li>
           </ul>
@@ -107,7 +115,7 @@
       </details>
     </section>
 
-    <section id="view" class="tab" role="tabpanel">
+    <section id="view" class="tab" role="tabpanel" aria-labelledby="tab-view">
       <details class="section" data-key="overview">
         <summary class="section-head">
           <h3>Screen summary</h3>
@@ -209,11 +217,11 @@
       </details>
     </section>
 
-    <section id="rpc" class="tab" role="tabpanel">
+    <section id="rpc" class="tab" role="tabpanel" aria-labelledby="tab-rpc">
       <div class="toolbar filter-bar">
         <span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter calls" aria-label="Filter calls" data-tip="Model or method" aria-description="Model or method" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span>
-        <span class="muted"></span>
-        <div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Pending</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Slow (≥ 1 s)</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Errors</button></div>
+        <span class="muted">6 calls</span>
+        <div class="seg" role="radiogroup" aria-label="RPC status"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Pending</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Slow (≥ 1 s)</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Errors</button></div>
         <button type="button" class="chip" tabindex="-1">Clear</button>
         <button type="button" class="chip" aria-expanded="false" tabindex="-1">New Request</button>
         <div class="list-head" aria-hidden="true"><span>Method · model · duration</span><span>Time · route</span></div>
@@ -257,7 +265,7 @@
               <div class="row actions-bar"><button type="submit" class="btn primary" tabindex="-1">Send</button><button type="button" class="btn" tabindex="-1">Copy as cURL</button><button type="button" class="btn" data-icon="timer" tabindex="-1">Profile → Perf</button><span class="muted">Ctrl/⌘ + Enter</span></div>
               <div class="answer">
                 <div class="row"><span class="pill ok">ok</span><span class="muted">Recorded at 11:55:39 · 62 ms</span></div>
-                <div class="json">
+                <div class="example"><div class="json">
                   <details class="json-branch" open>
                     <summary><span></span><span class="tok-punct">[</span><span class="json-count">1 item</span><span class="json-preview json-folded"></span><span class="tok-punct json-folded">…]</span></summary>
                     <div class="json-children">
@@ -283,7 +291,7 @@
                     </div>
                     <div class="json-close"><span class="tok-punct">]</span></div>
                   </details>
-                </div>
+                </div><button type="button" class="copy-btn" data-icon="copy" title="Copy JSON" aria-label="Copy JSON" tabindex="-1"></button></div>
               </div>
             </form>
           </div>
@@ -291,7 +299,7 @@
       </div>
     </section>
 
-    <section id="security" class="tab" role="tabpanel">
+    <section id="security" class="tab" role="tabpanel" aria-labelledby="tab-security">
       <div class="subview">
         <div class="subview-head">
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">By model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">This model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Groups</button><button type="button" role="tab" aria-selected="false" tabindex="-1">System</button></div>
@@ -499,7 +507,7 @@
       </div>
     </section>
 
-    <section id="translations" class="tab" role="tabpanel">
+    <section id="translations" class="tab" role="tabpanel" aria-labelledby="tab-translations">
       <div class="subview">
         <div class="subview-head">
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Find a text</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">View</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Modules (.po)</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Languages</button></div>
@@ -554,7 +562,7 @@
       </div>
     </section>
 
-    <section id="apps" class="tab" role="tabpanel">
+    <section id="apps" class="tab" role="tabpanel" aria-labelledby="tab-apps">
       <div class="subview">
         <div class="subview-head">
           <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Modules</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Pending</button></div>
@@ -648,7 +656,7 @@
       </div>
     </section>
 
-    <section id="menus" class="tab" role="tabpanel">
+    <section id="menus" class="tab" role="tabpanel" aria-labelledby="tab-menus">
       <div>
         <div class="menu-groups">
           <section class="menu-group"><h3 id="menus-data">Database Structure</h3><ul class="list menus" aria-labelledby="menus-data">
@@ -715,7 +723,7 @@
       </div>
     </section>
 
-    <section id="perf" class="tab" role="tabpanel">
+    <section id="perf" class="tab" role="tabpanel" aria-labelledby="tab-perf">
       <div class="subview">
         <div class="subview-bars"></div>
         <div class="subview-body">
@@ -828,7 +836,7 @@
       </div>
     </section>
 
-    <section id="code" class="tab" role="tabpanel"><div class="ide" data-dock="side">
+    <section id="code" class="tab" role="tabpanel" aria-labelledby="tab-code"><div class="ide" data-dock="side">
     <div class="ide-editor">
       <div class="ide-strip"><div class="ide-tabs" role="tablist" aria-label="Language"><button tabindex="-1" type="button" role="tab" aria-selected="true" data-tip="Python: on the server, as a server action" aria-description="Python: on the server, as a server action">console.py</button><button tabindex="-1" type="button" role="tab" aria-selected="false" data-tip="JavaScript: in the page, over call_kw" aria-description="JavaScript: in the page, over call_kw">console.js</button></div><div class="ide-acts"><button tabindex="-1" type="button" class="icon-btn" data-icon="snippets" data-tip="Built-in snippets and the ones you saved for this Odoo" aria-label="Snippets" data-aside="snippets" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="history" data-tip="Inspect recent runs, restore code, or save a run as a snippet" aria-label="History" data-aside="history" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="help" data-tip="Guide: an example to try, what your code has, modes, keys" aria-label="Guide" data-aside="guide" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn ide-dock" data-icon="panel-bottom" data-tip="Below the code when pressed, beside it when not. Or drag the result by its tab bar." aria-label="Result below the code" aria-pressed="false"></button></div></div>
       <div class="editor">
@@ -870,6 +878,19 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
       if (tell) parent.postMessage({ odooDebugTab: tab }, '*');
     }
     for (const b of tabs) b.onclick = () => show(b.dataset.tab, true);
+    // as the shell does (entrypoints/panel/index.ts): a strip under 480px (horizontal), a rail or a sidebar from there;
+    // "Odoo 18.0" on the wide panel, the number alone narrower; the rail's names hidden by its toggle (its menu: a popover)
+    const strip = matchMedia('(max-width: 479.98px)'), wide = matchMedia('(min-width: 900px)');
+    const layout = () => {
+      document.querySelector('.tabs').setAttribute('aria-orientation', strip.matches ? 'horizontal' : 'vertical');
+      document.querySelector('#odoo-version .pill').textContent = `${wide.matches ? 'Odoo ' : ''}18.0`;
+    };
+    layout();
+    strip.addEventListener('change', layout);
+    wide.addEventListener('change', layout);
+    const rail = document.getElementById('rail-toggle');
+    rail.onclick = () => rail.setAttribute('aria-pressed', rail.getAttribute('aria-pressed') !== 'true');
+    document.getElementById('win-menu').addEventListener('toggle', (e) => document.getElementById('win-mode').setAttribute('aria-expanded', e.newState === 'open'));
     for (const d of document.querySelectorAll('details')) d.addEventListener('click', (e) => { if (e.target.closest('summary')) e.preventDefault(); }); // sections stay as drawn
     addEventListener('message', (e) => {
       if (e.source !== parent || !e.data) return;

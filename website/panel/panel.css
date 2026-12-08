@@ -302,7 +302,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 main { grid-area: main; min-height: 0; overflow: auto; container-type: inline-size; } /* container: lists turn into tables when wide */
 .tab { display: none; padding: 4px 0 12px; } /* no side padding: blocks go edge to edge. On .tab, not <main>: sticky would stop that far from the top */
 .tab.active { display: block; }
-/* A section (cards.ts → section, part, block; docs/UI.md → Components, Section): a title line of 36px (Bars), its title
+/* A section (sections.ts → section, part, block; docs/UI.md → Components, Section): a title line of 36px (Bars), its title
    in the accent, a rule under it, then its body. Narrow, a block as Menus' groups: the surface edge to edge, a rule over
    and under it, no side, no radius, 12px apart, its content 12px in (--in). Wide, a band, its content 24px in (Wide
    panel, below). One without a title (an answer, the list heading a view) is its body alone. */
@@ -310,7 +310,7 @@ main { grid-area: main; min-height: 0; overflow: auto; container-type: inline-si
 .tab > * + .section { margin-top: 12px; } /* Record, View: their sections, one under the other */
 .section:has(.search > .suggest) { overflow: visible; } /* a pick's suggestions drop over what follows (Translations › Modules) */
 .section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 36px; padding: 2px var(--in); border-bottom: 1px solid var(--line);
-  position: sticky; top: var(--head-top, 0px); z-index: 3; background-color: var(--surface); } /* stays in sight while its body scrolls by, under the bars above it, over its body's own (cards.ts → stickHead) */
+  position: sticky; top: var(--head-top, 0px); z-index: 3; background-color: var(--surface); } /* stays in sight while its body scrolls by, under the bars above it, over its body's own (sections.ts → stickHead) */
 .section-head h3, .menu-group > h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); } /* Menus' groups: an index, the same title */
 .section-note { color: var(--muted); font-size: var(--fs-xs); }
 .section-tools { display: flex; align-items: center; gap: 6px; }
@@ -860,7 +860,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .list > li.untouched:hover, .list > li.untouched.open { opacity: 1; }
 
 /* code.ts: code to read (XML archs), with line numbers; tokens use the tok-* colours of the theme */
-.code, .json { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); max-height: 60vh; overflow: auto; } /* json: json-view.ts */
+.code, .json { font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); max-height: 60vh; overflow: auto; } /* json: json.ts */
 .code { padding: 6px 0; }
 .code-line { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); }
 .code-line .ln { color: var(--muted); text-align: end; padding-inline-end: 8px; user-select: none; }
@@ -903,7 +903,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .padded:empty { display: none; } /* View › Inspect a field before a field is picked: no blank gap */
 .modifier > .pill:nth-child(2) { min-width: 32px; text-align: center; }
 
-/* json-view.ts: a JSON value as a foldable tree, coloured with the theme's tok-* colours */
+/* json.ts: a JSON value as a foldable tree, coloured with the theme's tok-* colours */
 .json { padding: 8px 12px; padding-inline-start: 24px; } /* its box: .code's */
 .json-branch > summary { display: block; list-style: none; cursor: pointer; position: relative; }
 .json-branch > summary::-webkit-details-marker { display: none; }
@@ -1034,7 +1034,7 @@ ul.plain li + li { margin-top: 4px; }
 .mx-label .mark { flex: none; }
 .who .chip { padding: 1px 8px; }
 
-/* domain-view.ts: a domain as written (Python, one term per line) and as evaluated (a tree) */
+/* domain.ts: a domain as written (Python, one term per line) and as evaluated (a tree) */
 .code-plain { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .dom-group { display: flex; flex-direction: column; gap: 4px; }
 .dom-op { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; }
@@ -1091,7 +1091,7 @@ button[data-tip] { cursor: pointer; }
 .mod-chooser > .row > .search { flex: 1; }
 .chips { gap: 6px; }
 /* Every view's parts (Find: a kind of source; Record: a field; View: a view; Modules: the modules, the languages, the
-   import; Languages: active or not) are sections (ui/cards.ts → section): their tables run to their sides, the first
+   import; Languages: active or not) are sections (ui/sections.ts → section): their tables run to their sides, the first
    column on the content's edge, the same columns from one to the next. Find's results: its sections and notes spaced as
    a view's parts */
 .tr-blocks { display: flex; flex-direction: column; gap: 12px; }
@@ -1481,7 +1481,7 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   .result-table { min-width: 280px; }
   #code .result-table :is(th, td).num { padding-inline-start: 24px; }
 }
-/* The editor's textarea has the class "code" too, as the code blocks of ui/code.ts (.code: max-height 60vh):
+/* The editor's textarea has the class "code" too, as the code blocks of ui/code-view.ts (.code: max-height 60vh):
    it fills the editor whatever its height. Its focus ring is the editor's (.editor:focus-within): textarea.code has no outline. */
 textarea.code { max-height: none; }
 /* Code: the result dragged by its tab bar (code.dock.ts). A layer over the panel holds the grabbing hand; over the
@@ -1549,14 +1549,14 @@ textarea.code { max-height: none; }
 #code .code-view .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
   box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
 /* a result's JSON (code.result.ts): the same code, edge to edge as the table, as long as it is: its pane scrolls it
-   (editor.ts → codeView paints it a page at a time); under the lines painted, while more are left, how many on the code's edge */
+   (code-view.ts → codeView paints it a page at a time); under the lines painted, while more are left, how many on the code's edge */
 #code .value-box .code-view { margin-inline: calc(-1 * var(--in)); }
 #code .value-box .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + 32px); max-height: none; overflow: visible; } /* the numbers 8px in (the widest's), then 24px for a fold's chevron */
 #code .value-box .code-view pre.hl > div[style*='--ind'] { padding-inline-start: calc(var(--gut) + var(--ind) * 1ch); text-indent: calc(var(--ind) * -1ch); } /* a long text wrapped: its rows under its key, not under the braces */
 #code .value-box .code-view pre.hl > div::before { text-indent: 0; padding-inline-end: 24px; }
 @media (max-width: 899.98px) { #code .value-box .code-view { border-block: 0; } } /* the block's own rules, as the table */
 .code-more { margin: 0; padding-block: 0 8px; padding-inline: var(--gut) 16px; color: var(--muted); font: var(--fs-xs)/var(--lh) var(--font); }
-/* its folds (editor.ts → codeView with fold): a chevron between the number and the code of a line opening a non-empty
+/* its folds (code-view.ts → codeView with fold): a chevron between the number and the code of a line opening a non-empty
    array or object, always in sight; folded, the line ends with
    " … ]," and how many entries it holds, drawn (not copied with the text); the numbers are the lines' own (data-n) */
 .code-view .code-fold { position: absolute; inset-block-start: 0; inset-inline-start: calc(var(--gut) - 20px); display: grid; place-items: center; width: 16px; height: 1lh;
@@ -1603,7 +1603,7 @@ table.compare-table { border: 0; }
 .fold > summary .muted { font-weight: 400; }
 .fold-body { display: flex; flex-direction: column; gap: 8px; padding: 0 0 4px; }
 :is(.fold-body, .groups-pane .section-body) > div:has(> .chip) { display: flex; flex-wrap: wrap; gap: 6px; }
-/* Security › a group: its parts are sections (cards.ts → part), the title line every other part has; they run to the
+/* Security › a group: its parts are sections (sections.ts → part), the title line every other part has; they run to the
    pane's sides, one line between two, the first one's rule over it under the group's head */
 .groups-pane > div > .section { margin-inline: calc(-1 * var(--in)); border-top: 0; }
 .groups-pane > div > .section > .section-body { display: flex; flex-direction: column; gap: 8px; }
