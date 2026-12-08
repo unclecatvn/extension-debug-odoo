@@ -14,13 +14,13 @@ import { exec, isExecError } from '../../extension/run-in-tab.ts';
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
-import { takeCallToProfile, type CallToProfile } from '../../odoo/profile-call.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { fill } from '../../ui/sections.ts';
 import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, facts, filterBar, frag, note, row, text, title, viewShell } from '../../ui/parts.ts';
 import { helpButton } from '../../ui/menu.ts';
+import { takeCallToProfile, type CallToProfile } from '../handoff.ts';
 import type { TabModule } from '../registry.ts';
 import {
   allowProfiling, deleteProfiles, NotAllowedError, enabledUntil, PROFILE_LIMIT, profileCall, profileIdsOf, profilingState, readProfiles, readSessions, setProfiling, type Collector,

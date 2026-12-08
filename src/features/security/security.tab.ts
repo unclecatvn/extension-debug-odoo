@@ -8,9 +8,9 @@
 // security.data.ts reads and simulates, security.logic.ts decides (pure), security.state.ts keeps what the user chose.
 // An AccessError comes from the RPC tab ("Why?"). 18.0 / 19.0: odoo/adapter.ts.
 import { _t } from '../../i18n/i18n.ts';
-import { takeAccessProblem } from '../../odoo/access-error.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { viewShell } from '../../ui/parts.ts';
+import { takeAccessProblem } from '../handoff.ts';
 import type { TabModule } from '../registry.ts';
 import { securityBar } from './security.bar.ts';
 import { assess, modelSecurity, readAllAcls, simulate, type ModelSecurity, type Simulated } from './security.data.ts';

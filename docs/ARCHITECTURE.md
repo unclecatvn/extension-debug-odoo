@@ -45,6 +45,7 @@ src/
     popup/                       toolbar popup and options page (index.html, index.ts, popup.tpl.html)
   features/                    the panel's tabs
     registry.ts                  the tab list and the TabModule contract
+    handoff.ts                   what one tab hands another (the RPC tab's call to profile, access problem)
     <tab>/                       <tab>.tab.ts · <tab>.tpl.html · <tab>.logic.ts · <tab>.injected.ts
   odoo/                        everything about Odoo: version.ts, adapter.ts, adapters/v18.ts · v19.ts, detect.ts,
                                models.ts (records), rpc.ts (JSON-RPC client), reads.ts (shared server reads)
@@ -65,8 +66,7 @@ assets/                        sources of static files (icon.svg → static/icon
 scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n (run by Node as .ts)
 ```
 
-Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`. A tab never
-imports another tab; only `features/registry.ts` imports the tabs (`npm run check:imports`).
+Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`, and the libraries keep their own order: `injected` imports only contracts, `extension` also `injected` and `i18n`, `odoo` also `extension`, `injected` and `i18n`, `ui` only `i18n`. A tab never imports another tab; what one hands another (a call to profile, an access problem) goes through `features/handoff.ts`, and only `features/registry.ts` imports the tabs (`npm run check:imports`).
 
 ## Execution contexts
 
