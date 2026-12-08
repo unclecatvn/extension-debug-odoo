@@ -166,14 +166,14 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
-/* tabs: a column of --bg at the start, under the header line, scrolling by itself when short; the open tab selected as a
-   row is: the tint, its icon in the accent, the accent's line at its start */
+/* tabs: a column of --bg at the start, under the header line, scrolling by itself when short; the open tab a square row the
+   column's whole width, filled with --accent, its name and icon in --on-accent (Odoo's nav pills are solid too); the strip's own below */
 .tabs { grid-area: nav; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; background: var(--bg); }
-.tabs button { position: relative; flex: none; display: flex; align-items: center; min-width: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); }
+.tabs button { position: relative; flex: none; display: flex; align-items: center; min-width: 0; border: 0; border-radius: 0; background: none; color: var(--muted); }
 .tabs button > span { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; } /* no room left: cut with …, never out of the button */
 .tabs button:hover:not(.active) { color: var(--fg); background: var(--hover); }
-.tabs button.active { color: var(--fg); font-weight: 600; background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
-.tabs button.active::before { background: var(--accent); }
+.tabs button.active { color: var(--on-accent); background: var(--accent); }
+.tabs button.active:focus-visible { outline-color: var(--on-accent); outline-offset: -4px; } /* --focus is the fill here: the ring takes the name's colour, inside it */
 /* a dot at the icon's corner: something new in a tab not open (RPC: a call failed), until it is opened (index.ts → flag) */
 .tabs button[data-new]::after { content: ''; position: absolute; top: 4px; inset-inline-start: calc(50% + 4px); width: 6px; height: 6px; border-radius: 999px; background: var(--err); box-shadow: 0 0 0 2px var(--bg); }
 #rail-toggle { grid-area: fold; justify-self: center; margin-block: 4px 8px; }
@@ -194,24 +194,27 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 }
 @media (min-width: 480px) and (max-width: 899.98px) {
   main { border-inline-start: 1px solid var(--line); } /* the rail's rule, beside its toggle too */
-  .tabs { align-items: center; padding-block: 8px; }
-  .tabs button { flex-direction: column; justify-content: center; gap: 2px; width: 60px; min-height: 46px; padding: 4px 2px; font-size: var(--fs-xs); text-align: center; }
+  .tabs { padding-block: 8px; }
+  .tabs button { flex-direction: column; justify-content: center; gap: 2px; min-height: 46px; padding: 4px 6px; font-size: var(--fs-xs); text-align: center; } /* the column's width: 68px, the name's 56px */
+  .tabs button.active { font-weight: 400; } /* a bolder name breaks elsewhere in es, id and pt, and the tabs under it move */
   .tabs button > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; hyphens: auto; overflow-wrap: break-word; }
   body:has(#rail-toggle[aria-pressed=true]) { --rail: 44px; }
-  body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: 36px; min-height: 40px; }
+  body:has(#rail-toggle[aria-pressed=true]) .tabs button { min-height: 40px; }
   body:has(#rail-toggle[aria-pressed=true]) .tabs button > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
 }
 /* Under 480px (docked, 420px by default; 340px at least): the content the whole width, the tabs a strip under the header
    line, on its surface: nine icons filling a sunken track, the open one tinted, its icon in the accent, the accent's line
-   under it; each name hidden (its tooltip and accessible name still), no toggle */
+   under it (not the rail's solid row); each name hidden (its tooltip and accessible name still), no toggle */
 @media (max-width: 479.98px) {
   body { grid-template: "top" auto "main" minmax(0, 1fr) / minmax(0, 1fr); }
   .top { display: block; grid-area: top; background: var(--surface); border-bottom: 1px solid var(--line); }
   .brand-row { border-bottom: 0; }
   .tabs { flex-direction: row; margin: 0 8px 8px; padding: 2px; overflow: visible; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
-  .tabs button { flex: 1 1 0; justify-content: center; height: 36px; padding: 0; }
+  .tabs button { flex: 1 1 0; justify-content: center; height: 36px; padding: 0; border-radius: 4px; }
   .tabs button > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
-  .tabs button.active { box-shadow: inset 0 -2px var(--accent); }
+  .tabs button.active { color: var(--fg); font-weight: 600; background: var(--accent-soft); box-shadow: inset 0 -2px var(--accent); }
+  .tabs button.active::before { background: var(--accent); }
+  .tabs button.active:focus-visible { outline-color: var(--focus); outline-offset: -2px; }
   .tabs button[data-new]::after { top: 6px; }
   #rail-toggle { display: none; }
 }
@@ -707,7 +710,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .example pre { padding-inline-end: 32px; }
 /* copyButton() (components.ts): an icon at the top right of a block (an SQL query), ✓ once copied; its tooltip: tooltip.ts */
 .copy-btn { position: absolute; top: 4px; inset-inline-end: 4px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
-  border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+  border: 0; border-radius: 4px; background: var(--bg); color: var(--muted); cursor: pointer; } /* the blocks' own background: the code under it hidden */
 .copy-btn:hover, .copy-btn:focus-visible { background: var(--line); color: var(--fg); text-decoration: none; }
 .copy-btn.copied { color: var(--ok); }
 .copy-btn.copied::after { content: none; } /* its own icon turns into the check */
@@ -781,9 +784,9 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .brand-row { flex-wrap: nowrap; gap: 8px; height: 52px; padding: 0; padding-inline-end: 12px; }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
   .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 16px; } /* 24px in, as the content under it */
-  .tabs { padding: 12px 8px; border-inline-end: 1px solid var(--line); }
-  .tabs button { gap: 8px; height: 34px; padding: 0 8px; font-size: var(--fs-md); white-space: nowrap; }
-  .tabs button[data-new]::after { top: 50%; translate: 0 -50%; inset-inline: auto 8px; } /* at the name's end */
+  .tabs { padding: 12px 0; border-inline-end: 1px solid var(--line); }
+  .tabs button { gap: 8px; height: 34px; padding: 0 16px; font-size: var(--fs-md); white-space: nowrap; }
+  .tabs button[data-new]::after { top: 50%; translate: 0 -50%; inset-inline: auto 16px; } /* at the name's end */
   #rail-toggle { display: none; } /* the sidebar has room for every name */
   main { background: var(--surface); }
 
@@ -1533,6 +1536,7 @@ textarea.code { max-height: none; }
 /* the code: the editor's painting with no textarea, its lines always wrapped as the narrow editor's (the number on a
    line's first row), numbers on the pane's edge */
 #code .code-view { border-block: 1px solid var(--line); }
+#code .example > .copy-btn { background: var(--surface); top: 6px; inset-inline-end: 6px; }
 #code .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--in) + 12px); max-height: calc(12lh + 16px); overflow: auto; scrollbar-width: thin; }
 #code .code-view .editor-body:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 #code .code-view .editor-body pre.hl { position: static; overflow: visible; padding: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
