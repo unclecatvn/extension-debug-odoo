@@ -1,6 +1,7 @@
 // A tab's sections and filtered lists. Markup in components.tpl.html, styles in panel.css (.section, .toolbar).
 import { N_, _t, plural } from '../i18n/i18n.ts';
 import { errBox, loading, tpl, type Wait } from './components.ts';
+import { stickyAbove } from './lists.ts';
 
 /** What a section shows: built when it opens (may be async); a failure shows its error in that section only. */
 export type Builder = () => Node | null | undefined | Promise<Node | null | undefined>;
@@ -43,11 +44,40 @@ type Child = Node | null | undefined | false;
  */
 export function section(title: string, nodes: readonly Child[] = [], note = '') {
   const r = tpl('section', { root: HTMLElement, head: HTMLDivElement, title: HTMLHeadingElement, note: HTMLSpanElement, body: HTMLDivElement }).refs;
-  if (title) r.title.textContent = title; else r.head.remove();
+  if (title) { r.title.textContent = title; stickHead(r.root, r.head); } else r.head.remove();
   if (note) r.note.textContent = note; else r.note.remove();
   r.body.append(...nodes.filter((n): n is Node => !!n));
   return r;
 }
+
+/** A section's title line stays in sight while its body scrolls by: under the sticky bar above the section if there is
+ * one (a sub-nav, a filter bar, a pane's back bar), else at the top; what sticks in its body goes under it. Sets
+ * --head-top (the line's top) and --body-top (its bottom) on the section (panel.css), measured once laid out, again
+ * whenever the line or a bar over it changes height (they wrap). */
+function stickHead(root: HTMLElement, head: HTMLElement) {
+  const watched = new Set<Element>();
+  const measure = () => {
+    if (!root.isConnected) return;
+    let top = 0; // the bars over it, each under the one above it (their own tops may not be measured yet this frame)
+    for (let bar = stickyAbove(root), above; bar; bar = above) {
+      above = stickyAbove(bar);
+      top += bar.getBoundingClientRect().height - (above ? parseFloat(getComputedStyle(bar).borderTopWidth) : 0); // its rule over the one above's: one line
+      if (!watched.has(bar)) { watched.add(bar); watch(bar, measure); }
+    }
+    root.style.setProperty('--head-top', `${top}px`);
+    root.style.setProperty('--body-top', `${top + head.getBoundingClientRect().height}px`);
+  };
+  watch(head, measure);
+}
+
+// One observer for every title line, made before any table's or pane's (matrix.ts, lists.ts → stickUnder): it runs first
+// in a frame, so what sticks under a title line reads where the line is now, not where it was. Detached, they are let go
+// (the browser doesn't keep what it observes alive); not attached yet, they are measured once they are.
+const measures = new WeakMap<Element, (() => void)[]>(); // a title line, or the bar over sections → measuring them again
+const heads = new ResizeObserver((entries) => {
+  for (const { target } of entries) if (target.isConnected) for (const m of measures.get(target) ?? []) m();
+});
+const watch = (el: Element, measure: () => void) => { measures.set(el, [...(measures.get(el) ?? []), measure]); heads.observe(el); };
 
 /**
  * A section of the tab `parent` that folds by its title line (docs/UI.md → Components, Section): the state the user
@@ -61,6 +91,7 @@ export function part(parent: HTMLElement, key: string, title: string, openAtFirs
   r.title.textContent = title;
   r.part.dataset.key = key; // found again by it (a link from another section, the screenshots)
   r.tools.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) e.preventDefault(); }); // an input in a <summary> would toggle it
+  stickHead(r.part, r.title.parentElement!);
   const state = rememberedOpen(id, openAtFirst);
   let build: (() => void) | null = null;
   let built = false;
