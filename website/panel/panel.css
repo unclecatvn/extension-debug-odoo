@@ -914,8 +914,6 @@ td.two.diff { background: var(--warn-soft); }
 ul.plain { margin: 6px 0 0; padding-inline-start: 16px; color: var(--fg); }
 ul.plain li + li { margin-top: 4px; }
 #security .findings { border-block: 1px solid var(--line); } /* a list of the view, a rule over and under it */
-.paste > summary { font-size: var(--fs-xs); }
-.paste .composer { margin-top: 8px; }
 .mx-label .row { flex-wrap: nowrap; align-items: baseline; }
 .mx-label .row > :is(input[type=checkbox], .pick-label) { translate: 0 2px; } /* on the baseline its bottom sat on it, 2px over the name's middle: lowered as vertical-align: -2px does in a line (Apps) */
 .mx-label .mark { flex: none; }
@@ -1587,7 +1585,7 @@ table.compare-table { border: 0; }
   .split-aside { flex: 999 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
   .split-inner { position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; }
   :is(.split-main, .split-inner) > .section:last-child { border-bottom: 0; }
-  :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* the paste of an error, a note */
+  :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* a note */
   .split-main :is(.legend, .note, .json) { contain: inline-size; } /* text wraps at the tables' width: it doesn't widen the column */
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
@@ -1619,7 +1617,7 @@ table.compare-table { border: 0; }
   .filter-bar + table.matrix, .groups-list table.matrix { border-top: 0; } /* the bar's rule over it */
   .subview-body:has(.pickbar) { padding-bottom: 0; } /* Apps' action bar ends the block, its rule under it */
   /* a view of sections: on the canvas; its filter bar a block of its own, and so is what stands between its sections
-     (a note, a legend, the record looked at, the paste of an error) */
+     (a note, a legend, the record looked at) */
   .subview-body:has(> :is(.section, .tr-blocks, .split)) { padding-block: 0; background: none; border: 0; }
   .subview-body:has(> :is(.section, .tr-blocks, .split)) > .filter-bar:first-child { top: calc(var(--subnav-h, 0px) - 1px); margin-top: 0; border-top: 1px solid var(--line); } /* stuck, its rule under the sub-nav's: one line */
   :is(.subview-body:has(> :is(.section, .tr-blocks, .split)), .tr-blocks, .split-main, .split-inner) > :not(.section, .filter-bar, .tr-blocks, .split) { margin-inline: calc(-1 * var(--in)); padding: 12px var(--in); background: var(--surface); border-block: 1px solid var(--line); }

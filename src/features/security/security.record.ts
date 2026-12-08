@@ -5,10 +5,8 @@
 //   parent rules         an _inherits parent's rules, through its link, as one more global rule
 //   result               what the user gets; the user compared; the server's own answer (yourself)
 // A rule opens its domain, as written and as evaluated for the user. Beside the table (wide; under it when narrow), the
-// groups that would allow what is refused (fewest first, what each allows, what else it opens), and an error to paste.
-import { parseAccessError } from '../../odoo/access-error.ts';
+// groups that would allow what is refused (fewest first, what each allows, what else it opens).
 import { MODES } from '../../odoo/models.ts';
-import { sessionInfo } from '../../odoo/reads.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { fill, section } from '../../ui/cards.ts';
 import { copyable, pill } from '../../ui/components.ts';
@@ -27,7 +25,7 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
   if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
   const answer = section(''); // the answer, no title: the table says it
-  const sides = split([answer.root], [paste(c)]); // beside it (wide): the groups that would allow what is refused, the paste of an error
+  const sides = split([answer.root], []); // beside it (wide): the groups that would allow what is refused
   body.append(sides.root);
   fill(answer.body, async () => {
     const [sim, x, graph, other, ox] = await Promise.all([c.sim, c.assessment!, groupGraph(c.a), c.other, c.otherAssessment]);
@@ -187,23 +185,5 @@ function fixList(sim: Simulated, x: Assessment, graph: GroupGraph, c: SecurityCt
   return section(_t('To allow it'), [marksTable(_t('Group to add'), modeHeads(), [{ rows }]),
     note(found.length > SHOWN_FIXES ? _t('Fewest new groups first; %s more not shown. Click a group for what else it opens.', found.length - SHOWN_FIXES)
       : _t('Fewest new groups first. Click a group for what else it opens.'))]).root;
-}
-
-/** An AccessError pasted from a user's screen: its model, records, operation and user become what the tab checks. */
-function paste(c: SecurityCtx): HTMLElement {
-  const { root, refs } = tpl('paste', { text: HTMLTextAreaElement, go: HTMLButtonElement, error: HTMLSpanElement });
-  refs.go.addEventListener('click', async () => {
-    const pr = parseAccessError(refs.text.value);
-    if (!pr?.model) { refs.error.textContent = _t('No model found in this message: is it an access error?'); return; }
-    const me = (await sessionInfo()).uid;
-    c.s.subject = { model: pr.model, resId: pr.ids[0] ?? (c.page.model === pr.model ? c.page.resId ?? null : null), ids: pr.ids, mode: pr.mode, problem: pr };
-    if (pr.user) c.s.uid = pr.user.id === me ? null : pr.user.id;
-    c.s.tried.clear();
-    c.s.baseline = null;
-    c.s.companies = null;
-    c.s.view = 'record';
-    c.rerender();
-  });
-  return root;
 }
 
