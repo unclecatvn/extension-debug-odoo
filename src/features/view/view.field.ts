@@ -202,7 +202,6 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
       const n = byName.get(li.dataset.name!);
       return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
     } });
-
   // the inspected field's row is the current one, now and after each inspect
   const mark = (field: string) => { for (const li of items) { if (li.dataset.name === field) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); } };
   mark(inspectedField());
