@@ -37,24 +37,36 @@ Disable the JavaScript version of Odoo Debug while this one is loaded: both woul
 ```
 src/
   entrypoints/                 what the manifest loads, one folder each (index.*); nothing else lives here
-    background/                  service worker: toolbar icon, shortcuts, content scripts injected again after an update
+    background/                  service worker: toolbar icon, shortcuts, content scripts injected again after an update (+ detached-panel.ts)
     rpc-recorder/                MAIN world, document_start: records the page's JSON-RPC calls
     rpc-relay/                   ISOLATED world: forwards what the MAIN world reports to the panel
-    launcher/                    ISOLATED world: the Odoo Debug button and the panel frame (+ launcher.tpl.html, launcher.css)
+    launcher/                    ISOLATED world: the Odoo Debug button and the panel frame (+ launcher.tpl.html, launcher.css, geometry.ts)
     panel/                       the panel shell: header, tab bar (index.html, index.ts, panel.tpl.html)
     popup/                       toolbar popup and options page (index.html, index.ts, popup.tpl.html)
   features/                    the panel's tabs
     registry.ts                  the tab list and the TabModule contract
     handoff.ts                   what one tab hands another (the RPC tab's call to profile, access problem)
     <tab>/                       <tab>.tab.ts · <tab>.tpl.html · <tab>.logic.ts · <tab>.injected.ts
-  odoo/                        everything about Odoo: version.ts, adapter.ts, adapters/v18.ts · v19.ts, detect.ts,
-                               models.ts (records), rpc.ts (JSON-RPC client), reads.ts (shared server reads)
-  injected/                    functions run IN the Odoo page, shared by several features: page-state, json-rpc,
-                               debug-mode, navigation
-  extension/                   talking to Chrome: run-in-tab, page-cache, settings, cookies
-  ui/                          the panel's UI kit (what it must look like: UI.md): template.ts, components.ts +
-                               components.tpl.html, parts.ts, lists.ts, matrix.ts, sections.ts, dialog.ts, menu.ts, tooltip.ts,
-                               panel.css, form-state.ts, dom.ts
+  odoo/                        everything about Odoo, no DOM:
+    version.ts · adapter.ts · adapters/v18.ts v19.ts v20.ts   the version and its adapter (every difference between versions)
+    detect.ts                    odoo(): detected once per page load, then self-checked
+    rpc.ts · reads.ts · models.ts  JSON-RPC client · server reads shared by tabs · records as read
+    access.ts · access-error.ts · groups.ts · method-doc.ts  ir.access read as ACLs + rules (20) · an AccessError read back · a groups="…" spec · a method's parameter names (JSON-2)
+  injected/                    functions run IN the Odoo page, shared by several features: page-state.ts, json-rpc.ts, debug-mode.ts,
+                               navigation.ts, record-selection.ts (saved record identity, list / kanban selection)
+  extension/                   talking to Chrome: run-in-tab.ts (injected functions in the tab), page-cache.ts (reads kept until the next page load; perOrigin, a tab's state per Odoo),
+                               settings.ts, cookies.ts
+  ui/                          the panel's UI kit (what it must look like: UI.md); a DOM-free module is <x>.logic.ts, its renderer <x>.ts:
+    template.ts                  clones <template data-tpl> and fills the data-ref elements
+    components.ts · components.tpl.html · overlay.ts · overlay.tpl.html   small components · menus, help popovers, the tooltip's markup
+    parts.ts · lists.ts · matrix.ts · sections.ts   buttons, rows, names and values · expandable lists with a detail pane · permission tables · a tab's sections and filtered lists
+    search.ts · search.logic.ts  the search field · its matching
+    json.ts · json.logic.ts      a JSON tree · how a value shows, JSON text coloured
+    xml.logic.ts · domain.ts · domain.logic.ts · code-view.ts   XML tokens and re-indentation · domains as written / evaluated · code read in the panel (xmlCode, codeView)
+    editor.ts                    the code editor (a textarea over a coloured pre)
+    dialog.ts · menu.ts · tooltip.ts · splitter.ts · window-mode.ts · clipboard.ts   the panel's dialog, menu button, tooltips, splitter, window mode, copy
+    form-state.ts · dom.ts       what was typed in a tab's form · the shell pages' static elements
+    panel.css                    the stylesheet
   i18n/                        _t(), .po loading
   contracts/                   what every context shares: json.ts, messages.ts (pure)
   types/                       ambient declarations only: odoo-page.d.ts (window.odoo), page-events.d.ts, assets.d.ts
@@ -63,10 +75,11 @@ tests/
   browser/                     built-extension smoke against an isolated in-memory Odoo-shaped fixture
 static/                        manifest.json, icons, i18n/*.po: copied to dist/ as they are
 assets/                        sources of static files (icon.svg → static/icons/*.png)
-scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n (run by Node as .ts)
+scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n, website (run by Node as .ts)
+tools/                         the intro film (intro.html drawn, intro.mjs renders it, score.mjs its score, intro.mp3), screenshots.mjs, and the Odoo they use (compose.yml, odoo.mjs); .mjs, not typechecked, not in CI
 ```
 
-Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`, and the libraries keep their own order: `injected` imports only contracts, `extension` also `injected` and `i18n`, `odoo` also `extension`, `injected` and `i18n`, `ui` only `i18n`. A tab never imports another tab; what one hands another (a call to profile, an access problem) goes through `features/handoff.ts`, and only `features/registry.ts` imports the tabs (`npm run check:imports`).
+Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`, and the libraries keep their own order: `injected` imports only contracts, `extension` also `i18n`, `odoo` also `extension`, `injected` and `i18n`, `ui` only `i18n`. A tab never imports another tab; what one hands another (a call to profile, an access problem) goes through `features/handoff.ts`, and only `features/registry.ts` imports the tabs (`npm run check:imports`).
 
 ## Execution contexts
 
@@ -116,8 +129,13 @@ The suffix says what a file is and where it runs:
 | `index.ts` | an entrypoint (only under `entrypoints/`) | its own |
 | `*.tab.ts` | a tab: renders it, wires its events (`TabModule`) | app |
 | `*.logic.ts` | pure functions of a feature, unit-tested | app |
+| `*.data.ts` | the server reads of a tab | app |
+| `*.state.ts` | what a tab keeps between renders, per Odoo origin through `perOrigin` in `extension/page-cache.ts` (`code.state.ts` and `view.state.ts` keep theirs in memory, not per origin) | app |
+| `*.ui.ts` | a tab's templates and its small widgets, shared by its parts | app |
 | `*.injected.ts` | functions run in the Odoo page | page |
 | `*.tpl.html` | `<template>` markup the code next to it clones | — |
+
+A tab's other files are named `<tab>.<view-id>.ts` after the view ids of its sub-nav (`security.groups.ts`), or after a part of one (`apps.graph.ts`, `code.dock.ts`); the pure part of such a file is `<tab>.<x>.logic.ts`. Exceptions: `view/arch.logic.ts` has no `view.` prefix. In `src/ui` the same rule: a DOM-free module is `<x>.logic.ts`, its renderer `<x>.ts` (`json.logic.ts` / `json.ts`).
 
 No barrel `index.ts` re-exporting a folder: import the file you need. Named exports only, except the text of
 `*.tpl.html` / imported `.css` files (a default export by the bundler, declared in `types/assets.d.ts`).
