@@ -6,7 +6,7 @@
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { IrModule } from '../../odoo/models.ts';
 import { installedModules } from '../../odoo/reads.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { formValues, saveForm } from '../../ui/form-state.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';

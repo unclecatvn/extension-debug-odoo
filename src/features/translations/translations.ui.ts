@@ -1,7 +1,7 @@
 // Translations tab: the pieces its views share. Markup: translations.tpl.html. A view's parts are sections (block()), a
 // table in each: ui/matrix.ts (wide: values in the columns); a missing translation is a ✗ that says so on hover.
 import { N_, translateDom, _t } from '../../i18n/i18n.ts';
-import { section } from '../../ui/cards.ts';
+import { section } from '../../ui/sections.ts';
 import { errBox } from '../../ui/components.ts';
 import { filterMatrix, symbol, type MxRow } from '../../ui/matrix.ts';
 import { templates } from '../../ui/template.ts';
@@ -72,7 +72,7 @@ export function translationMxRows(rows: { source: string; values: Map<string, st
   });
 }
 
-/** A part of a view: a section (ui/cards.ts), its title and a muted note beside it over `nodes`. */
+/** A part of a view: a section (ui/sections.ts), its title and a muted note beside it over `nodes`. */
 export const block = (title: string, nodes: readonly (Node | null | undefined | false)[], note = ''): HTMLElement => section(title, nodes, note).root;
 
 /** filterMatrix on each table of a view (one per section): the section of a table left without a row hides. → the rows shown in all. */

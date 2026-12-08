@@ -6,7 +6,7 @@ import type { PageState } from '../../injected/page-state.ts';
 import type { OdooContext } from '../../odoo/detect.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, sessionInfo } from '../../odoo/reads.ts';
-import { FIELDS } from '../../ui/cards.ts';
+import { FIELDS } from '../../ui/parts.ts';
 import { copyable, empty, errBox, loading, odooLink, pill } from '../../ui/components.ts';
 import { filterBar } from '../../ui/parts.ts';
 import { templates } from '../../ui/template.ts';

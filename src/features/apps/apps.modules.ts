@@ -3,7 +3,7 @@
 // (apps.module.ts). Modules are picked by their box, by typing names then Enter (sale; stock), or as "this screen's
 // modules"; the picked ones get Activate (Update Apps List, then install with dependencies), Upgrade, Open Forms.
 import { N_, _t } from '../../i18n/i18n.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { odooLink } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, filterBar, note, text } from '../../ui/parts.ts';

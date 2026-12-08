@@ -87,7 +87,7 @@
 <template data-tpl="table-pane">
   <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
 </template>
-<!-- A view's main column and its aside (cards.ts → split): what explains or fixes the answer, beside its tables. -->
+<!-- A view's main column and its aside (sections.ts → split): what explains or fixes the answer, beside its tables. -->
 <template data-tpl="split">
   <div class="split" data-ref="root"><div class="split-main" data-ref="main"></div><aside class="split-aside"><div class="split-inner" data-ref="inner"></div></aside></div>
 </template>
@@ -143,7 +143,7 @@
     </div>
   </div>
 </template>
-<!-- Code to read, painted as the editor paints it (editor.ts → codeView): no textarea, the <pre> itself is read; a
+<!-- Code to read, painted as the editor paints it (code-view.ts → codeView): no textarea, the <pre> itself is read; a
      long one, a page at a time, the note under it saying how many lines are painted. -->
 <template data-tpl="code-view">
   <div class="editor code-view" data-ref="root">
@@ -153,11 +153,11 @@
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
 </template>
-<!-- A part of a pane that folds (cards.ts → fold): its name, a count, its body built on the first opening. -->
+<!-- A part of a pane that folds (sections.ts → fold): its name, a count, its body built on the first opening. -->
 <template data-tpl="fold-part">
   <details class="fold" data-ref="details"><summary><span data-ref="title"></span><span class="muted" data-ref="count"></span></summary><div class="fold-body" data-ref="body"></div></details>
 </template>
-<!-- A fold's chevron, in the gutter of the line opening it (editor.ts → codeView with fold): aria-expanded, its name
+<!-- A fold's chevron, in the gutter of the line opening it (code-view.ts → codeView with fold): aria-expanded, its name
      (Fold, Unfold) set with its tooltip. -->
 <template data-tpl="fold">
   <button type="button" class="code-fold" data-icon="chevron-down" data-ref="button"></button>
@@ -175,7 +175,7 @@
   <span data-ref="tok"></span>
 </template>
 
-<!-- A JSON value to read (json-view.ts): a tree whose arrays and objects fold, coloured like code (tok-* classes). -->
+<!-- A JSON value to read (json.ts): a tree whose arrays and objects fold, coloured like code (tok-* classes). -->
 <template data-tpl="json">
   <div class="json" data-ref="json"></div>
 </template>
@@ -196,11 +196,11 @@
   <button type="button" class="chip json-more" data-ref="button"></button>
 </template>
 
-<!-- A section (cards.ts → section): its title line (its title, a muted note beside it), then its body. -->
+<!-- A section (sections.ts → section): its title line (its title, a muted note beside it), then its body. -->
 <template data-tpl="section">
   <section class="section" data-ref="root"><div class="section-head" data-ref="head"><h3 data-ref="title"></h3><span class="section-note" data-ref="note"></span></div><div class="section-body" data-ref="body"></div></section>
 </template>
-<!-- A section that folds (cards.ts → part, block), by its title line: its title, a one-line summary, its tools
+<!-- A section that folds (sections.ts → part, block), by its title line: its title, a one-line summary, its tools
      (segmented control, search), which work folded too and don't fold it. -->
 <template data-tpl="part">
   <details class="section" data-ref="part">
@@ -288,11 +288,11 @@
   <div class="note" data-ref="text"></div>
 </template>
 
-<!-- A Python expression to read (domain-view.ts → pyCode): coloured tokens, lines kept. -->
+<!-- A Python expression to read (domain.ts → pyCode): coloured tokens, lines kept. -->
 <template data-tpl="code-plain">
   <pre class="code-plain" data-ref="code"></pre>
 </template>
-<!-- An evaluated domain as a tree (domain-view.ts → domainView): all of / any of / not, then its terms; a term: field,
+<!-- An evaluated domain as a tree (domain.ts → domainView): all of / any of / not, then its terms; a term: field,
      operator, value. -->
 <template data-tpl="dom-group">
   <div class="dom-group" data-ref="group"><span class="dom-op" data-ref="op"></span><div class="dom-children" data-ref="children"></div></div>

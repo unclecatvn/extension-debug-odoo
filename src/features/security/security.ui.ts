@@ -4,7 +4,7 @@ import { N_, translateDom, _t } from '../../i18n/i18n.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
 import { errBox, marks, pill, type PillKind } from '../../ui/components.ts';
-import { domainView, pyCode } from '../../ui/domain-view.ts';
+import { domainView, pyCode } from '../../ui/domain.ts';
 import { templates } from '../../ui/template.ts';
 import { matrix, symbol, type MxSection } from '../../ui/matrix.ts';
 import { tip } from '../../ui/tooltip.ts';

@@ -4,8 +4,8 @@
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { groupNames } from '../../odoo/reads.ts';
-import { fill, part } from '../../ui/cards.ts';
-import { xmlCode, xmlInline, type CodeBlock, type LineMark } from '../../ui/code.ts';
+import { fill, part } from '../../ui/sections.ts';
+import { xmlCode, xmlInline, type CodeBlock, type LineMark } from '../../ui/code-view.ts';
 import { copyable, details, odooLink, pill, withCopy } from '../../ui/components.ts';
 import { expandable, masterDetail, openByDefault, WIDE } from '../../ui/lists.ts';
 import { fieldSteps, moduleOf, specsOf, type ViewSummary } from './arch.logic.ts';

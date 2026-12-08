@@ -4,7 +4,7 @@
 // "Apply Scheduled Upgrades" wizard (base.module.upgrade, same in 18.0 / 19.0 / 20.0).
 import { N_, _t, plural } from '../../i18n/i18n.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { empty } from '../../ui/components.ts';
 import { box, button, frag, note, row } from '../../ui/parts.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';

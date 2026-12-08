@@ -12,9 +12,9 @@ import type { FieldInfo, FieldsGet } from '../../odoo/models.ts';
 import { copyFlash } from '../../ui/clipboard.ts';
 import { errBox, icon, marks, pill, pre } from '../../ui/components.ts';
 import { menu, menuButton } from '../../ui/menu.ts';
-import { codeView } from '../../ui/editor.ts';
-import { jsonTokens } from '../../ui/json.ts';
-import { jsonView } from '../../ui/json-view.ts';
+import { codeView } from '../../ui/code-view.ts';
+import { jsonTokens } from '../../ui/json.logic.ts';
+import { jsonView } from '../../ui/json.ts';
 import { tip } from '../../ui/tooltip.ts';
 import type { RunResult } from './code.injected.ts';
 import {
@@ -221,7 +221,7 @@ export async function valueView(v: unknown, f: Fmt, snapshot = false): Promise<V
   return { body: r.box, what, model, tools: valueTools(v, r.body, json, rows) };
 }
 
-/** The value's JSON as code to read (ui/editor.ts → codeView): numbered, coloured as the editor colours code (a key as
+/** The value's JSON as code to read (ui/code-view.ts → codeView): numbered, coloured as the editor colours code (a key as
  * a property), its indent guides, its arrays and objects folding; painted PAGE lines at a time as the pane scrolls
  * down, so a big value opens at once. */
 const jsonCode = (v: unknown) => codeView(jsonToRead(v), 'JSON', (t) => jsonTokens(t).map(([type, s]) => [type === 'fn' ? 'prop' : type, s] as const), null, { page: PAGE, fold: true });

@@ -6,7 +6,7 @@
 import { exec } from '../../extension/run-in-tab.ts';
 import { N_, _t } from '../../i18n/i18n.ts';
 import { pageReload } from '../../injected/navigation.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { errBox } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, filterBar, frag, note, row } from '../../ui/parts.ts';

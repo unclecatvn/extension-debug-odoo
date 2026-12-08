@@ -2,7 +2,7 @@
 // or an <xpath expr="…"> with a position), each changing its parent's arch; a base view places elements. From that:
 // a one-line summary of each view (View inheritance) and the steps a field goes through (Inspect a
 // field). Same rules on 18.0 and 19.0 (ir.ui.view inheritance). Tested by tests/unit/features/view/arch.logic.test.ts.
-import { walk, xmlTree, type XmlElement } from '../../ui/xml.ts';
+import { walk, xmlTree, type XmlElement } from '../../ui/xml.logic.ts';
 
 export type Position = 'after' | 'before' | 'inside' | 'replace' | 'attributes' | 'move';
 const POSITIONS = new Set<string>(['after', 'before', 'inside', 'replace', 'attributes', 'move']);

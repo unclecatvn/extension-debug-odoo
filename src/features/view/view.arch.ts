@@ -2,10 +2,10 @@
 // Collapsible: the code, once everything above has pointed at what to look for. Each view's own arch is in Views that
 // make up this screen.
 import { _t } from '../../i18n/i18n.ts';
-import { block, fill } from '../../ui/cards.ts';
+import { block, fill } from '../../ui/sections.ts';
 import { withCopy } from '../../ui/components.ts';
-import { xmlCode } from '../../ui/code.ts';
-import { prettyXml } from '../../ui/xml.ts';
+import { xmlCode } from '../../ui/code-view.ts';
+import { prettyXml } from '../../ui/xml.logic.ts';
 import type { Composition } from './view.data.ts';
 import { frag, note, segmented } from '../../ui/parts.ts';
 import { tpl } from './view.ui.ts';

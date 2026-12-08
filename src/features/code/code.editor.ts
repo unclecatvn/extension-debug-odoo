@@ -2,7 +2,8 @@
 // (code.logic.ts → smartEdit), in the language chosen.
 import { _t } from '../../i18n/i18n.ts';
 import { withCopy } from '../../ui/components.ts';
-import { codeView, editor, type Editor as BaseEditor } from '../../ui/editor.ts';
+import { codeView } from '../../ui/code-view.ts';
+import { editor, type Editor as BaseEditor } from '../../ui/editor.ts';
 import { smartEdit, tokenize, type Lang } from './code.logic.ts';
 
 /** Replaces text[from, to) of `ta` by `text` the way typing does (one undo step, an `input` event). */
@@ -65,6 +66,6 @@ export function codeEditor(value: string, label: string, lang: Lang): Editor {
   return ed;
 }
 
-/** `code` to read in `lang`, painted as the editor paints it (ui/editor.ts → codeView), `flagged` the line an error names. */
+/** `code` to read in `lang`, painted as the editor paints it (ui/code-view.ts → codeView), `flagged` the line an error names. */
 export const readCode = (code: string, label: string, lang: Lang, flagged: number | null = null) =>
   withCopy(codeView(code, label, (text) => tokenize(text, lang), flagged), () => code, _t('Copy the code'));

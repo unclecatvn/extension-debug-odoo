@@ -8,7 +8,7 @@
 // Access Rights (base.group_erp_manager).
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES, type Mode } from '../../odoo/models.ts';
-import { fill, section } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/sections.ts';
 import { copyable } from '../../ui/components.ts';
 import { tablePane } from '../../ui/lists.ts';
 import { box, button, filterBar, note, title } from '../../ui/parts.ts';

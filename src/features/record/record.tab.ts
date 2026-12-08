@@ -10,11 +10,11 @@ import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
-import { block, FIELDS } from '../../ui/cards.ts';
+import { block } from '../../ui/sections.ts';
 import { copyFlash } from '../../ui/clipboard.ts';
 import { breakable, copyable, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
-import { xmlCode } from '../../ui/code.ts';
-import { jsonView } from '../../ui/json-view.ts';
+import { xmlCode } from '../../ui/code-view.ts';
+import { jsonView } from '../../ui/json.ts';
 import { expandable } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
@@ -22,7 +22,7 @@ import { copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJso
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
 import { readValues } from './record.data.ts';
-import { filterBar, kv } from '../../ui/parts.ts';
+import { FIELDS, filterBar, kv } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
 let panel: PanelContext | null = null;

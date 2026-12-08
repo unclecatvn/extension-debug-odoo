@@ -1238,7 +1238,7 @@ msgstr "Khi bật, kết quả nằm dưới code; khi tắt, nằm bên cạnh.
 msgid "Result below the code"
 msgstr "Kết quả dưới code"
 
-#: src/features/code/code.editor.ts:70
+#: src/features/code/code.editor.ts:71
 msgid "Copy the code"
 msgstr "Copy code"
 
@@ -1435,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s dòng"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s phần tử"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s phần tử"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s khoá"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s khoá"
 
@@ -4947,17 +4947,17 @@ msgstr "Không đọc được phiên bản Odoo (%s)."
 msgid "not %s"
 msgstr "trừ %s"
 
-#: src/ui/cards.ts:136
-msgid "%s field"
-msgstr "%s field"
+#: src/ui/code-view.ts:95
+msgid "Unfold"
+msgstr "Mở rộng"
 
-#: src/ui/cards.ts:136
-msgid "%s fields"
-msgstr "%s field"
+#: src/ui/code-view.ts:95
+msgid "Fold"
+msgstr "Thu gọn"
 
-#: src/ui/cards.ts:136
-msgid "%s of %s fields"
-msgstr "%s / %s field"
+#: src/ui/code-view.ts:121
+msgid "Lines 1–%s of %s"
+msgstr "Dòng 1–%s trên %s"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
@@ -4983,43 +4983,31 @@ msgstr "Huỷ"
 msgid "Open /odoo/%s"
 msgstr "Mở /odoo/%s"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always true"
 msgstr "luôn đúng"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always false"
 msgstr "luôn sai"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "all of"
 msgstr "tất cả"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "any of"
 msgstr "một trong"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "not"
 msgstr "không"
 
-#: src/ui/editor.ts:60
-msgid "Unfold"
-msgstr "Mở rộng"
-
-#: src/ui/editor.ts:60
-msgid "Fold"
-msgstr "Thu gọn"
-
-#: src/ui/editor.ts:86
-msgid "Lines 1–%s of %s"
-msgstr "Dòng 1–%s trên %s"
-
-#: src/ui/json-view.ts:30
+#: src/ui/json.ts:30
 msgid "Show %s more characters"
 msgstr "Hiện thêm %s ký tự"
 
-#: src/ui/json-view.ts:65
+#: src/ui/json.ts:65
 msgid "Show %s more (of %s)"
 msgstr "Hiện thêm %s (trên %s)"
 
@@ -5047,13 +5035,25 @@ msgstr "Chưa rõ: không kiểm tra được"
 msgid "Added by the groups being tried"
 msgstr "Có thêm nhờ các nhóm đang thử"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches “%s”."
 msgstr "Không có gì khớp “%s”."
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches these filters."
 msgstr "Không có gì khớp các bộ lọc này."
+
+#: src/ui/parts.ts:211
+msgid "%s field"
+msgstr "%s field"
+
+#: src/ui/parts.ts:211
+msgid "%s fields"
+msgstr "%s field"
+
+#: src/ui/parts.ts:211
+msgid "%s of %s fields"
+msgstr "%s / %s field"
 
 #: src/ui/search.ts:158
 msgid "No match for “%s”"

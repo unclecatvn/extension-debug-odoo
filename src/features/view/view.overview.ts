@@ -3,7 +3,7 @@
 // fields, the other views of the action.
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
-import { fill, part } from '../../ui/cards.ts';
+import { fill, part } from '../../ui/sections.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import type { FormFields } from './view.injected.ts';
 import { moduleOf } from './arch.logic.ts';

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { prettyXml, xmlTokens } from '../../../src/ui/xml.ts';
+import { prettyXml, xmlTokens } from '../../../src/ui/xml.logic.ts';
 
 const arch = `<form string="Order"><!-- note -->
   <field name="amount" invisible="amount > 0 and state != 'draft'"
@@ -32,7 +32,7 @@ test('pretty: one element per line, short texts inline, attributes on one line, 
 });
 
 test('element tree: nesting, attributes, own text, lines', async () => {
-  const { xmlTree, walk } = await import('../../../src/ui/xml.ts');
+  const { xmlTree, walk } = await import('../../../src/ui/xml.logic.ts');
   const t = xmlTree(`<data>
   <field name="a" position="attributes">
     <attribute name="invisible">x &gt; 1</attribute>

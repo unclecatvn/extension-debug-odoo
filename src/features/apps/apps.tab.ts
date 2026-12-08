@@ -7,7 +7,7 @@
 // (base.group_system), as the Apps menu. 18.0 / 19.0: the uninstall wizard and the waiting modules (odoo/adapter.ts).
 import { _t } from '../../i18n/i18n.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { note, viewShell } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { readCompanyCountries, readDependencies, readDiskVersions, readModules } from './apps.data.ts';

@@ -1,8 +1,7 @@
 // What the tabs are built with: buttons, boxes and rows, text, links, names and their values, notes, segmented
-// controls, the sub-nav and the view it shows, the filter bar (a tab's sections: cards.ts; the search field:
+// controls, the sub-nav and the view it shows, the filter bar (a tab's sections: sections.ts; the search field:
 // search.ts). Markup in components.tpl.html, styles in panel.css.
-import { _t } from '../i18n/i18n.ts';
-import { countOf, type Count } from './cards.ts';
+import { N_, _t, plural } from '../i18n/i18n.ts';
 import { marks, tpl } from './components.ts';
 import { roving } from './dom.ts';
 import { searchField, type SearchField, type TextSearch } from './search.ts';
@@ -44,7 +43,7 @@ export function link(label: string, href: string, hint = '', cls = ''): HTMLAnch
 }
 
 /** A sub-title inside a section or a pane (docs/UI.md → Type: `--fs-sm`, the text's colour; a section's own title is
- * its title line, cards.ts → section). */
+ * its title line, sections.ts → section). */
 export function title(value: string): HTMLHeadingElement {
   const { title: t } = tpl('sub-title', { title: HTMLHeadingElement }).refs;
   t.textContent = value;
@@ -207,3 +206,10 @@ export function frag(...nodes: (Node | null | undefined | false)[]): DocumentFra
   return f;
 }
 
+/** What a filter bar counts, as N_() literals: one, many, and some of many ("%s of %s fields"). */
+export type Count = readonly [one: string, many: string, some: string];
+export const FIELDS: Count = [N_('%s field'), N_('%s fields'), N_('%s of %s fields')];
+
+/** A count's one wording (docs/UI.md → A tab's skeleton): "12 fields", or "3 of 12 fields" while some are filtered out. */
+export const countOf = (shown: number, total: number, [one, many, some]: Count) =>
+  shown === total ? plural(total, one, many) : _t(some, shown, total);

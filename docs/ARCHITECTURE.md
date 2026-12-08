@@ -52,7 +52,7 @@ src/
                                debug-mode, navigation
   extension/                   talking to Chrome: run-in-tab, page-cache, settings, cookies
   ui/                          the panel's UI kit (what it must look like: UI.md): template.ts, components.ts +
-                               components.tpl.html, parts.ts, lists.ts, matrix.ts, cards.ts, dialog.ts, menu.ts, tooltip.ts,
+                               components.tpl.html, parts.ts, lists.ts, matrix.ts, sections.ts, dialog.ts, menu.ts, tooltip.ts,
                                panel.css, form-state.ts, dom.ts
   i18n/                        _t(), .po loading
   contracts/                   what every context shares: json.ts, messages.ts (pure)

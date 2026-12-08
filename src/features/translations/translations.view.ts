@@ -4,7 +4,7 @@
 // Settings (base.group_system).
 import { _t } from '../../i18n/i18n.ts';
 import { isAccessError } from '../../odoo/rpc.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { matrix } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';
 import { updateTranslations, viewsOf, viewTerms } from './translations.data.ts';

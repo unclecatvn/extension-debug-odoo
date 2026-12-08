@@ -1,6 +1,6 @@
 // Apps tab: the pieces its views share. Markup: apps.tpl.html. Tables: ui/matrix.ts.
 import { N_, translateDom, _t } from '../../i18n/i18n.ts';
-import { fold as foldPart } from '../../ui/cards.ts';
+import { fold as foldPart } from '../../ui/sections.ts';
 import { errBox, pill } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
@@ -11,7 +11,7 @@ import { searchField, type SearchField } from '../../ui/search.ts';
 
 export const tpl = templates(html, translateDom);
 
-/** A part of the module opened (cards.ts → fold), remembered per part. */
+/** A part of the module opened (sections.ts → fold), remembered per part. */
 export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>
   foldPart(`apps:module-${key}`, name, count, build, open);
 

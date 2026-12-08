@@ -9,7 +9,7 @@ import { cached } from '../../extension/page-cache.ts';
 import { execOrError, isExecError, NO_ANSWER } from '../../extension/run-in-tab.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { copyable, empty, errBox, odooLink } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { leaveFullScreen } from '../../ui/window-mode.ts';

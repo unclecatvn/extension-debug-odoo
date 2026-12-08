@@ -1,5 +1,4 @@
 // A tab's sections and filtered lists. Markup in components.tpl.html, styles in panel.css (.section, .toolbar).
-import { N_, _t, plural } from '../i18n/i18n.ts';
 import { errBox, loading, tpl, type Wait } from './components.ts';
 import { readJson, writeJson } from './form-state.ts';
 import { stickyAbove } from './lists.ts';
@@ -130,11 +129,3 @@ export function block(parent: HTMLElement, key: string, title: string, fn: Build
   p.lazy(() => fill(p.body, fn, wait));
   return p.part;
 }
-
-/** What a filter bar counts, as N_() literals: one, many, and some of many ("%s of %s fields"). */
-export type Count = readonly [one: string, many: string, some: string];
-export const FIELDS: Count = [N_('%s field'), N_('%s fields'), N_('%s of %s fields')];
-
-/** A count's one wording (docs/UI.md → A tab's skeleton): "12 fields", or "3 of 12 fields" while some are filtered out. */
-export const countOf = (shown: number, total: number, [one, many, some]: Count) =>
-  shown === total ? plural(total, one, many) : _t(some, shown, total);

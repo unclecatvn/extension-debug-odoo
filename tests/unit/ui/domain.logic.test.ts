@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { domainTree, formatPyDomain, pyTokens } from '../../../src/ui/domain.ts';
+import { domainTree, formatPyDomain, pyTokens } from '../../../src/ui/domain.logic.ts';
 
 test('a domain as written: one term per line, strings and nesting kept', () => {
   assert.equal(formatPyDomain("['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"),

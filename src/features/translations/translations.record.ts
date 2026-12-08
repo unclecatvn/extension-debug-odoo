@@ -4,7 +4,7 @@
 // that language (Odoo shows the English value). A row opens its editor: update_field_translations, the record's write
 // rights. get_field_translations needs only read rights.
 import { _t } from '../../i18n/i18n.ts';
-import { fill } from '../../ui/cards.ts';
+import { fill } from '../../ui/sections.ts';
 import { empty } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { frag, note } from '../../ui/parts.ts';

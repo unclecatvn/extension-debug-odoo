@@ -1238,7 +1238,7 @@ msgstr "Di bawah kode saat ditekan, di sampingnya jika tidak. Atau seret hasil m
 msgid "Result below the code"
 msgstr "Hasil di bawah kode"
 
-#: src/features/code/code.editor.ts:70
+#: src/features/code/code.editor.ts:71
 msgid "Copy the code"
 msgstr "Salin kode"
 
@@ -1435,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s baris"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s item"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s item"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s kunci"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s kunci"
 
@@ -4947,17 +4947,17 @@ msgstr "Tidak dapat membaca versi Odoo (%s)."
 msgid "not %s"
 msgstr "bukan %s"
 
-#: src/ui/cards.ts:136
-msgid "%s field"
-msgstr "%s field"
+#: src/ui/code-view.ts:95
+msgid "Unfold"
+msgstr "Buka lipatan"
 
-#: src/ui/cards.ts:136
-msgid "%s fields"
-msgstr "%s field"
+#: src/ui/code-view.ts:95
+msgid "Fold"
+msgstr "Lipat"
 
-#: src/ui/cards.ts:136
-msgid "%s of %s fields"
-msgstr "%s dari %s field"
+#: src/ui/code-view.ts:121
+msgid "Lines 1–%s of %s"
+msgstr "Baris 1–%s dari %s"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
@@ -4983,43 +4983,31 @@ msgstr "Batal"
 msgid "Open /odoo/%s"
 msgstr "Buka /odoo/%s"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always true"
 msgstr "selalu benar"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always false"
 msgstr "selalu salah"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "all of"
 msgstr "semua dari"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "any of"
 msgstr "salah satu dari"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "not"
 msgstr "bukan"
 
-#: src/ui/editor.ts:60
-msgid "Unfold"
-msgstr "Buka lipatan"
-
-#: src/ui/editor.ts:60
-msgid "Fold"
-msgstr "Lipat"
-
-#: src/ui/editor.ts:86
-msgid "Lines 1–%s of %s"
-msgstr "Baris 1–%s dari %s"
-
-#: src/ui/json-view.ts:30
+#: src/ui/json.ts:30
 msgid "Show %s more characters"
 msgstr "Tampilkan %s karakter lagi"
 
-#: src/ui/json-view.ts:65
+#: src/ui/json.ts:65
 msgid "Show %s more (of %s)"
 msgstr "Tampilkan %s lagi (dari %s)"
 
@@ -5047,13 +5035,25 @@ msgstr "Tidak diketahui: tidak dapat diperiksa"
 msgid "Added by the groups being tried"
 msgstr "Ditambahkan oleh grup yang sedang dicoba"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches “%s”."
 msgstr "Tidak ada yang cocok dengan “%s”."
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches these filters."
 msgstr "Tidak ada yang cocok dengan filter ini."
+
+#: src/ui/parts.ts:211
+msgid "%s field"
+msgstr "%s field"
+
+#: src/ui/parts.ts:211
+msgid "%s fields"
+msgstr "%s field"
+
+#: src/ui/parts.ts:211
+msgid "%s of %s fields"
+msgstr "%s dari %s field"
 
 #: src/ui/search.ts:158
 msgid "No match for “%s”"

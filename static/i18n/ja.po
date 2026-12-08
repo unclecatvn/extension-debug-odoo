@@ -1238,7 +1238,7 @@ msgstr "押すとコードの下、押さないと横に表示。結果のタブ
 msgid "Result below the code"
 msgstr "結果をコードの下に表示"
 
-#: src/features/code/code.editor.ts:70
+#: src/features/code/code.editor.ts:71
 msgid "Copy the code"
 msgstr "コードをコピー"
 
@@ -1435,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s 行"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s 個の要素"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s 個の要素"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s 個のキー"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s 個のキー"
 
@@ -4947,17 +4947,17 @@ msgstr "Odoo のバージョンを読み取れません（%s）。"
 msgid "not %s"
 msgstr "%s 以外"
 
-#: src/ui/cards.ts:136
-msgid "%s field"
-msgstr "%s 個のフィールド"
+#: src/ui/code-view.ts:95
+msgid "Unfold"
+msgstr "展開"
 
-#: src/ui/cards.ts:136
-msgid "%s fields"
-msgstr "%s 個のフィールド"
+#: src/ui/code-view.ts:95
+msgid "Fold"
+msgstr "折りたたむ"
 
-#: src/ui/cards.ts:136
-msgid "%s of %s fields"
-msgstr "%s/%s 個のフィールド"
+#: src/ui/code-view.ts:121
+msgid "Lines 1–%s of %s"
+msgstr "1–%s 行目（全 %s 行）"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
@@ -4983,43 +4983,31 @@ msgstr "キャンセル"
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s を開く"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always true"
 msgstr "常に真"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always false"
 msgstr "常に偽"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "all of"
 msgstr "すべて満たす"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "any of"
 msgstr "いずれかを満たす"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "not"
 msgstr "否定"
 
-#: src/ui/editor.ts:60
-msgid "Unfold"
-msgstr "展開"
-
-#: src/ui/editor.ts:60
-msgid "Fold"
-msgstr "折りたたむ"
-
-#: src/ui/editor.ts:86
-msgid "Lines 1–%s of %s"
-msgstr "1–%s 行目（全 %s 行）"
-
-#: src/ui/json-view.ts:30
+#: src/ui/json.ts:30
 msgid "Show %s more characters"
 msgstr "さらに %s 文字を表示"
 
-#: src/ui/json-view.ts:65
+#: src/ui/json.ts:65
 msgid "Show %s more (of %s)"
 msgstr "さらに %s 件を表示（全 %s 件）"
 
@@ -5047,13 +5035,25 @@ msgstr "不明：確認できません"
 msgid "Added by the groups being tried"
 msgstr "試行中のグループで追加"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches “%s”."
 msgstr "「%s」に一致するものはありません。"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches these filters."
 msgstr "これらの絞り込みに一致するものはありません。"
+
+#: src/ui/parts.ts:211
+msgid "%s field"
+msgstr "%s 個のフィールド"
+
+#: src/ui/parts.ts:211
+msgid "%s fields"
+msgstr "%s 個のフィールド"
+
+#: src/ui/parts.ts:211
+msgid "%s of %s fields"
+msgstr "%s/%s 個のフィールド"
 
 #: src/ui/search.ts:158
 msgid "No match for “%s”"

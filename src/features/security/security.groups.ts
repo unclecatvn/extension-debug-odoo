@@ -11,7 +11,7 @@
 import type { Json } from '../../contracts/json.ts';
 import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
-import { fill, part, section } from '../../ui/cards.ts';
+import { fill, part, section } from '../../ui/sections.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type Cell, type MxRow } from '../../ui/matrix.ts';
 import { box, button, filterBar, frag, note, plainList, segmented, title } from '../../ui/parts.ts';
@@ -169,7 +169,7 @@ export function groupsView(body: HTMLElement, c: SecurityCtx) {
 
 const legend = (text: string) => { const n = note(text); n.classList.add('legend'); return n; };
 
-/** A part of the group opened: a section folding by its title line (cards.ts → part), folded unless the user left it
+/** A part of the group opened: a section folding by its title line (sections.ts → part), folded unless the user left it
  * open last time (remembered per part), its content built on the first opening. */
 function fold(key: string, name: string, count: string, build: () => Node | Promise<Node>): HTMLElement {
   const p = part(box(), key, name, false, `security:group-${key}`); // put in the pane's box by the caller, in its order

@@ -1,6 +1,6 @@
 // Perf tab: the pieces its parts share. Markup: perf.tpl.html. Tables: ui/matrix.ts.
 import { _t, translateDom } from '../../i18n/i18n.ts';
-import { fold as foldPart } from '../../ui/cards.ts';
+import { fold as foldPart } from '../../ui/sections.ts';
 import { copyButton } from '../../ui/components.ts';
 import { templates } from '../../ui/template.ts';
 import { tip } from '../../ui/tooltip.ts';
@@ -22,7 +22,7 @@ export function total(value: string, label: string, hint = ''): HTMLSpanElement 
   return r.box;
 }
 
-/** A part of the request opened (cards.ts → fold), remembered per part. */
+/** A part of the request opened (sections.ts → fold), remembered per part. */
 export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>
   foldPart(`perf:${key}`, name, count, build, open);
 

@@ -1238,7 +1238,7 @@ msgstr "أسفل الكود عند الضغط، وبجانبه عند عدمه. 
 msgid "Result below the code"
 msgstr "النتيجة أسفل الكود"
 
-#: src/features/code/code.editor.ts:70
+#: src/features/code/code.editor.ts:71
 msgid "Copy the code"
 msgstr "نسخ الشيفرة"
 
@@ -1435,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s صفوف"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s عنصر"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s عناصر"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s مفتاح"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s مفاتيح"
 
@@ -4947,17 +4947,17 @@ msgstr "تعذّرت قراءة إصدار Odoo (%s)."
 msgid "not %s"
 msgstr "ليس في %s"
 
-#: src/ui/cards.ts:136
-msgid "%s field"
-msgstr "%s حقل"
+#: src/ui/code-view.ts:95
+msgid "Unfold"
+msgstr "توسيع"
 
-#: src/ui/cards.ts:136
-msgid "%s fields"
-msgstr "%s حقول"
+#: src/ui/code-view.ts:95
+msgid "Fold"
+msgstr "طيّ"
 
-#: src/ui/cards.ts:136
-msgid "%s of %s fields"
-msgstr "%s من %s حقول"
+#: src/ui/code-view.ts:121
+msgid "Lines 1–%s of %s"
+msgstr "الأسطر 1–%s من %s"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
@@ -4983,43 +4983,31 @@ msgstr "إلغاء"
 msgid "Open /odoo/%s"
 msgstr "فتح /odoo/%s"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always true"
 msgstr "صحيح دائمًا"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always false"
 msgstr "خاطئ دائمًا"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "all of"
 msgstr "جميع ما يلي"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "any of"
 msgstr "أيٌّ مما يلي"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "not"
 msgstr "ليس"
 
-#: src/ui/editor.ts:60
-msgid "Unfold"
-msgstr "توسيع"
-
-#: src/ui/editor.ts:60
-msgid "Fold"
-msgstr "طيّ"
-
-#: src/ui/editor.ts:86
-msgid "Lines 1–%s of %s"
-msgstr "الأسطر 1–%s من %s"
-
-#: src/ui/json-view.ts:30
+#: src/ui/json.ts:30
 msgid "Show %s more characters"
 msgstr "عرض %s أحرف أخرى"
 
-#: src/ui/json-view.ts:65
+#: src/ui/json.ts:65
 msgid "Show %s more (of %s)"
 msgstr "عرض %s أخرى (من %s)"
 
@@ -5047,13 +5035,25 @@ msgstr "غير معروف: تعذّر التحقق"
 msgid "Added by the groups being tried"
 msgstr "أضافتها المجموعات قيد التجربة"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches “%s”."
 msgstr "لا شيء يطابق “%s”."
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches these filters."
 msgstr "لا شيء يطابق هذه المرشحات."
+
+#: src/ui/parts.ts:211
+msgid "%s field"
+msgstr "%s حقل"
+
+#: src/ui/parts.ts:211
+msgid "%s fields"
+msgstr "%s حقول"
+
+#: src/ui/parts.ts:211
+msgid "%s of %s fields"
+msgstr "%s من %s حقول"
 
 #: src/ui/search.ts:158
 msgid "No match for “%s”"

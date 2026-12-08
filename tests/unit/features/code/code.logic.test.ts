@@ -4,7 +4,7 @@ import {
   callStats, cleanPythonError, codeKey, columnType, columnsOf, completionAt, dockTarget, jsonToRead, kindOf, lineCol, PRELUDE_LINES, pythonErrorLine, pythonProgram,
   pythonSyntaxError, rankSuggestions, shownType, smartEdit, summaryFit, tokenize, toCsv, toJson, toMarkdown,
 } from '../../../../src/features/code/code.logic.ts';
-import { jsonTokens } from '../../../../src/ui/json.ts';
+import { jsonTokens } from '../../../../src/ui/json.logic.ts';
 
 test('codeKey: one code per Odoo and language', () => {
   assert.equal(codeKey('http://a:8069', 'js'), 'odoo-debug-orm-code:http://a:8069');
@@ -139,7 +139,7 @@ test('jsonToRead: the result\'s JSON view, a long text cut; painted a page at a 
   assert.equal(text.split('\n').length, toJson(rows).split('\n').length, 'one line for one line: the numbers are Copy\'s');
   assert.ok(text.includes(`"image": "${'A'.repeat(1000)}…"`) && !text.includes('A'.repeat(1001)), 'cut to 1000 characters and …');
   assert.equal(jsonToRead({ a: 'short' }), toJson({ a: 'short' }));
-  // ui/editor.ts → codeView tokenizes each page apart: a JSON token never spans lines, so the pages' colours are the whole's
+  // ui/code-view.ts → codeView tokenizes each page apart: a JSON token never spans lines, so the pages' colours are the whole's
   const typed = (tokens: readonly (readonly [string, string])[]) => tokens.filter(([type]) => type).map(([type, t]) => `${type}:${t}`);
   const lines = text.split('\n');
   const paged = Array.from({ length: Math.ceil(lines.length / 7) }, (_, p) => typed(jsonTokens(lines.slice(p * 7, p * 7 + 7).join('\n')))).flat();

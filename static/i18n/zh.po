@@ -1238,7 +1238,7 @@ msgstr "按下时在代码下方，否则在旁边。也可以拖动结果的标
 msgid "Result below the code"
 msgstr "结果显示在代码下方"
 
-#: src/features/code/code.editor.ts:70
+#: src/features/code/code.editor.ts:71
 msgid "Copy the code"
 msgstr "复制代码"
 
@@ -1435,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s 行"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s 项"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s 项"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s 个键"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s 个键"
 
@@ -4947,17 +4947,17 @@ msgstr "无法读取 Odoo 版本 (%s)。"
 msgid "not %s"
 msgstr "非 %s"
 
-#: src/ui/cards.ts:136
-msgid "%s field"
-msgstr "%s 个字段"
+#: src/ui/code-view.ts:95
+msgid "Unfold"
+msgstr "展开"
 
-#: src/ui/cards.ts:136
-msgid "%s fields"
-msgstr "%s 个字段"
+#: src/ui/code-view.ts:95
+msgid "Fold"
+msgstr "折叠"
 
-#: src/ui/cards.ts:136
-msgid "%s of %s fields"
-msgstr "%s / %s 个字段"
+#: src/ui/code-view.ts:121
+msgid "Lines 1–%s of %s"
+msgstr "第 1–%s 行，共 %s 行"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
@@ -4983,43 +4983,31 @@ msgstr "取消"
 msgid "Open /odoo/%s"
 msgstr "打开 /odoo/%s"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always true"
 msgstr "恒为真"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always false"
 msgstr "恒为假"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "all of"
 msgstr "全部满足"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "any of"
 msgstr "任一满足"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "not"
 msgstr "非"
 
-#: src/ui/editor.ts:60
-msgid "Unfold"
-msgstr "展开"
-
-#: src/ui/editor.ts:60
-msgid "Fold"
-msgstr "折叠"
-
-#: src/ui/editor.ts:86
-msgid "Lines 1–%s of %s"
-msgstr "第 1–%s 行，共 %s 行"
-
-#: src/ui/json-view.ts:30
+#: src/ui/json.ts:30
 msgid "Show %s more characters"
 msgstr "再显示 %s 个字符"
 
-#: src/ui/json-view.ts:65
+#: src/ui/json.ts:65
 msgid "Show %s more (of %s)"
 msgstr "再显示 %s 个（共 %s 个）"
 
@@ -5047,13 +5035,25 @@ msgstr "未知：无法检查"
 msgid "Added by the groups being tried"
 msgstr "由试用中的群组新增"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches “%s”."
 msgstr "没有与“%s”匹配的内容。"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches these filters."
 msgstr "没有与这些筛选条件匹配的内容。"
+
+#: src/ui/parts.ts:211
+msgid "%s field"
+msgstr "%s 个字段"
+
+#: src/ui/parts.ts:211
+msgid "%s fields"
+msgstr "%s 个字段"
+
+#: src/ui/parts.ts:211
+msgid "%s of %s fields"
+msgstr "%s / %s 个字段"
 
 #: src/ui/search.ts:158
 msgid "No match for “%s”"

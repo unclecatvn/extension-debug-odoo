@@ -1238,7 +1238,7 @@ msgstr "Gedrückt unter dem Code, sonst daneben. Oder das Ergebnis an seiner Tab
 msgid "Result below the code"
 msgstr "Ergebnis unter dem Code"
 
-#: src/features/code/code.editor.ts:70
+#: src/features/code/code.editor.ts:71
 msgid "Copy the code"
 msgstr "Code kopieren"
 
@@ -1435,26 +1435,26 @@ msgid "%s rows"
 msgstr "%s Zeilen"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s Element"
 
 #: src/features/code/code.result.ts:199
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s Elemente"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s Schlüssel"
 
 #: src/features/code/code.result.ts:207
-#: src/ui/editor.ts:67
-#: src/ui/json-view.ts:51
+#: src/ui/code-view.ts:102
+#: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s Schlüssel"
 
@@ -4947,17 +4947,17 @@ msgstr "Die Odoo-Version kann nicht gelesen werden (%s)."
 msgid "not %s"
 msgstr "nicht %s"
 
-#: src/ui/cards.ts:136
-msgid "%s field"
-msgstr "%s Feld"
+#: src/ui/code-view.ts:95
+msgid "Unfold"
+msgstr "Ausklappen"
 
-#: src/ui/cards.ts:136
-msgid "%s fields"
-msgstr "%s Felder"
+#: src/ui/code-view.ts:95
+msgid "Fold"
+msgstr "Einklappen"
 
-#: src/ui/cards.ts:136
-msgid "%s of %s fields"
-msgstr "%s von %s Feldern"
+#: src/ui/code-view.ts:121
+msgid "Lines 1–%s of %s"
+msgstr "Zeilen 1–%s von %s"
 
 #: src/ui/components.tpl.html:33
 msgid "Traceback"
@@ -4983,43 +4983,31 @@ msgstr "Abbrechen"
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s öffnen"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always true"
 msgstr "immer wahr"
 
-#: src/ui/domain-view.ts:29
+#: src/ui/domain.ts:29
 msgid "always false"
 msgstr "immer falsch"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "all of"
 msgstr "alle von"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "any of"
 msgstr "eine von"
 
-#: src/ui/domain-view.ts:34
+#: src/ui/domain.ts:34
 msgid "not"
 msgstr "nicht"
 
-#: src/ui/editor.ts:60
-msgid "Unfold"
-msgstr "Ausklappen"
-
-#: src/ui/editor.ts:60
-msgid "Fold"
-msgstr "Einklappen"
-
-#: src/ui/editor.ts:86
-msgid "Lines 1–%s of %s"
-msgstr "Zeilen 1–%s von %s"
-
-#: src/ui/json-view.ts:30
+#: src/ui/json.ts:30
 msgid "Show %s more characters"
 msgstr "%s weitere Zeichen anzeigen"
 
-#: src/ui/json-view.ts:65
+#: src/ui/json.ts:65
 msgid "Show %s more (of %s)"
 msgstr "%s weitere anzeigen (von %s)"
 
@@ -5047,13 +5035,25 @@ msgstr "Unbekannt: konnte nicht geprüft werden"
 msgid "Added by the groups being tried"
 msgstr "Durch die getesteten Gruppen hinzugefügt"
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches “%s”."
 msgstr "Nichts passt zu „%s“."
 
-#: src/ui/parts.ts:175
+#: src/ui/parts.ts:174
 msgid "Nothing matches these filters."
 msgstr "Nichts passt zu diesen Filtern."
+
+#: src/ui/parts.ts:211
+msgid "%s field"
+msgstr "%s Feld"
+
+#: src/ui/parts.ts:211
+msgid "%s fields"
+msgstr "%s Felder"
+
+#: src/ui/parts.ts:211
+msgid "%s of %s fields"
+msgstr "%s von %s Feldern"
 
 #: src/ui/search.ts:158
 msgid "No match for “%s”"

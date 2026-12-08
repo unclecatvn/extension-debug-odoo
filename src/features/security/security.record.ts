@@ -8,7 +8,7 @@
 // groups that would allow what is refused (fewest first, what each allows, what else it opens).
 import { MODES } from '../../odoo/models.ts';
 import { _t } from '../../i18n/i18n.ts';
-import { fill, section } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/sections.ts';
 import { copyable, pill } from '../../ui/components.ts';
 import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';

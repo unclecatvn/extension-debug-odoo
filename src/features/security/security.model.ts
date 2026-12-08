@@ -7,7 +7,7 @@ import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { MODES } from '../../odoo/models.ts';
 import { groupIds, groupNames } from '../../odoo/reads.ts';
-import { fill, section } from '../../ui/cards.ts';
+import { fill, section } from '../../ui/sections.ts';
 import { copyable } from '../../ui/components.ts';
 import { split } from '../../ui/lists.ts';
 import { frag, note } from '../../ui/parts.ts';

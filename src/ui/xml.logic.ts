@@ -1,5 +1,5 @@
 // XML for reading: tokens to colour (code.ts renders them) and a re-indentation for archs Odoo returns already combined.
-// Pure: tested by tests/unit/ui/xml.test.ts. Attribute values may hold '>' (invisible="amount > 0"), tags may span lines.
+// Pure: tested by tests/unit/ui/xml.logic.test.ts. Attribute values may hold '>' (invisible="amount > 0"), tags may span lines.
 
 export type XmlTokenType = 'punct' | 'tag' | 'attr' | 'value' | 'comment' | 'text';
 export interface XmlToken { type: XmlTokenType; text: string }

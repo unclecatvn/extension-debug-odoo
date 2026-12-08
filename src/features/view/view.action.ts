@@ -2,7 +2,7 @@
 // itself is understood.
 import { _t } from '../../i18n/i18n.ts';
 import type { PageState } from '../../injected/page-state.ts';
-import { block } from '../../ui/cards.ts';
+import { block } from '../../ui/sections.ts';
 import { details, odooLink, pre } from '../../ui/components.ts';
 import { actionRef, actionXmlId, menusOf } from './view.data.ts';
 import { frag, kv, note } from '../../ui/parts.ts';
