@@ -8,8 +8,8 @@ Odoo's developer mode shows what is on the screen. Odoo Debug shows why: which m
 - Odoo versions: 18, 19 and 20, detected on each page, on any domain (Odoo.sh, on-premise, localhost). Odoo 17 and earlier are not supported.
 - Browsers: Chrome, Edge, Brave and other Chromium browsers (Manifest V3). Firefox and Safari are not supported.
 - Languages: Arabic, German, English, Spanish, French, Indonesian, Japanese, Portuguese (Brazil), Vietnamese, Simplified Chinese.
-- Privacy: no backend, no analytics, no tracking. It talks only to the Odoo server of the current tab, with the user's own session. Every tab only reads unless the user asks for a write.
-- Install: add it from the Chrome Web Store, open an Odoo page while logged in, click the round button at the bottom right or press Alt+Shift+O. Alt+Shift+D turns Odoo's debug mode on or off.
+- Privacy: no backend, no analytics, no tracking. It talks only to the Odoo server of the current tab, with the user's own session. Every tab only reads unless the user asks for a write; Code is read-only or a dry run by default.
+- Install: add it from the Chrome Web Store, open an Odoo page while logged in, click the round button at the bottom right or press Alt+Shift+O. The panel floats, docks to the side, fills the screen or opens in its own window. Alt+Shift+D turns Odoo's debug mode on or off.
 
 ## The nine tabs
 
@@ -21,7 +21,7 @@ Odoo's developer mode shows what is on the screen. Odoo Debug shows why: which m
 - Apps: every module an install would bring, auto-installs included.
 - Menus: technical screens (models, views, rules, crons) one click away.
 - Perf: profiles a request with Odoo's profiler, flags N+1 queries and the line running them.
-- Code: dry-run Python or JavaScript; nothing is saved.
+- Code: an IDE-style console with console.py and console.js; read-only or a dry run by default, so nothing is saved unless you allow writes.
 
 ## Links
 
