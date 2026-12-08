@@ -5,17 +5,21 @@
   <button type="button" role="radio" aria-checked="false" data-ref="button"></button>
 </template>
 
-<!-- What the page is: host, Odoo version, database, each after its icon (ui/panel.css), the full value on hover. -->
-<template data-tpl="info">
-  <span class="info" data-ref="info"><span data-ref="text"></span></span>
+<!-- What the page is, under its host: the Odoo version as a tag, the database after its icon; the full value on hover. -->
+<template data-tpl="version">
+  <span class="pill" data-ref="pill"></span>
+</template>
+<template data-tpl="db">
+  <span class="pop-db" data-icon="database" data-ref="db"><span class="mono" data-ref="text"></span></span>
 </template>
 
-<!-- One choice of a list (language, theme). -->
-<template data-tpl="option">
-  <option data-ref="option"></option>
-</template>
-
-<!-- One keyboard shortcut: its keys and what it does ("·" between two: ui/panel.css). -->
+<!-- One keyboard shortcut: what it does at the start, its keys (caps) or "Not set" at the end. -->
 <template data-tpl="shortcut">
-  <span class="shortcut"><kbd data-ref="keys"></kbd> <span data-ref="label"></span></span>
+  <div class="pop-row"><dt data-ref="label"></dt><dd data-ref="keys"></dd></div>
+</template>
+<template data-tpl="combo">
+  <kbd class="pop-combo" data-ref="combo"></kbd>
+</template>
+<template data-tpl="key">
+  <kbd data-ref="key"></kbd>
 </template>

@@ -112,7 +112,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 /* segmented control: a sunken track, the chosen option raised on it (popup: debug mode, language) */
 .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 .seg button { border: 0; background: none; padding: 4px 8px; border-radius: 4px; font-size: var(--fs-sm); font-weight: 400; color: var(--muted); } /* the one on: same weight, so picking moves nothing */
-.seg button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
+.seg button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-1), 0 0 0 1px var(--border); } /* an edge of 3:1: --line vanishes where --surface and --bg are close (One Dark, Solarized Dark) */
 .icon-btn { display: grid; place-items: center; border: 0; background: none; border-radius: var(--r); width: 28px; height: 28px; padding: 0; font-size: 0; color: var(--muted); }
 .icon-btn:disabled { opacity: .4; pointer-events: none; } /* the window buttons, until the panel knows its tab */
 .icon-btn:hover, .seg button:hover:not(.on), .chip:hover { background: var(--hover); color: var(--fg); }
@@ -127,6 +127,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .menu { position-area: block-end span-inline-start; position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; inset: auto; margin: 4px 0;
   min-width: 200px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); box-shadow: var(--shadow-2); }
 .menu:popover-open { display: flex; flex-direction: column; }
+.menu > * { flex: none; } /* a menu that scrolls does not squash its 1px separators */
 .menu [role^=menuitem] { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 4px 8px; border: 0; border-radius: 4px; background: none; color: var(--fg);
   font-size: var(--fs-sm); font-weight: 400; text-align: start; white-space: nowrap; }
 .menu [role^=menuitem] > span { flex: 1; }
@@ -224,15 +225,14 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .json-branch > summary::before, details:not(.section, .sec-who, .json-branch) > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after, .opens-tab::after {
   content: ''; display: inline-block; flex: none; width: var(--ic, 16px); height: var(--ic, 16px); background: currentColor; mask: var(--icon) center / contain no-repeat; vertical-align: middle; }
 .ic { display: inline-flex; vertical-align: middle; margin-inline: 1px; font-size: 0; } /* a mark alone in the content: its character stays in the page, unseen (copied, read aloud) */
-.chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .opens-tab, .popup .info { --ic: 12px; }
+.chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .opens-tab { --ic: 12px; }
 .ic, .chip[data-icon], .copy-btn, a[target=_blank]:empty { --ic: 14px; } /* a small button's icon is a control's, one size down */
 .btn[data-icon]:not(:empty)::before { margin-inline-end: 6px; }
 :is(.chip, .pill)[data-icon]:not(:empty)::before, .pill.lock::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, tbody.foldable .mx-section th::before { margin-inline-end: 4px; }
 .copied::after, a[target=_blank]:not(:empty)::after, .opens-tab::after { margin-inline-start: 4px; } /* the new-tab arrow follows its label, on a link and on a button alike */
 .copied::after { color: var(--ok); }
 [dir=rtl] :is(a[target=_blank], .opens-tab)::after, [dir=rtl] :is([data-icon=external], [data-icon=detach], [data-icon=back], [data-icon=panel-left-close])::before { scale: -1 1; } /* what points flips right to left: out of the page is to the left there, the rail on the right */
-.tabs button::before, .icon-btn::before, .chip.reload::before, .popup .info::before { margin: 0; } /* placed by their own gap, or alone */
-.popup .info::before { color: var(--muted); }
+.tabs button::before, .icon-btn::before, .chip.reload::before { margin: 0; } /* placed by their own gap, or alone */
 [data-icon=record] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/><path d='M14 2v5a1 1 0 0 0 1 1h5'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"); }
 [data-icon=view] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M3 9h18'/><path d='M9 21V9'/></svg>"); }
 [data-icon=rpc] { --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><style>*{vector-effect:non-scaling-stroke}</style><path d='M8 3 4 7l4 4'/><path d='M4 7h16'/><path d='m16 21 4-4-4-4'/><path d='M20 17H4'/></svg>"); }
@@ -598,23 +598,85 @@ summary:hover { color: var(--fg); }
 .copy { border: 0; background: none; padding: 0; color: inherit; cursor: copy; text-align: start; overflow-wrap: anywhere; }
 .copy:hover { text-decoration: underline dotted; }
 
-/* toolbar popup + options page (src/popup/) */
-body.popup { width: 320px; height: auto; display: block; padding-bottom: 12px; background: var(--surface); }
-.pop-head { display: flex; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+/* toolbar popup + options page (entrypoints/popup/): a short settings sheet, not the panel. Groups of rows, each group a
+   block of the surface on the canvas (the one place a block is rounded, docs/UI.md → Shape), a hairline between its rows,
+   its title over it as a muted caption. One edge for every text: 24px from the popup's side (the block 12px in, its rows
+   12px in again); the header and the blocks' own sides on the 12px edge. */
 .pop-head strong { font-size: var(--fs-md); font-weight: 600; letter-spacing: -.01em; }
-.pop-section { padding: 12px 12px 0; margin: 0; }
-.pop-label { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; margin-bottom: 6px; }
 .popup .seg { display: flex; }
 .popup .seg button { flex: 1; padding: 4px 8px; font-size: var(--fs-sm); }
-.popup .one-line { display: flex; gap: 12px; color: var(--fg); white-space: nowrap; overflow: hidden; }
-.popup .info { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: none; }
-.popup .info:first-child { flex: 0 1 auto; }
-.popup .info > span { overflow: hidden; text-overflow: ellipsis; }
-.pop-select { width: 100%; padding: 6px 8px; padding-inline-end: 32px; font-size: var(--fs-sm); }
-.pop-check { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-top: 8px; font-size: var(--fs-sm); cursor: pointer; }
-#shortcuts { color: var(--muted); font-size: var(--fs-sm); }
-#shortcuts kbd { font: 600 var(--fs-xs) var(--mono); color: var(--fg); }
-.shortcut + .shortcut::before { content: ' · '; } /* popup.tpl.html */
+/* the canvas, the blocks on it; the header a bar of the surface, as the panel's header line */
+body.popup { width: 320px; height: auto; display: block; padding: 0 0 12px; background: var(--bg); }
+.pop-head { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.pop-head > #version { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+
+/* a group: its caption (and at its end the group's one action: Shortcuts' Change), then its block */
+.pop-group { margin: 12px 12px 0; }
+.pop-group-head { display: flex; align-items: center; gap: 8px; min-height: 24px; padding-inline: 12px 8px; }
+.pop-group-head > h2 { flex: 1; margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.pop-card { margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: clip; }
+.pop-card > * + * { border-top: 1px solid var(--line); }
+
+/* a row: what it is at the start, its control or value at the end; 40px, a 28px control in it */
+.pop-row { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 12px; margin: 0; font-size: var(--fs-sm); }
+.pop-row > :first-child { flex: 1; min-width: 0; }
+label.pop-row { cursor: pointer; transition: background-color 150ms; } /* the whole row is the switch's label: a target as wide as the popup */
+label.pop-row:hover { background: var(--hover); }
+
+/* This page: the host on its own line (the block's title), under it the Odoo version's tag and the database, cut with …
+   (the whole value in its tooltip); the debug mode the whole width under them */
+.pop-site { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; padding: 12px; }
+.pop-site::before { grid-area: 1 / 1; --ic: 14px; color: var(--muted); } /* globe, in a column of its own: the line under the host starts under its text */
+.pop-host { grid-area: 1 / 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md); font-weight: 600; }
+.pop-meta { grid-area: 2 / 2; display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: var(--fs-xs); }
+.pop-meta > .pill { flex: none; unicode-bidi: isolate; }
+.pop-db { display: flex; align-items: center; gap: 4px; min-width: 0; --ic: 12px; }
+.pop-db > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
+[dir=rtl] .pop-host { direction: ltr; text-align: end; } /* a host is read left to right, cut at its end, on the start side */
+.pop-row > .seg { flex: 1; }
+.popup .pop-row > .seg button { min-height: 28px; }
+
+/* a switch (Keep it on): a checkbox with role=switch drawn by CSS. Off: a sunken track, its edge --border (3:1), the knob
+   --muted; on: the track --accent, the knob --on-accent. The knob slides to the end (the left, right to left); the ring
+   sits 2px off the track, so it shows on the accent too */
+.popup input[role=switch] { --knob: 12px; appearance: none; position: relative; flex: none; width: 32px; height: 20px; margin: 0; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); cursor: pointer; vertical-align: middle; transition: background-color 150ms, border-color 150ms; }
+.popup input[role=switch]::before { content: ''; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 999px;
+  background: var(--muted); transition: translate 150ms, background-color 150ms; }
+.popup input[role=switch]:checked { background: var(--accent); border-color: var(--accent); }
+.popup input[role=switch]:checked::before { background: var(--on-accent); translate: var(--knob) 0; }
+[dir=rtl] .popup input[role=switch] { --knob: -12px; }
+.popup input[role=switch]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .popup input[role=switch]::before { transition: none; } }
+
+/* a select: a menu button (ui/menu.ts → menuButton), the value chosen and a chevron; its list the panel's .menu (radio
+   items, the ✓ at the end). The two of Settings the same width, so their values start on one edge */
+.pop-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; width: 50%; min-height: 28px; padding-block: 4px; padding-inline: 8px 6px;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); font-size: var(--fs-sm); font-weight: 400; text-align: start;
+  transition: background-color 150ms, border-color 150ms; }
+.pop-select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pop-select::before { order: 1; --ic: 14px; color: var(--muted); } /* chevron-down, after the value */
+.pop-select:is(:hover, [aria-expanded=true]) { background: var(--hover); border-color: var(--border); }
+/* The popup is a window as tall as its content: a menu cannot hang out of it (the top layer does not grow the window).
+   Under its button, else over it, else centred on its button over the rows, as a macOS pop-up button opens (the
+   theme's list, 12 items, lands there on an Odoo page), shifted to stay inside the popup; taller than the popup, it
+   scrolls. */
+body.popup .menu { max-height: calc(100vh - 16px); overflow-y: auto; position-try-fallbacks: flip-block, --pop-on-button; }
+@position-try --pop-on-button { position-area: span-all span-inline-start; align-self: anchor-center; margin: 0; }
+
+/* Shortcuts: a row per command, its keys as caps (the ⌥ ⇧ of macOS, Alt Shift elsewhere: the shortcut split on "+"),
+   left to right in every language; one not set says so in words. Change: a quiet link, the new tab's arrow after it */
+.pop-keys > .pop-row { min-height: 32px; padding-block: 4px; } /* read, not set here: denser than the rows of controls */
+.pop-keys dd { flex: none; margin: 0; color: var(--muted); }
+kbd.pop-combo { display: inline-flex; gap: 4px; direction: ltr; font: inherit; } /* ⌥ ⇧ 0 in this order whatever the language */
+kbd.pop-combo > kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); box-shadow: inset 0 -1px 0 var(--line); color: var(--fg); font: var(--fs-sm)/var(--lh) var(--font); }
+.pop-link { display: inline-flex; align-items: center; min-height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--accent); font-size: var(--fs-sm); }
+.pop-link:hover { text-decoration: underline; }
+
+/* the tip: one muted line under the blocks, its text on the rows' edge, after the info mark */
+.pop-tip { display: flex; align-items: flex-start; gap: 6px; margin: 12px 24px 0; color: var(--muted); font-size: var(--fs-xs); }
+.pop-tip::before { --ic: 12px; margin-top: 2px; }
 
 .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover { filter: brightness(1.1); background: var(--accent); border-color: var(--accent); }

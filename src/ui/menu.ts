@@ -3,7 +3,7 @@
 // mode and its Copy (built here from entries, again on each opening). The menu opens on its checked item (else the
 // first), ↑ ↓ Home End move, Enter or Space picks, Esc and Tab close it, and the focus goes back to its button.
 // A help button opens a few lines the same way, under it (helpButton).
-import { tpl } from './components.ts';
+import { tpl } from './overlay.ts';
 import { roving } from './dom.ts';
 import { tip } from './tooltip.ts';
 
@@ -38,6 +38,9 @@ export function menuButton(btn: HTMLButtonElement, menu: HTMLElement, entries?: 
   btn.setAttribute('aria-haspopup', 'menu');
   roving(menu, '[role^=menuitem]', () => 'y');
   if (entries) menu.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'open') fill(menu, entries()); });
+  btn.addEventListener('keydown', (e) => { // ↓ or ↑ opens it too (ARIA APG menu button)
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.altKey && !e.ctrlKey && !e.metaKey && !menu.matches(':popover-open')) { e.preventDefault(); menu.showPopover(); }
+  });
   anchor(btn, menu, () => (menu.querySelector<HTMLElement>('[aria-checked=true]') ?? menu.querySelector<HTMLElement>('[role^=menuitem]'))?.focus());
 }
 

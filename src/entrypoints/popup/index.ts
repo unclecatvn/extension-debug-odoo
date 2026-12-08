@@ -1,6 +1,6 @@
 // Toolbar popup (only enabled on Odoo pages, see entrypoints/background) and options page: language, theme, shortcuts, and
-// (popup only) the page's host, Odoo version, database, debug mode.
-import { THEMES, applyTheme, isTheme, loadSettings, type Theme } from '../../extension/settings.ts';
+// (popup only) the page's host, Odoo version, database, debug mode, keep it on.
+import { applyTheme, isTheme, loadSettings, type Theme } from '../../extension/settings.ts';
 import { LANGS, N_, RTL, _t, lang, loadLang, translateDom } from '../../i18n/i18n.ts';
 import { pageDebug, pageDebugMode } from '../../injected/debug-mode.ts';
 import { setTab } from '../../extension/run-in-tab.ts';
@@ -8,12 +8,15 @@ import type { Json } from '../../contracts/json.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { rpc } from '../../odoo/rpc.ts';
 import { $, roving } from '../../ui/dom.ts';
+import { menu, menuButton, type MenuEntry } from '../../ui/menu.ts';
 import { templates } from '../../ui/template.ts';
 import html from './popup.tpl.html';
 
-const THEME_LABELS: Partial<Record<Theme, string>> = { auto: N_('System'), light: N_('Light'), dark: N_('Dark') }; // editor themes keep their names
-const EDITOR_THEMES: Partial<Record<Theme, string>> = { 'github-light': 'GitHub Light', 'solarized-light': 'Solarized Light', 'github-dark': 'GitHub Dark',
-  dracula: 'Dracula', monokai: 'Monokai', 'one-dark': 'One Dark Pro', nord: 'Nord', 'solarized-dark': 'Solarized Dark', catppuccin: 'Catppuccin Mocha' };
+// Odoo's own three, then the editor themes: the light ones, the dark ones (names kept as they are, in every language).
+const ODOO_THEMES: [Theme, string][] = [['auto', N_('System')], ['light', N_('Light')], ['dark', N_('Dark')]];
+const EDITOR_THEMES: [Theme, string][][] = [[['github-light', 'GitHub Light'], ['solarized-light', 'Solarized Light']],
+  [['github-dark', 'GitHub Dark'], ['dracula', 'Dracula'], ['monokai', 'Monokai'], ['one-dark', 'One Dark Pro'], ['nord', 'Nord'], ['solarized-dark', 'Solarized Dark'],
+    ['catppuccin', 'Catppuccin Mocha']]];
 
 const saved = await loadSettings();
 await loadLang(saved.lang);
@@ -38,32 +41,42 @@ function segmented<V extends string>(box: HTMLElement, options: [V, string, stri
   if (focused) box.querySelector<HTMLElement>('.on')?.focus();
 }
 roving($('#debug'), 'button', () => 'xy', true);
-const option = (value: string, label: string) => {
-  const { option } = tpl('option', { option: HTMLOptionElement }).refs;
-  option.value = value;
-  option.textContent = label;
-  return option;
-};
-const langBox = $<HTMLSelectElement>('#lang');
-langBox.append(...Object.entries(LANGS).map(([code, name]) => option(code, name)));
-langBox.value = lang;
-langBox.addEventListener('change', () => { void chrome.storage.local.set({ lang: langBox.value }); }); // loadSettings reloads the page
-const themeBox = $<HTMLSelectElement>('#theme');
-themeBox.append(...THEMES.map((t) => {
-  const odooLabel = THEME_LABELS[t];
-  return option(t, odooLabel ? `Odoo · ${_t(odooLabel)}` : EDITOR_THEMES[t] ?? t);
-}));
-themeBox.value = isTheme(saved.theme) ? saved.theme : 'auto';
-themeBox.addEventListener('change', () => { applyTheme(themeBox.value); void chrome.storage.local.set({ theme: themeBox.value }); }); // every open panel follows
+
+/** A select: `btn` shows the chosen label and opens a menu (ui/menu.ts) under it, built again on each opening. */
+function select(btn: HTMLButtonElement, label: string, entries: () => readonly MenuEntry[], shown: () => string) {
+  const m = menu(label);
+  btn.after(m);
+  menuButton(btn, m, entries);
+  const text = btn.querySelector('span')!;
+  text.textContent = shown();
+  return () => { text.textContent = shown(); };
+}
+select($<HTMLButtonElement>('#lang'), _t('Language'),
+  () => Object.entries(LANGS).map(([code, name]) => ({ label: name, checked: code === lang, pick: () => { void chrome.storage.local.set({ lang: code }); } })), // loadSettings reloads the page
+  () => LANGS[lang as keyof typeof LANGS] ?? lang);
+let theme: Theme = isTheme(saved.theme) ? saved.theme : 'auto';
+const themeEntry = ([value, name]: [Theme, string], odoo = false): MenuEntry => ({ label: odoo ? _t(name) : name, checked: value === theme,
+  pick: () => { theme = value; applyTheme(value); void chrome.storage.local.set({ theme: value }); showTheme(); } }); // every open panel follows
+const themeName = () => [...ODOO_THEMES, ...EDITOR_THEMES.flat()].find(([v]) => v === theme)?.[1] ?? theme;
+const showTheme = select($<HTMLButtonElement>('#theme'), _t('Theme'),
+  () => [...ODOO_THEMES.map((t) => themeEntry(t, true)), ...EDITOR_THEMES.flatMap((group) => [null, ...group.map((t) => themeEntry(t))])],
+  () => (ODOO_THEMES.some(([v]) => v === theme) ? _t(themeName()) : themeName()));
 
 // Keyboard shortcuts (manifest "commands"): as set in chrome://extensions/shortcuts, where Change leads.
-const COMMANDS: Record<string, string> = { 'toggle-panel': N_('panel'), 'popout-panel': N_('window'), 'toggle-debug': N_('debug') };
+const COMMANDS: Record<string, string> = { 'toggle-panel': N_('Show / hide the panel'), 'popout-panel': N_('Open the panel in its own window'), 'toggle-debug': N_('Debug mode on / off') };
+/** The keys of a shortcut as caps: macOS gives glyphs ("⌥⇧0", one key a character), elsewhere "Alt+Shift+O". */
+const caps = (shortcut: string) => (shortcut.includes('+') ? shortcut.split('+') : [...shortcut]);
 const all = await chrome.commands.getAll();
-const keys = Object.keys(COMMANDS).map((name) => all.find((c) => c.name === name)).filter((c) => !!c); // panel first
-$('#shortcuts').replaceChildren(...keys.map((c) => {
-  const { root, refs } = tpl('shortcut', { keys: HTMLElement, label: HTMLSpanElement });
-  refs.keys.textContent = c.shortcut || '—';
+const found = Object.keys(COMMANDS).map((name) => all.find((c) => c.name === name)).filter((c) => !!c); // panel first
+$('#shortcuts').replaceChildren(...found.map((c) => {
+  const { root, refs } = tpl('shortcut', { label: HTMLElement, keys: HTMLElement });
   refs.label.textContent = _t(COMMANDS[c.name!] ?? '');
+  if (!c.shortcut) refs.keys.textContent = _t('Not set');
+  else {
+    const combo = tpl('combo', { combo: HTMLElement }).refs.combo;
+    combo.append(...caps(c.shortcut).map((k) => { const { key } = tpl('key', { key: HTMLElement }).refs; key.textContent = k; return key; }));
+    refs.keys.append(combo);
+  }
   return root;
 }));
 $('#edit-shortcuts').addEventListener('click', () => { void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }); });
@@ -74,17 +87,23 @@ const [tab] = chrome.extension.getViews({ type: 'popup' }).includes(window) ? aw
 if (tab?.id != null) {
   const tabId = tab.id;
   setTab(tab); // sessionInfo() / rpc() below run in this tab, with its session
-  // one line: host, version, database, each after its icon, the full value on hover
+  // the host is the block's title, under it the version and the database; the full value on hover
   const host = tab.url ? new URL(tab.url).host : '';
-  const info = (icon: string, text: string, title: string) => {
-    const r = tpl('info', { info: HTMLSpanElement, text: HTMLSpanElement }).refs;
-    r.info.dataset.icon = icon;
-    r.info.title = `${title}: ${text}`;
-    r.text.textContent = text;
-    return r.info;
+  $('#host').textContent = host;
+  $('#host').title = `${_t('Host')}: ${host}`;
+  const versionTag = (version: string) => {
+    const { pill } = tpl('version', { pill: HTMLSpanElement }).refs;
+    pill.textContent = version;
+    pill.title = `${_t('Odoo version')}: ${version}`;
+    return pill;
   };
-  const show = (version?: string, db?: string) => $('#page-info').replaceChildren(info('globe', host, _t('Host')),
-    ...(version ? [info('tag', version, _t('Odoo version'))] : []), ...(db ? [info('database', db, _t('Database'))] : []));
+  const dbTag = (db: string) => {
+    const { db: root, text } = tpl('db', { db: HTMLSpanElement, text: HTMLSpanElement }).refs;
+    text.textContent = db;
+    root.title = `${_t('Database')}: ${db}`;
+    return root;
+  };
+  const show = (version?: string, db?: string) => $('#page-meta').replaceChildren(...(version ? [versionTag(version)] : []), ...(db ? [dbTag(db)] : []));
   show('…');
   // Logged in: the session info has both. Logged out (login page): the version only, the database comes with a session.
   sessionInfo().then((i) => show(i.server_version, i.db),

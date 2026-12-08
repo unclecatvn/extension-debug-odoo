@@ -31,7 +31,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | A pane's head as a title bar (Bars); the folds of Apps' and Perf's panes still `.fold`, not sections | ⏳ |
 | The narrow panel in blocks ([The narrow panel](#the-narrow-panel)): every tab as Menus' groups and the Code console, the content 12px in (`--in`), no card, no boxed table, nothing on the bare canvas; a view a block under its sub-nav, its bands to its sides; a list's detail and its Back bar on the block's surface | ✅ |
 | Inside the narrow panel's panes: a fold's title after its chevron, a fold's table 24px in, a finding's text after its 3px stripe (15px) | ⏳ |
-| Popup and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
+| Popup (groups of rows on the canvas, a switch, menu buttons for the language and theme, the shortcuts as keys) and launcher (the palette's values, the focus ring), the website's demo (`website/panel/`: its markup taken from the built panel's DOM, `panel.css` copied), the screenshots (`npm run screenshots`) | ✅ |
 | The intro film (`tools/intro.html`, drawn by hand) still shows the earlier look | ⏳ |
 
 ## Principles
@@ -112,7 +112,7 @@ Sources: Lucide (licence, icon design guide) · NN/g icon usability · MDN vecto
 
 ### Shape, motion, layers
 
-- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the floating frame, the dialog), 999px (a pill). No section, bar, table or pane is rounded, on either panel ([The wide panel](#the-wide-panel), [The narrow panel](#the-narrow-panel)).
+- Corner radius ✓: 4px (a small box: a tag's inner part, a code box), 8px `--r` (a control), 12px (the floating frame, the dialog), 999px (a pill). No section, bar, table or pane is rounded, on either panel ([The wide panel](#the-wide-panel), [The narrow panel](#the-narrow-panel)). The popup is the one place a block is rounded: a short settings sheet, not the panel, its groups blocks of `--surface` on `--bg`, 8px, a hairline between their rows.
 - One duration, 150ms, for a colour, border or shadow that changes. Nothing animates the layout. Under `prefers-reduced-motion: reduce` the spinner, the flash and a skeleton's pulse stop; the text beside them already says what is happening, and a skeleton still waits its 0.3 s, then appears at once.
 - Three layers: 1–3 a sticky bar (and what sticks inside it: a filter bar 1, or 2 when its field opens a panel over the table, as Apps'; the bars kept under a sub-nav 2, so a pick's suggestions open over the view; the sub-nav 3), 20 what opens over the content (suggestions, tooltip, the layer of a drag), 100 the dialog.
 
@@ -253,9 +253,10 @@ One of each. The last column is what merges into it.
 | Icon button | `.icon-btn` + `data-icon` + `data-tip` + `aria-label`; in a row, a `.chip` with `data-icon` and no text | an action whose icon is known | `.copy-btn`, `.aside-btn` |
 | Toggle chip | `.chip[aria-pressed]`, a pill; pressed = tint and a ✓ | a filter, on or off; never an action | |
 | Tag | `pill()` | a fact about a thing; never clicked | `.chip-text`, `.facet` (its ✕ is an icon button) |
-| Menu button | `menuButton()` (`ui/menu.ts`), a button and a popover `role=menu`; items are built from entries (radio or check items, a note, a separator) | a menu of choices (the window mode, Copy), or the options of a split button | |
+| Menu button | `menuButton()` (`ui/menu.ts`), a button and a popover `role=menu`; items are built from entries (radio or check items, a note, a separator) | a menu of choices (the window mode, Copy), a choice of one value among many (the popup's language and theme: the button shows the value chosen), or the options of a split button | |
+| Switch | `input[type=checkbox][role=switch]`, drawn by CSS only, in a row that is its label | a setting that is on or off and applies at once (the popup's Keep it on for this Odoo) | the popup's checkbox |
 | Split button | a `.btn` and a menu button side by side, `Run · mode ▾`: the button does, the arrow picks how | one action with a few ways to do it, the way named on the button | |
-| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format, or a filter with one value at a time (RPC's status): 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit) |
+| Segmented control | `segmented()`, a radio group, arrow keys | a mode or a format, or a filter with one value at a time (RPC's status): 2 to 5 options, applied at once | (the popup keeps its own few lines: it does not load the panel's kit; the chosen option has an edge of `--border`, so it shows in every theme) |
 | Sub-nav | `subnav()`, a tab list: arrow keys move, Enter opens | the views of a tab | |
 | View shell | `viewShell()`: the sub-nav, a slot for the tool bars kept under it (`bars`), the view (`body`, emptied for the next) | a tab's views, or a tab without (Perf) | the `view` template copied in three tabs, Perf's own `subview` |
 | Search field | `searchField()` (`ui/search.ts`): a filter, a find or a pick ([Search field](#search-field)) | every search, filter and lookup | `filterBox()`, Security's user search, Translations' module search, Apps' search bar, Find a text's field |
@@ -323,7 +324,7 @@ Sources: NN/g response times · NN/g empty states · NN/g error messages · JetB
 - **Contrast** ✓: text 4.5:1; field borders, the focus ring and what marks a state 3:1. One exception, which WCAG 1.4.11 allows: a search field's edge at rest (`--field-edge`) is light, the field being identified by its magnifier (3:1 and more) and its placeholder; under the pointer and with the focus its edge passes.
 - **Focus:** every interactive element shows `:focus-visible` as a 2px solid `--focus` outline. `outline: none` only with that replacement, or in a search field, whose edge turns `--focus` and 2px thick inside its box ([Search field](#search-field)), or in the Code editor, whose focus shows as the caret's line tinted and its number bright (the ring only when reached with Tab), or on a splitter, whose line turns 2px `--focus` (a ring around 8px would hide the rule). A sticky bar never covers the focused element.
 - **Targets:** 24 × 24px at least, chips, segmented options, ✕ and a checkbox with its label included (padding counts). Two exceptions, as WCAG has them: a link or a value to copy inside a line of text is as tall as the line, and so is a line of a JSON tree or of code.
-- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog (a confirmation; a help button's popover, not modal), menu button (the window mode, the run mode, Copy), combobox (a pick, [Search field](#search-field)), window splitter (Code's splitters).
+- **Keyboard:** everything by keyboard, each pattern as the ARIA Authoring Practices describe it: tab list (tabs, sub-nav), radio group (segmented), disclosure (`aria-expanded`, on a row that unfolds too), dialog (a confirmation; a help button's popover, not modal), menu button (the window mode, the run mode, Copy, the popup's language and theme: ↓ ↑ Enter or Space open it), switch (Space turns it on or off), combobox (a pick, [Search field](#search-field)), window splitter (Code's splitters).
 - **Names:** an icon-only control has an `aria-label`. A result that arrives later (a run's output, a sent call, the steps of an install) is in an `aria-live="polite"` region.
 - **Motion:** see Foundations.
 
