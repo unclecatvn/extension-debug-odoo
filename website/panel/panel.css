@@ -629,6 +629,7 @@ label.pop-row:hover { background: var(--hover); }
 .pop-info > :first-child { flex: none; display: inline-flex; align-items: center; gap: 8px; } /* icon and name: the column does not shrink */
 .pop-info > :first-child::before { --ic: 14px; color: var(--muted); }
 .pop-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; direction: ltr; unicode-bidi: isolate; } /* host, version, database: read left to right, cut at their end */
+button.pop-value { padding: 0; border: 0; background: none; cursor: copy; } /* a plain value that copies on a double click (its font: .mono, over the base button rule) */
 [dir=rtl] .pop-value { text-align: start; } /* ltr text at the row's end: the physical left of an rtl popup */
 .pop-row > .seg { flex: 1; }
 .popup .pop-row > .seg button { min-height: 28px; }

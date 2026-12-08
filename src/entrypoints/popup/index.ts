@@ -7,6 +7,7 @@ import { setTab } from '../../extension/run-in-tab.ts';
 import type { Json } from '../../contracts/json.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { rpc } from '../../odoo/rpc.ts';
+import { copyText } from '../../ui/clipboard.ts';
 import { $, roving } from '../../ui/dom.ts';
 import { menu, menuButton, type MenuEntry } from '../../ui/menu.ts';
 import { templates } from '../../ui/template.ts';
@@ -91,9 +92,15 @@ if (tab?.id != null) {
   const setRow = (row: string, id: string, value?: string) => {
     const el = $(`#${id}`);
     el.textContent = value ?? '';
-    el.title = value ?? '';
+    el.title = value ? `${value}\n${_t('Double-click to copy')}` : '';
     $(`#${row}`).hidden = !value;
   };
+  // double-click a value (Enter / Space on it: a keyboard click has detail 0) to copy it; ✓ on its row for a second
+  for (const [row, id] of [['host-row', 'host'], ['version-row', 'odoo-version'], ['db-row', 'db']] as const) {
+    const copy = () => { const el = $(`#${id}`); void copyText(el.textContent ?? '').then(() => { $(`#${row}`).classList.add('copied'); setTimeout(() => $(`#${row}`).classList.remove('copied'), 1000); }); };
+    $(`#${id}`).addEventListener('dblclick', copy);
+    $(`#${id}`).addEventListener('click', (e) => { if (e.detail === 0) copy(); });
+  }
   setRow('host-row', 'host', tab.url ? new URL(tab.url).host : '');
   const show = (version?: string, db?: string) => { setRow('version-row', 'odoo-version', version); setRow('db-row', 'db', db); };
   show('…');

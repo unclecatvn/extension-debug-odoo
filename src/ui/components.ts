@@ -1,6 +1,7 @@
 // The panel's small components: markup in components.tpl.html, styles in panel.css. Odoo data only ever goes through
 // textContent. List widgets: lists.ts.
 import { _t, translateDom } from '../i18n/i18n.ts';
+import { copyText } from './clipboard.ts';
 import { markPieces } from './dom.ts';
 import { templates } from './template.ts';
 import html from './components.tpl.html';
@@ -64,31 +65,7 @@ export function errBox(e: unknown): HTMLElement {
   return root;
 }
 
-type PolicyDoc = Document & { permissionsPolicy?: { allowsFeature(f: string): boolean }; featurePolicy?: { allowsFeature(f: string): boolean } };
-
-/** Whether this document may use the Clipboard API. The panel is a frame of the Odoo page (it asks for clipboard-write,
- * entrypoints/launcher), but the page — or a proxy in front of Odoo — can forbid it to its frames with a
- * Permissions-Policy header: calling the API then fails and Chrome reports a "permissions policy violation". */
-export function clipboardAllowed(doc: PolicyDoc = document): boolean {
-  const policy = doc.permissionsPolicy ?? doc.featurePolicy;
-  try { return policy ? policy.allowsFeature('clipboard-write') : true; } catch { return true; }
-}
-
-/** Copies `text`: the Clipboard API when the page allows it, else (or when it refuses: focus) execCommand('copy'),
- * which no permissions policy governs. → whether it was copied. */
-export async function copyText(text: string): Promise<boolean> {
-  if (clipboardAllowed() && navigator.clipboard) {
-    try { await navigator.clipboard.writeText(text); return true; } catch { /* not focused: the old way */ }
-  }
-  const ta = document.createElement('textarea'); // markup-ok: off-screen copy helper, not UI
-  ta.value = text;
-  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'; // selecting it must not scroll the panel
-  document.body.append(ta);
-  ta.select();
-  const ok = document.execCommand('copy');
-  ta.remove();
-  return ok;
-}
+export { copyText }; // the panel's tabs import it from here
 
 /** `text` with a place to break after each _ and . : a long identifier wraps there, not in the middle of a word. */
 export const breakable = (text: string): (string | Node)[] => text.split(/(?<=[_.])/).flatMap((piece, i) => (i ? [tpl('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece]));
