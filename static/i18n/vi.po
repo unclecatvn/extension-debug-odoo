@@ -145,7 +145,7 @@ msgid "Not an Odoo page"
 msgstr "Không phải trang Odoo"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:53
+#: src/features/security/security.record.ts:51
 msgid "This page"
 msgstr "Trang hiện tại"
 
@@ -418,7 +418,7 @@ msgstr "Quyền truy cập (ir.access)"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:90
+#: src/features/security/security.record.ts:88
 msgid "Access rights (ACL)"
 msgstr "Quyền truy cập (ACL)"
 
@@ -841,14 +841,14 @@ msgstr "Ứng dụng"
 #: src/features/apps/apps.module.ts:256
 #: src/features/apps/apps.module.ts:257
 #: src/features/apps/apps.module.ts:258
-#: src/features/view/view.field.ts:133
+#: src/features/view/view.field.ts:123
 msgid "yes"
 msgstr "có"
 
 #: src/features/apps/apps.module.ts:256
 #: src/features/apps/apps.module.ts:257
 #: src/features/apps/apps.module.ts:258
-#: src/features/view/view.field.ts:133
+#: src/features/view/view.field.ts:123
 msgid "no"
 msgstr "không"
 
@@ -863,7 +863,7 @@ msgstr "Đã nạp dữ liệu demo"
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:148
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:180
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… và %s nữa"
@@ -1496,9 +1496,9 @@ msgstr "chưa làm mới trang"
 #: src/features/code/code.result.ts:315
 #: src/features/code/code.result.ts:329
 #: src/features/code/code.result.ts:331
-#: src/features/security/security.record.ts:152
-#: src/features/security/security.record.ts:152
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:151
 msgid "Result"
 msgstr "Kết quả"
 
@@ -1538,7 +1538,7 @@ msgstr "ghi"
 
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
-#: src/features/security/security.record.ts:42
+#: src/features/security/security.record.ts:40
 msgid "This record"
 msgstr "Bản ghi này"
 
@@ -1689,7 +1689,7 @@ msgstr "sandbox của Odoo: không `import`, không dùng tên `__dunder__`"
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:84
+#: src/features/view/view.tpl.html:79
 msgid "Read-only"
 msgstr "Chỉ đọc"
 
@@ -2750,7 +2750,7 @@ msgid "Relational"
 msgstr "Quan hệ"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:85
+#: src/features/view/view.tpl.html:80
 msgid "Required"
 msgstr "Bắt buộc"
 
@@ -3164,7 +3164,7 @@ msgstr "Rule áp cho thao tác này"
 
 #: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:46
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:104
 msgid "The rule doesn't cover this operation"
 msgstr "Rule không áp cho thao tác này"
 
@@ -3224,8 +3224,8 @@ msgstr "Ngầm định qua %s"
 
 #: src/features/security/security.groups.ts:193
 #: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:80
-#: src/features/security/security.record.ts:81
+#: src/features/security/security.record.ts:78
+#: src/features/security/security.record.ts:79
 msgid "%s doesn't have this group"
 msgstr "%s không có nhóm này"
 
@@ -3266,7 +3266,7 @@ msgid "Try on %s"
 msgstr "Thử cho %s"
 
 #: src/features/security/security.groups.ts:221
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:172
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Mô phỏng nhóm này ở mọi view của tab, không ghi gì"
 
@@ -3450,8 +3450,8 @@ msgid "User is archived."
 msgstr "User đã bị lưu trữ."
 
 #: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:80
-#: src/features/security/security.record.ts:81
+#: src/features/security/security.record.ts:78
+#: src/features/security/security.record.ts:79
 msgid "%s has this group"
 msgstr "%s có nhóm này"
 
@@ -3460,18 +3460,18 @@ msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_man
 msgstr "Đọc ACL và record rule cần quyền Access Rights (base.group_erp_manager)."
 
 #: src/features/security/security.model.ts:35
-#: src/features/security/security.record.ts:93
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:91
+#: src/features/security/security.record.ts:111
 msgid "every user"
 msgstr "mọi user"
 
 #: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:93
 msgid "This ACL grants it"
 msgstr "ACL này cấp quyền này"
 
 #: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:93
 msgid "This ACL doesn't grant it"
 msgstr "ACL này không cấp quyền này"
 
@@ -3488,7 +3488,7 @@ msgid "✓ the rule applies to this operation · ● the user has one of its gro
 msgstr "✓ rule áp cho thao tác này · ● user có một nhóm của rule · ○ không có. Bấm vào rule để xem domain."
 
 #: src/features/security/security.model.ts:51
-#: src/features/security/security.record.ts:161
+#: src/features/security/security.record.ts:159
 msgid "Marks: %s, then %s."
 msgstr "Ký hiệu: %s trước, %s sau."
 
@@ -3696,225 +3696,221 @@ msgstr "Record rule: những bản ghi nào"
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "Bản ghi phải khớp mọi rule toàn cục và ít nhất một rule nhóm. Bấm vào rule để xem domain."
 
-#: src/features/security/security.record.ts:36
-#: src/features/security/security.record.ts:154
+#: src/features/security/security.record.ts:34
+#: src/features/security/security.record.ts:152
 msgid "Server (has_access)"
 msgstr "Server (has_access)"
 
-#: src/features/security/security.record.ts:36
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:34
+#: src/features/security/security.record.ts:153
 msgid "Odoo says: allowed"
 msgstr "Odoo trả lời: được phép"
 
-#: src/features/security/security.record.ts:36
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:34
+#: src/features/security/security.record.ts:153
 msgid "Odoo says: refused"
 msgstr "Odoo trả lời: bị chặn"
 
-#: src/features/security/security.record.ts:38
+#: src/features/security/security.record.ts:36
 msgid "Only the server's answer for you: the reasons need Access Rights (base.group_erp_manager)."
 msgstr "Chỉ có câu trả lời của server cho bạn: xem lý do cần quyền Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.record.ts:39
+#: src/features/security/security.record.ts:37
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "Mô phỏng user khác hoặc nhóm đang thử cần quyền Access Rights (base.group_erp_manager)."
 
-#: src/features/security/security.record.ts:42
+#: src/features/security/security.record.ts:40
 #: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "Model này"
 
-#: src/features/security/security.record.ts:53
+#: src/features/security/security.record.ts:51
 msgid "From an error"
 msgstr "Từ một lỗi"
 
-#: src/features/security/security.record.ts:57
+#: src/features/security/security.record.ts:55
 msgid "Back to this page"
 msgstr "Về bản ghi của trang"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:59
 msgid "the first record is checked"
 msgstr "kiểm tra bản ghi đầu tiên"
 
-#: src/features/security/security.record.ts:62
+#: src/features/security/security.record.ts:60
 msgid "rules blamed: %s"
 msgstr "rule bị nêu tên: %s"
 
-#: src/features/security/security.record.ts:63
+#: src/features/security/security.record.ts:61
 msgid "groups allowed: %s"
 msgstr "nhóm được phép: %s"
 
-#: src/features/security/security.record.ts:64
+#: src/features/security/security.record.ts:62
 msgid "operation not named in the message"
 msgstr "thông báo không nêu thao tác"
 
-#: src/features/security/security.record.ts:65
+#: src/features/security/security.record.ts:63
 msgid "no record in the message: debug mode adds them"
 msgstr "thông báo không có bản ghi: chế độ debug sẽ thêm vào"
 
-#: src/features/security/security.record.ts:66
+#: src/features/security/security.record.ts:64
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "Chưa mở bản ghi: chỉ xét ACL (rule cần một bản ghi)."
 
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:86
 msgid "An ACL of the user's groups grants it"
 msgstr "Có ACL của nhóm user cấp quyền này"
 
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:86
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "Không ACL nào của nhóm user cấp quyền này: bị chặn"
 
-#: src/features/security/security.record.ts:90
+#: src/features/security/security.record.ts:88
 msgid "one is enough"
 msgstr "chỉ cần một"
 
-#: src/features/security/security.record.ts:98
+#: src/features/security/security.record.ts:96
 msgid "No ACL: only the superuser"
 msgstr "Không có ACL: chỉ superuser"
 
-#: src/features/security/security.record.ts:99
-#: src/features/security/security.record.ts:126
-#: src/features/security/security.record.ts:142
+#: src/features/security/security.record.ts:97
+#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:140
 msgid "Result for the user"
 msgstr "Kết quả với user"
 
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.record.ts:106
 msgid "The record matches this rule"
 msgstr "Bản ghi khớp rule này"
 
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.record.ts:106
 msgid "The record doesn't match this rule"
 msgstr "Bản ghi không khớp rule này"
 
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.record.ts:106
 msgid "Could not be checked: open the rule"
 msgstr "Không kiểm tra được: bấm vào rule để xem"
 
-#: src/features/security/security.record.ts:120
+#: src/features/security/security.record.ts:118
 msgid "Global rules"
 msgstr "Rule toàn cục"
 
-#: src/features/security/security.record.ts:120
+#: src/features/security/security.record.ts:118
 msgid "the record must match every one"
 msgstr "bản ghi phải khớp tất cả"
 
-#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:122
 msgid "Group rules"
 msgstr "Rule nhóm"
 
-#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:122
 msgid "the record must match one of the user's"
 msgstr "bản ghi chỉ cần khớp một rule của user"
 
-#: src/features/security/security.record.ts:129
+#: src/features/security/security.record.ts:127
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "User không có rule nhóm nào cho thao tác này: không bị giới hạn"
 
-#: src/features/security/security.record.ts:130
+#: src/features/security/security.record.ts:128
 msgid "One of the user's group rules matches: enough"
 msgstr "Có một rule nhóm của user khớp: đủ"
 
-#: src/features/security/security.record.ts:130
+#: src/features/security/security.record.ts:128
 msgid "None of the user's group rules matches: refused"
 msgstr "Không rule nhóm nào của user khớp: bị chặn"
 
-#: src/features/security/security.record.ts:130
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:128
+#: src/features/security/security.record.ts:141
 msgid "Could not be checked"
 msgstr "Không kiểm tra được"
 
-#: src/features/security/security.record.ts:140
+#: src/features/security/security.record.ts:138
 msgid "Rules of %s, through %s"
 msgstr "Rule của %s, qua %s"
 
-#: src/features/security/security.record.ts:140
+#: src/features/security/security.record.ts:138
 msgid "counted as one global rule"
 msgstr "tính như một rule toàn cục"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:141
 msgid "The parent record passes its rules"
 msgstr "Bản ghi cha qua được các rule của nó"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:141
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "Bản ghi cha không qua được các rule của nó: bị chặn"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:148
 msgid "%s can do it"
 msgstr "%s được phép"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:148
 msgid "%s is refused"
 msgstr "%s bị chặn"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:148
 msgid "Not certain: a rule could not be checked"
 msgstr "Chưa chắc chắn: có rule không kiểm tra được"
 
-#: src/features/security/security.record.ts:154
+#: src/features/security/security.record.ts:152
 msgid "Odoo's own answer for you, same companies"
 msgstr "câu trả lời của Odoo cho bạn, cùng các công ty đang bật"
 
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:153
 msgid "The server disagrees with the simulation"
 msgstr "Server khác với kết quả mô phỏng"
 
-#: src/features/security/security.record.ts:160
+#: src/features/security/security.record.ts:158
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ được / khớp · ✗ bị chặn / không khớp · · không áp dụng · ? chưa rõ · ● user có nhóm · ○ không có. Bấm vào rule để xem domain."
 
-#: src/features/security/security.record.ts:170
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:185
 msgid "To allow it"
 msgstr "Để được phép"
 
-#: src/features/security/security.record.ts:170
+#: src/features/security/security.record.ts:168
 msgid "No single group allows it."
 msgstr "Không có nhóm nào tự mở được quyền này."
 
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:172
 msgid "Try"
 msgstr "Thử"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:173
 msgid "also adds: %s"
 msgstr "kéo theo: %s"
 
-#: src/features/security/security.record.ts:176
+#: src/features/security/security.record.ts:174
 msgid "Adding this group allows it"
 msgstr "Thêm nhóm này thì được phép"
 
-#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:175
 msgid "Already allowed"
 msgstr "Đã được phép sẵn"
 
-#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:175
 msgid "Still refused with this group"
 msgstr "Thêm nhóm này vẫn bị chặn"
 
-#: src/features/security/security.record.ts:180
+#: src/features/security/security.record.ts:178
 msgid "No new right on other models."
 msgstr "Không thêm quyền trên model khác."
 
-#: src/features/security/security.record.ts:183
+#: src/features/security/security.record.ts:181
 msgid "Also opens, on %s other models:"
 msgstr "Còn mở thêm trên %s model khác:"
 
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:185
 msgid "Group to add"
 msgstr "Nhóm cần thêm"
 
-#: src/features/security/security.record.ts:188
+#: src/features/security/security.record.ts:186
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "Ít nhóm phải thêm nhất xếp trước; còn %s cách khác không hiện. Bấm vào nhóm để xem còn mở thêm gì."
 
-#: src/features/security/security.record.ts:189
+#: src/features/security/security.record.ts:187
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "Ít nhóm phải thêm nhất xếp trước. Bấm vào nhóm để xem còn mở thêm gì."
-
-#: src/features/security/security.record.ts:197
-msgid "No model found in this message: is it an access error?"
-msgstr "Không tìm thấy model trong thông báo: đây có phải lỗi phân quyền không?"
 
 #: src/features/security/security.system.ts:30
 msgid "Session"
@@ -4041,31 +4037,15 @@ msgstr "Áp dụng"
 msgid "Discard"
 msgstr "Bỏ thử"
 
-#: src/features/security/security.tpl.html:56
-msgid "Diagnose an access error message"
-msgstr "Chẩn đoán thông báo lỗi phân quyền"
-
-#: src/features/security/security.tpl.html:58
-msgid "Paste the error dialog's message (debug mode adds records and rules)"
-msgstr "Dán nội dung hộp thoại lỗi (chế độ debug có thêm bản ghi và rule)"
-
-#: src/features/security/security.tpl.html:58
-msgid "Access error message"
-msgstr "Thông báo lỗi phân quyền"
-
-#: src/features/security/security.tpl.html:59
-msgid "Diagnose"
-msgstr "Chẩn đoán"
-
-#: src/features/security/security.tpl.html:66
+#: src/features/security/security.tpl.html:57
 msgid "As written"
 msgstr "Domain gốc"
 
-#: src/features/security/security.tpl.html:67
+#: src/features/security/security.tpl.html:58
 msgid "For the user"
 msgstr "Với user"
 
-#: src/features/security/security.tpl.html:80
+#: src/features/security/security.tpl.html:71
 msgid "No issue found."
 msgstr "Không phát hiện vấn đề."
 
@@ -4139,7 +4119,7 @@ msgstr "Bấm vào một chữ trên trang… (Esc để huỷ)"
 
 #: src/features/translations/translations.find.ts:43
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:40
 msgid "Pick on Page"
 msgstr "Chọn trên trang"
 
@@ -4592,7 +4572,7 @@ msgid "%s elements restricted to groups"
 msgstr "%s phần tử giới hạn theo nhóm"
 
 #: src/features/view/view.composition.ts:70
-#: src/features/view/view.field.ts:101
+#: src/features/view/view.field.ts:91
 msgid "inactive"
 msgstr "inactive"
 
@@ -4601,7 +4581,7 @@ msgid "Select a view to see what it changes and its own XML."
 msgstr "Chọn một view để xem nó thay đổi gì và XML riêng của nó."
 
 #: src/features/view/view.composition.ts:120
-#: src/features/view/view.field.ts:162
+#: src/features/view/view.field.ts:152
 msgid "removed"
 msgstr "bị xoá"
 
@@ -4665,121 +4645,125 @@ msgstr "không đổi gì thấy được"
 msgid "Inspect a field"
 msgstr "Soi một field"
 
-#: src/features/view/view.field.ts:29
+#: src/features/view/view.field.ts:26
 msgid "Picking… (Esc to cancel)"
 msgstr "Đang chọn… (Esc để huỷ)"
 
-#: src/features/view/view.field.ts:42
-msgid "Type a field name, or pick one on the page or in the list below."
-msgstr "Gõ tên field, hoặc chọn trên trang hay trong danh sách bên dưới."
+#: src/features/view/view.field.ts:38
+msgid "Pick a field in the list below, or on the page."
+msgstr "Chọn field trong danh sách bên dưới, hoặc trên trang."
 
-#: src/features/view/view.field.ts:75
+#: src/features/view/view.field.ts:38
+msgid "Pick a field in the list below."
+msgstr "Chọn field trong danh sách bên dưới."
+
+#: src/features/view/view.field.ts:65
 msgid "not a field of this model"
 msgstr "không phải field của model này"
 
-#: src/features/view/view.field.ts:82
+#: src/features/view/view.field.ts:72
 msgid "Not on screen: it is on another notebook page, or a parent (group/page/div) is invisible."
 msgstr "Không có trên màn hình: nằm ở tab notebook khác, hoặc node cha (group/page/div) bị invisible."
 
-#: src/features/view/view.field.ts:85
+#: src/features/view/view.field.ts:75
 msgid "Not on this form."
 msgstr "Không có trên form này."
 
-#: src/features/view/view.field.ts:92
+#: src/features/view/view.field.ts:82
 msgid "Changes by view need Settings rights (base.group_system)."
 msgstr "Cần quyền Settings (base.group_system) để xem thay đổi qua từng view."
 
-#: src/features/view/view.field.ts:113
+#: src/features/view/view.field.ts:103
 msgid "No view of this screen places or changes it."
 msgstr "Không view nào của màn hình này đặt hay sửa field này."
 
-#: src/features/view/view.field.ts:118
+#: src/features/view/view.field.ts:108
 msgid "on the field"
 msgstr "trên field"
 
-#: src/features/view/view.field.ts:120
+#: src/features/view/view.field.ts:110
 msgid "Needs Settings rights (base.group_system) to see the groups set by the views."
 msgstr "Cần quyền Settings (base.group_system) để xem nhóm do các view đặt."
 
-#: src/features/view/view.field.ts:121
+#: src/features/view/view.field.ts:111
 msgid "None: every user who sees the view sees it."
 msgstr "Không: ai xem được view đều thấy field này."
 
-#: src/features/view/view.field.ts:132
+#: src/features/view/view.field.ts:122
 msgid "never"
 msgstr "không bao giờ"
 
-#: src/features/view/view.field.ts:133
+#: src/features/view/view.field.ts:123
 msgid "error: %s"
 msgstr "lỗi: %s"
 
-#: src/features/view/view.field.ts:151
+#: src/features/view/view.field.ts:141
 msgid "placed"
 msgstr "đặt"
 
-#: src/features/view/view.field.ts:151
+#: src/features/view/view.field.ts:141
 msgid "in"
 msgstr "trong"
 
-#: src/features/view/view.field.ts:152
+#: src/features/view/view.field.ts:142
 msgid "added"
 msgstr "thêm"
 
-#: src/features/view/view.field.ts:153
+#: src/features/view/view.field.ts:143
 msgid "moved"
 msgstr "di chuyển"
 
-#: src/features/view/view.field.ts:154
+#: src/features/view/view.field.ts:144
 msgid "attributes changed:"
 msgstr "đổi thuộc tính:"
 
-#: src/features/view/view.field.ts:155
+#: src/features/view/view.field.ts:145
 msgid "restricted to groups"
 msgstr "giới hạn nhóm"
 
-#: src/features/view/view.field.ts:158
+#: src/features/view/view.field.ts:148
 msgid "right after it"
 msgstr "ngay sau nó"
 
-#: src/features/view/view.field.ts:158
+#: src/features/view/view.field.ts:148
 msgid "right before it"
 msgstr "ngay trước nó"
 
-#: src/features/view/view.field.ts:158
+#: src/features/view/view.field.ts:148
 msgid "inside it"
 msgstr "vào trong nó"
 
-#: src/features/view/view.field.ts:159
+#: src/features/view/view.field.ts:149
 msgid "adds"
 msgstr "thêm"
 
-#: src/features/view/view.field.ts:161
+#: src/features/view/view.field.ts:151
 msgid "replaced by"
 msgstr "thay bằng"
 
-#: src/features/view/view.field.ts:165
+#: src/features/view/view.field.ts:155
 msgid "used in"
 msgstr "được dùng trong"
 
-#: src/features/view/view.field.ts:165
+#: src/features/view/view.field.ts:155
 msgid "of"
 msgstr "của"
 
-#: src/features/view/view.field.ts:181
+#: src/features/view/view.field.ts:171
 msgid "No field in this view."
 msgstr "View này không có field nào."
 
-#: src/features/view/view.field.ts:190
+#: src/features/view/view.field.ts:180
 msgid "hidden"
 msgstr "ẩn"
 
-#: src/features/view/view.field.ts:190
+#: src/features/view/view.field.ts:180
 msgid "not shown"
 msgstr "không hiển thị"
 
-#: src/features/view/view.field.ts:202
-msgid "Filter name / label / widget"
-msgstr "Lọc tên / nhãn / widget"
+#: src/features/view/view.field.ts:192
+msgid "Find a field: name, label, widget"
+msgstr "Tìm field: tên, nhãn, widget"
 
 #: src/features/view/view.injected.ts:42
 msgid "Webclient internals are not reachable."
@@ -4868,40 +4852,35 @@ msgstr "search: %s"
 
 #: src/features/view/view.tpl.html:17
 #: src/features/view/view.tpl.html:24
-#: src/features/view/view.tpl.html:75
+#: src/features/view/view.tpl.html:70
 msgid "Show this line in the view's own XML"
 msgstr "Xem dòng này trong XML riêng của view"
 
 #: src/features/view/view.tpl.html:40
-#: src/features/view/view.tpl.html:40
-msgid "Field to inspect, e.g. partner_id"
-msgstr "Field cần soi, vd. partner_id"
-
-#: src/features/view/view.tpl.html:42
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Click vào một field trên trang Odoo (Esc để huỷ)"
 
-#: src/features/view/view.tpl.html:53
+#: src/features/view/view.tpl.html:48
 msgid "Current state"
 msgstr "Trạng thái hiện tại"
 
-#: src/features/view/view.tpl.html:55
+#: src/features/view/view.tpl.html:50
 msgid "Changes by view"
 msgstr "Thay đổi qua từng view"
 
-#: src/features/view/view.tpl.html:57
+#: src/features/view/view.tpl.html:52
 msgid "Who can see it"
 msgstr "Ai được thấy"
 
-#: src/features/view/view.tpl.html:82
+#: src/features/view/view.tpl.html:77
 msgid "Hidden"
 msgstr "Ẩn"
 
-#: src/features/view/view.tpl.html:83
+#: src/features/view/view.tpl.html:78
 msgid "Not shown"
 msgstr "Không hiện"
 
-#: src/features/view/view.tpl.html:86
+#: src/features/view/view.tpl.html:81
 msgid "Expression error"
 msgstr "Biểu thức lỗi"
 

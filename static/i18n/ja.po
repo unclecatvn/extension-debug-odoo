@@ -145,7 +145,7 @@ msgid "Not an Odoo page"
 msgstr "Odoo のページではありません"
 
 #: src/entrypoints/popup/index.html:17
-#: src/features/security/security.record.ts:53
+#: src/features/security/security.record.ts:51
 msgid "This page"
 msgstr "このページ"
 
@@ -418,7 +418,7 @@ msgstr "アクセス"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:90
+#: src/features/security/security.record.ts:88
 msgid "Access rights (ACL)"
 msgstr "アクセス権 (ACL)"
 
@@ -841,14 +841,14 @@ msgstr "アプリケーション"
 #: src/features/apps/apps.module.ts:256
 #: src/features/apps/apps.module.ts:257
 #: src/features/apps/apps.module.ts:258
-#: src/features/view/view.field.ts:133
+#: src/features/view/view.field.ts:123
 msgid "yes"
 msgstr "はい"
 
 #: src/features/apps/apps.module.ts:256
 #: src/features/apps/apps.module.ts:257
 #: src/features/apps/apps.module.ts:258
-#: src/features/view/view.field.ts:133
+#: src/features/view/view.field.ts:123
 msgid "no"
 msgstr "いいえ"
 
@@ -863,7 +863,7 @@ msgstr "デモデータ読込済"
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:148
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:180
 #: src/features/translations/translations.modules.ts:142
 msgid "… and %s more"
 msgstr "… ほか %s 件"
@@ -1496,9 +1496,9 @@ msgstr "ページ未更新"
 #: src/features/code/code.result.ts:315
 #: src/features/code/code.result.ts:329
 #: src/features/code/code.result.ts:331
-#: src/features/security/security.record.ts:152
-#: src/features/security/security.record.ts:152
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:151
 msgid "Result"
 msgstr "結果"
 
@@ -1538,7 +1538,7 @@ msgstr "書き込み"
 
 #: src/features/code/code.snippets.ts:12
 #: src/features/code/code.snippets.ts:28
-#: src/features/security/security.record.ts:42
+#: src/features/security/security.record.ts:40
 msgid "This record"
 msgstr "このレコード"
 
@@ -1689,7 +1689,7 @@ msgstr "Odoo のサンドボックス：`import` 不可、`__dunder__` 名は不
 
 #: src/features/code/code.snippets.ts:127
 #: src/features/code/code.tab.ts:39
-#: src/features/view/view.tpl.html:84
+#: src/features/view/view.tpl.html:79
 msgid "Read-only"
 msgstr "読み取り専用"
 
@@ -2750,7 +2750,7 @@ msgid "Relational"
 msgstr "リレーション"
 
 #: src/features/record/record.tpl.html:10
-#: src/features/view/view.tpl.html:85
+#: src/features/view/view.tpl.html:80
 msgid "Required"
 msgstr "必須"
 
@@ -3164,7 +3164,7 @@ msgstr "このルールはこの操作に適用されます"
 
 #: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:46
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:104
 msgid "The rule doesn't cover this operation"
 msgstr "このルールはこの操作に適用されません"
 
@@ -3224,8 +3224,8 @@ msgstr "%s により内包"
 
 #: src/features/security/security.groups.ts:193
 #: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:80
-#: src/features/security/security.record.ts:81
+#: src/features/security/security.record.ts:78
+#: src/features/security/security.record.ts:79
 msgid "%s doesn't have this group"
 msgstr "%s はこのグループに属していません"
 
@@ -3266,7 +3266,7 @@ msgid "Try on %s"
 msgstr "%s で試す"
 
 #: src/features/security/security.groups.ts:221
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:172
 msgid "Simulate this group in every view, nothing is written"
 msgstr "すべてのビューでこのグループをシミュレート（書き込みなし）"
 
@@ -3450,8 +3450,8 @@ msgid "User is archived."
 msgstr "ユーザはアーカイブ済です。"
 
 #: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:80
-#: src/features/security/security.record.ts:81
+#: src/features/security/security.record.ts:78
+#: src/features/security/security.record.ts:79
 msgid "%s has this group"
 msgstr "%s はこのグループに所属"
 
@@ -3460,18 +3460,18 @@ msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_man
 msgstr "ACL とレコードルールの読み取りにはアクセス権 (base.group_erp_manager) が必要です。"
 
 #: src/features/security/security.model.ts:35
-#: src/features/security/security.record.ts:93
-#: src/features/security/security.record.ts:113
+#: src/features/security/security.record.ts:91
+#: src/features/security/security.record.ts:111
 msgid "every user"
 msgstr "全ユーザ"
 
 #: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:93
 msgid "This ACL grants it"
 msgstr "この ACL が付与"
 
 #: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:95
+#: src/features/security/security.record.ts:93
 msgid "This ACL doesn't grant it"
 msgstr "この ACL は付与しない"
 
@@ -3488,7 +3488,7 @@ msgid "✓ the rule applies to this operation · ● the user has one of its gro
 msgstr "✓ この操作に適用 · ● ユーザがそのグループのいずれかに所属 · ○ 未所属。ルールをクリックするとドメインを表示します。"
 
 #: src/features/security/security.model.ts:51
-#: src/features/security/security.record.ts:161
+#: src/features/security/security.record.ts:159
 msgid "Marks: %s, then %s."
 msgstr "マーク：%s、次に %s。"
 
@@ -3696,225 +3696,221 @@ msgstr "レコードルール：どのレコードか"
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "レコードはすべてのグローバルルールと、少なくとも 1 つのグループルールに一致する必要があります。ルールをクリックするとドメインを表示します。"
 
-#: src/features/security/security.record.ts:36
-#: src/features/security/security.record.ts:154
+#: src/features/security/security.record.ts:34
+#: src/features/security/security.record.ts:152
 msgid "Server (has_access)"
 msgstr "サーバ (has_access)"
 
-#: src/features/security/security.record.ts:36
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:34
+#: src/features/security/security.record.ts:153
 msgid "Odoo says: allowed"
 msgstr "Odoo の判定：許可"
 
-#: src/features/security/security.record.ts:36
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:34
+#: src/features/security/security.record.ts:153
 msgid "Odoo says: refused"
 msgstr "Odoo の判定：拒否"
 
-#: src/features/security/security.record.ts:38
+#: src/features/security/security.record.ts:36
 msgid "Only the server's answer for you: the reasons need Access Rights (base.group_erp_manager)."
 msgstr "あなたに対するサーバの回答のみ：理由の表示にはアクセス権 (base.group_erp_manager) が必要です。"
 
-#: src/features/security/security.record.ts:39
+#: src/features/security/security.record.ts:37
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "別ユーザや試行グループのシミュレーションにはアクセス権 (base.group_erp_manager) が必要です。"
 
-#: src/features/security/security.record.ts:42
+#: src/features/security/security.record.ts:40
 #: src/features/security/security.tab.ts:60
 msgid "This model"
 msgstr "このモデル"
 
-#: src/features/security/security.record.ts:53
+#: src/features/security/security.record.ts:51
 msgid "From an error"
 msgstr "エラーから"
 
-#: src/features/security/security.record.ts:57
+#: src/features/security/security.record.ts:55
 msgid "Back to this page"
 msgstr "このページに戻る"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:59
 msgid "the first record is checked"
 msgstr "最初のレコードを確認"
 
-#: src/features/security/security.record.ts:62
+#: src/features/security/security.record.ts:60
 msgid "rules blamed: %s"
 msgstr "原因のルール：%s"
 
-#: src/features/security/security.record.ts:63
+#: src/features/security/security.record.ts:61
 msgid "groups allowed: %s"
 msgstr "許可されるグループ：%s"
 
-#: src/features/security/security.record.ts:64
+#: src/features/security/security.record.ts:62
 msgid "operation not named in the message"
 msgstr "メッセージに操作名なし"
 
-#: src/features/security/security.record.ts:65
+#: src/features/security/security.record.ts:63
 msgid "no record in the message: debug mode adds them"
 msgstr "メッセージにレコードなし：デバッグモードで追加されます"
 
-#: src/features/security/security.record.ts:66
+#: src/features/security/security.record.ts:64
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "開いているレコードなし：ACL のみ（ルールにはレコードが必要）。"
 
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:86
 msgid "An ACL of the user's groups grants it"
 msgstr "ユーザのグループの ACL が付与"
 
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:86
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "ユーザのグループのどの ACL も付与していない：拒否"
 
-#: src/features/security/security.record.ts:90
+#: src/features/security/security.record.ts:88
 msgid "one is enough"
 msgstr "1 つで十分"
 
-#: src/features/security/security.record.ts:98
+#: src/features/security/security.record.ts:96
 msgid "No ACL: only the superuser"
 msgstr "ACL なし：スーパーユーザのみ"
 
-#: src/features/security/security.record.ts:99
-#: src/features/security/security.record.ts:126
-#: src/features/security/security.record.ts:142
+#: src/features/security/security.record.ts:97
+#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:140
 msgid "Result for the user"
 msgstr "ユーザへの結果"
 
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.record.ts:106
 msgid "The record matches this rule"
 msgstr "レコードはこのルールに一致"
 
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.record.ts:106
 msgid "The record doesn't match this rule"
 msgstr "レコードはこのルールに一致しない"
 
-#: src/features/security/security.record.ts:108
+#: src/features/security/security.record.ts:106
 msgid "Could not be checked: open the rule"
 msgstr "確認できません：ルールを開いてください"
 
-#: src/features/security/security.record.ts:120
+#: src/features/security/security.record.ts:118
 msgid "Global rules"
 msgstr "グローバルルール"
 
-#: src/features/security/security.record.ts:120
+#: src/features/security/security.record.ts:118
 msgid "the record must match every one"
 msgstr "レコードはすべてに一致する必要あり"
 
-#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:122
 msgid "Group rules"
 msgstr "グループルール"
 
-#: src/features/security/security.record.ts:124
+#: src/features/security/security.record.ts:122
 msgid "the record must match one of the user's"
 msgstr "レコードはユーザのルールのいずれかに一致する必要あり"
 
-#: src/features/security/security.record.ts:129
+#: src/features/security/security.record.ts:127
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "この操作に対するユーザのグループルールなし：制限なし"
 
-#: src/features/security/security.record.ts:130
+#: src/features/security/security.record.ts:128
 msgid "One of the user's group rules matches: enough"
 msgstr "ユーザのグループルールの 1 つが一致：十分"
 
-#: src/features/security/security.record.ts:130
+#: src/features/security/security.record.ts:128
 msgid "None of the user's group rules matches: refused"
 msgstr "ユーザのグループルールがどれも一致しない：拒否"
 
-#: src/features/security/security.record.ts:130
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:128
+#: src/features/security/security.record.ts:141
 msgid "Could not be checked"
 msgstr "確認できません"
 
-#: src/features/security/security.record.ts:140
+#: src/features/security/security.record.ts:138
 msgid "Rules of %s, through %s"
 msgstr "%s のルール（%s 経由）"
 
-#: src/features/security/security.record.ts:140
+#: src/features/security/security.record.ts:138
 msgid "counted as one global rule"
 msgstr "グローバルルール 1 つとして計算"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:141
 msgid "The parent record passes its rules"
 msgstr "親レコードはそのルールを満たす"
 
-#: src/features/security/security.record.ts:143
+#: src/features/security/security.record.ts:141
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "親レコードがそのルールを満たさない：拒否"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:148
 msgid "%s can do it"
 msgstr "%s は実行可能"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:148
 msgid "%s is refused"
 msgstr "%s は拒否"
 
-#: src/features/security/security.record.ts:150
+#: src/features/security/security.record.ts:148
 msgid "Not certain: a rule could not be checked"
 msgstr "不確定：確認できないルールがあります"
 
-#: src/features/security/security.record.ts:154
+#: src/features/security/security.record.ts:152
 msgid "Odoo's own answer for you, same companies"
 msgstr "あなたに対する Odoo 自身の回答（同じ会社で）"
 
-#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:153
 msgid "The server disagrees with the simulation"
 msgstr "サーバの判定がシミュレーションと異なります"
 
-#: src/features/security/security.record.ts:160
+#: src/features/security/security.record.ts:158
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ 許可／一致 · ✗ 拒否／不一致 · · 適用外 · ? 不明 · ● ユーザがグループに所属 · ○ 未所属。ルールをクリックするとドメインを表示します。"
 
-#: src/features/security/security.record.ts:170
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:185
 msgid "To allow it"
 msgstr "許可するには"
 
-#: src/features/security/security.record.ts:170
+#: src/features/security/security.record.ts:168
 msgid "No single group allows it."
 msgstr "単独で許可できるグループはありません。"
 
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:172
 msgid "Try"
 msgstr "試す"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:173
 msgid "also adds: %s"
 msgstr "さらに追加：%s"
 
-#: src/features/security/security.record.ts:176
+#: src/features/security/security.record.ts:174
 msgid "Adding this group allows it"
 msgstr "このグループを追加すると許可"
 
-#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:175
 msgid "Already allowed"
 msgstr "既に許可"
 
-#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:175
 msgid "Still refused with this group"
 msgstr "このグループでも拒否"
 
-#: src/features/security/security.record.ts:180
+#: src/features/security/security.record.ts:178
 msgid "No new right on other models."
 msgstr "他のモデルに新しい権限は付きません。"
 
-#: src/features/security/security.record.ts:183
+#: src/features/security/security.record.ts:181
 msgid "Also opens, on %s other models:"
 msgstr "他の %s 個のモデルでも権限が付きます："
 
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:185
 msgid "Group to add"
 msgstr "追加するグループ"
 
-#: src/features/security/security.record.ts:188
+#: src/features/security/security.record.ts:186
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "追加グループが少ない順。ほか %s 件は非表示。グループをクリックすると、他に付く権限を表示します。"
 
-#: src/features/security/security.record.ts:189
+#: src/features/security/security.record.ts:187
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "追加グループが少ない順。グループをクリックすると、他に付く権限を表示します。"
-
-#: src/features/security/security.record.ts:197
-msgid "No model found in this message: is it an access error?"
-msgstr "このメッセージにモデルが見つかりません：アクセスエラーのメッセージですか？"
 
 #: src/features/security/security.system.ts:30
 msgid "Session"
@@ -4041,31 +4037,15 @@ msgstr "適用"
 msgid "Discard"
 msgstr "破棄"
 
-#: src/features/security/security.tpl.html:56
-msgid "Diagnose an access error message"
-msgstr "アクセスエラーのメッセージを診断"
-
-#: src/features/security/security.tpl.html:58
-msgid "Paste the error dialog's message (debug mode adds records and rules)"
-msgstr "エラーダイアログのメッセージを貼り付け（デバッグモードではレコードとルールが含まれます）"
-
-#: src/features/security/security.tpl.html:58
-msgid "Access error message"
-msgstr "アクセスエラーのメッセージ"
-
-#: src/features/security/security.tpl.html:59
-msgid "Diagnose"
-msgstr "診断"
-
-#: src/features/security/security.tpl.html:66
+#: src/features/security/security.tpl.html:57
 msgid "As written"
 msgstr "元のドメイン"
 
-#: src/features/security/security.tpl.html:67
+#: src/features/security/security.tpl.html:58
 msgid "For the user"
 msgstr "ユーザで評価後"
 
-#: src/features/security/security.tpl.html:80
+#: src/features/security/security.tpl.html:71
 msgid "No issue found."
 msgstr "問題は見つかりませんでした。"
 
@@ -4139,7 +4119,7 @@ msgstr "ページ上のテキストをクリック…（Esc でキャンセル�
 
 #: src/features/translations/translations.find.ts:43
 #: src/features/translations/translations.tpl.html:15
-#: src/features/view/view.tpl.html:42
+#: src/features/view/view.tpl.html:40
 msgid "Pick on Page"
 msgstr "ページで選択"
 
@@ -4592,7 +4572,7 @@ msgid "%s elements restricted to groups"
 msgstr "%s 個の要素がグループで制限"
 
 #: src/features/view/view.composition.ts:70
-#: src/features/view/view.field.ts:101
+#: src/features/view/view.field.ts:91
 msgid "inactive"
 msgstr "無効"
 
@@ -4601,7 +4581,7 @@ msgid "Select a view to see what it changes and its own XML."
 msgstr "ビューを選ぶと、その変更内容と自身の XML を表示します。"
 
 #: src/features/view/view.composition.ts:120
-#: src/features/view/view.field.ts:162
+#: src/features/view/view.field.ts:152
 msgid "removed"
 msgstr "削除"
 
@@ -4665,121 +4645,125 @@ msgstr "表示上の変更なし"
 msgid "Inspect a field"
 msgstr "フィールドを調べる"
 
-#: src/features/view/view.field.ts:29
+#: src/features/view/view.field.ts:26
 msgid "Picking… (Esc to cancel)"
 msgstr "選択中…（Esc でキャンセル）"
 
-#: src/features/view/view.field.ts:42
-msgid "Type a field name, or pick one on the page or in the list below."
-msgstr "フィールド名を入力するか、ページ上または下の一覧から選択してください。"
+#: src/features/view/view.field.ts:38
+msgid "Pick a field in the list below, or on the page."
+msgstr "下の一覧、またはページ上でフィールドを選択してください。"
 
-#: src/features/view/view.field.ts:75
+#: src/features/view/view.field.ts:38
+msgid "Pick a field in the list below."
+msgstr "下の一覧でフィールドを選択してください。"
+
+#: src/features/view/view.field.ts:65
 msgid "not a field of this model"
 msgstr "このモデルのフィールドではありません"
 
-#: src/features/view/view.field.ts:82
+#: src/features/view/view.field.ts:72
 msgid "Not on screen: it is on another notebook page, or a parent (group/page/div) is invisible."
 msgstr "画面に表示されていません：別のノートブックページにあるか、親要素 (group/page/div) が非表示です。"
 
-#: src/features/view/view.field.ts:85
+#: src/features/view/view.field.ts:75
 msgid "Not on this form."
 msgstr "このフォームにはありません。"
 
-#: src/features/view/view.field.ts:92
+#: src/features/view/view.field.ts:82
 msgid "Changes by view need Settings rights (base.group_system)."
 msgstr "ビューごとの変更には Settings 権限 (base.group_system) が必要です。"
 
-#: src/features/view/view.field.ts:113
+#: src/features/view/view.field.ts:103
 msgid "No view of this screen places or changes it."
 msgstr "この画面のどのビューも、このフィールドを配置・変更していません。"
 
-#: src/features/view/view.field.ts:118
+#: src/features/view/view.field.ts:108
 msgid "on the field"
 msgstr "フィールド自体"
 
-#: src/features/view/view.field.ts:120
+#: src/features/view/view.field.ts:110
 msgid "Needs Settings rights (base.group_system) to see the groups set by the views."
 msgstr "ビューで設定されたグループを見るには管理設定権限 (base.group_system) が必要です。"
 
-#: src/features/view/view.field.ts:121
+#: src/features/view/view.field.ts:111
 msgid "None: every user who sees the view sees it."
 msgstr "なし：ビューを見られるユーザは全員このフィールドを見られます。"
 
-#: src/features/view/view.field.ts:132
+#: src/features/view/view.field.ts:122
 msgid "never"
 msgstr "条件なし"
 
-#: src/features/view/view.field.ts:133
+#: src/features/view/view.field.ts:123
 msgid "error: %s"
 msgstr "エラー：%s"
 
-#: src/features/view/view.field.ts:151
+#: src/features/view/view.field.ts:141
 msgid "placed"
 msgstr "配置"
 
-#: src/features/view/view.field.ts:151
+#: src/features/view/view.field.ts:141
 msgid "in"
 msgstr "場所："
 
-#: src/features/view/view.field.ts:152
+#: src/features/view/view.field.ts:142
 msgid "added"
 msgstr "追加"
 
-#: src/features/view/view.field.ts:153
+#: src/features/view/view.field.ts:143
 msgid "moved"
 msgstr "移動"
 
-#: src/features/view/view.field.ts:154
+#: src/features/view/view.field.ts:144
 msgid "attributes changed:"
 msgstr "属性を変更："
 
-#: src/features/view/view.field.ts:155
+#: src/features/view/view.field.ts:145
 msgid "restricted to groups"
 msgstr "グループで制限"
 
-#: src/features/view/view.field.ts:158
+#: src/features/view/view.field.ts:148
 msgid "right after it"
 msgstr "（この直後）"
 
-#: src/features/view/view.field.ts:158
+#: src/features/view/view.field.ts:148
 msgid "right before it"
 msgstr "（この直前）"
 
-#: src/features/view/view.field.ts:158
+#: src/features/view/view.field.ts:148
 msgid "inside it"
 msgstr "（この内部）"
 
-#: src/features/view/view.field.ts:159
+#: src/features/view/view.field.ts:149
 msgid "adds"
 msgstr "追加"
 
-#: src/features/view/view.field.ts:161
+#: src/features/view/view.field.ts:151
 msgid "replaced by"
 msgstr "置換後："
 
-#: src/features/view/view.field.ts:165
+#: src/features/view/view.field.ts:155
 msgid "used in"
 msgstr "参照される属性："
 
-#: src/features/view/view.field.ts:165
+#: src/features/view/view.field.ts:155
 msgid "of"
 msgstr "要素："
 
-#: src/features/view/view.field.ts:181
+#: src/features/view/view.field.ts:171
 msgid "No field in this view."
 msgstr "このビューにフィールドはありません。"
 
-#: src/features/view/view.field.ts:190
+#: src/features/view/view.field.ts:180
 msgid "hidden"
 msgstr "非表示"
 
-#: src/features/view/view.field.ts:190
+#: src/features/view/view.field.ts:180
 msgid "not shown"
 msgstr "未表示"
 
-#: src/features/view/view.field.ts:202
-msgid "Filter name / label / widget"
-msgstr "名前 / ラベル / ウィジェットで絞り込み"
+#: src/features/view/view.field.ts:192
+msgid "Find a field: name, label, widget"
+msgstr "フィールドを検索: 名前、ラベル、ウィジェット"
 
 #: src/features/view/view.injected.ts:42
 msgid "Webclient internals are not reachable."
@@ -4868,40 +4852,35 @@ msgstr "検索ビュー：%s"
 
 #: src/features/view/view.tpl.html:17
 #: src/features/view/view.tpl.html:24
-#: src/features/view/view.tpl.html:75
+#: src/features/view/view.tpl.html:70
 msgid "Show this line in the view's own XML"
 msgstr "ビュー自身の XML でこの行を表示"
 
 #: src/features/view/view.tpl.html:40
-#: src/features/view/view.tpl.html:40
-msgid "Field to inspect, e.g. partner_id"
-msgstr "調べるフィールド（例：partner_id）"
-
-#: src/features/view/view.tpl.html:42
 msgid "Click a field on the Odoo page (Esc to cancel)"
 msgstr "Odoo ページ上のフィールドをクリック（Esc でキャンセル）"
 
-#: src/features/view/view.tpl.html:53
+#: src/features/view/view.tpl.html:48
 msgid "Current state"
 msgstr "現在の状態"
 
-#: src/features/view/view.tpl.html:55
+#: src/features/view/view.tpl.html:50
 msgid "Changes by view"
 msgstr "ビューごとの変更"
 
-#: src/features/view/view.tpl.html:57
+#: src/features/view/view.tpl.html:52
 msgid "Who can see it"
 msgstr "閲覧できるユーザー"
 
-#: src/features/view/view.tpl.html:82
+#: src/features/view/view.tpl.html:77
 msgid "Hidden"
 msgstr "非表示"
 
-#: src/features/view/view.tpl.html:83
+#: src/features/view/view.tpl.html:78
 msgid "Not shown"
 msgstr "未表示"
 
-#: src/features/view/view.tpl.html:86
+#: src/features/view/view.tpl.html:81
 msgid "Expression error"
 msgstr "式エラー"
 

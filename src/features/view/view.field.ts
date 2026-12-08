@@ -1,7 +1,7 @@
 // View tab, Inspect a field: the question asked most while debugging a screen, "why does this field look like that".
 // Who it is; its current state (each modifier with the values its expression read, form views); what each view does to
 // it, in the order Odoo applies them (each step links to its line in View inheritance); who can see it
-// (the groups it is limited to). Below, the fields of the view, to pick one (or type it, or pick it on the page).
+// (the groups it is limited to). Below, the fields of the view, to find and pick one (or pick it on the page).
 import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
@@ -21,11 +21,8 @@ const MODIFIERS = ['invisible', 'readonly', 'required'] as const;
 
 export function fieldPart(parent: HTMLElement, model: string, comps: { type: string; promise: Promise<Composition | null> }[], form: Promise<FormFields | null> | null) {
   const p = part(parent, 'field', _t('Inspect a field'));
-  const tools = tpl('field-tools', { input: HTMLInputElement, options: HTMLDataListElement, pick: HTMLButtonElement }).refs;
-  p.tools.append(tools.input.parentElement!);
-  tools.input.value = inspectedField();
-  tools.input.addEventListener('change', () => inspect(tools.input.value.trim()));
-  tools.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') inspect(tools.input.value.trim()); });
+  const tools = tpl('field-tools', { pick: HTMLButtonElement }).refs;
+  p.tools.append(tools.pick.parentElement!);
   tools.pick.addEventListener('click', () => { tools.pick.textContent = _t('Picking… (Esc to cancel)'); void exec(pagePick); });
   if (!form) tools.pick.remove(); // the page picker reads form fields
 
@@ -37,9 +34,8 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
     ...comps.map((c) => c.promise.catch(() => null))]) as Promise<[FieldsGet, FormFields | null, ...(Composition | null)[]]>;
 
   const show = (field: string) => {
-    tools.input.value = field;
     fill(holder, async () => {
-      if (!field) return note(_t('Type a field name, or pick one on the page or in the list below.'));
+      if (!field) return note(form ? _t('Pick a field in the list below, or on the page.') : _t('Pick a field in the list below.'));
       const [fields, formFields, ...composed] = await loaded;
       return inspectionOf(field, fields, formFields && 'fields' in formFields ? formFields.fields : null,
         composed.map((c, i) => ({ type: comps[i]!.type, comp: c })));
@@ -56,13 +52,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
     const [fields, formFields, first] = await loaded;
     const nodes = formFields && 'fields' in formFields ? formFields.fields : null;
     const names = nodes ? nodes.map((f) => f.name) : first ? archFields(first.view.arch) : [];
-    tools.options.replaceChildren(...[...new Set(names)].map((n) => {
-      const { option } = tpl('field-option', { option: HTMLOptionElement }).refs;
-      option.value = n;
-      option.label = fields[n]?.string ?? '';
-      return option;
-    }));
-    return fieldList(nodes, names, fields);
+    return fieldList(nodes, [...new Set(names)], fields);
   }, 'rows');
   p.lazy(() => { show(inspectedField()); fieldsList(); }); // last: show and fieldsList are defined by now
 }
@@ -199,7 +189,7 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
   });
   const on = new Set<FieldFilter>();
   const chips = nodes ? [...tpl('field-filters').root.querySelectorAll<HTMLButtonElement>('[data-filter]')] : []; // states: form views only
-  const search = filterBar({ field: _t('Filter name / label / widget'), items, count: FIELDS, chips, keep: (li) => {
+  const search = filterBar({ field: _t('Find a field: name, label, widget'), items, count: FIELDS, chips, keep: (li) => {
     const n = byName.get(li.dataset.name!);
     return !on.size || (!!n && [...on].every((k) => FILTERS[k](n)));
   } });
@@ -211,6 +201,19 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
       search.refresh();
     });
   }
+  // Enter inspects: the row named exactly as typed, else the first one left, else the text itself (any field of the model)
+  search.input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const typed = search.input.value.trim();
+    if (!typed) return;
+    const shown = items.filter((li) => !li.hidden);
+    const row = shown.find((li) => li.dataset.name!.toLowerCase() === typed.toLowerCase()) ?? shown[0];
+    inspect(row ? row.dataset.name! : typed);
+  });
+  // the inspected field's row is the current one, now and after each inspect
+  const mark = (field: string) => { for (const li of items) { if (li.dataset.name === field) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); } };
+  mark(inspectedField());
+  onInspect(mark);
   const { list } = tpl('list', { list: HTMLUListElement }).refs;
   list.append(...items);
   return frag(search.bar, list);
