@@ -1,0 +1,90 @@
+/* docs/design/security-user: Security's user bar redesigned (PLAN.md), over panel.css. Replaces the fold (.sec-who) by
+   one line of three slots: the user simulated, their companies, the user compared. Each slot is a button that opens a
+   popover under it (a dialog: a pick search, a list of companies); nothing is an always-open form. Same DOM at every
+   width: wide, one tool bar line; narrow, the slots wrap, the meta (login · id · groups) goes into the tooltip. */
+
+/* the bar: a tool bar of 40px (docs/UI.md → Bars), its controls 28px, 32px wide */
+.sec-ctx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.ctx-slot { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.ctx-label { flex: none; margin-inline-end: 4px; color: var(--muted); font-size: var(--fs-xs); }
+.ctx-sep { flex: none; width: 1px; height: 20px; background: var(--line); }
+
+/* a slot's button: borderless at rest as the IDE bars' buttons, the hover's tint, an edge while its popover is open */
+.ident, .ctx-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 4px;
+  border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background .15s, border-color .15s; }
+.ctx-btn { padding-inline-start: 8px; }
+.ident:hover, .ctx-btn:hover { background: var(--hover); }
+:is(.ident, .ctx-btn)[aria-expanded=true] { background: var(--hover); border-color: var(--border); }
+:is(.ident, .ctx-btn):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.caret { --ic: 12px; flex: none; display: inline-flex; color: var(--muted); font-size: 0; }
+.ctx-btn.ghost { color: var(--muted); border: 1px dashed var(--field-edge); }
+.ctx-btn.ghost:hover { color: var(--fg); border-color: var(--border); }
+
+/* a person: initials in a disc (as Odoo's default avatar), the name in 600, "me", login · #id · groups muted */
+.avatar { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 9px; font-weight: 700; letter-spacing: .02em;
+  background: var(--accent-soft); color: var(--accent); }
+.ident-name { flex: none; font-weight: 600; white-space: nowrap; }
+.ident-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-xs); }
+.ident > .pill { flex: none; }
+/* someone else simulated: the header's "as X" colour, on the chip that says who */
+.ident.acting { background: var(--warn-soft); }
+.ident.acting:hover { background: color-mix(in srgb, var(--warn) 18%, var(--surface)); }
+.ident.acting .avatar { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); color: var(--warn); }
+.ident.acting .ident-name { color: var(--warn); }
+.ctx-slot > .icon-btn { --ic: 14px; width: 24px; height: 24px; flex: none; }
+
+/* the companies: ★ the current one, +N the others on */
+.ctx-btn .star { --ic: 12px; display: inline-flex; color: var(--accent); font-size: 0; }
+.ctx-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctx-btn .count { flex: none; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; line-height: 18px; }
+.ctx-static { padding-inline: 4px; font-size: var(--fs-sm); white-space: nowrap; }
+
+/* the popovers: a menu's look (panel.css → .menu), under their button, from its start */
+.ctx-pop { position-area: block-end span-inline-end; width: 360px; max-width: calc(100vw - 16px); padding: 8px; gap: 8px; font-size: var(--fs-sm); }
+.ctx-pop:popover-open { display: flex; flex-direction: column; }
+.ctx-pop .search { min-height: 32px; }
+.ctx-pop .search:has(> input.focused) { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); } /* the mock's focus */
+.pop-sub { padding: 0 8px; color: var(--muted); font-size: var(--fs-xs); }
+.pop-head { display: flex; align-items: center; gap: 8px; padding-inline-start: 4px; }
+.pop-title { font-weight: 600; }
+.pop-head .chip { padding: 1px 8px; font-size: var(--fs-xs); font-weight: 400; min-height: 22px; }
+.pop-foot { display: flex; align-items: center; gap: 8px; padding: 8px 4px 0; border-top: 1px solid var(--line); }
+.pop-foot .keys { font-size: var(--fs-xs); }
+.pop-note { padding: 8px 4px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-xs); line-height: var(--lh); }
+.pop-note code { font-size: var(--fs-xs); }
+
+/* the user picker's list: the pick's suggestions, inline in the popover rather than floating under the field */
+.ctx-list { list-style: none; margin: 0; padding: 0; }
+.ctx-list li { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+.ctx-list li:hover { background: var(--hover); }
+.ctx-list li[aria-selected=true] { background: var(--accent-soft); }
+.ctx-list .name { white-space: nowrap; font-family: inherit; font-size: var(--fs-sm); font-weight: 400; } /* a person, read as words (panel.css: .name is an identifier's) */
+.ctx-list .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
+.ctx-list .opt-end { margin-inline-start: auto; flex: none; }
+
+/* the companies: a checklist as Odoo's switcher: the box puts it on or off, the name switches to it, ★ the current */
+.co-list { list-style: none; margin: 0; padding: 0; max-height: min(360px, 50vh); overflow: auto; }
+.co { display: flex; align-items: center; gap: 4px; min-height: 30px; padding-inline-end: 8px; border-radius: 4px; }
+.co:hover { background: var(--hover); }
+.co.current { background: var(--accent-soft); }
+.co-check { display: grid; place-items: center; width: 28px; height: 28px; flex: none; cursor: pointer; }
+.co-check input { margin: 0; accent-color: var(--accent); }
+.co-name { flex: 1; min-width: 0; padding: 4px; border: 0; background: none; color: var(--fg); font: inherit; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.co:not(.on) .co-name { color: var(--muted); }
+.co.current .co-name { font-weight: 600; color: var(--accent); }
+.co-star { --ic: 12px; flex: none; display: inline-flex; color: var(--accent); font-size: 0; }
+
+/* wide: one line; the bar's content on the band's edge as today */
+@media (min-width: 900px) {
+  .sec-ctx { flex-wrap: nowrap; gap: 16px; }
+  .ctx-slot:first-child { flex: 0 1 auto; }
+  .ident, .ctx-btn { height: 32px; }
+}
+/* narrow: the slots wrap; the meta goes into the button's tooltip, the separators with the line they shared */
+@media (max-width: 899.98px) {
+  .ident-meta, .ctx-sep { display: none; }
+  .sec-ctx { gap: 4px 16px; padding-block: 2px; }
+}
+
+/* the bar keeps its 40px: panel.css adds 12px under an alert or an answer (a div not empty); the line of slots is not one */
+.sec-bar:not(:has(> div:not(.sec-ctx):not(:empty))) { padding-block: 4px; }
