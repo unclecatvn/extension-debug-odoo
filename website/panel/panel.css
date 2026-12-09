@@ -41,6 +41,7 @@
   --paper: #fff; /* a module's description (Apps) is written for a white page, whatever the theme */
   --stripe: 3px; /* the bar at the start of a selected row (an inset shadow: its side flips right to left) */
   --r: 8px; /* corner radius of controls */
+  --head-h: 52px; /* the header line of the wide panel: what a box sized to the window's bottom leaves out (Wide panel, below) */
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
@@ -736,8 +737,6 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 :is(#apps, #translations) .module-picker { flex: 1; min-height: 160px; display: flex; flex-direction: column; }
 :is(#apps, #translations) .module-picker .list { flex: 1; min-height: 0; max-height: none; }
 .chip:disabled { cursor: default; opacity: .85; } /* Translations: the template chip, always on */
-/* Translations: many active languages scroll inside two rows of chips instead of squeezing the module list */
-.langs { max-height: 58px; overflow-y: auto; align-items: center; }
 /* Apps: Odoo's search bar, the filters as facets inside it and ▾ opening them; a filter bar's field, as tall as one */
 .search:has(> .facets) { flex-wrap: wrap; row-gap: 2px; padding-block: 1px; } /* the facets wrap before the text when many */
 .search:has(> .facets) > input { flex-basis: 90px; }
@@ -782,9 +781,11 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 /* Wide panel (full screen), like an editor (last in the file: it overrides the rules above): one header line, the tabs in a
    sidebar on the left, the content on one surface beside it (docs/UI.md → Layout, Wide). */
 @media (min-width: 900px) {
-  body { --rail: 208px; }
+  /* type one step up at desktop distance (docs/UI.md → Type): 12/13/14, then 12/14/15 from 1600px (below); tokens only,
+     every size in this file is one. On body, not :root, as --rail: scripts/check-ui.ts reads the palette from :root */
+  body { --rail: 208px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --kv-value: 288px; --ide-fixed: 850px; }
   /* the brand heads the sidebar: a column of the sidebar's color, over the header's bottom line */
-  .brand-row { flex-wrap: nowrap; gap: 8px; height: 52px; padding: 0; padding-inline-end: 12px; }
+  .brand-row { flex-wrap: nowrap; gap: 8px; height: var(--head-h); padding: 0; padding-inline-end: 12px; }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
   .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 16px; } /* 24px in, as the content under it */
   .tabs { padding: 12px 0; border-inline-end: 1px solid var(--line); }
@@ -826,9 +827,9 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .actions > .btn { border-color: transparent; background: none; }
   .actions > .btn:hover { background: var(--hover); border-color: var(--line); }
   .module-picker .list { border-inline: 0; border-radius: 0; } /* Apps, Translations: a top and bottom line mark where it scrolls */
-  /* key / value: as many pairs per line as fit, a value 264px at least (a name and a timestamp on one line: "OdooBot (#1)
-     · 2026-12-03 18:21:51"), a key 96px ("Last updated by"; a longer one takes what is left): two on a 1280px window */
-  .kv { grid-template-columns: repeat(auto-fill, minmax(96px, max-content) minmax(264px, 1fr)); gap: 8px 16px; align-items: baseline; }
+  /* key / value: as many pairs per line as fit, a value 288px at least (312px at 14px: a name and a timestamp on one
+     line, "OdooBot (#1) · 2026-12-03 18:21:51"), a key 96px ("Last updated by"; a longer one takes what is left): two on a 1280px window */
+  .kv { grid-template-columns: repeat(auto-fill, minmax(96px, max-content) minmax(var(--kv-value), 1fr)); gap: 8px 16px; align-items: baseline; }
   .kv dt { font-size: var(--fs-xs); }
   :is(.pane, .groups-pane, .detail, .mx-detail) .kv { grid-template-columns: max-content minmax(0, 1fr); } /* beside a list there is half the room: one name and its value per line (three abreast left each value two letters wide) */
 
@@ -843,9 +844,12 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .master-detail > .list > li.open .pill.accent { background: var(--surface); } /* a tag of the accent's tint ("This page") kept a tag on the row of that tint */
   .toolbar:has(~ .master-detail) > .list-head { display: none; } /* its two columns were the row's */
   #rpc .row > .grow + :not(:empty), #rpc .row > .grow + :empty + .ms { margin-inline-start: auto; } /* a call's state and duration at the line's end, under a long call too */
-  .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block, both measured (lists.ts → stickUnder); 52px: the header, in full screen */
+  .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block, both measured (lists.ts → stickUnder) */
   .pane > .empty { padding-top: 48px; }
 }
+/* Wide XL: Odoo's own 14px. The one width that steps type only, never layout (docs/UI.md → Widths); what is sized for
+   the type follows it: a matrix's name track, a key's value, the Code console's fixed widths */
+@media (min-width: 1600px) { body { --fs-sm: 14px; --fs-md: 15px; --mx-first: 400px; --kv-value: 312px; --ide-fixed: 890px; } }
 .btn.warn { color: var(--warn); } /* rpc.tab.ts: Copy as cURL wrote warnings (unnamed JSON-2 arguments); its title lists them */
 .pill.lock { white-space: normal; text-align: start; } /* record.tab.ts: a field's groups=, by name: long names wrap */
 /* a view under the one it extends: the corner of a tree, drawn (a └ from the font sat lower and thinner than the tag it points to) */
@@ -1107,7 +1111,7 @@ button[data-tip] { cursor: pointer; }
   .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
   .groups-md.fit { grid-template-columns: minmax(0, max-content) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model): as wide as its tracks, the pane the rest; half each at least in a small window, or the pane's own tables cut their names letter by letter */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
-  .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
+  .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
 }
 .matrix tr.selected td { background: var(--accent-soft); }
 .matrix tr.selected td:first-child { box-shadow: inset var(--stripe) 0 var(--accent); }
@@ -1122,7 +1126,7 @@ button[data-tip] { cursor: pointer; }
 .filter-bar:has(> .search > .search-panel) { z-index: 4; }
 .pickbar { display: flex; flex-direction: column; gap: 8px; }
 #apps .pickbar { position: sticky; bottom: 0; z-index: 1; margin-top: 0; padding: 8px var(--in) 12px; background: var(--surface); border-top: 1px solid var(--line); } /* a band at the end of the view's block */
-@media (min-width: 900px) { #apps .groups-pane { max-height: calc(100vh - 52px - var(--pick-h, 76px) - var(--stick-top, 0px)); } } /* above the actions (measured: apps.modules.ts sets --pick-h) */
+@media (min-width: 900px) { #apps .groups-pane { max-height: calc(100vh - var(--head-h) - var(--pick-h, 76px) - var(--stick-top, 0px)); } } /* above the actions (measured: apps.modules.ts sets --pick-h) */
 .pickbar .row { align-items: center; }
 /* Apps › Pending: the warning, the table, the actions (the destructive one 16px beyond the gap, apart), the log */
 .pending { display: flex; flex-direction: column; gap: 12px; }
@@ -1419,9 +1423,10 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   /* the editor first and roomier: 55% of the room it shares with the result (--ed-f, its splitter's), never narrower than
      its strip (one line, never wrapped), the result keeping 320px. The pane open, it takes the result's place, unless the
      tab has room for three (code.tab.ts → THREE_PANES: a run then closes it): then 320px (--aside-w, its splitter's), 280px
-     at least and at most what leaves the editor's strip (490px in English) and the result theirs. A window that changes keeps these
-     bounds: the splitters set shares, the tracks below clamp them. */
-  #code .ide { --aside: clamp(280px, var(--aside-w, 320px), 100% - 810px);
+     at least and at most what leaves the editor's strip and the result theirs (--ide-fixed: the strip, 531px in English at
+     13px and 572px at 14px, and the result's 320px). A window that changes keeps these bounds: the splitters set shares,
+     the tracks below clamp them. */
+  #code .ide { --aside: clamp(280px, var(--aside-w, 320px), 100% - var(--ide-fixed));
     flex: 1; min-height: 0; display: grid; grid-template: "strip panel" auto "editor panel" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
   #code .ide:has(> .ide-panel:empty) { grid-template: "strip" auto "editor" minmax(0, 1fr) "status" auto / minmax(0, 1fr); } /* nothing run yet: the editor takes it all */
   #code .ide:has(> .ide-aside:not([hidden])) { grid-template: "strip aside" auto "editor aside" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
@@ -1662,6 +1667,14 @@ table.compare-table { border: 0; }
      one turn of the wheel). RPC: nothing. Perf: the line that deletes profiles, whose height the pane leaves free (--after-h, up to 64px: a longer tail, as Security › Groups has, would cost the pane half its height all the time to spare the last turn of the wheel). */
   .tab.active:has(> .master-detail), #perf.active { padding-bottom: 0; }
   #perf .subview-body { padding-bottom: 16px; }
+  /* and they fill the tab: the tab and each box down to the band a column, the band taking the room left. The list's
+     side then draws the line to the window's bottom, and under a short list <main> does not scroll (no calc of the
+     bars above it). What follows the band (Perf's line, Apps' actions) ends the tab. */
+  .tab.active:has(> .master-detail, > .subview > .subview-body > .groups-md, > .subview > .subview-body > div > .groups-md) { display: flex; flex-direction: column; min-height: 100%; }
+  .tab > .subview:has(> .subview-body > .groups-md, > .subview-body > div > .groups-md), .subview-body:has(> .groups-md, > div > .groups-md),
+  .subview-body > div:has(> .groups-md) { flex: 1 0 auto; display: flex; flex-direction: column; }
+  :is(.tab, .subview-body, .subview-body > div) > :is(.master-detail, .groups-md) { flex: 1 0 auto; }
+  .tab > .master-detail { border-bottom: 0; } /* RPC: it ends on the window's bottom; a rule there would scroll <main> by 1px under a pane as tall as the window */
   .sec-bar { padding-inline: 24px; } /* its content 24px in, as a band's */
   .sec-bar .facts { max-width: 600px; } /* its searches unfolded: a field's width, not the screen's */
   /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */
@@ -1696,7 +1709,7 @@ table.compare-table { border: 0; }
   .split { display: flex; flex-wrap: wrap; overflow: clip; border-bottom: 1px solid var(--line); }
   .split-main { flex: 1 1 auto; min-width: min(100%, 360px); display: flex; flex-direction: column; }
   .split-aside { flex: 999 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
-  .split-inner { position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - 52px - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; }
+  .split-inner { position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; }
   :is(.split-main, .split-inner) > .section:last-child { border-bottom: 0; }
   :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* a note */
   .split-main :is(.legend, .note, .json) { contain: inline-size; } /* text wraps at the tables' width: it doesn't widen the column */
@@ -1706,7 +1719,14 @@ table.compare-table { border: 0; }
   /* Apps: the dependency diagram out over the tab covers the tab's area (the header and the sidebar stay), flat. The pane
      holding it sticks, so it is a layer of its own: lifted over the bars while the diagram is out */
   .groups-pane:has(.dep-graph.full) { z-index: 20; }
-  .dep-graph.full { inset-block: 52px 0; inset-inline: 208px 0; padding: 16px 24px; border: 0; border-radius: 0; box-shadow: none; background: var(--surface); }
+  .dep-graph.full { inset-block: var(--head-h) 0; inset-inline: var(--rail) 0; padding: 16px 24px; border: 0; border-radius: 0; box-shadow: none; background: var(--surface); }
+  /* what the user reads in a table is text, not meta: Record's values, the Code console's result */
+  .field-table .val, table.result-table { font-size: var(--fs-sm); }
+  /* Heights (docs/UI.md → The wide panel): in a pane that scrolls, no box scrolls inside it; a box elsewhere stops at the
+     window's bottom, the next title line still in sight (48px; approximate when a filter bar sticks too: the box scrolls
+     by itself). Not an editor's textarea (textarea.code: it fills its editor) */
+  :is(.code, .json):not(textarea), .compare-wrap { max-height: calc(100vh - var(--head-h) - var(--subnav-h, 0px) - 48px); }
+  :is(.pane, .groups-pane, .split-inner) :is(.code, .json):not(textarea), .perf-query pre { max-height: none; }
 }
 
 /* Narrow panel, after every tab's own rules: blocks (docs/UI.md → Layout, The narrow panel). Every tab is in blocks, as
