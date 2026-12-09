@@ -65,7 +65,7 @@ export function openIn(pane: HTMLElement, node: Node, row: HTMLElement, back: ()
   if (!WIDE.matches) {
     reveal(pane);
     s.bar.querySelector('button')?.focus({ preventScroll: true });
-  }
+  } else if (scroll) asideInSight(pane);
   if (tab && !pane.dataset.typing) { // typing in a filter (outside the pane) shows the list again, with the result
     pane.dataset.typing = '1';
     const typed = (ev: Event) => {
@@ -82,6 +82,15 @@ export function reveal(pane: HTMLElement) {
   if (WIDE.matches || !showing(pane)) return;
   if (pane.style.getPropertyValue('--stick-top')) pane.scrollIntoView({ block: 'start' }); // its margin: the bars' height, measured by stickUnder()
   else new ResizeObserver((_, ro) => { if (pane.style.getPropertyValue('--stick-top')) { ro.disconnect(); reveal(pane); } }).observe(pane); // not on screen yet (the tab was drawn again)
+}
+
+/** Wide, a pane in a view's aside (asidePane) opened by the user: the aside scrolls by itself (.split-inner), so its
+ * section's top comes in sight there when it was out of it; the page doesn't move. */
+function asideInSight(pane: HTMLElement) {
+  const inner = pane.closest('.split-inner');
+  if (!inner) return;
+  const top = (pane.closest('.section') ?? pane).getBoundingClientRect().top, box = inner.getBoundingClientRect();
+  if (top < box.top || top > box.bottom - 64) inner.scrollTop += top - box.top; // 64: its title line and a line of it
 }
 
 /** The pane shows its hint again; narrow, the list comes back as it was (its scroll). */
@@ -232,8 +241,8 @@ export function tablePane(hint: string, marks = 0) {
 
 type Child = Node | null | undefined | false;
 
-/** A view's main column and its aside (docs/UI.md → The wide panel): wide, side by side while both fit, the main as wide
- * as its tables and the aside the rest, its content sticking under the bars (scrolling by itself when taller than the
+/** A view's main column and its aside (docs/UI.md → The wide panel): wide, side by side while both fit, half the width
+ * each, their tables filling them, the aside's content sticking under the bars (scrolling by itself when taller than the
  * window); the aside under the main when they don't fit; narrow, their sections one after the other (panel.css). */
 export function split(main: readonly Child[], aside: readonly Child[]) {
   const r = tpl('split', { root: HTMLDivElement, main: HTMLDivElement, inner: HTMLDivElement }).refs;
@@ -243,8 +252,19 @@ export function split(main: readonly Child[], aside: readonly Child[]) {
   return r;
 }
 
-/** `split()`'s aside beside its main column, not under it (they wrap by their widths; narrow, one after the other). */
-export const besideMain = (r: { main: HTMLElement; inner: HTMLElement }) => WIDE.matches && r.inner.parentElement!.offsetTop === r.main.offsetTop;
+type Split = ReturnType<typeof split>;
+
+/** `split()`'s aside beside its main column, not under it (they wrap by their widths; narrow, one after the other). Read
+ * on the split still empty too: they wrap by their minimums alone (no basis), so as they will once filled; told by where
+ * they start, not by their tops (an empty main has no height): under it, the aside starts where the main does (1px
+ * before, its line over the main's edge); beside, a column away. */
+export const besideMain = (r: Split) => WIDE.matches && Math.abs(r.inner.parentElement!.offsetLeft - r.main.offsetLeft) > 1;
+
+/** `then(now)` when split() `r`'s aside goes beside its main or leaves it (besideMain), `was` how the view was drawn.
+ * Watched on `view`, the box holding the split: the split has no box on the narrow panel (display: contents), so a
+ * change made while its tab was hidden is seen when it shows again. Once the split has left the page, nothing. */
+export const whenAsideFlips = (r: Split, view: Element, was: boolean, then: (now: boolean) => void) =>
+  whenFlips(view, was, () => besideMain(r), (now) => { if (r.root.isConnected) then(now); });
 
 /** A pane in a view's aside (split()) beside its main column, for the rows of the table in it, `main` (matrix.ts's
  * `pane`), under what fixes the answer: ↑ ↓ on a row open the next there. It shows `hint` until a row is opened. Where
@@ -258,15 +278,12 @@ export function asidePane(main: HTMLElement, hint: string): HTMLElement {
 
 // What a layout test of an element was when it was drawn, for whenFlips. One observer for them all, which doesn't keep
 // what it observes alive: an element drawn again goes with its entry. One not laid out (not in the page yet, or in a tab
-// not shown) is read once it is; one with no box of its own (display: contents, a split on the narrow panel: it was told
-// its width went to 0) when its parent is laid out.
+// not shown) is read once it is.
 const flips = new WeakMap<Element, { was: boolean; test: () => boolean; then: (now: boolean) => void }>();
-const laidOut = (el: Element): boolean => el.getClientRects().length > 0
-  || (getComputedStyle(el).display === 'contents' && !!el.parentElement && laidOut(el.parentElement));
 const layouts = new ResizeObserver((entries) => {
   for (const { target } of entries) {
     const f = flips.get(target);
-    if (!f || !laidOut(target)) continue;
+    if (!f || !target.getClientRects().length) continue;
     const now = f.test();
     if (now !== f.was) { f.was = now; f.then(now); }
   }

@@ -55,14 +55,21 @@ type Child = Node | null | undefined | false;
 /**
  * A section (docs/UI.md → Components, Section): its title line (the title in the accent, a muted `note` beside it), a
  * rule, its body holding `nodes`. Without a title, its body alone (an answer, a list heading a view of sections). A
- * block on the narrow panel, a band on the wide one (panel.css). It doesn't fold: part() does.
+ * block on the narrow panel, a band on the wide one (panel.css). It doesn't fold: part() does. `tools(…)` puts its
+ * action at the end of its title line (a `.btn`, when it last ran just before it: System's Check Again), in place of the
+ * last ones.
  */
 export function section(title: string, nodes: readonly Child[] = [], note = '') {
   const r = tpl('section', { root: HTMLElement, head: HTMLDivElement, title: HTMLHeadingElement, note: HTMLSpanElement, body: HTMLDivElement }).refs;
   if (title) { r.title.textContent = title; stickHead(r.root, r.head); } else r.head.remove();
   if (note) r.note.textContent = note; else r.note.remove();
   r.body.append(...nodes.filter((n): n is Node => !!n));
-  return r;
+  return { ...r, tools(...tools: Node[]) {
+    r.head.querySelector(':scope > .section-tools')?.remove();
+    const { box } = tpl('section-tools', { box: HTMLDivElement }).refs;
+    box.append(...tools);
+    r.head.append(box);
+  } };
 }
 
 /** A section's title line stays in sight while its body scrolls by: under the sticky bar above the section if there is

@@ -43,21 +43,13 @@ function built(name: string, build: (again: () => void, s: Section) => Promise<N
   return s.root;
 }
 
-/** A section's action at the end of its title line (`nodes`: when it last ran, then its button), in place of the last. */
-function tools(s: Section, ...nodes: Node[]) {
-  const t = box(...nodes);
-  t.className = 'section-tools';
-  s.head.querySelector(':scope > .section-tools')?.remove(); // drawn again (Check Again)
-  s.head.append(t);
-}
-
 async function session(s: Section): Promise<Node> {
   const i = await sessionInfo();
   if (i.is_system) { // apart from what only reads
     const become = button(_t('Become Superuser'), async () => {
       if (await confirmAction(_t('Switch the current session to superuser (bypasses every rule)?'), _t('Become Superuser'))) void exec(pageGo, '/web/become');
     }, 'btn', _t('Odoo\'s built-in /web/become route, base.group_system only'));
-    tools(s, become);
+    s.tools(become);
   }
   return frag(
     facts([ // session_info's keys: identifiers, as written
@@ -120,7 +112,7 @@ async function instanceCheck(c: SecurityCtx, again: () => void, s: Section): Pro
   const redo = button(_t('Check Again'), () => { uncache('security probe'); again(); }, 'btn', _t('Read the headers, the database manager and the cookie again'));
   redo.dataset.icon = 'refresh';
   redo.disabled = true;
-  tools(s, state, redo);
+  s.tools(state, redo);
   const [probe, cookie, at] = await cached('security probe', () => Promise.all([execOrThrow(pageProbe, 'Check failed'), cookieFlags(c.page.url), Date.now()]))
     .finally(() => { redo.disabled = false; state.textContent = ''; });
   const time = new Date(at).toLocaleTimeString(document.documentElement.lang || undefined, { timeStyle: 'short' });

@@ -154,6 +154,7 @@ export function codeView(text: string, label: string, tokens: Tokenizer, flagged
   return r.root;
 }
 const LEAD = 100;
+const PAGE = 400;
 
 /** A value's JSON as code to read (codeView): jsonToRead's text, coloured as the editor colours code (a key as a
  * property), its indent guides, its arrays and objects folding (`open`: the levels open at first); painted `page` lines
@@ -162,7 +163,8 @@ export const jsonCode = (v: unknown, { page = Infinity, open = Infinity } = {}) 
   codeView(jsonToRead(v), 'JSON', (t) => jsonTokens(t).map(([type, s]) => [type === 'fn' ? 'prop' : type, s] as const), null, { page, fold: true, open });
 
 /** A value's JSON as code (jsonCode) under its head line, as the Code result's (docs/UI.md → Code): its `title` (`code`:
- * an identifier, in the code font), how many keys or items, Copy at its end. `open`: the levels open at first. */
+ * an identifier, in the code font), how many keys or items, Copy at its end. `open`: the levels open at first. Painted
+ * PAGE lines at a time, as Code's result. */
 export function jsonBlock(title: string, value: unknown, { code = false, open = Infinity } = {}): HTMLElement {
   const r = tpl('json-block', { root: HTMLDivElement, title: HTMLSpanElement, sums: HTMLDivElement, tools: HTMLDivElement }).refs;
   r.title.textContent = title;
@@ -177,7 +179,9 @@ export function jsonBlock(title: string, value: unknown, { code = false, open = 
   copy.classList.add('icon');
   copy.setAttribute('aria-label', _t('Copy JSON'));
   r.tools.append(copy);
-  r.root.append(jsonCode(value, { open }));
+  const json = jsonCode(value, { page: PAGE, open });
+  json.querySelector('.editor-body')!.removeAttribute('tabindex'); // as long as it is (panel.css): nothing of its own to scroll, no Tab stop
+  r.root.append(json);
   return r.root;
 }
 

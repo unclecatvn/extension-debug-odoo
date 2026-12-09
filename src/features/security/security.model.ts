@@ -10,28 +10,32 @@ import { MODES } from '../../odoo/models.ts';
 import { groupIds, groupNames } from '../../odoo/reads.ts';
 import { fill, section } from '../../ui/sections.ts';
 import { copyable } from '../../ui/components.ts';
-import { WIDE, besideMain, split, whenFlips } from '../../ui/lists.ts';
-import { note } from '../../ui/parts.ts';
+import { besideMain, split, whenAsideFlips } from '../../ui/lists.ts';
+import { frag, note } from '../../ui/parts.ts';
 import { groupGraph, keyGroups, type Simulated } from './security.data.ts';
 import { auditModel, groupsSpecAllows, type Rule } from './security.logic.ts';
 import type { SecurityCtx } from './security.state.ts';
 import type { MxRow, MxSection } from '../../ui/matrix.ts';
 import { domainDetail, findings, mark, marksTable, modeHeads, rulePane } from './security.ui.ts';
 
-/** `beside`: drawn for the aside beside the tables (a guess at first: wide; measured once they are in, and drawn again
- * whenever that changes): a rule opens there, else under its row. */
-export function modelView(body: HTMLElement, c: SecurityCtx, beside = WIDE.matches) {
-  fill(body, async () => {
+/** Drawn for the aside beside the tables or not (read on the split before it is filled, and drawn again whenever that
+ * changes): a rule opens there, else under its row. */
+export function modelView(body: HTMLElement, c: SecurityCtx) {
+  const sides = split([], []);
+  body.append(sides.root);
+  const beside = besideMain(sides);
+  whenAsideFlips(sides, body, beside, () => { body.replaceChildren(); modelView(body, c); });
+  fill(sides.main, async () => { // the main's sections returned, the aside's put in it
     const [sim, other, sec, x, graph, keys] = await Promise.all([c.sim, c.other, c.sec!, c.assessment!, groupGraph(c.a), keyGroups()]);
     const users = [sim, ...(other ? [other] : [])];
     // a user's relation to the row's group, as Record shows it: a mark before its name (none for every user)
     const marks = (groups: number[], global: boolean) => (global ? [] : users.map((u) => (groups.some((g) => u.groupIds.has(g))
       ? mark('has', _t('%s has this group', u.user.name)) : mark('no', _t('%s doesn\'t have this group', u.user.name)))));
-    const sides = split([], []);
+    const main: Node[] = [];
 
-    if (!sec.acls || !sec.rules) sides.main.append(note(_t('Reading the ACLs and record rules needs Access Rights (base.group_erp_manager).')));
+    if (!sec.acls || !sec.rules) main.push(note(_t('Reading the ACLs and record rules needs Access Rights (base.group_erp_manager).')));
     else {
-      sides.main.append(section(_t('Access rights (ACL)'), [sec.acls.length ? marksTable(_t('Group'), modeHeads(), [{
+      main.push(section(_t('Access rights (ACL)'), [sec.acls.length ? marksTable(_t('Group'), modeHeads(), [{
         rows: sec.acls.map((a): MxRow => ({
           marks: marks(a.group_id ? [a.group_id[0]] : [], !a.group_id),
           label: [a.group_id ? a.group_id[1] : _t('every user')],
@@ -56,7 +60,7 @@ export function modelView(body: HTMLElement, c: SecurityCtx, beside = WIDE.match
       const legend = note(`${_t('✓ the rule applies to this operation · ● the user has one of its groups · ○ not. Click a rule for its domain.')}${
         other ? ` ${_t('Marks: %s, then %s.', sim.user.name, other.user.name)}` : ''}`);
       legend.classList.add('legend');
-      sides.main.append(section(_t('Record rules'), [
+      main.push(section(_t('Record rules'), [
         sec.rules.length ? marksTable(_t('Rule'), modeHeads(), rules, { pane }) : note(_t('This model has no record rule.')),
         ...sec.parents.map((p) => note(p.counted ? _t('Rules of %s (through %s) count as one more global rule.', p.model, p.link)
           : _t('Rules of %s are not counted: %s is not stored (Odoo %s).', p.model, p.link, c.a.major))),
@@ -64,8 +68,7 @@ export function modelView(body: HTMLElement, c: SecurityCtx, beside = WIDE.match
       ]).root);
     }
     sides.inner.append(section(_t('Fields restricted to groups'), [await fieldsTable(sec.fields, users)]).root);
-    whenFlips(sides.root, beside, () => besideMain(sides), (now) => { body.replaceChildren(); modelView(body, c, now); });
-    return sides.root;
+    return frag(...main);
   }, 'rows');
 }
 

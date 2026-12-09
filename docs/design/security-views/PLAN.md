@@ -43,7 +43,7 @@ Files here: `shots/before/` and `shots/after/`: the built panel on that Odoo as 
 ```
 
 - Main and aside half each (856px at 1920); the tables fill them; ACL's and the rules' marks end on one edge.
-- The rules open in a Rule section of the aside, under the configuration check and over the fields: the user's first rule open from the start, ↑ ↓ move it (as Record, `asidePane()`; the code shared). Narrow, or with the aside under the main (1024px), a rule opens under its row as before.
+- The rules open in a Rule section of the aside, under the configuration check and over the fields: the user's first rule open from the start, ↑ ↓ move it (as Record, `asidePane()`; the code shared). Rule stays there, not last: open from the start, it is in sight without scrolling the aside; when the user opens a rule with the aside scrolled down to the fields, the aside (it scrolls by itself) brings the Rule section to its top, the page does not move. Narrow, or with the aside under the main (1024px), a rule opens under its row as before.
 - Why not move the fields into the main column: narrow would change order (fields before the check); the fields are a second answer (what the user sees), beside the first.
 
 ### By model (wide)
@@ -90,7 +90,8 @@ Files here: `shots/before/` and `shots/after/`: the built panel on that Odoo as 
 
 ## 4. Found on the way
 
-- A view drawn one way per layout (`whenFlips()`: Record, This model) was not drawn again when the panel went from wide to narrow: on the narrow panel the split has no box (`display: contents`), so its observer was told its width went to 0 and skipped it as "not laid out". Record kept its Rule section and Back bar under To allow it (`shots/before/record-420-light` scrolled). An element with no box of its own now counts as laid out when its parent is.
+- A view drawn one way per layout (Record, This model) was not drawn again when the panel went from wide to narrow: on the narrow panel the split has no box (`display: contents`), so its observer saw nothing; also when the panel crossed 900px while another tab was shown. Record kept its Rule section and Back bar under To allow it (`shots/before/record-420-light` scrolled). Now `whenAsideFlips()` watches the view's own box, which has one in both layouts, and draws again only while that split is in the page.
+- Both views drew once for "beside" and again for "under" wherever the aside wraps (900–1160px): which one is now read on the split before it is filled. Empty, it wraps as it will full (no basis, explicit minimums), told by where the aside starts, not by its top.
 
 ## 5. Rejected
 

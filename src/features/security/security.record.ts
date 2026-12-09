@@ -16,21 +16,23 @@ import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
-import { WIDE, besideMain, split, whenFlips } from '../../ui/lists.ts';
+import { besideMain, split, whenAsideFlips } from '../../ui/lists.ts';
 import type { Cell, MxRow, MxSection } from '../../ui/matrix.ts';
 import { domainDetail, mark, marksTable, modeHeads, modeLabel, rulePane, tpl } from './security.ui.ts';
 
 const SHOWN_FIXES = 4;
 const SHOWN_MODELS = 40;
 
-/** `beside`: drawn for the aside beside the table (a guess at first: wide; measured once the table is in, and drawn
- * again whenever that changes): a rule opens there, else under its row. */
-export function recordView(body: HTMLElement, c: SecurityCtx, beside = WIDE.matches) {
+/** Drawn for the aside beside the table or not (read on the split before it is filled, and drawn again whenever that
+ * changes): a rule opens there, else under its row. */
+export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
   if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
   const answer = section(''); // the answer, no title: the table says it
   const sides = split([answer.root], []); // beside it (wide): the groups that would allow what is refused, the rule opened
   body.append(sides.root);
+  const beside = besideMain(sides);
+  whenAsideFlips(sides, body, beside, () => { body.replaceChildren(); recordView(body, c); });
   fill(answer.body, async () => {
     const [sim, x, graph, other, ox] = await Promise.all([c.sim, c.assessment!, groupGraph(c.a), c.other, c.otherAssessment]);
     const focus = subject.mode ? MODES.indexOf(subject.mode) : -1;
@@ -48,7 +50,6 @@ export function recordView(body: HTMLElement, c: SecurityCtx, beside = WIDE.matc
     // failing rules: a global one first, the user's group rules when none of them passes)
     const refused = subject.mode ? x.verdicts.find((v) => v.mode === subject.mode) : x.verdicts.find((v) => v.ok === false);
     const secs = sections(sim, x, graph, other, ox, refused?.failing[0]?.id);
-    whenFlips(sides.root, beside, () => besideMain(sides), (now) => { body.replaceChildren(); recordView(body, c, now); });
     return frag(marksTable(what, modeHeads(), secs, { focus, pane: beside ? rulePane(secs, sides) : undefined }), legend(sim, other));
   }, 'rows');
 }

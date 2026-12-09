@@ -1251,7 +1251,7 @@ button[data-tip] { cursor: pointer; }
 /* Security › Groups: the list, and the group opened beside it (wide panel) or under its row */
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
   .groups-md { display: grid; grid-template-columns: minmax(352px, min(40%, 560px)) minmax(0, 1fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in; two fifths, 560px at most, as .master-detail */
-  .groups-md.fit { grid-template-columns: minmax(min(calc(var(--mx-first, 360px) + var(--mx-n, 4) * 58px), calc(100% - min(440px, 50%))), 1fr) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model: --mx-n, its marks' count, lists.ts → tablePane): half each, the table never narrower than its tracks while the pane keeps 440px; in a small window the pane half at least, or its own tables cut their names letter by letter */
+  .groups-md.fit { grid-template-columns: minmax(min(calc(var(--mx-first, 360px) + var(--mx-n, 4) * var(--mx-c, 58px)), calc(100% - min(440px, 50%))), 1fr) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model: --mx-n, its marks' count, lists.ts → tablePane): half each, the table never narrower than its tracks while the pane keeps 440px; in a small window the pane half at least, or its own tables cut their names letter by letter */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
   .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
 }
@@ -1855,12 +1855,12 @@ table.compare-table { border: 0; }
   .subview-body > :not(.section, .filter-bar, .split) + .split { border-top: 1px solid var(--line); }
   .subview-body > .filter-bar + .filter-none[hidden] + .split { margin-top: -12px; border-top: 0; } /* under the filter bar: against it, as a section */
   .split { display: flex; flex-wrap: wrap; overflow: clip; border-bottom: 1px solid var(--line); }
-  .split-main { flex: 1 1 0; min-width: min(100%, calc(var(--mx-first, 360px) + 4 * 58px)); display: flex; flex-direction: column; }
+  .split-main { flex: 1 1 0; min-width: min(100%, calc(var(--mx-first, 360px) + 4 * var(--mx-c, 58px))); display: flex; flex-direction: column; } /* 4: a table of the four operations on its tracks */
   .split-aside { flex: 1 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
   .split-inner { position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; }
   :is(.split-main, .split-inner) > .section:last-child { border-bottom: 0; }
   :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* a note */
-  .split-main :is(.legend, .note, .json) { contain: inline-size; } /* text wraps at the tables' width: it doesn't widen the column */
+  .split-main :is(.legend, .note) { contain: inline-size; } /* text wraps at the tables' width: it doesn't widen the column */
   /* a row of the main's table opened in the aside (lists.ts → asidePane; Security › Record: the rule), under what fixes
      the answer: what is opened, then its detail */
   .split-inner .pane > .group-head { margin-bottom: 16px; }

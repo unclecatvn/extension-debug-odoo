@@ -222,6 +222,10 @@
 <template data-tpl="section">
   <section class="section" data-ref="root"><div class="section-head" data-ref="head"><h3 data-ref="title"></h3><span class="section-note" data-ref="note"></span></div><div class="section-body" data-ref="body"></div></section>
 </template>
+<!-- A section's action at the end of its title line (sections.ts → section().tools): its button, when it last ran before it. -->
+<template data-tpl="section-tools">
+  <div class="section-tools" data-ref="box"></div>
+</template>
 <!-- A section that folds (sections.ts → part, block), by its title line: its title, a one-line summary, its tools
      (segmented control, search), which work folded too and don't fold it. -->
 <template data-tpl="part">
