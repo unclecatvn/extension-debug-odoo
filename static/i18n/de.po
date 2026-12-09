@@ -170,7 +170,7 @@ msgid "Not an Odoo page"
 msgstr "Keine Odoo-Seite"
 
 #: src/entrypoints/popup/index.html:18
-#: src/features/security/security.record.ts:51
+#: src/features/security/security.record.ts:54
 msgid "This page"
 msgstr "Diese Seite"
 
@@ -202,8 +202,8 @@ msgstr "Einstellungen"
 #: src/entrypoints/popup/index.html:45
 #: src/entrypoints/popup/index.ts:52
 #: src/features/code/code.tab.ts:167
-#: src/features/translations/translations.langs.ts:51
 #: src/features/translations/translations.langs.ts:52
+#: src/features/translations/translations.langs.ts:53
 msgid "Language"
 msgstr "Sprache"
 
@@ -459,7 +459,7 @@ msgstr "Zugriffe"
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:120
 #: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:115
 msgid "Access rights (ACL)"
 msgstr "Zugriffsrechte (ACL)"
 
@@ -904,7 +904,7 @@ msgstr "Demodaten geladen"
 #: src/features/apps/apps.module.ts:278
 #: src/features/code/code.result.ts:189
 #: src/features/security/security.groups.ts:148
-#: src/features/security/security.record.ts:180
+#: src/features/security/security.record.ts:207
 #: src/features/translations/translations.modules.ts:130
 msgid "… and %s more"
 msgstr "… und %s weitere"
@@ -936,8 +936,8 @@ msgid "Pick at least one module."
 msgstr "Mindestens ein Modul auswählen."
 
 #: src/features/apps/apps.modules.ts:126
-#: src/features/translations/translations.langs.ts:49
-#: src/features/translations/translations.langs.ts:49
+#: src/features/translations/translations.langs.ts:50
+#: src/features/translations/translations.langs.ts:50
 msgid "Activate"
 msgstr "Aktivieren"
 
@@ -959,8 +959,8 @@ msgstr "Das Formular jedes ausgewählten Moduls in einem neuen Tab öffnen"
 
 #: src/features/apps/apps.modules.ts:134
 #: src/features/rpc/rpc.tpl.html:6
-#: src/ui/components.tpl.html:99
-#: src/ui/components.tpl.html:99
+#: src/ui/components.tpl.html:103
+#: src/ui/components.tpl.html:103
 msgid "Clear"
 msgstr "Leeren"
 
@@ -1537,9 +1537,9 @@ msgstr "Seite nicht aktualisiert"
 #: src/features/code/code.result.ts:316
 #: src/features/code/code.result.ts:330
 #: src/features/code/code.result.ts:332
-#: src/features/security/security.record.ts:150
-#: src/features/security/security.record.ts:150
-#: src/features/security/security.record.ts:151
+#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:177
+#: src/features/security/security.record.ts:178
 msgid "Result"
 msgstr "Ergebnis"
 
@@ -1579,7 +1579,7 @@ msgstr "schreibend"
 
 #: src/features/code/code.snippets.ts:14
 #: src/features/code/code.snippets.ts:30
-#: src/features/security/security.record.ts:40
+#: src/features/security/security.record.ts:42
 msgid "This record"
 msgstr "Dieser Datensatz"
 
@@ -3137,7 +3137,7 @@ msgstr "Regeln"
 
 #: src/features/security/security.groups.ts:45
 #: src/features/security/security.groups.ts:145
-#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:52
 msgid "Users"
 msgstr "Benutzer"
 
@@ -3248,13 +3248,14 @@ msgstr "Die Regel gilt für diesen Vorgang"
 
 #: src/features/security/security.groups.ts:137
 #: src/features/security/security.model.ts:46
-#: src/features/security/security.record.ts:104
+#: src/features/security/security.record.ts:131
 msgid "The rule doesn't cover this operation"
 msgstr "Die Regel gilt nicht für diesen Vorgang"
 
 #: src/features/security/security.groups.ts:140
 #: src/features/security/security.model.ts:54
 #: src/features/security/security.models.ts:172
+#: src/features/security/security.record.ts:81
 msgid "Rule"
 msgstr "Regel"
 
@@ -3308,8 +3309,8 @@ msgstr "Impliziert durch %s"
 
 #: src/features/security/security.groups.ts:193
 #: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:78
-#: src/features/security/security.record.ts:79
+#: src/features/security/security.record.ts:105
+#: src/features/security/security.record.ts:106
 msgid "%s doesn't have this group"
 msgstr "%s hat diese Gruppe nicht"
 
@@ -3350,7 +3351,7 @@ msgid "Try on %s"
 msgstr "An %s testen"
 
 #: src/features/security/security.groups.ts:221
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:199
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Diese Gruppe in allen Ansichten simulieren, nichts wird geschrieben"
 
@@ -3534,8 +3535,8 @@ msgid "User is archived."
 msgstr "Benutzer ist archiviert."
 
 #: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:78
-#: src/features/security/security.record.ts:79
+#: src/features/security/security.record.ts:105
+#: src/features/security/security.record.ts:106
 msgid "%s has this group"
 msgstr "%s hat diese Gruppe"
 
@@ -3544,18 +3545,18 @@ msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_man
 msgstr "Das Lesen der ACLs und Datensatzregeln erfordert Zugriffsrechte (base.group_erp_manager)."
 
 #: src/features/security/security.model.ts:35
-#: src/features/security/security.record.ts:91
-#: src/features/security/security.record.ts:111
+#: src/features/security/security.record.ts:118
+#: src/features/security/security.record.ts:138
 msgid "every user"
 msgstr "jeder Benutzer"
 
 #: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:93
+#: src/features/security/security.record.ts:120
 msgid "This ACL grants it"
 msgstr "Diese ACL gewährt es"
 
 #: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:93
+#: src/features/security/security.record.ts:120
 msgid "This ACL doesn't grant it"
 msgstr "Diese ACL gewährt es nicht"
 
@@ -3572,7 +3573,7 @@ msgid "✓ the rule applies to this operation · ● the user has one of its gro
 msgstr "✓ die Regel gilt für diesen Vorgang · ● der Benutzer hat eine ihrer Gruppen · ○ nicht. Ein Klick auf eine Regel zeigt ihre Domain."
 
 #: src/features/security/security.model.ts:51
-#: src/features/security/security.record.ts:159
+#: src/features/security/security.record.ts:186
 msgid "Marks: %s, then %s."
 msgstr "Markierungen: %s, dann %s."
 
@@ -3784,219 +3785,223 @@ msgstr "Datensatzregeln: welche Datensätze"
 msgid "A record must match every global rule and at least one group rule. Click a rule for its domain."
 msgstr "Ein Datensatz muss jede globale Regel und mindestens eine Gruppenregel erfüllen. Ein Klick auf eine Regel zeigt ihre Domain."
 
-#: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:179
 msgid "Server (has_access)"
 msgstr "Server (has_access)"
 
-#: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:180
 msgid "Odoo says: allowed"
 msgstr "Odoo sagt: erlaubt"
 
-#: src/features/security/security.record.ts:34
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:180
 msgid "Odoo says: refused"
 msgstr "Odoo sagt: abgelehnt"
 
-#: src/features/security/security.record.ts:36
+#: src/features/security/security.record.ts:38
 msgid "Only the server's answer for you: the reasons need Access Rights (base.group_erp_manager)."
 msgstr "Nur die Antwort des Servers für den eigenen Benutzer: Die Gründe erfordern Zugriffsrechte (base.group_erp_manager)."
 
-#: src/features/security/security.record.ts:37
+#: src/features/security/security.record.ts:39
 msgid "Simulating another user or tried groups needs Access Rights (base.group_erp_manager)."
 msgstr "Das Simulieren eines anderen Benutzers oder getesteter Gruppen erfordert Zugriffsrechte (base.group_erp_manager)."
 
-#: src/features/security/security.record.ts:40
+#: src/features/security/security.record.ts:42
 #: src/features/security/security.tab.ts:61
 msgid "This model"
 msgstr "Dieses Modell"
 
-#: src/features/security/security.record.ts:51
+#: src/features/security/security.record.ts:54
 msgid "From an error"
 msgstr "Aus einem Fehler"
 
-#: src/features/security/security.record.ts:55
+#: src/features/security/security.record.ts:58
 msgid "Back to this page"
 msgstr "Zurück zu dieser Seite"
 
-#: src/features/security/security.record.ts:59
+#: src/features/security/security.record.ts:62
 msgid "the first record is checked"
 msgstr "der erste Datensatz wird geprüft"
 
-#: src/features/security/security.record.ts:60
+#: src/features/security/security.record.ts:63
 msgid "rules blamed: %s"
 msgstr "verantwortliche Regeln: %s"
 
-#: src/features/security/security.record.ts:61
+#: src/features/security/security.record.ts:64
 msgid "groups allowed: %s"
 msgstr "erlaubte Gruppen: %s"
 
-#: src/features/security/security.record.ts:62
+#: src/features/security/security.record.ts:65
 msgid "operation not named in the message"
 msgstr "Vorgang in der Meldung nicht genannt"
 
-#: src/features/security/security.record.ts:63
+#: src/features/security/security.record.ts:66
 msgid "no record in the message: debug mode adds them"
 msgstr "kein Datensatz in der Meldung: Der Entwicklermodus fügt sie hinzu"
 
-#: src/features/security/security.record.ts:64
+#: src/features/security/security.record.ts:67
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "Kein Datensatz geöffnet: nur ACLs (Regeln brauchen einen Datensatz)."
 
-#: src/features/security/security.record.ts:86
+#: src/features/security/security.record.ts:80
+msgid "Pick a rule to see its domain."
+msgstr "Eine Regel wählen, um ihre Domain zu sehen."
+
+#: src/features/security/security.record.ts:113
 msgid "An ACL of the user's groups grants it"
 msgstr "Eine ACL der Gruppen des Benutzers gewährt es"
 
-#: src/features/security/security.record.ts:86
+#: src/features/security/security.record.ts:113
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "Keine ACL der Gruppen des Benutzers gewährt es: abgelehnt"
 
-#: src/features/security/security.record.ts:88
+#: src/features/security/security.record.ts:115
 msgid "one is enough"
 msgstr "eine genügt"
 
-#: src/features/security/security.record.ts:96
+#: src/features/security/security.record.ts:123
 msgid "No ACL: only the superuser"
 msgstr "Keine ACL: nur der Superuser"
 
-#: src/features/security/security.record.ts:97
 #: src/features/security/security.record.ts:124
-#: src/features/security/security.record.ts:140
+#: src/features/security/security.record.ts:151
+#: src/features/security/security.record.ts:167
 msgid "Result for the user"
 msgstr "Ergebnis für den Benutzer"
 
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:133
 msgid "The record matches this rule"
 msgstr "Der Datensatz erfüllt diese Regel"
 
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:133
 msgid "The record doesn't match this rule"
 msgstr "Der Datensatz erfüllt diese Regel nicht"
 
-#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:133
 msgid "Could not be checked: open the rule"
 msgstr "Konnte nicht geprüft werden: Regel öffnen"
 
-#: src/features/security/security.record.ts:118
+#: src/features/security/security.record.ts:145
 msgid "Global rules"
 msgstr "Globale Regeln"
 
-#: src/features/security/security.record.ts:118
+#: src/features/security/security.record.ts:145
 msgid "the record must match every one"
 msgstr "der Datensatz muss jede erfüllen"
 
-#: src/features/security/security.record.ts:122
+#: src/features/security/security.record.ts:149
 msgid "Group rules"
 msgstr "Gruppenregeln"
 
-#: src/features/security/security.record.ts:122
+#: src/features/security/security.record.ts:149
 msgid "the record must match one of the user's"
 msgstr "der Datensatz muss eine des Benutzers erfüllen"
 
-#: src/features/security/security.record.ts:127
+#: src/features/security/security.record.ts:154
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "Der Benutzer hat keine Gruppenregel für diesen Vorgang: keine Einschränkung"
 
-#: src/features/security/security.record.ts:128
+#: src/features/security/security.record.ts:155
 msgid "One of the user's group rules matches: enough"
 msgstr "Eine der Gruppenregeln des Benutzers trifft zu: genügt"
 
-#: src/features/security/security.record.ts:128
+#: src/features/security/security.record.ts:155
 msgid "None of the user's group rules matches: refused"
 msgstr "Keine der Gruppenregeln des Benutzers trifft zu: abgelehnt"
 
-#: src/features/security/security.record.ts:128
-#: src/features/security/security.record.ts:141
+#: src/features/security/security.record.ts:155
+#: src/features/security/security.record.ts:168
 msgid "Could not be checked"
 msgstr "Konnte nicht geprüft werden"
 
-#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:165
 msgid "Rules of %s, through %s"
 msgstr "Regeln von %s, über %s"
 
-#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:165
 msgid "counted as one global rule"
 msgstr "zählt als eine globale Regel"
 
-#: src/features/security/security.record.ts:141
+#: src/features/security/security.record.ts:168
 msgid "The parent record passes its rules"
 msgstr "Der übergeordnete Datensatz besteht seine Regeln"
 
-#: src/features/security/security.record.ts:141
+#: src/features/security/security.record.ts:168
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "Der übergeordnete Datensatz besteht seine Regeln nicht: abgelehnt"
 
-#: src/features/security/security.record.ts:148
+#: src/features/security/security.record.ts:175
 msgid "%s can do it"
 msgstr "%s darf es"
 
-#: src/features/security/security.record.ts:148
+#: src/features/security/security.record.ts:175
 msgid "%s is refused"
 msgstr "%s wird abgelehnt"
 
-#: src/features/security/security.record.ts:148
+#: src/features/security/security.record.ts:175
 msgid "Not certain: a rule could not be checked"
 msgstr "Nicht sicher: Eine Regel konnte nicht geprüft werden"
 
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:179
 msgid "Odoo's own answer for you, same companies"
 msgstr "Odoos eigene Antwort für den eigenen Benutzer, gleiche Unternehmen"
 
-#: src/features/security/security.record.ts:153
+#: src/features/security/security.record.ts:180
 msgid "The server disagrees with the simulation"
 msgstr "Der Server widerspricht der Simulation"
 
-#: src/features/security/security.record.ts:158
+#: src/features/security/security.record.ts:185
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ erlaubt / trifft zu · ✗ abgelehnt / trifft nicht zu · · gilt nicht · ? unbekannt · ● der Benutzer hat die Gruppe · ○ nicht. Ein Klick auf eine Regel zeigt ihre Domain."
 
-#: src/features/security/security.record.ts:168
-#: src/features/security/security.record.ts:185
+#: src/features/security/security.record.ts:195
+#: src/features/security/security.record.ts:212
 msgid "To allow it"
 msgstr "Um es zu erlauben"
 
-#: src/features/security/security.record.ts:168
+#: src/features/security/security.record.ts:195
 msgid "No single group allows it."
 msgstr "Keine einzelne Gruppe erlaubt es."
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:199
 msgid "Try"
 msgstr "Testen"
 
-#: src/features/security/security.record.ts:173
+#: src/features/security/security.record.ts:200
 msgid "also adds: %s"
 msgstr "fügt auch hinzu: %s"
 
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:201
 msgid "Adding this group allows it"
 msgstr "Mit dieser Gruppe erlaubt"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:202
 msgid "Already allowed"
 msgstr "Bereits erlaubt"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:202
 msgid "Still refused with this group"
 msgstr "Auch mit dieser Gruppe abgelehnt"
 
-#: src/features/security/security.record.ts:178
+#: src/features/security/security.record.ts:205
 msgid "No new right on other models."
 msgstr "Kein neues Recht auf anderen Modellen."
 
-#: src/features/security/security.record.ts:181
+#: src/features/security/security.record.ts:208
 msgid "Also opens, on %s other models:"
 msgstr "Öffnet zudem, auf %s anderen Modellen:"
 
-#: src/features/security/security.record.ts:185
+#: src/features/security/security.record.ts:212
 msgid "Group to add"
 msgstr "Hinzuzufügende Gruppe"
 
-#: src/features/security/security.record.ts:186
+#: src/features/security/security.record.ts:213
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "Wenigste neue Gruppen zuerst; %s weitere nicht angezeigt. Ein Klick auf eine Gruppe zeigt, was sie sonst noch öffnet."
 
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:214
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "Wenigste neue Gruppen zuerst. Ein Klick auf eine Gruppe zeigt, was sie sonst noch öffnet."
 
@@ -4289,89 +4294,89 @@ msgstr "Englisch (Quelle)"
 msgid "Where to change it"
 msgstr "Wo ändern"
 
-#: src/features/translations/translations.langs.ts:31
+#: src/features/translations/translations.langs.ts:32
 msgid "Working… (loading terms can take a minute)"
 msgstr "Läuft… (das Laden der Begriffe kann eine Minute dauern)"
 
-#: src/features/translations/translations.langs.ts:35
+#: src/features/translations/translations.langs.ts:36
 msgid "Switch your language to %s? The page reloads."
 msgstr "Eigene Sprache auf %s umstellen? Die Seite wird neu geladen."
 
-#: src/features/translations/translations.langs.ts:35
-#: src/features/translations/translations.langs.ts:46
+#: src/features/translations/translations.langs.ts:36
+#: src/features/translations/translations.langs.ts:47
 msgid "Use"
 msgstr "Verwenden"
 
-#: src/features/translations/translations.langs.ts:42
+#: src/features/translations/translations.langs.ts:43
 msgid "Your language"
 msgstr "Eigene Sprache"
 
-#: src/features/translations/translations.langs.ts:42
+#: src/features/translations/translations.langs.ts:43
 msgid "Not your language"
 msgstr "Nicht die eigene Sprache"
 
-#: src/features/translations/translations.langs.ts:44
-#: src/features/translations/translations.langs.ts:44
+#: src/features/translations/translations.langs.ts:45
+#: src/features/translations/translations.langs.ts:45
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: src/features/translations/translations.langs.ts:44
+#: src/features/translations/translations.langs.ts:45
 msgid "Reload the translations of %s from the modules' .po, replacing the ones changed in the database?"
 msgstr "Die Übersetzungen von %s aus den .po der Module neu laden und dabei die in der Datenbank geänderten ersetzen?"
 
-#: src/features/translations/translations.langs.ts:45
+#: src/features/translations/translations.langs.ts:46
 msgid "Load the modules' translations again, replacing the ones changed in the database"
 msgstr "Die Übersetzungen der Module erneut laden und dabei die in der Datenbank geänderten ersetzen"
 
-#: src/features/translations/translations.langs.ts:46
+#: src/features/translations/translations.langs.ts:47
 msgid "Make it your language and reload the page"
 msgstr "Als eigene Sprache festlegen und die Seite neu laden"
 
-#: src/features/translations/translations.langs.ts:49
+#: src/features/translations/translations.langs.ts:50
 msgid "Activate %s and load its translations for every installed module?"
 msgstr "%s aktivieren und ihre Übersetzungen für alle installierten Module laden?"
 
-#: src/features/translations/translations.langs.ts:51
+#: src/features/translations/translations.langs.ts:52
 msgid "Yours"
 msgstr "Eigene"
 
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:56
 msgid "Filter languages"
 msgstr "Sprachen filtern"
 
-#: src/features/translations/translations.langs.ts:53
+#: src/features/translations/translations.langs.ts:56
 msgid "Name or code. The languages not active show too."
 msgstr "Name oder Code. Auch nicht aktive Sprachen werden angezeigt."
 
-#: src/features/translations/translations.langs.ts:54
+#: src/features/translations/translations.langs.ts:57
 msgid "%s language"
 msgstr "%s Sprache"
 
-#: src/features/translations/translations.langs.ts:54
+#: src/features/translations/translations.langs.ts:57
 msgid "%s languages"
 msgstr "%s Sprachen"
 
-#: src/features/translations/translations.langs.ts:54
+#: src/features/translations/translations.langs.ts:57
 msgid "%s of %s languages"
 msgstr "%s von %s Sprachen"
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:66
 msgid "You are seeing Odoo in %s."
 msgstr "Odoo wird gerade in %s angezeigt."
 
-#: src/features/translations/translations.langs.ts:63
+#: src/features/translations/translations.langs.ts:66
 msgid "Back to %s"
 msgstr "Zurück zu %s"
 
-#: src/features/translations/translations.langs.ts:69
+#: src/features/translations/translations.langs.ts:72
 msgid "Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade."
 msgstr "Benutzer: interne Benutzer mit dieser Sprache. Aktualisieren lädt die Begriffe aus den Modulen neu, wie ein Modul-Upgrade."
 
-#: src/features/translations/translations.langs.ts:71
+#: src/features/translations/translations.langs.ts:74
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/features/translations/translations.langs.ts:71
+#: src/features/translations/translations.langs.ts:74
 msgid "Not active"
 msgstr "Nicht aktiv"
 
@@ -5016,11 +5021,11 @@ msgstr "Klicken zum Kopieren"
 msgid "Loading…"
 msgstr "Wird geladen…"
 
-#: src/ui/components.tpl.html:117
+#: src/ui/components.tpl.html:121
 msgid "Clear Filter"
 msgstr "Filter leeren"
 
-#: src/ui/components.tpl.html:226
+#: src/ui/components.tpl.html:230
 msgid "Cancel"
 msgstr "Abbrechen"
 

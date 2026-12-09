@@ -15,6 +15,7 @@
   .tabs button, #rail-toggle, #win-mode { cursor: pointer; }
   main { scrollbar-width: thin; }
   input, textarea, select { pointer-events: none; }
+  .subview-body[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -514,6 +515,17 @@
             </table>
             <div class="note">Fewest new groups first. Click a group for what else it opens.</div>
           </div></section>
+          <section class="section" id="demo-rule" hidden><div class="section-head"><h3>Rule</h3></div><div class="section-body"><div class="pane" role="region" aria-label="Personal Orders"><div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div><div class="group-head">
+    <h3>Personal Orders</h3>
+    <div class="muted">Sales / User: Own Documents Only</div>
+  </div><div class="rule-detail">
+    <div class="kv-line"><span class="muted">As written</span><pre class="code-plain"><span class="tok-punct">[</span>
+    <span class="tok-string">'|'</span><span class="tok-punct">,</span>
+    <span class="tok-punct">(</span><span class="tok-string">'user_id'</span><span class="tok-punct">,</span><span class="tok-string">'='</span><span class="tok-punct">,</span>user<span class="tok-punct">.</span>id<span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-punct">(</span><span class="tok-string">'user_id'</span><span class="tok-punct">,</span><span class="tok-string">'='</span><span class="tok-punct">,</span><span class="tok-kw">False</span><span class="tok-punct">)</span>
+<span class="tok-punct">]</span></pre></div>
+    <div class="kv-line"><span class="muted">For the user</span><div class="dom-group any"><span class="dom-op">any of</span><div class="dom-children"><div class="dom-leaf"><code><span class="tok-fn">user_id</span> <span class="tok-kw">=</span> <span class="tok-number">6</span></code></div><div class="dom-leaf"><code><span class="tok-fn">user_id</span> <span class="tok-kw">=</span> <span class="tok-kw">False</span></code></div></div></div></div>
+  </div></div></div></section>
           </div></aside></div>
         </div>
       </div>
@@ -570,6 +582,72 @@
             </div></section>
             <div class="note">Your language is English: code texts have no translation. Switch it in Translations › Languages.</div>
           </div>
+        </div>
+        <div class="subview-body" id="demo-langs" hidden>
+          <div class="toolbar filter-bar"><span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter languages" aria-label="Filter languages" value="" data-tip="Name or code. The languages not active show too." aria-description="Name or code. The languages not active show too." aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span><span class="muted">45 languages</span></div>
+          <div class="split langs-split"><div class="split-main">
+            <section class="section"><div class="section-head"><h3>Active</h3></div><div class="section-body">
+              <table class="matrix" style="--mx-n: 3;">
+                <thead><tr><th>Language</th><th class="c">Yours</th><th class="c n">Users</th><th class="c"></th></tr></thead>
+                <tbody>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">English (US)</div><div class="meta">en_<wbr>US</div></div></div></td><td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td><td class="c n">3</td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Update</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">French / Français</div><div class="meta">fr_<wbr>FR</div></div></div></td><td class="c"><span class="sym na">·</span></td><td class="c n">1</td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Update</button><button type="button" class="chip" tabindex="-1">Use</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Vietnamese / Tiếng Việt</div><div class="meta">vi_<wbr>VN</div></div></div></td><td class="c"><span class="sym na">·</span></td><td class="c n">1</td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Update</button><button type="button" class="chip" tabindex="-1">Use</button></div></td></tr>
+                </tbody>
+              </table>
+            </div></section>
+            <div class="note legend">Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.</div>
+          </div><aside class="split-aside"><div class="split-inner">
+            <section class="section" id="demo-off"><div class="section-head"><h3>Not active</h3></div><div class="section-body">
+              <table class="matrix langs-off" style="--mx-n: 1;">
+                <thead><tr><th>Language</th><th class="c"></th></tr></thead>
+                <tbody>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Arabic / الْعَرَبيّة</div><div class="meta">ar_<wbr>001</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Bulgarian / български</div><div class="meta">bg_<wbr>BG</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Catalan / Català</div><div class="meta">ca_<wbr>ES</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Chinese (Simplified) / 简体中文</div><div class="meta">zh_<wbr>CN</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Chinese (Traditional) / 繁體中文</div><div class="meta">zh_<wbr>TW</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Croatian / hrvatski jezik</div><div class="meta">hr_<wbr>HR</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Czech / Čeština</div><div class="meta">cs_<wbr>CZ</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Danish / Dansk</div><div class="meta">da_<wbr>DK</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Dutch / Nederlands</div><div class="meta">nl_<wbr>NL</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">English (UK)</div><div class="meta">en_<wbr>GB</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Estonian / Eesti keel</div><div class="meta">et_<wbr>EE</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Finnish / Suomi</div><div class="meta">fi_<wbr>FI</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">French (BE) / Français (BE)</div><div class="meta">fr_<wbr>BE</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">French (CA) / Français (CA)</div><div class="meta">fr_<wbr>CA</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">German / Deutsch</div><div class="meta">de_<wbr>DE</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">German (CH) / Deutsch (CH)</div><div class="meta">de_<wbr>CH</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Greek / Ελληνικά</div><div class="meta">el_<wbr>GR</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Hebrew / עִבְרִי</div><div class="meta">he_<wbr>IL</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Hindi / हिंदी</div><div class="meta">hi_<wbr>IN</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Hungarian / Magyar</div><div class="meta">hu_<wbr>HU</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Indonesian / Bahasa Indonesia</div><div class="meta">id_<wbr>ID</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Italian / Italiano</div><div class="meta">it_<wbr>IT</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Japanese / 日本語</div><div class="meta">ja_<wbr>JP</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Korean (KR) / 한국어 (KR)</div><div class="meta">ko_<wbr>KR</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Latvian / latviešu valoda</div><div class="meta">lv_<wbr>LV</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Lithuanian / Lietuvių kalba</div><div class="meta">lt_<wbr>LT</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Norwegian Bokmål / Norsk bokmål</div><div class="meta">nb_<wbr>NO</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Persian / فارسی</div><div class="meta">fa_<wbr>IR</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Polish / Język polski</div><div class="meta">pl_<wbr>PL</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Portuguese / Português</div><div class="meta">pt_<wbr>PT</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Portuguese (BR) / Português (BR)</div><div class="meta">pt_<wbr>BR</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Romanian / română</div><div class="meta">ro_<wbr>RO</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Russian / русский язык</div><div class="meta">ru_<wbr>RU</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Serbian (Latin) / srpski</div><div class="meta">sr@latin</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Slovak / Slovenský jazyk</div><div class="meta">sk_<wbr>SK</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Slovenian / slovenščina</div><div class="meta">sl_<wbr>SI</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Spanish / Español</div><div class="meta">es_<wbr>ES</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Spanish (MX) / Español (MX)</div><div class="meta">es_<wbr>MX</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Swedish / Svenska</div><div class="meta">sv_<wbr>SE</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Thai / ภาษาไทย</div><div class="meta">th_<wbr>TH</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Turkish / Türkçe</div><div class="meta">tr_<wbr>TR</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                  <tr><td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row">Ukrainian / українська</div><div class="meta">uk_<wbr>UA</div></div></div></td><td class="c act"><div class="row"><button type="button" class="chip" tabindex="-1">Activate</button></div></td></tr>
+                </tbody>
+              </table>
+            </div></section>
+          </div></aside></div>
         </div>
       </div>
     </section>
@@ -893,10 +971,16 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     for (const b of tabs) b.onclick = () => show(b.dataset.tab, true);
     // as the shell does (entrypoints/panel/index.ts): a strip under 480px (horizontal), a rail or a sidebar from there;
     // "Odoo 18.0" on the wide panel, the number alone narrower; the rail's names hidden by its toggle (its menu: a popover)
+    // wide, as security.record.ts and translations.langs.ts draw it: the rule opened in Security's aside (its row
+    // selected), the languages not active beside the active ones (narrow: only while the filter searches)
     const strip = matchMedia('(max-width: 479.98px)'), wide = matchMedia('(min-width: 900px)');
+    const ruleRow = [...document.querySelectorAll('#security tr.opens')].find((r) => r.querySelector('.row')?.textContent === 'Personal Orders');
     const layout = () => {
       document.querySelector('.tabs').setAttribute('aria-orientation', strip.matches ? 'horizontal' : 'vertical');
       document.querySelector('#odoo-version .pill').textContent = `${wide.matches ? 'Odoo ' : ''}18.0`;
+      document.getElementById('demo-rule').hidden = document.getElementById('demo-off').hidden = !wide.matches;
+      ruleRow.classList.toggle('selected', wide.matches);
+      ruleRow.setAttribute('aria-expanded', wide.matches);
     };
     layout();
     strip.addEventListener('change', layout);
@@ -934,6 +1018,15 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     };
     wide.addEventListener('change', hoist);
     new ResizeObserver(hoist).observe(row);
+    // Translations: Find a text, or Languages (?view=langs), as its sub-nav switches the view
+    const trNav = [...document.querySelectorAll('#translations .subnav button')], [find, langs] = document.querySelectorAll('#translations .subview-body');
+    const trShow = (b) => {
+      if (!['Find a text', 'Languages'].includes(b.textContent)) return;
+      for (const x of trNav) x.setAttribute('aria-selected', x === b);
+      find.hidden = b.textContent !== 'Find a text';
+      langs.hidden = !find.hidden;
+    };
+    for (const b of trNav) b.onclick = () => trShow(b);
     const rail = document.getElementById('rail-toggle');
     rail.onclick = () => rail.setAttribute('aria-pressed', rail.getAttribute('aria-pressed') !== 'true');
     document.getElementById('win-menu').addEventListener('toggle', (e) => document.getElementById('win-mode').setAttribute('aria-expanded', e.newState === 'open'));
@@ -945,6 +1038,7 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     });
     const q = new URLSearchParams(location.search);
     if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+    if (q.get('view') === 'langs') trShow(trNav.find((b) => b.textContent === 'Languages'));
     if (q.get('tab')) show(q.get('tab')); else hoist();
   </script>
 </body>

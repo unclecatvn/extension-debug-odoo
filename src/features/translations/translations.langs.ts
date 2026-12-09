@@ -1,13 +1,14 @@
 // Translations tab, view "Languages": the languages in two sections by state, as Menus groups its screens. Active: yours,
 // how many internal users use it, Update (base.language.install with "overwrite": the terms changed in the database
 // replaced by the modules' .po) and Use (your own language, to see the screens in it; the page reloads, "Back to …"
-// switches back). Not active, only while the filter searches: Activate (its terms loaded for every installed module).
-// Activating and updating need Settings rights.
+// switches back). Not active: Activate (its terms loaded for every installed module); narrow only while the filter
+// searches, wide always, an index of names beside the active ones (an aside). Activating and updating need Settings rights.
 import { exec } from '../../extension/run-in-tab.ts';
 import { N_, _t } from '../../i18n/i18n.ts';
 import { pageReload } from '../../injected/navigation.ts';
 import { fill } from '../../ui/sections.ts';
 import { errBox } from '../../ui/components.ts';
+import { WIDE, redrawOnWide, split } from '../../ui/lists.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, filterBar, frag, note, row } from '../../ui/parts.ts';
 import { installLang, myLang, setMyLang, usersPerLang, type Lang } from './translations.data.ts';
@@ -50,12 +51,14 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     ] });
     const on = matrix(_t('Language'), [_t('Yours'), _t('Users'), ''], [{ rows: active.map(activeRow) }], -1, false, undefined, [1]);
     const off = matrix(_t('Language'), [''], [{ rows: langs.filter((l) => !l.active).map(offRow) }]);
+    off.classList.add('langs-off');
+    const wide = WIDE.matches;
     const f = filterBar({ field: { placeholder: _t('Filter languages'), hint: _t('Name or code. The languages not active show too.'), key: 'translations.langs' },
       count: [N_('%s language'), N_('%s languages'), N_('%s of %s languages')] });
     const apply = () => {
       const q = f.input.value.trim();
-      const n = filterBlocks([on], q) + filterBlocks([off], q, () => !!q); // the ones not active only when searched
-      f.count(n, q ? langs.length : n); // no text: the active ones; a text: among them all
+      const n = filterBlocks([on], q) + filterBlocks([off], q, () => !!q || wide); // narrow, the ones not active only when searched
+      f.count(n, q ? langs.length : n); // no text: those shown (narrow, the active ones); a text: among them all
     };
     f.input.addEventListener('input', apply);
     const back = previous();
@@ -68,8 +71,11 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     if (back === mine) remember(null);
     const legend = note(_t('Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.'));
     legend.classList.add('legend');
-    const blocks = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
+    const [actives, offs] = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
+    const sides = wide ? split([actives, legend], [offs]) : null;
+    sides?.root.classList.add('langs-split');
+    redrawOnWide(f.bar, () => langsView(body, c));
     apply(); // once the tables are in their sections: a section left empty hides
-    return frag(banner, f.bar, f.none, ...blocks, legend, out);
+    return frag(banner, f.bar, f.none, ...(sides ? [sides.root] : [actives, offs, legend]), out);
   }, 'rows');
 }

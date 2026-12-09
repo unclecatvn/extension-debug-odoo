@@ -225,6 +225,22 @@ export function split(main: readonly Child[], aside: readonly Child[]) {
   return r;
 }
 
+/** Wide, a pane in a view's aside (split()) for the rows of the table in its main column `main` (matrix.ts's `pane`),
+ * under what fixes the answer: ↑ ↓ on a row open the next there. It shows `hint` until a row is opened. Narrow, a
+ * view opens its rows under them instead (redrawOnWide). */
+export function asidePane(main: HTMLElement, hint: string): HTMLElement {
+  const { pane } = tpl('aside-pane', { pane: HTMLElement }).refs;
+  initPane(pane, empty(hint));
+  arrows(main, 'tbody:not(.folded) > tr.opens');
+  return pane;
+}
+
+/** `redraw` once, when the panel turns wide or narrow while `el` is in the page: a view drawn one way for each. */
+export function redrawOnWide(el: Element, redraw: () => void) {
+  const changed = () => { WIDE.removeEventListener('change', changed); if (el.isConnected) redraw(); };
+  WIDE.addEventListener('change', changed);
+}
+
 /** The pane's hint of the masterDetail() list `list` (to show again after the list is cleared). */
 export const resetPane = (list: HTMLElement) => { const pane = panes.get(list); if (pane) closePane(pane); };
 

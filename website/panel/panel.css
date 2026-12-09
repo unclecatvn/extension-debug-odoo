@@ -1750,6 +1750,7 @@ table.compare-table { border: 0; }
   .subview-body > .split:first-child { margin-top: -16px; }
   .subview-body > .split + .section { margin-top: -12px; }
   .subview-body > :not(.section, .filter-bar, .split) + .split { border-top: 1px solid var(--line); }
+  .subview-body > .filter-bar + .filter-none[hidden] + .split { margin-top: -12px; border-top: 0; } /* under the filter bar: against it, as a section */
   .split { display: flex; flex-wrap: wrap; overflow: clip; border-bottom: 1px solid var(--line); }
   .split-main { flex: 1 1 auto; min-width: min(100%, 360px); display: flex; flex-direction: column; }
   .split-aside { flex: 999 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
@@ -1757,6 +1758,22 @@ table.compare-table { border: 0; }
   :is(.split-main, .split-inner) > .section:last-child { border-bottom: 0; }
   :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* a note */
   .split-main :is(.legend, .note, .json) { contain: inline-size; } /* text wraps at the tables' width: it doesn't widen the column */
+  /* a row of the main's table opened in the aside (lists.ts → asidePane; Security › Record: the rule), under what fixes
+     the answer: what is opened, then its detail */
+  .split-inner .pane > .group-head { margin-bottom: 16px; }
+  .split-inner .pane > .empty { padding: 0; }
+  /* Translations › Languages: the active ones beside the ones not active, an index of names flowing down columns of
+     280px, as many as fit (as Menus' screens), Activate quiet until pointed at; the active ones' actions on one line */
+  .langs-split > .split-main { flex: 0 1 auto; }
+  .langs-split td.c .row { flex-wrap: nowrap; }
+  .langs-split table.matrix.langs-off, .langs-off tbody { display: block; width: 100%; min-width: 0; }
+  .langs-off thead { display: none; }
+  .langs-off tbody { columns: 280px; column-gap: 0; }
+  .langs-off tr:not([hidden]) { display: flex; align-items: center; gap: 8px; break-inside: avoid; padding-inline-end: 16px; box-shadow: inset 0 -1px var(--line); }
+  .langs-off tr > td { display: block; padding-block: 6px; border: 0; background: none; }
+  .langs-off tr > td:first-child { flex: 1; min-width: 0; }
+  .langs-off .mx-text > .row { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .langs-off .chip:not(:hover) { border-color: transparent; background: none; color: var(--accent); }
   /* a row's detail under it (a table without a pane: Translations, Security › By model): the tint of the row opened,
      opaque (a table inside it has its own cells), lighter in the dark as the row is */
   .mx-detail td, .mx-detail .matrix thead th { background: color-mix(in srgb, var(--fg) 5%, var(--surface)); }

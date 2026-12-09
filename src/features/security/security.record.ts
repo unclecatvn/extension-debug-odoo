@@ -4,8 +4,9 @@
 //   group rules          the record must match one of the user's
 //   parent rules         an _inherits parent's rules, through its link, as one more global rule
 //   result               what the user gets; the user compared; the server's own answer (yourself)
-// A rule opens its domain, as written and as evaluated for the user. Beside the table (wide; under it when narrow), the
-// groups that would allow what is refused (fewest first, what each allows, what else it opens).
+// A rule opens its domain, as written and as evaluated for the user: under its row when narrow; wide, in the aside, the
+// first rule of the user's that refuses open from the start. Beside the table (wide; under it when narrow), the groups
+// that would allow what is refused (fewest first, what each allows, what else it opens), then that rule.
 import { MODES } from '../../odoo/models.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { fill, section } from '../../ui/sections.ts';
@@ -14,7 +15,7 @@ import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
-import { split } from '../../ui/lists.ts';
+import { WIDE, asidePane, redrawOnWide, split } from '../../ui/lists.ts';
 import type { Cell, MxRow, MxSection } from '../../ui/matrix.ts';
 import { domainDetail, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
 
@@ -25,8 +26,9 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
   const subject = c.subject!;
   if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
   const answer = section(''); // the answer, no title: the table says it
-  const sides = split([answer.root], []); // beside it (wide): the groups that would allow what is refused
+  const sides = split([answer.root], []); // beside it (wide): the groups that would allow what is refused, the rule opened
   body.append(sides.root);
+  redrawOnWide(sides.root, () => { body.replaceChildren(); recordView(body, c); }); // a rule opens in the aside or under its row
   fill(answer.body, async () => {
     const [sim, x, graph, other, ox] = await Promise.all([c.sim, c.assessment!, groupGraph(c.a), c.other, c.otherAssessment]);
     const focus = subject.mode ? MODES.indexOf(subject.mode) : -1;
@@ -40,7 +42,8 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
     const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
     const fix = fixList(sim, x, graph, c);
     if (fix) sides.inner.prepend(fix);
-    return frag(marksTable(what, modeHeads(), sections(sim, x, graph, other, ox), { focus }), legend(sim, other));
+    const secs = sections(sim, x, graph, other, ox);
+    return frag(marksTable(what, modeHeads(), secs, { focus, pane: WIDE.matches ? rulePane(secs, sides) : undefined }), legend(sim, other));
   }, 'rows');
 }
 
@@ -67,6 +70,30 @@ function subjectLine(c: SecurityCtx, subject: Subject) {
 }
 
 const has = (sim: Simulated, groups: number[]) => groups.some((g) => sim.groupIds.has(g));
+
+/** Wide: a section Rule in the aside, after To allow it, where a rule of the table opens (its name and whom it applies to,
+ * over its domain); open from the start, the first of the user's rules that refuses the record, else the first of the
+ * user's. None without a rule (ACLs only). */
+function rulePane(secs: readonly MxSection[], sides: { main: HTMLElement; inner: HTMLElement }) {
+  const rules = secs.flatMap((s) => s.rows).filter((r) => r.detail);
+  if (!rules.length) return undefined;
+  const pane = asidePane(sides.main, _t('Pick a rule to see its domain.'));
+  sides.inner.append(section(_t('Rule'), [pane]).root);
+  const mine = rules.filter((r) => r.kind !== 'off');
+  const first = mine.find((r) => r.cells.some((x) => typeof x === 'object' && 'v' in x && x.v === false)) ?? mine[0];
+  if (first) first.open = 'default';
+  for (const r of rules) {
+    const domain = r.detail!;
+    r.detail = async () => {
+      const h = tpl('group-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, comment: HTMLDivElement, status: HTMLDivElement, actions: HTMLDivElement }).refs;
+      h.name.textContent = String(r.label[0]);
+      h.comment.textContent = r.sub ?? '';
+      for (const unused of [h.meta, h.status, h.actions]) unused.remove();
+      return frag(h.box, await domain());
+    };
+  }
+  return pane;
+}
 
 /** The record's rows, section by section. */
 function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simulated | null, ox: Assessment | null): MxSection[] {
