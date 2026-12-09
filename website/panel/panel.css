@@ -835,7 +835,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 
   /* masterDetail() (RPC, View): the list on the left (one row over its meta), the selected row's detail on the right, which
      stays in sight while the list scrolls (under the sticky filter bar); one line between them, the whole height */
-  .master-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .master-detail { display: grid; grid-template-columns: minmax(0, min(40%, 560px)) minmax(0, 1fr); align-items: start; } /* the list two fifths, 560px at most (from a 1400px band): the rest goes to the detail */
   .rpc-draft { padding: 12px 24px 16px; }
   .master-detail > .list { align-self: stretch; border-inline-end: 1px solid var(--line); } /* the line runs the whole height, beside a longer pane too */
   .master-detail > .list > li:not([hidden]) { display: block; }
@@ -1126,7 +1126,7 @@ button[data-tip] { cursor: pointer; }
 
 /* Security › Groups: the list, and the group opened beside it (wide panel) or under its row */
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
-  .groups-md { display: grid; grid-template-columns: minmax(352px, 2fr) minmax(0, 3fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in */
+  .groups-md { display: grid; grid-template-columns: minmax(352px, min(40%, 560px)) minmax(0, 1fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in; two fifths, 560px at most, as .master-detail */
   .groups-md.fit { grid-template-columns: minmax(0, max-content) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model): as wide as its tracks, the pane the rest; half each at least in a small window, or the pane's own tables cut their names letter by letter */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
   .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
@@ -1674,6 +1674,7 @@ table.compare-table { border: 0; }
   :not(.subview-body, .section-body) > .toolbar + table.matrix:not(.wide) { margin-top: 12px; } /* its own rule over it: never against the bar's */
   #apps .pickbar { padding-inline: 24px; }
   #apps .steps { max-width: 600px; } /* the log as wide as the table above it: each outcome beside its step, not a window away */
+  #apps .module-desc { max-width: 900px; } /* Odoo's description is prose: a page's width, not the pane's */
   #apps .subview-body { padding-bottom: 0; }
   #apps.active { padding-bottom: 0; }
   /* bands: a list and its detail (its rule under it, but over the action bar), Perf's recorder, Security's bar */
