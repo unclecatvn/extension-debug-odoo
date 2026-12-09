@@ -82,11 +82,18 @@ async function search(q: string, c: TranslationsCtx): Promise<Node> {
   const found = kinds.filter(([, rows]) => rows.length);
 
   const out: (Node | null)[] = found.length
-    ? found.map(([title, rows]) => block(title, [matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true)]))
+    ? found.map(([title, rows]) => block(title, [findTable(rows)]))
     : [note(_t('Not found in %s: maybe untranslated code text, another record\'s data, or joined texts (pick a smaller piece).', lang))];
   if (views === null) out.push(note(_t('Views not searched: reading them needs Settings rights (base.group_system).')));
   if (lang === 'en_US') out.push(note(_t('Your language is English: code texts have no translation. Switch it in Translations › Languages.')));
   return frag(...out);
+}
+
+/** A kind's rows: Find's own tracks on the wide panel (panel.css: table.find), the same in every kind's section. */
+function findTable(rows: MxRow[]) {
+  const table = matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true);
+  table.classList.add('find');
+  return table;
 }
 
 /** The model's field labels and selection values that read `q` in your language, with their English text. */
