@@ -9,6 +9,7 @@ import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { fill, part } from '../../ui/sections.ts';
+import { WIDE, closePane, masterDetail, paneOf, setPane } from '../../ui/lists.ts';
 import { xmlInline } from '../../ui/code-view.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
 import { archFields, fieldSteps, moduleOf, type Step } from './arch.logic.ts';
@@ -27,14 +28,16 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
   tools.pick.addEventListener('click', () => { tools.pick.textContent = _t('Picking… (Esc to cancel)'); picking(); void exec(pagePick).then((r) => { if (isExecError(r)) picked(); }); });
   if (!form) tools.pick.remove(); // the page picker reads form fields
 
-  const holder = tpl('padded-slot', { slot: HTMLDivElement }).refs.slot; // the inspection
-  const listHolder = tpl('slot', { slot: HTMLDivElement }).refs.slot; // the fields of the view
-  p.body.append(holder, listHolder);
-
   const loaded = Promise.all([fieldsOf(model).catch(() => ({}) as FieldsGet), form?.catch(() => null) ?? null,
     ...comps.map((c) => c.promise.catch(() => null))]) as Promise<[FieldsGet, FormFields | null, ...(Composition | null)[]]>;
 
+  // the inspection: narrow, over the fields of the view; wide, in a pane beside them (a list and its detail, docs/UI.md),
+  // the next field one click away. Drawn again when the width crosses the wide panel's.
+  let holder: HTMLElement;
+  let pane: HTMLElement | undefined;
   const show = (field: string) => {
+    if (pane && !field) { closePane(pane); return; } // nothing inspected yet: the pane's hint
+    if (pane) setPane(pane, holder, field);
     fill(holder, async () => {
       if (!field) return null; // nothing inspected yet: the list below says it all
       const [fields, formFields, ...composed] = await loaded;
@@ -42,20 +45,34 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
         composed.map((c, i) => ({ type: comps[i]!.type, comp: c })));
     });
   };
-  // a field inspected from elsewhere (the views that make up the screen, the page picker): this section unfolds to tell its story
+  // a field inspected from the list or the filter: this section unfolds to tell its story (narrow: its top in sight, the
+  // story being over the list; wide: it shows in the pane beside the row)
   onInspect((f) => {
     if (p.part.open) show(f); else p.open(); // unfolding builds it, with the field
-    p.part.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (!pane) p.part.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
 
   // the fields of the view, to pick one
-  const fieldsList = () => fill(listHolder, async () => {
-    const [fields, formFields, first] = await loaded;
-    const nodes = formFields && 'fields' in formFields ? formFields.fields : null;
-    const names = nodes ? nodes.map((f) => f.name) : first ? archFields(first.view.arch) : [];
-    return fieldList(nodes, [...new Set(names)], fields);
-  }, 'rows');
-  p.lazy(() => { show(inspectedField()); fieldsList(); }); // last: show and fieldsList are defined by now
+  const draw = () => {
+    const wide = WIDE.matches;
+    holder = tpl(wide ? 'slot' : 'padded-slot', { slot: HTMLDivElement }).refs.slot; // in the pane: the pane's padding
+    pane = undefined;
+    const listHolder = wide ? p.body : tpl('slot', { slot: HTMLDivElement }).refs.slot; // wide: its bands in the section's body
+    if (!wide) { p.body.replaceChildren(holder, listHolder); show(inspectedField()); }
+    fill(listHolder, async () => {
+      const [fields, formFields, first] = await loaded;
+      const nodes = formFields && 'fields' in formFields ? formFields.fields : null;
+      const names = nodes ? nodes.map((f) => f.name) : first ? archFields(first.view.arch) : [];
+      return fieldList(nodes, [...new Set(names)], fields, wide ? (list) => {
+        const md = masterDetail(list, _t('Select a field to see its current state, what each view does to it and who can see it.'));
+        pane = paneOf(list);
+        show(inspectedField());
+        return md;
+      } : (list) => list);
+    }, 'rows');
+  };
+  const redraw = () => { if (!p.part.isConnected) WIDE.removeEventListener('change', redraw); else draw(); }; // drawn again: let go
+  p.lazy(() => { draw(); WIDE.addEventListener('change', redraw); }); // last: show and draw are defined by now
 }
 
 /** The inspected field: who it is, its current state, what each view does to it, who can see it. */
@@ -167,8 +184,8 @@ const FILTERS: Record<FieldFilter, (f: FormField) => boolean> = {
   error: (f) => !!(f.invisible.error || f.readonly.error || f.required.error),
 };
 
-/** The fields of the view (with their state on a form), filterable; a click inspects one. */
-function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet) {
+/** The fields of the view (with their state on a form), filterable; a click inspects one. `around`: what holds the list. */
+function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet, around: (list: HTMLUListElement) => Node) {
   if (!names.length) return empty(_t('No field in this view.'));
   const byName = new Map(nodes?.map((n) => [n.name, n]));
   const items = names.map((name) => {
@@ -209,6 +226,6 @@ function fieldList(nodes: FormField[] | null, names: string[], fields: FieldsGet
   onInspect(mark);
   const { list } = tpl('list', { list: HTMLUListElement }).refs;
   list.append(...items);
-  return frag(search.bar, search.none, list);
+  return frag(search.bar, search.none, around(list));
 }
 

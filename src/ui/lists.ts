@@ -219,3 +219,6 @@ export function split(main: readonly Child[], aside: readonly Child[]) {
 
 /** The pane's hint of the masterDetail() list `list` (to show again after the list is cleared). */
 export const resetPane = (list: HTMLElement) => { const pane = panes.get(list); if (pane) closePane(pane); };
+
+/** The pane of the masterDetail() list `list`, for a list whose rows don't open by expandable() (setPane, closePane). */
+export const paneOf = (list: HTMLElement) => panes.get(list);

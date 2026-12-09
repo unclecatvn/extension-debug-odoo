@@ -195,6 +195,10 @@
                 <div class="row"><button type="button" class="copy name" tabindex="-1">authorized_<wbr>transaction_<wbr>ids</button><span class="pill">X2ManyField</span><span class="grow muted">Authorized Transactions</span><span class="pill err">hidden</span><span class="pill info">readonly</span></div>
                 <div class="meta mono">invisible="1" · readonly="True"</div>
               </li>
+              <li tabindex="-1" aria-current="true">
+                <div class="row"><button type="button" class="copy name" tabindex="-1">partner_<wbr>id</button><span class="pill">res_partner_many2one</span><span class="grow muted">Customer</span><span class="pill info">readonly</span><span class="pill info">required</span></div>
+                <div class="meta mono">readonly="state in ['cancel', 'sale']" · required="True"</div>
+              </li>
             </ul>
           </div>
         </div>
@@ -888,6 +892,22 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     layout();
     strip.addEventListener('change', layout);
     wide.addEventListener('change', layout);
+    // View › Inspect a field, as view.field.ts draws it: narrow, the field inspected over the fields of the view; wide, the
+    // fields and, in a pane beside them, the field inspected (a list and its detail)
+    const field = document.querySelector('#view [data-key=field] > .section-body');
+    const [told, fields] = field.children, [fieldBar, fieldList] = fields.children, inspection = told.firstElementChild;
+    const md = document.createElement('div'), pane = document.createElement('aside'), slot = document.createElement('div');
+    md.className = 'master-detail';
+    pane.className = 'pane';
+    pane.setAttribute('role', 'region');
+    pane.setAttribute('aria-label', 'partner_id');
+    pane.append(slot);
+    const inspect = () => {
+      if (wide.matches) { slot.append(inspection); md.replaceChildren(fieldList, pane); field.replaceChildren(fieldBar, md); }
+      else { told.append(inspection); fields.replaceChildren(fieldBar, fieldList); field.replaceChildren(told, fields); }
+    };
+    inspect();
+    wide.addEventListener('change', inspect);
     const rail = document.getElementById('rail-toggle');
     rail.onclick = () => rail.setAttribute('aria-pressed', rail.getAttribute('aria-pressed') !== 'true');
     document.getElementById('win-menu').addEventListener('toggle', (e) => document.getElementById('win-mode').setAttribute('aria-expanded', e.newState === 'open'));
