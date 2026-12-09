@@ -1810,6 +1810,8 @@ table.compare-table { border: 0; }
      280px, as many as fit (as Menus' screens), Activate quiet until pointed at; the active ones' actions on one line */
   .langs-split > .split-main { flex: 0 1 auto; }
   .langs-split td.c .row { flex-wrap: nowrap; }
+  .langs-split .section-body > table.matrix:not(.langs-off) { width: calc(100% + 2 * var(--in)); margin-inline-end: calc(-1 * var(--in)); } /* the active ones: edge to edge of their column, not the 600px a table gets */
+  .langs-split .section-body > table.matrix:not(.langs-off) > * > tr > :last-child { padding-inline-end: var(--in); }
   .langs-split table.matrix.langs-off, .langs-off tbody { display: block; width: 100%; min-width: 0; }
   .langs-off thead { display: none; }
   .langs-off tbody { columns: 280px; column-gap: 0; }

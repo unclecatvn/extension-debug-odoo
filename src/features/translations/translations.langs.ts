@@ -75,12 +75,10 @@ export function langsView(body: HTMLElement, c: TranslationsCtx, read = langsRea
       }, 'chip'))
       : null;
     if (back === mine) remember(null);
-    const legend = note(_t('Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.'));
-    legend.classList.add('legend');
     const [actives, offs] = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
-    const sides = wide ? split([actives, legend], [offs]) : null;
+    const sides = wide ? split([actives], [offs]) : null;
     sides?.root.classList.add('langs-split');
     apply(); // once the tables are in their sections: a section left empty hides
-    return frag(banner, f.bar, f.none, ...(sides ? [sides.root] : [actives, offs, legend]), out);
+    return frag(banner, f.bar, f.none, ...(sides ? [sides.root] : [actives, offs]), out);
   }, 'rows');
 }

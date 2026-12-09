@@ -26,7 +26,7 @@
       <div id="top-subnav" class="top-subnav"></div>
       <span class="spacer"></span>
       <span id="odoo-version"><span class="pill" title="Odoo 18.0, supported&#10;prod_acme · Mitchell Admin">18.0</span></span>
-      <span id="who"><span class="who-top"><span id="who-user" title="User: Mitchell Admin">Mitchell Admin</span><span id="who-acting" title="Security is simulating Marc Demo">as Marc Demo</span></span><span id="who-db" data-icon="database" title="Database: prod_acme">prod_acme</span></span>
+      <span id="who"><span class="who-top"><span id="who-user" title="User: Mitchell Admin">Mitchell Admin</span><span id="who-acting" title="Security is simulating Marc Demo">as Marc Demo</span></span><span id="who-db" data-icon="database" title="Database: prod_acme&#10;Odoo 18.0, supported">prod_acme</span></span>
       <button id="refresh" class="icon-btn" data-icon="refresh" title="Reload Data" aria-label="Reload Data" tabindex="-1"></button>
       <span class="win-btns">
         <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating" title="Window Mode: Floating" popovertarget="win-menu" tabindex="-1"></button>
@@ -596,7 +596,6 @@
                 </tbody>
               </table>
             </div></section>
-            <div class="note legend">Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.</div>
           </div><aside class="split-aside"><div class="split-inner">
             <section class="section" id="demo-off"><div class="section-head"><h3>Not active</h3></div><div class="section-body">
               <table class="matrix langs-off" style="--mx-n: 1;">
@@ -958,14 +957,14 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     }
     for (const b of tabs) b.onclick = () => show(b.dataset.tab, true);
     // as the shell does (entrypoints/panel/index.ts): a strip under 480px (horizontal), a rail or a sidebar from there;
-    // "Odoo 18.0" on the wide panel, the number alone narrower; the rail's names hidden by its toggle (its menu: a popover)
+    // the Odoo version's number in the header narrow, wide only in who's tooltip; the rail's names hidden by its toggle (its menu: a popover)
     // wide, as security.record.ts and translations.langs.ts draw it: the rule opened in Security's aside (its row
     // selected), the languages not active beside the active ones (narrow: only while the filter searches)
     const strip = matchMedia('(max-width: 479.98px)'), wide = matchMedia('(min-width: 900px)');
     const ruleRow = [...document.querySelectorAll('#security tr.opens')].find((r) => r.querySelector('.row')?.textContent === 'Personal Orders');
     const layout = () => {
       document.querySelector('.tabs').setAttribute('aria-orientation', strip.matches ? 'horizontal' : 'vertical');
-      document.querySelector('#odoo-version .pill').textContent = `${wide.matches ? 'Odoo ' : ''}18.0`;
+      document.querySelector('#odoo-version').hidden = wide.matches;
       document.getElementById('demo-rule').hidden = document.getElementById('demo-off').hidden = !wide.matches;
       ruleRow.classList.toggle('selected', wide.matches);
       ruleRow.setAttribute('aria-expanded', wide.matches);

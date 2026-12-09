@@ -128,7 +128,8 @@ function flag(name: TabName, why: string) {
   if (on) b.setAttribute('aria-description', why); else b.removeAttribute('aria-description');
 }
 
-/** The Odoo version in the header, flagged when the panel can't vouch for it (see odoo/version.ts → Support). */
+/** The Odoo version in the header, flagged when the panel can't vouch for it (see odoo/version.ts → Support); wide, only
+ * the flag (who's tooltip says the version). */
 function showVersion() {
   const box = $('#odoo-version');
   if (!ctx) return box.replaceChildren();
@@ -139,6 +140,7 @@ function showVersion() {
     mismatches.length && _t('This database lacks fields the panel expects for Odoo %s: %s', adapter.major,
       mismatches.map((m) => `${m.model}.${m.field} (${m.usedBy})`).join(', ')),
   ].filter((w): w is string => !!w);
+  if (WIDE.matches && !warnings.length) return box.replaceChildren(); // wide: the version is in who's tooltip, only a warning stays
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
   // narrow: the number alone, the header line is short of room (its tooltip says Odoo, the database and the user)
   const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
@@ -178,7 +180,7 @@ function showWho() {
   acting.textContent = as ? _t('as %s', as) : '';
   acting.title = as ? _t('Security is simulating %s', as) : '';
   db.textContent = ctx.db;
-  db.title = _t('Database: %s', ctx.db);
+  db.title = [_t('Database: %s', ctx.db), ...(ctx.support === 'tested' ? [_t('Odoo %s, supported', ctx.version.label)] : [])].join('\n');
 }
 
 // ---------- wide: the open tab's views up in the header line (docs/UI.md → Shell) ----------
