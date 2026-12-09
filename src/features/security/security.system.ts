@@ -1,7 +1,8 @@
 // Security tab, view "System": the logged-in session (whoever is simulated above), Become Superuser, beside it (wide) a
 // check of what the instance exposes on the web: HTTPS, the session cookie's flags, security headers, the database
 // manager (read from its markup: the same in every language), list_db, the version; then the system parameters (secrets
-// masked).
+// masked). Raw values (user_context, the check's data) as code under a head line (ui/code-view.ts → jsonBlock); each
+// section's action at the end of its title line.
 // odoo.conf itself is never served over HTTP: it holds admin_passwd and db_password.
 import { cookieFlags } from '../../extension/cookies.ts';
 import { cached, uncache } from '../../extension/page-cache.ts';
@@ -11,8 +12,8 @@ import { pageGo } from '../../injected/navigation.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { call } from '../../odoo/rpc.ts';
 import { fill, section } from '../../ui/sections.ts';
-import { copyable, details, empty, odooLink, pre, withCopy } from '../../ui/components.ts';
-import { jsonView } from '../../ui/json.ts';
+import { copyable, empty, odooLink, pre } from '../../ui/components.ts';
+import { jsonBlock } from '../../ui/code-view.ts';
 import { split } from '../../ui/lists.ts';
 import { box, button, filterBar, frag, note, text, title } from '../../ui/parts.ts';
 import { pageCompanies, pageProbe } from './security.injected.ts';
@@ -27,7 +28,7 @@ const SECRET = /secret|passw|token|api_?key|private_?key/i; // a key-name heuris
 export function systemView(body: HTMLElement, c: SecurityCtx) {
   body.append(
     // the session, and beside it (wide) what the instance exposes: the answer of this view in sight at once
-    split([built(_t('Session'), (_, s) => session(s))], [built(_t('Server check'), (again) => instanceCheck(c, again))]).root,
+    split([built(_t('Session'), (_, s) => session(s))], [built(_t('Server check'), (again, s) => instanceCheck(c, again, s))]).root,
     built(_t('System parameters (ir.config_parameter)'), () => params(c.page.origin)),
   );
 }
@@ -42,14 +43,21 @@ function built(name: string, build: (again: () => void, s: Section) => Promise<N
   return s.root;
 }
 
+/** A section's action at the end of its title line (`nodes`: when it last ran, then its button), in place of the last. */
+function tools(s: Section, ...nodes: Node[]) {
+  const t = box(...nodes);
+  t.className = 'section-tools';
+  s.head.querySelector(':scope > .section-tools')?.remove(); // drawn again (Check Again)
+  s.head.append(t);
+}
+
 async function session(s: Section): Promise<Node> {
   const i = await sessionInfo();
-  if (i.is_system) { // apart from what only reads: at the end of the section's title line
-    const tools = box(button(_t('Become Superuser'), async () => {
+  if (i.is_system) { // apart from what only reads
+    const become = button(_t('Become Superuser'), async () => {
       if (await confirmAction(_t('Switch the current session to superuser (bypasses every rule)?'), _t('Become Superuser'))) void exec(pageGo, '/web/become');
-    }, 'chip', _t('Odoo\'s built-in /web/become route, base.group_system only')));
-    tools.className = 'section-tools';
-    s.head.append(tools);
+    }, 'btn', _t('Odoo\'s built-in /web/become route, base.group_system only'));
+    tools(s, become);
   }
   return frag(
     facts([ // session_info's keys: identifiers, as written
@@ -57,7 +65,7 @@ async function session(s: Section): Promise<Node> {
       ['is_admin', i.is_admin], ['is_system', i.is_system],
       ['web.base.url', i['web.base.url']], ['test_mode', !!i.test_mode], // test_mode = odoo.conf test_enable
     ], true),
-    title('user_context'), withCopy(jsonView(i.user_context, 1), () => JSON.stringify(i.user_context, null, 2), _t('Copy JSON')),
+    jsonBlock('user_context', i.user_context, { code: true }),
     await companies(i.user_companies),
   );
 }
@@ -66,7 +74,7 @@ async function session(s: Section): Promise<Node> {
  * parents shown only because a child is allowed. */
 async function companies(uc: unknown): Promise<Node> {
   const data = uc as UserCompanies | undefined;
-  if (!data?.allowed_companies) return frag(title(_t('Companies')), uc == null ? note(_t('Not in the session info.')) : jsonView(uc, 1));
+  if (!data?.allowed_companies) return uc == null ? frag(title(_t('Companies')), note(_t('Not in the session info.'))) : jsonBlock('user_companies', uc, { code: true, open: 2 });
   const on = new Set(await exec(pageCompanies).then((r) => (Array.isArray(r) ? r : []), () => []));
   const rows = companyTree(data).map(({ company: co, depth, allowed }): MxRow => ({
     label: [`${depth ? `${'\u00a0\u00a0\u00a0'.repeat(depth - 1)}└ ` : ''}${co.name}`],
@@ -105,10 +113,19 @@ async function params(origin: string): Promise<Node> {
   return frag(f.bar, f.none, table);
 }
 
-async function instanceCheck(c: SecurityCtx, again: () => void): Promise<Node> {
-  const [probe, cookie] = await cached('security probe', () => Promise.all([execOrThrow(pageProbe, 'Check failed'), cookieFlags(c.page.url)]));
+/** The check, its findings over its data as code (one level open); at its title line's end when it ran and Check Again,
+ * which runs it anew ("Checking…" meanwhile). */
+async function instanceCheck(c: SecurityCtx, again: () => void, s: Section): Promise<Node> {
+  const state = text(_t('Checking…'), 'section-state');
+  const redo = button(_t('Check Again'), () => { uncache('security probe'); again(); }, 'btn', _t('Read the headers, the database manager and the cookie again'));
+  redo.dataset.icon = 'refresh';
+  redo.disabled = true;
+  tools(s, state, redo);
+  const [probe, cookie, at] = await cached('security probe', () => Promise.all([execOrThrow(pageProbe, 'Check failed'), cookieFlags(c.page.url), Date.now()]))
+    .finally(() => { redo.disabled = false; state.textContent = ''; });
+  const time = new Date(at).toLocaleTimeString(document.documentElement.lang || undefined, { timeStyle: 'short' });
+  state.textContent = _t('Checked at %s', time);
   const checked = { ...probe, manager: probe.manager && managerState(probe.manager.status, probe.manager.html) };
   return frag(findings(checkInstance(checked, cookie ?? null)),
-    details(_t('Raw data'), pre({ ...checked, manager: probe.manager && { ...checked.manager, html: `${probe.manager.html.length} chars` }, cookie })),
-    button(_t('Check Again'), () => { uncache('security probe'); again(); }, 'chip'));
+    jsonBlock(_t('Raw data'), { ...checked, manager: probe.manager && { ...checked.manager, html: `${probe.manager.html.length} chars` }, cookie }, { open: 1 }));
 }

@@ -167,6 +167,11 @@
     <div class="editor-body" role="region" tabindex="0" data-ref="body"><pre class="hl" data-ref="paint"></pre><p class="code-more" hidden data-ref="more"></p></div>
   </div>
 </template>
+<!-- A value's JSON as code under its head line (code-view.ts → jsonBlock), as the Code result's line: its name, how many
+     keys or items, Copy at its end (added by the code); the code (code-view) after the line. -->
+<template data-tpl="json-block">
+  <div class="json-block" data-ref="root"><div class="ide-summary"><span class="json-title" data-ref="title"></span><div class="ide-facts"><div class="ide-sums" data-ref="sums"></div><div class="row value-tools" data-ref="tools"></div></div></div></div>
+</template>
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
 </template>

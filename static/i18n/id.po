@@ -461,14 +461,14 @@ msgstr "Akses"
 
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:120
-#: src/features/security/security.model.ts:32
-#: src/features/security/security.record.ts:121
+#: src/features/security/security.model.ts:34
+#: src/features/security/security.record.ts:97
 msgid "Access rights (ACL)"
 msgstr "Hak akses (ACL)"
 
 #: src/features/apps/apps.module.ts:49
 #: src/features/security/security.groups.ts:131
-#: src/features/security/security.model.ts:53
+#: src/features/security/security.model.ts:59
 msgid "Record rules"
 msgstr "Aturan record"
 
@@ -905,9 +905,9 @@ msgid "Demo data loaded"
 msgstr "Data demo dimuat"
 
 #: src/features/apps/apps.module.ts:278
-#: src/features/code/code.result.ts:189
+#: src/features/code/code.result.ts:188
 #: src/features/security/security.groups.ts:148
-#: src/features/security/security.record.ts:214
+#: src/features/security/security.record.ts:190
 #: src/features/translations/translations.modules.ts:130
 msgid "… and %s more"
 msgstr "… dan %s lagi"
@@ -1189,9 +1189,9 @@ msgid "Module description"
 msgstr "Deskripsi modul"
 
 #: src/features/apps/apps.ui.ts:30
-#: src/features/code/code.result.ts:291
-#: src/features/code/code.result.ts:333
-#: src/features/code/code.result.ts:361
+#: src/features/code/code.result.ts:288
+#: src/features/code/code.result.ts:330
+#: src/features/code/code.result.ts:358
 #: src/features/rpc/rpc.tab.ts:142
 #: src/features/rpc/rpc.tab.ts:250
 msgid "error"
@@ -1265,23 +1265,23 @@ msgid "Copy the code"
 msgstr "Salin kode"
 
 #: src/features/code/code.history.ts:22
-#: src/features/code/code.result.ts:294
+#: src/features/code/code.result.ts:291
 #: src/features/view/view.overview.ts:58
 msgid "read-only"
 msgstr "hanya baca"
 
 #: src/features/code/code.history.ts:23
-#: src/features/code/code.result.ts:295
+#: src/features/code/code.result.ts:292
 msgid "dry run"
 msgstr "dry run"
 
 #: src/features/code/code.history.ts:24
-#: src/features/code/code.result.ts:297
+#: src/features/code/code.result.ts:294
 msgid "saved"
 msgstr "disimpan"
 
 #: src/features/code/code.history.ts:25
-#: src/features/code/code.result.ts:296
+#: src/features/code/code.result.ts:293
 msgid "writes committed"
 msgstr "penulisan di-commit"
 
@@ -1327,8 +1327,8 @@ msgid "Executed code"
 msgstr "Kode yang dijalankan"
 
 #: src/features/code/code.history.ts:70
-#: src/features/code/code.result.ts:293
-#: src/features/code/code.result.ts:361
+#: src/features/code/code.result.ts:290
+#: src/features/code/code.result.ts:358
 #: src/features/rpc/rpc.tab.ts:204
 #: src/features/rpc/rpc.tab.ts:342
 msgid "%s ms"
@@ -1383,204 +1383,209 @@ msgstr "Layar berubah selama eksekusi, jadi tidak dimuat ulang."
 msgid "No view to refresh on this page"
 msgstr "Tidak ada tampilan untuk dimuat ulang di halaman ini"
 
-#: src/features/code/code.result.ts:47
+#: src/features/code/code.result.ts:46
 msgid "true"
 msgstr "benar"
 
-#: src/features/code/code.result.ts:47
+#: src/features/code/code.result.ts:46
 msgid "false"
 msgstr "salah"
 
-#: src/features/code/code.result.ts:54
-#: src/features/code/code.result.ts:86
-#: src/features/code/code.result.ts:185
+#: src/features/code/code.result.ts:53
+#: src/features/code/code.result.ts:85
+#: src/features/code/code.result.ts:184
 msgid "%s record"
 msgstr "%s record"
 
-#: src/features/code/code.result.ts:54
-#: src/features/code/code.result.ts:86
-#: src/features/code/code.result.ts:185
+#: src/features/code/code.result.ts:53
+#: src/features/code/code.result.ts:85
+#: src/features/code/code.result.ts:184
 msgid "%s records"
 msgstr "%s record"
 
-#: src/features/code/code.result.ts:68
+#: src/features/code/code.result.ts:67
 msgid "binary · %s"
 msgstr "biner · %s"
 
-#: src/features/code/code.result.ts:84
+#: src/features/code/code.result.ts:83
 msgid "Not created: in a dry run, create() returns a fake id"
 msgstr "Tidak dibuat: saat dry run, create() mengembalikan id palsu"
 
-#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:140
 msgid "Table"
 msgstr "Tabel"
 
-#: src/features/code/code.result.ts:141
+#: src/features/code/code.result.ts:140
 #: src/features/record/record.tab.ts:152
-#: src/features/security/security.system.ts:90
+#: src/features/security/security.system.ts:98
 msgid "Value"
 msgstr "Nilai"
 
-#: src/features/code/code.result.ts:142
+#: src/features/code/code.result.ts:141
 msgid "Show as"
 msgstr "Tampilkan sebagai"
 
-#: src/features/code/code.result.ts:143
+#: src/features/code/code.result.ts:142
 msgid "Copy as CSV, Markdown or JSON"
 msgstr "Salin sebagai CSV, Markdown, atau JSON"
 
-#: src/features/code/code.result.ts:143
+#: src/features/code/code.result.ts:142
 #: src/features/record/record.tab.ts:96
 #: src/features/rpc/rpc.tab.ts:240
-#: src/features/security/security.system.ts:60
+#: src/ui/code-view.ts:175
+#: src/ui/code-view.ts:178
 msgid "Copy JSON"
 msgstr "Salin JSON"
 
-#: src/features/code/code.result.ts:146
+#: src/features/code/code.result.ts:145
 #: src/features/rpc/rpc.tab.ts:239
 #: src/ui/components.ts:126
 msgid "Copy"
 msgstr "Salin"
 
-#: src/features/code/code.result.ts:159
-#: src/features/code/code.result.ts:162
+#: src/features/code/code.result.ts:158
+#: src/features/code/code.result.ts:161
 msgid "Download CSV"
 msgstr "Unduh CSV"
 
-#: src/features/code/code.result.ts:193
+#: src/features/code/code.result.ts:192
 msgid "%s rows (first %s shown)"
 msgstr "%s baris (%s pertama ditampilkan)"
 
-#: src/features/code/code.result.ts:193
+#: src/features/code/code.result.ts:192
 msgid "%s row"
 msgstr "%s baris"
 
-#: src/features/code/code.result.ts:193
+#: src/features/code/code.result.ts:192
 msgid "%s rows"
 msgstr "%s baris"
 
-#: src/features/code/code.result.ts:199
-#: src/ui/code-view.ts:102
+#: src/features/code/code.result.ts:198
+#: src/ui/code-view.ts:106
+#: src/ui/code-view.ts:173
 #: src/ui/json.ts:51
 msgid "%s item"
 msgstr "%s item"
 
-#: src/features/code/code.result.ts:199
-#: src/ui/code-view.ts:102
+#: src/features/code/code.result.ts:198
+#: src/ui/code-view.ts:106
+#: src/ui/code-view.ts:173
 #: src/ui/json.ts:51
 msgid "%s items"
 msgstr "%s item"
 
-#: src/features/code/code.result.ts:207
-#: src/ui/code-view.ts:102
+#: src/features/code/code.result.ts:206
+#: src/ui/code-view.ts:106
+#: src/ui/code-view.ts:173
 #: src/ui/json.ts:51
 msgid "%s key"
 msgstr "%s kunci"
 
-#: src/features/code/code.result.ts:207
-#: src/ui/code-view.ts:102
+#: src/features/code/code.result.ts:206
+#: src/ui/code-view.ts:106
+#: src/ui/code-view.ts:173
 #: src/ui/json.ts:51
 msgid "%s keys"
 msgstr "%s kunci"
 
-#: src/features/code/code.result.ts:215
+#: src/features/code/code.result.ts:214
 msgid "%s bytes"
 msgstr "%s byte"
 
-#: src/features/code/code.result.ts:235
+#: src/features/code/code.result.ts:232
 msgid "nothing"
 msgstr "kosong"
 
-#: src/features/code/code.result.ts:242
+#: src/features/code/code.result.ts:239
 msgid "text · %s characters"
 msgstr "teks · %s karakter"
 
-#: src/features/code/code.result.ts:289
+#: src/features/code/code.result.ts:286
 msgid "No return value: end with return … to see one."
 msgstr "Tidak ada nilai kembalian: akhiri dengan return … untuk melihatnya."
 
-#: src/features/code/code.result.ts:290
-#: src/features/code/code.result.ts:333
+#: src/features/code/code.result.ts:287
+#: src/features/code/code.result.ts:330
 #: src/features/rpc/rpc.tab.ts:193
 #: src/features/rpc/rpc.tab.ts:341
 msgid "ok"
 msgstr "ok"
 
-#: src/features/code/code.result.ts:298
+#: src/features/code/code.result.ts:295
 #: src/features/rpc/rpc.tab.ts:48
 msgid "%s call"
 msgstr "%s panggilan"
 
-#: src/features/code/code.result.ts:298
+#: src/features/code/code.result.ts:295
 #: src/features/rpc/rpc.tab.ts:48
 msgid "%s calls"
 msgstr "%s panggilan"
 
-#: src/features/code/code.result.ts:299
+#: src/features/code/code.result.ts:296
 msgid "%s writes not sent"
 msgstr "%s penulisan tidak dikirim"
 
-#: src/features/code/code.result.ts:299
+#: src/features/code/code.result.ts:296
 msgid "Dry run: the writes below were not sent; later reads show the old values."
 msgstr "Dry run: penulisan di bawah tidak dikirim; pembacaan berikutnya menampilkan nilai lama."
 
-#: src/features/code/code.result.ts:300
+#: src/features/code/code.result.ts:297
 msgid "%s write call"
 msgstr "%s panggilan tulis"
 
-#: src/features/code/code.result.ts:300
+#: src/features/code/code.result.ts:297
 msgid "%s write calls"
 msgstr "%s panggilan tulis"
 
-#: src/features/code/code.result.ts:301
+#: src/features/code/code.result.ts:298
 msgid "page refreshed"
 msgstr "halaman dimuat ulang"
 
-#: src/features/code/code.result.ts:301
+#: src/features/code/code.result.ts:298
 msgid "page not refreshed"
 msgstr "halaman tidak dimuat ulang"
 
-#: src/features/code/code.result.ts:308
-#: src/features/code/code.result.ts:316
-#: src/features/code/code.result.ts:330
-#: src/features/code/code.result.ts:332
-#: src/features/security/security.record.ts:184
-#: src/features/security/security.record.ts:184
-#: src/features/security/security.record.ts:185
+#: src/features/code/code.result.ts:305
+#: src/features/code/code.result.ts:313
+#: src/features/code/code.result.ts:327
+#: src/features/code/code.result.ts:329
+#: src/features/security/security.record.ts:160
+#: src/features/security/security.record.ts:160
+#: src/features/security/security.record.ts:161
 msgid "Result"
 msgstr "Hasil"
 
-#: src/features/code/code.result.ts:309
+#: src/features/code/code.result.ts:306
 msgid "Output"
 msgstr "Output"
 
-#: src/features/code/code.result.ts:310
+#: src/features/code/code.result.ts:307
 #: src/features/perf/perf.tab.ts:138
 msgid "Calls"
 msgstr "Panggilan"
 
-#: src/features/code/code.result.ts:351
-#: src/features/code/code.result.ts:351
+#: src/features/code/code.result.ts:348
+#: src/features/code/code.result.ts:348
 msgid "Line %s"
 msgstr "Baris %s"
 
-#: src/features/code/code.result.ts:351
+#: src/features/code/code.result.ts:348
 msgid "Go to Line"
 msgstr "Ke baris"
 
-#: src/features/code/code.result.ts:353
+#: src/features/code/code.result.ts:350
 msgid "Blocked by this page's Content-Security-Policy: check script-src on the proxy in front of Odoo."
 msgstr "Diblokir oleh Content-Security-Policy halaman ini: periksa script-src di proxy di depan Odoo."
 
-#: src/features/code/code.result.ts:354
+#: src/features/code/code.result.ts:351
 msgid "Nothing was saved: the error rolled back all changes."
 msgstr "Tidak ada yang disimpan: error ini me-rollback semua perubahan."
 
-#: src/features/code/code.result.ts:360
+#: src/features/code/code.result.ts:357
 msgid "not sent"
 msgstr "tidak dikirim"
 
-#: src/features/code/code.result.ts:360
+#: src/features/code/code.result.ts:357
 msgid "write"
 msgstr "tulis"
 
@@ -1669,7 +1674,7 @@ msgstr "Hapus snippet \"%s\"?"
 #: src/features/perf/perf.request.ts:72
 #: src/features/perf/perf.request.ts:73
 #: src/features/perf/perf.tab.ts:285
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:22
 msgid "Delete"
 msgstr "Hapus"
 
@@ -2777,7 +2782,7 @@ msgstr "Nama, label, nilai, tipe, atau modul"
 #: src/features/record/record.tab.ts:152
 #: src/features/record/record.tab.ts:152
 #: src/features/record/record.tpl.html:80
-#: src/features/security/security.model.ts:75
+#: src/features/security/security.model.ts:80
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Field"
@@ -3072,8 +3077,8 @@ msgid "Companies of %s"
 msgstr "Perusahaan %s"
 
 #: src/features/security/security.bar.ts:188
-#: src/features/security/security.system.ts:69
-#: src/features/security/security.system.ts:80
+#: src/features/security/security.system.ts:77
+#: src/features/security/security.system.ts:88
 #: src/features/security/security.tpl.html:14
 #: src/features/security/security.tpl.html:47
 msgid "Companies"
@@ -3144,7 +3149,7 @@ msgid "Pick a group to see its rights, rules and users."
 msgstr "Pilih grup untuk melihat hak, aturan, dan penggunanya."
 
 #: src/features/security/security.groups.ts:45
-#: src/features/security/security.model.ts:32
+#: src/features/security/security.model.ts:34
 msgid "Group"
 msgstr "Grup"
 
@@ -3165,14 +3170,14 @@ msgstr "Lainnya"
 
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
-#: src/features/security/security.ui.ts:124
+#: src/features/security/security.ui.ts:150
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s grup"
 
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
-#: src/features/security/security.ui.ts:124
+#: src/features/security/security.ui.ts:150
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s grup"
@@ -3274,20 +3279,20 @@ msgid "This group carries no record rule."
 msgstr "Grup ini tidak memiliki aturan record."
 
 #: src/features/security/security.groups.ts:137
-#: src/features/security/security.model.ts:46
+#: src/features/security/security.model.ts:48
 msgid "The rule covers this operation"
 msgstr "Aturan mencakup operasi ini"
 
 #: src/features/security/security.groups.ts:137
-#: src/features/security/security.model.ts:46
-#: src/features/security/security.record.ts:137
+#: src/features/security/security.model.ts:48
+#: src/features/security/security.record.ts:113
 msgid "The rule doesn't cover this operation"
 msgstr "Aturan tidak mencakup operasi ini"
 
 #: src/features/security/security.groups.ts:140
-#: src/features/security/security.model.ts:54
+#: src/features/security/security.model.ts:60
 #: src/features/security/security.models.ts:172
-#: src/features/security/security.record.ts:87
+#: src/features/security/security.ui.ts:90
 msgid "Rule"
 msgstr "Aturan"
 
@@ -3340,9 +3345,9 @@ msgid "Implied by %s"
 msgstr "Tersirat dari %s"
 
 #: src/features/security/security.groups.ts:193
-#: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:111
-#: src/features/security/security.record.ts:112
+#: src/features/security/security.model.ts:29
+#: src/features/security/security.record.ts:87
+#: src/features/security/security.record.ts:88
 msgid "%s doesn't have this group"
 msgstr "%s tidak memiliki grup ini"
 
@@ -3383,7 +3388,7 @@ msgid "Try on %s"
 msgstr "Coba pada %s"
 
 #: src/features/security/security.groups.ts:221
-#: src/features/security/security.record.ts:206
+#: src/features/security/security.record.ts:182
 msgid "Simulate this group in every view, nothing is written"
 msgstr "Simulasikan grup ini di setiap tampilan, tidak ada yang ditulis"
 
@@ -3442,7 +3447,7 @@ msgid "py_js is not loaded"
 msgstr "py_js tidak dimuat"
 
 #: src/features/security/security.logic.ts:338
-#: src/features/security/security.model.ts:40
+#: src/features/security/security.model.ts:42
 msgid "No ACL: only the superuser can access this model."
 msgstr "Tidak ada ACL: hanya superuser yang dapat mengakses model ini."
 
@@ -3566,78 +3571,78 @@ msgstr "%s API key: panggilan RPC langsung dengan hak pengguna ini."
 msgid "User is archived."
 msgstr "Pengguna diarsipkan."
 
-#: src/features/security/security.model.ts:26
-#: src/features/security/security.record.ts:111
-#: src/features/security/security.record.ts:112
+#: src/features/security/security.model.ts:29
+#: src/features/security/security.record.ts:87
+#: src/features/security/security.record.ts:88
 msgid "%s has this group"
 msgstr "%s memiliki grup ini"
 
-#: src/features/security/security.model.ts:30
+#: src/features/security/security.model.ts:32
 msgid "Reading the ACLs and record rules needs Access Rights (base.group_erp_manager)."
 msgstr "Membaca ACL dan aturan record butuh Hak Akses (base.group_erp_manager)."
 
-#: src/features/security/security.model.ts:35
-#: src/features/security/security.record.ts:124
-#: src/features/security/security.record.ts:144
+#: src/features/security/security.model.ts:37
+#: src/features/security/security.record.ts:100
+#: src/features/security/security.record.ts:120
 msgid "every user"
 msgstr "semua pengguna"
 
-#: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:126
+#: src/features/security/security.model.ts:39
+#: src/features/security/security.record.ts:102
 msgid "This ACL grants it"
 msgstr "ACL ini mengizinkannya"
 
-#: src/features/security/security.model.ts:37
-#: src/features/security/security.record.ts:126
+#: src/features/security/security.model.ts:39
+#: src/features/security/security.record.ts:102
 msgid "This ACL doesn't grant it"
 msgstr "ACL ini tidak mengizinkannya"
 
-#: src/features/security/security.model.ts:45
+#: src/features/security/security.model.ts:47
 msgid "of %s, through %s"
 msgstr "dari %s, melalui %s"
 
-#: src/features/security/security.model.ts:45
+#: src/features/security/security.model.ts:47
 msgid "global: every user"
 msgstr "global: semua pengguna"
 
-#: src/features/security/security.model.ts:50
-msgid "✓ the rule applies to this operation · ● the user has one of its groups · ○ not. Click a rule for its domain."
-msgstr "✓ aturan berlaku untuk operasi ini · ● pengguna memiliki salah satu grupnya · ○ tidak. Klik aturan untuk melihat domainnya."
-
-#: src/features/security/security.model.ts:51
-#: src/features/security/security.record.ts:193
-msgid "Marks: %s, then %s."
-msgstr "Tanda: %s, lalu %s."
-
-#: src/features/security/security.model.ts:54
-msgid "This model has no record rule."
-msgstr "Model ini tidak memiliki aturan record."
-
-#: src/features/security/security.model.ts:55
-msgid "Rules of %s (through %s) count as one more global rule."
-msgstr "Aturan %s (melalui %s) dihitung sebagai satu aturan global tambahan."
-
-#: src/features/security/security.model.ts:56
-msgid "Rules of %s are not counted: %s is not stored (Odoo %s)."
-msgstr "Aturan %s tidak dihitung: %s tidak disimpan (Odoo %s)."
-
-#: src/features/security/security.model.ts:60
+#: src/features/security/security.model.ts:53
 msgid "Configuration check"
 msgstr "Pemeriksaan konfigurasi"
 
+#: src/features/security/security.model.ts:56
+msgid "✓ the rule applies to this operation · ● the user has one of its groups · ○ not. Click a rule for its domain."
+msgstr "✓ aturan berlaku untuk operasi ini · ● pengguna memiliki salah satu grupnya · ○ tidak. Klik aturan untuk melihat domainnya."
+
+#: src/features/security/security.model.ts:57
+#: src/features/security/security.record.ts:169
+msgid "Marks: %s, then %s."
+msgstr "Tanda: %s, lalu %s."
+
+#: src/features/security/security.model.ts:60
+msgid "This model has no record rule."
+msgstr "Model ini tidak memiliki aturan record."
+
+#: src/features/security/security.model.ts:61
+msgid "Rules of %s (through %s) count as one more global rule."
+msgstr "Aturan %s (melalui %s) dihitung sebagai satu aturan global tambahan."
+
 #: src/features/security/security.model.ts:62
+msgid "Rules of %s are not counted: %s is not stored (Odoo %s)."
+msgstr "Aturan %s tidak dihitung: %s tidak disimpan (Odoo %s)."
+
+#: src/features/security/security.model.ts:66
 msgid "Fields restricted to groups"
 msgstr "Field yang dibatasi untuk grup"
 
-#: src/features/security/security.model.ts:70
+#: src/features/security/security.model.ts:75
 msgid "No field is restricted to groups."
 msgstr "Tidak ada field yang dibatasi untuk grup."
 
-#: src/features/security/security.model.ts:79
+#: src/features/security/security.model.ts:84
 msgid "%s sees this field"
 msgstr "%s melihat field ini"
 
-#: src/features/security/security.model.ts:79
+#: src/features/security/security.model.ts:84
 msgid "Hidden from %s"
 msgstr "Tersembunyi dari %s"
 
@@ -3818,17 +3823,17 @@ msgid "A record must match every global rule and at least one group rule. Click 
 msgstr "Record harus cocok dengan semua aturan global dan setidaknya satu aturan grup. Klik aturan untuk melihat domainnya."
 
 #: src/features/security/security.record.ts:38
-#: src/features/security/security.record.ts:186
+#: src/features/security/security.record.ts:162
 msgid "Server (has_access)"
 msgstr "Server (has_access)"
 
 #: src/features/security/security.record.ts:38
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:163
 msgid "Odoo says: allowed"
 msgstr "Kata Odoo: diizinkan"
 
 #: src/features/security/security.record.ts:38
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:163
 msgid "Odoo says: refused"
 msgstr "Kata Odoo: ditolak"
 
@@ -3877,278 +3882,286 @@ msgstr "tidak ada record dalam pesan: mode debug menambahkannya"
 msgid "No record open: ACLs only (rules need a record)."
 msgstr "Tidak ada record terbuka: hanya ACL (aturan butuh record)."
 
-#: src/features/security/security.record.ts:86
-msgid "Pick a rule to see its domain."
-msgstr "Pilih aturan untuk melihat domainnya."
-
-#: src/features/security/security.record.ts:119
+#: src/features/security/security.record.ts:95
 msgid "An ACL of the user's groups grants it"
 msgstr "Ada ACL dari grup pengguna yang mengizinkannya"
 
-#: src/features/security/security.record.ts:119
+#: src/features/security/security.record.ts:95
 msgid "No ACL of the user's groups grants it: refused"
 msgstr "Tidak ada ACL dari grup pengguna yang mengizinkannya: ditolak"
 
-#: src/features/security/security.record.ts:121
+#: src/features/security/security.record.ts:97
 msgid "one is enough"
 msgstr "satu sudah cukup"
 
-#: src/features/security/security.record.ts:129
+#: src/features/security/security.record.ts:105
 msgid "No ACL: only the superuser"
 msgstr "Tidak ada ACL: hanya superuser"
 
-#: src/features/security/security.record.ts:130
-#: src/features/security/security.record.ts:158
-#: src/features/security/security.record.ts:174
+#: src/features/security/security.record.ts:106
+#: src/features/security/security.record.ts:134
+#: src/features/security/security.record.ts:150
 msgid "Result for the user"
 msgstr "Hasil untuk pengguna"
 
-#: src/features/security/security.record.ts:139
+#: src/features/security/security.record.ts:115
 msgid "The record matches this rule"
 msgstr "Record cocok dengan aturan ini"
 
-#: src/features/security/security.record.ts:139
+#: src/features/security/security.record.ts:115
 msgid "The record doesn't match this rule"
 msgstr "Record tidak cocok dengan aturan ini"
 
-#: src/features/security/security.record.ts:139
+#: src/features/security/security.record.ts:115
 msgid "Could not be checked: open the rule"
 msgstr "Tidak dapat diperiksa: buka aturannya"
 
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:128
 msgid "Global rules"
 msgstr "Aturan global"
 
-#: src/features/security/security.record.ts:152
+#: src/features/security/security.record.ts:128
 msgid "the record must match every one"
 msgstr "record harus cocok dengan semuanya"
 
-#: src/features/security/security.record.ts:156
+#: src/features/security/security.record.ts:132
 msgid "Group rules"
 msgstr "Aturan grup"
 
-#: src/features/security/security.record.ts:156
+#: src/features/security/security.record.ts:132
 msgid "the record must match one of the user's"
 msgstr "record harus cocok dengan salah satu milik pengguna"
 
-#: src/features/security/security.record.ts:161
+#: src/features/security/security.record.ts:137
 msgid "The user has no group rule for this operation: no restriction"
 msgstr "Pengguna tidak memiliki aturan grup untuk operasi ini: tanpa batasan"
 
-#: src/features/security/security.record.ts:162
+#: src/features/security/security.record.ts:138
 msgid "One of the user's group rules matches: enough"
 msgstr "Salah satu aturan grup pengguna cocok: cukup"
 
-#: src/features/security/security.record.ts:162
+#: src/features/security/security.record.ts:138
 msgid "None of the user's group rules matches: refused"
 msgstr "Tidak ada aturan grup pengguna yang cocok: ditolak"
 
-#: src/features/security/security.record.ts:162
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:138
+#: src/features/security/security.record.ts:151
 msgid "Could not be checked"
 msgstr "Tidak dapat diperiksa"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:148
 msgid "Rules of %s, through %s"
 msgstr "Aturan %s, melalui %s"
 
-#: src/features/security/security.record.ts:172
+#: src/features/security/security.record.ts:148
 msgid "counted as one global rule"
 msgstr "dihitung sebagai satu aturan global"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:151
 msgid "The parent record passes its rules"
 msgstr "Record induk lolos aturannya"
 
-#: src/features/security/security.record.ts:175
+#: src/features/security/security.record.ts:151
 msgid "The parent record doesn't pass its rules: refused"
 msgstr "Record induk tidak lolos aturannya: ditolak"
 
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:158
 msgid "%s can do it"
 msgstr "%s dapat melakukannya"
 
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:158
 msgid "%s is refused"
 msgstr "%s ditolak"
 
-#: src/features/security/security.record.ts:182
+#: src/features/security/security.record.ts:158
 msgid "Not certain: a rule could not be checked"
 msgstr "Tidak pasti: ada aturan yang tidak dapat diperiksa"
 
-#: src/features/security/security.record.ts:186
+#: src/features/security/security.record.ts:162
 msgid "Odoo's own answer for you, same companies"
 msgstr "Jawaban Odoo sendiri untuk Anda, perusahaan yang sama"
 
-#: src/features/security/security.record.ts:187
+#: src/features/security/security.record.ts:163
 msgid "The server disagrees with the simulation"
 msgstr "Server tidak sependapat dengan simulasi"
 
-#: src/features/security/security.record.ts:192
+#: src/features/security/security.record.ts:168
 msgid "✓ allowed / matches · ✗ refused / no match · · does not apply · ? unknown · ● the user has the group · ○ not. Click a rule for its domain."
 msgstr "✓ diizinkan / cocok · ✗ ditolak / tidak cocok · · tidak berlaku · ? tidak diketahui · ● pengguna memiliki grup · ○ tidak. Klik aturan untuk melihat domainnya."
 
-#: src/features/security/security.record.ts:202
-#: src/features/security/security.record.ts:219
+#: src/features/security/security.record.ts:178
+#: src/features/security/security.record.ts:195
 msgid "To allow it"
 msgstr "Agar diizinkan"
 
-#: src/features/security/security.record.ts:202
+#: src/features/security/security.record.ts:178
 msgid "No single group allows it."
 msgstr "Tidak ada satu grup pun yang mengizinkannya."
 
-#: src/features/security/security.record.ts:206
+#: src/features/security/security.record.ts:182
 msgid "Try"
 msgstr "Coba"
 
-#: src/features/security/security.record.ts:207
+#: src/features/security/security.record.ts:183
 msgid "also adds: %s"
 msgstr "juga menambahkan: %s"
 
-#: src/features/security/security.record.ts:208
+#: src/features/security/security.record.ts:184
 msgid "Adding this group allows it"
 msgstr "Menambahkan grup ini akan mengizinkannya"
 
-#: src/features/security/security.record.ts:209
+#: src/features/security/security.record.ts:185
 msgid "Already allowed"
 msgstr "Sudah diizinkan"
 
-#: src/features/security/security.record.ts:209
+#: src/features/security/security.record.ts:185
 msgid "Still refused with this group"
 msgstr "Tetap ditolak dengan grup ini"
 
-#: src/features/security/security.record.ts:212
+#: src/features/security/security.record.ts:188
 msgid "No new right on other models."
 msgstr "Tidak ada hak baru di model lain."
 
-#: src/features/security/security.record.ts:215
+#: src/features/security/security.record.ts:191
 msgid "Also opens, on %s other models:"
 msgstr "Juga membuka, pada %s model lain:"
 
-#: src/features/security/security.record.ts:219
+#: src/features/security/security.record.ts:195
 msgid "Group to add"
 msgstr "Grup yang ditambahkan"
 
-#: src/features/security/security.record.ts:220
+#: src/features/security/security.record.ts:196
 msgid "Fewest new groups first; %s more not shown. Click a group for what else it opens."
 msgstr "Grup baru paling sedikit di atas; %s lagi tidak ditampilkan. Klik grup untuk melihat apa lagi yang dibukanya."
 
-#: src/features/security/security.record.ts:221
+#: src/features/security/security.record.ts:197
 msgid "Fewest new groups first. Click a group for what else it opens."
 msgstr "Grup baru paling sedikit di atas. Klik grup untuk melihat apa lagi yang dibukanya."
 
-#: src/features/security/security.system.ts:30
+#: src/features/security/security.system.ts:31
 msgid "Session"
 msgstr "Sesi"
 
-#: src/features/security/security.system.ts:30
+#: src/features/security/security.system.ts:31
 msgid "Server check"
 msgstr "Pemeriksaan server"
 
-#: src/features/security/security.system.ts:31
+#: src/features/security/security.system.ts:32
 msgid "System parameters (ir.config_parameter)"
 msgstr "Parameter sistem (ir.config_parameter)"
 
-#: src/features/security/security.system.ts:48
-#: src/features/security/security.system.ts:49
+#: src/features/security/security.system.ts:57
+#: src/features/security/security.system.ts:58
 msgid "Become Superuser"
 msgstr "Menjadi superuser"
 
-#: src/features/security/security.system.ts:49
+#: src/features/security/security.system.ts:58
 msgid "Switch the current session to superuser (bypasses every rule)?"
 msgstr "Alihkan sesi saat ini ke superuser (melewati semua aturan)?"
 
-#: src/features/security/security.system.ts:50
+#: src/features/security/security.system.ts:59
 msgid "Odoo's built-in /web/become route, base.group_system only"
 msgstr "Rute /web/become bawaan Odoo, khusus base.group_system"
 
-#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:77
 msgid "Not in the session info."
 msgstr "Tidak ada di info sesi."
 
-#: src/features/security/security.system.ts:73
+#: src/features/security/security.system.ts:81
 msgid "parent only: the user is not in it"
 msgstr "hanya induk: pengguna tidak termasuk di dalamnya"
 
-#: src/features/security/security.system.ts:75
+#: src/features/security/security.system.ts:83
 msgid "The user's default company"
 msgstr "Perusahaan default pengguna"
 
-#: src/features/security/security.system.ts:75
+#: src/features/security/security.system.ts:83
 msgid "Not the default company"
 msgstr "Bukan perusahaan default"
 
-#: src/features/security/security.system.ts:76
+#: src/features/security/security.system.ts:84
 msgid "On in the page's company switcher"
 msgstr "Aktif di pengalih perusahaan halaman"
 
-#: src/features/security/security.system.ts:76
+#: src/features/security/security.system.ts:84
 msgid "Off in the page's company switcher"
 msgstr "Nonaktif di pengalih perusahaan halaman"
 
-#: src/features/security/security.system.ts:76
+#: src/features/security/security.system.ts:84
 msgid "The user is not in this company"
 msgstr "Pengguna tidak termasuk di perusahaan ini"
 
-#: src/features/security/security.system.ts:78
+#: src/features/security/security.system.ts:86
 msgid "Default: the company the user starts in. On: enabled in the page's switcher, read by record rules."
 msgstr "Default: perusahaan awal pengguna. Aktif: diaktifkan di pengalih halaman, dibaca oleh aturan record."
 
-#: src/features/security/security.system.ts:80
+#: src/features/security/security.system.ts:88
 msgid "Company"
 msgstr "Perusahaan"
 
-#: src/features/security/security.system.ts:80
+#: src/features/security/security.system.ts:88
 msgid "Default"
 msgstr "Default"
 
-#: src/features/security/security.system.ts:80
+#: src/features/security/security.system.ts:88
 msgid "On"
 msgstr "Aktif"
 
-#: src/features/security/security.system.ts:85
+#: src/features/security/security.system.ts:93
 msgid "Needs Settings rights (base.group_system)."
 msgstr "Butuh hak Pengaturan (base.group_system)."
 
-#: src/features/security/security.system.ts:87
+#: src/features/security/security.system.ts:95
 msgid "No parameter."
 msgstr "Tidak ada parameter."
 
-#: src/features/security/security.system.ts:90
+#: src/features/security/security.system.ts:98
 msgid "Key"
 msgstr "Kunci"
 
-#: src/features/security/security.system.ts:97
+#: src/features/security/security.system.ts:105
 msgid "Copy the value"
 msgstr "Salin nilainya"
 
-#: src/features/security/security.system.ts:101
+#: src/features/security/security.system.ts:109
 msgid "Filter parameters"
 msgstr "Filter parameter"
 
-#: src/features/security/security.system.ts:101
+#: src/features/security/security.system.ts:109
 msgid "Key or value"
 msgstr "Kunci atau nilai"
 
-#: src/features/security/security.system.ts:101
+#: src/features/security/security.system.ts:109
 msgid "%s parameter"
 msgstr "%s parameter"
 
-#: src/features/security/security.system.ts:101
+#: src/features/security/security.system.ts:109
 msgid "%s parameters"
 msgstr "%s parameter"
 
-#: src/features/security/security.system.ts:101
+#: src/features/security/security.system.ts:109
 msgid "%s of %s parameters"
 msgstr "%s dari %s parameter"
 
-#: src/features/security/security.system.ts:112
-msgid "Raw data"
-msgstr "Data mentah"
+#: src/features/security/security.system.ts:119
+msgid "Checking…"
+msgstr "Memeriksa…"
 
-#: src/features/security/security.system.ts:113
+#: src/features/security/security.system.ts:120
 msgid "Check Again"
 msgstr "Periksa lagi"
+
+#: src/features/security/security.system.ts:120
+msgid "Read the headers, the database manager and the cookie again"
+msgstr "Baca ulang header, pengelola basis data, dan cookie"
+
+#: src/features/security/security.system.ts:127
+msgid "Checked at %s"
+msgstr "Diperiksa pukul %s"
+
+#: src/features/security/security.system.ts:130
+msgid "Raw data"
+msgstr "Data mentah"
 
 #: src/features/security/security.tab.ts:60
 msgid "By model"
@@ -4198,75 +4211,79 @@ msgstr "Untuk pengguna"
 msgid "No issue found."
 msgstr "Tidak ditemukan masalah."
 
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:22
 msgid "Read"
 msgstr "Baca"
 
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:22
 msgid "Write"
 msgstr "Tulis"
 
-#: src/features/security/security.ui.ts:20
+#: src/features/security/security.ui.ts:22
 msgid "Create"
 msgstr "Buat"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:26
 msgid "High"
 msgstr "Tinggi"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:26
 msgid "Medium"
 msgstr "Sedang"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:26
 msgid "Low"
 msgstr "Rendah"
 
-#: src/features/security/security.ui.ts:24
+#: src/features/security/security.ui.ts:26
 msgid "Info"
 msgstr "Info"
 
-#: src/features/security/security.ui.ts:43
+#: src/features/security/security.ui.ts:45
 msgid "Has this group: set on the user"
 msgstr "Memiliki grup ini: diset pada pengguna"
 
-#: src/features/security/security.ui.ts:44
+#: src/features/security/security.ui.ts:46
 msgid "Has this group through another one (implied)"
 msgstr "Memiliki grup ini melalui grup lain (tersirat)"
 
-#: src/features/security/security.ui.ts:45
+#: src/features/security/security.ui.ts:47
 msgid "Doesn't have this group"
 msgstr "Tidak memiliki grup ini"
 
-#: src/features/security/security.ui.ts:46
+#: src/features/security/security.ui.ts:48
 msgid "Being tried: simulated, nothing written"
 msgstr "Sedang dicoba: disimulasikan, tidak ada yang ditulis"
 
-#: src/features/security/security.ui.ts:64
+#: src/features/security/security.ui.ts:66
 msgid "cannot evaluate: %s"
 msgstr "tidak dapat dievaluasi: %s"
 
-#: src/features/security/security.ui.ts:104
+#: src/features/security/security.ui.ts:89
+msgid "Pick a rule to see its domain."
+msgstr "Pilih aturan untuk melihat domainnya."
+
+#: src/features/security/security.ui.ts:130
 msgid "public"
 msgstr "publik"
 
-#: src/features/security/security.ui.ts:104
+#: src/features/security/security.ui.ts:130
 msgid "portal"
 msgstr "portal"
 
-#: src/features/security/security.ui.ts:105
+#: src/features/security/security.ui.ts:131
 msgid "archived"
 msgstr "diarsipkan"
 
-#: src/features/security/security.ui.ts:117
+#: src/features/security/security.ui.ts:143
 msgid "Name or login"
 msgstr "Nama atau login"
 
-#: src/features/security/security.ui.ts:118
+#: src/features/security/security.ui.ts:144
 msgid "Recent"
 msgstr "Terbaru"
 
-#: src/features/security/security.ui.ts:137
+#: src/features/security/security.ui.ts:163
 msgid "Log in as %s in an incognito window"
 msgstr "Login sebagai %s di jendela samaran"
 
@@ -5061,15 +5078,15 @@ msgstr "Tidak dapat membaca versi Odoo (%s)."
 msgid "not %s"
 msgstr "bukan %s"
 
-#: src/ui/code-view.ts:95
+#: src/ui/code-view.ts:99
 msgid "Unfold"
 msgstr "Buka lipatan"
 
-#: src/ui/code-view.ts:95
+#: src/ui/code-view.ts:99
 msgid "Fold"
 msgstr "Lipat"
 
-#: src/ui/code-view.ts:121
+#: src/ui/code-view.ts:125
 msgid "Lines 1–%s of %s"
 msgstr "Baris 1–%s dari %s"
 
@@ -5089,7 +5106,7 @@ msgstr "Memuat…"
 msgid "Clear Filter"
 msgstr "Hapus filter"
 
-#: src/ui/components.tpl.html:243
+#: src/ui/components.tpl.html:248
 msgid "Cancel"
 msgstr "Batal"
 

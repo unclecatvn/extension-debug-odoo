@@ -16,9 +16,9 @@ import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
-import { WIDE, asidePane, besideMain, split, whenFlips } from '../../ui/lists.ts';
+import { WIDE, besideMain, split, whenFlips } from '../../ui/lists.ts';
 import type { Cell, MxRow, MxSection } from '../../ui/matrix.ts';
-import { domainDetail, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
+import { domainDetail, mark, marksTable, modeHeads, modeLabel, rulePane, tpl } from './security.ui.ts';
 
 const SHOWN_FIXES = 4;
 const SHOWN_MODELS = 40;
@@ -76,30 +76,6 @@ function subjectLine(c: SecurityCtx, subject: Subject) {
 }
 
 const has = (sim: Simulated, groups: number[]) => groups.some((g) => sim.groupIds.has(g));
-
-/** Beside the table: a section Rule in the aside, after To allow it, where a rule of the table opens (its name and whom
- * it applies to, over its domain); open from the start, the rule that refuses the record (sections' `open`), else the
- * first of the user's. None without a rule (ACLs only). */
-function rulePane(secs: readonly MxSection[], sides: { main: HTMLElement; inner: HTMLElement }) {
-  const rules = secs.flatMap((s) => s.rows).filter((r) => r.detail);
-  if (!rules.length) return undefined;
-  const pane = asidePane(sides.main, _t('Pick a rule to see its domain.'));
-  sides.inner.append(section(_t('Rule'), [pane]).root);
-  const mine = rules.filter((r) => r.kind !== 'off');
-  const first = rules.find((r) => r.open) ?? mine[0];
-  if (first) first.open = 'default';
-  for (const r of rules) {
-    const domain = r.detail!;
-    r.detail = async () => {
-      const h = tpl('group-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, comment: HTMLDivElement, status: HTMLDivElement, actions: HTMLDivElement }).refs;
-      h.name.textContent = String(r.label[0]);
-      h.comment.textContent = r.sub ?? '';
-      for (const unused of [h.meta, h.status, h.actions]) unused.remove();
-      return frag(h.box, await domain());
-    };
-  }
-  return pane;
-}
 
 /** The record's rows, section by section; the rule `refusing` open by default (only there to fill the aside's pane). */
 function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simulated | null, ox: Assessment | null, refusing?: number): MxSection[] {

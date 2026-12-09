@@ -86,6 +86,12 @@ export function jsonFolds(lines: readonly string[]): Int32Array {
   return close;
 }
 
+/** A value's JSON to read as code (code-view.ts → jsonCode): JSON.stringify's, 2 spaces, a text over `max` characters cut
+ * to its start and "…" (a base64 image or attachment: rows and rows of nothing to read). ponytail: no "show the rest" in
+ * this view (the tree has one): Copy gives the text whole. */
+export const jsonToRead = (v: unknown, max = 1000) =>
+  JSON.stringify(v, (_, x: unknown) => (typeof x === 'string' && x.length > max ? `${x.slice(0, max)}…` : x), 2) ?? 'null';
+
 /** The lines shown from line `from` on, `count` at most: a folded line is shown (its close written on it), its inside
  * skipped. `next`: where the lines after them start. */
 export function shownLines(from: number, count: number, close: ArrayLike<number>, folded: ReadonlySet<number>): { lines: number[]; next: number } {

@@ -218,11 +218,12 @@ export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
 }
 
 /** A table (matrix.ts) and the pane its opened row shows in: `list` takes the table, `pane` goes to matrix() and shows
- * `hint` until a row is opened. Wide, the table has two fifths of the width; `fit`: as wide as its tracks (a table of
- * marks: panel.css, .tracks), the pane the rest. */
-export function tablePane(hint: string, fit = false) {
+ * `hint` until a row is opened. Wide, the table has two fifths of the width; `marks`, a table of marks on its tracks
+ * (panel.css, .tracks) with that many columns of marks: half the width, never narrower than its tracks while the pane
+ * keeps 440px. */
+export function tablePane(hint: string, marks = 0) {
   const r = tpl('table-pane', { root: HTMLDivElement, list: HTMLDivElement, pane: HTMLElement }).refs;
-  if (fit) r.root.classList.add('fit');
+  if (marks) { r.root.classList.add('fit'); r.root.style.setProperty('--mx-n', String(marks)); }
   initPane(r.pane, empty(hint));
   stickUnder(r.pane);
   arrows(r.list, 'tbody:not(.folded) > tr.opens'); // a folded section's rows are out of sight
@@ -257,12 +258,15 @@ export function asidePane(main: HTMLElement, hint: string): HTMLElement {
 
 // What a layout test of an element was when it was drawn, for whenFlips. One observer for them all, which doesn't keep
 // what it observes alive: an element drawn again goes with its entry. One not laid out (not in the page yet, or in a tab
-// not shown) is read once it is.
+// not shown) is read once it is; one with no box of its own (display: contents, a split on the narrow panel: it was told
+// its width went to 0) when its parent is laid out.
 const flips = new WeakMap<Element, { was: boolean; test: () => boolean; then: (now: boolean) => void }>();
+const laidOut = (el: Element): boolean => el.getClientRects().length > 0
+  || (getComputedStyle(el).display === 'contents' && !!el.parentElement && laidOut(el.parentElement));
 const layouts = new ResizeObserver((entries) => {
   for (const { target } of entries) {
     const f = flips.get(target);
-    if (!f || !target.getClientRects().length) continue;
+    if (!f || !laidOut(target)) continue;
     const now = f.test();
     if (now !== f.was) { f.was = now; f.then(now); }
   }

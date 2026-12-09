@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { jsonCount, jsonEntries, jsonKind, jsonScalar, jsonTokens } from '../../../src/ui/json.logic.ts';
+import { jsonCount, jsonEntries, jsonKind, jsonScalar, jsonToRead, jsonTokens } from '../../../src/ui/json.logic.ts';
 
 test('kinds, scalars, counts, entries', () => {
   assert.deepEqual([null, [1], {}, 'a', 1, false, undefined].map(jsonKind), ['null', 'array', 'object', 'string', 'number', 'boolean', 'other']);
@@ -58,4 +58,17 @@ test('folds: each opening line\'s close, the lines shown with nested folds, the 
   assert.deepEqual(all([4]).lines, [0, 1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
   assert.deepEqual(all([4], 2, 4), { lines: [2, 3, 4, 8], next: 9 }, 'a page counts the lines shown: a fold is one');
   assert.deepEqual(all([0]), { lines: [0], next: 17 }, 'the whole value folded: one line, nothing left to paint');
+});
+
+test('jsonToRead: a value\'s JSON as code (Code\'s result, Security › System), a long text cut; painted a page at a time, coloured as painted whole', () => {
+  const rows = Array.from({ length: 50 }, (_, i) => ({ id: i, name: `Partner ${i}`, tags: [1, i], ok: i % 2 === 0, note: null, image: i === 7 ? 'A'.repeat(5000) : false }));
+  const text = jsonToRead(rows);
+  assert.equal(text.split('\n').length, JSON.stringify(rows, null, 2).split('\n').length, 'one line for one line: the numbers are Copy\'s');
+  assert.ok(text.includes(`"image": "${'A'.repeat(1000)}…"`) && !text.includes('A'.repeat(1001)), 'cut to 1000 characters and …');
+  assert.equal(jsonToRead({ a: 'short' }), JSON.stringify({ a: 'short' }, null, 2));
+  // ui/code-view.ts → codeView tokenizes each page apart: a JSON token never spans lines, so the pages' colours are the whole's
+  const typed = (tokens: readonly (readonly [string, string])[]) => tokens.filter(([type]) => type).map(([type, t]) => `${type}:${t}`);
+  const lines = text.split('\n');
+  const paged = Array.from({ length: Math.ceil(lines.length / 7) }, (_, p) => typed(jsonTokens(lines.slice(p * 7, p * 7 + 7).join('\n')))).flat();
+  assert.deepEqual(paged, typed(jsonTokens(text)));
 });

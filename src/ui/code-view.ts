@@ -1,12 +1,14 @@
 // Code to read in the panel, coloured like an editor (tok-* classes of panel.css, which follow the theme):
 //   - xmlCode: XML with its line numbers, some lines marked, any line revealed on demand (tokens: xml.logic.ts)
 //   - codeView: any code painted as the editor paints it, no textarea (Code › History: the code a run ran; a result's
-//     JSON, a page at a time, folding)
-// Markup: components.tpl.html (code, code-line, code-view, tok). Text only through textContent / text nodes.
+//     JSON, a page at a time, folding: jsonCode; under a head line saying what it is: jsonBlock, Security › System)
+// Markup: components.tpl.html (code, code-line, code-view, tok, json-block). Text only through textContent / text nodes.
 import { N_, _t, plural } from '../i18n/i18n.ts';
+import { copyFlash } from './clipboard.ts';
 import { tok, tpl } from './components.ts';
 import { paintLines, type Tokenizer } from './editor.ts';
-import { jsonEntryCount, jsonFolds, shownLines } from './json.logic.ts';
+import { jsonCount, jsonEntryCount, jsonFolds, jsonKind, jsonToRead, jsonTokens, shownLines } from './json.logic.ts';
+import { button, text } from './parts.ts';
 import { tip } from './tooltip.ts';
 import { xmlTokens, type XmlTokenType } from './xml.logic.ts';
 
@@ -79,12 +81,14 @@ export function xmlCode(xml: string, marks: ReadonlyMap<number, LineMark> = new 
  * (IntersectionObserver with no root: whichever box scrolls it); the note says how far it is painted until all is.
  * Pages are tokenized apart: for a text whose tokens never span lines (JSON). `fold` (JSON.stringify(…, 2)'s text): a
  * chevron on each line opening a non-empty array or object folds it (Alt+click: the folds inside it too); folded, the
- * line ends with its close and how many entries it holds, its inside is not painted, and the numbers jump past it. */
-export function codeView(text: string, label: string, tokens: Tokenizer, flagged: number | null = null, { page = Infinity, fold = false } = {}): HTMLElement {
+ * line ends with its close and how many entries it holds, its inside is not painted, and the numbers jump past it.
+ * `open`: how many levels are open at first, the folds deeper down folded. */
+export function codeView(text: string, label: string, tokens: Tokenizer, flagged: number | null = null, { page = Infinity, fold = false, open = Infinity } = {}): HTMLElement {
   const r = tpl('code-view', { root: HTMLDivElement, body: HTMLDivElement, paint: HTMLPreElement, more: HTMLParagraphElement }).refs;
   const all = text.split('\n');
   const close = fold ? jsonFolds(all) : new Int32Array(all.length).fill(-1);
   const folded = new Set<number>();
+  if (open < Infinity) close.forEach((c, i) => { if (c >= 0 && all[i]!.search(/\S/) / 2 >= open) folded.add(i); }); // JSON.stringify's 2 spaces a level
   let next = 0; // the first line shown and not painted yet
   let seen: IntersectionObserver | undefined;
   /** The line `i` opening a fold: its chevron; folded, its close written on it and how many entries it holds. */
@@ -150,6 +154,33 @@ export function codeView(text: string, label: string, tokens: Tokenizer, flagged
   return r.root;
 }
 const LEAD = 100;
+
+/** A value's JSON as code to read (codeView): jsonToRead's text, coloured as the editor colours code (a key as a
+ * property), its indent guides, its arrays and objects folding (`open`: the levels open at first); painted `page` lines
+ * at a time. Code's result (JSON), Security › System. */
+export const jsonCode = (v: unknown, { page = Infinity, open = Infinity } = {}) =>
+  codeView(jsonToRead(v), 'JSON', (t) => jsonTokens(t).map(([type, s]) => [type === 'fn' ? 'prop' : type, s] as const), null, { page, fold: true, open });
+
+/** A value's JSON as code (jsonCode) under its head line, as the Code result's (docs/UI.md → Code): its `title` (`code`:
+ * an identifier, in the code font), how many keys or items, Copy at its end. `open`: the levels open at first. */
+export function jsonBlock(title: string, value: unknown, { code = false, open = Infinity } = {}): HTMLElement {
+  const r = tpl('json-block', { root: HTMLDivElement, title: HTMLSpanElement, sums: HTMLDivElement, tools: HTMLDivElement }).refs;
+  r.title.textContent = title;
+  if (code) r.title.classList.add('mono');
+  const kind = jsonKind(value);
+  if (kind === 'array' || kind === 'object') {
+    const { n, unit } = jsonCount(value as unknown[] | Record<string, unknown>);
+    r.sums.append(text(unit === 'items' ? plural(n, N_('%s item'), N_('%s items')) : plural(n, N_('%s key'), N_('%s keys')), 'sum'));
+  }
+  const copy = button('', () => { void copyFlash(copy, JSON.stringify(value, null, 2) ?? 'null'); }, 'chip', _t('Copy JSON'));
+  copy.dataset.icon = 'copy';
+  copy.classList.add('icon');
+  copy.setAttribute('aria-label', _t('Copy JSON'));
+  r.tools.append(copy);
+  r.root.append(jsonCode(value, { open }));
+  return r.root;
+}
+
 /** The box that scrolls `el` (the nearest one that can). */
 function scroller(el: Element): Element | null {
   for (let e = el.parentElement; e; e = e.parentElement) if (e.scrollHeight > e.clientHeight && /auto|scroll/.test(getComputedStyle(e).overflowY)) return e;

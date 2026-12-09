@@ -41,7 +41,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     // the model opened in the pane: the one the user chose (kept when the tab is drawn again), else the page's model
     const chosen = c.s.model != null && ids.includes(c.s.model);
     const opened = chosen ? c.s.model : ids.find((id) => c.subject && models.get(id)?.model === c.subject.model);
-    const md = tablePane(_t('Pick a model to see which ACLs and rules decide it.'), true);
+    const md = tablePane(_t('Pick a model to see which ACLs and rules decide it.'), MODES.length + 1); // the operations, Rules
     const byModule = new Map<string, { rows: MxRow[]; levels: { level: ReturnType<typeof accessLevel>; rules: number }[]; open: boolean }>();
     for (const id of ids) {
       const m = models.get(id);

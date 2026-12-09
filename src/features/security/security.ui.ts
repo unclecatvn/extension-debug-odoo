@@ -7,11 +7,13 @@ import { avatar, errBox, marks, pill, type PillKind } from '../../ui/components.
 import { domainView, pyCode } from '../../ui/domain.ts';
 import { templates } from '../../ui/template.ts';
 import { matrix, symbol, type MxSection } from '../../ui/matrix.ts';
+import { asidePane } from '../../ui/lists.ts';
+import { section } from '../../ui/sections.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { keyGroups, searchUsers } from './security.data.ts';
 import { shortError, type Finding, type Level } from './security.logic.ts';
 import html from './security.tpl.html';
-import { facts as factList } from '../../ui/parts.ts';
+import { facts as factList, frag } from '../../ui/parts.ts';
 import { searchField, type SearchField } from '../../ui/search.ts';
 import type { Person } from './security.state.ts';
 
@@ -76,6 +78,30 @@ export function marksTable(first: string, heads: readonly string[], sections: re
   t.classList.add('tracks');
   if (o.people) t.style.setProperty('--mx-c', '96px');
   return t;
+}
+
+/** Beside a view's table of rules (Record, This model): a section Rule at the end of the aside (split()) where a rule of
+ * the table opens (its name and whom it applies to, over its domain); open from the start, the row marked `open` (Record:
+ * the rule that refuses the record), else the first of the user's. None without a rule (ACLs only). */
+export function rulePane(secs: readonly MxSection[], sides: { main: HTMLElement; inner: HTMLElement }) {
+  const rules = secs.flatMap((s) => s.rows).filter((r) => r.detail);
+  if (!rules.length) return undefined;
+  const pane = asidePane(sides.main, _t('Pick a rule to see its domain.'));
+  sides.inner.append(section(_t('Rule'), [pane]).root);
+  const mine = rules.filter((r) => r.kind !== 'off');
+  const first = rules.find((r) => r.open) ?? mine[0];
+  if (first) first.open = 'default';
+  for (const r of rules) {
+    const domain = r.detail!;
+    r.detail = async () => {
+      const h = tpl('group-head', { box: HTMLDivElement, name: HTMLHeadingElement, meta: HTMLDivElement, comment: HTMLDivElement, status: HTMLDivElement, actions: HTMLDivElement }).refs;
+      h.name.textContent = String(r.label[0]);
+      h.comment.textContent = r.sub ?? '';
+      for (const unused of [h.meta, h.status, h.actions]) unused.remove();
+      return frag(h.box, await domain());
+    };
+  }
+  return pane;
 }
 
 /** Key / value lines, each value as its type reads best: a boolean as ✓ / ✗, a number or identifier in code font.

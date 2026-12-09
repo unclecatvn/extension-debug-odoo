@@ -319,6 +319,8 @@ main { grid-area: main; min-height: 0; overflow: auto; container-type: inline-si
 .section-tools { display: flex; align-items: center; gap: 6px; }
 section.section > .section-head > .section-tools { margin-inline-start: auto; } /* a section's action at its title line's end (System › Session: Become Superuser) */
 .section-tools .seg button { min-height: 24px; padding: 2px 8px; } /* low in a title line, a target all the same */
+.section-tools .btn { display: inline-flex; align-items: center; min-height: var(--ctl); padding: 0 12px; font-size: var(--fs-sm); --ic: 16px; } /* a section's action (System: Become Superuser, Check Again): a button of the IDE bars' (28px, 32px wide), in its 36px title line */
+.section-state { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; } /* when the action last ran (Checked at 10:42), just before it */
 /* one that folds (part(), block()) is a <details>, its title line a <summary>: the chevron at the line's end (two
    borders of a square: › closed, ⌄ open), kept in its corner when the title, its note and its tools wrap */
 summary.section-head { padding-inline-end: calc(var(--in) + 24px); list-style: none; color: var(--fg); }
@@ -337,14 +339,15 @@ section.section > .section-body > :is(button, .btn) { align-self: flex-start; }
 section.section > .section-body > .story-title { margin: 4px 0 -4px; } /* a sub-title: 16px over it, 8px under */
 /* a band in a section's body (a table, a filter bar, findings, a list, a list and its detail) runs to its sides; first
    or last, against its rules; under another band, against it: where two meet, one line. A table's first column on the
-   content's edge (its head's tint from the band's side); a table of marks as wide as its columns need (Tables) */
-.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md) { margin-inline: calc(-1 * var(--in)); }
+   content's edge (its head's tint from the band's side); a table of marks as wide as its columns need, or as its column
+   on the wide panel (Tables); a value's JSON as code (.json-block) a band too */
+.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md, .json-block) { margin-inline: calc(-1 * var(--in)); }
 .section-body > table.matrix { width: calc(100% + 2 * var(--in)); }
 .section-body > table.matrix > * > tr > :first-child { padding-inline-start: var(--in); } /* a row's detail too */
 .section-body > table.matrix.wide > * > tr > :last-child, .section-body > table.matrix > * > tr.mx-detail > td { padding-inline-end: var(--in); }
-.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):first-child { margin-top: -12px; border-top: 0; }
-.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):last-child { margin-bottom: -12px; border-bottom: 0; }
-section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .groups-md) + :is(table.matrix, .findings, .groups-md) { margin-top: -12px; border-top: 0; }
+.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md, .json-block):first-child { margin-top: -12px; border-top: 0; }
+.section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md, .json-block):last-child { margin-bottom: -12px; border-bottom: 0; }
+section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .groups-md, .json-block) + :is(table.matrix, .findings, .groups-md, .json-block) { margin-top: -12px; border-top: 0; }
 @container (min-width: 760px) { .section-body > table.matrix:not(.wide) { width: auto; min-width: min(100%, 600px); margin-inline-end: 0; } }
 /* Skeleton (docs/UI.md → States and feedback, Waiting): grey bars in the shape of what is coming. Nothing for the first
    0.3 s (a quick answer flashes nothing), then it fades in and breathes. One element, .skel, painted --skel through a
@@ -883,8 +886,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .tab > * + .section { margin-top: 0; }
   .section-head h3, .menu-group > h3 { font-size: var(--fs-md); }
   .section-body { padding-block: 16px; }
-  .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):first-child { margin-top: -16px; }
-  .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md):last-child { margin-bottom: -16px; }
+  .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md, .json-block):first-child { margin-top: -16px; }
+  .section-body > :is(table.matrix, .filter-bar, .findings, .list, .master-detail, .groups-md, .json-block):last-child { margin-bottom: -16px; }
   .pad { padding: 12px 24px; }
   .pad-x { padding: 0 24px; }
   /* a filter bar: a band on the surface, sticking where it did */
@@ -1209,6 +1212,13 @@ button[data-tip] { cursor: pointer; }
   table.matrix.tracks .mx-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
   table.matrix.tracks .mx-text > .meta { margin-top: 0; min-width: 0; }
 }
+/* wide, in a column (a view's main column or its aside, a list beside its pane, the pane): the column's whole width, its
+   name taking the room the marks leave, the marks on their tracks at its end, so the tables of a column end on one edge
+   and their marks line up */
+@media (min-width: 900px) {
+  :is(.split, .groups-md) table.matrix.tracks:not(.wide) { width: 100%; }
+  :is(.split, .groups-md) .section-body > table.matrix.tracks:not(.wide) { width: calc(100% + 2 * var(--in)); max-width: none; }
+}
 .matrix.wide th.c, .matrix.wide td.c { width: auto; text-align: start; white-space: normal; padding-inline: 8px; overflow-wrap: anywhere; vertical-align: top; }
 .matrix.wide td.c.act { width: auto; }
 .matrix.wide th.c:empty { width: 64px; } /* a column without a title is one of actions (a row's ↗: System parameters): narrow */
@@ -1241,7 +1251,7 @@ button[data-tip] { cursor: pointer; }
 /* Security › Groups: the list, and the group opened beside it (wide panel) or under its row */
 @media (min-width: 900px) { /* two panes and one line between them, the whole height (the list's side draws it) */
   .groups-md { display: grid; grid-template-columns: minmax(352px, min(40%, 560px)) minmax(0, 1fr); align-items: start; } /* 352: its names' room of before, its first column now 24px in; two fifths, 560px at most, as .master-detail */
-  .groups-md.fit { grid-template-columns: minmax(0, max-content) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model): as wide as its tracks, the pane the rest; half each at least in a small window, or the pane's own tables cut their names letter by letter */
+  .groups-md.fit { grid-template-columns: minmax(min(calc(var(--mx-first, 360px) + var(--mx-n, 4) * 58px), calc(100% - min(440px, 50%))), 1fr) minmax(min(440px, 50%), 1fr); } /* a table of marks (Security › By model: --mx-n, its marks' count, lists.ts → tablePane): half each, the table never narrower than its tracks while the pane keeps 440px; in a small window the pane half at least, or its own tables cut their names letter by letter */
   .groups-list { align-self: stretch; border-inline-end: 1px solid var(--line); }
   .groups-pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block (measured: lists.ts → stickUnder) */
 }
@@ -1425,13 +1435,13 @@ button[data-tip] { cursor: pointer; }
   #code .editor-body pre.hl > div::before { position: sticky; inset-block-start: auto; z-index: 1; display: inline-block; }
 }
 /* its colours (the --code-* tokens): one per kind, none in bold or italic, as the palette has them */
-#code .editor-body .tok-kw { color: var(--code-kw); }
-#code .editor-body :is(.tok-builtin, .tok-prop) { color: var(--code-var); font-weight: 400; }
-#code .editor-body .tok-type { color: var(--code-type); }
-#code .editor-body .tok-fn { color: var(--code-fn); }
-#code .editor-body .tok-string { color: var(--code-str); }
-#code .editor-body .tok-number { color: var(--code-num); }
-#code .editor-body .tok-comment { color: var(--code-comment); font-style: normal; }
+:is(#code, .json-block) .editor-body .tok-kw { color: var(--code-kw); }
+:is(#code, .json-block) .editor-body :is(.tok-builtin, .tok-prop) { color: var(--code-var); font-weight: 400; }
+:is(#code, .json-block) .editor-body .tok-type { color: var(--code-type); }
+:is(#code, .json-block) .editor-body .tok-fn { color: var(--code-fn); }
+:is(#code, .json-block) .editor-body .tok-string { color: var(--code-str); }
+:is(#code, .json-block) .editor-body .tok-number { color: var(--code-num); }
+:is(#code, .json-block) .editor-body .tok-comment { color: var(--code-comment); font-style: normal; }
 /* the status bar: a tool bar of the chrome's colour, its facts in small text (RPC's request too). Writing, it
    takes --warn's tint and says it first. */
 .ide-status { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
@@ -1477,12 +1487,12 @@ button[data-tip] { cursor: pointer; }
 /* the facts take the room between the tabs and the tools, the tools (nowrap, at the end) after them; the layout is the
    row's data-fit (code.result.ts → fitSummary): `line` all on one row, `bar` the tabs and the tools on the first row and the
    facts a status line under a rule, `stack` the tabs alone on the first row, the facts and the tools under it */
-:is(#code, #rpc) .ide-facts { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
-:is(#code, #rpc) .ide-facts > .ide-sums { flex: 1; min-width: 0; }
-:is(#code, #rpc) .ide-facts > .value-tools { flex: none; }
+:is(#code, #rpc, .json-block) .ide-facts { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+:is(#code, #rpc, .json-block) .ide-facts > .ide-sums { flex: 1; min-width: 0; }
+:is(#code, #rpc, .json-block) .ide-facts > .value-tools { flex: none; }
 #code .ide-summary[data-fit=line] .ide-sums { flex-wrap: nowrap; }
-:is(#code, #rpc) .ide-sums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; max-width: 100%; } /* the facts set apart by room alone, no separator */
-:is(#code, #rpc) .ide-sums > .sum { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+:is(#code, #rpc, .json-block) .ide-sums { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; max-width: 100%; } /* the facts set apart by room alone, no separator */
+:is(#code, #rpc, .json-block) .ide-sums > .sum { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
 :is(#code, #rpc) .ide-sums > .sum[data-icon] { --ic: 14px; font-weight: 600; }
 :is(#code, #rpc) .ide-sums > .sum.ok { color: var(--fg); }
 :is(#code, #rpc) .ide-sums > .sum.ok::before { color: var(--ok); }
@@ -1676,20 +1686,25 @@ textarea.code { max-height: none; }
    line's first row), numbers on the pane's edge */
 #code .code-view { border-block: 1px solid var(--line); }
 #code .example > .copy-btn { background: var(--surface); top: 6px; inset-inline-end: 6px; }
-#code .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--in) + 12px); max-height: calc(12lh + 16px); overflow: auto; scrollbar-width: thin; }
-#code .code-view .editor-body:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-#code .code-view .editor-body pre.hl { position: static; overflow: visible; padding: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
+:is(#code, .json-block) .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--in) + 12px); max-height: calc(12lh + 16px); overflow: auto; scrollbar-width: thin; }
+:is(#code, .json-block) .code-view .editor-body:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+:is(#code, .json-block) .code-view .editor-body pre.hl { position: static; overflow: visible; padding: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
   scrollbar-gutter: auto; pointer-events: auto; }
-#code .code-view .editor-body pre.hl > div { width: auto; min-width: 0; padding-inline: var(--gut) 16px; }
-#code .code-view .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
+:is(#code, .json-block) .code-view .editor-body pre.hl > div { width: auto; min-width: 0; padding-inline: var(--gut) 16px; }
+:is(#code, .json-block) .code-view .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
   box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
 /* a result's JSON (code.result.ts): the same code, edge to edge as the table, as long as it is: its pane scrolls it
    (code-view.ts → codeView paints it a page at a time); under the lines painted, while more are left, how many on the code's edge */
 #code .value-box .code-view { margin-inline: calc(-1 * var(--in)); }
-#code .value-box .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + 32px); max-height: none; overflow: visible; } /* the numbers 8px in (the widest's), then 24px for a fold's chevron */
-#code .value-box .code-view pre.hl > div[style*='--ind'] { padding-inline-start: calc(var(--gut) + var(--ind) * 1ch); text-indent: calc(var(--ind) * -1ch); } /* a long text wrapped: its rows under its key, not under the braces */
-#code .value-box .code-view pre.hl > div::before { text-indent: 0; padding-inline-end: 24px; }
+:is(#code .value-box, .json-block) .code-view .editor-body { --gut: calc(var(--digits, 2) * 1ch + 32px); max-height: none; overflow: visible; } /* the numbers 8px in (the widest's), then 24px for a fold's chevron */
+:is(#code .value-box, .json-block) .code-view pre.hl > div[style*='--ind'] { padding-inline-start: calc(var(--gut) + var(--ind) * 1ch); text-indent: calc(var(--ind) * -1ch); } /* a long text wrapped: its rows under its key, not under the braces */
+:is(#code .value-box, .json-block) .code-view pre.hl > div::before { text-indent: 0; padding-inline-end: 24px; }
 @media (max-width: 899.98px) { #code .value-box .code-view { border-block: 0; } } /* the block's own rules, as the table */
+/* a value's JSON as code under its head line (code-view.ts → jsonBlock; Security › System): the line a tool bar as the
+   Code result's (its name, how many, Copy at its end), the code under it as the result's JSON (the numbers 8px in, a
+   fold's chevron, as long as it is), edge to edge in its section as a table, a rule over and under it */
+.json-block { border-block: 1px solid var(--line); background: var(--surface); }
+.json-title { flex: none; font-size: var(--fs-sm); font-weight: 600; }
 .code-more { margin: 0; padding-block: 0 8px; padding-inline: var(--gut) 16px; color: var(--muted); font: var(--fs-xs)/var(--lh) var(--font); }
 /* its folds (code-view.ts → codeView with fold): a chevron between the number and the code of a line opening a non-empty
    array or object, always in sight; folded, the line ends with
@@ -1829,18 +1844,19 @@ table.compare-table { border: 0; }
   .subview-body > .section:first-child { margin-top: -16px; }
   :is(.subview-body, .tr-blocks) > :is(.section, .filter-bar) + .section, .subview-body > .filter-bar + .tr-blocks > .section:first-child { margin-top: -12px; }
   :is(.subview-body, .tr-blocks) > :not(.section, .filter-bar) + .section { border-top: 1px solid var(--line); }
-  /* a view's main column and its aside (lists.ts → split): side by side while both fit, the main as wide as its tables,
-     the aside the rest (320px at least); when they don't, the aside comes under the main, each the whole width (no
-     breakpoint: they wrap by their own widths). One line between them, clipped away when the aside wraps to the start.
-     The aside's content sticks under the bars and scrolls by itself when taller than the window (lists.ts → stickUnder) */
+  /* a view's main column and its aside (lists.ts → split): side by side while both fit, half the width each, the main
+     never narrower than a table of four marks on its tracks, the aside never under 320px (their tables fill them: below);
+     when they don't fit, the aside comes under the main, each the whole width (no breakpoint: they wrap by their own
+     widths). One line between them, clipped away when the aside wraps to the start. The aside's content sticks under the
+     bars and scrolls by itself when taller than the window (lists.ts → stickUnder) */
   .subview-body > .split { margin-inline: -24px; }
   .subview-body > .split:first-child { margin-top: -16px; }
   .subview-body > .split + .section { margin-top: -12px; }
   .subview-body > :not(.section, .filter-bar, .split) + .split { border-top: 1px solid var(--line); }
   .subview-body > .filter-bar + .filter-none[hidden] + .split { margin-top: -12px; border-top: 0; } /* under the filter bar: against it, as a section */
   .split { display: flex; flex-wrap: wrap; overflow: clip; border-bottom: 1px solid var(--line); }
-  .split-main { flex: 1 1 auto; min-width: min(100%, 360px); display: flex; flex-direction: column; }
-  .split-aside { flex: 999 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
+  .split-main { flex: 1 1 0; min-width: min(100%, calc(var(--mx-first, 360px) + 4 * 58px)); display: flex; flex-direction: column; }
+  .split-aside { flex: 1 1 0; min-width: 320px; margin-inline-start: -1px; border-inline-start: 1px solid var(--line); }
   .split-inner { position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; }
   :is(.split-main, .split-inner) > .section:last-child { border-bottom: 0; }
   :is(.split-main, .split-inner) > :not(.section) { margin: 0; padding: 12px 24px; } /* a note */
@@ -1851,7 +1867,8 @@ table.compare-table { border: 0; }
   .split-inner .pane > .empty { padding: 0; }
   /* Translations › Languages: the active ones beside the ones not active, an index of names flowing down columns of
      280px, as many as fit (as Menus' screens), Activate quiet until pointed at; the active ones' actions on one line */
-  .langs-split > .split-main { flex: 0 1 auto; }
+  .langs-split > .split-main { flex: 0 1 auto; min-width: min(100%, 360px); }
+  .langs-split > .split-aside { flex: 999 1 0; } /* an index: the rest of the width */
   .langs-split td.c .row { flex-wrap: nowrap; }
   .langs-split .section-body > table.matrix:not(.langs-off) { width: calc(100% + 2 * var(--in)); margin-inline-end: calc(-1 * var(--in)); } /* the active ones: edge to edge of their column, not the 600px a table gets */
   .langs-split .section-body > table.matrix:not(.langs-off) > * > tr > :last-child { padding-inline-end: var(--in); }
