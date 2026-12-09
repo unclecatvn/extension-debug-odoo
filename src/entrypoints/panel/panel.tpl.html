@@ -15,6 +15,15 @@
   <span class="status-text" data-ref="text"></span>
 </template>
 
+<!-- Header status, wide only: the database, the user logged in, and who Security simulates (hidden when nobody). -->
+<template data-tpl="status-who">
+  <span class="status-who">
+    <span class="who-db" data-ref="db"></span>
+    <span class="who-user" data-ref="user"></span>
+    <span class="who-acting" data-ref="acting" hidden></span>
+  </span>
+</template>
+
 <!-- A tab whose feature is not ported from the JavaScript extension yet. Not translated: it goes away. -->
 <template data-tpl="not-ported">
   <div class="empty">Not ported yet.</div>

@@ -12,6 +12,7 @@ import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
+import { actingAs, onActingAs, setActingAs } from '../../ui/context.ts';
 import { $, roving } from '../../ui/dom.ts';
 import { clearForms, readJson, writeJson } from '../../ui/form-state.ts';
 import { forgetSearches, slashToSearch } from '../../ui/search.ts';
@@ -47,6 +48,7 @@ const orient = () => tablist.setAttribute('aria-orientation', STRIP.matches ? 'h
 orient();
 STRIP.addEventListener('change', orient);
 WIDE.addEventListener('change', showVersion);
+onActingAs(() => $('#status').replaceChildren(...statusParts()));
 roving(tablist, '[role=tab]', () => (STRIP.matches ? 'x' : 'y'));
 railBtn.addEventListener('click', () => {
   const on = railBtn.getAttribute('aria-pressed') !== 'true';
@@ -129,7 +131,7 @@ function flag(name: TabName, why: string) {
 function showVersion() {
   const box = $('#odoo-version');
   if (!ctx) return box.replaceChildren();
-  const { version, support, adapter, mismatches } = ctx;
+  const { version, support, adapter, mismatches, db, user } = ctx;
   const warnings = [
     support === 'untested' && _t('Odoo %s is untested: using the Odoo %s support, some cards may fail.', version.label, adapter.major),
     support === 'unsupported' && _t('Odoo %s is older than every supported version: some cards may fail.', version.label),
@@ -140,9 +142,12 @@ function showVersion() {
   // narrow: the number alone, the header line is short of room (its tooltip says Odoo)
   const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
   if (warnings.length) p.dataset.icon = 'warning';
-  p.title = warnings.join('\n') || _t('Odoo %s, supported', version.label);
+  p.title = [warnings.join('\n') || _t('Odoo %s, supported', version.label), `${db} · ${user}`].join('\n'); // narrow: the header has no room for them
   box.replaceChildren(p);
 }
+
+/** The database of the page's Odoo, once detected. */
+const database = () => ctx?.db;
 
 /** The header status: model (click to copy), record id, view type, action name. */
 function statusParts(): HTMLElement[] {
@@ -157,6 +162,20 @@ function statusParts(): HTMLElement[] {
     refs.text.textContent = action.name;
     parts.push(root);
   }
+  if (ctx) {
+    const { root, refs } = tpl('status-who', { db: HTMLSpanElement, user: HTMLSpanElement, acting: HTMLSpanElement });
+    const as = actingAs();
+    refs.db.textContent = ctx.db;
+    refs.db.title = _t('Database: %s', ctx.db);
+    refs.user.textContent = ctx.user;
+    refs.user.title = _t('User: %s', ctx.user);
+    if (as) {
+      refs.acting.hidden = false;
+      refs.acting.textContent = _t('as %s', as);
+      refs.acting.title = _t('Security is simulating %s', as);
+    }
+    parts.push(root);
+  }
   return parts;
 }
 
@@ -168,6 +187,7 @@ async function refresh() {
   const r = await exec(pageState);
   if (n !== seq) return;
   const next: PageState = r && !isExecError(r) ? r : { ...state, odoo: false, error: r?.error };
+  if (next.origin !== observedPage.origin) setActingAs(null); // Security's user belongs to its Odoo: its tab says it again when opened
   if (next.loadedAt !== observedPage.loadedAt) {
     clearCache(); // another page load: cached reads are stale
   }
@@ -179,7 +199,7 @@ async function refresh() {
   if (n !== seq) return;
   $('#refresh').classList.remove('spin');
   state = next;
-  if (ownWindowOf != null) document.title = state.url ? `Odoo Debug · ${new URL(state.url).host}` : 'Odoo Debug'; // its window's title
+  if (ownWindowOf != null) document.title = state.url ? `Odoo Debug · ${[new URL(state.url).host, database()].filter(Boolean).join(' · ')}` : 'Odoo Debug'; // its window's title
   $('#status').replaceChildren(...statusParts());
   showVersion();
   rendered.clear();

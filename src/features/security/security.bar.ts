@@ -5,6 +5,7 @@ import { N_, plural, _t } from '../../i18n/i18n.ts';
 import { MODES } from '../../odoo/models.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { marks, pill } from '../../ui/components.ts';
+import { setActingAs } from '../../ui/context.ts';
 import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
 import { afterWrite, stopTrying, type SecurityCtx } from './security.state.ts';
 import { errBoxTo, loginAs, modeLabel, tpl, userSearch } from './security.ui.ts';
@@ -42,6 +43,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   user.append(userSearch(c.a, archived, _t('Search a user'), pick));
   const comps = fact(_t('Companies')); // under the user: their switcher; removed when they have one company
   void c.sim.then(async (sim) => {
+    setActingAs(sim.isMe ? null : sim.user.name); // the header says it too, whatever the tab
     const w = await who(sim, c, out);
     const other = c.other ? await c.other.catch(() => null) : null;
     r.summary.textContent = [sim.user.name, sim.isMe && `(${_t('me')})`, plural(sim.groupIds.size, N_('%s group'), N_('%s groups')), other && `↔ ${other.user.name}`].filter(Boolean).join(' · ');

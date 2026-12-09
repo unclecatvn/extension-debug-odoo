@@ -112,36 +112,52 @@ msgstr "Code"
 msgid "Hide Tab Names"
 msgstr "Tab-Namen ausblenden"
 
-#: src/entrypoints/panel/index.ts:75
-#: src/entrypoints/panel/index.ts:76
+#: src/entrypoints/panel/index.ts:77
+#: src/entrypoints/panel/index.ts:78
 msgid "Cannot read this page: %s"
 msgstr "Diese Seite kann nicht gelesen werden: %s"
 
-#: src/entrypoints/panel/index.ts:75
+#: src/entrypoints/panel/index.ts:77
 msgid "The current tab is not an Odoo page."
 msgstr "Der aktuelle Tab ist keine Odoo-Seite."
 
-#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:80
 msgid "Not available on Odoo %s: %s"
 msgstr "Nicht verfügbar unter Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:134
+#: src/entrypoints/panel/index.ts:136
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s ist ungetestet: Die Unterstützung für Odoo %s wird verwendet, einige Karten können fehlschlagen."
 
-#: src/entrypoints/panel/index.ts:135
+#: src/entrypoints/panel/index.ts:137
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s ist älter als jede unterstützte Version: Einige Karten können fehlschlagen."
 
-#: src/entrypoints/panel/index.ts:136
+#: src/entrypoints/panel/index.ts:138
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "In dieser Datenbank fehlen Felder, die das Panel für Odoo %s erwartet: %s"
 
-#: src/entrypoints/panel/index.ts:143
+#: src/entrypoints/panel/index.ts:145
 msgid "Odoo %s, supported"
 msgstr "Odoo %s, unterstützt"
 
-#: src/entrypoints/panel/index.ts:255
+#: src/entrypoints/panel/index.ts:166
+msgid "Database: %s"
+msgstr "Datenbank: %s"
+
+#: src/entrypoints/panel/index.ts:168
+msgid "User: %s"
+msgstr "Benutzer: %s"
+
+#: src/entrypoints/panel/index.ts:171
+msgid "as %s"
+msgstr "als %s"
+
+#: src/entrypoints/panel/index.ts:172
+msgid "Security is simulating %s"
+msgstr "Sicherheit simuliert %s"
+
+#: src/entrypoints/panel/index.ts:272
 msgid "Window Mode: %s"
 msgstr "Fenstermodus: %s"
 
@@ -2922,7 +2938,7 @@ msgstr "Aufrufe, die Odoo aus seinem Cache beantwortet (Ansichten, Aktionen…),
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.bar.ts:74
+#: src/features/security/security.bar.ts:76
 #: src/features/security/security.tpl.html:31
 #: src/features/security/security.tpl.html:31
 msgid "Close"
@@ -2956,115 +2972,115 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "Als cURL kopieren"
 
-#: src/features/security/security.bar.ts:34
+#: src/features/security/security.bar.ts:35
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "Benutzer"
 
-#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:43
 msgid "Search a user"
 msgstr "Benutzer suchen"
 
-#: src/features/security/security.bar.ts:43
+#: src/features/security/security.bar.ts:44
 #: src/features/security/security.system.ts:69
 #: src/features/security/security.system.ts:80
 msgid "Companies"
 msgstr "Unternehmen"
 
-#: src/features/security/security.bar.ts:47
-#: src/features/security/security.bar.ts:96
+#: src/features/security/security.bar.ts:49
+#: src/features/security/security.bar.ts:98
 msgid "me"
 msgstr "ich"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:49
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s Gruppe"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:49
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s Gruppen"
 
-#: src/features/security/security.bar.ts:48
+#: src/features/security/security.bar.ts:50
 msgid "My User"
 msgstr "Mein Benutzer"
 
-#: src/features/security/security.bar.ts:55
+#: src/features/security/security.bar.ts:57
 msgid "Compare with"
 msgstr "Vergleichen mit"
 
-#: src/features/security/security.bar.ts:59
+#: src/features/security/security.bar.ts:61
 msgid "Stop comparing"
 msgstr "Vergleich beenden"
 
-#: src/features/security/security.bar.ts:65
+#: src/features/security/security.bar.ts:67
 msgid "Search a user to compare"
 msgstr "Benutzer zum Vergleichen suchen"
 
-#: src/features/security/security.bar.ts:73
+#: src/features/security/security.bar.ts:75
 msgid "Include archived users in both searches"
 msgstr "Archivierte Benutzer in beide Suchen einbeziehen"
 
-#: src/features/security/security.bar.ts:93
+#: src/features/security/security.bar.ts:95
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s Gruppe"
 
-#: src/features/security/security.bar.ts:93
+#: src/features/security/security.bar.ts:95
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s Gruppen"
 
-#: src/features/security/security.bar.ts:97
+#: src/features/security/security.bar.ts:99
 msgid "superuser"
 msgstr "Superuser"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:100
 #: src/features/security/security.ui.ts:110
 msgid "public"
 msgstr "öffentlich"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:100
 #: src/features/security/security.ui.ts:110
 msgid "portal"
 msgstr "Portal"
 
-#: src/features/security/security.bar.ts:99
+#: src/features/security/security.bar.ts:101
 #: src/features/security/security.ui.ts:111
 msgid "archived"
 msgstr "archiviert"
 
-#: src/features/security/security.bar.ts:113
+#: src/features/security/security.bar.ts:115
 msgid "The current company (the first one on)"
 msgstr "Das aktuelle Unternehmen (das erste aktive)"
 
-#: src/features/security/security.bar.ts:123
+#: src/features/security/security.bar.ts:125
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "%s wird in allen Ansichten getestet: simuliert, nichts wird geschrieben."
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:127
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "%s zu %s hinzufügen?"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:127
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "Zu %s hinzufügen"
 
-#: src/features/security/security.bar.ts:139
+#: src/features/security/security.bar.ts:141
 msgid "Applied…"
 msgstr "Angewendet…"
 
-#: src/features/security/security.bar.ts:144
+#: src/features/security/security.bar.ts:146
 msgid "Applied on %s: %s"
 msgstr "Angewendet auf %s: %s"
 
-#: src/features/security/security.bar.ts:145
+#: src/features/security/security.bar.ts:147
 msgid "Applied: access to this record didn't change."
 msgstr "Angewendet: Der Zugriff auf diesen Datensatz hat sich nicht geändert."
 
@@ -4222,20 +4238,6 @@ msgstr "In Übersetzungen › Datensatz bearbeiten"
 msgid "Edit it in Translations › View"
 msgstr "In Übersetzungen › Ansicht bearbeiten"
 
-#: src/features/translations/translations.find.ts:85
-#: src/features/translations/translations.record.ts:37
-#: src/features/translations/translations.view.ts:34
-msgid "Source"
-msgstr "Quelle"
-
-#: src/features/translations/translations.find.ts:85
-msgid "English (source)"
-msgstr "Englisch (Quelle)"
-
-#: src/features/translations/translations.find.ts:85
-msgid "Where to change it"
-msgstr "Wo ändern"
-
 #: src/features/translations/translations.find.ts:86
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "Nicht gefunden in %s: vielleicht unübersetzter Code-Text, Daten eines anderen Datensatzes oder zusammengesetzte Texte (ein kleineres Stück wählen)."
@@ -4247,6 +4249,20 @@ msgstr "Ansichten nicht durchsucht: Zum Lesen sind Einstellungsrechte (base.grou
 #: src/features/translations/translations.find.ts:88
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "Die eigene Sprache ist Englisch: Code-Texte haben keine Übersetzung. Umstellen unter Übersetzungen › Sprachen."
+
+#: src/features/translations/translations.find.ts:94
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
+msgid "Source"
+msgstr "Quelle"
+
+#: src/features/translations/translations.find.ts:94
+msgid "English (source)"
+msgstr "Englisch (Quelle)"
+
+#: src/features/translations/translations.find.ts:94
+msgid "Where to change it"
+msgstr "Wo ändern"
 
 #: src/features/translations/translations.langs.ts:31
 msgid "Working… (loading terms can take a minute)"
@@ -4943,7 +4959,7 @@ msgstr "Nicht angezeigt"
 msgid "Expression error"
 msgstr "Ausdrucksfehler"
 
-#: src/odoo/detect.ts:33
+#: src/odoo/detect.ts:36
 msgid "Cannot read the Odoo version (%s)."
 msgstr "Die Odoo-Version kann nicht gelesen werden (%s)."
 
@@ -5015,7 +5031,7 @@ msgstr "%s weitere Zeichen anzeigen"
 msgid "Show %s more (of %s)"
 msgstr "%s weitere anzeigen (von %s)"
 
-#: src/ui/lists.ts:29
+#: src/ui/lists.ts:30
 msgid "Back"
 msgstr "Zurück"
 

@@ -170,6 +170,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
+.status-who { display: none; } /* wide only (below, where they go in the version's tooltip) */
 /* tabs: a column of --bg at the start, under the header line, scrolling by itself when short; the open tab a square row the
    column's whole width, filled with --accent, its name and icon in --on-accent (Odoo's nav pills are solid too); the strip's own below */
 .tabs { grid-area: nav; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; background: var(--bg); }
@@ -788,6 +789,16 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .brand-row { flex-wrap: nowrap; gap: 8px; height: var(--head-h); padding: 0; padding-inline-end: 12px; }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
   .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 16px; } /* 24px in, as the content under it */
+  /* the database and the user after the action's name, muted; they ellipsise before the model does (their full text in their tooltips), and "as X" is who Security simulates */
+  .context { flex-wrap: nowrap; }
+  .context > * { flex: none; }
+  .context > :is(.model, .status-text) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .context > .status-text { flex-shrink: 10; }
+  .context > .model wbr { display: none; }
+  .status-who { display: flex; flex: 0 1000 auto; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+  .status-who > * { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .who-user::before { content: '·'; margin-inline-end: 6px; }
+  .who-acting { color: var(--warn); font-weight: 600; flex-shrink: 0; }
   .tabs { padding: 12px 0; border-inline-end: 1px solid var(--line); }
   .tabs button { gap: 8px; height: 34px; padding: 0 16px; font-size: var(--fs-md); white-space: nowrap; }
   .tabs button[data-new]::after { top: 50%; translate: 0 -50%; inset-inline: auto 16px; } /* at the name's end */

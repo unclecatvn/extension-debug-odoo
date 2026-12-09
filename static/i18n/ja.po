@@ -112,36 +112,52 @@ msgstr "コード"
 msgid "Hide Tab Names"
 msgstr "タブ名を隠す"
 
-#: src/entrypoints/panel/index.ts:75
-#: src/entrypoints/panel/index.ts:76
+#: src/entrypoints/panel/index.ts:77
+#: src/entrypoints/panel/index.ts:78
 msgid "Cannot read this page: %s"
 msgstr "このページを読み取れません：%s"
 
-#: src/entrypoints/panel/index.ts:75
+#: src/entrypoints/panel/index.ts:77
 msgid "The current tab is not an Odoo page."
 msgstr "現在のタブは Odoo のページではありません。"
 
-#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:80
 msgid "Not available on Odoo %s: %s"
 msgstr "Odoo %s では利用できません：%s"
 
-#: src/entrypoints/panel/index.ts:134
+#: src/entrypoints/panel/index.ts:136
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s は未検証です：Odoo %s 向けの対応で動作するため、一部のカードが失敗する可能性があります。"
 
-#: src/entrypoints/panel/index.ts:135
+#: src/entrypoints/panel/index.ts:137
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s はどのサポート対象バージョンよりも古いため、一部のカードが失敗する可能性があります。"
 
-#: src/entrypoints/panel/index.ts:136
+#: src/entrypoints/panel/index.ts:138
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "このデータベースには、パネルが Odoo %s で想定するフィールドがありません：%s"
 
-#: src/entrypoints/panel/index.ts:143
+#: src/entrypoints/panel/index.ts:145
 msgid "Odoo %s, supported"
 msgstr "Odoo %s（サポート対象）"
 
-#: src/entrypoints/panel/index.ts:255
+#: src/entrypoints/panel/index.ts:166
+msgid "Database: %s"
+msgstr "データベース: %s"
+
+#: src/entrypoints/panel/index.ts:168
+msgid "User: %s"
+msgstr "ユーザ: %s"
+
+#: src/entrypoints/panel/index.ts:171
+msgid "as %s"
+msgstr "%s として"
+
+#: src/entrypoints/panel/index.ts:172
+msgid "Security is simulating %s"
+msgstr "セキュリティで %s をシミュレート中"
+
+#: src/entrypoints/panel/index.ts:272
 msgid "Window Mode: %s"
 msgstr "ウィンドウモード: %s"
 
@@ -2922,7 +2938,7 @@ msgstr "Odoo がキャッシュから応答する呼び出し（ビュー、ア�
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.bar.ts:74
+#: src/features/security/security.bar.ts:76
 #: src/features/security/security.tpl.html:31
 #: src/features/security/security.tpl.html:31
 msgid "Close"
@@ -2956,115 +2972,115 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "cURL としてコピー"
 
-#: src/features/security/security.bar.ts:34
+#: src/features/security/security.bar.ts:35
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "ユーザ"
 
-#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:43
 msgid "Search a user"
 msgstr "ユーザを検索"
 
-#: src/features/security/security.bar.ts:43
+#: src/features/security/security.bar.ts:44
 #: src/features/security/security.system.ts:69
 #: src/features/security/security.system.ts:80
 msgid "Companies"
 msgstr "会社"
 
-#: src/features/security/security.bar.ts:47
-#: src/features/security/security.bar.ts:96
+#: src/features/security/security.bar.ts:49
+#: src/features/security/security.bar.ts:98
 msgid "me"
 msgstr "自分"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:49
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s 個のグループ"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:49
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s 個のグループ"
 
-#: src/features/security/security.bar.ts:48
+#: src/features/security/security.bar.ts:50
 msgid "My User"
 msgstr "自分のユーザ"
 
-#: src/features/security/security.bar.ts:55
+#: src/features/security/security.bar.ts:57
 msgid "Compare with"
 msgstr "比較対象"
 
-#: src/features/security/security.bar.ts:59
+#: src/features/security/security.bar.ts:61
 msgid "Stop comparing"
 msgstr "比較をやめる"
 
-#: src/features/security/security.bar.ts:65
+#: src/features/security/security.bar.ts:67
 msgid "Search a user to compare"
 msgstr "比較するユーザを検索"
 
-#: src/features/security/security.bar.ts:73
+#: src/features/security/security.bar.ts:75
 msgid "Include archived users in both searches"
 msgstr "両方の検索にアーカイブ済ユーザを含める"
 
-#: src/features/security/security.bar.ts:93
+#: src/features/security/security.bar.ts:95
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s 個のグループ"
 
-#: src/features/security/security.bar.ts:93
+#: src/features/security/security.bar.ts:95
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s 個のグループ"
 
-#: src/features/security/security.bar.ts:97
+#: src/features/security/security.bar.ts:99
 msgid "superuser"
 msgstr "スーパーユーザ"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:100
 #: src/features/security/security.ui.ts:110
 msgid "public"
 msgstr "公開"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:100
 #: src/features/security/security.ui.ts:110
 msgid "portal"
 msgstr "ポータル"
 
-#: src/features/security/security.bar.ts:99
+#: src/features/security/security.bar.ts:101
 #: src/features/security/security.ui.ts:111
 msgid "archived"
 msgstr "アーカイブ済"
 
-#: src/features/security/security.bar.ts:113
+#: src/features/security/security.bar.ts:115
 msgid "The current company (the first one on)"
 msgstr "現在の会社（有効なもののうち最初）"
 
-#: src/features/security/security.bar.ts:123
+#: src/features/security/security.bar.ts:125
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "すべてのビューで %s を試行中：シミュレーションのみで、何も書き込まれません。"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:127
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "%s を %s に追加しますか？"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:127
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "%s に追加"
 
-#: src/features/security/security.bar.ts:139
+#: src/features/security/security.bar.ts:141
 msgid "Applied…"
 msgstr "適用しました…"
 
-#: src/features/security/security.bar.ts:144
+#: src/features/security/security.bar.ts:146
 msgid "Applied on %s: %s"
 msgstr "適用しました（%s）：%s"
 
-#: src/features/security/security.bar.ts:145
+#: src/features/security/security.bar.ts:147
 msgid "Applied: access to this record didn't change."
 msgstr "適用しました：このレコードへのアクセスは変わりませんでした。"
 
@@ -4222,20 +4238,6 @@ msgstr "翻訳 › レコード で編集"
 msgid "Edit it in Translations › View"
 msgstr "翻訳 › ビュー で編集"
 
-#: src/features/translations/translations.find.ts:85
-#: src/features/translations/translations.record.ts:37
-#: src/features/translations/translations.view.ts:34
-msgid "Source"
-msgstr "出所"
-
-#: src/features/translations/translations.find.ts:85
-msgid "English (source)"
-msgstr "英語（原文）"
-
-#: src/features/translations/translations.find.ts:85
-msgid "Where to change it"
-msgstr "変更場所"
-
 #: src/features/translations/translations.find.ts:86
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "%s では見つかりません：翻訳されていないコードのテキスト、別レコードのデータ、または連結されたテキストの可能性があります（より短い部分を選択してください）。"
@@ -4247,6 +4249,20 @@ msgstr "ビューは検索していません：読み取りには管理設定権
 #: src/features/translations/translations.find.ts:88
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "あなたの言語は英語です：コードのテキストには翻訳がありません。翻訳 › 言語 で切り替えてください。"
+
+#: src/features/translations/translations.find.ts:94
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
+msgid "Source"
+msgstr "出所"
+
+#: src/features/translations/translations.find.ts:94
+msgid "English (source)"
+msgstr "英語（原文）"
+
+#: src/features/translations/translations.find.ts:94
+msgid "Where to change it"
+msgstr "変更場所"
 
 #: src/features/translations/translations.langs.ts:31
 msgid "Working… (loading terms can take a minute)"
@@ -4943,7 +4959,7 @@ msgstr "未表示"
 msgid "Expression error"
 msgstr "式エラー"
 
-#: src/odoo/detect.ts:33
+#: src/odoo/detect.ts:36
 msgid "Cannot read the Odoo version (%s)."
 msgstr "Odoo のバージョンを読み取れません（%s）。"
 
@@ -5015,7 +5031,7 @@ msgstr "さらに %s 文字を表示"
 msgid "Show %s more (of %s)"
 msgstr "さらに %s 件を表示（全 %s 件）"
 
-#: src/ui/lists.ts:29
+#: src/ui/lists.ts:30
 msgid "Back"
 msgstr "戻る"
 

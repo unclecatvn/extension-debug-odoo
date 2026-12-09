@@ -112,36 +112,52 @@ msgstr "الكود"
 msgid "Hide Tab Names"
 msgstr "إخفاء أسماء علامات التبويب"
 
-#: src/entrypoints/panel/index.ts:75
-#: src/entrypoints/panel/index.ts:76
+#: src/entrypoints/panel/index.ts:77
+#: src/entrypoints/panel/index.ts:78
 msgid "Cannot read this page: %s"
 msgstr "تعذّرت قراءة هذه الصفحة: %s"
 
-#: src/entrypoints/panel/index.ts:75
+#: src/entrypoints/panel/index.ts:77
 msgid "The current tab is not an Odoo page."
 msgstr "علامة التبويب الحالية ليست صفحة Odoo."
 
-#: src/entrypoints/panel/index.ts:78
+#: src/entrypoints/panel/index.ts:80
 msgid "Not available on Odoo %s: %s"
 msgstr "غير متاح على Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:134
+#: src/entrypoints/panel/index.ts:136
 msgid "Odoo %s is untested: using the Odoo %s support, some cards may fail."
 msgstr "Odoo %s غير مُختبَر: يُستخدم دعم Odoo %s، وقد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:135
+#: src/entrypoints/panel/index.ts:137
 msgid "Odoo %s is older than every supported version: some cards may fail."
 msgstr "Odoo %s أقدم من كل الإصدارات المدعومة: قد تفشل بعض البطاقات."
 
-#: src/entrypoints/panel/index.ts:136
+#: src/entrypoints/panel/index.ts:138
 msgid "This database lacks fields the panel expects for Odoo %s: %s"
 msgstr "تفتقد قاعدة البيانات هذه حقولًا تتوقعها اللوحة في Odoo %s: %s"
 
-#: src/entrypoints/panel/index.ts:143
+#: src/entrypoints/panel/index.ts:145
 msgid "Odoo %s, supported"
 msgstr "Odoo %s، مدعوم"
 
-#: src/entrypoints/panel/index.ts:255
+#: src/entrypoints/panel/index.ts:166
+msgid "Database: %s"
+msgstr "قاعدة البيانات: %s"
+
+#: src/entrypoints/panel/index.ts:168
+msgid "User: %s"
+msgstr "المستخدم: %s"
+
+#: src/entrypoints/panel/index.ts:171
+msgid "as %s"
+msgstr "بصفة %s"
+
+#: src/entrypoints/panel/index.ts:172
+msgid "Security is simulating %s"
+msgstr "تحاكي الأمان المستخدم %s"
+
+#: src/entrypoints/panel/index.ts:272
 msgid "Window Mode: %s"
 msgstr "وضع النافذة: %s"
 
@@ -2922,7 +2938,7 @@ msgstr "الاستدعاءات التي يجيب عنها Odoo من ذاكرته
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.bar.ts:74
+#: src/features/security/security.bar.ts:76
 #: src/features/security/security.tpl.html:31
 #: src/features/security/security.tpl.html:31
 msgid "Close"
@@ -2956,115 +2972,115 @@ msgstr "Ctrl/⌘ + Enter"
 msgid "Copy as cURL"
 msgstr "نسخ كـ cURL"
 
-#: src/features/security/security.bar.ts:34
+#: src/features/security/security.bar.ts:35
 #: src/features/security/security.tpl.html:10
 msgid "User"
 msgstr "المستخدم"
 
-#: src/features/security/security.bar.ts:42
+#: src/features/security/security.bar.ts:43
 msgid "Search a user"
 msgstr "البحث عن مستخدم"
 
-#: src/features/security/security.bar.ts:43
+#: src/features/security/security.bar.ts:44
 #: src/features/security/security.system.ts:69
 #: src/features/security/security.system.ts:80
 msgid "Companies"
 msgstr "الشركات"
 
-#: src/features/security/security.bar.ts:47
-#: src/features/security/security.bar.ts:96
+#: src/features/security/security.bar.ts:49
+#: src/features/security/security.bar.ts:98
 msgid "me"
 msgstr "أنا"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:49
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s group"
 msgstr "%s مجموعة"
 
-#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:49
 #: src/features/security/security.groups.ts:47
 #: src/features/security/security.groups.ts:74
 #: src/i18n/i18n.ts:23
 msgid "%s groups"
 msgstr "%s مجموعات"
 
-#: src/features/security/security.bar.ts:48
+#: src/features/security/security.bar.ts:50
 msgid "My User"
 msgstr "مستخدمي"
 
-#: src/features/security/security.bar.ts:55
+#: src/features/security/security.bar.ts:57
 msgid "Compare with"
 msgstr "مقارنة مع"
 
-#: src/features/security/security.bar.ts:59
+#: src/features/security/security.bar.ts:61
 msgid "Stop comparing"
 msgstr "إيقاف المقارنة"
 
-#: src/features/security/security.bar.ts:65
+#: src/features/security/security.bar.ts:67
 msgid "Search a user to compare"
 msgstr "البحث عن مستخدم للمقارنة"
 
-#: src/features/security/security.bar.ts:73
+#: src/features/security/security.bar.ts:75
 msgid "Include archived users in both searches"
 msgstr "تضمين المستخدمين المؤرشفين في كلا البحثين"
 
-#: src/features/security/security.bar.ts:93
+#: src/features/security/security.bar.ts:95
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s مجموعة"
 
-#: src/features/security/security.bar.ts:93
+#: src/features/security/security.bar.ts:95
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s مجموعات"
 
-#: src/features/security/security.bar.ts:97
+#: src/features/security/security.bar.ts:99
 msgid "superuser"
 msgstr "مستخدم خارق"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:100
 #: src/features/security/security.ui.ts:110
 msgid "public"
 msgstr "عام"
 
-#: src/features/security/security.bar.ts:98
+#: src/features/security/security.bar.ts:100
 #: src/features/security/security.ui.ts:110
 msgid "portal"
 msgstr "بوابة"
 
-#: src/features/security/security.bar.ts:99
+#: src/features/security/security.bar.ts:101
 #: src/features/security/security.ui.ts:111
 msgid "archived"
 msgstr "مؤرشف"
 
-#: src/features/security/security.bar.ts:113
+#: src/features/security/security.bar.ts:115
 msgid "The current company (the first one on)"
 msgstr "الشركة الحالية (أول شركة مفعّلة)"
 
-#: src/features/security/security.bar.ts:123
+#: src/features/security/security.bar.ts:125
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "تجربة %s في كل أدوات العرض: محاكاة، لا يُكتب شيء."
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:127
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "إضافة %s إلى %s؟"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:127
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "إضافة إلى %s"
 
-#: src/features/security/security.bar.ts:139
+#: src/features/security/security.bar.ts:141
 msgid "Applied…"
 msgstr "تم التطبيق…"
 
-#: src/features/security/security.bar.ts:144
+#: src/features/security/security.bar.ts:146
 msgid "Applied on %s: %s"
 msgstr "طُبّق على %s: %s"
 
-#: src/features/security/security.bar.ts:145
+#: src/features/security/security.bar.ts:147
 msgid "Applied: access to this record didn't change."
 msgstr "طُبّق: لم يتغير الوصول إلى هذا السجل."
 
@@ -4222,20 +4238,6 @@ msgstr "عدّله في الترجمات › السجل"
 msgid "Edit it in Translations › View"
 msgstr "عدّله في الترجمات › العرض"
 
-#: src/features/translations/translations.find.ts:85
-#: src/features/translations/translations.record.ts:37
-#: src/features/translations/translations.view.ts:34
-msgid "Source"
-msgstr "المصدر"
-
-#: src/features/translations/translations.find.ts:85
-msgid "English (source)"
-msgstr "الإنجليزية (المصدر)"
-
-#: src/features/translations/translations.find.ts:85
-msgid "Where to change it"
-msgstr "أين يُغيَّر"
-
 #: src/features/translations/translations.find.ts:86
 msgid "Not found in %s: maybe untranslated code text, another record's data, or joined texts (pick a smaller piece)."
 msgstr "غير موجود في %s: ربما نص كود غير مترجم، أو بيانات سجل آخر، أو نصوص مدمجة (اختر جزءًا أصغر)."
@@ -4247,6 +4249,20 @@ msgstr "لم يُبحث في أدوات العرض: قراءتها تتطلب ص
 #: src/features/translations/translations.find.ts:88
 msgid "Your language is English: code texts have no translation. Switch it in Translations › Languages."
 msgstr "لغتك هي الإنجليزية: نصوص الكود لا ترجمة لها. غيّرها في الترجمات › اللغات."
+
+#: src/features/translations/translations.find.ts:94
+#: src/features/translations/translations.record.ts:37
+#: src/features/translations/translations.view.ts:34
+msgid "Source"
+msgstr "المصدر"
+
+#: src/features/translations/translations.find.ts:94
+msgid "English (source)"
+msgstr "الإنجليزية (المصدر)"
+
+#: src/features/translations/translations.find.ts:94
+msgid "Where to change it"
+msgstr "أين يُغيَّر"
 
 #: src/features/translations/translations.langs.ts:31
 msgid "Working… (loading terms can take a minute)"
@@ -4943,7 +4959,7 @@ msgstr "غير معروض"
 msgid "Expression error"
 msgstr "خطأ في التعبير"
 
-#: src/odoo/detect.ts:33
+#: src/odoo/detect.ts:36
 msgid "Cannot read the Odoo version (%s)."
 msgstr "تعذّرت قراءة إصدار Odoo (%s)."
 
@@ -5015,7 +5031,7 @@ msgstr "عرض %s أحرف أخرى"
 msgid "Show %s more (of %s)"
 msgstr "عرض %s أخرى (من %s)"
 
-#: src/ui/lists.ts:29
+#: src/ui/lists.ts:30
 msgid "Back"
 msgstr "رجوع"
 
