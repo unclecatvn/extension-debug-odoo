@@ -1289,10 +1289,26 @@ button[data-tip] { cursor: pointer; }
 .graph-bar .chip[data-icon=expand][aria-pressed=true]::before { margin: 0; }
 
 /* ---------- Perf tab (features/perf): the recorder, the requests and the one opened beside them ---------- */
-.perf-recorder { padding: 12px var(--in); display: flex; flex-direction: column; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); } /* the first band of the tab's block */
+.perf-recorder { padding: 12px var(--in); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; background: var(--surface); border-bottom: 1px solid var(--line); } /* the first band of the tab's block: the state at the start, help and the button at the end (line 1); until when, then what it collects, under them */
+.perf-recorder > :empty, .perf-state > :empty { display: none; } /* an empty until / out leaves no row, no gap */
 .perf-recorder .row { align-items: center; gap: 8px; }
-.perf-until { font-size: var(--fs-xs); } /* until when the database allows profiling: a fact beside the state, quieter */
-.perf-acts { margin-inline-start: auto; } /* help and Start / Stop at the line's end, on a line of their own too when the state wraps them (narrow) */
+.perf-state { grid-area: 1 / 1; }
+.perf-acts { grid-area: 1 / 2; flex-wrap: nowrap; } /* help and Start / Stop together at the line's end */
+.perf-until { grid-column: 1 / -1; margin-block-start: -4px; font-size: var(--fs-xs); } /* until when the database allows profiling: a fact beside the state, quieter */
+.perf-recorder > :is(.perf-collectors, .perf-howto, :last-child) { grid-column: 1 / -1; }
+.perf-reqs :is(th, td).c.n, .perf-groups :is(th, td).c.n { padding-inline: 8px; } /* the narrow tracks of a list's numbers: the name keeps the room (Time, SQL, CPU; Calls, Sum, Median, SQL) */
+.perf-reqs :is(th, td).c.n:last-child, .perf-groups :is(th, td).c.n:last-child { padding-inline-end: 16px; }
+[dir=rtl] :is(.perf-reqs, .perf-groups) th.c.n { text-align: start; } /* the cells are plaintext there (their own direction): the head follows them */
+.perf-reqs td.c.n .pill { margin-inline: 0 -8px; } /* a flagged number's text on the column's end, its tint reaching past it: the numbers line up with the plain ones */
+.perf-reqs td.c.n:nth-child(2) { font-weight: 600; } /* Time, what the list is sorted by */
+:is(.perf-reqs, .perf-groups) .mx-label .row { flex-wrap: wrap; column-gap: 8px; } /* the method, then its model beside it or under it: whole words, not cut */
+:is(.perf-reqs, .perf-groups) :is(.name, .muted.mono) { overflow-wrap: normal; word-break: normal; } /* it breaks where the code says (<wbr>: after _ . / ? &), not between letters */
+:is(.perf-reqs, .perf-groups) .name.mono { overflow-wrap: anywhere; } /* a route's piece longer than the cell: the last resort */
+@container (min-width: 600px) { /* room for the state, until when and the button on one line (the panel's own window, the rail, the wide panel) */
+  .perf-recorder { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .perf-acts { grid-area: 1 / 3; }
+  .perf-until { grid-area: 1 / 2; margin-block-start: 0; }
+}
 .perf-name { flex-wrap: nowrap; align-items: flex-start; } /* a request's name, its help at the line's end */
 .perf-select { background-color: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r); padding: 4px 8px; padding-inline-end: 32px; max-width: 360px; }
 .perf-totals { gap: 6px 16px; }
@@ -1730,6 +1746,7 @@ table.compare-table { border: 0; }
   .groups-md { border-bottom: 1px solid var(--line); }
   .groups-md:has(+ .pickbar) { border-bottom: 0; }
   .perf-recorder { padding: 16px 24px; }
+  .groups-list :is(.perf-reqs, .perf-groups) :is(th, td).c.n:last-child { padding-inline-end: 24px; } /* the list's last column as far from the line beside it as before */
   /* A list and its pane that end the tab have nothing under them but what must be there: the pane, as tall as the window
      under the bar, would otherwise rise under that bar by as much when the page reaches its end (a short list: after
      one turn of the wheel). RPC: nothing. Perf: the line that deletes profiles, whose height the pane leaves free (--after-h, up to 64px: a longer tail, as Security › Groups has, would cost the pane half its height all the time to spare the last turn of the wheel). */

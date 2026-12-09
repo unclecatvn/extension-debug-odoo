@@ -818,85 +818,73 @@
         <div class="subview-bars"></div>
         <div class="subview-body">
           <div class="perf-recorder">
-            <div class="row"><span class="pill">Off</span><span></span><span class="grow muted perf-until">profiling allowed until 11:57:26</span><span class="row perf-acts"><span class="help"><button type="button" class="icon-btn help-btn" data-icon="help" data-tip="How Perf works" aria-label="How Perf works" aria-haspopup="dialog" aria-expanded="false" tabindex="-1"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" aria-label="How Perf works"><h4 class="story-title">How Perf works</h4><span>Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks.</span><ol class="perf-steps"><li>Press Start Profiling.</li><li>Do the slow action on the Odoo page: open the record, save, confirm…</li><li>Come back and press <span class="ic" data-icon="refresh">⟳</span>: the slowest request is on top. Open it to see why.</li></ol><dl class="facts"><div class="fact"><dt>SQL</dt><dd>How many queries the request ran.</dd></div><div class="fact"><dt>Time</dt><dd>How long the server took to answer it.</dd></div><div class="fact"><dt>CPU</dt><dd>Processor time on the server (Odoo 19).</dd></div><div class="fact"><dt>Group by method</dt><dd>Requests of the same model and method together; a route without them, by its path.</dd></div><div class="fact"><dt>Sum of times</dt><dd>A group's requests added up. Not the page's load time: requests run side by side.</dd></div></dl><span class="muted">Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them.</span></div></span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
+            <span class="row perf-state"><span class="pill">Off</span><span class="muted"></span></span>
+            <span class="muted perf-until">profiling allowed until 11:57:26</span>
+            <span class="row perf-acts"><span class="help"><button type="button" class="icon-btn help-btn" data-icon="help" data-tip="How Perf works" aria-label="How Perf works" aria-haspopup="dialog" aria-expanded="false" tabindex="-1"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" aria-label="How Perf works"><h4 class="story-title">How Perf works</h4><span>Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks.</span><ol class="perf-steps"><li>Press Start Profiling.</li><li>Do the slow action on the Odoo page: open the record, save, confirm…</li><li>Come back and press <span class="ic" data-icon="refresh">⟳</span>: the slowest request is on top. Open it to see why.</li></ol><dl class="facts"><div class="fact"><dt>SQL</dt><dd>How many queries the request ran.</dd></div><div class="fact"><dt>Time</dt><dd>How long the server took to answer it.</dd></div><div class="fact"><dt>CPU</dt><dd>Processor time on the server (Odoo 19).</dd></div><div class="fact"><dt>Group by method</dt><dd>Requests of the same model and method together; a route without them, by its path.</dd></div><div class="fact"><dt>Sum of times</dt><dd>A group's requests added up. Not the page's load time: requests run side by side.</dd></div></dl><span class="muted">Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them.</span></div></span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span>
             <div class="row perf-collectors"><span class="muted">Collect:</span><button type="button" class="chip" aria-pressed="true" disabled tabindex="-1">SQL</button><button type="button" class="chip" aria-pressed="true" tabindex="-1">Python stacks</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">QWeb</button></div>
             <div></div>
           </div>
-          <div class="toolbar filter-bar"><span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter requests" aria-label="Filter requests" data-tip="Route, model, method or id" aria-description="Route, model, method or id" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span><span class="muted">7 requests</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button></div>
+          <div class="toolbar filter-bar"><span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter requests" aria-label="Filter requests" data-tip="Route, model, method or id" aria-description="Route, model, method or id" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span><span class="muted">10 requests</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button></div>
           <div class="groups-md showing-detail">
             <div class="groups-list">
-              <table class="matrix">
+              <table class="matrix perf-reqs">
                 <thead>
                   <tr>
                     <th>Request</th>
-                    <th class="c n">SQL</th>
                     <th class="c n">Time</th>
-                    <th class="c n">At</th>
+                    <th class="c n">SQL</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr data-id="1397" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name">web_<wbr>read</span><span class="muted mono"> product.<wbr>template</span></div><div class="meta">#1397 · 11:56:42</div></div></div></td>
+                    <td class="c act n"><span class="pill med">294 ms</span></td>
+                    <td class="c act n"><span class="pill err">111</span></td>
+                  </tr>
                   <tr data-id="1389" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name">get_views</span><span class="muted"> sale.order</span></div>
-                      <div class="meta">#1389</div>
-                    </td>
-                    <td class="c act n"><span class="pill err">90</span></td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name">get_<wbr>views</span><span class="muted mono"> sale.<wbr>order</span></div><div class="meta">#1389 · 11:56:41</div></div></div></td>
                     <td class="c n">96 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c act n"><span class="pill err">90</span></td>
                   </tr>
                   <tr data-id="1383" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/mail/data</span></div>
-                      <div class="meta">#1383</div>
-                    </td>
-                    <td class="c act n"><span class="pill err">59</span></td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>mail/<wbr>data</span></div><div class="meta">#1383 · 11:56:41</div></div></div></td>
                     <td class="c n">48 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c act n"><span class="pill err">59</span></td>
                   </tr>
                   <tr data-id="1394" class="opens selected" aria-expanded="true" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></div>
-                      <div class="meta">#1394</div>
-                    </td>
-                    <td class="c act n"><span class="pill err">70</span></td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name">web_<wbr>read</span><span class="muted mono"> sale.<wbr>order</span></div><div class="meta">#1394 · 11:56:41</div></div></div></td>
                     <td class="c n">42 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c act n"><span class="pill err">70</span></td>
                   </tr>
                   <tr data-id="1381" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/web/action/load</span></div>
-                      <div class="meta">#1381</div>
-                    </td>
-                    <td class="c n">12</td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>web/<wbr>action/<wbr>load</span></div><div class="meta">#1381 · 11:56:41</div></div></div></td>
                     <td class="c n">39 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c n">12</td>
                   </tr>
                   <tr data-id="1396" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/mail/thread/data</span></div>
-                      <div class="meta">#1396</div>
-                    </td>
-                    <td class="c n">43</td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>mail/<wbr>thread/<wbr>data</span></div><div class="meta">#1396 · 11:56:41</div></div></div></td>
                     <td class="c n">31 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c n">43</td>
                   </tr>
                   <tr data-id="1378" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/odoo/orders/7</span></div>
-                      <div class="meta">#1378</div>
-                    </td>
-                    <td class="c n">20</td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>odoo/<wbr>orders/<wbr>7</span></div><div class="meta">#1378 · 11:56:41</div></div></div></td>
                     <td class="c n">22 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c n">20</td>
                   </tr>
                   <tr data-id="1395" class="opens" aria-expanded="false" tabindex="-1">
-                    <td class="mx-label">
-                      <div class="row"><span class="name mono">/mail/thread/messages</span></div>
-                      <div class="meta">#1395</div>
-                    </td>
-                    <td class="c n">20</td>
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>mail/<wbr>thread/<wbr>messages</span></div><div class="meta">#1395 · 11:56:41</div></div></div></td>
                     <td class="c n">22 ms</td>
-                    <td class="c n">11:56:41</td>
+                    <td class="c n">20</td>
+                  </tr>
+                  <tr data-id="1391" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>web/<wbr>bundle/<wbr>web.<wbr>assets_<wbr>emoji?<wbr>lang=en_<wbr>US</span></div><div class="meta">#1391 · 11:56:41</div></div></div></td>
+                    <td class="c n">2 ms</td>
+                    <td class="c n">2</td>
+                  </tr>
+                  <tr data-id="1392" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label"><div class="mx-name"><div class="mx-text"><div class="row"><span class="name mono">/<wbr>mail/<wbr>store</span></div><div class="meta">#1392 · 11:56:41</div></div></div></td>
+                    <td class="c n">2 ms</td>
+                    <td class="c n">3</td>
                   </tr>
                 </tbody>
               </table>
@@ -919,7 +907,7 @@
             </aside>
           </div>
           <div>
-            <div class="row perf-cleanup"><span class="muted">Delete profiles:</span><button type="button" class="chip danger" tabindex="-1">This session (7)</button><button type="button" class="chip danger" tabindex="-1">Mine</button><button type="button" class="chip danger" tabindex="-1">All</button></div>
+            <div class="row perf-cleanup"><span class="muted">Delete profiles:</span><button type="button" class="chip danger" tabindex="-1">This session (10)</button><button type="button" class="chip danger" tabindex="-1">Mine</button><button type="button" class="chip danger" tabindex="-1">All</button></div>
             <div></div>
           </div>
         </div>
