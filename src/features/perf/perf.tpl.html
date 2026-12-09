@@ -5,7 +5,9 @@
 
 <template data-tpl="recorder">
   <div class="perf-recorder" data-ref="root">
-    <div class="row" data-ref="line"><span data-ref="pill"></span><span data-ref="since"></span><span class="grow muted perf-until" data-ref="until"></span><span class="row perf-acts" data-ref="actions"></span></div>
+    <span class="row perf-state"><span data-ref="pill"></span><span class="muted" data-ref="since"></span></span>
+    <span class="muted perf-until" data-ref="until"></span>
+    <span class="row perf-acts" data-ref="actions"></span>
     <div class="row perf-collectors" data-ref="collectors"></div>
     <!-- Nothing profiled yet (the empty state): what the tab is for, and the three steps (perf.tab.ts → steps). -->
     <div class="perf-howto" data-ref="howto" hidden>

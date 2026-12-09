@@ -12,7 +12,7 @@
 import { N_, _t } from '../../i18n/i18n.ts';
 import type { OdooAdapter } from '../../odoo/adapter.ts';
 import { call } from '../../odoo/rpc.ts';
-import { copyable, pill } from '../../ui/components.ts';
+import { breakable, copyable, pill, tpl as part } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, facts, frag, note, text, title } from '../../ui/parts.ts';
 import { helpButton } from '../../ui/menu.ts';
@@ -38,10 +38,18 @@ export interface RequestEnv {
   rerender(): void;
 }
 
-/** The name of a request: method and model for a call_kw, else its route. */
+/** `route` with a place to break after each / . _ ? & : a long path wraps between its words, not in the middle of one. */
+const breakableRoute = (route: string): (string | Node)[] =>
+  route.split(/(?<=[/._?&])/).flatMap((piece, i) => (i ? [part('wbr', { wbr: HTMLElement }).refs.wbr, piece] : [piece]));
+
+/** The name of a request: the method (600) and its model (muted, in code), each wrapping as whole words; else its route. */
 export function nameNodes(name: string): Node[] {
   const n = requestName(name);
-  return 'method' in n ? [text(n.method, 'name'), text(` ${n.model}`, 'muted')] : [text(n.route, 'name mono')];
+  if (!('method' in n)) { const r = text('', 'name mono'); r.append(...breakableRoute(n.route)); return [r]; }
+  const method = text('', 'name'), model = text(' ', 'muted mono');
+  method.append(...breakable(n.method));
+  model.append(...breakable(n.model));
+  return [method, model];
 }
 
 export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node> {
