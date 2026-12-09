@@ -41,7 +41,8 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
     // the model opened in the pane: the one the user chose (kept when the tab is drawn again), else the page's model
     const chosen = c.s.model != null && ids.includes(c.s.model);
     const opened = chosen ? c.s.model : ids.find((id) => c.subject && models.get(id)?.model === c.subject.model);
-    const md = tablePane(_t('Pick a model to see which ACLs and rules decide it.'), true);
+    const heads = [...modeHeads(), _t('Rules')];
+    const md = tablePane(_t('Pick a model to see which ACLs and rules decide it.'), heads.length);
     const byModule = new Map<string, { rows: MxRow[]; levels: { level: ReturnType<typeof accessLevel>; rules: number }[]; open: boolean }>();
     for (const id of ids) {
       const m = models.get(id);
@@ -87,7 +88,7 @@ export function modelsView(body: HTMLElement, c: SecurityCtx) {
       folded: !g.open, // unfolded: the module of the model opened
       rows: g.rows.sort((x, y) => String(x.label[0]).localeCompare(String(y.label[0]))),
     }));
-    const table = marksTable(_t('Model'), [...modeHeads(), _t('Rules')], sections, { pane: md.pane, numeric: [modeHeads().length] });
+    const table = marksTable(_t('Model'), heads, sections, { pane: md.pane, numeric: [heads.length - 1] });
     table.classList.add('by-model');
     md.list.append(table);
 

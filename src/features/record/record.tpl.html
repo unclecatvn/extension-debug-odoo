@@ -1,9 +1,10 @@
 <!-- features/record/record.tab.ts: the Record tab (styles: ui/panel.css). data-ref: filled by the code, text only. -->
 
 <!-- The field list's filter bar (ui/parts.ts → filterBar: the field and the count, then these): the quick filters, Copy
-     as JSON. -->
+     as JSON. Wide, "Show only" before the quick filters (record.tab.ts puts it there; narrow: not drawn). -->
 <template data-tpl="fields-filters">
   <div>
+    <span class="muted show-only" data-ref="showOnly" data-i18n="text">Show only</span>
     <button type="button" class="chip" aria-pressed="false" data-filter="stored" data-i18n="text">Stored</button>
     <button type="button" class="chip" aria-pressed="false" data-filter="computed" data-i18n="text">Computed</button>
     <button type="button" class="chip" aria-pressed="false" data-filter="relational" data-i18n="text">Relational</button>
@@ -30,6 +31,16 @@
     <div class="row" data-ref="line"></div>
     <div class="meta" data-ref="meta"></div>
   </li>
+</template>
+
+<!-- Wide (narrow: not drawn, the type and the groups are tags of the row): the field's label under its name, and its
+     definition in a few words, one cell: its type, → the model it points to, what sets it apart from a plain stored
+     field (record.logic.ts → fieldFlags), a lock when groups= restricts it (the groups and the spec in its tooltip). -->
+<template data-tpl="field-label">
+  <span class="fx-label" data-ref="label"></span>
+</template>
+<template data-tpl="field-def">
+  <span class="fx-def" data-ref="def"><span class="fx-type" data-ref="type"></span><span class="fx-rel" data-ref="rel"></span><span class="fx-lock" data-icon="lock" role="img" data-ref="lock"></span></span>
 </template>
 
 <!-- Its value and the ↗: one cell of the wide panel's table, the ↗ right after the value (narrow: no box of its own). -->

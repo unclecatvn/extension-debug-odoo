@@ -12,8 +12,13 @@
     <div class="brand-row">
       <div class="brand"><img src="../icons/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
       <div id="status" class="context" data-i18n="text">Connecting…</div>
-      <span id="odoo-version"></span>
+      <!-- wide: the open tab's sub-nav, moved up from its band while the line has room for it (index.ts → hoist) -->
+      <div id="top-subnav" class="top-subnav"></div>
       <span class="spacer"></span>
+      <span id="odoo-version"></span>
+      <!-- wide: who and where, as Odoo's user menu in debug mode: the user ("as X" while Security simulates someone) over
+           the database (narrow: the version's tooltip says them) -->
+      <span id="who" hidden><span class="who-top"><span id="who-user"></span><span id="who-acting" hidden></span></span><span id="who-db" data-icon="database"></span></span>
       <button id="refresh" class="icon-btn" data-icon="refresh" title="Reload Data" aria-label="Reload Data" data-i18n="title,aria-label"></button>
       <!-- the panel's own place, apart from Reload: one button for where it is (its icon the mode: floating, docked to the side,
            full screen; its menu those three and its own window), then − at the end, where a window's close sits.

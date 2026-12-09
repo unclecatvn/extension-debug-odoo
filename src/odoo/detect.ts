@@ -20,6 +20,9 @@ export interface OdooContext {
   version: OdooVersion;
   support: Support;
   adapter: OdooAdapter;
+  /** the database, and the name of the user logged in */
+  db: string;
+  user: string;
   /** expected fields the database doesn't have (or doesn't show this user) */
   mismatches: ExpectedField[];
 }
@@ -33,7 +36,7 @@ async function detect(): Promise<OdooContext> {
   if (!version) throw new Error(_t('Cannot read the Odoo version (%s).', info.server_version));
   const { major, support } = pickMajor(version);
   const adapter = ADAPTERS[major];
-  return { version, support, adapter, mismatches: await selfCheck(adapter) };
+  return { version, support, adapter, db: info.db, user: info.name, mismatches: await selfCheck(adapter) };
 }
 
 /** The adapter's expected fields the database lacks. fields_get has no model ACL (it only hides fields the user can't

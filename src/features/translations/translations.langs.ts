@@ -1,13 +1,14 @@
 // Translations tab, view "Languages": the languages in two sections by state, as Menus groups its screens. Active: yours,
 // how many internal users use it, Update (base.language.install with "overwrite": the terms changed in the database
 // replaced by the modules' .po) and Use (your own language, to see the screens in it; the page reloads, "Back to …"
-// switches back). Not active, only while the filter searches: Activate (its terms loaded for every installed module).
-// Activating and updating need Settings rights.
+// switches back). Not active: Activate (its terms loaded for every installed module); narrow only while the filter
+// searches, wide always, an index of names beside the active ones (an aside). Activating and updating need Settings rights.
 import { exec } from '../../extension/run-in-tab.ts';
 import { N_, _t } from '../../i18n/i18n.ts';
 import { pageReload } from '../../injected/navigation.ts';
 import { fill } from '../../ui/sections.ts';
 import { errBox } from '../../ui/components.ts';
+import { WIDE, split, whenFlips } from '../../ui/lists.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, filterBar, frag, note, row } from '../../ui/parts.ts';
 import { installLang, myLang, setMyLang, usersPerLang, type Lang } from './translations.data.ts';
@@ -20,11 +21,20 @@ const PREVIOUS = 'odoo-debug-previous-lang'; // sessionStorage: survives the pag
 const previous = () => { try { return sessionStorage.getItem(PREVIOUS); } catch { return null; } };
 const remember = (code: string | null) => { try { if (code) sessionStorage.setItem(PREVIOUS, code); else sessionStorage.removeItem(PREVIOUS); } catch { /* storage off */ } };
 
-export function langsView(body: HTMLElement, c: TranslationsCtx) {
+/** What the view shows: every language, yours, the internal users of each active one. */
+const langsRead = (c: TranslationsCtx) => Promise.all([c.langs, myLang()])
+  .then(async ([langs, mine]) => ({ langs, mine, users: await usersPerLang(langs.filter((l) => l.active).map((l) => l.code)) }));
+
+/** Drawn for the width it has when called (wide: the ones not active in an aside), again when it crosses 900px with
+ * the same reads (`read`). */
+export function langsView(body: HTMLElement, c: TranslationsCtx, read = langsRead(c)) {
+  const wide = WIDE.matches;
+  const f = filterBar({ field: { placeholder: _t('Filter languages'), hint: _t('Name or code. The languages not active show too.'), key: 'translations.langs' },
+    count: [N_('%s language'), N_('%s languages'), N_('%s of %s languages')] });
+  whenFlips(f.bar, wide, () => WIDE.matches, () => langsView(body, c, read));
   fill(body, async () => {
-    const [langs, mine] = await Promise.all([c.langs, myLang()]);
+    const { langs, mine, users } = await read;
     const active = langs.filter((l) => l.active);
-    const users = await usersPerLang(active.map((l) => l.code));
     const count = new Map(active.map((l, i) => [l.code, users[i]]));
     const out = box();
     const act = async (what: () => Promise<unknown>, then: () => void) => {
@@ -50,12 +60,11 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
     ] });
     const on = matrix(_t('Language'), [_t('Yours'), _t('Users'), ''], [{ rows: active.map(activeRow) }], -1, false, undefined, [1]);
     const off = matrix(_t('Language'), [''], [{ rows: langs.filter((l) => !l.active).map(offRow) }]);
-    const f = filterBar({ field: { placeholder: _t('Filter languages'), hint: _t('Name or code. The languages not active show too.'), key: 'translations.langs' },
-      count: [N_('%s language'), N_('%s languages'), N_('%s of %s languages')] });
+    off.classList.add('langs-off');
     const apply = () => {
       const q = f.input.value.trim();
-      const n = filterBlocks([on], q) + filterBlocks([off], q, () => !!q); // the ones not active only when searched
-      f.count(n, q ? langs.length : n); // no text: the active ones; a text: among them all
+      const n = filterBlocks([on], q) + filterBlocks([off], q, () => !!q || wide); // narrow, the ones not active only when searched
+      f.count(n, q ? langs.length : n); // no text: those shown (narrow, the active ones); a text: among them all
     };
     f.input.addEventListener('input', apply);
     const back = previous();
@@ -66,10 +75,10 @@ export function langsView(body: HTMLElement, c: TranslationsCtx) {
       }, 'chip'))
       : null;
     if (back === mine) remember(null);
-    const legend = note(_t('Users: internal users with this language. Update reloads the terms from the modules, like a module upgrade.'));
-    legend.classList.add('legend');
-    const blocks = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
+    const [actives, offs] = [block(_t('Active'), [on]), block(_t('Not active'), [off])];
+    const sides = wide ? split([actives], [offs]) : null;
+    sides?.root.classList.add('langs-split');
     apply(); // once the tables are in their sections: a section left empty hides
-    return frag(banner, f.bar, f.none, ...blocks, legend, out);
+    return frag(banner, f.bar, f.none, ...(sides ? [sides.root] : [actives, offs]), out);
   }, 'rows');
 }

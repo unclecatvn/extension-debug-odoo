@@ -7,6 +7,7 @@
  * panel gets the text when the user clicks.
  */
 export function pagePickText(): Promise<string | null> {
+  if (window.__odooDebugPick) return Promise.resolve(null); // a pick is already running
   return new Promise((resolve) => {
     const box = document.createElement('div'); // markup-ok: the outline, drawn on the page by an injected function (no template reaches it)
     box.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #7c3aed;background:rgba(124,58,237,.12);border-radius:3px;display:none';
@@ -17,6 +18,7 @@ export function pagePickText(): Promise<string | null> {
     const panel = document.querySelector<HTMLElement>('odoo-debug-root');
     const was = panel?.style.visibility ?? '';
     if (panel) panel.style.visibility = 'hidden';
+    window.focus(); // so the page sees Esc
     const textOf = (el: Element) => {
       const input = el as HTMLInputElement;
       const own = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(' ').trim();
@@ -46,8 +48,10 @@ export function pagePickText(): Promise<string | null> {
       box.remove();
       label.remove();
       if (panel) panel.style.visibility = was;
+      window.__odooDebugPick = null;
       resolve(text);
     }
     for (const [t, h] of evs) addEventListener(t, h, true);
+    window.__odooDebugPick = () => done(null); // the panel's Esc (pageCancelPick)
   });
 }

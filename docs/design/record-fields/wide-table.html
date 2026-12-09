@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng field, panel rộng</title>
+<!-- Mockup (docs/design/record-fields): the built panel's DOM, as website/panel/index.html has it, the Record tab in
+     Vietnamese, sale.order #7 of Odoo 18. The panel's own stylesheet, then only what the redesign adds (redesign.css). -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><img src="../../../website/panel/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
+      <div id="status" class="context"><button type="button" class="copy model">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Tải lại dữ liệu"></button>
+      <span class="win-btns">
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Chế độ cửa sổ: Nổi"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Thu nhỏ"></button>
+      </span>
+    </div>
+    <nav class="tabs" role="tablist" aria-orientation="horizontal">
+      <button role="tab" data-tab="record" data-icon="record" class="active" aria-selected="true" tabindex="0"><span>Record</span></button>
+      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
+      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
+      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
+      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Translations</span></button>
+      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
+      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menu</span></button>
+      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
+      <button role="tab" data-tab="code" data-icon="code" aria-selected="false" tabindex="-1"><span>Code</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="record" class="tab active" role="tabpanel">
+      <details class="card part" data-key="identity">
+        <summary class="part-head"><h3>Định danh &amp; metadata</h3><span class="muted part-sub"></span><span class="spacer"></span><span class="part-tools"></span></summary>
+      </details>
+      <details class="card part" data-key="fields" open>
+        <summary class="part-head"><h3>Field</h3><span class="muted part-sub"></span><span class="spacer"></span><span class="part-tools"></span></summary>
+        <div class="card-body">
+          <div class="toolbar">
+            <input type="search" placeholder="Lọc field" aria-label="Lọc field" title="Lọc tên / nhãn / giá trị / kiểu / module" value="">
+            <span class="row chips"><button type="button" class="chip" aria-pressed="false" data-filter="stored">Stored</button><button type="button" class="chip" aria-pressed="false" data-filter="computed">Computed</button><button type="button" class="chip" aria-pressed="false" data-filter="relational">Quan hệ</button><button type="button" class="chip" aria-pressed="false" data-filter="required">Bắt buộc</button><button type="button" class="chip" aria-pressed="false" data-filter="groups">groups</button></span>
+            <button type="button" class="chip" title="Copy giá trị của bản ghi dạng JSON">Copy dạng JSON</button>
+            <span class="muted">100 field</span>
+            <div class="list-head" aria-hidden="true"><span>Field</span><span>Giá trị</span><span>Định nghĩa</span></div>
+          </div>
+          <ul class="list field-table">
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">access_<wbr>token</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">a1c948fb-1dd5-4417-b317-32f4a19bb44e</button></span></div>
+              <div class="meta"><span class="f-label">Security Token</span><span class="f-def"><span class="f-type"><span class="pill">char</span></span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">access_<wbr>url</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">/my/orders/7</button></span></div>
+              <div class="meta"><span class="f-label">Portal Access URL</span><span class="f-def"><span class="f-type"><span class="pill">char</span></span><span class="f-mark">store=False</span><span class="f-mark">readonly</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">access_<wbr>warning</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị"></button></span></div>
+              <div class="meta"><span class="f-label">Access warning</span><span class="f-def"><span class="f-type"><span class="pill">text</span></span><span class="f-mark">store=False</span><span class="f-mark">readonly</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>calendar_<wbr>event_<wbr>id</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị"></button></span></div>
+              <div class="meta"><span class="f-label">Next Activity Calendar Event</span><span class="f-def"><span class="f-type"><span class="pill">many2one</span><span class="f-rel">calendar.event</span></span><span class="f-mark">related</span><span class="pill info lock" title="User types / Internal User">base.group_user</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>date_<wbr>deadline</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">2026-12-08</button></span></div>
+              <div class="meta"><span class="f-label">Next Activity Deadline</span><span class="f-def"><span class="f-type"><span class="pill">date</span></span><span class="f-mark">compute</span><span class="pill info lock" title="User types / Internal User">base.group_user</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>exception_<wbr>decoration</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị"></button></span></div>
+              <div class="meta"><span class="f-label">Activity Exception Decoration</span><span class="f-def"><span class="f-type"><span class="pill">selection</span></span><span class="f-mark">compute</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>exception_<wbr>icon</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị"></button></span></div>
+              <div class="meta"><span class="f-label">Icon</span><span class="f-def"><span class="f-type"><span class="pill">char</span></span><span class="f-mark">compute</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>ids</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">[22]</button></span></div>
+              <div class="meta"><span class="f-label">Activities</span><span class="f-def"><span class="f-type"><span class="pill">one2many</span><span class="f-rel">mail.activity</span></span><span class="pill info lock" title="User types / Internal User">base.group_user</span><span class="f-mark">recomputes 10</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>state</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">planned · Planned</button></span></div>
+              <div class="meta"><span class="f-label">Activity State</span><span class="f-def"><span class="f-type"><span class="pill">selection</span></span><span class="f-mark">compute</span><span class="pill info lock" title="User types / Internal User">base.group_user</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>summary</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">Check delivery requirements</button></span></div>
+              <div class="meta"><span class="f-label">Next Activity Summary</span><span class="f-def"><span class="f-type"><span class="pill">char</span></span><span class="f-mark">related</span><span class="f-mark">readonly=False</span><span class="pill info lock" title="User types / Internal User">base.group_user</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>type_<wbr>icon</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">fa-check</button></span></div>
+              <div class="meta"><span class="f-label">Activity Type Icon</span><span class="f-def"><span class="f-type"><span class="pill">char</span></span><span class="f-mark">related</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">activity_<wbr>type_<wbr>id</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">To-Do (#4)</button><a class="btn" target="_blank" rel="noopener" href="#" title="Mở /odoo/mail.activity.type/4" aria-label="Mở /odoo/mail.activity.type/4"></a></span></div>
+              <div class="meta"><span class="f-label">Next Activity Type</span><span class="f-def"><span class="f-type"><span class="pill">many2one</span><span class="f-rel">mail.activity.type</span></span><span class="f-mark">related</span><span class="f-mark">readonly=False</span><span class="pill info lock" title="User types / Internal User">base.group_user</span></span></div>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="card part" data-key="compare">
+        <summary class="part-head"><h3>So sánh bản ghi đã lưu</h3><span class="muted part-sub"></span><span class="spacer"></span><span class="part-tools"></span></summary>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

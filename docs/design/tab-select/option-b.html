@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phương án B: chữ và một đường kẻ</title>
+<!-- docs/design/tab-select: the panel's DOM as the website shows it (website/panel/index.html), the extension's own
+     stylesheet, then option-b.css: only the rules that would replace the selected tab's in panel.css. -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="option-b.css">
+<style>
+  summary.section-head, .list > li, .copy, .chip, .btn, .icon-btn, .line-link, .seg button, label.check, .matrix tr.opens, .facet-x { cursor: default; }
+  .tabs button { cursor: pointer; }
+  main { scrollbar-width: thin; }
+  input, textarea, select { pointer-events: none; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><img src="../../../website/panel/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
+      <div id="status" class="context"><button type="button" class="copy model" tabindex="-1">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Reload Data" tabindex="-1"></button>
+      <span class="win-btns">
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating" tabindex="-1"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Minimize" tabindex="-1"></button>
+      </span>
+    </div>
+    <nav class="tabs" role="tablist" aria-orientation="vertical">
+      <button role="tab" data-tab="record" data-icon="record" class="active" aria-selected="true" tabindex="-1"><span>Record</span></button>
+      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
+      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
+      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
+      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Trans&#173;la&#173;tions</span></button>
+      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
+      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menus</span></button>
+      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
+      <button role="tab" data-tab="code" data-icon="code" aria-selected="false" tabindex="-1"><span>Code</span></button>
+    </nav>
+    <button id="rail-toggle" class="icon-btn" data-icon="panel-left-close" aria-pressed="false" aria-label="Hide Tab Names" tabindex="-1"></button>
+  </header>
+  <main>
+    <section id="record" class="tab active" role="tabpanel">
+      <details class="section" data-key="identity" open>
+        <summary class="section-head">
+          <h3>About this record</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"></span>
+        </summary>
+        <div class="section-body">
+          <dl class="facts kv">
+            <div class="fact"><dt>model</dt><dd>sale.order</dd></div>
+            <div class="fact"><dt>id</dt><dd>7</dd></div>
+            <div class="fact"><dt>xmlid</dt><dd>sale.sale_order_7 (noupdate)</dd></div>
+            <div class="fact"><dt>created by</dt><dd>OdooBot (#1) · 2026-12-03 18:21:51</dd></div>
+            <div class="fact"><dt>last updated by</dt><dd>OdooBot (#1) · 2026-12-03 18:21:51</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="section" data-key="fields" open>
+        <summary class="section-head">
+          <h3>Fields</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"></span>
+        </summary>
+        <div class="section-body">
+          <div class="toolbar filter-bar">
+            <span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter fields" aria-label="Filter fields" value="amount_total" data-tip="Name, label, value, type or module" aria-description="Name, label, value, type or module" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span>
+            <span class="muted">1 of 100 fields</span>
+            <button type="button" class="chip" aria-pressed="false" tabindex="-1">Stored</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Computed</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Relational</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">groups</button>
+            <button type="button" class="chip" tabindex="-1">Copy as JSON</button>
+            <div class="list-head" aria-hidden="true"><span>Field</span><span>Type</span><span>Value</span><span>Definition</span></div>
+          </div>
+          <ul class="list field-table">
+            <li aria-expanded="true" class="open" tabindex="-1">
+              <div class="row"><button type="button" class="copy name" tabindex="-1">amount_<wbr>total</button><span class="pill">monetary</span><span class="value-cell"><button type="button" class="copy grow val" tabindex="-1">1706</button></span></div>
+              <div class="meta">Total · stored · ƒ order_line.price_subtotal, currency_id, company_id, payment_term_id · readonly · [sale] · change → recomputes partner_credit_warning</div>
+              <div class="detail">
+                <div class="json">
+                  <div class="json-leaf"><span class="tok-number">1706</span></div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="section" data-key="compare" open>
+        <summary class="section-head">
+          <h3>Compare saved records</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"></span>
+        </summary>
+        <div class="section-body">
+          <div class="compare">
+            <div class="toolbar compare-bar pad-x"><button type="button" class="chip" tabindex="-1">Pin current record</button></div>
+            <p class="note compare-intro pad-x">Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin.</p>
+            <div class="compare-status pad-x" role="status" aria-live="polite"></div>
+            <div class="compare-out"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="view" class="tab" role="tabpanel">
+      <details class="section" data-key="overview">
+        <summary class="section-head">
+          <h3>Screen summary</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"></span>
+        </summary>
+      </details>
+      <details class="section" data-key="composition">
+        <summary class="section-head">
+          <h3>View inheritance</h3>
+          <span class="section-note">4 views · 4 modules</span>
+          <span class="spacer"></span>
+          <span class="section-tools"><div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">form</button><button type="button" role="radio" aria-checked="false" tabindex="-1">search</button></div></span>
+        </summary>
+      </details>
+      <details class="section" data-key="field" open>
+        <summary class="section-head">
+          <h3>Inspect a field</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"><span class="row field-tools"><button type="button" class="chip" data-icon="pick" tabindex="-1"><span>Pick on Page</span></button></span></span>
+        </summary>
+        <div class="section-body">
+          <div class="padded">
+            <div class="inspection">
+              <div class="row field-id"><button type="button" class="copy name" tabindex="-1">partner_<wbr>id</button><span class="pill">many2one</span><span>Customer</span><span>→ res.partner</span><span class="pill">res_partner_many2one</span></div>
+              <h4 class="story-title">Current state</h4>
+              <div>
+                <div class="row modifier"><span class="pill">invisible</span><span class="pill">no</span><span class="grow">never</span></div>
+                <div class="row modifier"><span class="pill">readonly</span><span class="pill info">yes</span><span class="grow"><code class="code-inline">state in ['cancel', 'sale']</code>  <span class="pill">state = "sale"</span></span></div>
+                <div class="row modifier"><span class="pill">required</span><span class="pill info">yes</span><span class="grow"><code class="code-inline">True</code></span></div>
+              </div>
+              <h4 class="story-title">Changes by view</h4>
+              <ol class="story">
+                <li class="story-view">
+                  <div class="row"><span class="story-no">1</span><span class="row grow"><span class="pill">sale</span>view_order_form</span></div>
+                  <ul class="story-steps">
+                    <li class="row"><button type="button" class="ms line-link" tabindex="-1">L53</button><span class="grow">placed in <code class="code-inline">group[partner_details]</code></span></li>
+                    <li class="row"><button type="button" class="ms line-link" tabindex="-1">L54</button><span class="grow">used in <code class="code-inline">context</code> of <code class="code-inline">field partner_invoice_id</code></span></li>
+                    <li class="row"><button type="button" class="ms line-link" tabindex="-1">L55</button><span class="grow">used in <code class="code-inline">context</code> of <code class="code-inline">field partner_shipping_id</code></span></li>
+                  </ul>
+                </li>
+                <li class="story-view">
+                  <div class="row"><span class="story-no">2</span><span class="row grow"><span class="pill">sale_crm</span>sale_view_inherit123</span></div>
+                  <ul class="story-steps">
+                    <li class="row"><button type="button" class="ms line-link" tabindex="-1">L2</button><span class="grow">used in <code class="code-inline">context</code> of <code class="code-inline">field opportunity_id</code></span></li>
+                  </ul>
+                </li>
+                <li class="story-view">
+                  <div class="row"><span class="story-no">3</span><span class="row grow"><span class="pill">sale_pdf_quote_builder</span>sale_order_form_inherit_sale_pdf_quote_builder</span></div>
+                  <ul class="story-steps">
+                    <li class="row"><button type="button" class="ms line-link" tabindex="-1">L11</button><span class="grow">used in <code class="code-inline">invisible</code> of <code class="code-inline">page[pdf_quote_builder]</code></span></li>
+                  </ul>
+                </li>
+                <li class="story-view">
+                  <div class="row"><span class="story-no">4</span><span class="row grow"><span class="pill">sale</span>view_sales_order_filter<span class="pill">search</span></span></div>
+                  <ul class="story-steps">
+                    <li class="row"><button type="button" class="ms line-link" tabindex="-1">L3</button><span class="grow">placed in <code class="code-inline">search[Search Sales Order]</code></span></li>
+                  </ul>
+                </li>
+              </ol>
+              <h4 class="story-title">Who can see it</h4>
+              <div>
+                <div class="note">None: every user who sees the view sees it.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="toolbar filter-bar"><span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter fields" aria-label="Filter fields" data-tip="Name, label or widget. Enter inspects the field." aria-description="Name, label or widget. Enter inspects the field." aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span><span class="muted">48 fields</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Hidden</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Not shown</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Read-only</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Required</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Expression error</button></div>
+            <ul class="list">
+              <li tabindex="-1">
+                <div class="row"><button type="button" class="copy name" tabindex="-1">locked</button><span class="pill">BooleanField</span><span class="grow muted">Locked</span><span class="pill err">hidden</span></div>
+                <div class="meta mono">invisible="1"</div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><button type="button" class="copy name" tabindex="-1">authorized_<wbr>transaction_<wbr>ids</button><span class="pill">X2ManyField</span><span class="grow muted">Authorized Transactions</span><span class="pill err">hidden</span><span class="pill info">readonly</span></div>
+                <div class="meta mono">invisible="1" · readonly="True"</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <details class="section" data-key="action">
+        <summary class="section-head">
+          <h3>Opening action</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"></span>
+        </summary>
+      </details>
+      <details class="section" data-key="arch">
+        <summary class="section-head">
+          <h3>Final XML</h3>
+          <span class="section-note"></span>
+          <span class="spacer"></span>
+          <span class="section-tools"></span>
+        </summary>
+      </details>
+    </section>
+
+    <section id="rpc" class="tab" role="tabpanel">
+      <div class="toolbar filter-bar">
+        <span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter calls" aria-label="Filter calls" data-tip="Model or method" aria-description="Model or method" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span>
+        <span class="muted"></span>
+        <div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="true" class="on" tabindex="-1">All</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Pending</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Slow (≥ 1 s)</button><button type="button" role="radio" aria-checked="false" tabindex="-1">Errors</button></div>
+        <button type="button" class="chip" tabindex="-1">Clear</button>
+        <button type="button" class="chip" aria-expanded="false" tabindex="-1">New Request</button>
+        <div class="list-head" aria-hidden="true"><span>Method · model · duration</span><span>Time · route</span></div>
+      </div>
+      <div></div>
+      <div class="master-detail showing-detail">
+        <ul class="list">
+          <li aria-expanded="false" tabindex="-1">
+            <div class="row"><span class="dot"></span><span class="name">/mail/thread/messages</span><span class="grow muted"></span><span></span><span class="ms">23 ms</span></div>
+            <div class="meta">11:55:39 · /mail/thread/messages</div>
+          </li>
+          <li aria-expanded="false" tabindex="-1">
+            <div class="row"><span class="dot"></span><span class="name">/mail/thread/data</span><span class="grow muted"></span><span></span><span class="ms">23 ms</span></div>
+            <div class="meta">11:55:39 · /mail/thread/data</div>
+          </li>
+          <li aria-expanded="true" class="open" tabindex="-1">
+            <div class="row"><span class="dot"></span><span class="name">web_read</span><span class="grow muted">sale.order</span><span></span><span class="ms">62 ms</span></div>
+            <div class="meta">11:55:39 · /web/dataset/call_kw/sale.order/web_read</div>
+          </li>
+          <li aria-expanded="false" tabindex="-1">
+            <div class="row"><span class="dot"></span><span class="name">get_views</span><span class="grow muted">sale.order</span><span></span><span class="ms">31 ms</span></div>
+            <div class="meta">11:55:39 · /web/dataset/call_kw/sale.order/get_views</div>
+          </li>
+          <li aria-expanded="false" tabindex="-1">
+            <div class="row"><span class="dot"></span><span class="name">/mail/data</span><span class="grow muted"></span><span></span><span class="ms">49 ms</span></div>
+            <div class="meta">11:55:39 · /mail/data</div>
+          </li>
+          <li aria-expanded="false" tabindex="-1">
+            <div class="row"><span class="dot"></span><span class="name">/web/action/load</span><span class="grow muted"></span><span></span><span class="ms">25 ms</span></div>
+            <div class="meta">11:55:39 · /web/action/load</div>
+          </li>
+        </ul>
+        <aside class="pane" role="region">
+          <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+          <div class="detail">
+            <form class="composer">
+              <input type="text" spellcheck="false" aria-label="Route" value="/web/dataset/call_kw/sale.order/web_read" tabindex="-1">
+              <div class="editor">
+                <div class="editor-body" style="--digits: 3;"><pre class="hl" aria-hidden="true"><div><span class="tok-punct">{</span></div><div>  <span class="tok-fn">"id"</span><span class="tok-punct">:</span> <span class="tok-number">3</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"jsonrpc"</span><span class="tok-punct">:</span> <span class="tok-string">"2.0"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"call"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"params"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span></div><div>    <span class="tok-fn">"model"</span><span class="tok-punct">:</span> <span class="tok-string">"sale.order"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"web_read"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"args"</span><span class="tok-punct">:</span> <span class="tok-punct">[</span></div><div>      <span class="tok-punct">[</span></div><div>        <span class="tok-number">7</span></div><div>      <span class="tok-punct">]</span></div><div>    <span class="tok-punct">]</span><span class="tok-punct">,</span></div></pre><textarea class="code" rows="18" spellcheck="false" aria-label="Body (JSON)" tabindex="-1"></textarea></div>
+              </div>
+              <div class="row actions-bar"><button type="submit" class="btn primary" tabindex="-1">Send</button><button type="button" class="btn" tabindex="-1">Copy as cURL</button><button type="button" class="btn" data-icon="timer" tabindex="-1">Profile → Perf</button><span class="muted">Ctrl/⌘ + Enter</span></div>
+              <div class="answer">
+                <div class="row"><span class="pill ok">ok</span><span class="muted">Recorded at 11:55:39 · 62 ms</span></div>
+                <div class="json">
+                  <details class="json-branch" open>
+                    <summary><span></span><span class="tok-punct">[</span><span class="json-count">1 item</span><span class="json-preview json-folded"></span><span class="tok-punct json-folded">…]</span></summary>
+                    <div class="json-children">
+                      <details class="json-branch" open>
+                        <summary><span></span><span class="tok-punct">{</span><span class="json-count">50 keys</span><span class="json-preview json-folded">id: 7, display_name: "S00007", name: "S00007"</span><span class="tok-punct json-folded">…}</span></summary>
+                        <div class="json-children">
+                          <div class="json-leaf"><span class="tok-fn">"id"</span><span class="tok-punct">: </span><span class="tok-number">7</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"locked"</span><span class="tok-punct">: </span><span class="tok-kw">false</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"authorized_transaction_ids"</span><span class="tok-punct">: </span><span class="tok-punct">[],</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"state"</span><span class="tok-punct">: </span><span class="tok-string">"sale"</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"partner_credit_warning"</span><span class="tok-punct">: </span><span class="tok-string">""</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"duplicated_order_ids"</span><span class="tok-punct">: </span><span class="tok-punct">[],</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"invoice_count"</span><span class="tok-punct">: </span><span class="tok-number">0</span><span class="tok-punct">,</span></div>
+                          <div class="json-leaf"><span class="tok-fn">"name"</span><span class="tok-punct">: </span><span class="tok-string">"S00007"</span><span class="tok-punct">,</span></div>
+                          <details class="json-branch">
+                            <summary><span><span class="tok-fn">"partner_id"</span><span class="tok-punct">: </span></span><span class="tok-punct">{</span><span class="json-count">2 keys</span><span class="json-preview json-folded">id: 11</span><span class="tok-punct json-folded">…},</span></summary>
+                            <div class="json-children"></div>
+                            <div class="json-close"><span class="tok-punct">},</span></div>
+                          </details>
+                        </div>
+                        <div class="json-close"><span class="tok-punct">}</span></div>
+                      </details>
+                    </div>
+                    <div class="json-close"><span class="tok-punct">]</span></div>
+                  </details>
+                </div>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="security" class="tab" role="tabpanel">
+      <div class="subview">
+        <div class="subview-head">
+          <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">By model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">This model</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Groups</button><button type="button" role="tab" aria-selected="false" tabindex="-1">System</button></div>
+        </div>
+        <div class="subview-bars">
+          <div class="sec-bar">
+            <details class="sec-who">
+              <summary><span class="muted">User</span><span class="who-line">Marc Demo · 10 groups</span><span class="sec-change">Change</span></summary>
+              <dl class="facts">
+                <div class="fact"><dt>User</dt><dd><span class="row who"><button type="button" class="user-name" tabindex="-1">Marc Demo</button><span class="muted">demo · #6 · 10 groups</span><button type="button" class="chip" tabindex="-1">My User</button></span><span class="search" data-icon="search" data-kind="pick"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Search a user" aria-label="Search a user" data-tip="Name or login" aria-description="Name or login" role="combobox" aria-autocomplete="list" aria-controls="search-list-1" aria-expanded="false"><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button><ul class="suggest" role="listbox" hidden id="search-list-1"></ul></span></dd></div>
+                <div class="fact"><dt>Compare with</dt><dd><span class="search" data-icon="search" data-kind="pick"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Search a user to compare" aria-label="Search a user to compare" data-tip="Name or login" aria-description="Name or login" role="combobox" aria-autocomplete="list" aria-controls="search-list-2" aria-expanded="false"><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button><ul class="suggest" role="listbox" hidden id="search-list-2"></ul></span></dd></div>
+                <div class="fact"><dt></dt><dd><label class="check archived-box"><input type="checkbox" tabindex="-1"> <span>Archived too</span></label><button type="button" class="chip sec-close" tabindex="-1">Close</button></dd></div>
+              </dl>
+            </details>
+            <div></div>
+          </div>
+        </div>
+        <div class="subview-body">
+          <div class="split"><div class="split-main">
+          <section class="section"><div class="section-body">
+            <table class="matrix tracks" style="--mx-n: 4;">
+              <thead>
+                <tr>
+                  <th>This record</th>
+                  <th class="c">Read</th>
+                  <th class="c">Write</th>
+                  <th class="c">Create</th>
+                  <th class="c">Delete</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="result">
+                  <td class="mx-label">
+                    <div class="mx-name"><div class="mx-text"><div class="row">Result</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="mx-section">
+                  <th colspan="5"><span>Access rights (ACL)</span><span class="mx-note">one is enough</span></th>
+                </tr>
+                <tr class="off">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Sales / Administrator</div><div class="meta">sale.<wbr>order.<wbr>manager</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                </tr>
+                <tr>
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark has"><span class="ic" data-icon="dot">●</span></span></span><div class="mx-text"><div class="row">Invoicing / Invoicing</div><div class="meta">sale.<wbr>order</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                </tr>
+                <tr class="off">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">User types / Portal</div><div class="meta">sale.<wbr>order.<wbr>portal</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                </tr>
+                <tr class="off">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Technical / Show Accounting Features - Readonly</div><div class="meta">sale.<wbr>order.<wbr>accountant</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                </tr>
+                <tr class="off">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Technical / Show Full Accounting Features</div><div class="meta">sale.<wbr>order.<wbr>accountant</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                </tr>
+                <tr>
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark has"><span class="ic" data-icon="dot">●</span></span></span><div class="mx-text"><div class="row">Sales / User: Own Documents Only</div><div class="meta">sale.<wbr>order</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                </tr>
+                <tr class="sum">
+                  <td class="mx-label">
+                    <div class="mx-name"><div class="mx-text"><div class="row">Result for the user</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="mx-section">
+                  <th colspan="5"><span>Global rules</span><span class="mx-note">the record must match every one</span></th>
+                </tr>
+                <tr class="opens" aria-expanded="false" tabindex="-1">
+                  <td class="mx-label">
+                    <div class="mx-name"><div class="mx-text"><div class="row">Sales Order multi-company</div><div class="meta">every user</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                </tr>
+              </tbody>
+              <tbody data-focus>
+                <tr class="mx-section">
+                  <th colspan="5"><span>Group rules</span><span class="mx-note">the record must match one of the user's</span></th>
+                </tr>
+                <tr class="off opens" aria-expanded="false" tabindex="-1">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">Portal Personal Quotations/Sales Orders</div><div class="meta">User types / Portal</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                </tr>
+                <tr class="opens" aria-expanded="false" tabindex="-1">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark has"><span class="ic" data-icon="dot">●</span></span></span><div class="mx-text"><div class="row">Personal Orders</div><div class="meta">Sales / User: Own Documents Only</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                </tr>
+                <tr class="off opens" aria-expanded="false" tabindex="-1">
+                  <td class="mx-label">
+                    <div class="mx-name"><span class="mx-marks"><span class="mark no"><span class="ic" data-icon="ring">○</span></span></span><div class="mx-text"><div class="row">All Orders</div><div class="meta">Sales / User: All Documents</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes"><span class="ic" data-icon="check">✓</span></span></td>
+                </tr>
+                <tr class="sum">
+                  <td class="mx-label">
+                    <div class="mx-name"><div class="mx-text"><div class="row">Result for the user</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                  <td class="c"><span class="sym no"><span class="ic" data-icon="close">✗</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="note legend"><span class="ic" data-icon="check">✓</span> allowed / matches · <span class="ic" data-icon="close">✗</span> refused / no match · · does not apply · ? unknown · <span class="ic" data-icon="dot">●</span> the user has the group · <span class="ic" data-icon="ring">○</span> not. Click a rule for its domain.</div>
+          </div></section>
+          </div><aside class="split-aside"><div class="split-inner" style="--stick-top: 36px;">
+          <section class="section"><div class="section-head"><h3>To allow it</h3></div><div class="section-body">
+            <table class="matrix tracks" style="--mx-n: 4;">
+              <thead>
+                <tr>
+                  <th>Group to add</th>
+                  <th class="c">Read</th>
+                  <th class="c">Write</th>
+                  <th class="c">Create</th>
+                  <th class="c">Delete</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="opens" aria-expanded="false" tabindex="-1">
+                  <td class="mx-label">
+                    <div class="mx-name"><div class="mx-text"><div class="row">Sales / User: All Documents<button type="button" class="chip" tabindex="-1">Try</button></div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym na">·</span></td>
+                </tr>
+                <tr class="opens" aria-expanded="false" tabindex="-1">
+                  <td class="mx-label">
+                    <div class="mx-name"><div class="mx-text"><div class="row">Sales / Administrator<button type="button" class="chip" tabindex="-1">Try</button></div><div class="meta">also adds: Sales / User: All Documents</div></div></div>
+                  </td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                  <td class="c"><span class="sym yes plus">+<span class="ic" data-icon="check">✓</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="note">Fewest new groups first. Click a group for what else it opens.</div>
+          </div></section>
+          </div></aside></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="translations" class="tab" role="tabpanel">
+      <div class="subview">
+        <div class="subview-head">
+          <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Find a text</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Record</button><button type="button" role="tab" aria-selected="false" tabindex="-1">View</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Modules (.po)</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Languages</button></div>
+        </div>
+        <div class="subview-bars"></div>
+        <div class="subview-body">
+          <div class="toolbar filter-bar"><span class="search" data-icon="search" data-kind="find"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Find a text on the page" aria-label="Find a text on the page" value="Order Date" data-tip="A text shown on the page, e.g. Confirm Order" aria-description="A text shown on the page, e.g. Confirm Order" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span><span class="muted"></span><button type="button" class="chip" data-icon="pick" tabindex="-1">Pick on Page</button><button type="button" class="btn primary" tabindex="-1">Find</button></div>
+          <div class="tr-blocks">
+            <section class="section"><div class="section-head"><h3>Field label</h3></div><div class="section-body">
+              <table class="matrix wide">
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th class="c">English (source)</th>
+                    <th class="c">Where to change it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mx-label">
+                      <div class="row">sale.order.date_order</div>
+                    </td>
+                    <td class="c act"><span class="clamp">Order Date</span></td>
+                    <td class="c act"><span class="clamp">Field date_order: its module's .po (model:ir.model.fields…), or Settings › Technical › Fields</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div></section>
+            <section class="section"><div class="section-head"><h3>View</h3></div><div class="section-body">
+              <table class="matrix wide">
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th class="c">English (source)</th>
+                    <th class="c">Where to change it</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mx-label">
+                      <div class="row">sale.view_order_form</div>
+                    </td>
+                    <td class="c act"><span class="clamp">Order Date</span></td>
+                    <td class="c act"><span class="clamp">Edit it in Translations › View</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div></section>
+            <div class="note">Your language is English: code texts have no translation. Switch it in Translations › Languages.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" class="tab" role="tabpanel">
+      <div class="subview">
+        <div class="subview-head">
+          <div class="subnav" role="tablist"><button type="button" role="tab" aria-selected="true" tabindex="-1">Modules</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Pending</button></div>
+        </div>
+        <div class="subview-bars"></div>
+        <div class="subview-body">
+          <div>
+            <div class="toolbar filter-bar">
+              <span class="search" data-icon="search" data-kind="filter"><span class="facets"></span><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter modules" aria-label="Filter modules" value="website_sale;" data-tip="Name, title, summary or author. Names with ; then Enter pick them." aria-description="Name, title, summary or author. Names with ; then Enter pick them." aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button><button type="button" class="search-toggle" data-icon="chevron-down" title="Filters" aria-label="Filters" aria-expanded="false" data-i18n="title,aria-label" tabindex="-1"></button></span>
+              <span class="muted">1 of 710 modules</span>
+            </div>
+            <div class="groups-md showing-detail">
+              <div class="groups-list">
+                <table class="matrix">
+                  <thead>
+                    <tr>
+                      <th>Module</th>
+                      <th class="c">State</th>
+                      <th class="c">Version</th>
+                      <th class="c"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="off opens selected" data-id="672" aria-expanded="true" tabindex="-1">
+                      <td class="mx-label">
+                        <div class="row"><label class="pick-label"><input type="checkbox" class="pick-box" aria-label="Pick website_sale" tabindex="-1"></label>eCommerce</div>
+                        <div class="meta">website_<wbr>sale · Odoo S.<wbr>A.</div>
+                      </td>
+                      <td class="c act"><span class="pill">Not installed</span></td>
+                      <td class="c"></td>
+                      <td class="c act"><a class="btn" target="_blank" aria-label="Open /odoo/action-base.open_module_tree/672"></a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <aside class="groups-pane" role="region">
+                <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+                <div>
+                  <div class="group-head module-head">
+                    <div class="row module-title">
+                      <h3>eCommerce</h3>
+                    </div>
+                    <div class="row"><button type="button" class="copy name" tabindex="-1">website_<wbr>sale</button><span class="pill">Not installed</span><span class="pill">App</span><span class="pill">Website</span></div>
+                    <div class="muted">Sell your products online</div>
+                    <div class="row"><button type="button" class="btn primary" tabindex="-1">Install</button><button type="button" class="chip" tabindex="-1">Pick</button><a class="btn" target="_blank">Form</a></div>
+                  </div>
+                  <details class="fold">
+                    <summary><span>Description</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Manifest</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold" open>
+                    <summary><span>Depends</span><span class="muted"> · 7 declared</span></summary>
+                    <div class="fold-body">
+                      <div>
+                        <h4 class="story-title">Declared in its manifest</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button></div>
+                        <h4 class="story-title">Needs in all (31)</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> digest</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> portal</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> resource</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> sales_team</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> utm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> auth_signup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> html_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> http_routing</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_editor</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> base_setup</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> bus</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> web_tour</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> account</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> analytic</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> onboarding</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> product</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="dot">●</span> uom</button></div>
+                        <h4 class="story-title" data-focus>Installing it also installs (8)</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> social_media</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> google_recaptcha</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_payment</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_mail</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> portal_rating</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> delivery</button></div>
+                        <h4 class="story-title">And auto-installs (5)</h4>
+                        <div><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> spreadsheet_dashboard_website_sale</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sale_autocomplete</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_sms</button><button type="button" class="chip" tabindex="-1"><span class="ic" data-icon="ring">○</span> website_crm_sms</button></div>
+                        <div class="note">Computed like Odoo's button_install: an auto_install module joins once all its triggers are installed; a localization also needs a company in its country.</div>
+                        <div class="note legend"><span class="ic" data-icon="dot">●</span> installed · <span class="ic" data-icon="ring">○</span> not installed · <span class="ic" data-icon="close">✗</span> not on this server. Click a module to open it.</div>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Dependency diagram</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Used by</span><span class="muted"> · 20 modules</span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Data (xmlids)</span><span class="muted"></span></summary>
+                  </details>
+                  <details class="fold">
+                    <summary><span>Models</span><span class="muted"></span></summary>
+                  </details>
+                </div>
+              </aside>
+            </div>
+            <div class="pickbar">
+              <div class="row chips"><span class="muted">Tick modules, or type names then Enter, to act on them.</span></div>
+              <div class="row"><button type="button" class="btn primary" disabled tabindex="-1">Activate</button><button type="button" class="btn" disabled tabindex="-1">Upgrade</button><button type="button" class="btn opens-tab" disabled tabindex="-1">Open Forms</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menus" class="tab" role="tabpanel">
+      <div>
+        <div class="menu-groups">
+          <section class="menu-group"><h3 id="menus-data">Database Structure</h3><ul class="list menus" aria-labelledby="menus-data">
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="database">Models</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_model"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>model</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="field">Fields</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model.<wbr>fields</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_fields"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>fields</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="tag">Model Data</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>model.<wbr>data</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_model_data"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>model_<wbr>data</button></div>
+              </li>
+            </ul></section>
+          <section class="menu-group"><h3 id="menus-ui">Views and actions</h3><ul class="list menus" aria-labelledby="menus-ui">
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="view">Views</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>ui.<wbr>view</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_ui_view"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>ui_<wbr>view</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="menus">Menus</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>ui.<wbr>menu</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.grant_menu_access"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>grant_<wbr>menu_<wbr>access</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="window">Actions Window</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>act_<wbr>window</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_action_window"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>action_<wbr>window</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="server">Actions Server</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>server</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_server_action"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>server_<wbr>action</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="printer">Reports</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>actions.<wbr>report</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_action_report"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>action_<wbr>report</button></div>
+              </li>
+            </ul></section>
+          <section class="menu-group"><h3 id="menus-security">Security</h3><ul class="list menus" aria-labelledby="menus-security">
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="security">Record Rules</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>rule</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.action_rule"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>action_<wbr>rule</button></div>
+              </li>
+            </ul></section>
+          <section class="menu-group"><h3 id="menus-automation">Automation and settings</h3><ul class="list menus" aria-labelledby="menus-automation">
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="cron">Crons</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>cron</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_cron_act"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>cron_<wbr>act</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="sliders">Parameters</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>config_<wbr>parameter</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_config_list_action"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>config_<wbr>list_<wbr>action</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="hash">Sequences</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">ir.<wbr>sequence</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-base.ir_sequence_form"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">base.<wbr>ir_<wbr>sequence_<wbr>form</button></div>
+              </li>
+              <li tabindex="-1">
+                <div class="row"><span class="menu-label" data-icon="mail">Mail Templates</span><span class="muted"><button type="button" class="copy mono" tabindex="-1">mail.<wbr>template</button></span><span class="grow"></span><a class="btn" target="_blank" aria-label="Open /odoo/action-mail.action_email_template_tree_all"></a></div>
+                <div class="meta mono"><button type="button" class="copy" tabindex="-1">mail.<wbr>action_<wbr>email_<wbr>template_<wbr>tree_<wbr>all</button></div>
+              </li>
+            </ul></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="perf" class="tab" role="tabpanel">
+      <div class="subview">
+        <div class="subview-bars"></div>
+        <div class="subview-body">
+          <div class="perf-recorder">
+            <div class="row"><span class="pill">Off</span><span></span><span class="grow muted perf-until">profiling allowed until 11:57:26</span><span class="row perf-acts"><span class="help"><button type="button" class="icon-btn help-btn" data-icon="help" data-tip="How Perf works" aria-label="How Perf works" aria-haspopup="dialog" aria-expanded="false" tabindex="-1"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" aria-label="How Perf works"><h4 class="story-title">How Perf works</h4><span>Perf reads Odoo's own profiler. While it records, Odoo saves each request your browser sends (an ir.profile record): its SQL queries and, if you collect them, its Python stacks.</span><ol class="perf-steps"><li>Press Start Profiling.</li><li>Do the slow action on the Odoo page: open the record, save, confirm…</li><li>Come back and press <span class="ic" data-icon="refresh">⟳</span>: the slowest request is on top. Open it to see why.</li></ol><dl class="facts"><div class="fact"><dt>SQL</dt><dd>How many queries the request ran.</dd></div><div class="fact"><dt>Time</dt><dd>How long the server took to answer it.</dd></div><div class="fact"><dt>CPU</dt><dd>Processor time on the server (Odoo 19).</dd></div><div class="fact"><dt>Group by method</dt><dd>Requests of the same model and method together; a route without them, by its path.</dd></div><div class="fact"><dt>Sum of times</dt><dd>A group's requests added up. Not the page's load time: requests run side by side.</dd></div></dl><span class="muted">Needs Settings rights, and the database must allow profiling: Start Profiling asks for how long. Not listed: the panel's own requests, and static files unless you show them.</span></div></span><button type="button" class="btn primary" tabindex="-1">Start Profiling</button></span></div>
+            <div class="row perf-collectors"><span class="muted">Collect:</span><button type="button" class="chip" aria-pressed="true" disabled tabindex="-1">SQL</button><button type="button" class="chip" aria-pressed="true" tabindex="-1">Python stacks</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">QWeb</button></div>
+            <div></div>
+          </div>
+          <div class="toolbar filter-bar"><span class="search" data-icon="search" data-kind="filter"><input type="search" spellcheck="false" autocomplete="off" tabindex="-1" placeholder="Filter requests" aria-label="Filter requests" data-tip="Route, model, method or id" aria-description="Route, model, method or id" aria-keyshortcuts="/"><kbd class="search-key" aria-hidden="true">/</kbd><button type="button" class="icon-btn search-clear" data-icon="close" title="Clear" aria-label="Clear" data-i18n="title,aria-label" tabindex="-1"></button></span><span class="muted">7 requests</span><button type="button" class="chip" aria-pressed="false" tabindex="-1">Group by method</button><button type="button" class="chip" aria-pressed="false" tabindex="-1">Static files (4)</button><select class="perf-select" tabindex="-1"><option>11:56:40 · Mitchell Admin (34)</option><option>11:55:17 · Mitchell Admin (34)</option><option>11:52:26 · Mitchell Admin (34)</option><option>10:49:59 · Mitchell Admin (34)</option><option>10:23:45 · Mitchell Admin (34)</option><option>10:22:02 · Mitchell Admin (34)</option><option>08:36:21 · Mitchell Admin (34)</option><option>Every session</option></select><button type="button" class="chip reload" aria-label="Read the profiles again" data-icon="refresh" tabindex="-1"></button></div>
+          <div class="groups-md showing-detail">
+            <div class="groups-list">
+              <table class="matrix">
+                <thead>
+                  <tr>
+                    <th>Request</th>
+                    <th class="c n">SQL</th>
+                    <th class="c n">Time</th>
+                    <th class="c n">At</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-id="1389" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name">get_views</span><span class="muted"> sale.order</span></div>
+                      <div class="meta">#1389</div>
+                    </td>
+                    <td class="c act n"><span class="pill err">90</span></td>
+                    <td class="c n">96 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1383" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/mail/data</span></div>
+                      <div class="meta">#1383</div>
+                    </td>
+                    <td class="c act n"><span class="pill err">59</span></td>
+                    <td class="c n">48 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1394" class="opens selected" aria-expanded="true" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name">web_read</span><span class="muted"> sale.order</span></div>
+                      <div class="meta">#1394</div>
+                    </td>
+                    <td class="c act n"><span class="pill err">70</span></td>
+                    <td class="c n">42 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1381" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/web/action/load</span></div>
+                      <div class="meta">#1381</div>
+                    </td>
+                    <td class="c n">12</td>
+                    <td class="c n">39 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1396" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/mail/thread/data</span></div>
+                      <div class="meta">#1396</div>
+                    </td>
+                    <td class="c n">43</td>
+                    <td class="c n">31 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1378" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/odoo/orders/7</span></div>
+                      <div class="meta">#1378</div>
+                    </td>
+                    <td class="c n">20</td>
+                    <td class="c n">22 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                  <tr data-id="1395" class="opens" aria-expanded="false" tabindex="-1">
+                    <td class="mx-label">
+                      <div class="row"><span class="name mono">/mail/thread/messages</span></div>
+                      <div class="meta">#1395</div>
+                    </td>
+                    <td class="c n">20</td>
+                    <td class="c n">22 ms</td>
+                    <td class="c n">11:56:41</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="groups-pane" role="region">
+              <div class="pane-back"><button type="button" class="btn" data-icon="back" tabindex="-1">Back</button></div>
+              <div>
+                <div class="group-head">
+                  <div class="row perf-name"><h3 class="row grow"><span class="name">web_read</span><span class="muted"> sale.order</span></h3><span class="help"><button type="button" class="icon-btn help-btn" data-icon="help" data-tip="How to read a request" aria-label="How to read a request" aria-haspopup="dialog" aria-expanded="false" tabindex="-1"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" aria-label="How to read a request"><h4 class="story-title">How to read a request</h4><span>At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest).</span><dl class="facts"><div class="fact"><dt>Time by function</dt><dd>Your modules' functions that took the time, their SQL included. Python is sampled about every 10 ms: its times are approximate.</dd></div><div class="fact"><dt>Lines of code sending queries</dt><dd>The line of an addon, just below the ORM, that sent the queries. Many queries from one line: a loop reading one record at a time.</dd></div><div class="fact"><dt>Repeated queries (N+1?)</dt><dd>The same SQL sent several times. If the count matches the records shown (10 records → 10×), it is an N+1: one query could read them all.</dd></div><div class="fact"><dt>Slowest queries</dt><dd>The queries that took longest: check that their filter and join columns are indexed.</dd></div><div class="fact"><dt>Baseline</dt><dd>Set a request as the baseline, fix the code, profile the action again: the new request shows what changed.</dd></div></dl></div></span></div>
+                  <div class="muted">#1394 · 2026-12-04 11:56:40 Mitchell Admin · /web/dataset/call_kw/sale.order/web_read?</div>
+                  <div class="row"><a target="_blank" class="btn">Flame Graph</a><button type="button" class="chip" tabindex="-1">Set as Baseline</button><button type="button" class="chip danger" tabindex="-1">Delete</button></div>
+                  <div class="row perf-totals"><span class="perf-total"><b>70</b><span class="muted">queries</span></span><span class="perf-total"><b>20 ms</b><span class="muted">in SQL</span></span><span class="perf-total"><b>42 ms</b><span class="muted">total</span></span><span class="perf-total"><b>≈ 22 ms</b><span class="muted">Python</span></span></div>
+                </div>
+                <div class="alert perf-diag err">
+                  <strong>N+1: one query runs 10× in this request</strong>
+                  <div class="row"><button type="button" class="copy perf-loc" tabindex="-1">_<wbr>get_<wbr>rules() base/models/ir_<wbr>rule.<wbr>py:134</button> runs it once per record: read them all at once (recordset, mapped(), read_group…).<pre class="code-plain boxed mono">return self.browse(v for v, in self.env.execute_query(sql))</pre></div>
+                </div>
+                <div class="row perf-time"><span class="perf-key sql">SQL 20 ms</span><span class="perf-split grow" role="img" aria-label="SQL 20 ms, Python ≈ 22 ms"><i class="sql" style="width: 47.6978%;"></i><i class="py" style="width: 52.3022%;"></i></span><span class="perf-key py">Python ≈ 22 ms</span></div>
+              </div>
+            </aside>
+          </div>
+          <div>
+            <div class="row perf-cleanup"><span class="muted">Delete profiles:</span><button type="button" class="chip danger" tabindex="-1">This session (7)</button><button type="button" class="chip danger" tabindex="-1">Mine</button><button type="button" class="chip danger" tabindex="-1">All</button></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="tab" role="tabpanel"><div class="ide" data-dock="side">
+    <div class="ide-editor">
+      <div class="ide-strip"><div class="ide-tabs" role="tablist" aria-label="Language"><button tabindex="-1" type="button" role="tab" aria-selected="true" data-tip="Python: on the server, as a server action" aria-description="Python: on the server, as a server action">console.py</button><button tabindex="-1" type="button" role="tab" aria-selected="false" data-tip="JavaScript: in the page, over call_kw" aria-description="JavaScript: in the page, over call_kw">console.js</button></div><div class="ide-acts"><button tabindex="-1" type="button" class="icon-btn" data-icon="snippets" data-tip="Built-in snippets and the ones you saved for this Odoo" aria-label="Snippets" data-aside="snippets" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="history" data-tip="Inspect recent runs, restore code, or save a run as a snippet" aria-label="History" data-aside="history" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn" data-icon="help" data-tip="Guide: an example to try, what your code has, modes, keys" aria-label="Guide" data-aside="guide" aria-pressed="false"></button><button tabindex="-1" type="button" class="icon-btn ide-dock" data-icon="panel-bottom" data-tip="Below the code when pressed, beside it when not. Or drag the result by its tab bar." aria-label="Result below the code" aria-pressed="false"></button></div></div>
+      <div class="editor">
+    <div class="editor-body" data-lang="python" style="--digits: 2;">
+      <pre class="hl" aria-hidden="true"><div><span class="tok-builtin">record</span>.<span class="tok-prop">order_line</span>.<span class="tok-fn">write</span>({<span class="tok-string">'discount'</span>: <span class="tok-number">10</span>})</div><div class="cur"><span class="tok-kw">return</span> <span class="tok-builtin">record</span>.<span class="tok-fn">read</span>([<span class="tok-string">'amount_untaxed'</span>, <span class="tok-string">'amount_total'</span>])</div></pre>
+      <textarea tabindex="-1" class="code" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" writingsuggestions="false" aria-label="Code">record.order_line.write({'discount': 10})
+return record.read(['amount_untaxed', 'amount_total'])</textarea>
+    <ul class="suggest" role="listbox" aria-label="Suggestions" hidden=""></ul></div>
+  </div>
+      <div class="ide-status"><span class="st writes" data-icon="warning" hidden="" data-tip="Dry run: what the code writes is saved" aria-label="Dry run: what the code writes is saved">Writes are saved</span><span class="st pos" data-tip="Line and column of the caret" aria-label="Line and column of the caret">Ln 2, Col 55</span><span class="st ctx" data-tip="Runs on: sale.order · record #7. Runs as admin (uid 2): their access rights, record rules and companies apply." aria-label="Runs on: sale.order · record #7. Runs as admin (uid 2): their access rights, record rules and companies apply.">sale.order #7</span><span class="st who" data-tip="Runs as admin (uid 2): their access rights, record rules and companies apply." aria-label="Runs as admin (uid 2): their access rights, record rules and companies apply.">admin (uid 2)</span><button tabindex="-1" type="button" class="icon-btn" data-icon="refresh" data-tip="Read the selection again" aria-label="Read the selection again"></button><div class="run-split"><button tabindex="-1" type="button" class="btn primary" data-icon="play" data-tip="Run (⌘/Ctrl+Enter)" aria-label="Run (⌘/Ctrl+Enter)">Run · Dry run</button><button tabindex="-1" type="button" class="btn primary run-mode" aria-haspopup="menu" aria-expanded="false" data-tip="Mode: Dry run" aria-label="Mode: Dry run"><span data-icon="chevron-down" aria-hidden="true"></span></button><div class="menu" popover="" role="menu" aria-label="Mode"><button tabindex="-1" type="button" role="menuitemradio" aria-checked="true"><span>Dry run</span></button><button tabindex="-1" type="button" role="menuitemradio" aria-checked="false"><span>Commit</span></button></div></div></div>
+    </div>
+    <div tabindex="-1" class="splitter ide-sash-h" role="separator" aria-orientation="horizontal" aria-label="Resize the editor"></div>
+    <div class="ide-aside" hidden=""><div class="aside-head"></div><div class="aside-body"></div></div>
+    <div class="ide-panel" aria-live="polite"><div class="ide-result">    <div class="ide-summary" data-fit="line"><div class="subnav ide-ptabs" role="tablist" aria-label="Result"><button tabindex="-1" type="button" role="tab" aria-selected="true">Result</button></div><div class="ide-facts"><div class="ide-sums"><span class="sum ok" data-icon="check">1 row</span><span class="sum">41 ms</span></div><div class="row value-tools"><div class="seg" role="radiogroup" aria-label="Show as"><button tabindex="-1" type="button" role="radio" aria-checked="true" class="on">Table</button><button tabindex="-1" type="button" role="radio" aria-checked="false">JSON</button></div><button tabindex="-1" type="button" class="chip" data-tip="Copy as CSV, Markdown or JSON" aria-label="Copy as CSV, Markdown or JSON" aria-haspopup="menu" aria-expanded="false"><span class="ic" data-icon="copy"></span><span class="ic" data-icon="chevron-down"></span></button><div class="menu" popover="" role="menu" aria-label="Copy"></div><button tabindex="-1" type="button" class="chip icon" data-tip="Download CSV" aria-label="Download CSV" data-icon="download"></button></div></div></div>
+    <div class="result-body" role="tabpanel"><div class="value-box"><div><div class="table-wrap"><table class="result-table"><thead><tr><th data-tip="id" aria-label="id"><span>id</span><span class="muted col-type"></span></th><th data-tip="amount_untaxed" aria-label="amount_untaxed" class="num"><span>amount_untaxed</span><span class="muted col-type">float</span></th><th data-tip="amount_total" aria-label="amount_total" class="num"><span>amount_total</span><span class="muted col-type">float</span></th></tr></thead><tbody><tr><td><span class="num">7</span></td><td class="num"><span class="num">1,535.4</span></td><td class="num"><span class="num">1,535.4</span></td></tr></tbody></table></div></div><pre hidden="">[
+  {
+    "id": 7,
+    "amount_untaxed": 1535.4,
+    "amount_total": 1535.4
+  }
+]</pre></div></div>
+    <div class="result-body prints" role="tabpanel" hidden=""></div>
+    <div class="result-body calls" role="tabpanel" hidden=""></div>
+  </div></div>
+    <div tabindex="-1" class="splitter ide-sash-ed" role="separator" aria-orientation="vertical" aria-label="Resize the editor"></div>
+    <div tabindex="-1" class="splitter ide-sash-aside" role="separator" aria-orientation="vertical" aria-label="Resize the pane"></div>
+    <div tabindex="-1" class="splitter ide-sash-b" role="separator" aria-orientation="horizontal" aria-label="Resize the editor"></div>
+  </div></section>
+  </main>
+  <script>
+    // The demo's only wiring: a tab shows its section; the page that embeds the panel is told (and can ask for one).
+    const tabs = [...document.querySelectorAll('.tabs button')];
+    function show(tab, tell) {
+      for (const b of tabs) { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); }
+      for (const s of document.querySelectorAll('main > .tab')) s.classList.toggle('active', s.id === tab);
+      const main = document.querySelector('main'), focus = document.querySelector(`#${tab} [data-focus]`);
+      // what the tab is shown for comes into sight, clear of the table's sticky head. Not scrollIntoView(): it would also scroll the page that embeds the panel
+      main.scrollTop = focus ? focus.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 44 : 0;
+      if (tell) parent.postMessage({ odooDebugTab: tab }, '*');
+    }
+    for (const b of tabs) b.onclick = () => show(b.dataset.tab, true);
+    for (const d of document.querySelectorAll('details')) d.addEventListener('click', (e) => { if (e.target.closest('summary')) e.preventDefault(); }); // sections stay as drawn
+    addEventListener('message', (e) => {
+      if (e.source !== parent || !e.data) return;
+      if (e.data.tab) show(e.data.tab);
+      if (e.data.theme) document.documentElement.dataset.theme = e.data.theme;
+    });
+    const q = new URLSearchParams(location.search);
+    if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+    if (q.get('tab')) show(q.get('tab'));
+    // The mock's own switches (docs/design/tab-select): ?theme=<name>, ?tab=<name>, ?dir=rtl (Arabic names), ?rail=hidden
+    // (the rail's names hidden: Hide Tab Names pressed). The open tab is the one tab stop, as in the built panel (roving).
+    const AR = { record: 'السجل', view: 'العرض', rpc: 'RPC', security: 'الأمن', translations: 'الترجمات', apps: 'التطبيقات', menus: 'القوائم', perf: 'الأداء', code: 'الكود' };
+    if (q.get('dir') === 'rtl') {
+      document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
+      for (const b of tabs) b.querySelector('span').textContent = AR[b.dataset.tab];
+    }
+    if (q.get('rail') === 'hidden') document.querySelector('#rail-toggle').setAttribute('aria-pressed', 'true');
+    for (const b of tabs) b.tabIndex = b.classList.contains('active') ? 0 : -1;
+  </script>
+</body>
+</html>

@@ -112,17 +112,22 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
   const tableRows = (requests: readonly ProfileRow[]): MxRow[] => requests.map((r) => ({
     id: String(r.id),
     label: [...(s.baseline === r.id ? [pill(_t('baseline'), 'accent')] : []), ...nameNodes(r.name)],
-    sub: `#${r.id}${chosen === 'all' ? ` · ${r.session}` : ''}`,
+    sub: [`#${r.id}`, r.create_date ? r.create_date.slice(11, 19) : '', chosen === 'all' ? r.session : ''].filter(Boolean).join(' · '),
     q: `${r.name} ${r.id}`,
-    cells: [r.sql_count > MANY_SQL ? pill(String(r.sql_count), 'err') : String(r.sql_count),
-      r.duration >= 0.3 ? pill(ms(r.duration), r.duration >= 1 ? 'err' : 'med') : ms(r.duration), // slow: ≥ 300 ms, very: ≥ 1 s
-      ...(cpu ? [ms(r.cpu_duration)] : []), r.create_date ? r.create_date.slice(11, 19) : ''],
+    cells: [r.duration >= 0.3 ? pill(ms(r.duration), r.duration >= 1 ? 'err' : 'med') : ms(r.duration), // slow: ≥ 300 ms, very: ≥ 1 s
+      r.sql_count > MANY_SQL ? pill(String(r.sql_count), 'err') : String(r.sql_count),
+      ...(cpu ? [ms(r.cpu_duration)] : [])],
     open: r.id === s.selected,
     detail: () => { s.selected = r.id; return requestDetail(r, env); },
     choose: (on) => { if (!on) s.selected = null; }, // Back to the list: nothing is opened any more
   }));
-  const heads = ['SQL', _t('Time'), ...(cpu ? ['CPU'] : []), _t('At')];
-  const numeric = heads.map((_, i) => i); // all of them: counts, durations, a time of day
+  const heads = [_t('Time'), 'SQL', ...(cpu ? ['CPU'] : [])]; // the sort first, then what explains it
+  const numeric = heads.map((_, i) => i); // all of them: durations and counts
+  const requests = (list: readonly ProfileRow[], pane?: HTMLElement) => {
+    const table = matrix(_t('Request'), heads, [{ rows: tableRows(list) }], -1, false, pane, numeric);
+    table.classList.add('perf-reqs'); // its own paddings, wrapping and emphasis (panel.css)
+    return table;
+  };
   if (s.grouped) {
     const apply = () => {
       const q = f.input.value.trim().toLowerCase();
@@ -130,7 +135,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
       const groups = groupProfiles(matches);
       f.count(matches.length, rows.length); // the requests, grouped or not
       setHint(md.pane, note(_t('Open a group, then one of its requests.')));
-      md.list.replaceChildren(matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
+      const table = matrix(_t('Method / route'), [_t('Calls'), _t('Sum of times'), _t('Median'), 'SQL'], [{ rows: groups.map((g): MxRow => ({
         id: g.key,
         ...groupLabel(g.name),
         cells: [String(g.count), ms(g.duration), ms(g.median), String(g.sql)],
@@ -138,15 +143,16 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
         choose: (on) => { if (!on) { s.group = null; s.selected = null; } },
         detail: () => {
           s.group = g.key;
-          return box(row(...nameNodes(g.name), text(plural(g.count, N_('%s request'), N_('%s requests')), 'muted')),
-            matrix(_t('Request'), heads, [{ rows: tableRows(g.rows) }], -1, false, undefined, numeric));
+          return box(row(...nameNodes(g.name), text(plural(g.count, N_('%s request'), N_('%s requests')), 'muted')), requests(g.rows));
         },
-      })) }], -1, false, md.pane, [0, 1, 2, 3]));
+      })) }], -1, false, md.pane, [0, 1, 2, 3]);
+      table.classList.add('perf-groups');
+      md.list.replaceChildren(table);
     };
     f.input.addEventListener('input', apply);
     apply();
   } else {
-    const table = matrix(_t('Request'), heads, [{ rows: tableRows(rows) }], -1, false, md.pane, numeric);
+    const table = requests(rows, md.pane);
     md.list.append(table);
     const apply = () => f.count(filterMatrix(table, f.input.value), rows.length);
     f.input.addEventListener('input', apply);
@@ -160,7 +166,7 @@ async function build(page: PageState, odoo: OdooContext, s: PerfState, handed: C
 /** Five aggregate columns leave little room beside the page: keep the model below the method, not competing for it. */
 function groupLabel(name: string): Pick<MxRow, 'label' | 'sub'> {
   const n = requestName(name);
-  return 'method' in n ? { label: [text(n.method, 'name')], sub: n.model } : { label: nameNodes(name) };
+  return 'method' in n ? { label: nameNodes(name).slice(0, 1), sub: n.model } : { label: nameNodes(name) };
 }
 
 /** How to profile, step by step: the empty state, and the tab's help. */

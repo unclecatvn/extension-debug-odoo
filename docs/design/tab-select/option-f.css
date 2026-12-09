@@ -1,0 +1,28 @@
+/* Option F: the word underlined, as the panel's other tabs. Nothing is filled and nothing sits at the row's start: the
+   open tab's name in --fg 600, its icon in --fg, a 2px line of --accent under the name, as wide as the name. It is how
+   the panel already says "open" everywhere else: the sub-tabs over the content (Record, By model…) are a name in --fg
+   600 over the accent's line, the strip under 480px is an icon over it (Primer's UnderlineNav). The sidebar now speaks
+   the same way, one idiom for every tab of the panel. The others --muted; the pointer over one: --hover, as today. In
+   the rail with the names hidden the line sits under the icon, as on the strip.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before); adds a padding to the sidebar's names. The strip
+   (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs button.active { background: none; box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+  /* the line: the bottom of the name's own box (its line box, the descenders' room), so it moves nothing */
+  .tabs button.active > span { box-shadow: inset 0 -2px var(--accent); }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its line says it */
+  .tabs button.active { font-weight: 400; }
+  /* the names hidden: the line under the icon, 16px, as the strip's */
+  body:has(#rail-toggle[aria-pressed=true]) .tabs button.active::after { content: ''; position: absolute; inset-block-end: 4px; inset-inline-start: calc(50% - 8px);
+    width: 16px; height: 2px; background: var(--accent); }
+}
+@media (min-width: 900px) {
+  /* the sidebar: every name's box 4px taller each side, inside the tab's fixed 34px, so the line sits 4px under the
+     descenders, a tab's line and not a link's underline */
+  .tabs button > span { padding-block: 4px; }
+}

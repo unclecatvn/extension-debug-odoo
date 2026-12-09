@@ -116,3 +116,10 @@ test('bodies and answers cut by the recorder are flagged', () => {
   const ok = parseRpc(raw('https://x.com/web/dataset/call_kw/res.partner/read', { jsonrpc: '2.0', params: { model: 'res.partner', method: 'read', args: [[1]] } }))!;
   assert.deepEqual([ok.bodyCut, ok.answerCut], [false, false]);
 });
+
+test('sizeText: the body\'s size in the request\'s status bar', async () => {
+  const { sizeText } = await import('../../../../src/features/rpc/rpc.logic.ts');
+  assert.equal(sizeText(412), '412 B');
+  assert.equal(sizeText(1234), '1.2 kB');
+  assert.equal(sizeText(3_400_000), '3.4 MB');
+});

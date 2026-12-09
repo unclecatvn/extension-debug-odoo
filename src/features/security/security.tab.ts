@@ -9,6 +9,7 @@
 // An AccessError comes from the RPC tab ("Why?"). 18.0 / 19.0: odoo/adapter.ts.
 import { _t } from '../../i18n/i18n.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
+import { setActingAs } from '../../ui/context.ts';
 import { viewShell } from '../../ui/parts.ts';
 import { takeAccessProblem } from '../handoff.ts';
 import type { TabModule } from '../registry.ts';
@@ -69,5 +70,5 @@ export const securityTab: TabModule = {
     };
     draw();
   },
-  reset: forgetAll,
+  reset: () => { forgetAll(); setActingAs(null); }, // the header says it too
 };

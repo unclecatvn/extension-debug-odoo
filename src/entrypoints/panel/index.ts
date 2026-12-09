@@ -1,4 +1,4 @@
-// Panel shell: header (status, Odoo version), tab switching, binding to its tab. Two homes: an iframe inside the Odoo
+// Panel shell: header (status, the open tab's views, Odoo version, who), tab switching, binding to its tab. Two homes: an iframe inside the Odoo
 // page (entrypoints/launcher), bound to the tab it is in; or its own window (?tab=<id>, opened by
 // entrypoints/background/detached-panel.ts), bound to that tab from anywhere, e.g. on a second screen.
 // The debug mode switch and the settings live in the toolbar popup (entrypoints/popup); each tab's content in
@@ -12,6 +12,7 @@ import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
+import { actingAs, onActingAs, onViewsShown, setActingAs } from '../../ui/context.ts';
 import { $, roving } from '../../ui/dom.ts';
 import { clearForms, readJson, writeJson } from '../../ui/form-state.ts';
 import { forgetSearches, slashToSearch } from '../../ui/search.ts';
@@ -47,6 +48,7 @@ const orient = () => tablist.setAttribute('aria-orientation', STRIP.matches ? 'h
 orient();
 STRIP.addEventListener('change', orient);
 WIDE.addEventListener('change', showVersion);
+onActingAs(() => { showWho(); hoist(); }); // refresh() draws it once the context is read
 roving(tablist, '[role=tab]', () => (STRIP.matches ? 'x' : 'y'));
 railBtn.addEventListener('click', () => {
   const on = railBtn.getAttribute('aria-pressed') !== 'true';
@@ -115,6 +117,7 @@ function showTab(name: TabName, render = true) {
   flag(name, '');
   restoreScroll(name);
   if (render) renderActive();
+  hoist();
 }
 
 /** A dot on the tab `name` while it is not the open one, `why` its description (RPC: "New errors"); opening it, or no `why`, clears it. */
@@ -125,24 +128,29 @@ function flag(name: TabName, why: string) {
   if (on) b.setAttribute('aria-description', why); else b.removeAttribute('aria-description');
 }
 
-/** The Odoo version in the header, flagged when the panel can't vouch for it (see odoo/version.ts → Support). */
+/** The Odoo version in the header, flagged when the panel can't vouch for it (see odoo/version.ts → Support); wide, only
+ * the flag (who's tooltip says the version). */
 function showVersion() {
   const box = $('#odoo-version');
   if (!ctx) return box.replaceChildren();
-  const { version, support, adapter, mismatches } = ctx;
+  const { version, support, adapter, mismatches, db, user } = ctx;
   const warnings = [
     support === 'untested' && _t('Odoo %s is untested: using the Odoo %s support, some cards may fail.', version.label, adapter.major),
     support === 'unsupported' && _t('Odoo %s is older than every supported version: some cards may fail.', version.label),
     mismatches.length && _t('This database lacks fields the panel expects for Odoo %s: %s', adapter.major,
       mismatches.map((m) => `${m.model}.${m.field} (${m.usedBy})`).join(', ')),
   ].filter((w): w is string => !!w);
+  if (WIDE.matches && !warnings.length) return box.replaceChildren(); // wide: the version is in who's tooltip, only a warning stays
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
-  // narrow: the number alone, the header line is short of room (its tooltip says Odoo)
+  // narrow: the number alone, the header line is short of room (its tooltip says Odoo, the database and the user)
   const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
   if (warnings.length) p.dataset.icon = 'warning';
-  p.title = warnings.join('\n') || _t('Odoo %s, supported', version.label);
+  p.title = [warnings.join('\n') || _t('Odoo %s, supported', version.label), ...(WIDE.matches ? [] : [`${db} · ${user}`])].join('\n');
   box.replaceChildren(p);
 }
+
+/** The database of the page's Odoo, once detected (a function: refresh() assigns ctx across an await, which narrows a direct read to never). */
+const database = () => ctx?.db;
 
 /** The header status: model (click to copy), record id, view type, action name. */
 function statusParts(): HTMLElement[] {
@@ -160,6 +168,67 @@ function statusParts(): HTMLElement[] {
   return parts;
 }
 
+/** Who and where, at the wide header line's end (narrow: the version's tooltip): the user, "as X" while Security
+ * simulates someone, over the database. Their full text in their tooltips: they ellipsise. */
+function showWho() {
+  $('#who').hidden = !ctx;
+  if (!ctx) return;
+  const as = actingAs(), user = $('#who-user'), acting = $('#who-acting'), db = $('#who-db');
+  user.textContent = ctx.user;
+  user.title = _t('User: %s', ctx.user);
+  acting.hidden = !as;
+  acting.textContent = as ? _t('as %s', as) : '';
+  acting.title = as ? _t('Security is simulating %s', as) : '';
+  db.textContent = ctx.db;
+  db.title = [_t('Database: %s', ctx.db), ...(ctx.support === 'tested' ? [_t('Odoo %s, supported', ctx.version.label)] : [])].join('\n');
+}
+
+// ---------- wide: the open tab's views up in the header line (docs/UI.md → Shell) ----------
+// The sub-nav of the open tab (ui/parts.ts → viewShell) moves into #top-subnav, after the context, while the line has
+// room for it with the model whole; else it keeps its band in the tab. A comment keeps its place there. Only the open
+// tab's views as drawn now are up there: its tab closed, they go back; drawn again, they are let go. Up, they are
+// measured where they are; in their band, a copy of them is tried in the line (nothing in the tab moves to measure).
+// Moved while it holds the focus, the focus stays on the same view (on the tab opened when they closed or went).
+const topViews = $('#top-subnav');
+const brandRow = $('.brand-row');
+let up: { head: HTMLElement; mark: Comment } | null = null;
+const cut = (el: Element) => el.scrollWidth > el.clientWidth + 1;
+/** Does the line hold the views up there (`head`: a copy of them tried there) with nothing cut? While views are up the
+ * model doesn't shrink (panel.css): what is cut once the action's name gave way is the model. */
+function fits(head?: HTMLElement) {
+  const copy = head?.cloneNode(true) as HTMLElement | undefined;
+  if (copy) topViews.append(copy);
+  const ok = !cut(brandRow) && !cut($('#status'));
+  copy?.remove();
+  return ok;
+}
+function hoist() {
+  const focused = document.activeElement instanceof HTMLElement && document.activeElement.closest('.subview-head') ? document.activeElement : null;
+  if (up && !(WIDE.matches && section(active).contains(up.mark) && fits())) {
+    if (up.mark.isConnected) up.mark.replaceWith(up.head); // into its band (its tab maybe closed)
+    else up.head.remove(); // its tab drawn again: these views are gone
+    up.head.querySelector('[role=tablist]')?.removeAttribute('aria-label');
+    up = null;
+  }
+  const head = !up && WIDE.matches ? section(active).querySelector<HTMLElement>('.subview-head') : null;
+  if (head && fits(head)) { // else its band, as narrow
+    const mark = document.createComment('views'); // where it goes back
+    head.replaceWith(mark);
+    topViews.append(head);
+    up = { head, mark };
+    const tab = $(`#tab-${active}`);
+    head.querySelector('[role=tablist]')?.setAttribute('aria-label', _t('Views of %s', tab.getAttribute('aria-label') ?? tab.textContent?.trim() ?? ''));
+  }
+  // moved, it lost the focus: back on it, or on the tab opened when it closed or went; not taken from the Odoo page
+  if (focused && document.activeElement !== focused && document.hasFocus()) {
+    if (topViews.contains(focused) || section(active).contains(focused)) focused.focus({ preventScroll: true });
+    else $(`#tab-${active}`).focus();
+  }
+}
+onViewsShown(() => requestAnimationFrame(hoist)); // the tab's views are drawn before it puts them in its section
+WIDE.addEventListener('change', hoist);
+new ResizeObserver(hoist).observe(brandRow);
+
 let seq = 0; // a slow refresh must not overwrite a newer one (fast navigation, ⟳)
 let observedPage = state; // observations advance before slow Odoo detection commits the rendered state (BFCache too)
 async function refresh() {
@@ -168,6 +237,7 @@ async function refresh() {
   const r = await exec(pageState);
   if (n !== seq) return;
   const next: PageState = r && !isExecError(r) ? r : { ...state, odoo: false, error: r?.error };
+  if (next.origin !== observedPage.origin) setActingAs(null); // Security's user belongs to its Odoo: its tab says it again when opened
   if (next.loadedAt !== observedPage.loadedAt) {
     clearCache(); // another page load: cached reads are stale
   }
@@ -179,12 +249,14 @@ async function refresh() {
   if (n !== seq) return;
   $('#refresh').classList.remove('spin');
   state = next;
-  if (ownWindowOf != null) document.title = state.url ? `Odoo Debug · ${new URL(state.url).host}` : 'Odoo Debug'; // its window's title
+  if (ownWindowOf != null) document.title = state.url ? `Odoo Debug · ${[new URL(state.url).host, database()].filter(Boolean).join(' · ')}` : 'Odoo Debug'; // its window's title
   $('#status').replaceChildren(...statusParts());
   showVersion();
+  showWho();
   rendered.clear();
   restoreScroll(active); // the re-render empties the tab first: keep where it was
   renderActive();
+  hoist(); // the views of the tab drawn again (those drawn later say so: onViewsShown)
 }
 
 // ---------- tabs ----------
@@ -267,10 +339,11 @@ const setDock = (on?: boolean) => {
   }, () => {});
 };
 onLeaveFullScreen(() => { if (full) setFull(false); });
-// Esc leaves full screen, unless closing the menu or in a field holding text; a search field keeps its own Esc
-// (closes its suggestions, clears it, leaves it: ui/search.ts), so the Esc after it, on nothing, leaves full screen
+// Esc leaves full screen, unless closing a menu or a popover (wherever the focus is: the browser closes it) or in a
+// field holding text; a search field keeps its own Esc (closes its suggestions, clears it, leaves it: ui/search.ts), so
+// the Esc after it, on nothing, leaves full screen
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && full && !e.defaultPrevented && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+  if (e.key === 'Escape' && full && !e.defaultPrevented && !document.querySelector(':popover-open:not([popover=manual])') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
 slashToSearch(() => section(active)); // "/" goes to the open tab's first filter
 // 1–9 open the tab in that place (no Ctrl, Alt or ⌘; not while typing in a field, a select or the Code editor), as "/" does

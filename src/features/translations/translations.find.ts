@@ -8,6 +8,7 @@
 //   record     the translated fields of the page's record                → view "Record"
 //   view       the terms of the views building the screen (Settings)     → view "View"
 // Nothing found: said, with what it may be (a code text without translation shows in English).
+import { endPick, focusBack, startPick } from '../pick.ts';
 import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { call } from '../../odoo/rpc.ts';
@@ -37,9 +38,12 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
   r.pick.addEventListener('click', async () => {
     r.pick.disabled = true;
     r.pick.textContent = _t('Click a text on the page… (Esc to cancel)');
+    startPick('translations');
     const got = await exec(pagePickText);
+    endPick('translations');
     r.pick.disabled = false;
     r.pick.textContent = _t('Pick on Page');
+    focusBack(r.pick);
     if (typeof got === 'string' && got) { input.value = got; run(got); }
   });
   body.append(bar.bar, results);
@@ -79,11 +83,18 @@ async function search(q: string, c: TranslationsCtx): Promise<Node> {
   const found = kinds.filter(([, rows]) => rows.length);
 
   const out: (Node | null)[] = found.length
-    ? found.map(([title, rows]) => block(title, [matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true)]))
+    ? found.map(([title, rows]) => block(title, [findTable(rows)]))
     : [note(_t('Not found in %s: maybe untranslated code text, another record\'s data, or joined texts (pick a smaller piece).', lang))];
   if (views === null) out.push(note(_t('Views not searched: reading them needs Settings rights (base.group_system).')));
   if (lang === 'en_US') out.push(note(_t('Your language is English: code texts have no translation. Switch it in Translations › Languages.')));
   return frag(...out);
+}
+
+/** A kind's rows: Find's own tracks on the wide panel (panel.css: table.find), the same in every kind's section. */
+function findTable(rows: MxRow[]) {
+  const table = matrix(_t('Source'), [_t('English (source)'), _t('Where to change it')], [{ rows }], -1, true);
+  table.classList.add('find');
+  return table;
 }
 
 /** The model's field labels and selection values that read `q` in your language, with their English text. */

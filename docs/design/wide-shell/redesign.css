@@ -1,0 +1,101 @@
+/* docs/design/wide-shell: what the proposal adds to src/ui/panel.css (loaded after it by mock.html). Wide panel only:
+   every rule sits in @media (min-width: 900px) or a container query that cannot fire below it, except the one line
+   that hides the new identity block on the narrow panel (where the version's tooltip says it, as today). Tokens only. */
+
+#who, .filter-bar > .show-only { display: none; } /* narrow: the version's tooltip says the database and the user (unchanged) */
+
+@media (min-width: 900px) {
+  /* ---------- the header line: brand | context | the open tab's views ......... version · identity | ⟳ | window ---------- */
+  #odoo-version, #who, #refresh, .brand-row > .win-btns { order: 1; } /* after the spacer: the right side is the environment */
+  .brand-row > .spacer { min-width: 16px; }
+
+  /* the open tab's sub-nav, moved up from its band (index.ts in the plan): a 1px rule before it, its names 20px apart,
+     as tall as the line; the open one's accent line on the header's bottom rule. Empty (a tab without views): nothing */
+  .top-subnav { position: relative; display: flex; flex: none; align-self: stretch; margin-inline-start: 12px; padding-inline-start: 20px; }
+  .top-subnav:empty { display: none; }
+  .top-subnav::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; height: 20px; translate: 0 -50%; border-inline-start: 1px solid var(--line); }
+  .top-subnav .subview-head { position: static; min-height: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+  .top-subnav .subnav { flex-wrap: nowrap; gap: 0 20px; }
+  .top-subnav .subnav button { min-height: 0; height: 100%; font-size: var(--fs-sm); }
+  .top-subnav .subnav button[aria-selected=true] { box-shadow: inset 0 -2px var(--accent); }
+  body.subnav-up .tab.active .subview { --subnav-h: 0px; } /* nothing sticks over the view any more: its bars start at the top */
+
+  /* the context keeps the model whole; the action's name gives way first (as today) */
+  .context { flex: 0 1 auto; }
+
+  /* identity, as Odoo's own user menu in debug mode: the user over the database, at the line's end; "as X" in --warn
+     on the user's line while Security simulates someone */
+  #who { display: grid; justify-items: end; align-content: center; gap: 1px; min-width: 96px; max-width: 280px; margin-inline: 4px 8px; line-height: 1.25; }
+  #who > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who-line1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: var(--fs-sm); color: var(--fg); }
+  .who-line1 > .who-user { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .who-line1 > .who-user::before { content: none; } /* today's "·" between the database and the user */
+  .who-acting { flex: none; padding: 0 6px; border-radius: 4px; color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); font-weight: 600; }
+  .who-db { --ic: 12px; display: inline-flex; align-items: center; gap: 4px; font: var(--fs-xs) var(--mono); color: var(--muted); }
+  .who-db::before { flex: none; }
+
+  /* ---------- Record › About this record: one line of facts, each label over its value (the header says model and id) ---------- */
+  .rec-sum { display: flex; flex-wrap: wrap; gap: 12px 48px; }
+  .rec-sum > .fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rec-sum dt { font-size: var(--fs-xs); color: var(--muted); }
+  .rec-sum dd { margin: 0; font-family: var(--mono); font-size: var(--fs-sm); }
+  .rec-sum dd .pill { font-family: var(--font, inherit); }
+
+  /* Fields' quick filters: still toggle chips (their state in sight, no menu to open), but quiet: no box, muted, after
+     a "Show only" label; pressed, today's tint and tick. Copy as JSON, the bar's one action, at its end */
+  .filter-bar > .show-only { display: inline; margin-inline: 12px 2px; }
+  .filter-bar:has(~ .field-table) > .chip[aria-pressed] { border-color: transparent; background: none; color: var(--muted); padding-inline: 6px; }
+  .filter-bar:has(~ .field-table) > .chip[aria-pressed]:hover { color: var(--fg); background: var(--hover); }
+  .filter-bar:has(~ .field-table) > .chip[aria-pressed=true] { color: var(--accent); background: var(--accent-soft); }
+  .filter-bar:has(~ .field-table) > .chip:not([aria-pressed]) { margin-inline-start: auto; }
+}
+
+/* ---------- Record › Fields, calmer (the table the wide panel draws from a 760px container) ---------- */
+@container (min-width: 760px) {
+  /* three columns: Field (its name, its label under it) | Value (one line; whole in the row opened) | Definition (type,
+     relation, the attributes that differ from Odoo's default, a lock when groups= restricts it) */
+  :is(.field-table.calm > li:not([hidden]), .toolbar:has(~ .field-table.calm) > .list-head) {
+    grid-template-columns: minmax(200px, min(26%, 320px)) minmax(0, 1fr) minmax(240px, min(34%, 440px)); column-gap: 24px; }
+  .field-table.calm > li:not([hidden]) { grid-template-rows: auto; align-items: baseline; padding-block: 7px; }
+  .field-table.calm > li > .row > .fx-name { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; }
+  .fx-label { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .field-table.calm .value-cell { grid-area: 1 / 2; justify-self: stretch; min-width: 0; } /* the track's width, not its value's: a long one ends in … */
+  .field-table.calm .value-cell > .grow { min-width: 0; }
+  .field-table.calm .row .val { display: block; -webkit-line-clamp: unset; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-sm); }
+  .field-table.calm .val.none { color: var(--line); }
+  .field-table.calm > li > .row > .fx-def { grid-area: 1 / 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0;
+    font: var(--fs-xs) var(--mono); color: var(--muted); }
+  .fx-type { color: var(--fg); }
+  .fx-rel::before { content: '→ '; }
+  .fx-lock { --ic: 12px; align-self: center; color: var(--info); }
+  /* the definition line of today (describeField) only in the row opened, under Definition; the value whole under Value */
+  .field-table.calm > li:not(.open) > .meta { display: none; }
+  .field-table.calm > li > .meta { grid-area: 2 / 3; margin-top: 6px; padding: 0; border: 0; }
+  .field-table.calm > li > .detail { grid-area: 2 / 2; margin-top: 6px; }
+  .field-table.calm > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
+  .toolbar:has(~ .field-table.calm) > .list-head > span { padding-inline-start: 0; border-inline-start: 0; }
+}
+
+@media (min-width: 900px) {
+  /* ---------- Security › Record: the rule opened in the aside, under To allow it (marksTable's pane) ---------- */
+  .rule-pane .pane-title { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+  .rule-pane .pane-title > .name { font-family: inherit; font-size: var(--fs-md); }
+  .rule-pane .pane-title > .muted { font-size: var(--fs-xs); }
+  .rule-pane .rule-detail { gap: 10px; }
+  .rule-pane .kv-line { grid-template-columns: 96px minmax(0, 1fr); }
+  .rule-pane .kv-line code { font-size: var(--fs-sm); }
+  .rule-pane .note { margin: 16px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: var(--fs-xs); }
+
+  /* ---------- Translations › Languages: the active ones beside the ones to activate (an index of names, in columns) ---------- */
+  .langs-split td.c .row { flex-wrap: nowrap; justify-content: flex-end; } /* Update and Use on one line */
+  .langs-split .split-main { flex: 0 1 auto; }
+  .langs-off thead { display: none; }
+  .langs-split table.matrix.langs-off, .langs-off tbody { display: block; width: 100%; min-width: 0; margin: 0; }
+  .langs-off tbody { columns: 280px; column-gap: 0; }
+  .langs-off tr { display: flex; align-items: center; gap: 8px; break-inside: avoid; padding-inline-end: 16px; box-shadow: inset 0 -1px var(--line); }
+  .langs-off tr > td { display: block; padding-block: 6px; border: 0; background: none; }
+  .langs-off tr > td:first-child { flex: 1; min-width: 0; }
+  .langs-off .mx-text > .row { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .langs-off .chip { border-color: transparent; background: none; color: var(--accent); font-weight: 600; }
+  .langs-off .chip:hover { border-color: var(--line); background: var(--hover); }
+}

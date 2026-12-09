@@ -1,0 +1,28 @@
+/* Option D: Odoo's own selection, solid. The open tab is a square row the column's whole width, filled with --accent,
+   its name and icon in --on-accent (the pair check:ui already holds at 4.5:1 in every theme). It is how Odoo marks the
+   one chosen item where it is not a tint: its nav pills are square and solid in the brand colour with white text
+   (web/static/src/scss/bootstrap_overridden.scss:228-230, Odoo 18 and 19), and the panel's light accent is Odoo's
+   purple. A native list's selection, not a template's: no tint, no radius, no stripe. The pointer over another tab:
+   --hover, the same square row, neutral. The keyboard's ring on the open tab turns --on-accent, 2px in: --focus is the fill.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the tabs' radius, the column's padding.
+   The strip (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs button { border-radius: 0; }
+  .tabs button.active { color: var(--on-accent); background: var(--accent); box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+  /* the keyboard's ring: --focus is the fill here, so the ring takes the name's colour, 2px inside the fill (on the
+     fill's edge it would touch the column and read as the column: no ring at all) */
+  .tabs button.active:focus-visible { outline-color: var(--on-accent); outline-offset: -4px; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  .tabs { align-items: stretch; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 6px; } /* 68px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: the fill says it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { padding-inline: 0; }
+  .tabs button { padding-inline: 16px; } /* the icon where it was: 16px from the side, under the brand's mark */
+}

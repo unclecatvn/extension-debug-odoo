@@ -1,7 +1,7 @@
 // A tab's sections and filtered lists. Markup in components.tpl.html, styles in panel.css (.section, .toolbar).
 import { errBox, loading, tpl, type Wait } from './components.ts';
 import { readJson, writeJson } from './form-state.ts';
-import { stickyAbove } from './lists.ts';
+import { barsOver } from './lists.ts';
 
 /** What a section shows: built when it opens (may be async); a failure shows its error in that section only. */
 export type Builder = () => Node | null | undefined | Promise<Node | null | undefined>;
@@ -55,14 +55,21 @@ type Child = Node | null | undefined | false;
 /**
  * A section (docs/UI.md → Components, Section): its title line (the title in the accent, a muted `note` beside it), a
  * rule, its body holding `nodes`. Without a title, its body alone (an answer, a list heading a view of sections). A
- * block on the narrow panel, a band on the wide one (panel.css). It doesn't fold: part() does.
+ * block on the narrow panel, a band on the wide one (panel.css). It doesn't fold: part() does. `tools(…)` puts its
+ * action at the end of its title line (a `.btn`, when it last ran just before it: System's Check Again), in place of the
+ * last ones.
  */
 export function section(title: string, nodes: readonly Child[] = [], note = '') {
   const r = tpl('section', { root: HTMLElement, head: HTMLDivElement, title: HTMLHeadingElement, note: HTMLSpanElement, body: HTMLDivElement }).refs;
   if (title) { r.title.textContent = title; stickHead(r.root, r.head); } else r.head.remove();
   if (note) r.note.textContent = note; else r.note.remove();
   r.body.append(...nodes.filter((n): n is Node => !!n));
-  return r;
+  return { ...r, tools(...tools: Node[]) {
+    r.head.querySelector(':scope > .section-tools')?.remove();
+    const { box } = tpl('section-tools', { box: HTMLDivElement }).refs;
+    box.append(...tools);
+    r.head.append(box);
+  } };
 }
 
 /** A section's title line stays in sight while its body scrolls by: under the sticky bar above the section if there is
@@ -73,12 +80,7 @@ function stickHead(root: HTMLElement, head: HTMLElement) {
   const watched = new Set<Element>();
   const measure = () => {
     if (!root.isConnected) return;
-    let top = 0; // the bars over it, each under the one above it (their own tops may not be measured yet this frame)
-    for (let bar = stickyAbove(root), above; bar; bar = above) {
-      above = stickyAbove(bar);
-      top += bar.getBoundingClientRect().height - (above ? parseFloat(getComputedStyle(bar).borderTopWidth) : 0); // its rule over the one above's: one line
-      if (!watched.has(bar)) { watched.add(bar); watch(bar, measure); }
-    }
+    const top = barsOver(root, (bar) => { if (!watched.has(bar)) { watched.add(bar); watch(bar, measure); } });
     root.style.setProperty('--head-top', `${top}px`);
     root.style.setProperty('--body-top', `${top + head.getBoundingClientRect().height}px`);
   };

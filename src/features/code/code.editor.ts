@@ -56,13 +56,6 @@ export function codeEditor(value: string, label: string, lang: Lang): Editor {
   const base = editor(value, label, (text) => tokenize(text, current));
   const ed: Editor = Object.assign(base, { lang, setLang(l: Lang) { current = ed.lang = l; base.body.dataset.lang = l; base.refresh(); } }); // data-lang: its indent unit (panel.css)
   base.body.dataset.lang = lang;
-  // focused with Tab (its keyup lands here, its keydown did not): a ring until a click or a key typed (panel.css)
-  let arrived = false;
-  const ring = (on: boolean) => base.root.toggleAttribute('data-kbd', on);
-  base.ta.addEventListener('focus', () => { arrived = true; });
-  base.ta.addEventListener('keydown', () => { arrived = false; ring(false); });
-  base.ta.addEventListener('keyup', (ev) => { if (arrived && ev.key === 'Tab') ring(true); arrived = false; });
-  for (const type of ['pointerdown', 'blur']) base.ta.addEventListener(type, () => { arrived = false; ring(false); });
   return ed;
 }
 

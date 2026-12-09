@@ -10,6 +10,14 @@
 <template data-tpl="icon">
   <span class="ic" data-ref="ic"></span>
 </template>
+<!-- A person (components.ts → avatar, identity): initials in a disc, as Odoo's default avatar; as a button, the name, its
+     tags, a muted line of facts and ▾ (Security's user bar: the user, the user compared). -->
+<template data-tpl="avatar">
+  <span class="avatar" aria-hidden="true" data-ref="avatar"></span>
+</template>
+<template data-tpl="identity">
+  <button type="button" class="ident" data-ref="button"><span data-ref="avatar"></span><span class="ident-name" data-ref="name"></span><span class="ident-meta" data-ref="meta"></span><span class="caret" data-icon="chevron-down" aria-hidden="true"></span></button>
+</template>
 
 <!-- Nothing to show, and why. -->
 <template data-tpl="empty">
@@ -87,6 +95,10 @@
 <template data-tpl="table-pane">
   <div class="groups-md" data-ref="root"><div class="groups-list" data-ref="list"></div><aside class="groups-pane" data-ref="pane"></aside></div>
 </template>
+<!-- A pane in a view's aside, for a row of a table in its main column (lists.ts → asidePane). -->
+<template data-tpl="aside-pane">
+  <div class="pane" data-ref="pane"></div>
+</template>
 <!-- A view's main column and its aside (sections.ts → split): what explains or fixes the answer, beside its tables. -->
 <template data-tpl="split">
   <div class="split" data-ref="root"><div class="split-main" data-ref="main"></div><aside class="split-aside"><div class="split-inner" data-ref="inner"></div></aside></div>
@@ -104,7 +116,12 @@
   <ul class="suggest" role="listbox" data-ref="list" hidden></ul>
 </template>
 <template data-tpl="search-option">
-  <li role="option" aria-selected="false" data-ref="item"><span class="name" data-ref="name"></span><span class="muted" data-ref="meta"></span></li>
+  <li role="option" aria-selected="false" data-ref="item"><span class="name" data-ref="name"></span><span class="muted" data-ref="meta"></span><span class="muted option-end" data-ref="end"></span></li>
+</template>
+<!-- An inline pick's suggestions (search.ts, PickSearch.inline): in the flow under its field, a caption over the list
+     while nothing is typed (what it lists then: Recent); the caption's text set by the code. -->
+<template data-tpl="search-inline">
+  <div class="pick-inline" data-ref="root"><div class="pick-caption" data-ref="caption" hidden></div></div>
 </template>
 <template data-tpl="search-hit">
   <b data-ref="hit"></b>
@@ -149,6 +166,11 @@
   <div class="editor code-view" data-ref="root">
     <div class="editor-body" role="region" tabindex="0" data-ref="body"><pre class="hl" data-ref="paint"></pre><p class="code-more" hidden data-ref="more"></p></div>
   </div>
+</template>
+<!-- A value's JSON as code under its head line (code-view.ts → jsonBlock), as the Code result's line: its name, how many
+     keys or items, Copy at its end (added by the code); the code (code-view) after the line. -->
+<template data-tpl="json-block">
+  <div class="json-block" data-ref="root"><div class="ide-summary"><span class="json-title" data-ref="title"></span><div class="ide-facts"><div class="ide-sums" data-ref="sums"></div><div class="row value-tools" data-ref="tools"></div></div></div></div>
 </template>
 <template data-tpl="hl-line">
   <div data-ref="line"></div>
@@ -199,6 +221,10 @@
 <!-- A section (sections.ts → section): its title line (its title, a muted note beside it), then its body. -->
 <template data-tpl="section">
   <section class="section" data-ref="root"><div class="section-head" data-ref="head"><h3 data-ref="title"></h3><span class="section-note" data-ref="note"></span></div><div class="section-body" data-ref="body"></div></section>
+</template>
+<!-- A section's action at the end of its title line (sections.ts → section().tools): its button, when it last ran before it. -->
+<template data-tpl="section-tools">
+  <div class="section-tools" data-ref="box"></div>
 </template>
 <!-- A section that folds (sections.ts → part, block), by its title line: its title, a one-line summary, its tools
      (segmented control, search), which work folded too and don't fold it. -->

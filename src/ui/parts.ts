@@ -3,6 +3,7 @@
 // search.ts). Markup in components.tpl.html, styles in panel.css.
 import { N_, _t, plural } from '../i18n/i18n.ts';
 import { marks, tpl } from './components.ts';
+import { viewsShown } from './context.ts';
 import { roving } from './dom.ts';
 import { searchField, type SearchField, type TextSearch } from './search.ts';
 import { tip } from './tooltip.ts';
@@ -134,7 +135,7 @@ export function subnav<V extends string>(views: readonly [V, string][], current:
  * stay whatever the view (Security's user bar), then `body`, the view, emptied before another is drawn: `o.render[v]`
  * with `o.ctx`, the view kept in `o.state.view`. `show()` draws the view kept, or `o.fallback` when it isn't one of
  * `views`. The sub-nav sticks; what sticks under it (a filter bar, a pane) starts at its height, which changes when it
- * wraps (--subnav-h, panel.css).
+ * wraps (--subnav-h, panel.css), and is 0 while the shell holds it in the header line (wide: ui/context.ts → viewsShown).
  */
 export function viewShell<V extends string, C>(views: readonly [V, string][],
   o?: { state: { view: V | null }; render: Record<V, (body: HTMLElement, c: C) => void>; ctx: C; fallback: V }) {
@@ -143,7 +144,8 @@ export function viewShell<V extends string, C>(views: readonly [V, string][],
   const show = (v: V) => { o!.state.view = v; o!.render[v](r.body, o!.ctx); };
   if (views.length && shown) {
     r.head.append(subnav(views, shown, (v) => { r.body.replaceChildren(); show(v); }));
-    new ResizeObserver(() => r.root.style.setProperty('--subnav-h', `${r.head.offsetHeight}px`)).observe(r.head);
+    new ResizeObserver(() => r.root.style.setProperty('--subnav-h', `${r.root.contains(r.head) ? r.head.offsetHeight : 0}px`)).observe(r.head);
+    viewsShown();
   } else r.head.remove();
   return { root: r.root, bars: r.bars, body: r.body, show: () => { if (shown) show(shown); } };
 }

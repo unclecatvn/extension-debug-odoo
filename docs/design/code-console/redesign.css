@@ -1,0 +1,134 @@
+/* Code tab, redesign (docs/design/code-console): only what the redesign adds to src/ui/panel.css or changes in it.
+   Tokens only, the spacing scale only; what replaces panel.css's two "Code tab" blocks once agreed.
+   The console's DOM changes little (code.tpl.html, code.tab.ts): no card around it; Run leaves .console-acts and follows
+   the mode (.console-run); "Runs on" says the record, not the model the header already names; the value's tools move
+   into the result's head line. */
+
+/* ---------- both widths ---------- */
+/* the result's head: the outcome, its time, how many rows, then the value's tools at the line's end. "Python" (the editor
+   says it) and the dry-run sentence (the tag's tooltip, and the guide) are gone: one line, said once */
+#code .result-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  margin: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+#code .result-head > .value-tools { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin-inline-start: auto; }
+#code .result-head .seg button { padding: 2px 8px; min-height: 24px; }
+#code .result-head .chip { padding: 1px 8px; font-size: var(--fs-xs); }
+#code .result-head .chip.icon { display: inline-grid; place-items: center; width: 24px; padding: 0; } /* ⤓ alone: Download CSV in its tooltip */
+#code .result-head .chip.icon::before { margin: 0; }
+#code .result-head .chip > [data-icon]::before { margin: 0; } /* Copy's chevron: a menu of CSV, Markdown, JSON */
+#code .result-head .chip > [data-icon] { display: inline-flex; margin-inline-start: 2px; color: var(--muted); }
+#code .output > .value-box { margin: 0; }
+#code .console-screen .mono { font-size: var(--fs-xs); } /* "record #7" at the line's size (it was a size bigger than "Runs on:") */
+#code .output > .prints { margin: 12px 0 0; }
+#code .output > .alert { margin: 12px 0 0; }
+#code .output > .alert .chip { font-size: var(--fs-xs); padding: 1px 8px; }
+#code .output > .alert pre { margin-top: 4px; background: var(--surface); font-size: var(--fs-xs); }
+
+/* the table: no box of its own (it was a bordered box in a bordered box); the head row tinted as a list's head; a column's
+   type only when it says more than its name ("id", not "id id"); a value in the code font, at the text's size */
+#code .output .table-wrap { margin: 0; border: 0; border-radius: 0; max-height: none; }
+#code .result-table th { background: color-mix(in srgb, var(--fg) 3%, var(--surface)); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; }
+#code .result-table th .col-type { font-weight: 400; }
+#code .result-table td { font-family: var(--mono); font-size: var(--fs-sm); }
+#code .result-table :is(th, td) { padding: 6px 8px; }
+
+/* ---------- the editor: a code view, not a form field ----------
+   No gutter band and no rule beside the numbers: the numbers alone, muted, at the end of their column, 16px from the code;
+   the line the caret is on (while the editor has focus) tinted, its number in --fg, as in VS Code and GitHub's code view.
+   Lines do not wrap: a long one scrolls sideways inside the editor (the textarea and its painted copy both white-space:
+   pre, their scrollLeft kept equal as scrollTop is: ui/editor.ts). A wrapped line went on at column 0 under the code;
+   a hanging indent would need text-indent: each-line hanging on the textarea, which Chrome ignores there (tried: every
+   line after the first is indented, not the continuations), so the two layers would part. The numbers stick to the
+   start when the code scrolls (an inline-block in the line's own padding: no flex, which would drop the spaces between
+   tokens). Colours: three hues, as GitHub's light theme has them: keywords --kw, literals (strings, numbers) --ok,
+   a call --info; names (record, env, a field) in the text's colour, none in bold; comments muted. */
+:root { --tint: color-mix(in srgb, var(--fg) 3%, var(--surface)); } /* new token: the current line (the head of a table is the same mix today) */
+#code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 28px); background: none; border-radius: 0; font-size: var(--fs-sm); line-height: var(--lh-code); }
+#code .editor-body pre.hl, #code textarea.code { padding-block: 12px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+#code .editor-body pre.hl { padding-inline: 0; scrollbar-gutter: auto; } /* no wrapping: its width no longer has to match the textarea's, and the current line's tint reaches the edge */
+#code textarea.code { padding-inline: var(--gut) 16px; scroll-padding-inline: var(--gut) 16px; overflow: auto; scrollbar-width: thin; } /* scrolled to, the caret stays clear of the numbers */
+#code .editor-body pre.hl > div { width: max-content; min-width: 100%; min-height: 0; padding-inline: 0 16px; }
+#code .editor-body pre.hl > div::before { position: sticky; inset-inline: 0 auto; display: inline-block; width: var(--gut);
+  padding-inline: 12px 16px; box-sizing: border-box; text-align: end; color: var(--muted); background: var(--surface); }
+#code .editor:focus-within pre.hl > div.cur, #code .editor:focus-within pre.hl > div.cur::before { background: var(--tint); }
+#code .editor:focus-within pre.hl > div.cur::before { color: var(--fg); }
+#code textarea.code::placeholder { color: var(--muted); font-style: normal; white-space: pre-wrap; }
+#code .editor-body :is(.tok-builtin, .tok-prop) { color: inherit; font-weight: 400; }
+#code .editor-body .tok-fn { color: var(--info); }
+#code .editor-body .tok-number { color: var(--ok); }
+#code .editor-body .tok-comment { color: var(--muted); font-style: italic; }
+/* the line an error names: its number and a tint (Go to Line still selects it) */
+#code .editor-body pre.hl > div.err-line, #code .editor-body pre.hl > div.err-line::before { background: var(--err-soft); }
+#code .editor-body pre.hl > div.err-line::before { color: var(--err); font-weight: 600; }
+
+/* ---------- narrow: one column on the canvas, no card around the console ----------
+   language and the asides · the editor, as tall as its code (5 lines at least) · the mode and Run, side by side · what it
+   runs on · the result, a card. The aside opens under the bar, over the editor it fills. */
+@media (max-width: 899.98px) {
+  #code.active { display: block; height: auto; padding: 8px 8px 12px; }
+  #code .console { display: flex; flex-flow: row wrap; align-items: center; gap: 8px; }
+  #code .console-bar { display: contents; }
+  #code .console-bar::after { content: none; }
+  #code .console-lang { order: 1; }
+  #code .console-acts { order: 2; margin-inline-start: auto; }
+  #code .console > .code-help { order: 3; flex: 1 1 100%; }
+  /* a field on the canvas, one calm block as the result's card under it: the surface, the field's edge (3:1), the
+     card's corners; the focus ring only on focus. Writing: the edge in --warn, two pixels, all round */
+  #code .console > .editor { order: 4; flex: 1 1 100%; min-width: 0; min-height: 0; overflow: clip; background: var(--surface); border-radius: 12px; }
+  #code .console.writes-on > .editor { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+  #code .console-mode { order: 5; }
+  #code .console-bar > .check { order: 6; }
+  #code .console-run { order: 7; margin-inline-start: auto; }
+  #code .console > .console-screen { order: 8; flex: 1 1 100%; margin-top: -4px; }
+  #code .console > .output { order: 9; flex: 1 1 100%; min-height: 0; margin-top: 4px; padding: 0; overflow: clip;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  #code textarea.code { field-sizing: content; min-height: calc(5lh + 24px); max-height: 50vh; } /* 2 lines of code: 5 lines of editor, not 25 */
+  #code .result-head { padding: 8px 12px; }
+  /* two lines in the card: the outcome, then the value (how many rows, its tools at the end) */
+  #code .result-head:has(> .count)::after { content: ''; order: 1; flex-basis: 100%; }
+  #code .result-head > :is(.count, .value-tools) { order: 2; }
+  #code .output > :is(.prints, .alert) { margin-inline: 12px; }
+  #code .output > :last-child:not(.value-box) { margin-bottom: 12px; }
+  #code .result-table :is(th, td):first-child { padding-inline-start: 12px; }
+  #code .result-table :is(th, td):last-child { padding-inline-end: 12px; }
+  #code .result-table tr:last-child td { border-bottom: 0; }
+}
+
+/* ---------- wide: one surface, panes ----------
+   one bar (how it runs and Run, together at the start; the asides at the end, over the column they open), then panes side
+   by side, one line between them the whole height: the editor | the result | the aside when open. Each pane has a head
+   line of the same height, one rule under all three: what it runs on | the outcome and the value's tools | the aside's own. */
+@media (min-width: 900px) {
+  #code .console { display: grid; gap: 0; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+  #code .console:has(> .code-help:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px; }
+  #code .console > .console-bar { grid-area: 1 / 1 / 2 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
+    padding: 8px 24px; border-bottom: 1px solid var(--line); }
+  #code .console-acts { margin-inline-start: auto; }
+  #code .console > .console-screen { grid-area: 2 / 1; min-height: 44px; margin: 0; padding: 8px 24px; border-bottom: 1px solid var(--line);
+    border-inline-end: 1px solid var(--line); }
+  #code .console > .editor { grid-area: 3 / 1; min-height: 0; border: 0; border-radius: 0; border-inline-end: 1px solid var(--line); background: var(--surface); }
+  #code .console > .editor:focus-within { outline-offset: -2px; } /* the ring inside the pane: nothing clips it */
+  /* the result: under its head line, beside the editor from the top. Both :has() cases spelled out: they replace
+     panel.css's grid placements, which say whether the guide is open */
+  #code .console:is(:has(> .code-help[hidden]), :has(> .code-help:not([hidden]))) > .output { grid-area: 2 / 2 / 4 / 3; min-height: 0; overflow: auto;
+    margin: 0; padding: 0 0 24px; border: 0; border-radius: 0; }
+  #code .console:is(:has(> .code-help[hidden]), :has(> .code-help:not([hidden]))) > .code-help { grid-area: 2 / 3 / 4 / 4; min-height: 0; overflow: auto;
+    margin: 0; padding: 0; border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; }
+  #code .console:has(> .code-help[hidden]):has(> .output:empty) > :is(.editor, .console-screen) { grid-column: 1 / -1; border-inline-end: 0; } /* nothing run yet */
+  #code .result-head { min-height: 44px; padding: 8px 24px; }
+  #code .output > :is(.prints, .alert) { margin-inline: 24px; }
+  /* a table of rows is as wide as its columns need, 24px in, a rule over and under it, no side (docs/UI.md → Tables) */
+  #code .output .value-box { padding: 16px 24px 0; }
+  #code .output .table-wrap { width: fit-content; max-width: 100%; border-top: 1px solid var(--line); }
+  #code .result-table { width: auto; min-width: 280px; }
+  #code .result-table :is(th, td) { padding-inline: 12px; }
+  #code .result-table td.num, #code .result-table th.num { padding-inline-start: 24px; }
+  /* writing: a line of --warn over the editor (narrow: its edge, 2px all round), and Run red */
+  #code .writes-on > .editor { box-shadow: inset 0 2px var(--warn); }
+  /* the aside: its head line, then its rows as a list's, 24px in */
+  #code .aside-head { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 8px 24px; border-bottom: 1px solid var(--line); }
+  #code .code-help .snippets-list { gap: 0; }
+  #code .code-help .snippet { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 8px 24px; border-bottom: 1px solid var(--line); }
+  #code .code-help .snippet > .grow { grid-column: 1; white-space: normal; font-size: var(--fs-xs); }
+  #code .code-help .snippet > .chip { grid-area: 1 / 2 / 3; align-self: center; }
+  #code .code-help .snippet-name { justify-self: start; text-align: start; white-space: normal; }
+}

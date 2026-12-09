@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab đang mở ở thanh bên: bảy phương án</title>
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<style>
+  /* the gallery is a page, not the panel: panel.css for its tokens and type, its layout undone */
+  html, body { height: auto; overflow: auto; }
+  body { display: block; padding: 24px 32px 48px; background: var(--bg); }
+  h1 { margin: 0 0 8px; font-size: var(--fs-md); }
+  h2 { margin: 48px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-md); }
+  h2 a { margin-inline-start: 8px; font-weight: 400; font-size: var(--fs-sm); color: var(--accent); }
+  h3 { margin: 24px 0 8px; font-size: var(--fs-sm); }
+  p, li { max-width: 820px; margin: 0 0 6px; }
+  ul { margin: 0 0 8px; padding-inline-start: 16px; }
+  .row-of { display: flex; flex-wrap: wrap; gap: 24px; align-items: start; }
+  figure { margin: 0; }
+  figure img { display: block; height: auto; border: 1px solid var(--line); background: var(--surface); }
+  figcaption { max-width: 320px; margin-top: 4px; font-size: var(--fs-xs); color: var(--muted); }
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, 258px); gap: 12px; }
+  .themes figcaption { margin-top: 2px; }
+  pre { max-width: 1100px; max-height: none; margin: 8px 0 12px; padding: 12px 16px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font-size: var(--fs-xs); }
+  table { margin: 8px 0 12px; background: var(--surface); border: 1px solid var(--line); border-collapse: collapse; }
+  th, td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+  th { max-width: 140px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  th.mark { color: var(--fg); }
+  td.num { text-align: end; font-variant-numeric: tabular-nums; }
+  td.low { color: var(--err); font-weight: 600; }
+  tr.min td { font-weight: 600; }
+  tr.min span { font-size: var(--fs-xs); font-weight: 400; color: var(--muted); }
+  .summary td { max-width: 360px; }
+  .links { font-size: var(--fs-xs); color: var(--muted); }
+  .side figcaption { max-width: none; }
+  .links a, p a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <h1>Tab đang mở ở thanh bên: bảy phương án</h1>
+  <p>Chủ dự án xem thanh bên của panel rộng (Security đang mở) và thấy kiểu "đang chọn" của nó "quá AI". Hôm nay tab mở là một viên bo 4px nằm lọt trong cột, nền <code>--accent-soft</code> (màu nhấn pha nhạt), một vạch <code>--accent</code> 3px dán ở mép đầu bên trong viên, tên 600, icon màu nhấn. Viên tô màu nhạt có vạch màu ở đầu chính là mẫu mặc định của các dashboard dựng từ shadcn hay template Tailwind: mắt nhận ra "template" trước khi nhận ra "tab".</p>
+  <p>Ba phương án dưới đây bỏ cả viên bo lẫn nền màu nhấn, và mỗi cái nói "tab nào đang mở" theo một cách riêng: <b>A</b> bằng hình (tab nối liền với trang nó mở), <b>B</b> bằng chữ và một đường kẻ ở mép ngoài của cột, <b>C</b> bằng một bậc nền trung tính.</p>
+  <p><b>Vòng hai (D–G).</b> Xem A, B, C xong, chủ dự án hỏi: còn phương án nào khác không? Bốn hướng mới, khác hẳn A/B/C chứ không phải biến thể của chúng: <b>D</b> một hàng đặc màu nhấn, vuông, đúng cách Odoo chọn khi nó không pha màu (pill vuông của Odoo); <b>E</b> trang chỉ vào tab: đường kẻ của cột gập thành một khía nhỏ màu của trang, mũi nhọn vào tab đang mở; <b>F</b> gạch dưới tên, đúng cách panel đã nói "đang mở" ở mọi chỗ khác (tab con trên nội dung, dải tab dưới 480px); <b>G</b> đảo màu: hàng đặc màu chữ, chữ màu cột, như vùng chọn của terminal. Panel nằm trên trang Odoo nên trước hết: Odoo 18/19 tự đánh dấu mục đang chọn ra sao (<a href="#odoo">bên dưới</a>). Các hướng đã thử và bỏ: <a href="#dropped">ở cuối</a>; xếp hạng cả bảy: <a href="#choice">Đề xuất</a>.</p>
+  <p>Cách làm: mỗi trang (<a href="today.html">today.html</a>, <a href="option-a.html">option-a.html</a> … <a href="option-g.html">option-g.html</a>) là DOM của panel đúng như website đang cho xem (<code>website/panel/index.html</code>), stylesheet thật <code>src/ui/panel.css</code>, rồi <code>option-x.css</code> chỉ chứa các rule sẽ thay vào panel.css. Tham số: <code>?theme=</code>, <code>?tab=</code>, <code>?dir=rtl</code> (tên tab tiếng Ả Rập), <code>?rail=hidden</code>. Ảnh chụp bằng Puppeteer, deviceScaleFactor 2; bấm vào ảnh để xem cỡ thật.</p>
+  <p>Đã kiểm, cho cả bảy (vòng hai bằng đúng các script của vòng một): chỉ token (A và E thêm <code>--rule-x</code>, C thêm <code>--select</code>, đều trong <code>:root</code>; D, F, G không thêm token nào); <code>check:ui</code> chạy trên panel.css + từng option: 0 cặp dưới mức, 0 giá trị lệch thang, 0 màu viết ngoài <code>:root</code>. Bán kính 0 (vuông) hoặc giữ 4px của hôm nay. Vòng focus giữ nguyên, trừ trên tab mở của D và G (đổi màu, lùi vào 2px: xem từng phương án). Không tab nào xê dịch khi đổi tab mở: đo hộp của 9 tab khi mở lần lượt từng tab, ở 10 ngôn ngữ của <code>static/i18n</code> × 3 bề rộng (1200, rail 700, rail tên ẩn). Phải sang trái bằng thuộc tính logic. Dải tab dưới 480px giữ nguyên: so từng pixel với hôm nay ở 420px và 340px, sáng và One Dark Pro, trái sang phải và ngược lại: trùng khít.</p>
+
+  <table class="summary">
+    <thead><tr><th>Phương án</th><th>Trông thế nào</th><th>Dấu hiệu 3:1 (thấp nhất trong 11 theme)</th><th>Rủi ro chính</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#a">A. Tab nối vào nội dung</a></td><td>Tab mở mang màu của trang (<code>--surface</code>), vuông, viền bằng đường kẻ của shell, chạy tới mép cột và đường kẻ của cột đứt ở đó: tab và trang là một mảnh.</td><td>Icon <code>--accent</code> trên tab: <b>3.41</b> (solarized-light). Nền và viền tab là trang trí (1.06–1.73).</td><td>Đường kẻ của cột phải thôi là border (thành inset shadow, một token lật khi RTL). Ở rail, nội dung là các khối trên canvas: miệng tab có thể mở ra khe 12px giữa hai khối.</td></tr>
+      <tr><td><a href="#b">B. Chữ và một đường kẻ</a></td><td>Không tô gì. Tên <code>--fg</code> 600, icon <code>--accent</code>, một đường <code>--accent</code> 2px ở mép NGOÀI của cột, cao bằng tab, như activity bar của VS Code.</td><td>Đường kẻ trên cột: <b>3.00</b> (solarized-light; cùng cặp mà check:ui đã giữ cho vòng focus trên <code>--bg</code>), ≥ 4.5 ở 10/11 theme.</td><td>Vẫn còn motif "vạch màu ở đầu" (đã ra mép, bỏ viên và nền): có thể bị thấy là gần hôm nay.</td></tr>
+      <tr><td><a href="#c">C. Hàng trung tính</a></td><td>Hàng vuông rộng hết cột, đậm hơn cột một bậc trung tính (<code>--fg</code> 12%), tên 600, icon theo màu chữ. Cột không còn màu nhấn.</td><td><b>Không có</b>: nền với cột 1.21–1.43. Trạng thái do chữ mang (600, chữ 5.19:1 trên nền).</td><td>Đọc chặt WCAG 1.4.11 thì không đạt. Ở rail (tên giữ 400) và ở One Dark Pro là yếu nhất; hover và tab mở chỉ cách nhau 1.12–1.25.</td></tr>
+      <tr><td><a href="#d">D. Hàng đặc kiểu Odoo</a></td><td>Hàng vuông hết cột, tô đặc <code>--accent</code>, tên và icon <code>--on-accent</code>: pill vuông của Odoo, tím chữ trắng ở theme sáng.</td><td>Nền với cột: <b>3.00</b> (solarized-light), ≥ 4.5 ở 10/11 theme. Tên trên nền ≥ 5.12.</td><td>To nhất màn hình, màu nhấn nhiều hơn hôm nay. Vòng focus trên tab mở phải đổi sang <code>--on-accent</code>.</td></tr>
+      <tr><td><a href="#e">E. Trang chỉ vào tab</a></td><td>Không tô. Đường kẻ cuối cột gập thành một khía nhỏ màu của trang, mũi nhọn vào tab mở; tên 600, icon màu nhấn.</td><td>Cạnh khía <code>--border</code>: <b>3.13</b> (solarized-light); icon 3.00.</td><td>Đường kẻ thành inset shadow như A. Dấu hiệu nhỏ: yếu ở rail, nơi tên giữ 400.</td></tr>
+      <tr><td><a href="#f">F. Gạch dưới tên</a></td><td>Không tô. Tên <code>--fg</code> 600, gạch <code>--accent</code> 2px dưới tên, như tab con của nội dung và dải tab dưới 480px.</td><td>Gạch với cột: <b>3.00</b> (solarized-light), ≥ 4.5 ở 10/11 theme.</td><td>Chữ gạch dưới có thể bị đọc là link; tên ngắn thì gạch ngắn.</td></tr>
+      <tr><td><a href="#g">G. Đảo màu</a></td><td>Hàng vuông hết cột màu chữ (<code>--fg</code>), tên và icon màu cột (<code>--bg</code>), như terminal. Không màu nhấn.</td><td>Nền với cột: <b>6.27</b> (solarized-dark), mạnh nhất.</td><td>To; ở theme tối là thanh sáng (One Dark: xám). Vòng focus trên tab mở phải đổi sang <code>--bg</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Vòng hai cạnh nhau: D, E, F, G (Security đang mở)</h3>
+  <div class="row-of side">
+    <figure><a href="shots/defg-sidebar-one-dark.png"><img src="shots/defg-sidebar-one-dark.png" width="653" alt="thanh bên, One Dark Pro: D, E, F, G" loading="lazy"></a><figcaption>thanh bên, One Dark Pro: D, E, F, G</figcaption></figure>
+    <figure><a href="shots/defg-sidebar-light.png"><img src="shots/defg-sidebar-light.png" width="653" alt="thanh bên, sáng: D, E, F, G" loading="lazy"></a><figcaption>thanh bên, sáng: D, E, F, G</figcaption></figure>
+    <figure><a href="shots/defg-railcrop-one-dark.png"><img src="shots/defg-railcrop-one-dark.png" width="405" alt="rail 700px, One Dark Pro: D, E, F, G" loading="lazy"></a><figcaption>rail 700px, One Dark Pro: D, E, F, G</figcaption></figure>
+    <figure><a href="shots/defg-railcrop-light.png"><img src="shots/defg-railcrop-light.png" width="405" alt="rail 700px, sáng: D, E, F, G" loading="lazy"></a><figcaption>rail 700px, sáng: D, E, F, G</figcaption></figure>
+  </div>
+
+  <h2 id="today">Hôm nay <a href="today.html">today.html</a></h2>
+  <p>Để so: viên bo 4px, nền <code>--accent-soft</code>, vạch 3px <code>--accent</code> bên trong viên (<code>box-shadow: inset var(--stripe) 0 var(--accent)</code>), tên 600, icon màu nhấn; hover là <code>--hover</code> cùng viên bo. Rail dùng chung rule; dải dưới 480px đổi vạch thành gạch chân 2px.</p>
+  <p>Hai điều đo được ngay trên hôm nay:</p>
+  <ul>
+    <li>Ở solarized-light, vạch 3px trên chính nền tint của nó chỉ <b>2.88:1</b> (dưới 3:1), dù tint đã được chỉnh riêng cho theme này. Nền tint so với cột: 1.04–1.46, tức là trang trí.</li>
+    <li>Rail (700px) xê dịch khi mở Security bằng tiếng Tây Ban Nha, Indonesia, Bồ Đào Nha, và Translations bằng tiếng Bồ Đào Nha: tên in 600 rộng hơn nên ngắt dòng khác (Seguridad, Keamanan, Segurança, Traduções), tab cao thêm một dòng, mọi tab dưới nó trượt xuống. Cả ba phương án sửa luôn lỗi này: ở rail, tên của tab mở giữ 400 (các dấu hiệu khác của tab nói nó đang mở). Ở thanh bên rộng tên không xuống dòng nên 600 không làm gì xê dịch.</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/today-sidebar-one-dark.png"><img src="shots/today-sidebar-one-dark.png" width="320" alt="Hôm nay: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>Hôm nay: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/today-sidebar-light.png"><img src="shots/today-sidebar-light.png" width="320" alt="Hôm nay: thanh bên, sáng" loading="lazy"></a><figcaption>Hôm nay: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/today-states-one-dark.png"><img src="shots/today-states-one-dark.png" width="320" alt="Hôm nay: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>Hôm nay: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/today-states-light.png"><img src="shots/today-states-light.png" width="320" alt="Hôm nay: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>Hôm nay: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/today-wide-one-dark.png"><img src="shots/today-wide-one-dark.png" width="600" alt="Hôm nay: cả panel, One Dark Pro" loading="lazy"></a><figcaption>Hôm nay: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/today-wide-light.png"><img src="shots/today-wide-light.png" width="600" alt="Hôm nay: cả panel, sáng" loading="lazy"></a><figcaption>Hôm nay: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/today-railcrop-one-dark.png"><img src="shots/today-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/today-railcrop-light.png"><img src="shots/today-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/today-railhidden-one-dark.png"><img src="shots/today-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/today-railhidden-light.png"><img src="shots/today-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/today-railstates-one-dark.png"><img src="shots/today-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/today-railstates-light.png"><img src="shots/today-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/today-rail-one-dark.png">One Dark Pro</a> · <a href="shots/today-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/today-rtl-one-dark.png"><img src="shots/today-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/today-rtlrail-one-dark.png"><img src="shots/today-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/today-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/today-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/today-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/today-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/today-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/today-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/today-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/today-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/today-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/today-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/today-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">vạch --accent / nền --accent-soft</th><th class="mark">vạch --accent / cột --bg</th><th>nền --accent-soft / cột --bg</th><th>icon --accent / nền --accent-soft</th><th>tên --fg / nền của nó</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th><th>màu tên mở --fg / tên khác --muted</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">6.07</td><td class="num">6.58</td><td class="num">1.08</td><td class="num">6.07</td><td class="num">14.88</td><td class="num">5.26</td><td class="num">1.10</td><td class="num">3.07</td></tr>
+<tr><td>dark</td><td class="num">6.47</td><td class="num">9.42</td><td class="num">1.46</td><td class="num">6.47</td><td class="num">11.39</td><td class="num">7.45</td><td class="num">1.09</td><td class="num">2.22</td></tr>
+<tr><td>github-light</td><td class="num">4.38</td><td class="num">4.88</td><td class="num">1.11</td><td class="num">4.38</td><td class="num">13.33</td><td class="num">5.74</td><td class="num">1.10</td><td class="num">2.58</td></tr>
+<tr><td>solarized-light</td><td class="num low">2.88</td><td class="num">3.00</td><td class="num">1.04</td><td class="num">2.88</td><td class="num">10.19</td><td class="num">4.72</td><td class="num">1.09</td><td class="num">2.25</td></tr>
+<tr><td>github-dark</td><td class="num">6.30</td><td class="num">8.13</td><td class="num">1.29</td><td class="num">6.30</td><td class="num">13.46</td><td class="num">6.85</td><td class="num">1.07</td><td class="num">2.54</td></tr>
+<tr><td>dracula</td><td class="num">4.77</td><td class="num">6.55</td><td class="num">1.37</td><td class="num">4.77</td><td class="num">10.79</td><td class="num">5.40</td><td class="num">1.15</td><td class="num">2.75</td></tr>
+<tr><td>monokai</td><td class="num">4.35</td><td class="num">5.82</td><td class="num">1.34</td><td class="num">4.35</td><td class="num">11.60</td><td class="num">5.91</td><td class="num">1.15</td><td class="num">2.63</td></tr>
+<tr><td>one-dark</td><td class="num">4.78</td><td class="num">6.51</td><td class="num">1.36</td><td class="num">4.78</td><td class="num">5.29</td><td class="num">5.05</td><td class="num">1.10</td><td class="num">1.43</td></tr>
+<tr><td>nord</td><td class="num">4.91</td><td class="num">6.63</td><td class="num">1.35</td><td class="num">4.91</td><td class="num">8.52</td><td class="num">5.23</td><td class="num">1.15</td><td class="num">2.20</td></tr>
+<tr><td>solarized-dark</td><td class="num">3.48</td><td class="num">4.56</td><td class="num">1.31</td><td class="num">3.48</td><td class="num">4.79</td><td class="num">5.04</td><td class="num">1.08</td><td class="num">1.24</td></tr>
+<tr><td>catppuccin</td><td class="num">6.36</td><td class="num">8.64</td><td class="num">1.36</td><td class="num">6.36</td><td class="num">8.94</td><td class="num">6.22</td><td class="num">1.11</td><td class="num">1.95</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num low">2.88<br><span>solarized-light</span></td><td class="num">3.00<br><span>solarized-light</span></td><td class="num">1.04<br><span>solarized-light</span></td><td class="num">2.88<br><span>solarized-light</span></td><td class="num">4.79<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td><td class="num">1.24<br><span>solarized-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="a">A. Tab nối vào nội dung <a href="option-a.html">option-a.html</a></h2>
+  <p>Tab mở là một tab thật của trang nó mở. Nó lấy đúng màu của nội dung (<code>--surface</code>), vuông, chạy tới mép cuối của cột, và đường kẻ của cột dừng lại ở đó: tab và trang là một mảnh, như tab file của trình soạn thảo liền với file của nó. Panel đã có ý này: tab file của Code (<code>.ide-tabs</code>: tab đang chọn là <code>--surface</code>, liền với editor bên dưới). Ba cạnh còn tự do vẽ bằng đường kẻ của shell (<code>--line</code>). Tên <code>--fg</code> 600, icon <code>--accent</code> như hôm nay. Không nền màu nhấn, không vạch.</p>
+  <p>Vì sao không ra "template": đây là hình của một vật có thật (tab vở, tab file), không phải một lớp trang trí đắp lên hàng; nó chỉ dùng hai vật liệu panel đã có (mặt của nội dung và đường kẻ), không thêm màu nào. Cái được chọn trông như được kéo ra phía trước, chứ không phải được tô.</p>
+  <h3>CSS (option-a.css, nguyên văn)</h3>
+  <pre>/* Option A: the open tab is a tab of the page it opens. It takes the content's own colour (--surface), square, and runs
+   to the column's end, where the column's rule stops: the tab and the page are one piece, as an editor's file tab is one
+   with its file. Its three free sides are the shell's own rule (--line); no tint, no stripe. Its name in --fg 600, its
+   icon in --accent (the one mark that measures 3:1, see the gallery).
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the wide sidebar's .tabs border-inline-end, the
+   rail's main border-inline-start. The strip (under 480px) keeps its own rule, as today. */
+
+/* :root, beside --stripe: the column's rule is now an inset shadow (the open tab can cover it); its side flips right to left */
+:root { --rule-x: -1px; }
+:root[dir=rtl] { --rule-x: 1px; }
+
+@media (min-width: 480px) {
+  /* the rail and the sidebar: the column's rule drawn under the tabs, at the column's end */
+  .tabs { box-shadow: inset var(--rule-x) 0 var(--line); }
+  .tabs button { border-radius: 0; }
+  .tabs button.active { background: var(--surface);
+    box-shadow: inset 0 1px var(--line), inset 0 -1px var(--line), inset calc(-1 * var(--rule-x)) 0 var(--line); }
+}
+
+/* the rail (480px to 899px): every tab from 4px in to the column's end (the open one meets the content); the rule moves
+   from &lt;main&gt;'s side into the column, its toggle's cell drawing it too */
+@media (min-width: 480px) and (max-width: 899.98px) {
+  main { border-inline-start: 0; }
+  body::before { content: ''; grid-area: fold; box-shadow: inset var(--rule-x) 0 var(--line); }
+  .tabs { align-items: stretch; padding-inline: 4px 0; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 4px; } /* 64px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+
+/* the sidebar (900px and up): every tab from 8px in to the column's end; the rule no longer a border */
+@media (min-width: 900px) {
+  .tabs { padding-inline: 8px 0; border-inline-end: 0; }
+}
+</pre>
+  <p>Bỏ khỏi panel.css: <code>.tabs button.active</code> (nền, inset shadow), <code>border-inline-end</code> của <code>.tabs</code> ở panel rộng, <code>border-inline-start</code> của <code>main</code> ở rail; bán kính 4px của tab.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li><b>Đường kẻ của cột phải đổi cách vẽ.</b> <code>.tabs</code> cuộn được (<code>overflow-y: auto</code>), nên mọi thứ con vẽ ra ngoài padding box đều bị cắt: tab không thể đè lên một border. Đường kẻ thành <code>box-shadow: inset</code> trên <code>.tabs</code> (vẽ dưới các tab, tab mở đục che nó), cần token <code>--rule-x</code> = ±1px lật khi RTL (cách <code>--stripe</code> đang làm). Ở rail đường kẻ hôm nay là border của <code>main</code>: chuyển vào cột, và ô của nút Hide Tab Names vẽ tiếp bằng <code>body::before</code> (<code>grid-area: fold</code>), vì nút ấy chỉ rộng 28px giữa ô.</li>
+    <li><b>Rail:</b> nội dung là các khối trên nền canvas <code>--bg</code>, cách nhau 12px. Tab mở nối vào khối nào đang nằm cạnh nó; khi một khe 12px trôi ngang tab thì miệng tab hở ra canvas. Ý "nối vào trang" chỉ trọn vẹn ở panel rộng (một mặt liền).</li>
+    <li>Nền tab gần như bằng cột (1.06–1.14:1): tab được đọc ra nhờ viền, chỗ đường kẻ đứt, tên 600 và icon màu nhấn; ở theme light và dark của panel viền rất nhạt. Icon là dấu hiệu đo được duy nhất (3.41 thấp nhất).</li>
+    <li>Hover dùng cùng hình (chạy tới mép cột), nền trong suốt nên đường kẻ vẫn hiện qua: không nhầm với tab mở (đục, có viền, đường kẻ đứt).</li>
+    <li>Rail: tab rộng 64px (từ 4px tới mép cột), chữ vẫn 56px như hôm nay để tên ngắt dòng y như cũ.</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/a-sidebar-one-dark.png"><img src="shots/a-sidebar-one-dark.png" width="320" alt="A: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>A: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/a-sidebar-light.png"><img src="shots/a-sidebar-light.png" width="320" alt="A: thanh bên, sáng" loading="lazy"></a><figcaption>A: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/a-states-one-dark.png"><img src="shots/a-states-one-dark.png" width="320" alt="A: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>A: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/a-states-light.png"><img src="shots/a-states-light.png" width="320" alt="A: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>A: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/a-wide-one-dark.png"><img src="shots/a-wide-one-dark.png" width="600" alt="A: cả panel, One Dark Pro" loading="lazy"></a><figcaption>A: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/a-wide-light.png"><img src="shots/a-wide-light.png" width="600" alt="A: cả panel, sáng" loading="lazy"></a><figcaption>A: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/a-railcrop-one-dark.png"><img src="shots/a-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/a-railcrop-light.png"><img src="shots/a-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/a-railhidden-one-dark.png"><img src="shots/a-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/a-railhidden-light.png"><img src="shots/a-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/a-railstates-one-dark.png"><img src="shots/a-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/a-railstates-light.png"><img src="shots/a-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/a-rail-one-dark.png">One Dark Pro</a> · <a href="shots/a-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/a-rtl-one-dark.png"><img src="shots/a-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/a-rtlrail-one-dark.png"><img src="shots/a-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/a-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/a-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/a-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/a-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/a-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/a-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/a-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/a-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/a-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/a-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/a-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">icon --accent / tab --surface</th><th>tab --surface / cột --bg</th><th>cạnh --line / cột --bg</th><th>tên --fg / nền của nó</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th><th>màu tên mở --fg / tên khác --muted</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">7.23</td><td class="num">1.10</td><td class="num">1.12</td><td class="num">17.72</td><td class="num">5.26</td><td class="num">1.10</td><td class="num">3.07</td></tr>
+<tr><td>dark</td><td class="num">8.71</td><td class="num">1.08</td><td class="num">1.33</td><td class="num">15.33</td><td class="num">7.45</td><td class="num">1.09</td><td class="num">2.22</td></tr>
+<tr><td>github-light</td><td class="num">5.19</td><td class="num">1.06</td><td class="num">1.34</td><td class="num">15.80</td><td class="num">5.74</td><td class="num">1.10</td><td class="num">2.58</td></tr>
+<tr><td>solarized-light</td><td class="num">3.41</td><td class="num">1.14</td><td class="num">1.15</td><td class="num">12.05</td><td class="num">4.72</td><td class="num">1.09</td><td class="num">2.25</td></tr>
+<tr><td>github-dark</td><td class="num">7.49</td><td class="num">1.09</td><td class="num">1.68</td><td class="num">16.02</td><td class="num">6.85</td><td class="num">1.07</td><td class="num">2.54</td></tr>
+<tr><td>dracula</td><td class="num">5.90</td><td class="num">1.11</td><td class="num">1.73</td><td class="num">13.36</td><td class="num">5.40</td><td class="num">1.15</td><td class="num">2.75</td></tr>
+<tr><td>monokai</td><td class="num">5.23</td><td class="num">1.11</td><td class="num">1.51</td><td class="num">13.94</td><td class="num">5.91</td><td class="num">1.15</td><td class="num">2.63</td></tr>
+<tr><td>one-dark</td><td class="num">5.92</td><td class="num">1.10</td><td class="num">1.58</td><td class="num">6.57</td><td class="num">5.05</td><td class="num">1.10</td><td class="num">1.43</td></tr>
+<tr><td>nord</td><td class="num">6.24</td><td class="num">1.06</td><td class="num">1.54</td><td class="num">10.84</td><td class="num">5.23</td><td class="num">1.15</td><td class="num">2.20</td></tr>
+<tr><td>solarized-dark</td><td class="num">4.08</td><td class="num">1.12</td><td class="num">1.53</td><td class="num">5.61</td><td class="num">5.04</td><td class="num">1.08</td><td class="num">1.24</td></tr>
+<tr><td>catppuccin</td><td class="num">8.07</td><td class="num">1.07</td><td class="num">1.40</td><td class="num">11.34</td><td class="num">6.22</td><td class="num">1.11</td><td class="num">1.95</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num">3.41<br><span>solarized-light</span></td><td class="num">1.06<br><span>nord</span></td><td class="num">1.12<br><span>light</span></td><td class="num">5.61<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td><td class="num">1.24<br><span>solarized-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="b">B. Chữ và một đường kẻ, không tô gì <a href="option-b.html">option-b.html</a></h2>
+  <p>Tab mở không có nền: tên <code>--fg</code> 600, icon <code>--accent</code>, trên đúng màu của cột. Một đường <code>--accent</code> 2px nằm sát mép NGOÀI của cột (mép của panel), cao đúng bằng tab, vuông: như activity bar của VS Code, như một dấu đánh trên lề sách. Các tab khác <code>--muted</code>; rê chuột vẫn là <code>--hover</code> như hôm nay. Ở rail (icon trên tên) nó chính là activity bar.</p>
+  <p>Vì sao không ra "template": không có hình khối nào được tô; đường kẻ không nằm trong một viên nào mà thuộc về mép cửa sổ, cách chữ 16px. Sự chú ý nằm ở chữ, như thanh bên của một trang tài liệu.</p>
+  <h3>CSS (option-b.css, nguyên văn)</h3>
+  <pre>/* Option B: type and a line, nothing filled. The open tab's name in --fg 600 and its icon in --accent, on the column's
+   own colour; a 2px line of --accent on the column's outer edge, the tab's whole height, square (an editor's activity
+   bar). The others --muted; the pointer over one: --hover, as today.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before). The open tab never has a dot (index.ts → flag:
+   opening a tab clears it), so its ::after is free to draw the line. The strip (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs { --edge: -4px; } /* from a tab to the column's outer edge: the rail's 60px tab in its 68px column (36px in 44px, names hidden) */
+  .tabs button.active { background: none; box-shadow: none; }
+  .tabs button.active::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--edge); width: 2px; background: var(--accent); }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { --edge: -8px; } /* the sidebar's padding */
+}
+</pre>
+  <p>Bỏ khỏi panel.css: nền và inset shadow của <code>.tabs button.active</code>. Đường kẻ là <code>::after</code> của tab mở: tab mở không bao giờ mang chấm đỏ (<code>flag()</code> trong <code>index.ts</code> xoá chấm khi mở tab), nên <code>::after</code> của nó rảnh.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li>Vẫn giữ motif "vạch màu ở đầu tab": đã ra mép ngoài, bỏ viên và nền, nhưng chủ dự án có thể thấy vẫn gần hôm nay.</li>
+    <li><code>--edge</code> (−8px ở thanh bên, −4px ở rail) đi theo padding của cột: đổi padding thì phải đổi theo.</li>
+    <li>Đường kẻ nằm ở mép panel: khi panel nổi nó chạm khung; khi dock nó nằm ngay ranh giới với trang Odoo. Ở solarized-light nó vừa đúng 3.00:1 (cùng cặp với vòng focus, check:ui đã giữ).</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/b-sidebar-one-dark.png"><img src="shots/b-sidebar-one-dark.png" width="320" alt="B: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>B: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/b-sidebar-light.png"><img src="shots/b-sidebar-light.png" width="320" alt="B: thanh bên, sáng" loading="lazy"></a><figcaption>B: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/b-states-one-dark.png"><img src="shots/b-states-one-dark.png" width="320" alt="B: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>B: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/b-states-light.png"><img src="shots/b-states-light.png" width="320" alt="B: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>B: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/b-wide-one-dark.png"><img src="shots/b-wide-one-dark.png" width="600" alt="B: cả panel, One Dark Pro" loading="lazy"></a><figcaption>B: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/b-wide-light.png"><img src="shots/b-wide-light.png" width="600" alt="B: cả panel, sáng" loading="lazy"></a><figcaption>B: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/b-railcrop-one-dark.png"><img src="shots/b-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/b-railcrop-light.png"><img src="shots/b-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/b-railhidden-one-dark.png"><img src="shots/b-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/b-railhidden-light.png"><img src="shots/b-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/b-railstates-one-dark.png"><img src="shots/b-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/b-railstates-light.png"><img src="shots/b-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/b-rail-one-dark.png">One Dark Pro</a> · <a href="shots/b-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/b-rtl-one-dark.png"><img src="shots/b-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/b-rtlrail-one-dark.png"><img src="shots/b-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/b-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/b-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/b-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/b-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/b-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/b-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/b-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/b-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/b-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/b-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/b-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">đường --accent / cột --bg</th><th>icon --accent / cột --bg</th><th>tên --fg / nền của nó</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th><th>màu tên mở --fg / tên khác --muted</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">6.58</td><td class="num">6.58</td><td class="num">16.12</td><td class="num">5.26</td><td class="num">1.10</td><td class="num">3.07</td></tr>
+<tr><td>dark</td><td class="num">9.42</td><td class="num">9.42</td><td class="num">16.58</td><td class="num">7.45</td><td class="num">1.09</td><td class="num">2.22</td></tr>
+<tr><td>github-light</td><td class="num">4.88</td><td class="num">4.88</td><td class="num">14.84</td><td class="num">5.74</td><td class="num">1.10</td><td class="num">2.58</td></tr>
+<tr><td>solarized-light</td><td class="num">3.00</td><td class="num">3.00</td><td class="num">10.61</td><td class="num">4.72</td><td class="num">1.09</td><td class="num">2.25</td></tr>
+<tr><td>github-dark</td><td class="num">8.13</td><td class="num">8.13</td><td class="num">17.38</td><td class="num">6.85</td><td class="num">1.07</td><td class="num">2.54</td></tr>
+<tr><td>dracula</td><td class="num">6.55</td><td class="num">6.55</td><td class="num">14.81</td><td class="num">5.40</td><td class="num">1.15</td><td class="num">2.75</td></tr>
+<tr><td>monokai</td><td class="num">5.82</td><td class="num">5.82</td><td class="num">15.54</td><td class="num">5.91</td><td class="num">1.15</td><td class="num">2.63</td></tr>
+<tr><td>one-dark</td><td class="num">6.51</td><td class="num">6.51</td><td class="num">7.22</td><td class="num">5.05</td><td class="num">1.10</td><td class="num">1.43</td></tr>
+<tr><td>nord</td><td class="num">6.63</td><td class="num">6.63</td><td class="num">11.50</td><td class="num">5.23</td><td class="num">1.15</td><td class="num">2.20</td></tr>
+<tr><td>solarized-dark</td><td class="num">4.56</td><td class="num">4.56</td><td class="num">6.27</td><td class="num">5.04</td><td class="num">1.08</td><td class="num">1.24</td></tr>
+<tr><td>catppuccin</td><td class="num">8.64</td><td class="num">8.64</td><td class="num">12.14</td><td class="num">6.22</td><td class="num">1.11</td><td class="num">1.95</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num">3.00<br><span>solarized-light</span></td><td class="num">3.00<br><span>solarized-light</span></td><td class="num">6.27<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td><td class="num">1.24<br><span>solarized-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="c">C. Hàng trung tính yên lặng <a href="option-c.html">option-c.html</a></h2>
+  <p>Tab mở là một hàng vuông rộng hết cột, đậm hơn cột (hay sáng hơn, ở theme tối) đúng một bậc trung tính: <code>--fg</code> pha 12%, trong suốt, nên giống nhau trên mọi <code>--bg</code> (hover là 5%). Tên <code>--fg</code> 600, icon theo màu chữ: cột không còn màu nhấn nào, màu nhấn để dành cho thứ bấm được và tiêu đề. Như hàng được chọn trong một danh sách của IDE (VS Code, JetBrains).</p>
+  <p>Vì sao không ra "template": không màu nhấn, không bo, không vạch; tab mở chỉ là một hàng của cột được nhấn xuống, không có gì để trang trí.</p>
+  <h3>CSS (option-c.css, nguyên văn)</h3>
+  <pre>/* Option C: a quiet neutral row. The open tab is a square row the column's whole width, one neutral step darker (or
+   lighter, in a dark theme) than the column: --fg mixed in, 12% where --hover takes 5%. Its name in --fg 600, its icon in the
+   text's colour: no accent in the column. The pointer over another tab: --hover, the same row, a lighter step.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the column's padding and the tabs' radius.
+   The strip (under 480px) keeps its own rule. */
+
+/* :root, beside --hover: the selected row's step (see-through, so the same on --bg in every theme) */
+:root { --select: color-mix(in srgb, var(--fg) 12%, transparent); }
+
+@media (min-width: 480px) {
+  .tabs button { border-radius: 0; }
+  .tabs button.active { background: var(--select); box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  .tabs { align-items: stretch; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 6px; } /* 68px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { padding-inline: 0; }
+  .tabs button { padding-inline: 16px; } /* the icon where it was: 16px from the side, under the brand's mark */
+}
+</pre>
+  <p>Bỏ khỏi panel.css: nền, inset shadow, icon màu nhấn của <code>.tabs button.active</code>; padding ngang của cột ở panel rộng (tab rộng hết cột, chữ 16px vào như cũ); bán kính 4px của tab.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li><b>Không dấu hiệu nào không phải chữ đạt 3:1.</b> Nền với cột 1.21–1.43; một nền trung tính đạt 3:1 sẽ là một thanh xám đậm. Trạng thái do chữ mang: 600 với 400 (không chỉ bằng màu, WCAG 1.4.1), tên 5.19:1 trên nền. Đọc chặt 1.4.11 thì C không đạt. Cho icon màu nhấn cũng không cứu: 2.42 ở solarized-light.</li>
+    <li>Ở rail tên giữ 400 (để không tab nào xê dịch), nên ở đó chỉ còn nền và màu tên: <code>--fg</code> với <code>--muted</code> chỉ cách nhau 1.43 ở One Dark Pro, 1.24 ở solarized-dark. Theme của chủ dự án là nơi C yếu nhất.</li>
+    <li>Hover và tab mở chỉ khác nhau một bậc nền (1.12–1.25:1 giữa hai nền) và độ đậm của chữ.</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/c-sidebar-one-dark.png"><img src="shots/c-sidebar-one-dark.png" width="320" alt="C: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>C: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/c-sidebar-light.png"><img src="shots/c-sidebar-light.png" width="320" alt="C: thanh bên, sáng" loading="lazy"></a><figcaption>C: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/c-states-one-dark.png"><img src="shots/c-states-one-dark.png" width="320" alt="C: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>C: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/c-states-light.png"><img src="shots/c-states-light.png" width="320" alt="C: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>C: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/c-wide-one-dark.png"><img src="shots/c-wide-one-dark.png" width="600" alt="C: cả panel, One Dark Pro" loading="lazy"></a><figcaption>C: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/c-wide-light.png"><img src="shots/c-wide-light.png" width="600" alt="C: cả panel, sáng" loading="lazy"></a><figcaption>C: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/c-railcrop-one-dark.png"><img src="shots/c-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/c-railcrop-light.png"><img src="shots/c-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/c-railhidden-one-dark.png"><img src="shots/c-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/c-railhidden-light.png"><img src="shots/c-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/c-railstates-one-dark.png"><img src="shots/c-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/c-railstates-light.png"><img src="shots/c-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/c-rail-one-dark.png">One Dark Pro</a> · <a href="shots/c-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/c-rtl-one-dark.png"><img src="shots/c-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/c-rtlrail-one-dark.png"><img src="shots/c-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/c-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/c-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/c-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/c-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/c-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/c-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/c-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/c-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/c-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/c-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/c-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">nền --select / cột --bg</th><th>nền --select / hover</th><th>icon --fg / nền --select</th><th>(biến thể icon --accent / nền --select)</th><th>tên --fg / nền của nó</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th><th>màu tên mở --fg / tên khác --muted</th></tr></thead><tbody>
+<tr><td>light</td><td class="num low">1.28</td><td class="num">1.16</td><td class="num">12.64</td><td class="num">5.16</td><td class="num">12.64</td><td class="num">5.26</td><td class="num">1.10</td><td class="num">3.07</td></tr>
+<tr><td>dark</td><td class="num low">1.31</td><td class="num">1.20</td><td class="num">12.66</td><td class="num">7.19</td><td class="num">12.66</td><td class="num">7.45</td><td class="num">1.09</td><td class="num">2.22</td></tr>
+<tr><td>github-light</td><td class="num low">1.26</td><td class="num">1.15</td><td class="num">11.76</td><td class="num">3.86</td><td class="num">11.76</td><td class="num">5.74</td><td class="num">1.10</td><td class="num">2.58</td></tr>
+<tr><td>solarized-light</td><td class="num low">1.24</td><td class="num">1.14</td><td class="num">8.56</td><td class="num">2.42</td><td class="num">8.56</td><td class="num">4.72</td><td class="num">1.09</td><td class="num">2.25</td></tr>
+<tr><td>github-dark</td><td class="num low">1.26</td><td class="num">1.17</td><td class="num">13.84</td><td class="num">6.48</td><td class="num">13.84</td><td class="num">6.85</td><td class="num">1.07</td><td class="num">2.54</td></tr>
+<tr><td>dracula</td><td class="num low">1.43</td><td class="num">1.25</td><td class="num">10.33</td><td class="num">4.56</td><td class="num">10.33</td><td class="num">5.40</td><td class="num">1.15</td><td class="num">2.75</td></tr>
+<tr><td>monokai</td><td class="num low">1.43</td><td class="num">1.25</td><td class="num">10.90</td><td class="num">4.08</td><td class="num">10.90</td><td class="num">5.91</td><td class="num">1.15</td><td class="num">2.63</td></tr>
+<tr><td>one-dark</td><td class="num low">1.27</td><td class="num">1.15</td><td class="num">5.71</td><td class="num">5.15</td><td class="num">5.71</td><td class="num">5.05</td><td class="num">1.10</td><td class="num">1.43</td></tr>
+<tr><td>nord</td><td class="num low">1.42</td><td class="num">1.23</td><td class="num">8.11</td><td class="num">4.68</td><td class="num">8.11</td><td class="num">5.23</td><td class="num">1.15</td><td class="num">2.20</td></tr>
+<tr><td>solarized-dark</td><td class="num low">1.21</td><td class="num">1.12</td><td class="num">5.19</td><td class="num">3.77</td><td class="num">5.19</td><td class="num">5.04</td><td class="num">1.08</td><td class="num">1.24</td></tr>
+<tr><td>catppuccin</td><td class="num low">1.33</td><td class="num">1.19</td><td class="num">9.15</td><td class="num">6.51</td><td class="num">9.15</td><td class="num">6.22</td><td class="num">1.11</td><td class="num">1.95</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num low">1.21<br><span>solarized-dark</span></td><td class="num">1.12<br><span>solarized-dark</span></td><td class="num">5.19<br><span>solarized-dark</span></td><td class="num">2.42<br><span>solarized-light</span></td><td class="num">5.19<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td><td class="num">1.24<br><span>solarized-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="odoo">Vòng hai. Odoo 18 và 19 đánh dấu mục đang chọn ra sao</h2>
+  <p>Đọc SCSS và XML trong <code>odoo/19.0/addons</code> và <code>odoo/18.0/addons</code> (số dòng của 19.0; của 18.0 trong ngoặc khi khác):</p>
+  <ul>
+    <li><b>Danh sách app của Settings</b> (<code>res_config_settings</code>): <code>web/static/src/webclient/settings_form_view/settings_form_view.scss:82-84</code> (18.0: 81-83), <code>.selected { background-color: $o-component-active-bg; box-shadow: inset 2px 0 0 $o-component-active-border; }</code>, với <code>$o-component-active-bg: mix($o-action, $o-gray-100, 20%)</code> và <code>$o-component-active-border: $o-action</code> (<code>web/static/src/scss/primary_variables.scss:133-134</code>). Tức là <b>đúng kiểu của panel hôm nay</b>: nền màu nhấn pha nhạt, vạch 2px ở đầu. Ở chỗ này "thành ngữ của Odoo" chính là cái bị chê.</li>
+    <li><b>Sidebar của Discuss</b>: <code>mail/static/src/core/public_web/discuss_sidebar.scss:49-52</code> (18.0: 41-43): nền <code>$o-action</code> 10% trên nền trang, viền 1px <code>$o-action</code> 50% (18.0: 20%). Nền pha, thêm một khung.</li>
+    <li><b>Search panel</b> (cột trái của list và kanban): <code>web/static/src/search/search_panel/search_panel.xml:188</code> (18.0: 189), <code>active text-black fw-bold</code> (18.0: <code>text-900</code>) trên một <code>list-group-item</code>, nền <code>$list-group-active-bg</code> (<code>web/static/src/scss/bootstrap_overridden.scss:202</code>), một màu xanh pha rất nhạt (<code>primary_variables.scss:200</code>; 18.0: 214). Nền pha và chữ đậm.</li>
+    <li><b>Statusbar của form</b>: <code>web/static/src/views/fields/statusbar/statusbar_field.scss:39</code> (mỗi giai đoạn là một mũi tên, <code>clip-path</code>), <code>:123</code> (giai đoạn hiện tại: <code>active-background</code> và <code>active-border</code> của nút secondary, tức lại nền pha và cạnh màu nhấn). Hình mũi tên là thứ "Odoo" nhất; phần màu vẫn là mẫu chung.</li>
+    <li><b>Notebook</b> (tab của form): <code>web/static/src/core/notebook/notebook.scss:40-45</code>, bản dọc <code>:96-100</code> (18.0: 39-44, 82-86): tab đang mở có viền ba phía, phía giáp nội dung lấy màu của trang (<code>border-bottom-color</code>, bản dọc <code>border-right-color: $o-view-background-color</code>): tab và trang là một mảnh. Đây chính là <b>phương án A</b>. A là thành ngữ của Odoo, không chỉ của trình soạn thảo.</li>
+    <li><b>Navbar</b>: <code>web/static/src/webclient/navbar/navbar.variables.scss:16-19</code>: mục đang mở là thanh thương hiệu sẫm thêm một bậc trong suốt (<code>rgba($o-black, .08)</code>): ý của C.</li>
+    <li><b>Nav pills</b>: <code>web/static/src/scss/bootstrap_overridden.scss:228-230</code> (18 và 19 như nhau): Odoo ghi đè Bootstrap để pill <b>vuông</b> (<code>$nav-pills-border-radius: 0</code>), đặc màu thương hiệu (<code>$o-brand-primary</code>), chữ trắng. Chỗ Odoo chọn bằng một khối đặc, không pha (Odoo 16 trở về trước còn tô đặc cả giai đoạn hiện tại của statusbar, <code>btn-primary</code>). Từ đây ra <b>phương án D</b>.</li>
+  </ul>
+  <p>Kết luận: từ Odoo 17, gần như mọi "đang chọn" của Odoo là nền pha 20% màu nhấn cộng một cạnh màu nhấn (vạch, viền hay khung), tức chính cái mẫu chủ dự án thấy "quá AI". Hai thành ngữ của Odoo không phải mẫu đó: tab notebook (đã là A) và pill vuông đặc (thành D). "Làm như Odoo" vì vậy không tự nó là một hướng: phải chọn làm như phần nào của Odoo.</p>
+
+  <h2 id="d">D. Hàng đặc kiểu Odoo <a href="option-d.html">option-d.html</a></h2>
+  <p>Tab mở là một hàng vuông rộng hết cột, tô đặc <code>--accent</code>; tên và icon <code>--on-accent</code>, cặp mà check:ui đã giữ ≥ 4.5:1 ở cả 11 theme (docs/UI.md: "text on it"). Ở theme sáng đó là tím Odoo <code>#714b67</code> chữ trắng: đúng pill vuông của Odoo (<code>bootstrap_overridden.scss:228-230</code>) và giai đoạn hiện tại của statusbar Odoo 16. Hover là <code>--hover</code> trung tính, cùng hàng vuông. Hình học như C (hàng hết cột, icon vẫn 16px từ mép), chỉ khác màu.</p>
+  <p>Vì sao không ra "template": template né khối đặc vì nó "to", nên mới tô pha rồi dán vạch. Một hàng đặc vuông là vùng chọn của một danh sách thật (Finder, Explorer, danh sách đang có focus của VS Code), và là cách Odoo làm khi nó không pha màu.</p>
+  <h3>CSS (option-d.css, nguyên văn)</h3>
+  <pre>/* Option D: Odoo's own selection, solid. The open tab is a square row the column's whole width, filled with --accent,
+   its name and icon in --on-accent (the pair check:ui already holds at 4.5:1 in every theme). It is how Odoo marks the
+   one chosen item where it is not a tint: its nav pills are square and solid in the brand colour with white text
+   (web/static/src/scss/bootstrap_overridden.scss:228-230, Odoo 18 and 19), and the panel's light accent is Odoo's
+   purple. A native list's selection, not a template's: no tint, no radius, no stripe. The pointer over another tab:
+   --hover, the same square row, neutral. The keyboard's ring on the open tab turns --on-accent, 2px in: --focus is the fill.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the tabs' radius, the column's padding.
+   The strip (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs button { border-radius: 0; }
+  .tabs button.active { color: var(--on-accent); background: var(--accent); box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+  /* the keyboard's ring: --focus is the fill here, so the ring takes the name's colour, 2px inside the fill (on the
+     fill's edge it would touch the column and read as the column: no ring at all) */
+  .tabs button.active:focus-visible { outline-color: var(--on-accent); outline-offset: -4px; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  .tabs { align-items: stretch; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 6px; } /* 68px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: the fill says it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { padding-inline: 0; }
+  .tabs button { padding-inline: 16px; } /* the icon where it was: 16px from the side, under the brand's mark */
+}
+</pre>
+  <p>Bỏ khỏi panel.css: nền, inset shadow, icon màu nhấn của <code>.tabs button.active</code>; bán kính 4px của tab; padding ngang của cột ở panel rộng. Thêm: màu và độ lùi của vòng focus trên tab mở.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li><b>To nhất màn hình.</b> Một khối tím (xanh, hồng, tím nhạt tùy theme) cạnh nội dung vốn đã dùng màu nhấn cho gạch dưới tab con, tiêu đề "To allow it", chấm của nhóm: màu nhấn xuất hiện nhiều hơn hôm nay. Ở theme dark của panel là một thanh hồng nhạt <code>#d5a6c8</code> chữ tối.</li>
+    <li><b>Vòng focus phải đổi.</b> <code>--focus</code> chính là màu nền, nên trên tab mở vòng đổi sang <code>--on-accent</code> và lùi vào 2px (sát mép, vòng màu chữ chạm cột màu nhạt và không còn đọc là vòng: đã thấy ở ảnh nháp). Một ngoại lệ phải ghi vào docs/UI.md ("one ring").</li>
+    <li>Nền với cột 3.00 ở solarized-light: đúng mức, cùng cặp với vòng focus; ≥ 4.5 ở 10/11 theme. Với một hàng hover sát bên: 2.75 ở solarized-light (hai hàng cách nhau 2px, không chạm; chỉ để biết).</li>
+    <li>Odoo 17+ đã bỏ tô đặc ở statusbar và Settings để sang nền pha: D giống pill của Odoo và Odoo 16, không giống Settings của Odoo 18/19.</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/d-sidebar-one-dark.png"><img src="shots/d-sidebar-one-dark.png" width="320" alt="D: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>D: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/d-sidebar-light.png"><img src="shots/d-sidebar-light.png" width="320" alt="D: thanh bên, sáng" loading="lazy"></a><figcaption>D: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/d-states-one-dark.png"><img src="shots/d-states-one-dark.png" width="320" alt="D: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>D: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/d-states-light.png"><img src="shots/d-states-light.png" width="320" alt="D: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>D: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/d-wide-one-dark.png"><img src="shots/d-wide-one-dark.png" width="600" alt="D: cả panel, One Dark Pro" loading="lazy"></a><figcaption>D: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/d-wide-light.png"><img src="shots/d-wide-light.png" width="600" alt="D: cả panel, sáng" loading="lazy"></a><figcaption>D: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/d-railcrop-one-dark.png"><img src="shots/d-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/d-railcrop-light.png"><img src="shots/d-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/d-railhidden-one-dark.png"><img src="shots/d-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/d-railhidden-light.png"><img src="shots/d-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/d-railstates-one-dark.png"><img src="shots/d-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/d-railstates-light.png"><img src="shots/d-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/d-rail-one-dark.png">One Dark Pro</a> · <a href="shots/d-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/d-rtl-one-dark.png"><img src="shots/d-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/d-rtlrail-one-dark.png"><img src="shots/d-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/d-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/d-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/d-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/d-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/d-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/d-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/d-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/d-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/d-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/d-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/d-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">nền --accent / cột --bg</th><th>(nền --accent / hover)</th><th class="mark">tên, icon, vòng focus --on-accent / nền --accent</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">6.58</td><td class="num">5.96</td><td class="num">7.23</td><td class="num">5.26</td><td class="num">1.10</td></tr>
+<tr><td>dark</td><td class="num">9.42</td><td class="num">8.61</td><td class="num">8.71</td><td class="num">7.45</td><td class="num">1.09</td></tr>
+<tr><td>github-light</td><td class="num">4.88</td><td class="num">4.44</td><td class="num">5.19</td><td class="num">5.74</td><td class="num">1.10</td></tr>
+<tr><td>solarized-light</td><td class="num">3.00</td><td class="num">2.75</td><td class="num">5.12</td><td class="num">4.72</td><td class="num">1.09</td></tr>
+<tr><td>github-dark</td><td class="num">8.13</td><td class="num">7.56</td><td class="num">7.49</td><td class="num">6.85</td><td class="num">1.07</td></tr>
+<tr><td>dracula</td><td class="num">6.55</td><td class="num">5.69</td><td class="num">5.90</td><td class="num">5.40</td><td class="num">1.15</td></tr>
+<tr><td>monokai</td><td class="num">5.82</td><td class="num">5.09</td><td class="num">5.23</td><td class="num">5.91</td><td class="num">1.15</td></tr>
+<tr><td>one-dark</td><td class="num">6.51</td><td class="num">5.93</td><td class="num">5.92</td><td class="num">5.05</td><td class="num">1.10</td></tr>
+<tr><td>nord</td><td class="num">6.63</td><td class="num">5.75</td><td class="num">6.24</td><td class="num">5.23</td><td class="num">1.15</td></tr>
+<tr><td>solarized-dark</td><td class="num">4.56</td><td class="num">4.23</td><td class="num">5.12</td><td class="num">5.04</td><td class="num">1.08</td></tr>
+<tr><td>catppuccin</td><td class="num">8.64</td><td class="num">7.77</td><td class="num">8.07</td><td class="num">6.22</td><td class="num">1.11</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num">3.00<br><span>solarized-light</span></td><td class="num">2.75<br><span>solarized-light</span></td><td class="num">5.12<br><span>solarized-light</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="e">E. Trang chỉ vào tab <a href="option-e.html">option-e.html</a></h2>
+  <p>Không tô gì trong cột. Ở tab mở, đường kẻ cuối cột gập thành một khía nhỏ: một tam giác màu của trang (<code>--surface</code>), sâu 8px, cao 17px, mũi nhọn chỉ vào tab, như thể trang vươn qua đường kẻ tới đúng cái tab đã mở nó. Đây là con trỏ của các "source list" (Mail, iTunes và các app Mac quanh năm 2010). Hai cạnh của khía là <code>--border</code> (cạnh của ô nhập: ≥ 3:1 trên <code>--bg</code> và <code>--surface</code> ở mọi theme, check:ui giữ); vẽ bằng <code>--line</code> của đường kẻ thì khía gần như biến mất ở các theme sáng (đã thử). Tab: tên <code>--fg</code> 600, icon <code>--accent</code>, như B.</p>
+  <p>Vì sao không ra "template": dấu hiệu không nằm trên hàng mà ở ranh giới giữa cột và trang, và nó có hướng: nó nói "trang này là của tab kia", không chỉ "tab này được tô".</p>
+  <h3>CSS (option-e.css, nguyên văn)</h3>
+  <pre>/* Option E: the page points at its tab. Nothing is filled in the column: at the open tab the column's rule bends into
+   a notch, a small triangle of the content's own colour (--surface) edged with the rule (--line), its point at the tab:
+   the page reaches across the rule to the tab that opened it (a source list's pointer, as Mail and iTunes drew it). The
+   tab itself: its name in --fg 600, its icon in --accent (the mark that measures 3:1, as B's). The others --muted, the
+   pointer over one --hover, as today.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the wide sidebar's .tabs border-inline-end and
+   the rail's main border-inline-start: the rule becomes an inset shadow under the tabs (a border is outside the box
+   the column scrolls and clips: nothing inside it could cover it). The strip (under 480px) keeps its own rule. */
+
+/* :root, beside --stripe: the column's rule is now an inset shadow; its side flips right to left */
+:root { --rule-x: -1px; }
+:root[dir=rtl] { --rule-x: 1px; }
+
+@media (min-width: 480px) {
+  .tabs { --to-end: 4px; box-shadow: inset var(--rule-x) 0 var(--line); } /* from a tab to the column's end: the rail's 60px tab in its 68px column */
+  .tabs button.active { background: none; box-shadow: none; }
+  /* the notch: a 12px square turned 45°, its centre on the column's end; the column clips the half past it, so a
+     triangle 8px deep is left, its two sides drawn (the open tab never has a dot: its ::after is free) */
+  .tabs button.active::after { content: ''; position: absolute; inset-block-start: calc(50% - 6px); inset-inline-end: calc(-1 * var(--to-end) - 6px);
+    width: 12px; height: 12px; background: var(--surface); border: 1px solid var(--border); rotate: 45deg; }
+}
+/* the rail (480px to 899px): the rule moves from &lt;main&gt;'s side into the column, its toggle's cell drawing it too */
+@media (min-width: 480px) and (max-width: 899.98px) {
+  main { border-inline-start: 0; }
+  body::before { content: ''; grid-area: fold; box-shadow: inset var(--rule-x) 0 var(--line); }
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { --to-end: 8px; border-inline-end: 0; } /* the sidebar's padding */
+}
+</pre>
+  <p>Bỏ khỏi panel.css: nền và inset shadow của <code>.tabs button.active</code>; <code>border-inline-end</code> của <code>.tabs</code> ở panel rộng; <code>border-inline-start</code> của <code>main</code> ở rail. Khía là <code>::after</code> của tab mở (tab mở không bao giờ mang chấm đỏ, như B đã dùng).</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li><b>Cùng giá kỹ thuật với A.</b> <code>.tabs</code> cuộn được nên con của nó không vẽ đè lên border của nó: đường kẻ thành inset shadow (token <code>--rule-x</code> lật khi RTL), ở rail đường kẻ chuyển từ <code>main</code> vào cột và ô của nút Hide Tab Names vẽ tiếp bằng <code>body::before</code>.</li>
+    <li><b>Dấu hiệu nhỏ.</b> Ở rail (tên giữ 400) tab mở chỉ còn khía và icon màu nhấn; liếc nhanh thì yếu hơn D, F, G.</li>
+    <li>Khía mang màu <code>--surface</code>. Ở rail nội dung là các khối trên canvas: khi khe giữa hai khối trôi ngang tab, một phần khía nằm cạnh canvas (hai ảnh đầu dưới đây: trường hợp xấu nhất, tìm bằng script). Khía nhỏ nên khó thấy hơn nhiều so với miệng tab hở của A.</li>
+    <li>Cạnh khía (<code>--border</code>) đậm hơn đường kẻ (<code>--line</code>) mà nó nối vào: khía đọc như một dấu "‹" vẽ trên đường kẻ hơn là đường kẻ tự gập.</li>
+    <li>Biến thể đã thử: khía tô đặc <code>--accent</code> (một con trỏ màu nhấn). Rõ hơn, nhưng thành "dấu màu ở mép", gần B.</li>
+  </ul>
+  <div class="row-of">
+    <figure><a href="shots/e-railgap-light.png"><img src="shots/e-railgap-light.png" width="196" alt="rail, khe giữa hai khối ngang tab mở (View), sáng" loading="lazy"></a><figcaption>rail, khe giữa hai khối ngang tab mở (View), sáng</figcaption></figure>
+    <figure><a href="shots/e-railgap-one-dark.png"><img src="shots/e-railgap-one-dark.png" width="196" alt="như trên, One Dark Pro" loading="lazy"></a><figcaption>như trên, One Dark Pro</figcaption></figure>
+  </div>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/e-sidebar-one-dark.png"><img src="shots/e-sidebar-one-dark.png" width="320" alt="E: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>E: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/e-sidebar-light.png"><img src="shots/e-sidebar-light.png" width="320" alt="E: thanh bên, sáng" loading="lazy"></a><figcaption>E: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/e-states-one-dark.png"><img src="shots/e-states-one-dark.png" width="320" alt="E: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>E: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/e-states-light.png"><img src="shots/e-states-light.png" width="320" alt="E: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>E: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/e-wide-one-dark.png"><img src="shots/e-wide-one-dark.png" width="600" alt="E: cả panel, One Dark Pro" loading="lazy"></a><figcaption>E: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/e-wide-light.png"><img src="shots/e-wide-light.png" width="600" alt="E: cả panel, sáng" loading="lazy"></a><figcaption>E: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/e-railcrop-one-dark.png"><img src="shots/e-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/e-railcrop-light.png"><img src="shots/e-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/e-railhidden-one-dark.png"><img src="shots/e-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/e-railhidden-light.png"><img src="shots/e-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/e-railstates-one-dark.png"><img src="shots/e-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/e-railstates-light.png"><img src="shots/e-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/e-rail-one-dark.png">One Dark Pro</a> · <a href="shots/e-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/e-rtl-one-dark.png"><img src="shots/e-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/e-rtlrail-one-dark.png"><img src="shots/e-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/e-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/e-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/e-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/e-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/e-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/e-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/e-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/e-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/e-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/e-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/e-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">cạnh khía --border / cột --bg</th><th class="mark">cạnh khía --border / khía --surface</th><th class="mark">icon --accent / cột --bg</th><th>(khía --surface / cột --bg)</th><th>(đường cột --line / cột --bg)</th><th>tên --fg / nền của nó</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th><th>màu tên mở --fg / tên khác --muted</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">3.39</td><td class="num">3.73</td><td class="num">6.58</td><td class="num">1.10</td><td class="num">1.12</td><td class="num">16.12</td><td class="num">5.26</td><td class="num">1.10</td><td class="num">3.07</td></tr>
+<tr><td>dark</td><td class="num">5.24</td><td class="num">4.85</td><td class="num">9.42</td><td class="num">1.08</td><td class="num">1.33</td><td class="num">16.58</td><td class="num">7.45</td><td class="num">1.09</td><td class="num">2.22</td></tr>
+<tr><td>github-light</td><td class="num">3.65</td><td class="num">3.88</td><td class="num">4.88</td><td class="num">1.06</td><td class="num">1.34</td><td class="num">14.84</td><td class="num">5.74</td><td class="num">1.10</td><td class="num">2.58</td></tr>
+<tr><td>solarized-light</td><td class="num">3.13</td><td class="num">3.56</td><td class="num">3.00</td><td class="num">1.14</td><td class="num">1.15</td><td class="num">10.61</td><td class="num">4.72</td><td class="num">1.09</td><td class="num">2.25</td></tr>
+<tr><td>github-dark</td><td class="num">4.82</td><td class="num">4.44</td><td class="num">8.13</td><td class="num">1.09</td><td class="num">1.68</td><td class="num">17.38</td><td class="num">6.85</td><td class="num">1.07</td><td class="num">2.54</td></tr>
+<tr><td>dracula</td><td class="num">4.06</td><td class="num">3.66</td><td class="num">6.55</td><td class="num">1.11</td><td class="num">1.73</td><td class="num">14.81</td><td class="num">5.40</td><td class="num">1.15</td><td class="num">2.75</td></tr>
+<tr><td>monokai</td><td class="num">4.39</td><td class="num">3.94</td><td class="num">5.82</td><td class="num">1.11</td><td class="num">1.51</td><td class="num">15.54</td><td class="num">5.91</td><td class="num">1.15</td><td class="num">2.63</td></tr>
+<tr><td>one-dark</td><td class="num">3.84</td><td class="num">3.49</td><td class="num">6.51</td><td class="num">1.10</td><td class="num">1.58</td><td class="num">7.22</td><td class="num">5.05</td><td class="num">1.10</td><td class="num">1.43</td></tr>
+<tr><td>nord</td><td class="num">3.96</td><td class="num">3.73</td><td class="num">6.63</td><td class="num">1.06</td><td class="num">1.54</td><td class="num">11.50</td><td class="num">5.23</td><td class="num">1.15</td><td class="num">2.20</td></tr>
+<tr><td>solarized-dark</td><td class="num">3.79</td><td class="num">3.40</td><td class="num">4.56</td><td class="num">1.12</td><td class="num">1.53</td><td class="num">6.27</td><td class="num">5.04</td><td class="num">1.08</td><td class="num">1.24</td></tr>
+<tr><td>catppuccin</td><td class="num">4.52</td><td class="num">4.23</td><td class="num">8.64</td><td class="num">1.07</td><td class="num">1.40</td><td class="num">12.14</td><td class="num">6.22</td><td class="num">1.11</td><td class="num">1.95</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num">3.13<br><span>solarized-light</span></td><td class="num">3.40<br><span>solarized-dark</span></td><td class="num">3.00<br><span>solarized-light</span></td><td class="num">1.06<br><span>nord</span></td><td class="num">1.12<br><span>light</span></td><td class="num">6.27<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td><td class="num">1.24<br><span>solarized-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="f">F. Gạch dưới tên, như các tab khác của panel <a href="option-f.html">option-f.html</a></h2>
+  <p>Không tô, không gì ở đầu hàng. Tên tab mở <code>--fg</code> 600, icon <code>--fg</code>, một đường <code>--accent</code> 2px dưới tên, rộng đúng bằng tên. Panel đã nói "đang mở" như thế ở mọi chỗ khác: tab con trên nội dung (Record, By model…) là tên <code>--fg</code> 600 trên gạch màu nhấn, dải tab dưới 480px là icon trên gạch màu nhấn (Primer UnderlineNav, một nguồn của docs/UI.md). Thanh bên giờ nói cùng một kiểu: cả panel một cách nói "tab đang mở". Ở rail khi ẩn tên, gạch nằm dưới icon, y như dải tab.</p>
+  <p>Vì sao không ra "template": không có khối nào được tô; đây là cách của văn bản và của chính panel, không phải của một bộ component.</p>
+  <h3>CSS (option-f.css, nguyên văn)</h3>
+  <pre>/* Option F: the word underlined, as the panel's other tabs. Nothing is filled and nothing sits at the row's start: the
+   open tab's name in --fg 600, its icon in --fg, a 2px line of --accent under the name, as wide as the name. It is how
+   the panel already says "open" everywhere else: the sub-tabs over the content (Record, By model…) are a name in --fg
+   600 over the accent's line, the strip under 480px is an icon over it (Primer's UnderlineNav). The sidebar now speaks
+   the same way, one idiom for every tab of the panel. The others --muted; the pointer over one: --hover, as today. In
+   the rail with the names hidden the line sits under the icon, as on the strip.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before); adds a padding to the sidebar's names. The strip
+   (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs button.active { background: none; box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+  /* the line: the bottom of the name's own box (its line box, the descenders' room), so it moves nothing */
+  .tabs button.active &gt; span { box-shadow: inset 0 -2px var(--accent); }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its line says it */
+  .tabs button.active { font-weight: 400; }
+  /* the names hidden: the line under the icon, 16px, as the strip's */
+  body:has(#rail-toggle[aria-pressed=true]) .tabs button.active::after { content: ''; position: absolute; inset-block-end: 4px; inset-inline-start: calc(50% - 8px);
+    width: 16px; height: 2px; background: var(--accent); }
+}
+@media (min-width: 900px) {
+  /* the sidebar: every name's box 4px taller each side, inside the tab's fixed 34px, so the line sits 4px under the
+     descenders, a tab's line and not a link's underline */
+  .tabs button &gt; span { padding-block: 4px; }
+}
+</pre>
+  <p>Bỏ khỏi panel.css: nền, inset shadow, icon màu nhấn của <code>.tabs button.active</code>. Thêm: 4px trên dưới cho tên ở thanh bên (trong chiều cao cố định 34px của tab: không xê dịch gì), để gạch cách chân chữ 4px, gạch của một tab chứ không phải gạch chân của một link. Không token mới, không đổi hình học.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li><b>Một chữ gạch dưới trong danh sách có thể bị đọc là link.</b> Ở thanh bên gạch đã lùi xuống 4px; ở rail (chữ 11px, tên có thể hai dòng) gạch sát chữ và chỉ nằm dưới dòng cuối của tên.</li>
+    <li>Gạch dài bằng tên: tên ngắn (RPC, Apps) có gạch ngắn. Đó là ý (như tab con), nhưng dấu hiệu nhỏ hơn một hàng tô.</li>
+    <li>Gạch với cột 3.00 ở solarized-light (cùng cặp với vòng focus), ≥ 4.5 ở 10/11 theme. Màu tên mở với tên khác chỉ cách 1.24–1.43 ở solarized-dark và One Dark: ở đó gạch (và 600 ở thanh bên) mang trạng thái.</li>
+    <li>Icon của tab mở thôi màu nhấn: trong cột chỉ còn một đường 2px màu nhấn.</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/f-sidebar-one-dark.png"><img src="shots/f-sidebar-one-dark.png" width="320" alt="F: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>F: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/f-sidebar-light.png"><img src="shots/f-sidebar-light.png" width="320" alt="F: thanh bên, sáng" loading="lazy"></a><figcaption>F: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/f-states-one-dark.png"><img src="shots/f-states-one-dark.png" width="320" alt="F: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>F: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/f-states-light.png"><img src="shots/f-states-light.png" width="320" alt="F: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>F: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/f-wide-one-dark.png"><img src="shots/f-wide-one-dark.png" width="600" alt="F: cả panel, One Dark Pro" loading="lazy"></a><figcaption>F: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/f-wide-light.png"><img src="shots/f-wide-light.png" width="600" alt="F: cả panel, sáng" loading="lazy"></a><figcaption>F: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/f-railcrop-one-dark.png"><img src="shots/f-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/f-railcrop-light.png"><img src="shots/f-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/f-railhidden-one-dark.png"><img src="shots/f-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/f-railhidden-light.png"><img src="shots/f-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/f-railstates-one-dark.png"><img src="shots/f-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/f-railstates-light.png"><img src="shots/f-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/f-rail-one-dark.png">One Dark Pro</a> · <a href="shots/f-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/f-rtl-one-dark.png"><img src="shots/f-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/f-rtlrail-one-dark.png"><img src="shots/f-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/f-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/f-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/f-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/f-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/f-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/f-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/f-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/f-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/f-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/f-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/f-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">gạch --accent / cột --bg</th><th>icon --fg / cột --bg</th><th>tên --fg / nền của nó</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th><th>màu tên mở --fg / tên khác --muted</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">6.58</td><td class="num">16.12</td><td class="num">16.12</td><td class="num">5.26</td><td class="num">1.10</td><td class="num">3.07</td></tr>
+<tr><td>dark</td><td class="num">9.42</td><td class="num">16.58</td><td class="num">16.58</td><td class="num">7.45</td><td class="num">1.09</td><td class="num">2.22</td></tr>
+<tr><td>github-light</td><td class="num">4.88</td><td class="num">14.84</td><td class="num">14.84</td><td class="num">5.74</td><td class="num">1.10</td><td class="num">2.58</td></tr>
+<tr><td>solarized-light</td><td class="num">3.00</td><td class="num">10.61</td><td class="num">10.61</td><td class="num">4.72</td><td class="num">1.09</td><td class="num">2.25</td></tr>
+<tr><td>github-dark</td><td class="num">8.13</td><td class="num">17.38</td><td class="num">17.38</td><td class="num">6.85</td><td class="num">1.07</td><td class="num">2.54</td></tr>
+<tr><td>dracula</td><td class="num">6.55</td><td class="num">14.81</td><td class="num">14.81</td><td class="num">5.40</td><td class="num">1.15</td><td class="num">2.75</td></tr>
+<tr><td>monokai</td><td class="num">5.82</td><td class="num">15.54</td><td class="num">15.54</td><td class="num">5.91</td><td class="num">1.15</td><td class="num">2.63</td></tr>
+<tr><td>one-dark</td><td class="num">6.51</td><td class="num">7.22</td><td class="num">7.22</td><td class="num">5.05</td><td class="num">1.10</td><td class="num">1.43</td></tr>
+<tr><td>nord</td><td class="num">6.63</td><td class="num">11.50</td><td class="num">11.50</td><td class="num">5.23</td><td class="num">1.15</td><td class="num">2.20</td></tr>
+<tr><td>solarized-dark</td><td class="num">4.56</td><td class="num">6.27</td><td class="num">6.27</td><td class="num">5.04</td><td class="num">1.08</td><td class="num">1.24</td></tr>
+<tr><td>catppuccin</td><td class="num">8.64</td><td class="num">12.14</td><td class="num">12.14</td><td class="num">6.22</td><td class="num">1.11</td><td class="num">1.95</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num">3.00<br><span>solarized-light</span></td><td class="num">6.27<br><span>solarized-dark</span></td><td class="num">6.27<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td><td class="num">1.24<br><span>solarized-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="g">G. Đảo màu <a href="option-g.html">option-g.html</a></h2>
+  <p>Tab mở là một hàng vuông rộng hết cột, tô màu chữ (<code>--fg</code>), tên và icon màu của cột (<code>--bg</code>): vùng chọn của terminal (less, mc, htop, menu của vim). Không màu nhấn nào. Đây là ý của C đi tới cùng: bậc 12% của C không tới 3:1, còn chính màu chữ thì ≥ 6.27:1 trên cột ở cả 11 theme, và chữ trên nó cũng thế. Hover <code>--hover</code>, cùng hàng vuông.</p>
+  <p>Vì sao không ra "template": không pha, không bo, không màu; đảo màu là cách đánh dấu cũ nhất của công cụ dòng lệnh, hợp với một panel debug.</p>
+  <h3>CSS (option-g.css, nguyên văn)</h3>
+  <pre>/* Option G: reverse video. The open tab is a square row the column's whole width in the text's colour (--fg), its name
+   and icon in the column's (--bg): the terminal's selection (less, mc, htop, a menu in vim), no colour at all. It is C's
+   neutral row taken to the end: C's 12% step could not reach 3:1, the text's own colour reaches 4.5:1 on the column in
+   every theme (--fg on --bg, held by check:ui), and the name on it the same. The pointer over another tab: --hover, the
+   same square row, a faint step. The keyboard's ring on the open tab turns --bg, 2px in: --focus would be lost on the
+   fill in the themes whose accent is near the text's colour (1.11:1 in One Dark).
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the tabs' radius, the column's padding.
+   The strip (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs button { border-radius: 0; }
+  .tabs button.active { color: var(--bg); background: var(--fg); box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+  /* the keyboard's ring in the name's colour, 2px inside the fill (on the fill's edge it would be the column's colour
+     touching the column: no ring at all) */
+  .tabs button.active:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  .tabs { align-items: stretch; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 6px; } /* 68px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: the fill says it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { padding-inline: 0; }
+  .tabs button { padding-inline: 16px; } /* the icon where it was: 16px from the side, under the brand's mark */
+}
+</pre>
+  <p>Bỏ khỏi panel.css: như D. Thêm: màu và độ lùi của vòng focus trên tab mở.</p>
+  <h3>Rủi ro</h3>
+  <ul>
+    <li><b>Mạnh nhất, cũng nặng nhất.</b> Ở theme sáng là một thanh gần đen; ở các theme tối là một thanh sáng. One Dark Pro: xám <code>#abb2bf</code>, có thể bị đọc là vùng chọn của một cửa sổ không có focus (như macOS).</li>
+    <li><b>Vòng focus phải đổi.</b> <code>--accent</code> trên nền <code>--fg</code> chỉ còn 1.11:1 ở One Dark Pro (cột "nếu vòng vẫn --focus"). Vòng đổi sang <code>--bg</code> và lùi vào 2px, như D: một ngoại lệ phải ghi vào docs/UI.md.</li>
+    <li>Cột không còn màu nhấn; tab mở là thứ tương phản mạnh nhất cả panel, mạnh hơn mọi nút.</li>
+  </ul>
+  
+  <h3>Panel rộng (1200 × 700), Security đang mở</h3>
+  <div class="row-of">
+    <figure><a href="shots/g-sidebar-one-dark.png"><img src="shots/g-sidebar-one-dark.png" width="320" alt="G: thanh bên, One Dark Pro" loading="lazy"></a><figcaption>G: thanh bên, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/g-sidebar-light.png"><img src="shots/g-sidebar-light.png" width="320" alt="G: thanh bên, sáng" loading="lazy"></a><figcaption>G: thanh bên, sáng</figcaption></figure>
+    <figure><a href="shots/g-states-one-dark.png"><img src="shots/g-states-one-dark.png" width="320" alt="G: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)" loading="lazy"></a><figcaption>G: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (One Dark Pro)</figcaption></figure>
+    <figure><a href="shots/g-states-light.png"><img src="shots/g-states-light.png" width="320" alt="G: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)" loading="lazy"></a><figcaption>G: focus bàn phím trên tab mở, chuột trên RPC, chấm đỏ trên Perf (sáng)</figcaption></figure>
+  </div>
+  <div class="row-of">
+    <figure><a href="shots/g-wide-one-dark.png"><img src="shots/g-wide-one-dark.png" width="600" alt="G: cả panel, One Dark Pro" loading="lazy"></a><figcaption>G: cả panel, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/g-wide-light.png"><img src="shots/g-wide-light.png" width="600" alt="G: cả panel, sáng" loading="lazy"></a><figcaption>G: cả panel, sáng</figcaption></figure>
+  </div>
+  <h3>Rail (700px): icon trên tên; tên ẩn (Hide Tab Names); chuột và focus</h3>
+  <div class="row-of">
+    <figure><a href="shots/g-railcrop-one-dark.png"><img src="shots/g-railcrop-one-dark.png" width="196" alt="rail, One Dark Pro" loading="lazy"></a><figcaption>rail, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/g-railcrop-light.png"><img src="shots/g-railcrop-light.png" width="196" alt="rail, sáng" loading="lazy"></a><figcaption>rail, sáng</figcaption></figure>
+    <figure><a href="shots/g-railhidden-one-dark.png"><img src="shots/g-railhidden-one-dark.png" width="172" alt="tên ẩn, One Dark Pro" loading="lazy"></a><figcaption>tên ẩn, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/g-railhidden-light.png"><img src="shots/g-railhidden-light.png" width="172" alt="tên ẩn, sáng" loading="lazy"></a><figcaption>tên ẩn, sáng</figcaption></figure>
+    <figure><a href="shots/g-railstates-one-dark.png"><img src="shots/g-railstates-one-dark.png" width="196" alt="focus + chuột trên RPC, One Dark Pro" loading="lazy"></a><figcaption>focus + chuột trên RPC, One Dark Pro</figcaption></figure>
+    <figure><a href="shots/g-railstates-light.png"><img src="shots/g-railstates-light.png" width="196" alt="focus + chuột trên RPC, sáng" loading="lazy"></a><figcaption>focus + chuột trên RPC, sáng</figcaption></figure>
+  </div>
+  <p class="links">Cả rail 700px: <a href="shots/g-rail-one-dark.png">One Dark Pro</a> · <a href="shots/g-rail-light.png">sáng</a></p>
+  <h3>Phải sang trái (tiếng Ả Rập, One Dark Pro)</h3>
+  <div class="row-of">
+    <figure><a href="shots/g-rtl-one-dark.png"><img src="shots/g-rtl-one-dark.png" width="320" alt="thanh bên, phải sang trái" loading="lazy"></a><figcaption>thanh bên, phải sang trái</figcaption></figure>
+    <figure><a href="shots/g-rtlrail-one-dark.png"><img src="shots/g-rtlrail-one-dark.png" width="196" alt="rail, phải sang trái" loading="lazy"></a><figcaption>rail, phải sang trái</figcaption></figure>
+  </div>
+  <h3>Mười một theme (RPC, Security mở, Translations, mép nội dung)</h3>
+  <div class="themes"><figure><img src="shots/themes/g-light.png" width="256" alt="light" loading="lazy"><figcaption>light</figcaption></figure><figure><img src="shots/themes/g-dark.png" width="256" alt="dark" loading="lazy"><figcaption>dark</figcaption></figure><figure><img src="shots/themes/g-github-light.png" width="256" alt="github-light" loading="lazy"><figcaption>github-light</figcaption></figure><figure><img src="shots/themes/g-solarized-light.png" width="256" alt="solarized-light" loading="lazy"><figcaption>solarized-light</figcaption></figure><figure><img src="shots/themes/g-github-dark.png" width="256" alt="github-dark" loading="lazy"><figcaption>github-dark</figcaption></figure><figure><img src="shots/themes/g-dracula.png" width="256" alt="dracula" loading="lazy"><figcaption>dracula</figcaption></figure><figure><img src="shots/themes/g-monokai.png" width="256" alt="monokai" loading="lazy"><figcaption>monokai</figcaption></figure><figure><img src="shots/themes/g-one-dark.png" width="256" alt="one-dark" loading="lazy"><figcaption>one-dark</figcaption></figure><figure><img src="shots/themes/g-nord.png" width="256" alt="nord" loading="lazy"><figcaption>nord</figcaption></figure><figure><img src="shots/themes/g-solarized-dark.png" width="256" alt="solarized-dark" loading="lazy"><figcaption>solarized-dark</figcaption></figure><figure><img src="shots/themes/g-catppuccin.png" width="256" alt="catppuccin" loading="lazy"><figcaption>catppuccin</figcaption></figure></div>
+  <h3>Tương phản, 11 theme</h3>
+  <table class="contrast"><thead><tr><th>Theme</th><th class="mark">nền --fg / cột --bg</th><th>(nền --fg / hover)</th><th>(nếu vòng vẫn --focus: --accent / nền --fg)</th><th class="mark">tên, icon, vòng focus --bg / nền --fg</th><th>tên khác --muted / cột --bg</th><th>hover / cột --bg</th></tr></thead><tbody>
+<tr><td>light</td><td class="num">16.12</td><td class="num">14.60</td><td class="num">2.45</td><td class="num">16.12</td><td class="num">5.26</td><td class="num">1.10</td></tr>
+<tr><td>dark</td><td class="num">16.58</td><td class="num">15.15</td><td class="num">1.76</td><td class="num">16.58</td><td class="num">7.45</td><td class="num">1.09</td></tr>
+<tr><td>github-light</td><td class="num">14.84</td><td class="num">13.50</td><td class="num">3.04</td><td class="num">14.84</td><td class="num">5.74</td><td class="num">1.10</td></tr>
+<tr><td>solarized-light</td><td class="num">10.61</td><td class="num">9.72</td><td class="num">3.53</td><td class="num">10.61</td><td class="num">4.72</td><td class="num">1.09</td></tr>
+<tr><td>github-dark</td><td class="num">17.38</td><td class="num">16.17</td><td class="num">2.14</td><td class="num">17.38</td><td class="num">6.85</td><td class="num">1.07</td></tr>
+<tr><td>dracula</td><td class="num">14.81</td><td class="num">12.88</td><td class="num">2.26</td><td class="num">14.81</td><td class="num">5.40</td><td class="num">1.15</td></tr>
+<tr><td>monokai</td><td class="num">15.54</td><td class="num">13.57</td><td class="num">2.67</td><td class="num">15.54</td><td class="num">5.91</td><td class="num">1.15</td></tr>
+<tr><td>one-dark</td><td class="num">7.22</td><td class="num">6.58</td><td class="num">1.11</td><td class="num">7.22</td><td class="num">5.05</td><td class="num">1.10</td></tr>
+<tr><td>nord</td><td class="num">11.50</td><td class="num">9.98</td><td class="num">1.74</td><td class="num">11.50</td><td class="num">5.23</td><td class="num">1.15</td></tr>
+<tr><td>solarized-dark</td><td class="num">6.27</td><td class="num">5.82</td><td class="num">1.38</td><td class="num">6.27</td><td class="num">5.04</td><td class="num">1.08</td></tr>
+<tr><td>catppuccin</td><td class="num">12.14</td><td class="num">10.92</td><td class="num">1.40</td><td class="num">12.14</td><td class="num">6.22</td><td class="num">1.11</td></tr>
+<tr class="min"><td>thấp nhất</td><td class="num">6.27<br><span>solarized-dark</span></td><td class="num">5.82<br><span>solarized-dark</span></td><td class="num">1.11<br><span>one-dark</span></td><td class="num">6.27<br><span>solarized-dark</span></td><td class="num">4.72<br><span>solarized-light</span></td><td class="num">1.07<br><span>github-dark</span></td></tr>
+</tbody></table>
+
+  <h2 id="dropped">Đã thử, bỏ</h2>
+  <ul>
+    <li><b>Chỉ có chữ, các tab khác lùi lại</b> (tab mở <code>--fg</code> 600 icon màu nhấn; tab khác <code>--muted</code>, icon mờ 55%). Bỏ vì: tên không mờ hơn <code>--muted</code> được (chữ phải 4.5:1, và <code>--muted</code> trên cột đã chỉ 4.72 ở solarized-light); <code>--fg</code> với <code>--muted</code> chỉ cách 1.43 ở One Dark Pro và 1.24 ở solarized-dark, mà ở rail tên giữ 400 nên ở đó chỉ còn màu của icon; icon mờ 55% chỉ còn 2.14–2.98:1 trên cột (dưới 3:1 ở cả 11 theme) trong khi ở rail ẩn tên icon là thứ duy nhất gọi tên tab. Không làm mờ icon thì nó chính là B bỏ đường kẻ. F giữ ý "chỉ có chữ" và thêm một dấu đạt 3:1.</li>
+    <li><b>Mũi tên statusbar của Odoo</b> (hàng đặc, đầu cuối cắt nhọn bằng <code>clip-path</code>, như <code>o_arrow_button_current</code>). Rất Odoo, nhưng mũi tên của statusbar nghĩa là "các bước theo thứ tự", mà chín tab không phải một quy trình. Thêm nữa <code>clip-path</code> cắt luôn vòng focus ở mũi, và đa giác phải viết lại cho RTL (<code>clip-path</code> không có toạ độ logic).</li>
+    <li><b>Nền pha cộng khung 1px màu nhấn</b> (Discuss, nút đang bật của Odoo): khung 1px màu nhấn trông như vòng focus 2px màu nhấn, và vẫn là nền pha.</li>
+    <li><b>Khía tô màu nhấn</b>: biến thể của E, xem E.</li>
+  </ul>
+
+  <h2 id="choice">Đề xuất, cả bảy</h2>
+  <ol>
+    <li><b>F, gạch dưới tên.</b> Panel đã có một cách nói "tab đang mở" (tab con trên nội dung, dải tab dưới 480px); thanh bên đang là chỗ duy nhất nói khác, và chính chỗ đó bị chê. F rẻ nhất (sáu rule, không token, không đổi hình học), một dấu đạt 3:1 không phải là icon, giống hệt nhau ở thanh bên, rail và rail ẩn tên, hover và focus không lẫn. Cái giá: một chữ gạch dưới có thể bị đọc là link (đã đẩy gạch xuống 4px ở thanh bên).</li>
+    <li><b>A, tab nối vào nội dung.</b> Giờ biết nó cũng là tab notebook của Odoo. Đẹp nhất ở panel rộng; ở rail yếu đi, và đường kẻ của cột phải thành inset shadow.</li>
+    <li><b>E, trang chỉ vào tab.</b> Lạ nhất, có hướng, không ai nhầm với template; cùng giá kỹ thuật với A, và nhỏ, nên yếu ở rail.</li>
+    <li><b>D, hàng đặc kiểu Odoo.</b> Rõ nhất có màu, rẻ, gắn với Odoo; nhưng là khối to nhất màn hình và vòng focus phải có ngoại lệ. Chọn nếu muốn đậm.</li>
+    <li><b>G, đảo màu.</b> Tương phản mạnh nhất, không màu nhấn; quá nặng cho một cột chín tab, ngoại lệ vòng focus như D, và ở One Dark là một thanh xám.</li>
+    <li><b>B</b>: vẫn là "vạch màu ở đầu", một nửa của mẫu bị chê.</li>
+    <li><b>C</b>: không dấu hiệu nào đạt 3:1.</li>
+  </ol>
+  <p><b>Chọn F.</b> Lý do chính không phải nó đẹp hơn từng cái khác, mà là nó làm thanh bên nói cùng giọng với phần còn lại của panel: "tab đang mở" chỉ có một hình, ở mọi bề rộng. Nếu chủ dự án muốn tab mở là một vật hơn là một chữ, A (hoặc E nếu thích con trỏ hơn tab) là lựa chọn kế; nếu muốn đậm và "Odoo", D.</p>
+  <p>Chọn phương án nào thì cũng phải sửa theo: <code>docs/UI.md</code> → Shell (dòng "The open tab as the sidebar's: the tint, the icon in the accent, the accent's line at its start" và mô tả Rail), và chép lại <code>website/panel/panel.css</code>.</p>
+</body>
+</html>

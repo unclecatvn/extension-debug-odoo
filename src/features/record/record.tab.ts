@@ -18,11 +18,11 @@ import { jsonView } from '../../ui/json.ts';
 import { expandable } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
-import { copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJson, reverseDeps, valueDisplay, QUICK_FILTERS, type QuickFilter } from './record.logic.ts';
+import { copyValue, describeField, fieldFlags, fmtValue, linkedRecord, matchesAll, recordJson, reverseDeps, valueDisplay, QUICK_FILTERS, type QuickFilter } from './record.logic.ts';
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
-import { readValues } from './record.data.ts';
-import { FIELDS, filterBar, kv } from '../../ui/parts.ts';
+import { readValues, type RecordValues } from './record.data.ts';
+import { FIELDS, facts, filterBar, frag, kv, text } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
 let panel: PanelContext | null = null;
@@ -36,8 +36,10 @@ export const recordTab: TabModule = {
     const current = () => view === generation && (!panel || panel.state() === state);
     const { model, resId, origin } = state;
     if (!model) { section.append(empty(_t('No model on this screen.'))); return; }
-    block(section, 'identity', _t('About this record'), () => identity(model, resId ?? null), true);
-    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin), true, 'rows');
+    let values: Promise<RecordValues> | undefined; // read once for both blocks, by the first one open: its name, every value
+    const read = resId ? () => (values ??= fieldsOf(model).then((fields) => odoo().then((c) => readValues(model, resId, fields, c.adapter.orm.binaryRead)))) : null;
+    block(section, 'identity', _t('About this record'), () => identity(model, resId ?? null, read), true);
+    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin, read), true, 'rows');
     block(section, 'compare', _t('Compare saved records'), () => comparisonPanel(state, context, current)); // an occasional task: last
   },
 };
@@ -50,15 +52,35 @@ interface Metadata {
   write_date?: string;
 }
 
-/** get_metadata reads ir.model.data with sudo: the xmlids show even without access to ir.model.data. */
-async function identity(model: string, resId: number | null) {
-  const [m] = resId ? await call<Metadata[]>(model, 'get_metadata', [[resId]]) : [];
+/** The record's values (the Fields block's read), for its name. */
+type ReadRecord = (() => Promise<RecordValues>) | null;
+
+/** get_metadata reads ir.model.data with sudo: the xmlids show even without access to ir.model.data. Narrow, the
+ * facts as kv(); wide, one line of what the header does not say (it says the model and the id): the record's name (from
+ * `read`, not read again), its external ID (the first; the others in a tooltip), when and by whom it was created and
+ * last updated (panel.css: .rec-sum, the kv() after it hidden). */
+async function identity(model: string, resId: number | null, read: ReadRecord) {
+  const [[m], named] = resId && read ? await Promise.all([
+    call<Metadata[]>(model, 'get_metadata', [[resId]]),
+    read().then((r) => r.values.display_name, () => null), // not read (access denied, a failed compute): no Name
+  ]) : [[], null];
   const who = (uid: [number, string] | false | undefined, date: string | undefined) => (uid ? `${uid[1]} (#${uid[0]}) · ${date ?? ''}` : '—');
-  return kv({
+  const narrow = kv({
     model, id: resId || _t('(none / several records)'),
     xmlid: m?.xmlids?.map((x) => `${x.xmlid}${x.noupdate ? ' (noupdate)' : ''}`).join(', ') || '—',
     ...(m && 'create_uid' in m ? { [_t('created by')]: who(m.create_uid, m.create_date), [_t('last updated by')]: who(m.write_uid, m.write_date) } : {}),
   });
+  if (!m) return narrow;
+  const wide = facts('rec-sum');
+  const when = (uid: [number, string] | false | undefined, date: string | undefined) => (uid ? [text(date ?? ''), text(`· ${uid[1]} #${uid[0]}`, 'muted')] : ['—']);
+  if (typeof named === 'string' && named) wide.fact(_t('Name'), copyable(named, ''));
+  const [x, ...more] = m.xmlids ?? [];
+  wide.fact(_t('External ID'), ...(x ? [copyable(x.xmlid, ''), x.noupdate && pill('noupdate'), more.length > 0 && text(`+${more.length}`, 'muted', m.xmlids!.map((y) => y.xmlid).join('\n'))] : ['—']));
+  if ('create_uid' in m) {
+    wide.fact(_t('Created'), ...when(m.create_uid, m.create_date));
+    wide.fact(_t('Last updated'), ...when(m.write_uid, m.write_date));
+  }
+  return frag(wide.list, narrow);
 }
 
 /** ir.model.fields: the modules defining a field, and whether it is indexed. Access Rights only (both versions). */
@@ -80,10 +102,10 @@ function note(text: string) {
   return root;
 }
 
-async function fieldList(model: string, resId: number | null, origin: string) {
+async function fieldList(model: string, resId: number | null, origin: string, readRecord: ReadRecord) {
   const fields = await fieldsOf(model);
   const restricted = [...new Set(Object.values(fields).flatMap((f) => (f.groups ? parseGroups(f.groups).map((g) => g.xmlid) : [])))];
-  const [ir, read, names] = await Promise.all([irFields(model), resId ? odoo().then((context) => readValues(model, resId, fields, context.adapter.orm.binaryRead)) : null, groupNames(restricted)]);
+  const [ir, read, names] = await Promise.all([irFields(model), readRecord?.() ?? null, groupNames(restricted)]);
   const values = read?.values ?? {};
   const irByName = new Map(ir.rows.map((f) => [f.name, f]));
   const recompute = reverseDeps(fields);
@@ -104,7 +126,17 @@ async function fieldList(model: string, resId: number | null, origin: string) {
     type.replaceChildren(...breakable(f.type)); // many2one_reference: two lines in the wide panel's type column, not over the value
     const { cell } = tpl('value', { cell: HTMLSpanElement }).refs;
     cell.append(value, ...(target ? [odooLink(origin, target)] : []));
-    line.append(copyable(name), type, ...(lock ? [lock] : []), cell);
+    const { label } = tpl('field-label', { label: HTMLSpanElement }).refs;
+    label.textContent = f.string;
+    const short = tpl('field-def', { def: HTMLSpanElement, type: HTMLSpanElement, rel: HTMLSpanElement, lock: HTMLSpanElement }).refs;
+    short.type.textContent = f.type;
+    if (f.relation) short.rel.textContent = f.relation; else short.rel.remove();
+    short.lock.before(...fieldFlags(f, irByName.get(name)).map((flag) => text(flag)));
+    if (lock) {
+      short.lock.title = `${lock.textContent}\n${lock.title}`; // the groups' names, then the spec
+      short.lock.setAttribute('aria-label', short.lock.title);
+    } else short.lock.remove();
+    line.append(copyable(name), label, type, ...(lock ? [lock] : []), cell, short.def);
     meta.textContent = describeField(f, irByName.get(name), recompute.get(name));
     li.dataset.q = [name, f.string, f.type, irByName.get(name)?.modules || '', shown].join(' ').toLowerCase();
     li.dataset.name = name;
@@ -112,13 +144,14 @@ async function fieldList(model: string, resId: number | null, origin: string) {
   });
 
   // search box + quick filters (AND), one count
-  const { root: filters, refs: { copyJson } } = tpl('fields-filters', { copyJson: HTMLButtonElement });
+  const { root: filters, refs: { copyJson, showOnly } } = tpl('fields-filters', { copyJson: HTMLButtonElement, showOnly: HTMLSpanElement });
   const on = new Set<QuickFilter>();
   const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')].filter((chip) => chip.dataset.filter! in QUICK_FILTERS);
   const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label, value, type or module'), key: 'record.fields' }, items,
     keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, on, actions: [resId ? copyJson : null], // no record: no values
     head: resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')) });
 
+  chips[0]!.before(showOnly);
   copyJson.addEventListener('click', () => { void copyFlash(copyJson, recordJson(values, fields)); });
 
   const notes: HTMLElement[] = [];

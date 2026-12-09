@@ -2,23 +2,55 @@
      Five views as tables (record · by model · this model · groups · system), a bar under their sub-nav (the user, their
      companies, the user compared, the groups being tried). data-ref: filled by the code, text only. -->
 
-<!-- The bar, a tool bar under the sub-nav: who the tab is about, on one line; under it, folded, one labelled line per
-     setting (another user, their companies, a user to compare, archived ones too). -->
+<!-- The bar, a tool bar under the sub-nav (security.bar.ts): who the answers are about, on one line of three slots
+     read as a sentence: the user, their companies, the user compared. Each value is a button opening a popover under
+     it (ui/menu.ts → popoverButton); ↗ logs in as a user, ✕ goes back to yourself or stops comparing. Wraps when
+     narrow. The groups being tried and what a write changed go under it. -->
 <template data-tpl="bar">
   <div class="sec-bar" data-ref="bar">
-    <details class="sec-who" data-ref="fold">
-      <summary><span class="muted" data-i18n="text">User</span><span class="who-line" data-ref="summary">…</span><span class="sec-change" data-i18n="text">Change</span></summary>
-      <dl class="facts" data-ref="facts"></dl>
-    </details>
+    <div class="sec-ctx" role="group" aria-label="Who the answers are about" data-i18n="aria-label">
+      <div class="ctx-slot" data-ref="user"><span class="ctx-label" data-i18n="text">User</span><span class="muted" data-ref="wait">…</span></div>
+      <span class="ctx-sep" aria-hidden="true"></span>
+      <div class="ctx-slot" data-ref="companies" hidden><span class="ctx-label" data-i18n="text">Companies</span></div>
+      <span class="ctx-sep" aria-hidden="true"></span>
+      <div class="ctx-slot" data-ref="compare"><span class="ctx-label" data-i18n="text">Compare with</span></div>
+    </div>
   </div>
 </template>
-
-<!-- Under the searches of the bar: archived users too, in both. -->
-<template data-tpl="archived">
-  <label class="check archived-box" data-ref="label"><input type="checkbox" data-ref="box"> <span data-i18n="text">Archived too</span></label>
+<!-- An icon button of the bar: ↗ log in as, ✕ back to yourself or stop comparing (icon and name set by the code). -->
+<template data-tpl="ctx-icon">
+  <button type="button" class="icon-btn ctx-icon" data-ref="button"></button>
 </template>
-<template data-tpl="who">
-  <span class="row who" data-ref="root"><span data-ref="name"></span><span class="muted" data-ref="meta"></span></span>
+<!-- No user compared: the slot's button. -->
+<template data-tpl="ctx-choose">
+  <button type="button" class="ctx-btn ghost" data-ref="button"><span class="ctx-text" data-i18n="text">Choose a user</span><span class="caret" data-icon="chevron-down" aria-hidden="true"></span></button>
+</template>
+<!-- A user's picker: the search (its suggestions inline, Recent before typing), archived users too (both pickers).
+     The pickers take the focus (tabindex -1): a click on their text keeps it in them, where Esc closes them. -->
+<template data-tpl="user-pop">
+  <div class="menu ctx-pop" popover role="dialog" tabindex="-1" data-ref="pop">
+    <span data-ref="search"></span>
+    <div class="pop-foot"><label class="check"><input type="checkbox" data-ref="archived"> <span data-i18n="text">Archived too</span></label></div>
+  </div>
+</template>
+<!-- The companies: ★ the current one, +N the others on; a user with one company: its name, no button. -->
+<template data-tpl="companies-btn">
+  <button type="button" class="ctx-btn" data-ref="button"><span class="ctx-star" data-icon="star" aria-hidden="true"></span><span class="ctx-text" data-ref="name"></span><span class="ctx-count" data-ref="count"></span><span class="caret" data-icon="chevron-down" aria-hidden="true"></span></button>
+</template>
+<template data-tpl="companies-one">
+  <span class="ctx-static" data-ref="name"></span>
+</template>
+<!-- Their picker, as Odoo's switcher: a box puts a company on or off, its name switches to it (applied at once); the
+     ticks apply when it closes. A filter above 9 companies. -->
+<template data-tpl="companies-pop">
+  <div class="menu ctx-pop" popover role="dialog" tabindex="-1" data-ref="pop">
+    <div class="pop-head"><span class="pop-title" data-i18n="text">Companies</span><span class="muted" data-ref="count"></span><span class="grow"></span><button type="button" class="chip" data-ref="all" data-i18n="text">All</button><button type="button" class="chip" data-ref="only" data-i18n="text">Current only</button></div>
+    <span data-ref="filter"></span>
+    <ul class="co-list" role="group" data-ref="list"></ul>
+  </div>
+</template>
+<template data-tpl="company-row">
+  <li class="co" data-ref="row"><input type="checkbox" class="co-check" data-ref="box"><button type="button" class="co-name" tabindex="-1" data-ref="name"></button><span class="co-star" data-icon="star" data-ref="star"></span></li>
 </template>
 <template data-tpl="trybar">
   <div class="alert info" data-ref="bar">
