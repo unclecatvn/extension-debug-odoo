@@ -100,7 +100,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .pop-value, .pop-select > span, .suggest li .muted, .search-item, .module-picker label.pick > .muted, .who-line, .sec-bar .who > .muted,
 .history-entry > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* right to left (Arabic): code and technical names stay left to right, one unit inside the sentence */
-[dir=rtl] :is(code, pre, kbd, .mono, .editor, .json, .code-line, .model, .name, .perf-loc) { direction: ltr; unicode-bidi: isolate; } /* names in the code font too ("/mail/data", not "mail/data/"); the header's model cut at its end */
+[dir=rtl] :is(code, pre, kbd, .mono, .editor, .rpc-route, .json, .code-line, .model, .name, .perf-loc) { direction: ltr; unicode-bidi: isolate; } /* names in the code font too ("/mail/data", not "mail/data/"); the header's model cut at its end */
 [dir=rtl] :is(.val, .ms, .matrix td.c) { unicode-bidi: plaintext; } /* a value, a time, a number and its unit: in the direction of their own text ("159 ms", not "ms 159"; an Arabic value stays right to left) */
 [dir=rtl] .val { text-align: right; } /* a value filling its row (Record) stays beside its type: the row's start, whatever its own text's direction (start would follow the text's) */
 
@@ -359,7 +359,7 @@ section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .gro
 .loading.rows .skel { height: calc(5 * var(--r) - 1px); /* the last separator left out */
   mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><g transform='translate(12 -4)'><rect y='25%25' width='40%25' height='8' rx='4'/><rect y='75%25' width='28%25' height='8' rx='4'/></g><g transform='translate(-12 -4)'><rect x='88%25' y='25%25' width='12%25' height='8' rx='4'/><rect x='88%25' y='75%25' width='12%25' height='8' rx='4'/></g></svg>") 0 0 / 100% calc(2 * var(--r)); } /* two rows: a long name, a short one, a value at the end */
 [dir=rtl] .skel { scale: -1 1; }
-.ide-panel > .loading { padding: 12px; } /* Code: a run's result, in a panel with no padding of its own */
+:is(.ide-panel, .answer) > .loading { padding: 12px; } /* Code: a run's result, RPC: an answer, in a panel with no padding of its own */
 @keyframes skel-in { from { opacity: 0; } }
 @keyframes skel-pulse { 50% { opacity: .55; } }
 .empty { color: var(--muted); text-align: center; padding: 24px 12px; }
@@ -384,14 +384,32 @@ section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .gro
 .pad { padding: 8px var(--in); }
 .pad-x { padding: 0 var(--in); }
 .mt { margin-top: 6px; }
-/* RPC: a request edited and sent again, or a new one (above the log) */
-.composer { display: grid; gap: 6px; margin-top: 6px; }
-.actions-bar { align-items: center; gap: 6px; }
-.composer :is(input, textarea:not(.code)) { width: 100%; font: var(--fs-sm)/var(--lh-code) var(--mono); background: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--r); padding: 6px 8px; }
-.composer textarea { resize: vertical; tab-size: 2; }
-.composer textarea.code { resize: vertical; } /* the JSON body (ui/editor.ts): taller by its corner, the painted copy follows */
-.rpc-draft { padding: 8px var(--in) 12px; background: var(--surface); border-bottom: 1px solid var(--line); } /* a band of the tab, under its filter bar */
-.rpc-draft > .row { align-items: center; }
+/* RPC: a request edited and sent again, or a new one (above the log), laid out as the Code console (docs/UI.md → RPC): the
+   route its strip, the body its editor, the actions its status bar (Send, the primary, last), the answer a panel: its
+   line (its state, when, how long; Copy at its end), then the value edge to edge. No box: one rule between two parts. */
+.composer { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); }
+.composer > .note { margin: 0; padding: 6px var(--in); border-bottom: 1px solid var(--line); } /* a body cut by the recorder */
+.rpc-route { flex: 1; min-width: 0; padding: 0 var(--in); border: 0; background: none; color: var(--fg); font: var(--fs-sm)/var(--lh-code) var(--mono); }
+.rpc-route:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; } /* inside its strip */
+.composer textarea.code { resize: vertical; } /* taller by its corner, the painted copy follows */
+.composer > .ide-status { flex-wrap: wrap; gap: 4px 8px; padding-inline: calc(var(--in) - 8px) var(--in); } /* a quiet button's label on the content's edge */
+.composer > .ide-status > .btn { padding-block: 2px; }
+.composer > .ide-status > .btn:not(.primary) { border-color: transparent; background: none; } /* quiet until pointed at, as a row's actions */
+.composer > .ide-status > .btn:not(.primary):hover { background: var(--hover); }
+.composer > .ide-status > .hint { margin-inline-start: auto; } /* with Send, at the end */
+@container (max-width: 379.98px) { /* 340px: Copy as cURL, Profile → Perf and Send on one line, Send at its end */
+  .composer > .ide-status > .hint { display: none; }
+  .composer > .ide-status > .primary { margin-inline-start: auto; }
+}
+.composer > .answer:not(:empty) { border-top: 1px solid var(--line); } /* under the status bar */
+.answer > .ide-summary { gap: 8px; }
+.answer > .ide-summary > .muted { font-size: var(--fs-xs); }
+.answer > .ide-summary > .copy-btn { position: static; margin-inline-start: auto; }
+.answer > .ide-summary > .copy-btn:not(:hover, :focus-visible) { background: none; } /* on the line's own colour */
+.answer > .json, .answer > pre { margin: 0; padding: 12px var(--in) 16px; border: 0; border-radius: 0; background: none; } /* its height: Heights (in a pane, none) */
+.answer > .json { padding-inline-start: calc(var(--in) + 16px); } /* a branch's chevron on the content's edge */
+.answer > :is(.alert, .note) { margin: 12px var(--in); }
+.rpc-draft { background: var(--surface); border-bottom: 1px solid var(--line); } /* a band of the tab, under its filter bar: its title bar, then the request */
 .rpc-draft h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
@@ -687,19 +705,29 @@ kbd.pop-combo > kbd { display: inline-grid; place-items: center; min-width: 20px
 
 .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .btn.primary:hover { filter: brightness(1.1); background: var(--accent); border-color: var(--accent); }
-/* Editor: a transparent textarea over a <pre> with the same text in colours. Lines wrap: both layers must break them at
-   the same places, so they share font, padding, wrapping and the scrollbar's room. Line numbers: ::before of each line. */
-.editor { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); }
-.editor:focus-within { outline: 2px solid var(--focus); border-color: var(--focus); }
-.editor-body { --gut: calc(var(--digits, 2) * 1ch + 14px); position: relative; flex: 1; min-width: 0; font: var(--fs-sm)/var(--lh-code) var(--mono);
-  background: linear-gradient(to right, var(--surface) var(--gut), var(--line) var(--gut) calc(var(--gut) + 1px), transparent 0);
-  border-radius: 4px; }
-.editor-body pre.hl, textarea.code { margin: 0; padding: 6px 8px; padding-inline-start: calc(var(--gut) + 8px); font: inherit; tab-size: 2;
-  white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; scrollbar-gutter: stable; }
-.editor-body pre.hl { position: absolute; inset: 0; overflow: hidden; border: 0; border-radius: 0; background: none; max-height: none;
+/* Editor (ui/editor.ts: the Code console's, RPC's request body): a transparent textarea over a <pre> with the same text
+   in colours, no frame: the surface, a slim gutter (small dim numbers, the caret's line number bright, as far in as the
+   content, --in), the caret's line tinted while it has the focus, an indent guide per level. Lines wrap: both layers
+   must break them at the same places, so they share font, padding, wrapping and the scrollbar's room; a line is one block
+   whatever its rows (its tint and guide cover them all, its number, ::before, sits on the first). The Code console's wide
+   editor does not wrap (Code tab). No ring while it has the focus (no box to outline: an editor, not a field): the caret's
+   line shows it. Reached with Tab, a ring inside until a click or a key typed (editor.ts → data-kbd), over the numbers. */
+.editor { position: relative; display: flex; background: var(--surface); }
+.editor[data-kbd]:focus-within::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--focus); pointer-events: none; }
+.editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--in) + 12px); --unit: 2; position: relative; flex: 1; min-width: 0; font: var(--fs-sm)/var(--lh-code) var(--mono); }
+.editor-body pre.hl, textarea.code { margin: 0; padding: 8px 0; padding-inline: var(--gut) 16px; font: inherit; tab-size: 2;
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; scrollbar-gutter: stable; scrollbar-width: thin; }
+.editor-body pre.hl { position: absolute; inset: 0; overflow: hidden; padding-inline: 0; border: 0; border-radius: 0; background: none; max-height: none;
   color: var(--fg); pointer-events: none; counter-reset: ln; }
-.editor-body pre.hl > div { position: relative; min-height: 1.5em; counter-increment: ln; }
-.editor-body pre.hl > div::before { content: counter(ln); position: absolute; inset-inline-end: calc(100% + 14px); color: var(--muted); white-space: nowrap; } /* nowrap: 10+ in the gutter, not broken digit by digit (overflow-wrap: anywhere) */
+.editor-body pre.hl > div { position: relative; min-height: 1.5em; padding-inline: var(--gut) 16px; counter-increment: ln; }
+.editor-body pre.hl > div::before { content: counter(ln); position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
+  box-sizing: border-box; text-align: end; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; background: var(--surface); } /* nowrap: 10+ in the gutter, not broken digit by digit (overflow-wrap: anywhere) */
+.editor-body pre.hl > div[style*='--ind']::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--gut); width: calc(var(--ind) * 1ch);
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(var(--unit) * 1ch)); } /* a hairline at each level of the line's indent (a wrapped line: down all its rows) */
+.editor:focus-within pre.hl > div.cur, .editor:focus-within pre.hl > div.cur::before { background: var(--tint); }
+.editor:focus-within pre.hl > div.cur::before { color: var(--fg); }
+pre.hl > div.err-line, pre.hl > div.err-line::before { background: var(--err-soft); } /* the line an error names */
+pre.hl > div.err-line::before { color: var(--err); font-weight: 600; }
 textarea.code { position: relative; display: block; width: 100%; height: 100%; resize: none; overflow: hidden auto; border: 0; outline: 0;
   background: none; color: transparent; caret-color: var(--fg); }
 textarea.code::placeholder { color: var(--muted); font-style: italic; }
@@ -778,6 +806,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .showing-detail > .pane { padding-bottom: 12px; } /* RPC, View: the end of its block (a table's pane ends in its view's block) */
   .showing-detail > :is(.list, .groups-list) { display: none; }
   .pane-back { display: block; position: sticky; top: var(--stick-top, 0px); z-index: 1; margin: 0 calc(-1 * var(--in)) 12px; padding: 6px var(--in); background: var(--surface); border-bottom: 1px solid var(--line); }
+  #rpc .showing-detail > .pane { padding: 0; } /* the request edge to edge, under its back bar */
+  #rpc .pane-back { margin: 0; }
 }
 
 /* Wide panel (full screen), like an editor (last in the file: it overrides the rules above): one header line, the tabs in a
@@ -865,7 +895,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   /* masterDetail() (RPC, View): the list on the left (one row over its meta), the selected row's detail on the right, which
      stays in sight while the list scrolls (under the sticky filter bar); one line between them, the whole height */
   .master-detail { display: grid; grid-template-columns: minmax(0, min(40%, 560px)) minmax(0, 1fr); align-items: start; } /* the list two fifths, 560px at most (from a 1400px band): the rest goes to the detail */
-  .rpc-draft { padding: 12px 24px 16px; }
+  .rpc-draft { --in: 24px; } /* a band of the tab: its content where the filter bar's starts */
   .master-detail > .list { align-self: stretch; border-inline-end: 1px solid var(--line); } /* the line runs the whole height, beside a longer pane too */
   .master-detail > .list > li:not([hidden]) { display: block; }
   .master-detail > .list > li > :not(.row, .detail) { padding-inline-start: 0; }
@@ -877,22 +907,24 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .pane > .empty { padding-top: 48px; }
   /* RPC: its pane as tall as the band (to the window's bottom, at most what its max-height leaves), and wide enough, a
      request beside its response (below) */
-  #rpc .master-detail > .pane { container: rpc-pane / inline-size; align-self: stretch; }
+  #rpc .master-detail > .pane { container: rpc-pane / inline-size; align-self: stretch; padding: 0; } /* the request edge to edge */
+  #rpc .pane > .detail { --in: 16px; } /* as the Code console's pane */
+  .pane .answer > .ide-summary { position: sticky; top: 0; z-index: 2; background: var(--bg); } /* over the value scrolling under it in the pane */
 }
 /* RPC, a pane of 960px and more (the wide panel from about 1780px): the request beside its response, as tall as the pane,
    the body and the response each scrolling by itself: the response in sight without scrolling. Narrower, one under the
    other */
 @container rpc-pane (min-width: 960px) {
-  .pane > .detail { display: flow-root; height: 100%; } /* flow-root: the composer's margin stays inside it */
-  .composer { height: calc(100% - 6px); column-gap: 24px; /* less that margin */
-    grid-template: "route route" auto "text out" minmax(0, 1fr) "actions out" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .pane > .detail { height: 100%; }
+  .composer { height: 100%; grid-template: "route route" auto "text out" minmax(0, 1fr) "actions out" auto / minmax(0, 1fr) minmax(0, 1fr); }
   .composer:has(> .note) { grid-template: "note note" auto "route route" auto "text out" minmax(0, 1fr) "actions out" auto / minmax(0, 1fr) minmax(0, 1fr); } /* a body cut by the recorder says so first */
   .composer > .note { grid-area: note; }
-  .composer > input { grid-area: route; }
+  .composer > .ide-strip { grid-area: route; }
   .composer > .editor { grid-area: text; min-height: 0; }
   .composer textarea.code { resize: none; } /* it fills its row */
-  .composer > .actions-bar { grid-area: actions; }
-  .composer > .answer { grid-area: out; min-height: 0; overflow: auto; }
+  .composer > .ide-status { grid-area: actions; }
+  .composer > .answer { grid-area: out; min-height: 0; overflow: auto; border-inline-start: 1px solid var(--line); }
+  .composer > .answer:not(:empty) { border-top: 0; } /* beside the request: one rule between the two */
 }
 /* Wide XL: Odoo's own 14px. The one width that steps type only, never layout (docs/UI.md → Widths); what is sized for
    the type follows it: a matrix's name track, a key's value, the Code console's fixed widths */
@@ -1295,7 +1327,7 @@ button[data-tip] { cursor: pointer; }
 /* --in (:root): where a block's content starts, one edge for all it holds (a result's tabs and their underline, its
    summary, its tools, its table's first column; History's runs, its line, its code's numbers): 12px narrow, as every
    tab's; wide 24px in the result and 16px in the pane, as its title */
-#code :is(.ide-strip, .aside-head) { background: var(--bg); } /* the chrome's colour; its bars' height and rule: Bars */
+:is(.ide-strip, .aside-head) { background: var(--bg); } /* the chrome's colour (RPC's request too); its bars' height and rule: Bars */
 #code .ide-tabs > button { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; background: none; color: var(--muted); white-space: nowrap; }
 #code .ide-tabs > button:hover:not([aria-selected=true]) { color: var(--fg); background: var(--hover); }
 #code :is(.ide-tabs, .ide-ptabs) > button:focus-visible { outline-offset: -2px; }
@@ -1314,42 +1346,15 @@ button[data-tip] { cursor: pointer; }
   border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--accent)); }
 #code .run-split > .run-mode.danger { border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--err)); }
 #code .run-mode > [data-icon] { display: inline-flex; }
-/* the editor: the surface, a slim gutter (small dim numbers, the caret's line number bright), the caret's line tinted
-   while it has the focus, indent guides; narrow: lines wrap; wide: they don't, the code scrolls sideways and the numbers stay */
-#code .editor { border: 0; border-radius: 0; background: var(--surface); }
-#code .editor { position: relative; }
-/* no ring while it has the focus (no box to outline: an editor, not a field): the caret's line tinted and its number bright
-   show it. Reached with Tab, a ring inside until a click or a key typed (code.editor.ts → data-kbd), over the sticky numbers */
-#code .editor:focus-within { outline: 0; }
-#code .editor[data-kbd]:focus-within::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--focus); pointer-events: none; }
-#code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 20px); --unit: 2; background: none; border-radius: 0; }
+/* the editor (Editor, above): wide, its lines don't wrap, the code scrolls sideways and the numbers stay (sticky) */
 #code .editor-body[data-lang=python] { --unit: 4; }
 #code textarea.code::placeholder { font-style: normal; white-space: pre-wrap; }
-/* wide: no wrapping, the code scrolls sideways, the numbers stay (sticky) */
 @media (min-width: 900px) {
   #code .editor-body pre.hl, #code textarea.code { padding: 8px 0; white-space: pre; overflow-wrap: normal; scrollbar-gutter: auto; }
   #code textarea.code { padding-inline: var(--gut) 16px; scroll-padding-inline: var(--gut) 16px; overflow: auto; scrollbar-width: thin; }
-  #code .editor-body pre.hl > div { width: max-content; min-width: 100%; padding-inline-end: 32px; } /* as wide as the textarea's scroll, or wider */
-  #code .editor-body pre.hl > div::before { position: sticky; inset-inline: 0 auto; z-index: 1; display: inline-block; width: var(--gut); padding-inline-end: 12px;
-    box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
+  #code .editor-body pre.hl > div { width: max-content; min-width: 100%; padding-inline: 0 32px; } /* as wide as the textarea's scroll, or wider */
+  #code .editor-body pre.hl > div::before { position: sticky; inset-block-start: auto; z-index: 1; display: inline-block; }
 }
-/* narrow: lines wrap, both layers alike (pre-wrap, anywhere, the same padding and scrollbar room) so they break at the same
-   places; a line is one block whatever its rows: its tint and guide cover them all, its number sits on the first */
-@media (max-width: 899.98px) {
-  #code .editor-body pre.hl, #code textarea.code { padding: 8px 0; padding-inline: var(--gut) 16px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
-    scrollbar-gutter: stable; scrollbar-width: thin; }
-  #code textarea.code { overflow: hidden auto; }
-  #code .editor-body pre.hl { padding-inline: 0; }
-  #code .editor-body pre.hl > div { padding-inline: var(--gut) 16px; }
-  #code .editor-body pre.hl > div::before { position: absolute; inset-block-start: 0; inset-inline: 0 auto; width: var(--gut); padding-inline-end: 12px;
-    box-sizing: border-box; text-align: end; font-size: var(--fs-xs); background: var(--surface); }
-}
-#code .editor-body pre.hl > div[style*='--ind']::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--gut); width: calc(var(--ind) * 1ch);
-  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(var(--unit) * 1ch)); } /* a hairline at each level of the line's indent (a wrapped line: down all its rows) */
-#code .editor:focus-within pre.hl > div.cur, #code .editor:focus-within pre.hl > div.cur::before { background: var(--tint); }
-#code .editor:focus-within pre.hl > div.cur::before { color: var(--fg); }
-#code pre.hl > div.err-line, #code pre.hl > div.err-line::before { background: var(--err-soft); } /* the line an error names */
-#code pre.hl > div.err-line::before { color: var(--err); font-weight: 600; }
 /* its colours (the --code-* tokens): one per kind, none in bold or italic, as the palette has them */
 #code .editor-body .tok-kw { color: var(--code-kw); }
 #code .editor-body :is(.tok-builtin, .tok-prop) { color: var(--code-var); font-weight: 400; }
@@ -1358,8 +1363,8 @@ button[data-tip] { cursor: pointer; }
 #code .editor-body .tok-string { color: var(--code-str); }
 #code .editor-body .tok-number { color: var(--code-num); }
 #code .editor-body .tok-comment { color: var(--code-comment); font-style: normal; }
-/* the status bar: one line of the chrome's colour, small text. Writing, it takes --warn's tint and says it first. */
-#code .ide-status { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
+/* the status bar: one line of the chrome's colour, small text (RPC's request too). Writing, it takes --warn's tint and says it first. */
+.ide-status { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
   color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
 #code .ide-status > .st { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #code .ide-status > :is(.icon-btn, .run-split, .writes) { flex: none; }
@@ -1368,8 +1373,8 @@ button[data-tip] { cursor: pointer; }
 #code .writes-on .ide-status { background: var(--warn-soft); box-shadow: inset 0 1px color-mix(in srgb, var(--warn) 40%, var(--line)); color: var(--fg); }
 #code .ide-status > .writes { --ic: 14px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
 #code .ide-status > .writes::before { color: var(--warn); }
-/* the pane: its title (and +), then the snippets as a list's rows, the history, the guide */
-#code .aside-head { align-items: center; gap: 8px; padding-inline: var(--in) 4px; font-weight: 600; }
+/* the pane: its title (and +; RPC's New Request: ✕), then the snippets as a list's rows, the history, the guide */
+.aside-head { align-items: center; gap: 8px; padding-inline: var(--in) 4px; font-weight: 600; }
 #code .aside-body > :not(.snippets, .history, .guide) { padding: 8px var(--in) 12px; }
 #code .ide-aside { container-type: inline-size; }
 /* the guide: Try it (what the example does, where it runs; its code painted as History's, edge to edge; Insert into
@@ -1390,8 +1395,9 @@ button[data-tip] { cursor: pointer; }
 #code .snippet > .chip { grid-area: 1 / 2 / 3; align-self: center; }
 .snippet-name { justify-self: start; border: 0; background: none; color: var(--accent); font-weight: 600; padding: 2px 0; text-align: start; cursor: pointer; }
 .snippet-name:hover { text-decoration: underline; }
-/* the result: its summary line (✓ what came back · how long · what became of the writes), the value's tools at its end */
-#code .ide-summary { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px var(--in); border-bottom: 1px solid var(--line); }
+/* the result: its summary line (✓ what came back · how long · what became of the writes), the value's tools at its end
+   (RPC's answer too: its state, when, how long, Copy) */
+.ide-summary { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px var(--in); border-bottom: 1px solid var(--line); }
 #code .ide-summary > .ide-ptabs { flex: none; align-self: stretch; min-height: 0; margin-block: -6px; margin-inline-end: 4px; padding-inline: 0; background: none; box-shadow: none; } /* the tabs first on the line, their underline on its rule */
 /* the facts take the room between the tabs and the tools, the tools (nowrap, at the end) after them; the layout is the
    row's data-fit (code.result.ts → fitSummary): `line` all on one row, `bar` the tabs and the tools on the first row and the
@@ -1450,10 +1456,9 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   /* the editor, the pane and the result: blocks edge to edge as Menus' groups, 12px apart, their content 12px in */
   #code .ide { display: flex; flex-direction: column; gap: 12px; }
   #code :is(.ide-editor, .ide-aside, .ide-panel) { overflow: clip; background: var(--surface); border-block: 1px solid var(--line); }
-  #code .editor-body { --gut: calc(var(--digits, 2) * 1ch + 24px); } /* the numbers 12px in */
   #code .ide-status { padding-inline: 12px; }
   /* a block's bars are its surface (a rule under the tabs, over the status bar), as a group's title: the canvas between two blocks only */
-  #code :is(.ide-strip, .ide-ptabs, .aside-head, .ide-status) { background: var(--surface); }
+  :is(#code, #rpc) :is(.ide-strip, .ide-ptabs, .aside-head, .ide-status) { background: var(--surface); }
   #code .ide-panel:empty { display: none; }
   /* as tall as its code, 5 lines to 50vh; its splitter, in the gap under the block, sets a height (--ed-h: 5 lines to 70vh) */
   #code textarea.code { field-sizing: content; height: var(--ed-h, auto); min-height: calc(5lh + 16px); max-height: max(50vh, var(--ed-h, 0px)); }

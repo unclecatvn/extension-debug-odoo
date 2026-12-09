@@ -10,7 +10,7 @@ import { pageSend } from '../../injected/json-rpc.ts';
 import { methodSignature } from '../../odoo/method-doc.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { copyFlash } from '../../ui/clipboard.ts';
-import { errBox, listHead, loading, pill, pre, withCopy } from '../../ui/components.ts';
+import { copyButton, errBox, listHead, loading, pill, pre } from '../../ui/components.ts';
 import { editor } from '../../ui/editor.ts';
 import { jsonTokens, openDepthFor } from '../../ui/json.logic.ts';
 import { filterBar, segmented } from '../../ui/parts.ts';
@@ -181,7 +181,7 @@ function detail(e: RpcEntry) {
       model: e.model || p?.model || null, ids: p?.ids.length ? p.ids : idsOfCall(e.args), mode: modeOfCall(e.method, e.args) ?? p?.mode ?? null });
     panel.rerender('security');
   });
-  const c = composer(e.route, e.body, [], [why, profile]);
+  const c = composer(e.route, e.body, [why, profile]);
   c.form.prepend(...cutNote(e.bodyCut));
   let lastPhase: RpcEntry['phase'] | undefined;
   let info: HTMLSpanElement;
@@ -189,12 +189,12 @@ function detail(e: RpcEntry) {
     why.hidden = !isAccessDenied(e);
     if (lastPhase !== e.phase) {
       lastPhase = e.phase;
-      const head = tpl('sent-head', { pill: HTMLSpanElement, info: HTMLSpanElement });
-      info = head.refs.info;
-      head.refs.pill.replaceWith(e.phase !== 'complete' ? pill(e.phase === 'pending' ? _t('Pending') : _t('Response unavailable'), 'med')
-        : e.error !== undefined ? pill(e.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'));
+      const value = e.phase === 'complete' && e.error === undefined ? readable(e.result) : null;
+      const head = answerHead(e.phase !== 'complete' ? pill(e.phase === 'pending' ? _t('Pending') : _t('Response unavailable'), 'med')
+        : e.error !== undefined ? pill(e.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'), value);
+      info = head.info;
       let answer: Node[] = e.phase !== 'complete' ? [] : e.error !== undefined
-        ? [errBox({ message: e.error, traceback: e.traceback })] : [...cutNote(e.answerCut), readable(e.result)];
+        ? [errBox({ message: e.error, traceback: e.traceback })] : [...cutNote(e.answerCut), value!.node];
       if (e.phase === 'unavailable') {
         const note = tpl('cut-note', { text: HTMLDivElement });
         note.refs.text.textContent = _t('The page changed before the response arrived; the server result is unknown.');
@@ -218,12 +218,21 @@ function cutNote(cut: boolean): Node[] {
 }
 
 /** A request's parameters or an answer, as fits it: a JSON tree (opening less for a big one), or text when it isn't
- * JSON (a body cut by the recorder, an HTML error page). */
-function readable(v: unknown): Node {
-  return typeof v === 'string' ? withCopy(pre(v), () => v) : withCopy(jsonView(v, openDepthFor(v)), () => JSON.stringify(v, null, 2), _t('Copy JSON'));
+ * JSON (a body cut by the recorder, an HTML error page); `copy` what its Copy copies and its name. */
+function readable(v: unknown): { node: Node; copy: [() => string, string] } {
+  return typeof v === 'string' ? { node: pre(v), copy: [() => v, _t('Copy')] }
+    : { node: jsonView(v, openDepthFor(v)), copy: [() => JSON.stringify(v, null, 2), _t('Copy JSON')] };
 }
 
-/** New Request: a card above the log, a search_read on the page's model to start from. */
+/** The answer's line (sent-head): its state, its `info` (filled by the caller), Copy at its end when there is a value. */
+function answerHead(state: HTMLElement, value: ReturnType<typeof readable> | null) {
+  const { root, refs } = tpl('sent-head', { pill: HTMLSpanElement, info: HTMLSpanElement });
+  refs.pill.replaceWith(state);
+  if (value) root.append(copyButton(...value.copy));
+  return { root, info: refs.info };
+}
+
+/** New Request: a band above the log, a search_read on the page's model to start from. */
 function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
   const on = !slot.firstChild;
   if (on) {
@@ -238,19 +247,18 @@ function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
 }
 
 /** A request as sent, editable (route, JSON body): Send (or Ctrl/⌘ + Enter) posts it with the page's session, the answer
- * shows below in place of `answer` (the recorded one, if any). `extra`: more actions, after Copy as cURL. */
-function composer(route: string, body: string, answer: Node[] = [], extra: HTMLElement[] = []) {
+ * shows in place of the recorded one (recorded(), if any). `extra`: more actions, after Copy as cURL. */
+function composer(route: string, body: string, extra: HTMLElement[] = []) {
   const json = prettyJson(body);
-  const { form, route: path, text: slot, send, out } = tpl('composer', {
-    form: HTMLFormElement, route: HTMLInputElement, text: HTMLDivElement, send: HTMLButtonElement, out: HTMLDivElement,
+  const { form, route: path, text: slot, hint, send, out } = tpl('composer', {
+    form: HTMLFormElement, route: HTMLInputElement, text: HTMLDivElement, hint: HTMLSpanElement, send: HTMLButtonElement, out: HTMLDivElement,
   }).refs;
   path.value = route;
   const field = editor(json, _t('Body (JSON)'), jsonTokens); // coloured like the answer below it
   slot.replaceWith(field.root);
   const text = field.ta;
   text.rows = Math.min(18, Math.max(6, json.split('\n').length));
-  send.after(curlButton(() => ({ route: path.value.trim(), body: text.value })), ...extra);
-  out.append(...answer);
+  hint.before(curlButton(() => ({ route: path.value.trim(), body: text.value })), ...extra);
   let ownAnswer = false;
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -263,10 +271,10 @@ function composer(route: string, body: string, answer: Node[] = [], extra: HTMLE
     send.disabled = false;
     if (isExecError(r)) { out.replaceChildren(errBox({ message: r.error })); return; }
     const a = parseRpcResponse(r.text, r.status);
-    const head = tpl('sent-head', { pill: HTMLSpanElement, info: HTMLSpanElement });
-    head.refs.pill.replaceWith(a.error ? pill(a.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'));
-    head.refs.info.textContent = `HTTP ${r.status} · ${r.ms} ms`;
-    out.replaceChildren(head.root, a.error ? errBox({ message: a.error, traceback: a.traceback }) : readable(a.result));
+    const value = a.error ? null : readable(a.result);
+    const head = answerHead(a.error ? pill(a.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'), value);
+    head.info.textContent = `HTTP ${r.status} · ${r.ms} ms`;
+    out.replaceChildren(head.root, value ? value.node : errBox({ message: a.error, traceback: a.traceback }));
   });
   text.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); form.requestSubmit(); }

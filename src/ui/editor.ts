@@ -1,9 +1,11 @@
 // A code editor: a transparent <textarea> (caret, selection, IME and undo stay the browser's) over a <pre> that paints
 // the same text in colours (tok-* classes of panel.css), line numbers beside it: one painted block per line, numbered by
-// CSS. The painted copy follows the textarea's scroll both ways: the RPC request bodies (JSON) wrap their long lines, the
-// Code tab's wrap on the narrow panel and scroll sideways on the wide one (panel.css). Each line says its indent (--ind, in spaces: the Code tab draws
-// its guides), the caret's line is .cur, the line `flagged` (an error's) .err-line. The Code tab (features/code/
-// code.editor.ts adds its languages and smart typing), the RPC request bodies. code-view.ts's codeView paints code to read the same way, with no textarea. Markup: components.tpl.html.
+// CSS. No frame and no focus ring: one only when reached with Tab (data-kbd), until a click or a key. The painted copy
+// follows the textarea's scroll both ways: the RPC request bodies (JSON) wrap their long lines, the Code tab's wrap on
+// the narrow panel and scroll sideways on the wide one (panel.css → Editor). Each line says its indent (--ind, in
+// spaces: its guides), the caret's line is .cur, the line `flagged` (an error's) .err-line. The Code tab (features/code/
+// code.editor.ts adds its languages and smart typing), the RPC request bodies. code-view.ts's codeView paints code to
+// read the same way, with no textarea. Markup: components.tpl.html.
 import { tok, tpl } from './components.ts';
 
 /** Text → [token type ('' plain; else the tok-<type> class), text], covering all of it. */
@@ -58,6 +60,13 @@ export function editor(value: string, label: string, tokens: Tokenizer): Editor 
       follow();
     },
   };
+  // focused with Tab (its keyup lands here, its keydown did not): a ring until a click or a key typed (panel.css → Editor)
+  let arrived = false;
+  const ring = (on: boolean) => r.root.toggleAttribute('data-kbd', on);
+  r.ta.addEventListener('focus', () => { arrived = true; });
+  r.ta.addEventListener('keydown', () => { arrived = false; ring(false); });
+  r.ta.addEventListener('keyup', (ev) => { if (arrived && ev.key === 'Tab') ring(true); arrived = false; });
+  for (const type of ['pointerdown', 'blur']) r.ta.addEventListener(type, () => { arrived = false; ring(false); });
   r.ta.addEventListener('input', () => ed.refresh());
   r.ta.addEventListener('scroll', follow);
   for (const type of ['selectionchange', 'keyup', 'pointerup', 'focus']) r.ta.addEventListener(type, markCaret);

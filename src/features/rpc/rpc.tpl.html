@@ -26,10 +26,10 @@
   </div>
 </template>
 
-<!-- New Request: a card above the log, holding a composer. -->
+<!-- New Request: a band above the log, its title bar (as the Code console's pane), then a composer. -->
 <template data-tpl="draft">
   <div class="rpc-draft">
-    <div class="row">
+    <div class="aside-head">
       <h3 class="grow" data-i18n="text">New Request</h3>
       <button type="button" class="icon-btn close" data-icon="close" data-ref="close" title="Close" aria-label="Close" data-i18n="title,aria-label"></button>
     </div>
@@ -59,23 +59,25 @@
   <button type="button" class="btn" data-ref="button" title="Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects" data-icon="timer" data-i18n="text,title">Profile → Perf</button>
 </template>
 
-<!-- A request as sent, editable: Send (or Ctrl/⌘ + Enter) posts it with the page's session; the answer shows below, in
-     place of the recorded one. -->
+<!-- A request as sent, editable, laid out as the Code console (docs/UI.md → RPC): the route its strip, the JSON body its
+     editor, the actions its status bar (the code puts Copy as cURL and the call's own before the hint; Send, or
+     Ctrl/⌘ + Enter, posts it with the page's session), then the answer, in place of the recorded one. -->
 <template data-tpl="composer">
   <form class="composer" data-ref="form">
-    <input type="text" spellcheck="false" data-ref="route" aria-label="Route" data-i18n="aria-label">
+    <div class="ide-strip"><input type="text" class="rpc-route" spellcheck="false" data-ref="route" aria-label="Route" data-i18n="aria-label"></div>
     <div data-ref="text"></div> <!-- the JSON body: a code editor (ui/editor.ts), put here by the code -->
-    <div class="row actions-bar" data-ref="actions">
+    <div class="ide-status">
+      <span class="hint" data-ref="hint" data-i18n="text">Ctrl/⌘ + Enter</span>
       <button type="submit" class="btn primary" data-ref="send" data-i18n="text">Send</button>
-      <span class="muted" data-ref="hint" data-i18n="text">Ctrl/⌘ + Enter</span>
     </div>
     <div class="answer" data-ref="out"></div>
   </form>
 </template>
 
-<!-- The answer to a sent request: status pill, HTTP status and time. -->
+<!-- The answer's line, a tool bar as the Code result's: its state pill, when and how long (or the HTTP status and how
+     long), Copy at its end once there is a value (added by the code). -->
 <template data-tpl="sent-head">
-  <div class="row"><span data-ref="pill"></span><span class="muted" data-ref="info"></span></div>
+  <div class="ide-summary"><span data-ref="pill"></span><span class="muted" data-ref="info"></span></div>
 </template>
 
 <!-- Above a body / an answer the recorder cut (over 200 KB). -->

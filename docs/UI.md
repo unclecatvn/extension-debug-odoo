@@ -25,6 +25,7 @@ A rule marked ✓ is checked by `npm run check:ui`; the others are checked by re
 | Record on the wide panel: its summary one line of facts (name, external ID, created, last updated; the header says the model and the id, the narrow panel keeps its facts), its fields a table (field, value, definition; the head in the filter bar), its quick filters quiet after "Show only", Copy as JSON at the bar's end; RPC's log two lines a row beside its pane, the call at the start and the duration at the end | ✅ |
 | No toolbar has more than five actions (four at most: Apps' action bar), so none has a "⋯" yet: the rule waits in [A tab's skeleton](#a-tabs-skeleton) | ✅ |
 | The Code console as an IDE: a strip of file tabs (console.py, console.js) with icon-only Snippets, History and Guide, Run a split button whose label says the mode, a status bar under the editor, the result a panel (Result · Output, a summary, Copy, download) beside the code or under it (wide: the strip's toggle, or the result dragged by its tab bar); one menu button (`ui/menu.ts`) for the window mode, the run mode and Copy | ✅ |
+| RPC's request as the Code console ([RPC's request](#rpcs-request)): the route its strip, the body the console's editor (one editor, `ui/editor.ts`: no frame, a slim gutter, the caret's line tinted, indent guides, a ring only from Tab), the actions its status bar with Send last, the answer a panel (a line with its state, when, how long, Copy; the value edge to edge); no box, one rule between two parts | ✅ |
 | Bars: two heights, one rule each (a navigation bar 36px: the sub-nav, the Code console's strip, its result's tabs, its aside's title; a tool bar 40px, its field 28px (a search field 32px on the wide panel): a filter bar, Security's user bar, the Code result's line); every tab with views opens on its sub-nav (`viewShell()`), Security's user bar under it; every filter bar through `filterBar()` in one order, its count in one wording | ✅ |
 | One section everywhere ([Components](#components), Section): a band on the wide panel, a block on the narrow one; a title line of 36px, its title in the accent (`--fs-md` wide, `--fs-sm` narrow), its text on the content's edge (24px wide, 12px narrow); a table in it runs to its sides, its first column on that edge. Record, View, Security's views (a section per titled table: This model, System, Record's fixes, Groups' risks; a list or an answer a section with no title), every view of Translations; Menus' groups take the same title line | ✅ |
 | A table of marks on its tracks in every Security view (`marksTable()`), By model's in a section beside its pane, a group's parts sections in its pane | ✅ |
@@ -220,6 +221,16 @@ Laid out as an IDE, not as a form.
 
 Sources: VS Code status bar · VS Code editor (sashes) · DataGrip console · ARIA APG window splitter.
 
+### RPC's request
+
+A call opened, or New Request, is laid out as the Code console, its parts and rules shared with it (`.ide-strip`, `.ide-status`, `.ide-summary`, the editor).
+
+- **Route:** the strip, a navigation bar of the chrome's colour (narrow: the surface), the route editable in the code font on the content's edge, no box; its focus ring inside the strip. New Request has a title bar over it (its name, ✕).
+- **Body:** the console's editor (`ui/editor.ts`), JSON in the panel's `tok-*` colours, as the answer: no frame, small dim numbers on the content's edge, the caret's line tinted, an indent guide per level, a ring only when reached with Tab; its long lines always wrap. Taller by its corner when stacked; beside the answer it fills its row.
+- **Status bar:** under the body, the chrome's colour, a rule over it: Copy as cURL, Why was it blocked? → Security (an access error), Profile → Perf as quiet buttons (no edge until pointed at, the first label on the content's edge), then "Ctrl/⌘ + Enter" and Send, the primary, last. Under 380px the hint gives way and Send stays at the end.
+- **Answer:** a panel: its line (a tool bar: the state pill, "Recorded at … · ms" or the HTTP status and time, Copy at its end once there is a value), then the value edge to edge (a JSON tree, its chevrons on the content's edge; text; an error as an alert). On the wide panel the line is sticky over the value scrolling under it.
+- **Layout:** stacked (route, body, status bar, answer) on the narrow panel and in a pane under 960px; from 960px of pane, the body and its status bar beside the answer, the route over both, each side scrolling by itself. One rule between two parts, no inner box, no radius. Content on `--in`: 12px narrow, 16px in the pane, 24px in New Request's band.
+
 ### A list and its detail
 
 One implementation (`masterDetail()`), in every tab that has one.
@@ -231,7 +242,7 @@ One implementation (`masterDetail()`), in every tab that has one.
 - View › Inspect a field is one on the wide panel: its filter bar a band over the fields of the view, the field inspected in the pane beside them (the one inspected when the section opens already there), the next one a click or ↑ ↓ away. Narrow, the inspection stays over the list: a field is read, not opened.
 - Beside its pane a list has two fifths of the width, 560px at most (reached from a band of 1400px: the full screen of 1600px and more), the detail the rest; a table beside its pane (`tablePane()`: Perf, Apps, Security › Groups) never under 352px. A row keeps two lines, not columns (RPC: the call at the start of the first and its duration at the end, the time and the route under them), which would cut the call's name.
 - A table of marks beside its pane (Security › By model: `tablePane(hint, true)`) keeps its tracks and the pane takes the rest, half each at least in a small window.
-- RPC: in a pane of 960px and more (the wide panel from about 1780px), the call opened is its request beside its response, both as tall as the pane, the body and the response each scrolling by itself, so the response is in sight without scrolling; the route above them, the actions under the body. Narrower, one under the other.
+- RPC: the pane holds the call opened edge to edge ([RPC's request](#rpcs-request)); in a pane of 960px and more (the wide panel from about 1780px), its request beside its response, both as tall as the pane, the body and the response each scrolling by itself, so the response is in sight without scrolling; the route above them, the actions under the body. Narrower, one under the other.
 
 Sources: Primer navigation (narrow viewports) · NN/g data tables.
 
