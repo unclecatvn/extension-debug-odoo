@@ -1412,7 +1412,7 @@ msgid "Table"
 msgstr "Tabela"
 
 #: src/features/code/code.result.ts:141
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
 #: src/features/security/security.system.ts:90
 msgid "Value"
 msgstr "Valor"
@@ -1426,7 +1426,7 @@ msgid "Copy as CSV, Markdown or JSON"
 msgstr "Copiar como CSV, Markdown ou JSON"
 
 #: src/features/code/code.result.ts:143
-#: src/features/record/record.tab.ts:74
+#: src/features/record/record.tab.ts:91
 #: src/features/rpc/rpc.tab.ts:223
 #: src/features/security/security.system.ts:60
 msgid "Copy JSON"
@@ -2651,7 +2651,7 @@ msgid "Select 2–5 different saved records of this model."
 msgstr "Selecione 2–5 registros salvos diferentes deste modelo."
 
 #: src/features/record/record.comparison.ts:135
-#: src/features/record/record.tab.ts:118
+#: src/features/record/record.tab.ts:145
 #: src/features/view/view.field.ts:228
 msgid "Filter fields"
 msgstr "Filtrar campos"
@@ -2679,7 +2679,7 @@ msgid "Record #%s: %s"
 msgstr "Registro #%s: %s"
 
 #: src/features/record/record.comparison.ts:148
-#: src/features/record/record.tab.ts:126
+#: src/features/record/record.tab.ts:154
 msgid "A computed field failed: only stored values are shown."
 msgstr "Um campo calculado falhou: só os valores armazenados são exibidos."
 
@@ -2711,7 +2711,7 @@ msgstr "Valor indisponível"
 msgid "Not returned"
 msgstr "Não retornado"
 
-#: src/features/record/record.logic.ts:62
+#: src/features/record/record.logic.ts:63
 msgid "change → recomputes %s"
 msgstr "alteração → recalcula %s"
 
@@ -2728,109 +2728,129 @@ msgstr "Sobre este registro"
 msgid "Compare saved records"
 msgstr "Comparar registros salvos"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:64
 msgid "(none / several records)"
 msgstr "(nenhum / vários registros)"
 
-#: src/features/record/record.tab.ts:60
+#: src/features/record/record.tab.ts:66
 msgid "created by"
 msgstr "criado por"
 
-#: src/features/record/record.tab.ts:60
+#: src/features/record/record.tab.ts:66
 msgid "last updated by"
 msgstr "última atualização por"
 
-#: src/features/record/record.tab.ts:72
+#: src/features/record/record.tab.ts:71
+msgid "Name"
+msgstr "Nome"
+
+#: src/features/record/record.tab.ts:73
+msgid "External ID"
+msgstr "ID externo"
+
+#: src/features/record/record.tab.ts:75
+msgid "Created"
+msgstr "Criado"
+
+#: src/features/record/record.tab.ts:76
+msgid "Last updated"
+msgstr "Última atualização"
+
+#: src/features/record/record.tab.ts:89
 #: src/features/view/view.arch.ts:22
 #: src/features/view/view.composition.ts:138
 msgid "Copy XML"
 msgstr "Copiar XML"
 
-#: src/features/record/record.tab.ts:98
+#: src/features/record/record.tab.ts:115
 msgid "Click to copy the value"
 msgstr "Clique para copiar o valor"
 
-#: src/features/record/record.tab.ts:118
+#: src/features/record/record.tab.ts:145
 msgid "Name, label, value, type or module"
 msgstr "Nome, rótulo, valor, tipo ou módulo"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tpl.html:80
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Campo"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
 msgid "Type"
 msgstr "Tipo"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
 msgid "Definition"
 msgstr "Definição"
 
-#: src/features/record/record.tab.ts:131
+#: src/features/record/record.tab.ts:159
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Módulos e índices requerem Direitos de acesso (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:132
+#: src/features/record/record.tab.ts:160
 msgid "Modules and indexes unavailable: %s"
 msgstr "Módulos e índices indisponíveis: %s"
 
 #: src/features/record/record.tpl.html:7
+msgid "Show only"
+msgstr "Mostrar só"
+
+#: src/features/record/record.tpl.html:8
 msgid "Stored"
 msgstr "Armazenado"
 
-#: src/features/record/record.tpl.html:8
+#: src/features/record/record.tpl.html:9
 msgid "Computed"
 msgstr "Calculado"
 
-#: src/features/record/record.tpl.html:9
+#: src/features/record/record.tpl.html:10
 msgid "Relational"
 msgstr "Relacional"
 
-#: src/features/record/record.tpl.html:10
+#: src/features/record/record.tpl.html:11
 #: src/features/view/view.tpl.html:78
 msgid "Required"
 msgstr "Obrigatório"
 
-#: src/features/record/record.tpl.html:12
+#: src/features/record/record.tpl.html:13
 msgid "Copy as JSON"
 msgstr "Copiar como JSON"
 
-#: src/features/record/record.tpl.html:12
+#: src/features/record/record.tpl.html:13
 msgid "Copy the values of the record as JSON"
 msgstr "Copiar os valores do registro como JSON"
 
-#: src/features/record/record.tpl.html:51
+#: src/features/record/record.tpl.html:62
 msgid "Compare selected"
 msgstr "Comparar selecionados"
 
-#: src/features/record/record.tpl.html:52
+#: src/features/record/record.tpl.html:63
 msgid "Compare with pinned"
 msgstr "Comparar com o fixado"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:64
 msgid "Pin current record"
 msgstr "Fixar registro atual"
 
-#: src/features/record/record.tpl.html:54
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Clear pin"
 msgstr "Desafixar"
 
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:67
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "Selecione 2–5 registros salvos em uma lista ou kanban, ou fixe um e abra outro. Edições não salvas não são comparadas; Recarregar dados desfaz a fixação."
 
-#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:76
 msgid "Differences only"
 msgstr "Só diferenças"
 
-#: src/features/record/record.tpl.html:73
+#: src/features/record/record.tpl.html:84
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Campos que você não pode acessar não são listados. Só diferenças mantém valores desconhecidos. Binários são comparados pelo tamanho, não pelo conteúdo."
 

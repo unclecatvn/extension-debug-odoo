@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { binarySizes, humanSize, copyValue, describeField, fmtValue, linkedRecord, matchesAll, recordJson, reverseDeps, type QuickFilter } from '../../../../src/features/record/record.logic.ts';
+import { binarySizes, humanSize, copyValue, describeField, fieldFlags, fmtValue, linkedRecord, matchesAll, recordJson, reverseDeps, type QuickFilter } from '../../../../src/features/record/record.logic.ts';
 import type { FieldsGet } from '../../../../src/odoo/models.ts';
 
 test('values as text', () => {
@@ -45,6 +45,15 @@ test('a field in one line', () => {
     'Name · stored · required · indexed · [base] · change → recomputes display_name');
   assert.equal(describeField(fields.country_code!, undefined, undefined), 'Code · non-stored · related country_id.code');
   assert.equal(describeField(fields.secret!, undefined, undefined), 'Secret · stored · groups base.group_system');
+});
+
+test('a field in a few words: what differs from a plain stored one', () => {
+  assert.deepEqual(fieldFlags(fields.name!, { index: true }), ['required', 'indexed']);
+  assert.deepEqual(fieldFlags(fields.display_name!, undefined), ['computed', 'store=False']);
+  assert.deepEqual(fieldFlags(fields.country_code!, undefined), ['related', 'store=False']);
+  assert.deepEqual(fieldFlags(fields.country_id!, { index: false }), []);
+  assert.deepEqual(fieldFlags({ string: 'State', type: 'selection', store: true, readonly: true }, undefined), ['readonly']);
+  assert.deepEqual(fieldFlags({ string: 'Total', type: 'monetary', store: true, readonly: true, depends: ['line_ids'] }, undefined), ['computed']); // readonly already
 });
 
 test('quick filters, combined', () => {

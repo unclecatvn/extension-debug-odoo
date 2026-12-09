@@ -1412,7 +1412,7 @@ msgid "Table"
 msgstr "Tabel"
 
 #: src/features/code/code.result.ts:141
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
 #: src/features/security/security.system.ts:90
 msgid "Value"
 msgstr "Nilai"
@@ -1426,7 +1426,7 @@ msgid "Copy as CSV, Markdown or JSON"
 msgstr "Salin sebagai CSV, Markdown, atau JSON"
 
 #: src/features/code/code.result.ts:143
-#: src/features/record/record.tab.ts:74
+#: src/features/record/record.tab.ts:91
 #: src/features/rpc/rpc.tab.ts:223
 #: src/features/security/security.system.ts:60
 msgid "Copy JSON"
@@ -2651,7 +2651,7 @@ msgid "Select 2–5 different saved records of this model."
 msgstr "Pilih 2–5 record tersimpan yang berbeda dari model ini."
 
 #: src/features/record/record.comparison.ts:135
-#: src/features/record/record.tab.ts:118
+#: src/features/record/record.tab.ts:145
 #: src/features/view/view.field.ts:228
 msgid "Filter fields"
 msgstr "Filter field"
@@ -2679,7 +2679,7 @@ msgid "Record #%s: %s"
 msgstr "Record #%s: %s"
 
 #: src/features/record/record.comparison.ts:148
-#: src/features/record/record.tab.ts:126
+#: src/features/record/record.tab.ts:154
 msgid "A computed field failed: only stored values are shown."
 msgstr "Sebuah field yang dihitung gagal: hanya nilai tersimpan yang ditampilkan."
 
@@ -2711,7 +2711,7 @@ msgstr "Nilai tidak tersedia"
 msgid "Not returned"
 msgstr "Tidak dikembalikan"
 
-#: src/features/record/record.logic.ts:62
+#: src/features/record/record.logic.ts:63
 msgid "change → recomputes %s"
 msgstr "ubah → menghitung ulang %s"
 
@@ -2728,109 +2728,129 @@ msgstr "Tentang record ini"
 msgid "Compare saved records"
 msgstr "Bandingkan record tersimpan"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:64
 msgid "(none / several records)"
 msgstr "(tidak ada / beberapa record)"
 
-#: src/features/record/record.tab.ts:60
+#: src/features/record/record.tab.ts:66
 msgid "created by"
 msgstr "dibuat oleh"
 
-#: src/features/record/record.tab.ts:60
+#: src/features/record/record.tab.ts:66
 msgid "last updated by"
 msgstr "terakhir diperbarui oleh"
 
-#: src/features/record/record.tab.ts:72
+#: src/features/record/record.tab.ts:71
+msgid "Name"
+msgstr "Nama"
+
+#: src/features/record/record.tab.ts:73
+msgid "External ID"
+msgstr "ID eksternal"
+
+#: src/features/record/record.tab.ts:75
+msgid "Created"
+msgstr "Dibuat"
+
+#: src/features/record/record.tab.ts:76
+msgid "Last updated"
+msgstr "Terakhir diperbarui"
+
+#: src/features/record/record.tab.ts:89
 #: src/features/view/view.arch.ts:22
 #: src/features/view/view.composition.ts:138
 msgid "Copy XML"
 msgstr "Salin XML"
 
-#: src/features/record/record.tab.ts:98
+#: src/features/record/record.tab.ts:115
 msgid "Click to copy the value"
 msgstr "Klik untuk menyalin nilainya"
 
-#: src/features/record/record.tab.ts:118
+#: src/features/record/record.tab.ts:145
 msgid "Name, label, value, type or module"
 msgstr "Nama, label, nilai, tipe, atau modul"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tpl.html:80
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "Field"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
 msgid "Type"
 msgstr "Tipe"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
 msgid "Definition"
 msgstr "Definisi"
 
-#: src/features/record/record.tab.ts:131
+#: src/features/record/record.tab.ts:159
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "Modul dan index butuh Hak Akses (base.group_erp_manager)."
 
-#: src/features/record/record.tab.ts:132
+#: src/features/record/record.tab.ts:160
 msgid "Modules and indexes unavailable: %s"
 msgstr "Modul dan index tidak tersedia: %s"
 
 #: src/features/record/record.tpl.html:7
+msgid "Show only"
+msgstr "Tampilkan hanya"
+
+#: src/features/record/record.tpl.html:8
 msgid "Stored"
 msgstr "Disimpan"
 
-#: src/features/record/record.tpl.html:8
+#: src/features/record/record.tpl.html:9
 msgid "Computed"
 msgstr "Dihitung"
 
-#: src/features/record/record.tpl.html:9
+#: src/features/record/record.tpl.html:10
 msgid "Relational"
 msgstr "Relasional"
 
-#: src/features/record/record.tpl.html:10
+#: src/features/record/record.tpl.html:11
 #: src/features/view/view.tpl.html:78
 msgid "Required"
 msgstr "Wajib"
 
-#: src/features/record/record.tpl.html:12
+#: src/features/record/record.tpl.html:13
 msgid "Copy as JSON"
 msgstr "Salin sebagai JSON"
 
-#: src/features/record/record.tpl.html:12
+#: src/features/record/record.tpl.html:13
 msgid "Copy the values of the record as JSON"
 msgstr "Salin nilai record sebagai JSON"
 
-#: src/features/record/record.tpl.html:51
+#: src/features/record/record.tpl.html:62
 msgid "Compare selected"
 msgstr "Bandingkan yang dipilih"
 
-#: src/features/record/record.tpl.html:52
+#: src/features/record/record.tpl.html:63
 msgid "Compare with pinned"
 msgstr "Bandingkan dengan yang disematkan"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:64
 msgid "Pin current record"
 msgstr "Sematkan record ini"
 
-#: src/features/record/record.tpl.html:54
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Clear pin"
 msgstr "Hapus sematan"
 
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:67
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "Pilih 2–5 record tersimpan di list atau kanban, atau sematkan satu lalu buka yang lain. Editan yang belum disimpan tidak dibandingkan; Muat ulang data menghapus sematan."
 
-#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:76
 msgid "Differences only"
 msgstr "Hanya perbedaan"
 
-#: src/features/record/record.tpl.html:73
+#: src/features/record/record.tpl.html:84
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Field yang tidak dapat Anda akses tidak ditampilkan. Hanya perbedaan tetap menyertakan nilai yang tidak diketahui. Biner dibandingkan berdasarkan ukuran, bukan isi."
 

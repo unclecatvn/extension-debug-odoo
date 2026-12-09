@@ -1,5 +1,6 @@
-// Record tab, pure part: field values as text, what a field change recomputes, the description line of a field, the
-// quick filters, the links a value opens. Tested by tests/unit/features/record/record.logic.test.ts.
+// Record tab, pure part: field values as text, what a field change recomputes, the description line of a field and
+// its few words (fieldFlags), the quick filters, the links a value opens. Tested by
+// tests/unit/features/record/record.logic.test.ts.
 import { _t } from '../../i18n/i18n.ts';
 import type { FieldInfo, FieldsGet, IrModelField } from '../../odoo/models.ts';
 
@@ -61,6 +62,20 @@ export function describeField(f: FieldInfo, ir: Pick<IrModelField, 'modules' | '
     ir?.modules && `[${ir.modules}]`,
     recomputes?.length && _t('change → recomputes %s', recomputes.join(', ')),
   ].filter(Boolean).join(' · ');
+}
+
+/** What sets a field apart from a plain stored one, in a few words (wide, the Definition column, after its type and
+ * relation): computed or related, store=False, required, readonly (not said of a computed or related field: readonly
+ * already, as Odoo makes it), indexed. */
+export function fieldFlags(f: FieldInfo, ir: Pick<IrModelField, 'index'> | undefined): string[] {
+  const computed = !f.related && !!f.depends?.length;
+  return [
+    f.related ? 'related' : computed && 'computed',
+    !f.store && 'store=False',
+    f.required && 'required',
+    f.readonly && !f.related && !computed && 'readonly',
+    ir?.index && 'indexed',
+  ].filter((x): x is string => !!x);
 }
 
 /** Quick filters of the field list, combined with AND. */

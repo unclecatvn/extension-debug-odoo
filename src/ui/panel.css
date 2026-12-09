@@ -505,6 +505,7 @@ input[type=checkbox] { flex: none; width: 14px; height: 14px; margin: 0; accent-
 .row .val { white-space: normal; word-break: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } /* full value: click the row. overflow: line-clamp only adds the …, the rest would spill over the next rows */
 .row .val.long { text-align: start; }
 .value-cell { display: contents; } /* Record: a value and its ↗, one cell of the wide panel's table; narrow, pieces of the row */
+.facts.rec-sum, .fx-label, .fx-def, .show-only { display: none; } /* Record, wide only (below): its summary on one line, a field's label and definition in few words, "Show only" */
 .meta { color: var(--muted); font-size: var(--fs-xs); margin-top: 4px; word-break: break-word; }
 .detail { display: none; margin-top: 6px; cursor: auto; }
 li.open > .detail { display: block; }
@@ -1765,10 +1766,46 @@ table.compare-table { border: 0; }
   .dep-graph.full { inset-block: var(--head-h) 0; inset-inline: var(--rail) 0; padding: 16px 24px; border: 0; border-radius: 0; box-shadow: none; background: var(--surface); }
   /* what the user reads in a table is text, not meta: Record's values, the Code console's result */
   .field-table .val, table.result-table { font-size: var(--fs-sm); }
-  /* Record › Fields: the definition stops at a reading measure, 544px (72 characters of its 12px text; px, not ch: the
-     head in the filter bar, in a smaller type, has the same tracks), and the width left goes to the values (JSON, HTML, a
-     long text). Narrower, 2 : 3 between value and definition, as in the container rule above (36px: the three gaps) */
-  :is(.field-table > li:not([hidden]), .toolbar:has(~ .field-table) > .list-head) { grid-template-columns: min(25%, 280px) 88px minmax(0, 1fr) min(544px, (100% - min(25%, 280px) - 88px - 36px) * 3 / 5); }
+  /* Record › About this record: one line of facts, each name over its value; the header says the model and the id, so
+     the narrow panel's facts after it are not drawn */
+  .facts.rec-sum { display: flex; flex-wrap: wrap; gap: 12px 48px; }
+  .rec-sum > .fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rec-sum dd { font-family: var(--mono); font-size: var(--fs-sm); }
+  .rec-sum .pill { font-family: var(--font); } /* noupdate: a tag, in the text's font as everywhere */
+  [dir=rtl] .rec-sum dd > * { unicode-bidi: plaintext; } /* a date, a name: in the direction of their own text */
+  .rec-sum + .kv { display: none; }
+  /* Record › Fields' quick filters: toggle chips still (which are on stays in sight), quiet after "Show only": no box
+     while off, pressed as every toggle chip. Copy as JSON, the bar's one action, at its end */
+  .show-only { display: inline; margin-inline-start: 8px; }
+  .show-only ~ .chip[aria-pressed=false] { border-color: transparent; background: none; color: var(--muted); }
+  .show-only ~ .chip[aria-pressed=false]:hover { background: var(--hover); color: var(--fg); }
+  .show-only ~ .chip:not([aria-pressed]) { margin-inline-start: auto; }
+  /* Record › Fields: three columns, the same tracks in every row and the head. Field (its name, its label under it) |
+     Value (one line, cut with …; whole under it in the row opened) | Definition (its type, → its model, what differs from a
+     plain stored field, a lock for groups=; the whole description line under it in the row opened). The type and groups
+     tags of the narrow table are not drawn, nor its column of types */
+  @container (min-width: 760px) {
+    :is(.field-table > li:not([hidden]), .toolbar:has(~ .field-table) > .list-head) { grid-template-columns: minmax(200px, min(26%, 320px)) minmax(0, 1fr) minmax(240px, min(34%, 440px)); column-gap: 24px; }
+    :is(.field-table.no-values > li:not([hidden]), .toolbar:has(~ .field-table.no-values) > .list-head) { grid-template-columns: minmax(200px, min(26%, 320px)) minmax(0, 1fr); }
+    .toolbar:has(~ .field-table) > .list-head > :nth-child(2), .field-table > li > .row > .pill { display: none; }
+    .field-table > li:not([hidden]) { grid-template-rows: auto; }
+    .field-table > li.open { background: var(--accent-soft); box-shadow: inset var(--stripe) 0 var(--accent); }
+    .field-table > li > .row > .fx-label { grid-area: 2 / 1; display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-xs); }
+    .field-table .value-cell { grid-area: 1 / 2; justify-self: stretch; min-width: 0; } /* the track's width, not its value's: a long one ends in … */
+    .field-table .value-cell > .grow { min-width: 0; }
+    .field-table .value-cell > .grow:empty::before { content: '—'; color: var(--muted); }
+    .field-table .row .val { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .field-table .row .val wbr { display: none; } /* one line: cut with …, not broken after a dot (a <wbr> breaks even where nothing wraps) */
+    .field-table > li > .row > .fx-def { grid-area: 1 / 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; font: var(--fs-xs) var(--mono); color: var(--muted); }
+    .field-table.no-values > li > .row > .fx-def { grid-column: 2; }
+    .fx-type { color: var(--fg); }
+    .fx-rel::before { content: '→ '; }
+    .fx-lock { --ic: 12px; align-self: center; color: var(--info); }
+    .field-table > li:not(.open) > .meta { display: none; }
+    .field-table > li > .meta { grid-area: 2 / 3; margin-top: 6px; }
+    .field-table.no-values > li > .meta { grid-column: 2; }
+    .field-table > li > .detail { grid-area: 2 / 2; margin-top: 6px; }
+  }
   /* the Code console's result: a table as wide as its columns (a number by its head, not a pane away), its rules ending
      with it; as wide as the pane at most, its cells wrapping then. History's keeps the pane's width */
   #code .ide-panel .value-box .table-wrap { width: fit-content; max-width: calc(100% + 2 * var(--in)); } /* wider than the pane, it scrolls in its box */

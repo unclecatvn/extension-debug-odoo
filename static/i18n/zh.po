@@ -1412,7 +1412,7 @@ msgid "Table"
 msgstr "表格"
 
 #: src/features/code/code.result.ts:141
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
 #: src/features/security/security.system.ts:90
 msgid "Value"
 msgstr "值"
@@ -1426,7 +1426,7 @@ msgid "Copy as CSV, Markdown or JSON"
 msgstr "复制为 CSV、Markdown 或 JSON"
 
 #: src/features/code/code.result.ts:143
-#: src/features/record/record.tab.ts:74
+#: src/features/record/record.tab.ts:91
 #: src/features/rpc/rpc.tab.ts:223
 #: src/features/security/security.system.ts:60
 msgid "Copy JSON"
@@ -2651,7 +2651,7 @@ msgid "Select 2–5 different saved records of this model."
 msgstr "请选择此模型中 2–5 条不同的已保存记录。"
 
 #: src/features/record/record.comparison.ts:135
-#: src/features/record/record.tab.ts:118
+#: src/features/record/record.tab.ts:145
 #: src/features/view/view.field.ts:228
 msgid "Filter fields"
 msgstr "筛选字段"
@@ -2679,7 +2679,7 @@ msgid "Record #%s: %s"
 msgstr "记录 #%s：%s"
 
 #: src/features/record/record.comparison.ts:148
-#: src/features/record/record.tab.ts:126
+#: src/features/record/record.tab.ts:154
 msgid "A computed field failed: only stored values are shown."
 msgstr "某个计算字段出错：仅显示存储的值。"
 
@@ -2711,7 +2711,7 @@ msgstr "值不可用"
 msgid "Not returned"
 msgstr "未返回"
 
-#: src/features/record/record.logic.ts:62
+#: src/features/record/record.logic.ts:63
 msgid "change → recomputes %s"
 msgstr "修改 → 重新计算 %s"
 
@@ -2728,109 +2728,129 @@ msgstr "关于此记录"
 msgid "Compare saved records"
 msgstr "比较已保存的记录"
 
-#: src/features/record/record.tab.ts:58
+#: src/features/record/record.tab.ts:64
 msgid "(none / several records)"
 msgstr "（无 / 多条记录）"
 
-#: src/features/record/record.tab.ts:60
+#: src/features/record/record.tab.ts:66
 msgid "created by"
 msgstr "创建人"
 
-#: src/features/record/record.tab.ts:60
+#: src/features/record/record.tab.ts:66
 msgid "last updated by"
 msgstr "最后更新人"
 
-#: src/features/record/record.tab.ts:72
+#: src/features/record/record.tab.ts:71
+msgid "Name"
+msgstr "名称"
+
+#: src/features/record/record.tab.ts:73
+msgid "External ID"
+msgstr "外部 ID"
+
+#: src/features/record/record.tab.ts:75
+msgid "Created"
+msgstr "创建"
+
+#: src/features/record/record.tab.ts:76
+msgid "Last updated"
+msgstr "最后更新"
+
+#: src/features/record/record.tab.ts:89
 #: src/features/view/view.arch.ts:22
 #: src/features/view/view.composition.ts:138
 msgid "Copy XML"
 msgstr "复制 XML"
 
-#: src/features/record/record.tab.ts:98
+#: src/features/record/record.tab.ts:115
 msgid "Click to copy the value"
 msgstr "单击复制值"
 
-#: src/features/record/record.tab.ts:118
+#: src/features/record/record.tab.ts:145
 msgid "Name, label, value, type or module"
 msgstr "名称、标签、值、类型或模块"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tpl.html:69
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tpl.html:80
 #: src/features/security/security.model.ts:75
 #: src/features/translations/translations.record.ts:32
 msgid "Field"
 msgstr "字段"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
 msgid "Type"
 msgstr "类型"
 
-#: src/features/record/record.tab.ts:120
-#: src/features/record/record.tab.ts:120
+#: src/features/record/record.tab.ts:147
+#: src/features/record/record.tab.ts:147
 msgid "Definition"
 msgstr "定义"
 
-#: src/features/record/record.tab.ts:131
+#: src/features/record/record.tab.ts:159
 msgid "Modules and indexes need Access Rights (base.group_erp_manager)."
 msgstr "模块和索引需要“访问权限” (base.group_erp_manager)。"
 
-#: src/features/record/record.tab.ts:132
+#: src/features/record/record.tab.ts:160
 msgid "Modules and indexes unavailable: %s"
 msgstr "模块和索引不可用：%s"
 
 #: src/features/record/record.tpl.html:7
+msgid "Show only"
+msgstr "仅显示"
+
+#: src/features/record/record.tpl.html:8
 msgid "Stored"
 msgstr "存储"
 
-#: src/features/record/record.tpl.html:8
+#: src/features/record/record.tpl.html:9
 msgid "Computed"
 msgstr "计算"
 
-#: src/features/record/record.tpl.html:9
+#: src/features/record/record.tpl.html:10
 msgid "Relational"
 msgstr "关系"
 
-#: src/features/record/record.tpl.html:10
+#: src/features/record/record.tpl.html:11
 #: src/features/view/view.tpl.html:78
 msgid "Required"
 msgstr "必填"
 
-#: src/features/record/record.tpl.html:12
+#: src/features/record/record.tpl.html:13
 msgid "Copy as JSON"
 msgstr "复制为 JSON"
 
-#: src/features/record/record.tpl.html:12
+#: src/features/record/record.tpl.html:13
 msgid "Copy the values of the record as JSON"
 msgstr "将记录的值复制为 JSON"
 
-#: src/features/record/record.tpl.html:51
+#: src/features/record/record.tpl.html:62
 msgid "Compare selected"
 msgstr "比较所选"
 
-#: src/features/record/record.tpl.html:52
+#: src/features/record/record.tpl.html:63
 msgid "Compare with pinned"
 msgstr "与已固定的比较"
 
-#: src/features/record/record.tpl.html:53
+#: src/features/record/record.tpl.html:64
 msgid "Pin current record"
 msgstr "固定当前记录"
 
-#: src/features/record/record.tpl.html:54
-#: src/features/record/record.tpl.html:54
+#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:65
 msgid "Clear pin"
 msgstr "取消固定"
 
-#: src/features/record/record.tpl.html:56
+#: src/features/record/record.tpl.html:67
 msgid "Select 2–5 saved records in a list or kanban, or pin one and open another. Unsaved edits are not compared; Reload Data clears the pin."
 msgstr "在列表或看板中选择 2–5 条已保存的记录，或固定一条后再打开另一条。未保存的编辑不参与比较；“重新加载数据”会取消固定。"
 
-#: src/features/record/record.tpl.html:65
+#: src/features/record/record.tpl.html:76
 msgid "Differences only"
 msgstr "仅差异"
 
-#: src/features/record/record.tpl.html:73
+#: src/features/record/record.tpl.html:84
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "你无权访问的字段不会列出。“仅差异”会保留未知值。二进制字段按大小而非内容比较。"
 
