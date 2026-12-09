@@ -143,6 +143,7 @@ msgid "Odoo %s, supported"
 msgstr "Odoo %s（サポート対象）"
 
 #: src/entrypoints/panel/index.ts:178
+#: src/features/security/security.bar.ts:51
 msgid "User: %s"
 msgstr "ユーザ: %s"
 
@@ -220,7 +221,6 @@ msgstr "ショートカット"
 #: src/entrypoints/popup/index.html:57
 #: src/features/perf/perf.request.ts:250
 #: src/features/security/security.groups.ts:256
-#: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "変更"
 
@@ -343,6 +343,7 @@ msgstr "2 階層"
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
 #: src/features/rpc/rpc.tab.ts:44
+#: src/features/security/security.tpl.html:46
 msgid "All"
 msgstr "すべて"
 
@@ -960,8 +961,8 @@ msgstr "選択した各モジュールのフォームを新しいタブで開く
 
 #: src/features/apps/apps.modules.ts:134
 #: src/features/rpc/rpc.tpl.html:6
-#: src/ui/components.tpl.html:103
-#: src/ui/components.tpl.html:103
+#: src/ui/components.tpl.html:111
+#: src/ui/components.tpl.html:111
 msgid "Clear"
 msgstr "クリア"
 
@@ -1436,7 +1437,7 @@ msgstr "JSON をコピー"
 
 #: src/features/code/code.result.ts:146
 #: src/features/rpc/rpc.tab.ts:239
-#: src/ui/components.ts:104
+#: src/ui/components.ts:125
 msgid "Copy"
 msgstr "コピー"
 
@@ -1667,7 +1668,7 @@ msgstr "スニペット「%s」を削除しますか？"
 #: src/features/perf/perf.request.ts:72
 #: src/features/perf/perf.request.ts:73
 #: src/features/perf/perf.tab.ts:285
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "削除"
 
@@ -2995,9 +2996,8 @@ msgstr "Odoo がキャッシュから応答する呼び出し（ビュー、ア�
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.bar.ts:76
-#: src/features/security/security.tpl.html:31
-#: src/features/security/security.tpl.html:31
+#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:63
 msgid "Close"
 msgstr "閉じる"
 
@@ -3009,115 +3009,122 @@ msgstr "ルート"
 msgid "Send"
 msgstr "送信"
 
-#: src/features/security/security.bar.ts:35
-#: src/features/security/security.tpl.html:10
-msgid "User"
-msgstr "ユーザ"
-
-#: src/features/security/security.bar.ts:43
-msgid "Search a user"
-msgstr "ユーザを検索"
-
-#: src/features/security/security.bar.ts:44
-#: src/features/security/security.system.ts:69
-#: src/features/security/security.system.ts:80
-msgid "Companies"
-msgstr "会社"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.bar.ts:98
-msgid "me"
-msgstr "自分"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s group"
-msgstr "%s 個のグループ"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s groups"
-msgstr "%s 個のグループ"
-
-#: src/features/security/security.bar.ts:50
-msgid "My User"
-msgstr "自分のユーザ"
-
-#: src/features/security/security.bar.ts:57
-msgid "Compare with"
-msgstr "比較対象"
-
-#: src/features/security/security.bar.ts:61
-msgid "Stop comparing"
-msgstr "比較をやめる"
-
-#: src/features/security/security.bar.ts:67
-msgid "Search a user to compare"
-msgstr "比較するユーザを検索"
-
-#: src/features/security/security.bar.ts:75
-msgid "Include archived users in both searches"
-msgstr "両方の検索にアーカイブ済ユーザを含める"
-
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:45
+#: src/features/security/security.bar.ts:82
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s 個のグループ"
 
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:45
+#: src/features/security/security.bar.ts:82
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s 個のグループ"
 
-#: src/features/security/security.bar.ts:99
+#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:83
+msgid "me"
+msgstr "自分"
+
+#: src/features/security/security.bar.ts:48
+#: src/features/security/security.bar.ts:83
 msgid "superuser"
 msgstr "スーパーユーザ"
 
-#: src/features/security/security.bar.ts:100
-#: src/features/security/security.ui.ts:110
-msgid "public"
-msgstr "公開"
+#: src/features/security/security.bar.ts:53
+msgid "Simulate a user"
+msgstr "ユーザをシミュレート"
 
-#: src/features/security/security.bar.ts:100
-#: src/features/security/security.ui.ts:110
-msgid "portal"
-msgstr "ポータル"
+#: src/features/security/security.bar.ts:53
+msgid "Search a user"
+msgstr "ユーザを検索"
 
-#: src/features/security/security.bar.ts:101
-#: src/features/security/security.ui.ts:111
-msgid "archived"
-msgstr "アーカイブ済"
+#: src/features/security/security.bar.ts:57
+msgid "Back to my user"
+msgstr "自分のユーザに戻る"
 
-#: src/features/security/security.bar.ts:115
-msgid "The current company (the first one on)"
-msgstr "現在の会社（有効なもののうち最初）"
+#: src/features/security/security.bar.ts:78
+msgid "Compare with a user"
+msgstr "ユーザと比較"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:78
+msgid "Search a user to compare"
+msgstr "比較するユーザを検索"
+
+#: src/features/security/security.bar.ts:85
+msgid "Compare with: %s"
+msgstr "比較対象: %s"
+
+#: src/features/security/security.bar.ts:90
+msgid "Stop comparing"
+msgstr "比較をやめる"
+
+#: src/features/security/security.bar.ts:95
+msgid "Compare with: choose a user"
+msgstr "比較対象: ユーザを選択"
+
+#: src/features/security/security.bar.ts:152
+msgid "On: %s (%s of %s). ★ the current one"
+msgstr "有効: %s（%s / %s）。★ 現在の会社"
+
+#: src/features/security/security.bar.ts:153
+msgid "Companies: %s of %s on, the current one %s"
+msgstr "会社: %s / %s 有効、現在 %s"
+
+#: src/features/security/security.bar.ts:156
+msgid "Companies of %s"
+msgstr "%s の会社"
+
+#: src/features/security/security.bar.ts:157
+#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:80
+#: src/features/security/security.tpl.html:14
+#: src/features/security/security.tpl.html:46
+msgid "Companies"
+msgstr "会社"
+
+#: src/features/security/security.bar.ts:164
+msgid "Switch to %s"
+msgstr "%s に切り替え"
+
+#: src/features/security/security.bar.ts:165
+msgid "The current company"
+msgstr "現在の会社"
+
+#: src/features/security/security.bar.ts:180
+msgid "%s of %s on"
+msgstr "%s / %s 有効"
+
+#: src/features/security/security.bar.ts:196
+msgid "Filter companies"
+msgstr "会社を絞り込む"
+
+#: src/features/security/security.bar.ts:196
+msgid "Company name"
+msgstr "会社名"
+
+#: src/features/security/security.bar.ts:225
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "すべてのビューで %s を試行中：シミュレーションのみで、何も書き込まれません。"
 
-#: src/features/security/security.bar.ts:127
+#: src/features/security/security.bar.ts:227
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "%s を %s に追加しますか？"
 
-#: src/features/security/security.bar.ts:127
+#: src/features/security/security.bar.ts:227
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "%s に追加"
 
-#: src/features/security/security.bar.ts:141
+#: src/features/security/security.bar.ts:241
 msgid "Applied…"
 msgstr "適用しました…"
 
-#: src/features/security/security.bar.ts:146
+#: src/features/security/security.bar.ts:246
 msgid "Applied on %s: %s"
 msgstr "適用しました（%s）：%s"
 
-#: src/features/security/security.bar.ts:147
+#: src/features/security/security.bar.ts:247
 msgid "Applied: access to this record didn't change."
 msgstr "適用しました：このレコードへのアクセスは変わりませんでした。"
 
@@ -3157,6 +3164,20 @@ msgstr "ユーザ"
 #: src/features/security/security.groups.ts:46
 msgid "Other"
 msgstr "その他"
+
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/features/security/security.ui.ts:123
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s 個のグループ"
+
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/features/security/security.ui.ts:123
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s 個のグループ"
 
 #: src/features/security/security.groups.ts:49
 msgid "%s has %s"
@@ -4135,83 +4156,123 @@ msgstr "再チェック"
 msgid "By model"
 msgstr "モデル別"
 
-#: src/features/security/security.tpl.html:18
+#: src/features/security/security.tpl.html:11
+msgid "Who the answers are about"
+msgstr "回答の対象ユーザ"
+
+#: src/features/security/security.tpl.html:12
+msgid "User"
+msgstr "ユーザ"
+
+#: src/features/security/security.tpl.html:16
+msgid "Compare with"
+msgstr "比較対象"
+
+#: src/features/security/security.tpl.html:26
+msgid "Choose a user"
+msgstr "ユーザを選択"
+
+#: src/features/security/security.tpl.html:32
 msgid "Archived too"
 msgstr "アーカイブ済も含む"
 
-#: src/features/security/security.tpl.html:26
+#: src/features/security/security.tpl.html:46
+msgid "Current only"
+msgstr "現在の会社のみ"
+
+#: src/features/security/security.tpl.html:49
+msgid "Ticked: on in their switcher, as record rules read them. A name switches to it at once; the ticks apply when this closes, as in Odoo's switcher."
+msgstr "チェック: 会社切替で有効、レコードルールが読む値。名前をクリックするとすぐ切り替わり、チェックは閉じたときに適用されます（Odoo の切替と同じ）。"
+
+#: src/features/security/security.tpl.html:58
 msgid "Apply"
 msgstr "適用"
 
-#: src/features/security/security.tpl.html:27
+#: src/features/security/security.tpl.html:59
 msgid "Discard"
 msgstr "破棄"
 
-#: src/features/security/security.tpl.html:45
+#: src/features/security/security.tpl.html:77
 msgid "As written"
 msgstr "元のドメイン"
 
-#: src/features/security/security.tpl.html:46
+#: src/features/security/security.tpl.html:78
 msgid "For the user"
 msgstr "ユーザで評価後"
 
-#: src/features/security/security.tpl.html:59
+#: src/features/security/security.tpl.html:91
 msgid "No issue found."
 msgstr "問題は見つかりませんでした。"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Read"
 msgstr "読取"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Write"
 msgstr "書込"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Create"
 msgstr "作成"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "High"
 msgstr "高"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Medium"
 msgstr "中"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Low"
 msgstr "低"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Info"
 msgstr "情報"
 
-#: src/features/security/security.ui.ts:42
+#: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"
 msgstr "このグループに所属：ユーザに直接設定"
 
-#: src/features/security/security.ui.ts:43
+#: src/features/security/security.ui.ts:44
 msgid "Has this group through another one (implied)"
 msgstr "他のグループ経由でこのグループに所属（内包）"
 
-#: src/features/security/security.ui.ts:44
+#: src/features/security/security.ui.ts:45
 msgid "Doesn't have this group"
 msgstr "このグループに未所属"
 
-#: src/features/security/security.ui.ts:45
+#: src/features/security/security.ui.ts:46
 msgid "Being tried: simulated, nothing written"
 msgstr "試行中：シミュレーションのみ、書き込みなし"
 
-#: src/features/security/security.ui.ts:63
+#: src/features/security/security.ui.ts:64
 msgid "cannot evaluate: %s"
 msgstr "評価できません：%s"
 
-#: src/features/security/security.ui.ts:102
+#: src/features/security/security.ui.ts:104
+msgid "public"
+msgstr "公開"
+
+#: src/features/security/security.ui.ts:104
+msgid "portal"
+msgstr "ポータル"
+
+#: src/features/security/security.ui.ts:105
+msgid "archived"
+msgstr "アーカイブ済"
+
+#: src/features/security/security.ui.ts:116
 msgid "Name or login"
 msgstr "名前またはログイン"
 
-#: src/features/security/security.ui.ts:126
+#: src/features/security/security.ui.ts:117
+msgid "Recent"
+msgstr "最近"
+
+#: src/features/security/security.ui.ts:136
 msgid "Log in as %s in an incognito window"
 msgstr "シークレットウィンドウで %s としてログイン"
 
@@ -5018,27 +5079,27 @@ msgstr "折りたたむ"
 msgid "Lines 1–%s of %s"
 msgstr "1–%s 行目（全 %s 行）"
 
-#: src/ui/components.tpl.html:33
+#: src/ui/components.tpl.html:41
 msgid "Traceback"
 msgstr "トレースバック"
 
-#: src/ui/components.tpl.html:47
+#: src/ui/components.tpl.html:55
 msgid "Click to copy"
 msgstr "クリックでコピー"
 
-#: src/ui/components.tpl.html:59
+#: src/ui/components.tpl.html:67
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: src/ui/components.tpl.html:121
+#: src/ui/components.tpl.html:134
 msgid "Clear Filter"
 msgstr "絞り込みをクリア"
 
-#: src/ui/components.tpl.html:230
+#: src/ui/components.tpl.html:243
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/components.ts:162
+#: src/ui/components.ts:183
 msgid "Open /odoo/%s"
 msgstr "/odoo/%s を開く"
 
@@ -5114,6 +5175,6 @@ msgstr "%s 個のフィールド"
 msgid "%s of %s fields"
 msgstr "%s/%s 個のフィールド"
 
-#: src/ui/search.ts:158
+#: src/ui/search.ts:183
 msgid "No match for “%s”"
 msgstr "「%s」に一致なし"

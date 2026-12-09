@@ -143,6 +143,7 @@ msgid "Odoo %s, supported"
 msgstr "Odoo %s, compatible"
 
 #: src/entrypoints/panel/index.ts:178
+#: src/features/security/security.bar.ts:51
 msgid "User: %s"
 msgstr "Usuario: %s"
 
@@ -220,7 +221,6 @@ msgstr "Atajos"
 #: src/entrypoints/popup/index.html:57
 #: src/features/perf/perf.request.ts:250
 #: src/features/security/security.groups.ts:256
-#: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "Cambiar"
 
@@ -343,6 +343,7 @@ msgstr "2 niveles"
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
 #: src/features/rpc/rpc.tab.ts:44
+#: src/features/security/security.tpl.html:46
 msgid "All"
 msgstr "Todo"
 
@@ -960,8 +961,8 @@ msgstr "Abrir el formulario de cada módulo elegido en una pestaña nueva"
 
 #: src/features/apps/apps.modules.ts:134
 #: src/features/rpc/rpc.tpl.html:6
-#: src/ui/components.tpl.html:103
-#: src/ui/components.tpl.html:103
+#: src/ui/components.tpl.html:111
+#: src/ui/components.tpl.html:111
 msgid "Clear"
 msgstr "Limpiar"
 
@@ -1436,7 +1437,7 @@ msgstr "Copiar JSON"
 
 #: src/features/code/code.result.ts:146
 #: src/features/rpc/rpc.tab.ts:239
-#: src/ui/components.ts:104
+#: src/ui/components.ts:125
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1667,7 +1668,7 @@ msgstr "¿Eliminar el fragmento \"%s\"?"
 #: src/features/perf/perf.request.ts:72
 #: src/features/perf/perf.request.ts:73
 #: src/features/perf/perf.tab.ts:285
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -2995,9 +2996,8 @@ msgstr "Las llamadas que Odoo responde desde su caché (vistas, acciones…) no 
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.bar.ts:76
-#: src/features/security/security.tpl.html:31
-#: src/features/security/security.tpl.html:31
+#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:63
 msgid "Close"
 msgstr "Cerrar"
 
@@ -3009,115 +3009,122 @@ msgstr "Ruta"
 msgid "Send"
 msgstr "Enviar"
 
-#: src/features/security/security.bar.ts:35
-#: src/features/security/security.tpl.html:10
-msgid "User"
-msgstr "Usuario"
-
-#: src/features/security/security.bar.ts:43
-msgid "Search a user"
-msgstr "Buscar un usuario"
-
-#: src/features/security/security.bar.ts:44
-#: src/features/security/security.system.ts:69
-#: src/features/security/security.system.ts:80
-msgid "Companies"
-msgstr "Compañías"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.bar.ts:98
-msgid "me"
-msgstr "yo"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s group"
-msgstr "%s grupo"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s groups"
-msgstr "%s grupos"
-
-#: src/features/security/security.bar.ts:50
-msgid "My User"
-msgstr "Mi usuario"
-
-#: src/features/security/security.bar.ts:57
-msgid "Compare with"
-msgstr "Comparar con"
-
-#: src/features/security/security.bar.ts:61
-msgid "Stop comparing"
-msgstr "Dejar de comparar"
-
-#: src/features/security/security.bar.ts:67
-msgid "Search a user to compare"
-msgstr "Buscar un usuario para comparar"
-
-#: src/features/security/security.bar.ts:75
-msgid "Include archived users in both searches"
-msgstr "Incluir usuarios archivados en ambas búsquedas"
-
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:45
+#: src/features/security/security.bar.ts:82
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s grupo"
 
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:45
+#: src/features/security/security.bar.ts:82
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s grupos"
 
-#: src/features/security/security.bar.ts:99
+#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:83
+msgid "me"
+msgstr "yo"
+
+#: src/features/security/security.bar.ts:48
+#: src/features/security/security.bar.ts:83
 msgid "superuser"
 msgstr "superusuario"
 
-#: src/features/security/security.bar.ts:100
-#: src/features/security/security.ui.ts:110
-msgid "public"
-msgstr "público"
+#: src/features/security/security.bar.ts:53
+msgid "Simulate a user"
+msgstr "Simular un usuario"
 
-#: src/features/security/security.bar.ts:100
-#: src/features/security/security.ui.ts:110
-msgid "portal"
-msgstr "portal"
+#: src/features/security/security.bar.ts:53
+msgid "Search a user"
+msgstr "Buscar un usuario"
 
-#: src/features/security/security.bar.ts:101
-#: src/features/security/security.ui.ts:111
-msgid "archived"
-msgstr "archivado"
+#: src/features/security/security.bar.ts:57
+msgid "Back to my user"
+msgstr "Volver a mi usuario"
 
-#: src/features/security/security.bar.ts:115
-msgid "The current company (the first one on)"
-msgstr "La compañía actual (la primera activa)"
+#: src/features/security/security.bar.ts:78
+msgid "Compare with a user"
+msgstr "Comparar con un usuario"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:78
+msgid "Search a user to compare"
+msgstr "Buscar un usuario para comparar"
+
+#: src/features/security/security.bar.ts:85
+msgid "Compare with: %s"
+msgstr "Comparar con: %s"
+
+#: src/features/security/security.bar.ts:90
+msgid "Stop comparing"
+msgstr "Dejar de comparar"
+
+#: src/features/security/security.bar.ts:95
+msgid "Compare with: choose a user"
+msgstr "Comparar con: elegir un usuario"
+
+#: src/features/security/security.bar.ts:152
+msgid "On: %s (%s of %s). ★ the current one"
+msgstr "Activas: %s (%s de %s). ★ la actual"
+
+#: src/features/security/security.bar.ts:153
+msgid "Companies: %s of %s on, the current one %s"
+msgstr "Compañías: %s de %s activas, la actual %s"
+
+#: src/features/security/security.bar.ts:156
+msgid "Companies of %s"
+msgstr "Compañías de %s"
+
+#: src/features/security/security.bar.ts:157
+#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:80
+#: src/features/security/security.tpl.html:14
+#: src/features/security/security.tpl.html:46
+msgid "Companies"
+msgstr "Compañías"
+
+#: src/features/security/security.bar.ts:164
+msgid "Switch to %s"
+msgstr "Cambiar a %s"
+
+#: src/features/security/security.bar.ts:165
+msgid "The current company"
+msgstr "La compañía actual"
+
+#: src/features/security/security.bar.ts:180
+msgid "%s of %s on"
+msgstr "%s de %s activas"
+
+#: src/features/security/security.bar.ts:196
+msgid "Filter companies"
+msgstr "Filtrar compañías"
+
+#: src/features/security/security.bar.ts:196
+msgid "Company name"
+msgstr "Nombre de la compañía"
+
+#: src/features/security/security.bar.ts:225
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Probando %s en toda la pestaña: simulado, no se escribe nada."
 
-#: src/features/security/security.bar.ts:127
+#: src/features/security/security.bar.ts:227
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "¿Añadir %s a %s?"
 
-#: src/features/security/security.bar.ts:127
+#: src/features/security/security.bar.ts:227
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "Añadir a %s"
 
-#: src/features/security/security.bar.ts:141
+#: src/features/security/security.bar.ts:241
 msgid "Applied…"
 msgstr "Aplicado…"
 
-#: src/features/security/security.bar.ts:146
+#: src/features/security/security.bar.ts:246
 msgid "Applied on %s: %s"
 msgstr "Aplicado en %s: %s"
 
-#: src/features/security/security.bar.ts:147
+#: src/features/security/security.bar.ts:247
 msgid "Applied: access to this record didn't change."
 msgstr "Aplicado: el acceso a este registro no cambió."
 
@@ -3157,6 +3164,20 @@ msgstr "Usuarios"
 #: src/features/security/security.groups.ts:46
 msgid "Other"
 msgstr "Otros"
+
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/features/security/security.ui.ts:123
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s grupo"
+
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/features/security/security.ui.ts:123
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s grupos"
 
 #: src/features/security/security.groups.ts:49
 msgid "%s has %s"
@@ -4135,83 +4156,123 @@ msgstr "Volver a comprobar"
 msgid "By model"
 msgstr "Por modelo"
 
-#: src/features/security/security.tpl.html:18
+#: src/features/security/security.tpl.html:11
+msgid "Who the answers are about"
+msgstr "De quién tratan las respuestas"
+
+#: src/features/security/security.tpl.html:12
+msgid "User"
+msgstr "Usuario"
+
+#: src/features/security/security.tpl.html:16
+msgid "Compare with"
+msgstr "Comparar con"
+
+#: src/features/security/security.tpl.html:26
+msgid "Choose a user"
+msgstr "Elegir un usuario"
+
+#: src/features/security/security.tpl.html:32
 msgid "Archived too"
 msgstr "También archivados"
 
-#: src/features/security/security.tpl.html:26
+#: src/features/security/security.tpl.html:46
+msgid "Current only"
+msgstr "Solo la actual"
+
+#: src/features/security/security.tpl.html:49
+msgid "Ticked: on in their switcher, as record rules read them. A name switches to it at once; the ticks apply when this closes, as in Odoo's switcher."
+msgstr "Marcadas: activas en su selector, como las leen las reglas de registro. Un nombre cambia a esa compañía al instante; las marcas se aplican al cerrar, como en el selector de Odoo."
+
+#: src/features/security/security.tpl.html:58
 msgid "Apply"
 msgstr "Aplicar"
 
-#: src/features/security/security.tpl.html:27
+#: src/features/security/security.tpl.html:59
 msgid "Discard"
 msgstr "Descartar"
 
-#: src/features/security/security.tpl.html:45
+#: src/features/security/security.tpl.html:77
 msgid "As written"
 msgstr "Tal como está escrito"
 
-#: src/features/security/security.tpl.html:46
+#: src/features/security/security.tpl.html:78
 msgid "For the user"
 msgstr "Para el usuario"
 
-#: src/features/security/security.tpl.html:59
+#: src/features/security/security.tpl.html:91
 msgid "No issue found."
 msgstr "No se encontró ningún problema."
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Read"
 msgstr "Leer"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Write"
 msgstr "Escribir"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Create"
 msgstr "Crear"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "High"
 msgstr "Alto"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Medium"
 msgstr "Medio"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Low"
 msgstr "Bajo"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Info"
 msgstr "Info"
 
-#: src/features/security/security.ui.ts:42
+#: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"
 msgstr "Tiene este grupo: asignado al usuario"
 
-#: src/features/security/security.ui.ts:43
+#: src/features/security/security.ui.ts:44
 msgid "Has this group through another one (implied)"
 msgstr "Tiene este grupo a través de otro (implicado)"
 
-#: src/features/security/security.ui.ts:44
+#: src/features/security/security.ui.ts:45
 msgid "Doesn't have this group"
 msgstr "No tiene este grupo"
 
-#: src/features/security/security.ui.ts:45
+#: src/features/security/security.ui.ts:46
 msgid "Being tried: simulated, nothing written"
 msgstr "En prueba: simulado, no se escribe nada"
 
-#: src/features/security/security.ui.ts:63
+#: src/features/security/security.ui.ts:64
 msgid "cannot evaluate: %s"
 msgstr "no se puede evaluar: %s"
 
-#: src/features/security/security.ui.ts:102
+#: src/features/security/security.ui.ts:104
+msgid "public"
+msgstr "público"
+
+#: src/features/security/security.ui.ts:104
+msgid "portal"
+msgstr "portal"
+
+#: src/features/security/security.ui.ts:105
+msgid "archived"
+msgstr "archivado"
+
+#: src/features/security/security.ui.ts:116
 msgid "Name or login"
 msgstr "Nombre o inicio de sesión"
 
-#: src/features/security/security.ui.ts:126
+#: src/features/security/security.ui.ts:117
+msgid "Recent"
+msgstr "Recientes"
+
+#: src/features/security/security.ui.ts:136
 msgid "Log in as %s in an incognito window"
 msgstr "Iniciar sesión como %s en una ventana de incógnito"
 
@@ -5018,27 +5079,27 @@ msgstr "Contraer"
 msgid "Lines 1–%s of %s"
 msgstr "Líneas 1–%s de %s"
 
-#: src/ui/components.tpl.html:33
+#: src/ui/components.tpl.html:41
 msgid "Traceback"
 msgstr "Traceback"
 
-#: src/ui/components.tpl.html:47
+#: src/ui/components.tpl.html:55
 msgid "Click to copy"
 msgstr "Clic para copiar"
 
-#: src/ui/components.tpl.html:59
+#: src/ui/components.tpl.html:67
 msgid "Loading…"
 msgstr "Cargando…"
 
-#: src/ui/components.tpl.html:121
+#: src/ui/components.tpl.html:134
 msgid "Clear Filter"
 msgstr "Borrar filtro"
 
-#: src/ui/components.tpl.html:230
+#: src/ui/components.tpl.html:243
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/ui/components.ts:162
+#: src/ui/components.ts:183
 msgid "Open /odoo/%s"
 msgstr "Abrir /odoo/%s"
 
@@ -5114,6 +5175,6 @@ msgstr "%s campos"
 msgid "%s of %s fields"
 msgstr "%s de %s campos"
 
-#: src/ui/search.ts:158
+#: src/ui/search.ts:183
 msgid "No match for “%s”"
 msgstr "Sin resultados para «%s»"

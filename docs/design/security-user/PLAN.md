@@ -1,6 +1,6 @@
 # Security's user bar, redesigned for the wide panel
 
-Status: design and static mock, no product code. Branch `fullscreen-workspace`. Input: the owner's feedback ("Trong tab security có mục thông tin người dùng UI UX chưa ổn, thiết kế lại cho anh dạng full màn hình") and two shots (folded line; unfolded form), `src/features/security/security.bar.ts`, `security.ui.ts`, `security.tpl.html`, `security.state.ts`, `security.data.ts`, `src/ui/panel.css` (Security tab, `.sec-bar`, `.facts`), `docs/UI.md`, `docs/design/wide-shell/PLAN.md`.
+Status: approved by the owner (one bar at every width, narrow wrapping) and implemented in `src/` (security.bar.ts and the ui widgets of §4); docs/UI.md → Security's user bar is the reference now. Branch `fullscreen-workspace`. Input: the owner's feedback ("Trong tab security có mục thông tin người dùng UI UX chưa ổn, thiết kế lại cho anh dạng full màn hình") and two shots (folded line; unfolded form), `src/features/security/security.bar.ts`, `security.ui.ts`, `security.tpl.html`, `security.state.ts`, `security.data.ts`, `src/ui/panel.css` (Security tab, `.sec-bar`, `.facts`), `docs/UI.md`, `docs/design/wide-shell/PLAN.md`.
 
 Files here:
 

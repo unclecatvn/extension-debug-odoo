@@ -10,6 +10,14 @@
 <template data-tpl="icon">
   <span class="ic" data-ref="ic"></span>
 </template>
+<!-- A person (components.ts → avatar, identity): initials in a disc, as Odoo's default avatar; as a button, the name, its
+     tags, a muted line of facts and ▾ (Security's user bar: the user, the user compared). -->
+<template data-tpl="avatar">
+  <span class="avatar" aria-hidden="true" data-ref="avatar"></span>
+</template>
+<template data-tpl="identity">
+  <button type="button" class="ident" data-ref="button"><span data-ref="avatar"></span><span class="ident-name" data-ref="name"></span><span class="ident-meta" data-ref="meta"></span><span class="caret" data-icon="chevron-down" aria-hidden="true"></span></button>
+</template>
 
 <!-- Nothing to show, and why. -->
 <template data-tpl="empty">
@@ -108,7 +116,12 @@
   <ul class="suggest" role="listbox" data-ref="list" hidden></ul>
 </template>
 <template data-tpl="search-option">
-  <li role="option" aria-selected="false" data-ref="item"><span class="name" data-ref="name"></span><span class="muted" data-ref="meta"></span></li>
+  <li role="option" aria-selected="false" data-ref="item"><span class="name" data-ref="name"></span><span class="muted" data-ref="meta"></span><span class="muted option-end" data-ref="end"></span></li>
+</template>
+<!-- An inline pick's suggestions (search.ts, PickSearch.inline): in the flow under its field, a caption over the list
+     while nothing is typed (what it lists then: Recent); the caption's text set by the code. -->
+<template data-tpl="search-inline">
+  <div class="pick-inline" data-ref="root"><div class="pick-caption" data-ref="caption" hidden></div></div>
 </template>
 <template data-tpl="search-hit">
   <b data-ref="hit"></b>

@@ -20,6 +20,17 @@ export interface Subject {
   problem: AccessProblem | null;
 }
 
+/** A user as the bar's pickers list them: kept as read, so Recent draws without asking the server. */
+export interface Person {
+  id: number;
+  name: string;
+  login: string;
+  active: boolean;
+  /** a portal or public user; '' an internal one */
+  kind: '' | 'portal' | 'public';
+  groups: number;
+}
+
 /** The tab's views: the record, the user's rights by model, this model, the groups, the system. */
 export const VIEWS = ['record', 'models', 'model', 'groups', 'system'] as const;
 export type View = (typeof VIEWS)[number];
@@ -41,8 +52,8 @@ export interface SecurityState {
   /** an error being diagnosed; null: the page's record */
   subject: Subject | null;
   archived: boolean;
-  /** the bar's settings unfolded (the user being changed) */
-  barOpen?: boolean;
+  /** the users picked last in the bar (the user, the user compared), the latest first, 5 at most: its pickers' Recent */
+  recent: Person[];
   /** the verdicts with the real groups when trying started: what Apply is compared with */
   baseline: Tri[] | null;
   /** the verdicts before a write, to say what it changed after */
@@ -50,7 +61,7 @@ export interface SecurityState {
 }
 
 export const { stateOf, forgetAll } = perOrigin<SecurityState>(() => ({
-  view: null, group: null, allGroups: false, uid: null, tried: new Set(), companies: null, compare: null, subject: null, archived: false, baseline: null, before: null,
+  view: null, group: null, allGroups: false, uid: null, tried: new Set(), companies: null, compare: null, subject: null, archived: false, recent: [], baseline: null, before: null,
 }));
 
 /** What a render gives each part: the reads it started once, shared (the user simulated, the model's rights, the

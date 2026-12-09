@@ -98,7 +98,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; } /* a long text in a cell: four lines, its end on hover (translations.ui.ts) */
 @media (min-width: 900px) { .clamp { display: inline; -webkit-line-clamp: unset; overflow: visible; } } /* the wide panel has room for all of it */
 /* one line, cut with … at its end */
-.pop-value, .pop-select > span, .suggest li .muted, .search-item, .module-picker label.pick > .muted, .who-line, .sec-bar .who > .muted,
+.pop-value, .pop-select > span, .suggest li .muted, .search-item, .module-picker label.pick > .muted,
 .history-entry > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* right to left (Arabic): code and technical names stay left to right, one unit inside the sentence */
 [dir=rtl] :is(code, pre, kbd, .mono, .editor, .rpc-route, #rpc .st.size, .json, .code-line, .model, .name, .perf-loc) { direction: ltr; unicode-bidi: isolate; } /* names in the code font too ("/mail/data", not "mail/data/"); the header's model cut at its end */
@@ -231,7 +231,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
    pressed, copied; a kind of alert). Three sizes: 16px in a control, 14px in a line of text, 12px in a chip, a tag or a
    small mark. npm run check:ui: every name used exists. */
 [data-icon]::before, .pill.lock::before, .alert:is(.ok, .err, .warn, .med, .info)::before, .chip[aria-pressed=true]::before, .search-item[aria-pressed=true]::before, .facet-x::before,
-.json-branch > summary::before, details:not(.section, .sec-who, .json-branch) > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after, .opens-tab::after {
+.json-branch > summary::before, details:not(.section, .json-branch) > summary::before, tbody.foldable .mx-section th::before, .copied::after, a[target=_blank]::after, .opens-tab::after {
   content: ''; display: inline-block; flex: none; width: var(--ic, 16px); height: var(--ic, 16px); background: currentColor; mask: var(--icon) center / contain no-repeat; vertical-align: middle; }
 .ic { display: inline-flex; vertical-align: middle; margin-inline: 1px; font-size: 0; } /* a mark alone in the content: its character stays in the page, unseen (copied, read aloud) */
 .chip, .pill, :is(.chip, .pill) .ic, .search-item, .facet-x, summary, .mx-section th, .copied, a[target=_blank]:not(:empty), .opens-tab { --ic: 12px; }
@@ -452,6 +452,17 @@ select { background-color: var(--surface); border: 1px solid var(--border); bord
 .search > .suggest li:hover { background: var(--hover); }
 .search > .suggest li .name { font-family: inherit; font-weight: 400; } /* a person or a module, read as words; the part typed in 600 */
 .search > .suggest b { font-weight: 600; }
+/* an inline pick's suggestions (search.ts, inline: a popover's list): in the flow under the field, no box of their own;
+   a caption over them while nothing is typed (Recent); a line: initials, the name, its tags, a muted meta, the end's */
+.pick-caption { padding: 0 8px 4px; color: var(--muted); font-size: var(--fs-xs); }
+.suggest.inline { position: static; max-width: none; max-height: min(320px, 50vh); padding: 0; border: 0; box-shadow: none; background: none; }
+.suggest.inline li { align-items: center; min-height: 32px; padding: 4px 8px; border-radius: 4px; }
+.suggest.inline li:hover { background: var(--hover); }
+.suggest.inline li[aria-selected=true] { background: var(--accent-soft); }
+.suggest.inline li .name { font-family: inherit; font-weight: 400; }
+.suggest.inline b { font-weight: 600; }
+.suggest.inline .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggest li > .option-end { flex: none; margin-inline-start: auto; }
 .suggest .none { cursor: default; }
 /* what a filter hid every row of (parts.ts → filterBar): in the list's place, which hides */
 .filter-none { display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -579,6 +590,17 @@ li.inactive { color: var(--muted); } /* its "inactive" tag says why */
 .pill.med { background: var(--warn-soft); color: var(--warn); }
 .pill.info { background: var(--info-soft); color: var(--info); }
 
+/* a person (components.ts → avatar, identity): initials in a disc, as Odoo's default avatar; as a button (Security's
+   user bar), the name in 600, its tags, a muted line of facts cut first (gone on the narrow panel: whole in the
+   tooltip), ▾; borderless at rest as the IDE bars' buttons, an edge while its popover is open */
+.avatar { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; line-height: 1; background: var(--accent-soft); color: var(--accent); }
+.ident { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 4px; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.ident-name { flex: none; font-weight: 600; white-space: nowrap; }
+.ident > .pill { flex: none; }
+.ident-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-xs); }
+.caret { --ic: 12px; flex: none; display: inline-flex; color: var(--muted); font-size: 0; }
+@media (max-width: 899.98px) { .ident-meta { display: none; } }
+
 /* tables */
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: start; padding: var(--row-y) 8px; border-top: 1px solid var(--line); vertical-align: top; word-break: break-word; }
@@ -600,9 +622,9 @@ details { margin-top: 6px; }
 summary { cursor: pointer; color: var(--muted); padding: 4px 0; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 /* a disclosure's marker is the set's chevron, at the start, turning when open (a section that folds has its own at the end) */
-details:not(.section, .sec-who, .json-branch) > summary::before { margin-inline-end: 4px; transition: rotate .15s; }
-details[open]:not(.section, .sec-who, .json-branch) > summary::before { rotate: 90deg; }
-[dir=rtl] details:not(.section, .sec-who, .json-branch, [open]) > summary::before { scale: -1 1; }
+details:not(.section, .json-branch) > summary::before { margin-inline-end: 4px; transition: rotate .15s; }
+details[open]:not(.section, .json-branch) > summary::before { rotate: 90deg; }
+[dir=rtl] details:not(.section, .json-branch, [open]) > summary::before { scale: -1 1; }
 summary:hover { color: var(--fg); }
 .section-body > details:first-child { margin-top: 0; }
 .btn:disabled { opacity: .5; cursor: default; }
@@ -613,9 +635,6 @@ summary:hover { color: var(--fg); }
 .steps .meta { white-space: pre-line; }
 .picker { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .user-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
-.user-name { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; } /* logs in as them, incognito */
-.user-name:hover { text-decoration: underline; }
-.user-name:focus-visible { border-radius: 4px; }
 
 /* copy a name with one click (the row's own click still expands it) */
 .copy { border: 0; background: none; padding: 0; color: inherit; cursor: copy; text-align: start; overflow-wrap: anywhere; }
@@ -1010,30 +1029,56 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .json-preview:empty { display: none; }
 
 /* ---------- Security tab (features/security): five views of permission tables, a bar under their sub-nav ---------- */
-/* the user bar: a tool bar (Bars), 40px folded to its line; its searches unfolded or an alert under it (the groups tried,
-   what a write changed) grow it, 12px under them. A band right under the sub-nav, whose rule is over it (narrow: one
-   block with the sub-nav) */
+/* the user bar (security.bar.ts): a tool bar (Bars) of three slots read as a sentence, the user, their companies, the
+   user compared; each value a button opening a popover under it. 40px, its controls 28px (32px wide); an alert under it
+   (the groups tried, what a write changed) grows it, 12px under them. A band right under the sub-nav, whose rule is over
+   it (narrow: one block with the sub-nav, the slots wrapping) */
 .sec-bar { min-height: 40px; margin: 0; padding: 4px var(--in); background: var(--surface); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 12px; overflow: visible; }
-.sec-bar:has(> .sec-who[open], > div:not(:empty)) { padding-bottom: 12px; }
-.sec-bar:has(> .sec-who[open]) { padding-top: 12px; }
-.sec-bar .facts { gap: 8px 16px; align-items: center; }
-/* who the tab is about, on one line, Change right after it; unfolded, the line gives way to the searches, whose first
-   line says who it is (once), Close at the end of their last one */
-.sec-who > summary { display: flex; align-items: center; gap: 8px; padding: 0; color: var(--fg); list-style: none; }
-.sec-who > summary::-webkit-details-marker { display: none; }
-.sec-who > summary > .muted { flex: none; font-size: var(--fs-xs); }
-.who-line { flex: 0 1 auto; min-width: 0; font-weight: 600; }
-.sec-change { flex: none; color: var(--accent); font-size: var(--fs-xs); }
-.sec-who[open] > summary { display: none; }
-.sec-close { margin-inline-start: auto; }
+.sec-bar:has(> div:not(.sec-ctx, :empty)) { padding-bottom: 12px; }
 .sec-bar > :empty { display: none; } /* the box for what a write answers: no gap kept for it while empty */
-.sec-bar dt { color: var(--muted); font-size: var(--fs-xs); }
-.sec-bar dd { margin: 0; align-items: center; }
-.sec-bar dd > .search { flex: 1 1 260px; }
-.sec-bar .archived-box { font-size: var(--fs-xs); color: var(--muted); margin-top: -4px; } /* close under the searches it is about */
-.who { align-items: center; }
-.sec-bar .who > .muted { order: 9; flex-basis: 100%; min-width: 0; font-size: var(--fs-xs); } /* login · id · groups: its own line, cut when long */
-.who .strong { font-weight: 600; }
+.sec-ctx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; }
+.ctx-slot { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.ctx-label { flex: none; margin-inline-end: 4px; color: var(--muted); font-size: var(--fs-xs); }
+.ctx-sep { flex: none; width: 1px; height: 20px; background: var(--line); }
+.ctx-slot[hidden] + .ctx-sep { display: none; } /* no companies to say: one rule between the others */
+.ctx-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 8px; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color .15s, border-color .15s; }
+:is(.ident, .ctx-btn):hover { background: var(--hover); }
+:is(.ident, .ctx-btn)[aria-expanded=true] { background: var(--hover); border-color: var(--border); }
+.ctx-btn.ghost { color: var(--muted); border: 1px dashed var(--field-edge); }
+.ctx-btn.ghost:hover { color: var(--fg); border-color: var(--border); }
+.ident.acting { background: var(--warn-soft); } /* someone else simulated: the colour of the header's "as X" */
+.ident.acting:hover, .ident.acting[aria-expanded=true] { background: color-mix(in srgb, var(--warn) 18%, var(--surface)); }
+.ident.acting .avatar { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); color: var(--warn); }
+.ident.acting .ident-name { color: var(--warn); }
+.ctx-icon { --ic: 14px; flex: none; width: 24px; height: 24px; }
+.ctx-star { --ic: 12px; display: inline-flex; color: var(--accent); font-size: 0; }
+.ctx-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctx-count { flex: none; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; }
+.ctx-static { min-width: 0; padding-inline: 4px; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-sm); white-space: nowrap; }
+/* the slots' popovers: a menu's look, under their button from its start; a search and its list, or the companies */
+.ctx-pop { position-area: block-end span-inline-end; width: 360px; max-width: calc(100vw - 16px); padding: 8px; gap: 8px; font-size: var(--fs-sm); }
+.ctx-pop .pick-inline:has(> .suggest[hidden]) { display: none; }
+.pop-head { display: flex; align-items: center; gap: 8px; padding-inline-start: 4px; }
+.pop-title { font-weight: 600; }
+.pop-head .chip { padding: 1px 8px; font-size: var(--fs-xs); font-weight: 400; }
+.pop-foot { display: flex; align-items: center; gap: 8px; padding: 8px 4px 0; border-top: 1px solid var(--line); }
+.pop-note { padding: 8px 4px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--fs-xs); line-height: var(--lh); }
+/* the companies, as Odoo's switcher: the box puts one on or off, the name switches to it, ★ and a tint the current one */
+.co-list { list-style: none; margin: 0; padding: 0; max-height: min(360px, 50vh); overflow: auto; }
+.co { display: flex; align-items: center; gap: 4px; min-height: 28px; padding-inline: 8px; border-radius: 4px; }
+.co:hover { background: var(--hover); }
+.co.current { background: var(--accent-soft); }
+.co-check { flex: none; margin: 0; accent-color: var(--accent); }
+.co-name { flex: 1; min-width: 0; padding: 4px; border: 0; background: none; color: var(--fg); font: inherit; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.co:not(.on) .co-name { color: var(--muted); }
+.co.current .co-name { font-weight: 600; color: var(--accent); }
+.co-star { --ic: 12px; flex: none; display: inline-flex; color: var(--accent); font-size: 0; }
+@media (min-width: 900px) { /* one line: short of room, the user's facts are cut first, then the names, the compared one last */
+  .sec-ctx { flex-wrap: nowrap; }
+  .ctx-slot { flex: 0 1 auto; }
+  .ctx-slot:last-child { flex-shrink: .3; }
+}
+@media (max-width: 899.98px) { .ctx-sep { display: none; } }
 label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; cursor: pointer; }
 /* Bars (docs/UI.md → Bars): two heights. A navigation or title bar is a band of 36px, its rule under it: a tab's sub-nav
    (.subview-head), the Code tab's strip, its result's tabs, its aside's title. A tool bar is 40px, its field 28px: a
@@ -1124,7 +1169,6 @@ ul.plain li + li { margin-top: 4px; }
 .mx-label .row { flex-wrap: nowrap; align-items: baseline; }
 .mx-label .row > :is(input[type=checkbox], .pick-label) { translate: 0 2px; } /* on the baseline its bottom sat on it, 2px over the name's middle: lowered as vertical-align: -2px does in a line (Apps) */
 .mx-label .mark { flex: none; }
-.who .chip { padding: 1px 8px; }
 
 /* domain.ts: a domain as written (Python, one term per line) and as evaluated (a tree) */
 .code-plain { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -1764,7 +1808,6 @@ table.compare-table { border: 0; }
   :is(.tab, .subview-body, .subview-body > div) > :is(.master-detail, .groups-md) { flex: 1 0 auto; }
   .tab > .master-detail { border-bottom: 0; } /* RPC: it ends on the window's bottom; a rule there would scroll <main> by 1px under a pane as tall as the window */
   .sec-bar { padding-inline: 24px; } /* its content 24px in, as a band's */
-  .sec-bar .facts { max-width: 600px; } /* its searches unfolded: a field's width, not the screen's */
   /* a table of marks or of texts: no box, a tinted head; a band's table runs to its edges, its first column 24px in */
   .matrix thead th, .mx-section th { background: var(--tint); } /* the canvas's grey is gone: a tint of the surface, lighter in the dark */
   .subview-body table.matrix.wide, .groups-list table.matrix { border-top: 0; }

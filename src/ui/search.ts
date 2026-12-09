@@ -19,6 +19,8 @@ interface Common {
   placeholder: string;
   /** what it matches ("Name, label or type"): its tooltip */
   hint: string;
+  /** Esc on it empty goes on to what holds it (a popover closes) instead of leaving the field */
+  escapes?: boolean;
 }
 
 /** A filter or a find. */
@@ -42,9 +44,15 @@ export interface PickSearch<T> extends Common {
   source: (q: string) => readonly T[] | Promise<readonly T[]>;
   /** the server answers: asked 250 ms after the last key, an older answer never replaces a newer one */
   server?: boolean;
-  /** a suggestion's line: its name, a muted meta after it, the names Enter matches exactly (default: its name) */
-  show: (item: T) => { name: string; meta?: string; names?: readonly string[] };
+  /** a suggestion's line: its name, a muted meta after it, the names Enter matches exactly (default: its name); `lead`
+   * before the name (a person's initials), `tags` after it, `end` muted at the line's end */
+  show: (item: T) => { name: string; meta?: string; names?: readonly string[]; lead?: Node; tags?: readonly Node[]; end?: string };
   onPick: (item: T) => void;
+  /** the suggestions in the flow under the field, not over what follows (a popover's list: SearchField.list, placed by
+   * the caller); they stay while the focus moves on */
+  inline?: boolean;
+  /** inline: what it lists while nothing is typed (Recent), under its caption */
+  initial?: { label: string; items: () => readonly T[] };
 }
 
 export interface SearchField {
@@ -54,6 +62,8 @@ export interface SearchField {
   set(q: string): void;
   /** empties it, as ✕ does, the focus in it */
   clear(): void;
+  /** an inline pick's suggestions (their caption and list), to place under the field */
+  list?: HTMLElement;
 }
 
 let lists = 0;
@@ -95,13 +105,14 @@ export function searchField<T>(o: TextSearch | PickSearch<T>): SearchField {
     if (e.isComposing) return;
     if (e.key === 'Enter' && text?.onEnter) { e.preventDefault(); text.onEnter(input.value, e); }
     if (e.key !== 'Escape' || e.defaultPrevented) return; // handled by what the field holds (Apps: its panel of filters)
+    if (o.escapes && !input.value && !pick?.open()) return; // on to what holds it: a popover closes
     e.preventDefault();
     e.stopPropagation(); // the panel's Esc (leaving full screen) waits for an Esc on nothing
     if (pick?.close()) return;
     if (input.value) clear();
     else input.blur();
   });
-  return { root, input, set, clear };
+  return { root, input, set, clear, ...(pick?.inline ? { list: pick.inline } : {}) };
 }
 
 /** A pick's suggestions (ARIA APG combobox, list autocomplete): open over what follows; the exact name typed, else the
@@ -109,7 +120,14 @@ export function searchField<T>(o: TextSearch | PickSearch<T>): SearchField {
 function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElement) {
   const { list } = tpl('search-list', { list: HTMLUListElement }).refs;
   list.id = `search-list-${++lists}`;
-  root.append(list);
+  // inline: under the field in the flow, its caption over it (what is listed before typing); else over what follows
+  const inline = o.inline ? tpl('search-inline', { root: HTMLDivElement, caption: HTMLDivElement }).refs : null;
+  if (inline) {
+    list.classList.add('inline');
+    inline.caption.id = `${list.id}-caption`;
+    inline.caption.textContent = o.initial?.label ?? '';
+    inline.root.append(list);
+  } else root.append(list);
   input.setAttribute('role', 'combobox');
   input.setAttribute('aria-autocomplete', 'list');
   input.setAttribute('aria-controls', list.id);
@@ -141,14 +159,21 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
     b.textContent = piece;
     return b;
   });
-  const draw = (q: string, found: readonly T[]) => {
+  const draw = (q: string, found: readonly T[], first = true) => {
     items = found.slice(0, 20);
     const lines = items.map(o.show);
+    if (inline) {
+      inline.caption.hidden = !!q;
+      if (q) list.removeAttribute('aria-labelledby'); else list.setAttribute('aria-labelledby', inline.caption.id);
+    }
     options = lines.map((line, i) => {
-      const it = tpl('search-option', { item: HTMLLIElement, name: HTMLSpanElement, meta: HTMLSpanElement }).refs;
+      const it = tpl('search-option', { item: HTMLLIElement, name: HTMLSpanElement, meta: HTMLSpanElement, end: HTMLSpanElement }).refs;
       it.item.id = `${list.id}-${i}`;
       it.name.append(...hits(line.name, q));
+      if (line.lead) it.name.before(line.lead);
+      it.name.after(...line.tags ?? []);
       if (line.meta) it.meta.append(...hits(line.meta, q)); else it.meta.remove();
+      if (line.end) it.end.textContent = line.end; else it.end.remove();
       it.item.addEventListener('mousedown', (e) => { e.preventDefault(); choose(i); }); // before the field's blur closes the list
       return it.item;
     });
@@ -158,8 +183,15 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
       item.textContent = _t('No match for “%s”', q.trim());
       list.replaceChildren(item);
     }
-    active = firstActive(lines.map((l) => l.names ?? [l.name]), q);
+    active = first ? firstActive(lines.map((l) => l.names ?? [l.name]), q) : -1;
     show(true);
+  };
+  // inline, nothing typed: what it lists then (Recent), none active (↓ goes to the first); nothing: no list
+  const initial = () => {
+    const found = o.initial?.items() ?? [];
+    if (inline) inline.caption.hidden = !found.length;
+    if (found.length) draw('', found, false);
+    else { items = []; options = []; list.replaceChildren(); show(false); }
   };
   const choose = (i: number) => {
     const item = items[i];
@@ -171,11 +203,12 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
     list.replaceChildren();
     show(false);
     o.onPick(item);
+    if (inline) initial();
   };
   const ask = async () => {
     const q = input.value.trim();
     const n = ++seq;
-    if (!q) { items = []; options = []; show(false); return; }
+    if (!q) { if (inline) initial(); else { items = []; options = []; show(false); } return; }
     const found = await Promise.resolve(o.source(q)).catch(() => [] as readonly T[]);
     if (n === seq && document.activeElement === input) draw(q, found); // typed again meanwhile, or left: nothing to show
   };
@@ -187,7 +220,8 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
     else void ask();
   });
   input.addEventListener('focus', () => { if (options.length && input.value.trim()) show(true); });
-  input.addEventListener('blur', () => show(false));
+  if (inline) initial(); // inline, the list stays: it is drawn now, and a blur doesn't hide it
+  else input.addEventListener('blur', () => show(false));
   input.addEventListener('keydown', (e) => {
     if (e.isComposing) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -203,9 +237,14 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
         const i = found.findIndex((item) => (o.show(item).names ?? [o.show(item).name]).some((n) => n.toLowerCase() === q.toLowerCase()));
         if (i >= 0) { items = found; choose(i); }
       }
-    } else if (e.key === 'Tab') show(false);
+    } else if (e.key === 'Tab' && !inline) show(false);
   });
-  return { close: () => { if (list.hidden) return false; seq++; show(false); return true; } };
+  return {
+    /** whether it has suggestions to close (inline: none, they are part of what holds them) */
+    open: () => !inline && !list.hidden,
+    close: () => { if (inline || list.hidden) return false; seq++; show(false); return true; },
+    inline: inline?.root,
+  };
 }
 
 /** "/" (no Ctrl, Alt or ⌘; not while typing in a field, a select or the Code editor) puts the focus in the first filter

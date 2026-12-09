@@ -143,6 +143,7 @@ msgid "Odoo %s, supported"
 msgstr "Odoo %s, được hỗ trợ"
 
 #: src/entrypoints/panel/index.ts:178
+#: src/features/security/security.bar.ts:51
 msgid "User: %s"
 msgstr "User: %s"
 
@@ -220,7 +221,6 @@ msgstr "Phím tắt"
 #: src/entrypoints/popup/index.html:57
 #: src/features/perf/perf.request.ts:250
 #: src/features/security/security.groups.ts:256
-#: src/features/security/security.tpl.html:10
 msgid "Change"
 msgstr "Đổi"
 
@@ -343,6 +343,7 @@ msgstr "2 cấp"
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
 #: src/features/rpc/rpc.tab.ts:44
+#: src/features/security/security.tpl.html:46
 msgid "All"
 msgstr "Tất cả"
 
@@ -960,8 +961,8 @@ msgstr "Mở form của từng module đã chọn trong tab mới"
 
 #: src/features/apps/apps.modules.ts:134
 #: src/features/rpc/rpc.tpl.html:6
-#: src/ui/components.tpl.html:103
-#: src/ui/components.tpl.html:103
+#: src/ui/components.tpl.html:111
+#: src/ui/components.tpl.html:111
 msgid "Clear"
 msgstr "Xoá"
 
@@ -1436,7 +1437,7 @@ msgstr "Copy JSON"
 
 #: src/features/code/code.result.ts:146
 #: src/features/rpc/rpc.tab.ts:239
-#: src/ui/components.ts:104
+#: src/ui/components.ts:125
 msgid "Copy"
 msgstr "Copy"
 
@@ -1667,7 +1668,7 @@ msgstr "Xoá snippet \"%s\"?"
 #: src/features/perf/perf.request.ts:72
 #: src/features/perf/perf.request.ts:73
 #: src/features/perf/perf.tab.ts:285
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Delete"
 msgstr "Xoá"
 
@@ -2995,9 +2996,8 @@ msgstr "Lời gọi Odoo trả lời từ cache (view, action…) không đượ
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.bar.ts:76
-#: src/features/security/security.tpl.html:31
-#: src/features/security/security.tpl.html:31
+#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:63
 msgid "Close"
 msgstr "Đóng"
 
@@ -3009,115 +3009,122 @@ msgstr "Route"
 msgid "Send"
 msgstr "Gửi"
 
-#: src/features/security/security.bar.ts:35
-#: src/features/security/security.tpl.html:10
-msgid "User"
-msgstr "User"
-
-#: src/features/security/security.bar.ts:43
-msgid "Search a user"
-msgstr "Tìm user"
-
-#: src/features/security/security.bar.ts:44
-#: src/features/security/security.system.ts:69
-#: src/features/security/security.system.ts:80
-msgid "Companies"
-msgstr "Công ty"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.bar.ts:98
-msgid "me"
-msgstr "tôi"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s group"
-msgstr "%s nhóm"
-
-#: src/features/security/security.bar.ts:49
-#: src/features/security/security.groups.ts:47
-#: src/features/security/security.groups.ts:74
-#: src/i18n/i18n.ts:23
-msgid "%s groups"
-msgstr "%s nhóm"
-
-#: src/features/security/security.bar.ts:50
-msgid "My User"
-msgstr "User của tôi"
-
-#: src/features/security/security.bar.ts:57
-msgid "Compare with"
-msgstr "So sánh với"
-
-#: src/features/security/security.bar.ts:61
-msgid "Stop comparing"
-msgstr "Thôi so sánh"
-
-#: src/features/security/security.bar.ts:67
-msgid "Search a user to compare"
-msgstr "Tìm user để so sánh"
-
-#: src/features/security/security.bar.ts:75
-msgid "Include archived users in both searches"
-msgstr "Tìm cả user đã lưu trữ ở cả hai ô tìm kiếm"
-
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:45
+#: src/features/security/security.bar.ts:82
 msgid "%s · #%s · %s group"
 msgstr "%s · #%s · %s nhóm"
 
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:45
+#: src/features/security/security.bar.ts:82
 msgid "%s · #%s · %s groups"
 msgstr "%s · #%s · %s nhóm"
 
-#: src/features/security/security.bar.ts:99
+#: src/features/security/security.bar.ts:47
+#: src/features/security/security.bar.ts:83
+msgid "me"
+msgstr "tôi"
+
+#: src/features/security/security.bar.ts:48
+#: src/features/security/security.bar.ts:83
 msgid "superuser"
 msgstr "superuser"
 
-#: src/features/security/security.bar.ts:100
-#: src/features/security/security.ui.ts:110
-msgid "public"
-msgstr "public"
+#: src/features/security/security.bar.ts:53
+msgid "Simulate a user"
+msgstr "Giả lập một user"
 
-#: src/features/security/security.bar.ts:100
-#: src/features/security/security.ui.ts:110
-msgid "portal"
-msgstr "portal"
+#: src/features/security/security.bar.ts:53
+msgid "Search a user"
+msgstr "Tìm user"
 
-#: src/features/security/security.bar.ts:101
-#: src/features/security/security.ui.ts:111
-msgid "archived"
-msgstr "đã lưu trữ"
+#: src/features/security/security.bar.ts:57
+msgid "Back to my user"
+msgstr "Về user của tôi"
 
-#: src/features/security/security.bar.ts:115
-msgid "The current company (the first one on)"
-msgstr "Công ty hiện tại (công ty bật đầu tiên)"
+#: src/features/security/security.bar.ts:78
+msgid "Compare with a user"
+msgstr "So sánh với một user"
 
-#: src/features/security/security.bar.ts:125
+#: src/features/security/security.bar.ts:78
+msgid "Search a user to compare"
+msgstr "Tìm user để so sánh"
+
+#: src/features/security/security.bar.ts:85
+msgid "Compare with: %s"
+msgstr "So sánh với: %s"
+
+#: src/features/security/security.bar.ts:90
+msgid "Stop comparing"
+msgstr "Thôi so sánh"
+
+#: src/features/security/security.bar.ts:95
+msgid "Compare with: choose a user"
+msgstr "So sánh với: chọn một user"
+
+#: src/features/security/security.bar.ts:152
+msgid "On: %s (%s of %s). ★ the current one"
+msgstr "Bật: %s (%s/%s). ★ công ty hiện tại"
+
+#: src/features/security/security.bar.ts:153
+msgid "Companies: %s of %s on, the current one %s"
+msgstr "Công ty: bật %s/%s, hiện tại là %s"
+
+#: src/features/security/security.bar.ts:156
+msgid "Companies of %s"
+msgstr "Công ty của %s"
+
+#: src/features/security/security.bar.ts:157
+#: src/features/security/security.system.ts:69
+#: src/features/security/security.system.ts:80
+#: src/features/security/security.tpl.html:14
+#: src/features/security/security.tpl.html:46
+msgid "Companies"
+msgstr "Công ty"
+
+#: src/features/security/security.bar.ts:164
+msgid "Switch to %s"
+msgstr "Chuyển sang %s"
+
+#: src/features/security/security.bar.ts:165
+msgid "The current company"
+msgstr "Công ty hiện tại"
+
+#: src/features/security/security.bar.ts:180
+msgid "%s of %s on"
+msgstr "Bật %s/%s"
+
+#: src/features/security/security.bar.ts:196
+msgid "Filter companies"
+msgstr "Lọc công ty"
+
+#: src/features/security/security.bar.ts:196
+msgid "Company name"
+msgstr "Tên công ty"
+
+#: src/features/security/security.bar.ts:225
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Đang thử %s ở mọi view của tab: chỉ mô phỏng, chưa ghi gì."
 
-#: src/features/security/security.bar.ts:127
+#: src/features/security/security.bar.ts:227
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "Thêm %s cho %s?"
 
-#: src/features/security/security.bar.ts:127
+#: src/features/security/security.bar.ts:227
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "Thêm cho %s"
 
-#: src/features/security/security.bar.ts:141
+#: src/features/security/security.bar.ts:241
 msgid "Applied…"
 msgstr "Đã áp dụng…"
 
-#: src/features/security/security.bar.ts:146
+#: src/features/security/security.bar.ts:246
 msgid "Applied on %s: %s"
 msgstr "Đã áp dụng trên %s: %s"
 
-#: src/features/security/security.bar.ts:147
+#: src/features/security/security.bar.ts:247
 msgid "Applied: access to this record didn't change."
 msgstr "Đã áp dụng: quyền trên bản ghi này không đổi."
 
@@ -3157,6 +3164,20 @@ msgstr "Số user"
 #: src/features/security/security.groups.ts:46
 msgid "Other"
 msgstr "Khác"
+
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/features/security/security.ui.ts:123
+#: src/i18n/i18n.ts:23
+msgid "%s group"
+msgstr "%s nhóm"
+
+#: src/features/security/security.groups.ts:47
+#: src/features/security/security.groups.ts:74
+#: src/features/security/security.ui.ts:123
+#: src/i18n/i18n.ts:23
+msgid "%s groups"
+msgstr "%s nhóm"
 
 #: src/features/security/security.groups.ts:49
 msgid "%s has %s"
@@ -4135,83 +4156,123 @@ msgstr "Kiểm tra lại"
 msgid "By model"
 msgstr "Theo model"
 
-#: src/features/security/security.tpl.html:18
+#: src/features/security/security.tpl.html:11
+msgid "Who the answers are about"
+msgstr "Câu trả lời đang nói về ai"
+
+#: src/features/security/security.tpl.html:12
+msgid "User"
+msgstr "User"
+
+#: src/features/security/security.tpl.html:16
+msgid "Compare with"
+msgstr "So sánh với"
+
+#: src/features/security/security.tpl.html:26
+msgid "Choose a user"
+msgstr "Chọn user"
+
+#: src/features/security/security.tpl.html:32
 msgid "Archived too"
 msgstr "Gồm đã lưu trữ"
 
-#: src/features/security/security.tpl.html:26
+#: src/features/security/security.tpl.html:46
+msgid "Current only"
+msgstr "Chỉ công ty hiện tại"
+
+#: src/features/security/security.tpl.html:49
+msgid "Ticked: on in their switcher, as record rules read them. A name switches to it at once; the ticks apply when this closes, as in Odoo's switcher."
+msgstr "Đánh dấu: đang bật trong bộ chuyển công ty của họ, như record rule đọc. Bấm vào tên để chuyển sang công ty đó ngay; các dấu tick được áp dụng khi đóng, như bộ chuyển công ty của Odoo."
+
+#: src/features/security/security.tpl.html:58
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: src/features/security/security.tpl.html:27
+#: src/features/security/security.tpl.html:59
 msgid "Discard"
 msgstr "Bỏ thử"
 
-#: src/features/security/security.tpl.html:45
+#: src/features/security/security.tpl.html:77
 msgid "As written"
 msgstr "Domain gốc"
 
-#: src/features/security/security.tpl.html:46
+#: src/features/security/security.tpl.html:78
 msgid "For the user"
 msgstr "Với user"
 
-#: src/features/security/security.tpl.html:59
+#: src/features/security/security.tpl.html:91
 msgid "No issue found."
 msgstr "Không phát hiện vấn đề."
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Read"
 msgstr "Đọc"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Write"
 msgstr "Ghi"
 
-#: src/features/security/security.ui.ts:19
+#: src/features/security/security.ui.ts:20
 msgid "Create"
 msgstr "Tạo"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "High"
 msgstr "Cao"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Medium"
 msgstr "Trung bình"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Low"
 msgstr "Thấp"
 
-#: src/features/security/security.ui.ts:23
+#: src/features/security/security.ui.ts:24
 msgid "Info"
 msgstr "Thông tin"
 
-#: src/features/security/security.ui.ts:42
+#: src/features/security/security.ui.ts:43
 msgid "Has this group: set on the user"
 msgstr "Có nhóm này: đặt trực tiếp cho user"
 
-#: src/features/security/security.ui.ts:43
+#: src/features/security/security.ui.ts:44
 msgid "Has this group through another one (implied)"
 msgstr "Có nhóm này qua một nhóm khác (ngầm định)"
 
-#: src/features/security/security.ui.ts:44
+#: src/features/security/security.ui.ts:45
 msgid "Doesn't have this group"
 msgstr "Không có nhóm này"
 
-#: src/features/security/security.ui.ts:45
+#: src/features/security/security.ui.ts:46
 msgid "Being tried: simulated, nothing written"
 msgstr "Đang thử: chỉ mô phỏng, chưa ghi gì"
 
-#: src/features/security/security.ui.ts:63
+#: src/features/security/security.ui.ts:64
 msgid "cannot evaluate: %s"
 msgstr "không đánh giá được: %s"
 
-#: src/features/security/security.ui.ts:102
+#: src/features/security/security.ui.ts:104
+msgid "public"
+msgstr "public"
+
+#: src/features/security/security.ui.ts:104
+msgid "portal"
+msgstr "portal"
+
+#: src/features/security/security.ui.ts:105
+msgid "archived"
+msgstr "đã lưu trữ"
+
+#: src/features/security/security.ui.ts:116
 msgid "Name or login"
 msgstr "Tên hoặc login"
 
-#: src/features/security/security.ui.ts:126
+#: src/features/security/security.ui.ts:117
+msgid "Recent"
+msgstr "Gần đây"
+
+#: src/features/security/security.ui.ts:136
 msgid "Log in as %s in an incognito window"
 msgstr "Đăng nhập thành %s trong cửa sổ ẩn danh"
 
@@ -5018,27 +5079,27 @@ msgstr "Thu gọn"
 msgid "Lines 1–%s of %s"
 msgstr "Dòng 1–%s trên %s"
 
-#: src/ui/components.tpl.html:33
+#: src/ui/components.tpl.html:41
 msgid "Traceback"
 msgstr "Traceback"
 
-#: src/ui/components.tpl.html:47
+#: src/ui/components.tpl.html:55
 msgid "Click to copy"
 msgstr "Bấm để copy"
 
-#: src/ui/components.tpl.html:59
+#: src/ui/components.tpl.html:67
 msgid "Loading…"
 msgstr "Đang tải…"
 
-#: src/ui/components.tpl.html:121
+#: src/ui/components.tpl.html:134
 msgid "Clear Filter"
 msgstr "Xoá bộ lọc"
 
-#: src/ui/components.tpl.html:230
+#: src/ui/components.tpl.html:243
 msgid "Cancel"
 msgstr "Huỷ"
 
-#: src/ui/components.ts:162
+#: src/ui/components.ts:183
 msgid "Open /odoo/%s"
 msgstr "Mở /odoo/%s"
 
@@ -5114,6 +5175,6 @@ msgstr "%s field"
 msgid "%s of %s fields"
 msgstr "%s / %s field"
 
-#: src/ui/search.ts:158
+#: src/ui/search.ts:183
 msgid "No match for “%s”"
 msgstr "Không có kết quả cho “%s”"

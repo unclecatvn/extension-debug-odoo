@@ -40,6 +40,27 @@ export function pill(text: string, kind: PillKind = ''): HTMLSpanElement {
   return p;
 }
 
+/** A person's initials in a disc (as Odoo's default avatar; no image asked of the page): the first letter of their
+ * first two words. Hidden from assistive tech: the name is beside it. */
+export function avatar(name: string): HTMLSpanElement {
+  const { avatar: a } = tpl('avatar', { avatar: HTMLSpanElement }).refs;
+  a.textContent = name.trim().split(/\s+/).slice(0, 2).map((w) => [...w][0] ?? '').join('').toLocaleUpperCase();
+  return a;
+}
+
+/** A person as a button (its popover opened by the caller): initials, the name, `tags` (pills), `meta` muted (cut
+ * first when short of room, and dropped on the narrow panel: whole in the tooltip), ▾. `label`: its accessible name. */
+export function identity(name: string, meta: string, tags: readonly Node[], label: string): HTMLButtonElement {
+  const r = tpl('identity', { button: HTMLButtonElement, avatar: HTMLSpanElement, name: HTMLSpanElement, meta: HTMLSpanElement }).refs;
+  r.avatar.replaceWith(avatar(name));
+  r.name.textContent = name;
+  r.meta.textContent = meta;
+  r.meta.before(...tags);
+  r.button.title = [name, meta].filter(Boolean).join(' · ');
+  r.button.setAttribute('aria-label', label);
+  return r.button;
+}
+
 /** true / false / anything else (unknown) → green / red / `unknownKind` pill with the matching label. */
 export const triPill = (v: unknown, [yes, no, unknown]: [string, string, string] = ['✓', '✗', '?'], unknownKind: PillKind = '') =>
   v === true ? pill(yes, 'ok') : v === false ? pill(no, 'err') : pill(unknown, unknownKind);
