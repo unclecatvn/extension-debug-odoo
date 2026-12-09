@@ -341,7 +341,7 @@ msgstr "2 cấp"
 
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "Tất cả"
 
@@ -1156,9 +1156,9 @@ msgid "Pending (%s)"
 msgstr "Đang chờ (%s)"
 
 #: src/features/apps/apps.tab.ts:38
-#: src/features/rpc/rpc.tab.ts:42
-#: src/features/rpc/rpc.tab.ts:160
-#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Pending"
 msgstr "Đang chờ"
 
@@ -1189,9 +1189,8 @@ msgstr "Mô tả module"
 #: src/features/code/code.result.ts:291
 #: src/features/code/code.result.ts:333
 #: src/features/code/code.result.ts:361
-#: src/features/rpc/rpc.tab.ts:140
-#: src/features/rpc/rpc.tab.ts:194
-#: src/features/rpc/rpc.tab.ts:275
+#: src/features/rpc/rpc.tab.ts:142
+#: src/features/rpc/rpc.tab.ts:250
 msgid "error"
 msgstr "lỗi"
 
@@ -1327,6 +1326,8 @@ msgstr "Code đã chạy"
 #: src/features/code/code.history.ts:70
 #: src/features/code/code.result.ts:293
 #: src/features/code/code.result.ts:361
+#: src/features/rpc/rpc.tab.ts:204
+#: src/features/rpc/rpc.tab.ts:342
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1427,13 +1428,13 @@ msgstr "Copy dạng CSV, Markdown hoặc JSON"
 
 #: src/features/code/code.result.ts:143
 #: src/features/record/record.tab.ts:96
-#: src/features/rpc/rpc.tab.ts:224
+#: src/features/rpc/rpc.tab.ts:240
 #: src/features/security/security.system.ts:60
 msgid "Copy JSON"
 msgstr "Copy JSON"
 
 #: src/features/code/code.result.ts:146
-#: src/features/rpc/rpc.tab.ts:223
+#: src/features/rpc/rpc.tab.ts:239
 #: src/ui/components.ts:104
 msgid "Copy"
 msgstr "Copy"
@@ -1497,16 +1498,18 @@ msgstr "Không có giá trị trả về: kết thúc bằng return … để xe
 
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:333
+#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:341
 msgid "ok"
 msgstr "ok"
 
 #: src/features/code/code.result.ts:298
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s call"
 msgstr "%s lời gọi"
 
 #: src/features/code/code.result.ts:298
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s calls"
 msgstr "%s lời gọi"
 
@@ -1837,6 +1840,7 @@ msgid "Writes are saved"
 msgstr "Thao tác ghi sẽ được lưu"
 
 #: src/features/code/code.tab.ts:95
+#: src/features/rpc/rpc.tab.ts:309
 msgid "Line and column of the caret"
 msgstr "Dòng và cột của con trỏ"
 
@@ -1850,6 +1854,7 @@ msgid "Read the selection again"
 msgstr "Đọc lại các bản ghi đang chọn"
 
 #: src/features/code/code.tab.ts:109
+#: src/features/rpc/rpc.tab.ts:313
 msgid "Ln %s, Col %s"
 msgstr "Dòng %s, Cột %s"
 
@@ -2850,96 +2855,127 @@ msgstr "Chỉ hiện khác biệt"
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Không liệt kê field bạn không có quyền xem. Chỉ hiện khác biệt vẫn giữ giá trị chưa xác định. Dữ liệu nhị phân được so theo kích thước, không theo nội dung."
 
-#: src/features/rpc/rpc.logic.ts:225
+#: src/features/rpc/rpc.logic.ts:230
 msgid "Signature of %s.%s unknown: ids and argument names are guessed."
 msgstr "Không rõ chữ ký của %s.%s: ids và tên tham số được đoán."
 
-#: src/features/rpc/rpc.logic.ts:226
+#: src/features/rpc/rpc.logic.ts:231
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 chỉ nhận tham số có tên: hãy đổi tên %s."
 
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "Slow (≥ 1 s)"
 msgstr "Chậm (≥ 1 giây)"
 
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "Errors"
 msgstr "Lỗi"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:46
 msgid "RPC status"
 msgstr "Trạng thái RPC"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "Filter calls"
 msgstr "Lọc lời gọi"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "Model or method"
 msgstr "Model hoặc method"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s of %s calls"
 msgstr "%s / %s lời gọi"
 
-#: src/features/rpc/rpc.tab.ts:47
+#: src/features/rpc/rpc.tab.ts:49
 msgid "Method · model · duration"
 msgstr "Method · model · thời gian"
 
-#: src/features/rpc/rpc.tab.ts:47
+#: src/features/rpc/rpc.tab.ts:49
 msgid "Time · route"
 msgstr "Giờ · route"
 
-#: src/features/rpc/rpc.tab.ts:64
+#: src/features/rpc/rpc.tab.ts:66
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "Chọn một lời gọi để sửa, gửi lại và xem kết quả."
 
-#: src/features/rpc/rpc.tab.ts:93
+#: src/features/rpc/rpc.tab.ts:95
 msgid "New errors"
 msgstr "Lỗi mới"
 
-#: src/features/rpc/rpc.tab.ts:160
-#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Response unavailable"
 msgstr "Không ghi được phản hồi"
+
+#: src/features/rpc/rpc.tab.ts:172
+msgid "Profile → Perf"
+msgstr "Profile → Perf"
+
+#: src/features/rpc/rpc.tab.ts:172
+msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
+msgstr "Gửi lại với profiler của Odoo: SQL, dòng Python sinh ra từng truy vấn, nghi vấn N+1"
 
 #: src/features/rpc/rpc.tab.ts:176
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "Body bị bộ ghi cắt ở 200 KB: không profile được."
 
-#: src/features/rpc/rpc.tab.ts:200
+#: src/features/rpc/rpc.tab.ts:177
+#: src/features/rpc/rpc.tab.ts:177
+msgid "Why was it blocked? → Security"
+msgstr "Vì sao bị chặn? → Security"
+
+#: src/features/rpc/rpc.tab.ts:198
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "Trang đã đổi trước khi có phản hồi; chưa rõ kết quả trên server."
 
-#: src/features/rpc/rpc.tab.ts:205
+#: src/features/rpc/rpc.tab.ts:203
 msgid "Waiting for response · %s ms"
 msgstr "Đang chờ phản hồi · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:206
+#: src/features/rpc/rpc.tab.ts:204
 msgid "Observed wait · %s ms"
 msgstr "Đã chờ · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:206
-msgid "Recorded at %s · %s ms"
-msgstr "Ghi lúc %s · %s ms"
+#: src/features/rpc/rpc.tab.ts:204
+msgid "Recorded at %s"
+msgstr "Ghi lúc %s"
 
-#: src/features/rpc/rpc.tab.ts:216
+#: src/features/rpc/rpc.tab.ts:232
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "Bộ ghi đã cắt ở 200 KB: chỉ giữ phần đầu."
 
-#: src/features/rpc/rpc.tab.ts:257
+#: src/features/rpc/rpc.tab.ts:256
+#: src/features/rpc/rpc.tab.ts:258
+msgid "Response"
+msgstr "Phản hồi"
+
+#: src/features/rpc/rpc.tab.ts:299
 msgid "Body (JSON)"
 msgstr "Body (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:267
+#: src/features/rpc/rpc.tab.ts:305
+msgid "Send (Ctrl/⌘ + Enter)"
+msgstr "Gửi (Ctrl/⌘ + Enter)"
+
+#: src/features/rpc/rpc.tab.ts:311
+msgid "Size of the body"
+msgstr "Kích thước body"
+
+#: src/features/rpc/rpc.tab.ts:333
 msgid "Invalid JSON: %s"
 msgstr "JSON không hợp lệ: %s"
 
-#: src/features/rpc/rpc.tab.ts:291
+#: src/features/rpc/rpc.tab.ts:354
+#: src/features/rpc/rpc.tab.ts:354
+msgid "Copy as cURL"
+msgstr "Copy dạng cURL"
+
+#: src/features/rpc/rpc.tab.ts:370
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API JSON-2 (/json/2), API key của user này trong $ODOO_API_KEY. Route khác: cookie session_id trong $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tab.ts:292
+#: src/features/rpc/rpc.tab.ts:371
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API ngoài (execute_kw), API key của user này trong $ODOO_API_KEY. Route khác: cookie session_id trong $ODOO_SESSION."
 
@@ -2964,37 +3000,13 @@ msgstr "Lời gọi Odoo trả lời từ cache (view, action…) không đượ
 msgid "Close"
 msgstr "Đóng"
 
-#: src/features/rpc/rpc.tpl.html:56
-msgid "Why was it blocked? → Security"
-msgstr "Vì sao bị chặn? → Security"
-
-#: src/features/rpc/rpc.tpl.html:59
-msgid "Profile → Perf"
-msgstr "Profile → Perf"
-
-#: src/features/rpc/rpc.tpl.html:59
-msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
-msgstr "Gửi lại với profiler của Odoo: SQL, dòng Python sinh ra từng truy vấn, nghi vấn N+1"
-
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:61
 msgid "Route"
 msgstr "Route"
 
-#: src/features/rpc/rpc.tpl.html:70
-msgid "Ctrl/⌘ + Enter"
-msgstr "Ctrl/⌘ + Enter"
-
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:68
 msgid "Send"
 msgstr "Gửi"
-
-#: src/features/rpc/rpc.tpl.html:70
-msgid "Send (Ctrl/⌘ + Enter)"
-msgstr "Gửi (Ctrl/⌘ + Enter)"
-
-#: src/features/rpc/rpc.tpl.html:89
-msgid "Copy as cURL"
-msgstr "Copy dạng cURL"
 
 #: src/features/security/security.bar.ts:35
 #: src/features/security/security.tpl.html:10

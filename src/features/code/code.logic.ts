@@ -341,12 +341,7 @@ export function rankSuggestions(items: readonly Suggestion[], prefix: string, ma
 
 // ---------- the editor: colours and smart typing ----------
 
-/** Line and column (both from 1, a column counted in characters) of `offset` in `text`: the status bar's Ln, Col. */
-export function lineCol(text: string, offset: number): { line: number; col: number } {
-  const before = text.slice(0, offset);
-  const lines = before.split('\n');
-  return { line: lines.length, col: lines[lines.length - 1]!.length + 1 };
-}
+export { lineCol } from '../../ui/editor.logic.ts'; // the status bar's Ln, Col: shared with RPC's request
 
 const KEYWORDS: Record<Lang, Set<string>> = {
   js: new Set(['const', 'let', 'var', 'await', 'async', 'return', 'for', 'of', 'in', 'if', 'else', 'while', 'break', 'continue', 'new',

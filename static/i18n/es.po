@@ -341,7 +341,7 @@ msgstr "2 niveles"
 
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "Todo"
 
@@ -1156,9 +1156,9 @@ msgid "Pending (%s)"
 msgstr "En espera (%s)"
 
 #: src/features/apps/apps.tab.ts:38
-#: src/features/rpc/rpc.tab.ts:42
-#: src/features/rpc/rpc.tab.ts:160
-#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Pending"
 msgstr "En espera"
 
@@ -1189,9 +1189,8 @@ msgstr "Descripción del módulo"
 #: src/features/code/code.result.ts:291
 #: src/features/code/code.result.ts:333
 #: src/features/code/code.result.ts:361
-#: src/features/rpc/rpc.tab.ts:140
-#: src/features/rpc/rpc.tab.ts:194
-#: src/features/rpc/rpc.tab.ts:275
+#: src/features/rpc/rpc.tab.ts:142
+#: src/features/rpc/rpc.tab.ts:250
 msgid "error"
 msgstr "error"
 
@@ -1327,6 +1326,8 @@ msgstr "Código ejecutado"
 #: src/features/code/code.history.ts:70
 #: src/features/code/code.result.ts:293
 #: src/features/code/code.result.ts:361
+#: src/features/rpc/rpc.tab.ts:204
+#: src/features/rpc/rpc.tab.ts:342
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1427,13 +1428,13 @@ msgstr "Copiar como CSV, Markdown o JSON"
 
 #: src/features/code/code.result.ts:143
 #: src/features/record/record.tab.ts:96
-#: src/features/rpc/rpc.tab.ts:224
+#: src/features/rpc/rpc.tab.ts:240
 #: src/features/security/security.system.ts:60
 msgid "Copy JSON"
 msgstr "Copiar JSON"
 
 #: src/features/code/code.result.ts:146
-#: src/features/rpc/rpc.tab.ts:223
+#: src/features/rpc/rpc.tab.ts:239
 #: src/ui/components.ts:104
 msgid "Copy"
 msgstr "Copiar"
@@ -1497,16 +1498,18 @@ msgstr "Sin valor de retorno: termine con return … para ver uno."
 
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:333
+#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:341
 msgid "ok"
 msgstr "ok"
 
 #: src/features/code/code.result.ts:298
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s call"
 msgstr "%s llamada"
 
 #: src/features/code/code.result.ts:298
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s calls"
 msgstr "%s llamadas"
 
@@ -1837,6 +1840,7 @@ msgid "Writes are saved"
 msgstr "Las escrituras se guardan"
 
 #: src/features/code/code.tab.ts:95
+#: src/features/rpc/rpc.tab.ts:309
 msgid "Line and column of the caret"
 msgstr "Línea y columna del cursor"
 
@@ -1850,6 +1854,7 @@ msgid "Read the selection again"
 msgstr "Volver a leer la selección"
 
 #: src/features/code/code.tab.ts:109
+#: src/features/rpc/rpc.tab.ts:313
 msgid "Ln %s, Col %s"
 msgstr "Ln %s, Col %s"
 
@@ -2850,96 +2855,127 @@ msgstr "Solo diferencias"
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "Los campos sin acceso no se listan. Solo diferencias conserva los valores desconocidos. Los binarios se comparan por tamaño, no por contenido."
 
-#: src/features/rpc/rpc.logic.ts:225
+#: src/features/rpc/rpc.logic.ts:230
 msgid "Signature of %s.%s unknown: ids and argument names are guessed."
 msgstr "Firma de %s.%s desconocida: los ids y los nombres de argumentos se deducen."
 
-#: src/features/rpc/rpc.logic.ts:226
+#: src/features/rpc/rpc.logic.ts:231
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 solo acepta argumentos con nombre: renombre %s."
 
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "Slow (≥ 1 s)"
 msgstr "Lentas (≥ 1 s)"
 
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "Errors"
 msgstr "Errores"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:46
 msgid "RPC status"
 msgstr "Estado RPC"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "Filter calls"
 msgstr "Filtrar llamadas"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "Model or method"
 msgstr "Modelo o método"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s of %s calls"
 msgstr "%s de %s llamadas"
 
-#: src/features/rpc/rpc.tab.ts:47
+#: src/features/rpc/rpc.tab.ts:49
 msgid "Method · model · duration"
 msgstr "Método · modelo · duración"
 
-#: src/features/rpc/rpc.tab.ts:47
+#: src/features/rpc/rpc.tab.ts:49
 msgid "Time · route"
 msgstr "Hora · ruta"
 
-#: src/features/rpc/rpc.tab.ts:64
+#: src/features/rpc/rpc.tab.ts:66
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "Seleccione una llamada para editarla, reenviarla y ver su resultado."
 
-#: src/features/rpc/rpc.tab.ts:93
+#: src/features/rpc/rpc.tab.ts:95
 msgid "New errors"
 msgstr "Errores nuevos"
 
-#: src/features/rpc/rpc.tab.ts:160
-#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Response unavailable"
 msgstr "Respuesta no disponible"
+
+#: src/features/rpc/rpc.tab.ts:172
+msgid "Profile → Perf"
+msgstr "Analizar → Perf"
+
+#: src/features/rpc/rpc.tab.ts:172
+msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
+msgstr "Reenviar con el perfilador de Odoo: SQL, las líneas de Python detrás de cada consulta, sospechosas de N+1"
 
 #: src/features/rpc/rpc.tab.ts:176
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "Cuerpo recortado a 200 KB por el grabador: no se puede analizar."
 
-#: src/features/rpc/rpc.tab.ts:200
+#: src/features/rpc/rpc.tab.ts:177
+#: src/features/rpc/rpc.tab.ts:177
+msgid "Why was it blocked? → Security"
+msgstr "¿Por qué se bloqueó? → Seguridad"
+
+#: src/features/rpc/rpc.tab.ts:198
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "La página cambió antes de llegar la respuesta; se desconoce el resultado en el servidor."
 
-#: src/features/rpc/rpc.tab.ts:205
+#: src/features/rpc/rpc.tab.ts:203
 msgid "Waiting for response · %s ms"
 msgstr "Esperando respuesta · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:206
+#: src/features/rpc/rpc.tab.ts:204
 msgid "Observed wait · %s ms"
 msgstr "Espera observada · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:206
-msgid "Recorded at %s · %s ms"
-msgstr "Grabada a las %s · %s ms"
+#: src/features/rpc/rpc.tab.ts:204
+msgid "Recorded at %s"
+msgstr "Grabada a las %s"
 
-#: src/features/rpc/rpc.tab.ts:216
+#: src/features/rpc/rpc.tab.ts:232
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "Recortado a 200 KB por el grabador: solo se conserva el principio."
 
-#: src/features/rpc/rpc.tab.ts:257
+#: src/features/rpc/rpc.tab.ts:256
+#: src/features/rpc/rpc.tab.ts:258
+msgid "Response"
+msgstr "Respuesta"
+
+#: src/features/rpc/rpc.tab.ts:299
 msgid "Body (JSON)"
 msgstr "Cuerpo (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:267
+#: src/features/rpc/rpc.tab.ts:305
+msgid "Send (Ctrl/⌘ + Enter)"
+msgstr "Enviar (Ctrl/⌘ + Enter)"
+
+#: src/features/rpc/rpc.tab.ts:311
+msgid "Size of the body"
+msgstr "Tamaño del cuerpo"
+
+#: src/features/rpc/rpc.tab.ts:333
 msgid "Invalid JSON: %s"
 msgstr "JSON no válido: %s"
 
-#: src/features/rpc/rpc.tab.ts:291
+#: src/features/rpc/rpc.tab.ts:354
+#: src/features/rpc/rpc.tab.ts:354
+msgid "Copy as cURL"
+msgstr "Copiar como cURL"
+
+#: src/features/rpc/rpc.tab.ts:370
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API JSON-2 (/json/2), la clave API de este usuario en $ODOO_API_KEY. Otras rutas: cookie session_id en $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tab.ts:292
+#: src/features/rpc/rpc.tab.ts:371
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: API externa (execute_kw), la clave API de este usuario en $ODOO_API_KEY. Otras rutas: cookie session_id en $ODOO_SESSION."
 
@@ -2964,37 +3000,13 @@ msgstr "Las llamadas que Odoo responde desde su caché (vistas, acciones…) no 
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/features/rpc/rpc.tpl.html:56
-msgid "Why was it blocked? → Security"
-msgstr "¿Por qué se bloqueó? → Seguridad"
-
-#: src/features/rpc/rpc.tpl.html:59
-msgid "Profile → Perf"
-msgstr "Analizar → Perf"
-
-#: src/features/rpc/rpc.tpl.html:59
-msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
-msgstr "Reenviar con el perfilador de Odoo: SQL, las líneas de Python detrás de cada consulta, sospechosas de N+1"
-
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:61
 msgid "Route"
 msgstr "Ruta"
 
-#: src/features/rpc/rpc.tpl.html:70
-msgid "Ctrl/⌘ + Enter"
-msgstr "Ctrl/⌘ + Enter"
-
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:68
 msgid "Send"
 msgstr "Enviar"
-
-#: src/features/rpc/rpc.tpl.html:70
-msgid "Send (Ctrl/⌘ + Enter)"
-msgstr "Enviar (Ctrl/⌘ + Enter)"
-
-#: src/features/rpc/rpc.tpl.html:89
-msgid "Copy as cURL"
-msgstr "Copiar como cURL"
 
 #: src/features/security/security.bar.ts:35
 #: src/features/security/security.tpl.html:10

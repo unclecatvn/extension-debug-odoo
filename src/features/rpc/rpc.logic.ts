@@ -170,6 +170,11 @@ export function json2Body(args: unknown, kwargs: unknown, sig: MethodSignature |
   return { body: { ...body, ...named }, unnamed };
 }
 
+/** A body's size, as a status bar says it: "412 B", "1.2 kB", "3.4 MB" (UTF-8 bytes). */
+export function sizeText(bytes: number): string {
+  return bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : bytes >= 1e3 ? `${(bytes / 1e3).toFixed(1)} kB` : `${bytes} B`;
+}
+
 /** The model and method a call_kw / call_button request targets (to look its signature up), else null. */
 export function callTarget(route: string, body: string): { model: string; method: string } | null {
   if (!/^\/web\/dataset\/call_(kw|button)\b/.test(route)) return null;

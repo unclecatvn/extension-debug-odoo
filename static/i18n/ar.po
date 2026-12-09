@@ -341,7 +341,7 @@ msgstr "مستويان"
 
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "All"
 msgstr "الكل"
 
@@ -1156,9 +1156,9 @@ msgid "Pending (%s)"
 msgstr "قيد الانتظار (%s)"
 
 #: src/features/apps/apps.tab.ts:38
-#: src/features/rpc/rpc.tab.ts:42
-#: src/features/rpc/rpc.tab.ts:160
-#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Pending"
 msgstr "قيد الانتظار"
 
@@ -1189,9 +1189,8 @@ msgstr "وصف التطبيق"
 #: src/features/code/code.result.ts:291
 #: src/features/code/code.result.ts:333
 #: src/features/code/code.result.ts:361
-#: src/features/rpc/rpc.tab.ts:140
-#: src/features/rpc/rpc.tab.ts:194
-#: src/features/rpc/rpc.tab.ts:275
+#: src/features/rpc/rpc.tab.ts:142
+#: src/features/rpc/rpc.tab.ts:250
 msgid "error"
 msgstr "خطأ"
 
@@ -1327,6 +1326,8 @@ msgstr "الكود المنفَّذ"
 #: src/features/code/code.history.ts:70
 #: src/features/code/code.result.ts:293
 #: src/features/code/code.result.ts:361
+#: src/features/rpc/rpc.tab.ts:204
+#: src/features/rpc/rpc.tab.ts:342
 msgid "%s ms"
 msgstr "%s ms"
 
@@ -1427,13 +1428,13 @@ msgstr "نسخ كـ CSV أو Markdown أو JSON"
 
 #: src/features/code/code.result.ts:143
 #: src/features/record/record.tab.ts:96
-#: src/features/rpc/rpc.tab.ts:224
+#: src/features/rpc/rpc.tab.ts:240
 #: src/features/security/security.system.ts:60
 msgid "Copy JSON"
 msgstr "نسخ JSON"
 
 #: src/features/code/code.result.ts:146
-#: src/features/rpc/rpc.tab.ts:223
+#: src/features/rpc/rpc.tab.ts:239
 #: src/ui/components.ts:104
 msgid "Copy"
 msgstr "نسخ"
@@ -1497,16 +1498,18 @@ msgstr "لا توجد قيمة مُرجعة: اختم بـ return … لرؤية
 
 #: src/features/code/code.result.ts:290
 #: src/features/code/code.result.ts:333
+#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:341
 msgid "ok"
 msgstr "نجاح"
 
 #: src/features/code/code.result.ts:298
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s call"
 msgstr "%s استدعاء"
 
 #: src/features/code/code.result.ts:298
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s calls"
 msgstr "%s استدعاءات"
 
@@ -1837,6 +1840,7 @@ msgid "Writes are saved"
 msgstr "الكتابة معتمدة"
 
 #: src/features/code/code.tab.ts:95
+#: src/features/rpc/rpc.tab.ts:309
 msgid "Line and column of the caret"
 msgstr "سطر ومكان المؤشر"
 
@@ -1850,6 +1854,7 @@ msgid "Read the selection again"
 msgstr "إعادة قراءة التحديد"
 
 #: src/features/code/code.tab.ts:109
+#: src/features/rpc/rpc.tab.ts:313
 msgid "Ln %s, Col %s"
 msgstr "سطر %s، عمود %s"
 
@@ -2850,96 +2855,127 @@ msgstr "الاختلافات فقط"
 msgid "Fields you can't access are not listed. Differences only keeps unknown values. Binaries are compared by size, not content."
 msgstr "الحقول التي لا يمكنك الوصول إليها غير مسرودة. «الاختلافات فقط» يُبقي القيم غير المعروفة. تُقارن الحقول الثنائية بالحجم لا بالمحتوى."
 
-#: src/features/rpc/rpc.logic.ts:225
+#: src/features/rpc/rpc.logic.ts:230
 msgid "Signature of %s.%s unknown: ids and argument names are guessed."
 msgstr "توقيع %s.%s غير معروف: المعرّفات وأسماء المعاملات مُخمَّنة."
 
-#: src/features/rpc/rpc.logic.ts:226
+#: src/features/rpc/rpc.logic.ts:231
 msgid "JSON-2 takes named arguments only: rename %s."
 msgstr "JSON-2 يقبل المعاملات المسماة فقط: أعِد تسمية %s."
 
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "Slow (≥ 1 s)"
 msgstr "بطيء (≥ 1 s)"
 
-#: src/features/rpc/rpc.tab.ts:42
+#: src/features/rpc/rpc.tab.ts:44
 msgid "Errors"
 msgstr "الأخطاء"
 
-#: src/features/rpc/rpc.tab.ts:44
+#: src/features/rpc/rpc.tab.ts:46
 msgid "RPC status"
 msgstr "حالة RPC"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "Filter calls"
 msgstr "تصفية الاستدعاءات"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "Model or method"
 msgstr "النموذج أو الطريقة"
 
-#: src/features/rpc/rpc.tab.ts:46
+#: src/features/rpc/rpc.tab.ts:48
 msgid "%s of %s calls"
 msgstr "%s من %s استدعاءات"
 
-#: src/features/rpc/rpc.tab.ts:47
+#: src/features/rpc/rpc.tab.ts:49
 msgid "Method · model · duration"
 msgstr "الطريقة · النموذج · المدة"
 
-#: src/features/rpc/rpc.tab.ts:47
+#: src/features/rpc/rpc.tab.ts:49
 msgid "Time · route"
 msgstr "الوقت · المسار"
 
-#: src/features/rpc/rpc.tab.ts:64
+#: src/features/rpc/rpc.tab.ts:66
 msgid "Select a call to edit it, resend it and see its result."
 msgstr "حدّد استدعاءً لتعديله وإعادة إرساله ورؤية نتيجته."
 
-#: src/features/rpc/rpc.tab.ts:93
+#: src/features/rpc/rpc.tab.ts:95
 msgid "New errors"
 msgstr "أخطاء جديدة"
 
-#: src/features/rpc/rpc.tab.ts:160
-#: src/features/rpc/rpc.tab.ts:193
+#: src/features/rpc/rpc.tab.ts:162
+#: src/features/rpc/rpc.tab.ts:192
 msgid "Response unavailable"
 msgstr "الاستجابة غير متاحة"
+
+#: src/features/rpc/rpc.tab.ts:172
+msgid "Profile → Perf"
+msgstr "تحليل ← الأداء"
+
+#: src/features/rpc/rpc.tab.ts:172
+msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
+msgstr "إعادة الإرسال مع أداة التحليل في Odoo: SQL، وأسطر Python وراء كل استعلام، والمشتبه بأنها N+1"
 
 #: src/features/rpc/rpc.tab.ts:176
 msgid "Body cut at 200 KB by the recorder: it cannot be profiled."
 msgstr "اقتطع المسجِّل المحتوى عند 200 KB: لا يمكن تحليله."
 
-#: src/features/rpc/rpc.tab.ts:200
+#: src/features/rpc/rpc.tab.ts:177
+#: src/features/rpc/rpc.tab.ts:177
+msgid "Why was it blocked? → Security"
+msgstr "لماذا مُنع؟ ← الأمن"
+
+#: src/features/rpc/rpc.tab.ts:198
 msgid "The page changed before the response arrived; the server result is unknown."
 msgstr "تغيّرت الصفحة قبل وصول الاستجابة؛ نتيجة الخادم غير معروفة."
 
-#: src/features/rpc/rpc.tab.ts:205
+#: src/features/rpc/rpc.tab.ts:203
 msgid "Waiting for response · %s ms"
 msgstr "بانتظار الاستجابة · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:206
+#: src/features/rpc/rpc.tab.ts:204
 msgid "Observed wait · %s ms"
 msgstr "الانتظار المرصود · %s ms"
 
-#: src/features/rpc/rpc.tab.ts:206
-msgid "Recorded at %s · %s ms"
-msgstr "سُجّل في %s · %s ms"
+#: src/features/rpc/rpc.tab.ts:204
+msgid "Recorded at %s"
+msgstr "سُجّل في %s"
 
-#: src/features/rpc/rpc.tab.ts:216
+#: src/features/rpc/rpc.tab.ts:232
 msgid "Cut at 200 KB by the recorder: only its start is kept."
 msgstr "اقتطعه المسجِّل عند 200 KB: لم تُحفظ إلا بدايته."
 
-#: src/features/rpc/rpc.tab.ts:257
+#: src/features/rpc/rpc.tab.ts:256
+#: src/features/rpc/rpc.tab.ts:258
+msgid "Response"
+msgstr "الاستجابة"
+
+#: src/features/rpc/rpc.tab.ts:299
 msgid "Body (JSON)"
 msgstr "المحتوى (JSON)"
 
-#: src/features/rpc/rpc.tab.ts:267
+#: src/features/rpc/rpc.tab.ts:305
+msgid "Send (Ctrl/⌘ + Enter)"
+msgstr "إرسال (Ctrl/⌘ + Enter)"
+
+#: src/features/rpc/rpc.tab.ts:311
+msgid "Size of the body"
+msgstr "حجم المحتوى"
+
+#: src/features/rpc/rpc.tab.ts:333
 msgid "Invalid JSON: %s"
 msgstr "JSON غير صالح: %s"
 
-#: src/features/rpc/rpc.tab.ts:291
+#: src/features/rpc/rpc.tab.ts:354
+#: src/features/rpc/rpc.tab.ts:354
+msgid "Copy as cURL"
+msgstr "نسخ كـ cURL"
+
+#: src/features/rpc/rpc.tab.ts:370
 msgid "call_kw: JSON-2 API (/json/2), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: واجهة JSON-2 البرمجية (/json/2)، ومفتاح API لهذا المستخدم في $ODOO_API_KEY. المسارات الأخرى: ملف تعريف الارتباط session_id في $ODOO_SESSION."
 
-#: src/features/rpc/rpc.tab.ts:292
+#: src/features/rpc/rpc.tab.ts:371
 msgid "call_kw: external API (execute_kw), this user's API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION."
 msgstr "call_kw: الواجهة البرمجية الخارجية (execute_kw)، ومفتاح API لهذا المستخدم في $ODOO_API_KEY. المسارات الأخرى: ملف تعريف الارتباط session_id في $ODOO_SESSION."
 
@@ -2964,37 +3000,13 @@ msgstr "الاستدعاءات التي يجيب عنها Odoo من ذاكرته
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/features/rpc/rpc.tpl.html:56
-msgid "Why was it blocked? → Security"
-msgstr "لماذا مُنع؟ ← الأمن"
-
-#: src/features/rpc/rpc.tpl.html:59
-msgid "Profile → Perf"
-msgstr "تحليل ← الأداء"
-
-#: src/features/rpc/rpc.tpl.html:59
-msgid "Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects"
-msgstr "إعادة الإرسال مع أداة التحليل في Odoo: SQL، وأسطر Python وراء كل استعلام، والمشتبه بأنها N+1"
-
-#: src/features/rpc/rpc.tpl.html:67
+#: src/features/rpc/rpc.tpl.html:61
 msgid "Route"
 msgstr "المسار"
 
-#: src/features/rpc/rpc.tpl.html:70
-msgid "Ctrl/⌘ + Enter"
-msgstr "Ctrl/⌘ + Enter"
-
-#: src/features/rpc/rpc.tpl.html:70
+#: src/features/rpc/rpc.tpl.html:68
 msgid "Send"
 msgstr "إرسال"
-
-#: src/features/rpc/rpc.tpl.html:70
-msgid "Send (Ctrl/⌘ + Enter)"
-msgstr "إرسال (Ctrl/⌘ + Enter)"
-
-#: src/features/rpc/rpc.tpl.html:89
-msgid "Copy as cURL"
-msgstr "نسخ كـ cURL"
 
 #: src/features/security/security.bar.ts:35
 #: src/features/security/security.tpl.html:10

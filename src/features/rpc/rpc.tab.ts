@@ -10,17 +10,19 @@ import { pageSend } from '../../injected/json-rpc.ts';
 import { methodSignature } from '../../odoo/method-doc.ts';
 import { sessionInfo } from '../../odoo/reads.ts';
 import { copyFlash } from '../../ui/clipboard.ts';
-import { copyButton, errBox, listHead, loading, pill, pre } from '../../ui/components.ts';
+import { errBox, listHead, loading, pill, pre } from '../../ui/components.ts';
 import { editor } from '../../ui/editor.ts';
 import { jsonTokens, openDepthFor } from '../../ui/json.logic.ts';
-import { filterBar, segmented } from '../../ui/parts.ts';
+import { lineCol } from '../../ui/editor.logic.ts';
+import { button, filterBar, segmented, subnav, text } from '../../ui/parts.ts';
+import { tip } from '../../ui/tooltip.ts';
 import { jsonView } from '../../ui/json.ts';
 import { expandable, masterDetail, resetPane } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import { reportAccessProblem, reportCallToProfile } from '../handoff.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
 import { pageRpcLog } from './rpc.injected.ts';
-import { callTarget, elapsedRpc, matchesRpc, parseRpc, parseRpcResponse, prettyJson, RpcLog, toCurl, type RpcEntry, type RpcFilter } from './rpc.logic.ts';
+import { callTarget, elapsedRpc, matchesRpc, parseRpc, parseRpcResponse, prettyJson, RpcLog, sizeText, toCurl, type RpcEntry, type RpcFilter } from './rpc.logic.ts';
 import html from './rpc.tpl.html';
 
 const tpl = templates(html, translateDom);
@@ -167,32 +169,28 @@ function row(e: RpcEntry) {
 
 /** Updating a completed recording touches only its answer/actions: edited route/body and a manual resend stay intact. */
 function detail(e: RpcEntry) {
-  const profile = tpl('profile', { button: HTMLButtonElement }).refs.button;
-  profile.addEventListener('click', (ev) => {
-    ev.stopPropagation();
+  const profile = iconButton('timer', _t('Profile → Perf'), _t('Resend with Odoo\'s profiler: SQL, the Python lines behind each query, N+1 suspects'), () => {
     reportCallToProfile({ route: e.route, body: e.body, label: `${e.method} ${e.model}`.trim() });
     panel.rerender('perf');
   });
-  if (e.bodyCut) { profile.disabled = true; profile.title = _t('Body cut at 200 KB by the recorder: it cannot be profiled.'); }
-  const why = tpl('why', { button: HTMLButtonElement }).refs.button;
-  why.addEventListener('click', () => {
+  if (e.bodyCut) { profile.disabled = true; hintOf(profile, _t('Body cut at 200 KB by the recorder: it cannot be profiled.')); }
+  const why = iconButton('lock', _t('Why was it blocked? → Security'), _t('Why was it blocked? → Security'), () => {
     const p = parseAccessError(e.error ?? '');
     reportAccessProblem({ kind: p?.kind ?? null, user: p?.user ?? null, rules: p?.rules ?? [], groups: p?.groups ?? [],
       model: e.model || p?.model || null, ids: p?.ids.length ? p.ids : idsOfCall(e.args), mode: modeOfCall(e.method, e.args) ?? p?.mode ?? null });
     panel.rerender('security');
   });
-  const c = composer(e.route, e.body, [why, profile]);
+  const c = composer(e.route, e.body, [profile, why]);
   c.form.prepend(...cutNote(e.bodyCut));
   let lastPhase: RpcEntry['phase'] | undefined;
-  let info: HTMLSpanElement;
+  let head: ReturnType<typeof answerHead>;
   const update = (now: number) => {
     why.hidden = !isAccessDenied(e);
     if (lastPhase !== e.phase) {
       lastPhase = e.phase;
       const value = e.phase === 'complete' && e.error === undefined ? readable(e.result) : null;
-      const head = answerHead(e.phase !== 'complete' ? pill(e.phase === 'pending' ? _t('Pending') : _t('Response unavailable'), 'med')
-        : e.error !== undefined ? pill(e.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'), value);
-      info = head.info;
+      head = answerHead(e.phase === 'pending' ? stateFact(_t('Pending'), '', 'timer') : e.phase === 'unavailable' ? stateFact(_t('Response unavailable'), 'warn', 'warning')
+        : e.error !== undefined ? errorFact(e.errorType, isAccessDenied(e)) : stateFact(_t('ok'), 'ok', 'check'), value);
       let answer: Node[] = e.phase !== 'complete' ? [] : e.error !== undefined
         ? [errBox({ message: e.error, traceback: e.traceback })] : [...cutNote(e.answerCut), value!.node];
       if (e.phase === 'unavailable') {
@@ -202,11 +200,29 @@ function detail(e: RpcEntry) {
       }
       c.recorded([head.root, ...answer]);
     }
-    info.textContent = e.phase === 'pending' ? _t('Waiting for response · %s ms', elapsedRpc(e, now))
-      : e.phase === 'unavailable' ? _t('Observed wait · %s ms', e.ms) : _t('Recorded at %s · %s ms', (e.at || '').slice(11, 19), e.ms);
+    head.facts(e.phase === 'pending' ? [_t('Waiting for response · %s ms', elapsedRpc(e, now))]
+      : e.phase === 'unavailable' ? [_t('Observed wait · %s ms', e.ms)] : [_t('%s ms', e.ms), _t('Recorded at %s', (e.at || '').slice(11, 19))]);
   };
   update(Date.now());
   return { form: c.form, update };
+}
+
+/** An icon button of the request's strip, as the Code console's (Snippets, History, Guide): `label` its name, `hint` its
+ * tooltip. Its click does not reach the row it sits in. */
+function iconButton(name: string, label: string, hint: string, onClick: () => void): HTMLButtonElement {
+  const { button } = tpl('icon-btn', { button: HTMLButtonElement }).refs;
+  button.dataset.icon = name;
+  button.setAttribute('aria-label', label); // its name; the tooltip says more
+  hintOf(button, hint);
+  button.addEventListener('click', (ev) => { ev.stopPropagation(); onClick(); });
+  return button;
+}
+
+/** Sets an icon button's tooltip, its name (aria-label) kept: tip() would make the tooltip its name. */
+function hintOf(button: HTMLButtonElement, hint: string) {
+  const name = button.getAttribute('aria-label');
+  tip(button, hint);
+  if (name) button.setAttribute('aria-label', name);
 }
 
 /** Over 200 KB, the recorder keeps the start of a body / an answer only: say so, and how to get it whole. */
@@ -224,12 +240,36 @@ function readable(v: unknown): { node: Node; copy: [() => string, string] } {
     : { node: jsonView(v, openDepthFor(v)), copy: [() => JSON.stringify(v, null, 2), _t('Copy JSON')] };
 }
 
-/** The answer's line (sent-head): its state, its `info` (filled by the caller), Copy at its end when there is a value. */
+/** The answer's state, the first fact of its line as the Code result's "✓ 1 row": its icon, coloured by its kind. */
+function stateFact(label: string, kind: '' | 'ok' | 'err' | 'warn', mark: string): HTMLSpanElement {
+  const s = text(label, kind ? `sum ${kind}` : 'sum');
+  s.dataset.icon = mark;
+  return s;
+}
+/** A failed call's state: its error type; a refused access shows the lock. */
+const errorFact = (type: string | undefined, denied: boolean) => stateFact(type?.split('.').pop() || _t('error'), 'err', denied ? 'lock' : 'error');
+
+/** The answer's line (sent-head), as the Code result's: its tab, Response; its state, then its `facts` (how long, when;
+ * set again as they change); Copy at its end when there is a value. */
 function answerHead(state: HTMLElement, value: ReturnType<typeof readable> | null) {
-  const { root, refs } = tpl('sent-head', { pill: HTMLSpanElement, info: HTMLSpanElement });
-  refs.pill.replaceWith(state);
-  if (value) root.append(copyButton(...value.copy));
-  return { root, info: refs.info };
+  const { root, refs } = tpl('sent-head', { root: HTMLDivElement, sums: HTMLDivElement, tools: HTMLDivElement });
+  const nav = subnav([['response', _t('Response')]], 'response', () => {});
+  nav.classList.add('ide-ptabs'); // a sub-nav, in the answer's line
+  nav.setAttribute('aria-label', _t('Response'));
+  root.prepend(nav);
+  if (value) {
+    const copy = button('', () => { void copyFlash(copy, value.copy[0]()); }, 'chip', value.copy[1]);
+    copy.dataset.icon = 'copy';
+    copy.classList.add('icon');
+    copy.setAttribute('aria-label', value.copy[1]);
+    refs.tools.append(copy);
+  } else refs.tools.remove();
+  let shown = '';
+  return { root, facts(list: string[]) {
+    if (list.join('\n') === shown) return;
+    shown = list.join('\n');
+    refs.sums.replaceChildren(state, ...list.map((f) => text(f, 'sum')));
+  } };
 }
 
 /** New Request: a band above the log, a search_read on the page's model to start from. */
@@ -246,37 +286,63 @@ function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
   button.setAttribute('aria-expanded', String(on)); // it opens the card under the bar: a button, not a filter
 }
 
-/** A request as sent, editable (route, JSON body): Send (or Ctrl/⌘ + Enter) posts it with the page's session, the answer
- * shows in place of the recorded one (recorded(), if any). `extra`: more actions, after Copy as cURL. */
+/** A request as sent, editable (route, JSON body), laid out as the Code console: the strip (the route its file tab, Copy
+ * as cURL and `extra`, the call's own actions, as icon buttons, then Send), the editor, the status bar (where the caret
+ * is, the call, the body's size). Send (or Ctrl/⌘ + Enter) posts it with the page's session, the answer shows in place
+ * of the recorded one (recorded(), if any). */
 function composer(route: string, body: string, extra: HTMLElement[] = []) {
   const json = prettyJson(body);
-  const { form, route: path, text: slot, end, send, out } = tpl('composer', {
-    form: HTMLFormElement, route: HTMLInputElement, text: HTMLDivElement, end: HTMLSpanElement, send: HTMLButtonElement, out: HTMLDivElement,
+  const { form, strip, route: path, acts, text: slot, status, out } = tpl('composer', {
+    form: HTMLFormElement, strip: HTMLDivElement, route: HTMLInputElement, acts: HTMLDivElement, text: HTMLDivElement, status: HTMLDivElement, out: HTMLDivElement,
   }).refs;
   path.value = route;
-  const field = editor(json, _t('Body (JSON)'), jsonTokens); // coloured like the answer below it
+  const field = editor(json, _t('Body (JSON)'), jsonTokens); // coloured like the answer beside it
   slot.replaceWith(field.root);
-  const text = field.ta;
-  text.rows = Math.min(18, Math.max(6, json.split('\n').length));
-  end.before(curlButton(() => ({ route: path.value.trim(), body: text.value })), ...extra);
+  const ta = field.ta;
+  ta.rows = Math.min(18, Math.max(6, json.split('\n').length));
+  acts.append(curlButton(() => ({ route: path.value.trim(), body: ta.value })), ...extra);
+  const send = tpl('send', { button: HTMLButtonElement }).refs.button;
+  tip(send, _t('Send (Ctrl/⌘ + Enter)'));
+  strip.append(send);
+
+  // the status bar, facts only: where the caret is, the call (its method and model), the body's size
+  const pos = text('', 'st pos', _t('Line and column of the caret'));
+  const call = text('', 'st call');
+  const size = text('', 'st size', _t('Size of the body'));
+  status.append(pos, call, size);
+  const drawPos = () => { const at = lineCol(ta.value, ta.selectionStart); pos.textContent = _t('Ln %s, Col %s', at.line, at.col); };
+  for (const type of ['input', 'selectionchange', 'keyup', 'pointerup', 'focus']) ta.addEventListener(type, drawPos);
+  let later: ReturnType<typeof setTimeout> | undefined;
+  const drawCall = () => {
+    const target = callTarget(path.value.trim(), ta.value);
+    call.textContent = target ? `${target.method} · ${target.model}` : '';
+    call.hidden = !target;
+    size.textContent = sizeText(new TextEncoder().encode(ta.value).length);
+  };
+  const soon = () => { clearTimeout(later); later = setTimeout(drawCall, 150); }; // a big body is not parsed at every key
+  ta.addEventListener('input', soon);
+  path.addEventListener('input', soon);
+  drawPos();
+  drawCall();
+
   let ownAnswer = false;
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (send.disabled) return;
     ownAnswer = true;
-    try { JSON.parse(text.value); } catch (err) { out.replaceChildren(errBox({ message: _t('Invalid JSON: %s', (err as Error).message) })); return; }
+    try { JSON.parse(ta.value); } catch (err) { out.replaceChildren(errBox({ message: _t('Invalid JSON: %s', (err as Error).message) })); return; }
     send.disabled = true;
     out.replaceChildren(loading());
-    const r = await execOrError(pageSend, NO_ANSWER, path.value.trim(), text.value);
+    const r = await execOrError(pageSend, NO_ANSWER, path.value.trim(), ta.value);
     send.disabled = false;
     if (isExecError(r)) { out.replaceChildren(errBox({ message: r.error })); return; }
     const a = parseRpcResponse(r.text, r.status);
     const value = a.error ? null : readable(a.result);
-    const head = answerHead(a.error ? pill(a.errorType?.split('.').pop() || _t('error'), 'err') : pill('ok', 'ok'), value);
-    head.info.textContent = `HTTP ${r.status} · ${r.ms} ms`;
+    const head = answerHead(a.error ? errorFact(a.errorType, !!a.errorType?.endsWith('AccessError')) : stateFact(_t('ok'), 'ok', 'check'), value);
+    head.facts([_t('%s ms', r.ms), `HTTP ${r.status}`]);
     out.replaceChildren(head.root, value ? value.node : errBox({ message: a.error, traceback: a.traceback }));
   });
-  text.addEventListener('keydown', (ev) => {
+  ta.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); form.requestSubmit(); }
   });
   return { form, recorded(nodes: Node[]) { if (!ownAnswer) out.replaceChildren(...nodes); } };
@@ -285,26 +351,24 @@ function composer(route: string, body: string, extra: HTMLElement[] = []) {
 /** Copies the request `req()` as a cURL command for this Odoo's external API (rpc.logic.ts → toCurl). On 19, the
  * method's signature names its arguments (JSON-2); what can't be named is written as a warning in the command. */
 function curlButton(req: () => { route: string; body: string }): HTMLButtonElement {
-  const { button } = tpl('curl', { button: HTMLButtonElement }).refs;
-  void odoo().then((c) => {
-    button.title = c.adapter.api.kind === 'json2'
-      ? _t('call_kw: JSON-2 API (/json/2), this user\'s API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION.')
-      : _t('call_kw: external API (execute_kw), this user\'s API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION.');
-  }, () => {});
-  button.addEventListener('click', async (ev) => {
-    ev.stopPropagation();
+  const button = iconButton('code', _t('Copy as cURL'), _t('Copy as cURL'), () => void (async () => {
     try {
       const [{ adapter }, { db, uid }] = await Promise.all([odoo(), sessionInfo()]);
       const r = req();
       const target = callTarget(r.route, r.body);
       const signature = target ? await methodSignature(adapter, target.model, target.method) : null;
-      const { text, warnings } = toCurl({ origin: panel.state().origin, ...r, db, uid, api: adapter.api, signature });
+      const { text: command, warnings } = toCurl({ origin: panel.state().origin, ...r, db, uid, api: adapter.api, signature });
       button.classList.toggle('warn', warnings.length > 0);
-      if (warnings.length) button.title = warnings.join('\n');
-      await copyFlash(button, text);
+      if (warnings.length) hintOf(button, warnings.join('\n'));
+      await copyFlash(button, command);
     } catch (e) {
-      button.title = String((e as Error)?.message ?? e);
+      hintOf(button, String((e as Error)?.message ?? e));
     }
-  });
+  })());
+  void odoo().then((c) => {
+    hintOf(button, c.adapter.api.kind === 'json2'
+      ? _t('call_kw: JSON-2 API (/json/2), this user\'s API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION.')
+      : _t('call_kw: external API (execute_kw), this user\'s API key in $ODOO_API_KEY. Other routes: session_id cookie in $ODOO_SESSION.'));
+  }, () => {});
   return button;
 }

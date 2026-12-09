@@ -51,32 +51,30 @@
   </li>
 </template>
 
-<!-- A call opened is its request in the composer, editable right away; these go in its actions. -->
-<template data-tpl="why">
-  <button type="button" class="btn" data-ref="button" data-i18n="text">Why was it blocked? → Security</button>
-</template>
-<template data-tpl="profile">
-  <button type="button" class="btn" data-ref="button" title="Resend with Odoo's profiler: SQL, the Python lines behind each query, N+1 suspects" data-icon="timer" data-i18n="text,title">Profile → Perf</button>
-</template>
-
-<!-- A request as sent, editable, laid out as the Code console (docs/UI.md → RPC): the route its strip, the JSON body its
-     editor, the actions its status bar (the code puts Copy as cURL and the call's own before Send; Send, or
-     Ctrl/⌘ + Enter, posts it with the page's session), then the answer, in place of the recorded one. -->
+<!-- A request as sent, editable, laid out as the Code console (docs/UI.md → RPC's request). The strip as Code's: the
+     route its file tab (editable, in the code font), the call's actions as icon buttons (Copy as cURL, Profile → Perf,
+     Why was it blocked? → Security: added by the code), then Send, the primary (wide; narrow at the status bar's end, as
+     Code's Run). The JSON body its editor; the status bar facts only (the call, the body's size, the caret's line and
+     column); then the answer, a panel as Code's result. Send, or Ctrl/⌘ + Enter, posts it with the page's session. -->
 <template data-tpl="composer">
   <form class="composer" data-ref="form">
-    <div class="ide-strip"><input type="text" class="rpc-route" spellcheck="false" data-ref="route" aria-label="Route" data-i18n="aria-label"></div>
+    <div class="ide-strip" data-ref="strip"><div class="ide-tabs"><input type="text" class="rpc-route" spellcheck="false" data-ref="route" aria-label="Route" data-i18n="aria-label"></div><div class="ide-acts" data-ref="acts"></div></div>
     <div data-ref="text"></div> <!-- the JSON body: a code editor (ui/editor.ts), put here by the code -->
-    <div class="ide-status">
-      <span class="send" data-ref="end"><kbd class="hint" data-i18n="text">Ctrl/⌘ + Enter</kbd><button type="submit" class="btn primary" data-ref="send" title="Send (Ctrl/⌘ + Enter)" data-i18n="text,title">Send</button></span> <!-- the keys a key cap beside Send, kept with it; under 440px only in its tooltip -->
-    </div>
+    <div class="ide-status" data-ref="status"></div>
     <div class="answer" data-ref="out"></div>
   </form>
 </template>
+<template data-tpl="send">
+  <button type="submit" class="btn primary" data-icon="play" data-ref="button" data-i18n="text">Send</button>
+</template>
+<template data-tpl="icon-btn">
+  <button type="button" class="icon-btn" data-ref="button"></button>
+</template>
 
-<!-- The answer's line, a tool bar as the Code result's: its state pill, when and how long (or the HTTP status and how
-     long), Copy at its end once there is a value (added by the code). -->
+<!-- The answer's line, as the Code result's: its tab (Response), its facts (✓ ok or the error, how long, when or the HTTP
+     status), Copy at its end once there is a value (added by the code). -->
 <template data-tpl="sent-head">
-  <div class="ide-summary"><span data-ref="pill"></span><span class="muted" data-ref="info"></span></div>
+  <div class="ide-summary" data-ref="root"><div class="ide-facts"><div class="ide-sums" data-ref="sums"></div><div class="row value-tools" data-ref="tools"></div></div></div>
 </template>
 
 <!-- Above a body / an answer the recorder cut (over 200 KB). -->
@@ -84,7 +82,3 @@
   <div class="note" data-ref="text"></div>
 </template>
 
-<!-- Copy as cURL; its title says which external API the version uses (set by the code). -->
-<template data-tpl="curl">
-  <button type="button" class="btn" data-ref="button" data-i18n="text">Copy as cURL</button>
-</template>
