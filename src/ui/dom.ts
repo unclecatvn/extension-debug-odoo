@@ -32,18 +32,20 @@ export function arrowTarget(key: string, at: number, count: number, axis: 'x' | 
 
 /**
  * One Tab stop for a tab list or a radio group (docs/UI.md → Accessibility): Tab reaches the chosen option, the arrow
- * keys, Home and End move among them. With `pick` the option the focus lands on is chosen (a radio group); without,
- * the focus moves alone and Enter or Space chooses (a tab list whose panels load data). Whoever marks the chosen
- * option gives it tabindex 0 and the others -1.
+ * keys, Home and End move among them. With `pick` the option the focus lands on is chosen (a radio group; a function:
+ * whether it is, asked at each key: a list's rows beside its pane, lists.ts); without, the focus moves alone and Enter
+ * or Space chooses (a tab list whose panels load data). Whoever marks the chosen option gives it tabindex 0 and the
+ * others -1.
  */
-export function roving(group: HTMLElement, selector: string, axis: () => 'x' | 'y' | 'xy', pick = false): void {
+export function roving(group: HTMLElement, selector: string, axis: () => 'x' | 'y' | 'xy', pick: boolean | (() => boolean) = false): void {
   group.addEventListener('keydown', (ev) => {
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     const items = [...group.querySelectorAll<HTMLButtonElement>(selector)].filter((el) => !el.hidden && !el.disabled);
     const to = items[arrowTarget(ev.key, items.indexOf(ev.target as HTMLButtonElement), items.length, axis(), document.documentElement.dir === 'rtl')];
     if (!to) return;
     ev.preventDefault();
+    if (to === ev.target) return; // the only one: nothing to move to (a click would close it)
     to.focus();
-    if (pick) to.click();
+    if (typeof pick === 'function' ? pick() : pick) to.click();
   });
 }

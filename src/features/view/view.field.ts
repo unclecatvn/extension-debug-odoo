@@ -32,7 +32,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
     ...comps.map((c) => c.promise.catch(() => null))]) as Promise<[FieldsGet, FormFields | null, ...(Composition | null)[]]>;
 
   // the inspection: narrow, over the fields of the view; wide, in a pane beside them (a list and its detail, docs/UI.md),
-  // the next field one click away. Drawn again when the width crosses the wide panel's.
+  // the next field one click or ↑ ↓ away. Drawn again when the width crosses the wide panel's.
   let holder: HTMLElement;
   let pane: HTMLElement | undefined;
   const show = (field: string) => {

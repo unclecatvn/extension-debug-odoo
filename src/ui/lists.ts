@@ -3,6 +3,7 @@
 // Markup in components.tpl.html, layout in panel.css (.list, .detail, .master-detail, .pane, .showing-detail).
 import { _t } from '../i18n/i18n.ts';
 import { empty, errBox, loading, tpl } from './components.ts';
+import { roving } from './dom.ts';
 import { button } from './parts.ts';
 
 /** The full-screen layout of panel.css: wide enough for a pane beside the list. */
@@ -182,12 +183,18 @@ export function stickUnder(pane: HTMLElement) {
   if (pane.parentElement) ro.observe(pane.parentElement);
 }
 
+/** ↑ ↓ (Home, End) on a row of a list beside its pane move to the next row (`rows`: the rows of `list`). Wide, it opens
+ * there and the pane follows, as in the devtools' Network panel; narrow, a row opens in the list's place, so they move
+ * the focus alone. Only a key on the row itself: not one typed in a field, nor a row added (RPC's log) taking the focus. */
+const arrows = (list: HTMLElement, rows: string) => roving(list, rows, () => 'y', () => WIDE.matches);
+
 /** `list` (of expandable rows) with a pane for the row opened: beside the list on a wide panel, in its place (under a
  * back bar) on a narrow one. → the wrapper to put where `list` was. */
 export function masterDetail(list: HTMLElement, hint: string): HTMLElement {
   const { wrap, pane } = tpl('master-detail', { wrap: HTMLDivElement, pane: HTMLElement }).refs;
   initPane(pane, empty(hint));
   stickUnder(pane);
+  arrows(list, ':scope > li');
   panes.set(list, pane);
   wrap.prepend(list);
   return wrap;
@@ -201,6 +208,7 @@ export function tablePane(hint: string, fit = false) {
   if (fit) r.root.classList.add('fit');
   initPane(r.pane, empty(hint));
   stickUnder(r.pane);
+  arrows(r.list, 'tbody:not(.folded) > tr.opens'); // a folded section's rows are out of sight
   return r;
 }
 
