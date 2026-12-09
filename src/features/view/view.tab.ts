@@ -7,6 +7,7 @@
 // view.data.ts reads what they share, view.state.ts holds the inspected field. Same on 18.0 and 19.0 (webclient
 // internals, get_views, ir.ui.view, ir.ui.menu: checked in both sources).
 import type { ExtMessage } from '../../contracts/messages.ts';
+import { picked as endPick } from '../pick.ts';
 import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { empty } from '../../ui/components.ts';
@@ -50,6 +51,7 @@ export const viewTab: TabModule = {
   },
   onMessage(msg: ExtMessage): TabName | null {
     if (msg.type !== 'odoo-pick') return null;
+    endPick();
     picked = msg.name || null; // '' = cancelled: the re-render just resets the picker button
     return 'view';
   },

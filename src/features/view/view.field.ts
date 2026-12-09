@@ -2,7 +2,8 @@
 // Who it is; its current state (each modifier with the values its expression read, form views); what each view does to
 // it, in the order Odoo applies them (each step links to its line in View inheritance); who can see it
 // (the groups it is limited to). Below, the fields of the view, to find and pick one (or pick it on the page).
-import { exec } from '../../extension/run-in-tab.ts';
+import { picked, picking } from '../pick.ts';
+import { exec, isExecError } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import type { FieldsGet } from '../../odoo/models.ts';
@@ -23,7 +24,7 @@ export function fieldPart(parent: HTMLElement, model: string, comps: { type: str
   const p = part(parent, 'field', _t('Inspect a field'));
   const tools = tpl('field-tools', { pick: HTMLButtonElement }).refs;
   p.tools.append(tools.pick.parentElement!);
-  tools.pick.addEventListener('click', () => { tools.pick.textContent = _t('Picking… (Esc to cancel)'); void exec(pagePick); });
+  tools.pick.addEventListener('click', () => { tools.pick.textContent = _t('Picking… (Esc to cancel)'); picking(); void exec(pagePick).then((r) => { if (isExecError(r)) picked(); }); });
   if (!form) tools.pick.remove(); // the page picker reads form fields
 
   const holder = tpl('padded-slot', { slot: HTMLDivElement }).refs.slot; // the inspection

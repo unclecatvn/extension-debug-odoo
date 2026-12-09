@@ -34,8 +34,8 @@ declare global {
     odoo?: OdooGlobal;
     /** entrypoints/rpc-recorder: the recorded calls, and the page's fetch before it was wrapped (our own calls stay unlogged). */
     __odooDebugHook?: { buf: RawRpc[]; fetch: typeof fetch };
-    /** view picker (features/view/page.ts) while it runs: its `done` */
-    __odooDebugPick?: ((name: string) => void) | null;
+    /** a page picker (View's, Translations') while it runs: cancels it */
+    __odooDebugPick?: (() => void) | null;
   }
 }
 
