@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code, narrow: the editor empty and focused</title>
+<!-- Mockup (docs/design/code-console): the built panel's DOM, as website/panel/index.html has it, the Code tab in English,
+     sale.order #7 of Odoo 18. The panel's own stylesheet, then only what the redesign adds (redesign.css). -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><img src="../../../website/panel/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
+      <div id="status" class="context"><button type="button" class="copy model">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Reload Data"></button>
+      <span class="win-btns">
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Minimize"></button>
+      </span>
+    </div>
+    <nav class="tabs" role="tablist" aria-orientation="horizontal">
+      <button role="tab" data-tab="record" data-icon="record" aria-selected="false" tabindex="-1"><span>Record</span></button>
+      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
+      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
+      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
+      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Translations</span></button>
+      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
+      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menus</span></button>
+      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
+      <button role="tab" data-tab="code" data-icon="code" class="active" aria-selected="true" tabindex="0"><span>Code</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="code" class="tab active" role="tabpanel">
+      <div class="console">
+        <div class="row console-bar">
+          <span class="console-lang"><div class="seg" role="radiogroup" aria-label="Language"><button type="button" role="radio" aria-checked="false">JavaScript</button><button type="button" role="radio" aria-checked="true" class="on">Python</button></div></span>
+          <span class="console-mode"><div class="seg" role="radiogroup" aria-label="Mode"><button type="button" role="radio" aria-checked="true" class="on">Dry run</button><button type="button" role="radio" aria-checked="false">Commit</button></div></span>
+          <label class="check" hidden title="After a run that writes, reload the view's data (soft_reload), not the whole page"><input type="checkbox" checked> <span>Auto Refresh</span></label>
+          <button type="button" class="btn primary console-run" data-icon="play" title="Run (⌘/Ctrl+Enter)">Run · Dry run</button>
+          <div class="row console-acts"><button type="button" class="chip aside-btn" data-aside="snippets" data-icon="snippets" aria-pressed="false" title="Built-in snippets and the ones you saved for this Odoo" aria-label="Built-in snippets and the ones you saved for this Odoo"><span>Snippets</span></button><button type="button" class="chip aside-btn" data-aside="history" data-icon="history" aria-pressed="false" title="Inspect recent runs, restore code, or save a run as a snippet" aria-label="Inspect recent runs, restore code, or save a run as a snippet"><span>History</span></button><button type="button" class="chip aside-btn" data-aside="guide" data-icon="help" aria-pressed="false" title="Guide: available variables, recordset API, examples" aria-label="Guide: available variables, recordset API, examples"><span>?</span></button></div>
+        </div>
+        <div class="row console-screen muted"><span>Runs on:</span><span class="mono" title="sale.order">record #7</span><button type="button" class="chip reload" aria-label="Read the selection again" title="Read the selection again" data-icon="refresh"></button><span class="muted who" title="Runs as admin (uid 2): their access rights, record rules and companies apply.">admin · uid 2</span></div>
+      <div class="editor">
+        <div class="editor-body" style="--digits: 2;"><pre class="hl" aria-hidden="true"><div class="cur"></div></pre><textarea class="code" rows="10" spellcheck="false" aria-label="Code" placeholder="# Python with env, record, records, model, print, Command; return a value. ⌘/Ctrl+Enter runs it." autofocus></textarea></div>
+      </div>
+      <script>/* mockup only: the caret where the shot shows it */ { const t = document.querySelector('textarea.code'); t.focus(); t.setSelectionRange(0, 0); }</script>
+        <div class="code-help" hidden></div>
+        <div class="output" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -134,9 +134,9 @@ await sleep(1200);
 
 // Security: why Marc Demo can't open this order (the rule refusing), and the group that would let him
 await click('#security .sec-ctx .ident'); // the user's picker: its search takes the focus
-await panel.waitForSelector('#security .ctx-pop:popover-open .search input', { timeout: 15_000 });
+await panel.waitForSelector('#security .ctx-pop:popover-open .search input:focus', { timeout: 15_000 });
 await page.keyboard.type('marc', { delay: 40 });
-await panel.waitForSelector('#security .ctx-pop:popover-open .suggest:not([hidden]) li:not(.none)', { timeout: 15_000 });
+await panel.waitForSelector('#security .ctx-pop:popover-open .pick-caption[hidden] + .suggest:not([hidden]) li:not(.none)', { timeout: 15_000 }); // the server's answer, not Recent
 await page.keyboard.press('Enter');
 await panel.waitForFunction(() => /Personal Orders/.test(document.querySelector('#security .subview table.matrix')?.textContent || ''), { timeout: 20_000 });
 await sleep(800);

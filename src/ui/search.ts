@@ -116,7 +116,8 @@ export function searchField<T>(o: TextSearch | PickSearch<T>): SearchField {
 }
 
 /** A pick's suggestions (ARIA APG combobox, list autocomplete): open over what follows; the exact name typed, else the
- * first, is active; ↑ ↓ move (wrapping), Enter or a click picks, Tab and Esc close. → close(): whether it was open. */
+ * first, is active; ↑ ↓ move (wrapping), Enter or a click picks, Tab and Esc close. → open(): whether it shows
+ * suggestions it can close, close(): closes them, whether it did; inline: their caption and list, to place. */
 function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElement) {
   const { list } = tpl('search-list', { list: HTMLUListElement }).refs;
   list.id = `search-list-${++lists}`;
@@ -186,12 +187,12 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
     active = first ? firstActive(lines.map((l) => l.names ?? [l.name]), q) : -1;
     show(true);
   };
+  const none = () => { items = []; options = []; list.replaceChildren(); show(false); };
   // inline, nothing typed: what it lists then (Recent), none active (↓ goes to the first); nothing: no list
   const initial = () => {
     const found = o.initial?.items() ?? [];
     if (inline) inline.caption.hidden = !found.length;
-    if (found.length) draw('', found, false);
-    else { items = []; options = []; list.replaceChildren(); show(false); }
+    if (found.length) draw('', found, false); else none();
   };
   const choose = (i: number) => {
     const item = items[i];
@@ -208,16 +209,17 @@ function combobox<T>(o: PickSearch<T>, root: HTMLElement, input: HTMLInputElemen
   const ask = async () => {
     const q = input.value.trim();
     const n = ++seq;
-    if (!q) { if (inline) initial(); else { items = []; options = []; show(false); } return; }
+    if (!q) { if (inline) initial(); else none(); return; }
     const found = await Promise.resolve(o.source(q)).catch(() => [] as readonly T[]);
-    if (n === seq && document.activeElement === input) draw(q, found); // typed again meanwhile, or left: nothing to show
+    if (n === seq && (inline || document.activeElement === input)) draw(q, found); // typed again meanwhile, or left (inline: they stay)
   };
 
   list.addEventListener('mousedown', (e) => e.preventDefault()); // its scrollbar keeps the focus in the field
   input.addEventListener('input', () => {
     clearTimeout(timer);
-    if (o.server && input.value.trim()) timer = setTimeout(ask, 250);
-    else void ask();
+    if (!o.server || !input.value.trim()) { void ask(); return; }
+    if (inline && !inline.caption.hidden) { inline.caption.hidden = true; none(); } // Recent goes at the first key: not picked by Enter while the server is asked
+    timer = setTimeout(ask, 250);
   });
   input.addEventListener('focus', () => { if (options.length && input.value.trim()) show(true); });
   if (inline) initial(); // inline, the list stays: it is drawn now, and a blur doesn't hide it

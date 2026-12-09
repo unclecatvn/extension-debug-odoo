@@ -594,10 +594,10 @@ li.inactive { color: var(--muted); } /* its "inactive" tag says why */
    user bar), the name in 600, its tags, a muted line of facts cut first (gone on the narrow panel: whole in the
    tooltip), ▾; borderless at rest as the IDE bars' buttons, an edge while its popover is open */
 .avatar { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; line-height: 1; background: var(--accent-soft); color: var(--accent); }
-.ident { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 4px; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color .15s, border-color .15s; }
-.ident-name { flex: none; font-weight: 600; white-space: nowrap; }
+.ident { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 4px; overflow: hidden; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.ident-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; white-space: nowrap; } /* a long name ends in …, whole in the tooltip */
 .ident > .pill { flex: none; }
-.ident-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-xs); }
+.ident-meta { flex: 0 99 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--fs-xs); } /* cut before the name */
 .caret { --ic: 12px; flex: none; display: inline-flex; color: var(--muted); font-size: 0; }
 @media (max-width: 899.98px) { .ident-meta { display: none; } }
 
@@ -633,8 +633,6 @@ summary:hover { color: var(--fg); }
 .steps li { padding: 4px 0; border-top: 1px solid var(--line); }
 @media (max-width: 899px) { .steps li { scroll-margin-block-end: calc(var(--pick-h, 0px) + 8px); } } /* narrow: scrolled to, a step stops above Apps' sticky action bar (apps.modules.ts measures --pick-h); wide: the pane ends above it */
 .steps .meta { white-space: pre-line; }
-.picker { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.user-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 
 /* copy a name with one click (the row's own click still expands it) */
 .copy { border: 0; background: none; padding: 0; color: inherit; cursor: copy; text-align: start; overflow-wrap: anywhere; }
@@ -1041,7 +1039,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .ctx-label { flex: none; margin-inline-end: 4px; color: var(--muted); font-size: var(--fs-xs); }
 .ctx-sep { flex: none; width: 1px; height: 20px; background: var(--line); }
 .ctx-slot[hidden] + .ctx-sep { display: none; } /* no companies to say: one rule between the others */
-.ctx-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 8px; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.ctx-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--ctl); padding: 0 6px 0 8px; overflow: hidden; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--fg); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color .15s, border-color .15s; }
 :is(.ident, .ctx-btn):hover { background: var(--hover); }
 :is(.ident, .ctx-btn)[aria-expanded=true] { background: var(--hover); border-color: var(--border); }
 .ctx-btn.ghost { color: var(--muted); border: 1px dashed var(--field-edge); }
@@ -1072,9 +1070,11 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 .co:not(.on) .co-name { color: var(--muted); }
 .co.current .co-name { font-weight: 600; color: var(--accent); }
 .co-star { --ic: 12px; flex: none; display: inline-flex; color: var(--accent); font-size: 0; }
-@media (min-width: 900px) { /* one line: short of room, the user's facts are cut first, then the names, the compared one last */
+@media (min-width: 900px) { /* one line: short of room, the user's facts are cut first, then the names: the user's most, the
+   companies' less, the compared one's least */
   .sec-ctx { flex-wrap: nowrap; }
   .ctx-slot { flex: 0 1 auto; }
+  .ctx-slot:nth-child(3) { flex-shrink: .5; }
   .ctx-slot:last-child { flex-shrink: .3; }
 }
 @media (max-width: 899.98px) { .ctx-sep { display: none; } }
@@ -1178,8 +1178,9 @@ ul.plain li + li { margin-top: 4px; }
 .dom-group.not > .dom-children { border-inline-start-color: color-mix(in srgb, var(--err) 50%, var(--line)); }
 .dom-leaf code { font-size: var(--fs-sm); }
 
-/* tooltip.ts: shown at once over an element with data-tip */
-.tooltip { position: fixed; z-index: 100; max-width: 280px; padding: 6px 8px; border-radius: 4px; background: var(--fg); color: var(--bg); white-space: pre-line;
+/* tooltip.ts: shown at once over an element with data-tip (a manual popover, in the top layer: none of a popover's own
+   inset, margin, border or overflow) */
+.tooltip { position: fixed; inset: auto; max-width: 280px; margin: 0; padding: 6px 8px; border: 0; border-radius: 4px; overflow: visible; background: var(--fg); color: var(--bg); white-space: pre-line;
   font-size: var(--fs-xs); line-height: var(--lh); pointer-events: none; box-shadow: var(--shadow-2); }
 [data-tip] { cursor: help; }
 button[data-tip] { cursor: pointer; }

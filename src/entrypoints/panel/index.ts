@@ -339,10 +339,11 @@ const setDock = (on?: boolean) => {
   }, () => {});
 };
 onLeaveFullScreen(() => { if (full) setFull(false); });
-// Esc leaves full screen, unless closing the menu or in a field holding text; a search field keeps its own Esc
-// (closes its suggestions, clears it, leaves it: ui/search.ts), so the Esc after it, on nothing, leaves full screen
+// Esc leaves full screen, unless closing a menu or a popover (wherever the focus is: the browser closes it) or in a
+// field holding text; a search field keeps its own Esc (closes its suggestions, clears it, leaves it: ui/search.ts), so
+// the Esc after it, on nothing, leaves full screen
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && full && !e.defaultPrevented && !menu.matches(':popover-open') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
+  if (e.key === 'Escape' && full && !e.defaultPrevented && !document.querySelector(':popover-open:not([popover=manual])') && !(e.target as HTMLInputElement | null)?.value) setFull(false);
 });
 slashToSearch(() => section(active)); // "/" goes to the open tab's first filter
 // 1–9 open the tab in that place (no Ctrl, Alt or ⌘; not while typing in a field, a select or the Code editor), as "/" does

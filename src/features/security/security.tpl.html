@@ -25,9 +25,10 @@
 <template data-tpl="ctx-choose">
   <button type="button" class="ctx-btn ghost" data-ref="button"><span class="ctx-text" data-i18n="text">Choose a user</span><span class="caret" data-icon="chevron-down" aria-hidden="true"></span></button>
 </template>
-<!-- A user's picker: the search (its suggestions inline, Recent before typing), archived users too (both pickers). -->
+<!-- A user's picker: the search (its suggestions inline, Recent before typing), archived users too (both pickers).
+     The pickers take the focus (tabindex -1): a click on their text keeps it in them, where Esc closes them. -->
 <template data-tpl="user-pop">
-  <div class="menu ctx-pop" popover role="dialog" data-ref="pop">
+  <div class="menu ctx-pop" popover role="dialog" tabindex="-1" data-ref="pop">
     <span data-ref="search"></span>
     <div class="pop-foot"><label class="check"><input type="checkbox" data-ref="archived"> <span data-i18n="text">Archived too</span></label></div>
   </div>
@@ -42,7 +43,7 @@
 <!-- Their picker, as Odoo's switcher: a box puts a company on or off, its name switches to it (applied at once); the
      ticks apply when it closes. A filter above 9 companies. -->
 <template data-tpl="companies-pop">
-  <div class="menu ctx-pop" popover role="dialog" data-ref="pop">
+  <div class="menu ctx-pop" popover role="dialog" tabindex="-1" data-ref="pop">
     <div class="pop-head"><span class="pop-title" data-i18n="text">Companies</span><span class="muted" data-ref="count"></span><span class="grow"></span><button type="button" class="chip" data-ref="all" data-i18n="text">All</button><button type="button" class="chip" data-ref="only" data-i18n="text">Current only</button></div>
     <span data-ref="filter"></span>
     <ul class="co-list" role="group" data-ref="list"></ul>

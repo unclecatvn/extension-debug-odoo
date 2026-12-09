@@ -1,0 +1,28 @@
+/* Option G: reverse video. The open tab is a square row the column's whole width in the text's colour (--fg), its name
+   and icon in the column's (--bg): the terminal's selection (less, mc, htop, a menu in vim), no colour at all. It is C's
+   neutral row taken to the end: C's 12% step could not reach 3:1, the text's own colour reaches 4.5:1 on the column in
+   every theme (--fg on --bg, held by check:ui), and the name on it the same. The pointer over another tab: --hover, the
+   same square row, a faint step. The keyboard's ring on the open tab turns --bg, 2px in: --focus would be lost on the
+   fill in the themes whose accent is near the text's colour (1.11:1 in One Dark).
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the tabs' radius, the column's padding.
+   The strip (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs button { border-radius: 0; }
+  .tabs button.active { color: var(--bg); background: var(--fg); box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+  /* the keyboard's ring in the name's colour, 2px inside the fill (on the fill's edge it would be the column's colour
+     touching the column: no ring at all) */
+  .tabs button.active:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  .tabs { align-items: stretch; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 6px; } /* 68px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: the fill says it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { padding-inline: 0; }
+  .tabs button { padding-inline: 16px; } /* the icon where it was: 16px from the side, under the brand's mark */
+}

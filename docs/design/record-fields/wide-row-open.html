@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng field, một dòng compute đang mở</title>
+<!-- Mockup (docs/design/record-fields): the built panel's DOM, as website/panel/index.html has it, the Record tab in
+     Vietnamese, sale.order #7 of Odoo 18. The panel's own stylesheet, then only what the redesign adds (redesign.css). -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><img src="../../../website/panel/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
+      <div id="status" class="context"><button type="button" class="copy model">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Tải lại dữ liệu"></button>
+      <span class="win-btns">
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Chế độ cửa sổ: Nổi"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Thu nhỏ"></button>
+      </span>
+    </div>
+    <nav class="tabs" role="tablist" aria-orientation="horizontal">
+      <button role="tab" data-tab="record" data-icon="record" class="active" aria-selected="true" tabindex="0"><span>Record</span></button>
+      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
+      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
+      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
+      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Translations</span></button>
+      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
+      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menu</span></button>
+      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
+      <button role="tab" data-tab="code" data-icon="code" aria-selected="false" tabindex="-1"><span>Code</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="record" class="tab active" role="tabpanel">
+      <details class="card part" data-key="identity">
+        <summary class="part-head"><h3>Định danh &amp; metadata</h3><span class="muted part-sub"></span><span class="spacer"></span><span class="part-tools"></span></summary>
+      </details>
+      <details class="card part" data-key="fields" open>
+        <summary class="part-head"><h3>Field</h3><span class="muted part-sub"></span><span class="spacer"></span><span class="part-tools"></span></summary>
+        <div class="card-body">
+          <div class="toolbar">
+            <input type="search" placeholder="Lọc field" aria-label="Lọc field" title="Lọc tên / nhãn / giá trị / kiểu / module" value="amount">
+            <span class="row chips"><button type="button" class="chip" aria-pressed="false" data-filter="stored">Stored</button><button type="button" class="chip" aria-pressed="false" data-filter="computed">Computed</button><button type="button" class="chip" aria-pressed="false" data-filter="relational">Quan hệ</button><button type="button" class="chip" aria-pressed="false" data-filter="required">Bắt buộc</button><button type="button" class="chip" aria-pressed="false" data-filter="groups">groups</button></span>
+            <button type="button" class="chip" title="Copy giá trị của bản ghi dạng JSON">Copy dạng JSON</button>
+            <span class="muted">6/100 field</span>
+            <div class="list-head" aria-hidden="true"><span>Field</span><span>Giá trị</span><span>Định nghĩa</span></div>
+          </div>
+          <ul class="list field-table">
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">amount_<wbr>invoiced</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">0</button></span></div>
+              <div class="meta"><span class="f-label">Already invoiced</span><span class="f-def"><span class="f-type"><span class="pill">monetary</span></span><span class="f-mark">compute</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">amount_<wbr>tax</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">222.<wbr>52</button></span></div>
+              <div class="meta"><span class="f-label">Taxes</span><span class="f-def"><span class="f-type"><span class="pill">monetary</span></span><span class="f-mark">compute</span><span class="f-mark">store=True</span><span class="f-mark">recomputes 1</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">amount_<wbr>to_<wbr>invoice</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">1706</button></span></div>
+              <div class="meta"><span class="f-label">Un-invoiced Balance</span><span class="f-def"><span class="f-type"><span class="pill">monetary</span></span><span class="f-mark">compute</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="true" class="open">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">amount_<wbr>total</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">1706</button></span></div>
+              <div class="meta"><span class="f-label">Total</span><span class="f-def"><span class="f-type"><span class="pill">monetary</span></span><span class="f-mark">compute</span><span class="f-mark">store=True</span><span class="f-mark">recomputes 1</span></span></div>
+              <div class="detail"><dl class="facts field-facts"><div class="fact"><dt>depends</dt><dd class="paths"><code>order_<wbr>line.<wbr>price_<wbr>subtotal</code><code>currency_<wbr>id</code><code>company_<wbr>id</code><code>payment_<wbr>term_<wbr>id</code></dd></div><div class="fact"><dt>recomputes</dt><dd><code>partner_<wbr>credit_<wbr>warning</code></dd></div><div class="fact"><dt>module</dt><dd><code>sale</code></dd></div></dl></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">amount_<wbr>undiscounted</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">1483.<wbr>48</button></span></div>
+              <div class="meta"><span class="f-label">Amount Before Discount</span><span class="f-def"><span class="f-type"><span class="pill">float</span></span><span class="f-mark">compute</span></span></div>
+            </li>
+            <li tabindex="0" aria-expanded="false">
+              <div class="row"><button type="button" class="copy name" title="Bấm để copy">amount_<wbr>untaxed</button><span class="value-cell"><button type="button" class="copy grow val" title="Bấm để copy giá trị">1483.<wbr>48</button></span></div>
+              <div class="meta"><span class="f-label">Untaxed Amount</span><span class="f-def"><span class="f-type"><span class="pill">monetary</span></span><span class="f-mark">compute</span><span class="f-mark">store=True</span><span class="f-mark">recomputes 1</span></span></div>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="card part" data-key="compare">
+        <summary class="part-head"><h3>So sánh bản ghi đã lưu</h3><span class="muted part-sub"></span><span class="spacer"></span><span class="part-tools"></span></summary>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

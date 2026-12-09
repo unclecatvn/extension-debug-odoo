@@ -143,7 +143,8 @@ msgid "Odoo %s, supported"
 msgstr "Odoo %s, didukung"
 
 #: src/entrypoints/panel/index.ts:178
-#: src/features/security/security.bar.ts:51
+#: src/features/security/security.bar.ts:64
+#: src/features/security/security.bar.ts:71
 msgid "User: %s"
 msgstr "Pengguna: %s"
 
@@ -343,7 +344,7 @@ msgstr "2 tingkat"
 #: src/features/apps/apps.graph.ts:59
 #: src/features/perf/perf.tab.ts:295
 #: src/features/rpc/rpc.tab.ts:44
-#: src/features/security/security.tpl.html:46
+#: src/features/security/security.tpl.html:47
 msgid "All"
 msgstr "Semua"
 
@@ -1437,7 +1438,7 @@ msgstr "Salin JSON"
 
 #: src/features/code/code.result.ts:146
 #: src/features/rpc/rpc.tab.ts:239
-#: src/ui/components.ts:125
+#: src/ui/components.ts:126
 msgid "Copy"
 msgstr "Salin"
 
@@ -2996,8 +2997,8 @@ msgstr "Panggilan yang dijawab Odoo dari cache-nya (tampilan, action…) tidak d
 
 #: src/features/rpc/rpc.tpl.html:34
 #: src/features/rpc/rpc.tpl.html:34
-#: src/features/security/security.tpl.html:62
-#: src/features/security/security.tpl.html:62
+#: src/features/security/security.tpl.html:63
+#: src/features/security/security.tpl.html:63
 msgid "Close"
 msgstr "Tutup"
 
@@ -3009,122 +3010,119 @@ msgstr "Rute"
 msgid "Send"
 msgstr "Kirim"
 
-#: src/features/security/security.bar.ts:45
-#: src/features/security/security.bar.ts:82
-msgid "%s · #%s · %s group"
-msgstr "%s · #%s · %s grup"
-
-#: src/features/security/security.bar.ts:45
-#: src/features/security/security.bar.ts:82
-msgid "%s · #%s · %s groups"
-msgstr "%s · #%s · %s grup"
-
-#: src/features/security/security.bar.ts:47
-#: src/features/security/security.bar.ts:83
-msgid "me"
-msgstr "saya"
-
-#: src/features/security/security.bar.ts:48
-#: src/features/security/security.bar.ts:83
-msgid "superuser"
-msgstr "superuser"
-
-#: src/features/security/security.bar.ts:53
+#: src/features/security/security.bar.ts:50
 msgid "Simulate a user"
 msgstr "Simulasikan pengguna"
 
-#: src/features/security/security.bar.ts:53
+#: src/features/security/security.bar.ts:50
 msgid "Search a user"
 msgstr "Cari pengguna"
 
-#: src/features/security/security.bar.ts:57
+#: src/features/security/security.bar.ts:54
 msgid "Back to my user"
 msgstr "Kembali ke pengguna saya"
 
-#: src/features/security/security.bar.ts:78
+#: src/features/security/security.bar.ts:80
 msgid "Compare with a user"
 msgstr "Bandingkan dengan pengguna"
 
-#: src/features/security/security.bar.ts:78
+#: src/features/security/security.bar.ts:80
 msgid "Search a user to compare"
 msgstr "Cari pengguna untuk dibandingkan"
 
-#: src/features/security/security.bar.ts:85
-msgid "Compare with: %s"
-msgstr "Bandingkan dengan: %s"
-
-#: src/features/security/security.bar.ts:90
-msgid "Stop comparing"
-msgstr "Berhenti membandingkan"
-
-#: src/features/security/security.bar.ts:95
+#: src/features/security/security.bar.ts:89
 msgid "Compare with: choose a user"
 msgstr "Bandingkan dengan: pilih pengguna"
 
-#: src/features/security/security.bar.ts:152
+#: src/features/security/security.bar.ts:97
+msgid "Compare with: %s"
+msgstr "Bandingkan dengan: %s"
+
+#: src/features/security/security.bar.ts:102
+msgid "Stop comparing"
+msgstr "Berhenti membandingkan"
+
+#: src/features/security/security.bar.ts:117
+#: src/features/security/security.bar.ts:124
+msgid "me"
+msgstr "saya"
+
+#: src/features/security/security.bar.ts:125
+msgid "superuser"
+msgstr "superuser"
+
+#: src/features/security/security.bar.ts:128
+msgid "%s · #%s · %s group"
+msgstr "%s · #%s · %s grup"
+
+#: src/features/security/security.bar.ts:128
+msgid "%s · #%s · %s groups"
+msgstr "%s · #%s · %s grup"
+
+#: src/features/security/security.bar.ts:172
 msgid "On: %s (%s of %s). ★ the current one"
 msgstr "Aktif: %s (%s dari %s). ★ yang sekarang"
 
-#: src/features/security/security.bar.ts:153
+#: src/features/security/security.bar.ts:173
 msgid "Companies: %s of %s on, the current one %s"
 msgstr "Perusahaan: %s dari %s aktif, yang sekarang %s"
 
-#: src/features/security/security.bar.ts:156
+#: src/features/security/security.bar.ts:176
 msgid "Companies of %s"
 msgstr "Perusahaan %s"
 
-#: src/features/security/security.bar.ts:157
+#: src/features/security/security.bar.ts:177
 #: src/features/security/security.system.ts:69
 #: src/features/security/security.system.ts:80
 #: src/features/security/security.tpl.html:14
-#: src/features/security/security.tpl.html:46
+#: src/features/security/security.tpl.html:47
 msgid "Companies"
 msgstr "Perusahaan"
 
-#: src/features/security/security.bar.ts:164
+#: src/features/security/security.bar.ts:184
 msgid "Switch to %s"
 msgstr "Beralih ke %s"
 
-#: src/features/security/security.bar.ts:165
+#: src/features/security/security.bar.ts:185
 msgid "The current company"
 msgstr "Perusahaan saat ini"
 
-#: src/features/security/security.bar.ts:180
+#: src/features/security/security.bar.ts:200
 msgid "%s of %s on"
 msgstr "%s dari %s aktif"
 
-#: src/features/security/security.bar.ts:196
+#: src/features/security/security.bar.ts:216
 msgid "Filter companies"
 msgstr "Saring perusahaan"
 
-#: src/features/security/security.bar.ts:196
+#: src/features/security/security.bar.ts:216
 msgid "Company name"
 msgstr "Nama perusahaan"
 
-#: src/features/security/security.bar.ts:225
+#: src/features/security/security.bar.ts:242
 msgid "Trying %s in every view: simulated, nothing is written."
 msgstr "Mencoba %s di setiap tampilan: disimulasikan, tidak ada yang ditulis."
 
-#: src/features/security/security.bar.ts:227
+#: src/features/security/security.bar.ts:244
 #: src/features/security/security.groups.ts:222
 msgid "Add %s to %s?"
 msgstr "Tambahkan %s ke %s?"
 
-#: src/features/security/security.bar.ts:227
+#: src/features/security/security.bar.ts:244
 #: src/features/security/security.groups.ts:222
 #: src/features/security/security.groups.ts:222
 msgid "Add to %s"
 msgstr "Tambahkan ke %s"
 
-#: src/features/security/security.bar.ts:241
+#: src/features/security/security.bar.ts:258
 msgid "Applied…"
 msgstr "Diterapkan…"
 
-#: src/features/security/security.bar.ts:246
+#: src/features/security/security.bar.ts:263
 msgid "Applied on %s: %s"
 msgstr "Diterapkan pada %s: %s"
 
-#: src/features/security/security.bar.ts:247
+#: src/features/security/security.bar.ts:264
 msgid "Applied: access to this record didn't change."
 msgstr "Diterapkan: akses ke record ini tidak berubah."
 
@@ -4172,31 +4170,31 @@ msgstr "Bandingkan dengan"
 msgid "Choose a user"
 msgstr "Pilih pengguna"
 
-#: src/features/security/security.tpl.html:32
+#: src/features/security/security.tpl.html:33
 msgid "Archived too"
 msgstr "Termasuk diarsipkan"
 
-#: src/features/security/security.tpl.html:46
+#: src/features/security/security.tpl.html:47
 msgid "Current only"
 msgstr "Hanya yang sekarang"
 
-#: src/features/security/security.tpl.html:57
+#: src/features/security/security.tpl.html:58
 msgid "Apply"
 msgstr "Terapkan"
 
-#: src/features/security/security.tpl.html:58
+#: src/features/security/security.tpl.html:59
 msgid "Discard"
 msgstr "Buang"
 
-#: src/features/security/security.tpl.html:76
+#: src/features/security/security.tpl.html:77
 msgid "As written"
 msgstr "Sesuai tertulis"
 
-#: src/features/security/security.tpl.html:77
+#: src/features/security/security.tpl.html:78
 msgid "For the user"
 msgstr "Untuk pengguna"
 
-#: src/features/security/security.tpl.html:90
+#: src/features/security/security.tpl.html:91
 msgid "No issue found."
 msgstr "Tidak ditemukan masalah."
 
@@ -5095,7 +5093,7 @@ msgstr "Hapus filter"
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/ui/components.ts:183
+#: src/ui/components.ts:184
 msgid "Open /odoo/%s"
 msgstr "Buka /odoo/%s"
 
@@ -5171,6 +5169,6 @@ msgstr "%s field"
 msgid "%s of %s fields"
 msgstr "%s dari %s field"
 
-#: src/ui/search.ts:183
+#: src/ui/search.ts:184
 msgid "No match for “%s”"
 msgstr "Tidak ada hasil untuk “%s”"

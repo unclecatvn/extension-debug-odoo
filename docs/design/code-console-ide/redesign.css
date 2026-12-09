@@ -1,0 +1,185 @@
+/* Code tab as an IDE console (docs/design/code-console-ide): only what this proposal adds to src/ui/panel.css.
+   Tokens only (the code colours are new tokens, in :root), the spacing scale only. The old proposal stays in
+   docs/design/code-console for comparison.
+   Structure, as VS Code and DataGrip have it:
+   - the editor's strip: a file tab per language (console.py, console.js: each keeps its own code), the active one of the
+     editor's colour and merged into it; then the asides (Snippets, History, Guide) as the editor's action icons; on the
+     wide panel Run at the strip's end, a split button whose menu is the mode (and Auto Refresh);
+   - the editor: the surface, a slim gutter (small dim numbers, the caret line's number bright), the caret line tinted
+     while focused, indent guides, no wrapping;
+   - the status bar under it: Ln/Col, what it runs on and as whom, ⟳; in a writing mode it takes --warn's tint and says
+     so (VS Code's status bar while debugging); on the narrow panel Run sits at its end (Chrome's Snippets);
+   - the result as a panel: its tabs (Result, Output when something was printed, Calls in JavaScript), a summary line
+     and the value's tools, then the value. Narrow: a card under the editor's. Wide: beside it, its tab row level with
+     the editor's strip: one line of chrome across both. */
+
+/* ---------- tokens (to go into :root of panel.css) ---------- */
+@property --gut { syntax: '<length>'; inherits: true; initial-value: 0px; } /* computed once in the code's font: the numbers' column, the textarea's padding */
+:root {
+  --tint: color-mix(in srgb, var(--fg) 3%, var(--surface)); /* the caret's line; a table's head */
+  /* code colours: VS Code's Light+ / Dark+ (published palette); four nudged the least to pass 4.5:1 on the surface, the
+     caret line's tint and an error line's tint: number #098658 → #087950, comment #008000 → #007D00 and #6A9955 →
+     #6E9C5A, type #267F99 → #22738A */
+  --code-kw: light-dark(#AF00DB, #C586C0); /* control keywords: return, for, if, in, import (VS Code keyword.control) */
+  --code-var: light-dark(#001080, #9CDCFE); /* record, env, a field */
+  --code-fn: light-dark(#795E26, #DCDCAA);
+  --code-str: light-dark(#A31515, #CE9178);
+  --code-num: light-dark(#087950, #B5CEA8);
+  --code-comment: light-dark(#007D00, #6E9C5A);
+  --code-gutter: var(--muted);
+}
+/* an editor theme (GitHub, Dracula…) keeps its own palette: the code colours fall back to its tokens */
+:root:where([data-theme]:not([data-theme=light], [data-theme=dark])) {
+  --code-kw: var(--kw); --code-var: var(--fg); --code-fn: var(--info); --code-str: var(--ok); --code-num: var(--warn); --code-comment: var(--muted);
+}
+
+/* ---------- the pieces, both widths ---------- */
+#code.active { display: block; height: auto; }
+#code .ide-strip, #code .ide-ptabs { display: flex; align-items: stretch; min-height: 36px; background: var(--bg); box-shadow: inset 0 -1px var(--line); }
+/* a file tab: muted on the chrome; the open one of the editor's colour, merged into it (no rule under it), a line of the
+   accent along its top as VS Code's Modern themes have it */
+#code .ide-tabs { display: flex; align-items: stretch; }
+#code .ide-tab { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-inline-end: 1px solid var(--line);
+  background: none; color: var(--muted); font: var(--fs-sm) var(--mono); white-space: nowrap; cursor: pointer; }
+#code .ide-tab:hover { color: var(--fg); }
+#code .ide-tab[aria-selected=true] { background: var(--surface); color: var(--fg); box-shadow: inset 0 2px var(--accent); }
+#code .ide-tab:focus-visible { outline-offset: -2px; }
+#code .ide-acts { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; padding-inline: 4px; }
+#code .ide-acts .icon-btn { width: 28px; height: 28px; }
+#code .ide-acts .icon-btn[aria-pressed=true] { background: var(--accent-soft); color: var(--accent); }
+
+/* Run: one split button. Its label says the mode and turns red when it writes (docs/UI.md → Actions and safety); its
+   chevron opens the mode as a menu (radio items; Auto Refresh a check item, for the writing modes) */
+#code .run-split { display: inline-flex; align-items: stretch; align-self: center; flex: none; }
+#code .run-split > .btn { padding-block: 2px; white-space: nowrap; }
+#code .run-split > .btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+#code .run-split > .run-mode { display: inline-grid; place-items: center; width: 24px; padding: 0; border-start-start-radius: 0; border-end-start-radius: 0;
+  border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--accent)); }
+#code .run-split > .run-mode.danger { border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--err)); }
+#code .run-split > .run-mode > [data-icon]::before { margin: 0; }
+#code .run-split > .run-mode > [data-icon] { display: inline-flex; }
+#code .menu [role=menuitemcheckbox]::after { content: ''; flex: none; width: 14px; height: 14px; }
+#code .menu .menu-note { padding: 2px 8px 4px; color: var(--muted); font-size: var(--fs-xs); white-space: normal; max-width: 240px; }
+
+/* the editor: the surface; no frame, no band, no rule beside the numbers */
+#code .editor { display: flex; border: 0; border-radius: 0; background: var(--surface); }
+#code .editor:focus-within { outline: 2px solid var(--focus); outline-offset: -2px; } /* inside the editor: the chrome around it stays calm */
+#code .editor-body { --gut: calc(var(--digits, 2) * 1ch + var(--gut-pad, 20px)); --unit: 4; position: relative; flex: 1; min-width: 0; background: none; border-radius: 0;
+  font: var(--fs-sm)/var(--lh-code) var(--mono); }
+#code .editor-body[data-lang=js] { --unit: 2; }
+#code .editor-body pre.hl, #code textarea.code { padding-block: 8px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+#code .editor-body pre.hl { padding-inline: 0; scrollbar-gutter: auto; }
+#code textarea.code { padding-inline: var(--gut) 16px; scroll-padding-inline: var(--gut) 16px; overflow: auto; scrollbar-width: thin; }
+#code textarea.code::placeholder { color: var(--muted); font-style: normal; white-space: pre-wrap; }
+#code .editor-body pre.hl > div { position: relative; width: max-content; min-width: 100%; min-height: 0; padding-inline: 0 16px; }
+/* the number: small and dim, at the end of a slim column, 12px from the code; it stays when the code scrolls sideways */
+#code .editor-body pre.hl > div::before { position: sticky; inset-inline: 0 auto; z-index: 1; display: inline-block; width: var(--gut);
+  padding-inline: 0 12px; box-sizing: border-box; text-align: end; font-size: var(--fs-xs); color: var(--code-gutter); background: var(--surface); }
+/* indent guides: a hairline at each level of the line's own indent (--ind, written by the editor beside each line) */
+#code .editor-body pre.hl > div[style*='--ind']::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--gut);
+  width: calc(var(--ind) * var(--unit) * 1ch); background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(var(--unit) * 1ch)); }
+[dir=rtl] #code .editor-body pre.hl > div[style*='--ind']::after { background: repeating-linear-gradient(to left, var(--line) 0 1px, transparent 1px calc(var(--unit) * 1ch)); }
+/* the caret's line, while the editor has focus: a faint tint, its number in the text's colour */
+#code .editor:focus-within pre.hl > div.cur, #code .editor:focus-within pre.hl > div.cur::before { background: var(--tint); }
+#code .editor:focus-within pre.hl > div.cur::before { color: var(--fg); }
+/* the line an error names */
+#code pre.hl > div.err-line, #code pre.hl > div.err-line::before { background: var(--err-soft); }
+#code pre.hl > div.err-line::before { color: var(--err); font-weight: 600; }
+/* colours: one per kind, none in bold, as the palette has them */
+#code .editor-body .tok-kw { color: var(--code-kw); }
+#code .editor-body :is(.tok-builtin, .tok-prop) { color: var(--code-var); font-weight: 400; }
+#code .editor-body .tok-fn { color: var(--code-fn); }
+#code .editor-body .tok-string { color: var(--code-str); }
+#code .editor-body .tok-number { color: var(--code-num); }
+#code .editor-body .tok-comment { color: var(--code-comment); font-style: normal; }
+#code .editor-body .tok-punct { color: inherit; }
+
+/* the status bar: one line of the chrome's colour, small text; ⟳ reads the selection again */
+#code .ide-status { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
+  color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+#code .ide-status > .st { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#code .ide-status > :is(.icon-btn, .run-split) { flex: none; }
+#code .ide-status > .st.who { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#code .ide-status .icon-btn { width: 24px; height: 24px; }
+#code .ide-status > .run-split { margin-inline-start: auto; }
+/* writing: the bar takes --warn's tint and says it first, in the text's colour beside the warning mark */
+#code .writes-on .ide-status { background: var(--warn-soft); box-shadow: inset 0 1px color-mix(in srgb, var(--warn) 40%, var(--line)); color: var(--fg); }
+#code .ide-status > .st.writes { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+#code .ide-status > .st.writes::before { color: var(--warn); margin: 0; }
+
+/* the result panel: its tabs, the summary, the value */
+#code .ide-ptab { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; background: none; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; cursor: pointer; }
+#code .ide-ptab:hover { color: var(--fg); }
+#code .ide-ptab[aria-selected=true] { color: var(--fg); box-shadow: inset 0 -2px var(--accent); }
+#code .ide-ptab .pill { padding: 0 6px; }
+#code .ide-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 40px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+#code .ide-summary > .sum { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+#code .ide-summary > .sum.ok { color: var(--fg); font-weight: 600; }
+#code .ide-summary > .sum.ok::before { color: var(--ok); margin: 0; }
+#code .ide-summary > .sum.err { color: var(--err); font-weight: 600; }
+#code .ide-summary > .sum.err::before { margin: 0; }
+#code .ide-summary > .sum:not(:first-child)::before { content: '·'; margin-inline-end: 2px; color: var(--muted); }
+#code .ide-summary > .value-tools { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+#code .ide-summary .seg button { padding: 2px 8px; min-height: 24px; }
+#code .ide-summary .chip { padding: 1px 8px; font-size: var(--fs-xs); }
+#code .ide-summary .chip.icon { display: inline-grid; place-items: center; width: 24px; padding: 0; }
+#code .ide-summary .chip.icon::before { margin: 0; }
+#code .ide-summary .chip > [data-icon] { display: inline-flex; margin-inline-start: 2px; color: var(--muted); }
+#code .ide-summary .chip > [data-icon]::before { margin: 0; }
+#code .table-wrap { margin: 0; border: 0; border-radius: 0; max-height: none; }
+#code .result-table th { background: var(--tint); color: var(--muted); font-size: var(--fs-xs); font-weight: 600; }
+#code .result-table th .col-type { font-weight: 400; }
+#code .result-table td { font-family: var(--mono); font-size: var(--fs-sm); }
+#code .result-table :is(th, td) { padding: 6px 12px; }
+#code .result-table tr:last-child td { border-bottom: 0; }
+#code .ide-panel > .alert { margin: 12px; }
+#code .ide-panel > .alert .chip { font-size: var(--fs-xs); padding: 1px 8px; }
+#code .ide-panel > .alert pre { margin-top: 4px; background: var(--surface); font-size: var(--fs-xs); }
+
+/* ---------- narrow: two cards on the canvas, the editor's (strip, code, status bar with Run) and the result's ---------- */
+@media (max-width: 899.98px) {
+  #code.active { padding: 8px 8px 12px; }
+  #code .ide { display: flex; flex-direction: column; gap: 8px; }
+  #code :is(.ide-editor, .ide-panel) { overflow: clip; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  #code .editor-body { --gut-pad: 20px; }
+  #code textarea.code { field-sizing: content; min-height: calc(5lh + 16px); max-height: 50vh; }
+  /* the status bar holds Run here: who it runs as moves into the tooltip of what it runs on; under 380px the caret's
+     place gives way too (340px: what it runs on, ⟳, Run) */
+  #code .ide-editor { container-type: inline-size; }
+  #code .ide-status > .st.who { display: none; }
+  @container (max-width: 379.98px) { #code .ide-status > .st.pos, #code .writes-on .ide-status > .st.ctx { display: none; } }
+  #code .writes-on .ide-status > .st.pos { display: none; } /* writing: the warning first, then what it writes to */
+  #code .ide-status > .st.writes { flex: none; }
+  #code .result-table :is(th, td):first-child { padding-inline-start: 12px; }
+}
+
+/* ---------- wide: one surface; editor | result (| aside) under one line of chrome, the status bar across the bottom ---------- */
+@media (min-width: 900px) {
+  #code.active { display: flex; flex-direction: column; height: 100%; padding: 0; }
+  #code .ide { flex: 1; min-height: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); }
+  #code .ide:has(> .ide-aside) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px; }
+  #code .ide > .ide-strip { grid-area: 1 / 1; border-inline-end: 1px solid var(--line); }
+  #code .ide > .editor { grid-area: 2 / 1; min-height: 0; border-inline-end: 1px solid var(--line); }
+  #code .ide > .ide-panel { grid-area: 1 / 2 / 3 / 3; min-height: 0; overflow: auto; }
+  #code .ide > .ide-aside { grid-area: 1 / 3 / 3 / 4; min-height: 0; overflow: auto; border-inline-start: 1px solid var(--line); }
+  #code .ide > .ide-status { grid-area: 3 / 1 / 4 / -1; padding-inline: 16px; }
+  #code .editor-body { --gut-pad: 28px; } /* the numbers 16px in */
+  #code .editor-body pre.hl, #code textarea.code { padding-block: 12px; }
+  #code .ide-strip > .run-split { margin-inline: 4px 12px; }
+  #code .ide-acts { padding-inline: 0 4px; }
+  #code .ide-panel > .ide-ptabs { position: sticky; top: 0; z-index: 2; padding-inline-start: 12px; }
+  #code .ide-summary { padding-inline: 24px; }
+  #code .ide-panel .value-box { padding: 16px 24px 24px; }
+  #code .ide-panel .table-wrap { width: fit-content; max-width: 100%; border-block: 1px solid var(--line); }
+  #code .result-table { width: auto; min-width: 280px; }
+  #code .result-table :is(th, td).num { padding-inline-start: 24px; }
+  #code .ide-panel > .alert { margin: 16px 24px; }
+  /* the aside: a head of the chrome, level with the strip, then its rows as a list's */
+  #code .aside-head { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 8px 0 16px; background: var(--bg); box-shadow: inset 0 -1px var(--line);
+    font-size: var(--fs-sm); font-weight: 600; }
+  #code .aside-head > .icon-btn { margin-inline-start: auto; }
+  #code .ide-aside .snippet { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+  #code .ide-aside .snippet > .grow { grid-column: 1; white-space: normal; font-size: var(--fs-xs); }
+  #code .ide-aside .snippet > .chip { grid-area: 1 / 2 / 3; align-self: center; }
+  #code .ide-aside .snippet-name { justify-self: start; text-align: start; white-space: normal; }
+}

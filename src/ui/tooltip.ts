@@ -1,6 +1,7 @@
 // Tooltips shown at once (the browser's title waits a second or more): any element with data-tip="…" explains itself
 // on hover or keyboard focus. One tooltip for the panel, placed above the element (below when there is no room),
-// kept inside the window. Started once by the panel (entrypoints/panel). Text only (textContent).
+// kept inside the window; a manual popover shown again each time, so it is over what is open in the top layer (a
+// menu, a popover, the dialog). Started once by the panel (entrypoints/panel). Text only (textContent).
 import { tpl } from './overlay.ts';
 
 /** Gives `el` a tooltip. It is also its accessible name, unless it is a button or a link with a label of its own: the
@@ -19,7 +20,8 @@ export function startTooltips(root: HTMLElement = document.body) {
   const show = (el: HTMLElement) => {
     current = el;
     box.textContent = el.dataset.tip ?? '';
-    box.hidden = false;
+    if (box.matches(':popover-open')) box.hidePopover();
+    box.showPopover(); // the last in the top layer: over a popover opened since
     const r = el.getBoundingClientRect();
     const b = box.getBoundingClientRect();
     const left = Math.min(Math.max(4, r.left + r.width / 2 - b.width / 2), innerWidth - b.width - 4);
@@ -27,7 +29,7 @@ export function startTooltips(root: HTMLElement = document.body) {
     box.style.left = `${left}px`;
     box.style.top = `${above >= 4 ? above : r.bottom + 6}px`;
   };
-  const hide = () => { current = null; box.hidden = true; };
+  const hide = () => { current = null; if (box.matches(':popover-open')) box.hidePopover(); };
   reshow = (el) => { if (el === current) show(el); }; // e.g. the window mode, changed while its button has the focus
   // ponytail: a title="…" written in a template or set by code is taken over here, on first hover or focus, instead of
   // renaming it in every template: one tooltip in the panel, shown at once (a frame keeps its title: it is its name)

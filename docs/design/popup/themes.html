@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup trong 11 bảng màu</title>
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<style>
+  /* a page, not the popup: panel.css for its tokens and type, its layout undone */
+  html, body { height: auto; overflow: auto; }
+  body { display: block; padding: 24px; background: var(--bg); }
+  h1 { margin: 0 0 4px; font-size: var(--fs-md); }
+  h2 { margin: 24px 0 4px; font-size: var(--fs-sm); }
+  p { max-width: 760px; margin: 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(4, 320px); gap: 24px; margin-top: 12px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 4px; font-weight: 600; }
+  figcaption code { margin-inline-start: 4px; font-weight: 400; color: var(--muted); }
+  iframe { display: block; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+  <h1>Popup trong 11 bảng màu</h1>
+  <p>Cùng một trang (page-light.html, đổi data-theme bằng ?theme=). "Hệ thống" (auto) là Sáng hoặc Tối nên không lặp lại.</p>
+  <h2>Khi mở popup: công tắc tắt, chế độ Debug</h2>
+  <div class="grid">
+      <figure><figcaption>Sáng (light) <code>light</code></figcaption><iframe src="page-light.html?theme=light" width="320" height="522" title="Sáng (light)"></iframe></figure>
+      <figure><figcaption>Tối (dark) <code>dark</code></figcaption><iframe src="page-light.html?theme=dark" width="320" height="522" title="Tối (dark)"></iframe></figure>
+      <figure><figcaption>GitHub Light <code>github-light</code></figcaption><iframe src="page-light.html?theme=github-light" width="320" height="522" title="GitHub Light"></iframe></figure>
+      <figure><figcaption>Solarized Light <code>solarized-light</code></figcaption><iframe src="page-light.html?theme=solarized-light" width="320" height="522" title="Solarized Light"></iframe></figure>
+      <figure><figcaption>GitHub Dark <code>github-dark</code></figcaption><iframe src="page-light.html?theme=github-dark" width="320" height="522" title="GitHub Dark"></iframe></figure>
+      <figure><figcaption>Dracula <code>dracula</code></figcaption><iframe src="page-light.html?theme=dracula" width="320" height="522" title="Dracula"></iframe></figure>
+      <figure><figcaption>Monokai <code>monokai</code></figcaption><iframe src="page-light.html?theme=monokai" width="320" height="522" title="Monokai"></iframe></figure>
+      <figure><figcaption>One Dark Pro <code>one-dark</code></figcaption><iframe src="page-light.html?theme=one-dark" width="320" height="522" title="One Dark Pro"></iframe></figure>
+      <figure><figcaption>Nord <code>nord</code></figcaption><iframe src="page-light.html?theme=nord" width="320" height="522" title="Nord"></iframe></figure>
+      <figure><figcaption>Solarized Dark <code>solarized-dark</code></figcaption><iframe src="page-light.html?theme=solarized-dark" width="320" height="522" title="Solarized Dark"></iframe></figure>
+      <figure><figcaption>Catppuccin Mocha <code>catppuccin</code></figcaption><iframe src="page-light.html?theme=catppuccin" width="320" height="522" title="Catppuccin Mocha"></iframe></figure>
+  </div>
+  <h2>Focus bằng bàn phím: vòng focus trên nút Giao diện và trên công tắc đang bật</h2>
+  <p>focused.html, cắt đến hết nhóm Cài đặt.</p>
+  <div class="grid">
+      <figure><figcaption>Sáng (light) <code>light</code></figcaption><iframe src="focused.html?theme=light" width="320" height="340" title="Sáng (light)"></iframe></figure>
+      <figure><figcaption>Tối (dark) <code>dark</code></figcaption><iframe src="focused.html?theme=dark" width="320" height="340" title="Tối (dark)"></iframe></figure>
+      <figure><figcaption>GitHub Light <code>github-light</code></figcaption><iframe src="focused.html?theme=github-light" width="320" height="340" title="GitHub Light"></iframe></figure>
+      <figure><figcaption>Solarized Light <code>solarized-light</code></figcaption><iframe src="focused.html?theme=solarized-light" width="320" height="340" title="Solarized Light"></iframe></figure>
+      <figure><figcaption>GitHub Dark <code>github-dark</code></figcaption><iframe src="focused.html?theme=github-dark" width="320" height="340" title="GitHub Dark"></iframe></figure>
+      <figure><figcaption>Dracula <code>dracula</code></figcaption><iframe src="focused.html?theme=dracula" width="320" height="340" title="Dracula"></iframe></figure>
+      <figure><figcaption>Monokai <code>monokai</code></figcaption><iframe src="focused.html?theme=monokai" width="320" height="340" title="Monokai"></iframe></figure>
+      <figure><figcaption>One Dark Pro <code>one-dark</code></figcaption><iframe src="focused.html?theme=one-dark" width="320" height="340" title="One Dark Pro"></iframe></figure>
+      <figure><figcaption>Nord <code>nord</code></figcaption><iframe src="focused.html?theme=nord" width="320" height="340" title="Nord"></iframe></figure>
+      <figure><figcaption>Solarized Dark <code>solarized-dark</code></figcaption><iframe src="focused.html?theme=solarized-dark" width="320" height="340" title="Solarized Dark"></iframe></figure>
+      <figure><figcaption>Catppuccin Mocha <code>catppuccin</code></figcaption><iframe src="focused.html?theme=catppuccin" width="320" height="340" title="Catppuccin Mocha"></iframe></figure>
+  </div>
+</body>
+</html>

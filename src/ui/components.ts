@@ -49,15 +49,16 @@ export function avatar(name: string): HTMLSpanElement {
 }
 
 /** A person as a button (its popover opened by the caller): initials, the name, `tags` (pills), `meta` muted (cut
- * first when short of room, and dropped on the narrow panel: whole in the tooltip), ▾. `label`: its accessible name. */
-export function identity(name: string, meta: string, tags: readonly Node[], label: string): HTMLButtonElement {
+ * first when short of room, and dropped on the narrow panel: whole in the tooltip), ▾. `say`: its accessible name from
+ * what it shows (the name, the pills, the facts), e.g. "User: %s". */
+export function identity(name: string, meta: string, tags: readonly Node[], say: (shown: string) => string): HTMLButtonElement {
   const r = tpl('identity', { button: HTMLButtonElement, avatar: HTMLSpanElement, name: HTMLSpanElement, meta: HTMLSpanElement }).refs;
   r.avatar.replaceWith(avatar(name));
   r.name.textContent = name;
   r.meta.textContent = meta;
   r.meta.before(...tags);
   r.button.title = [name, meta].filter(Boolean).join(' · ');
-  r.button.setAttribute('aria-label', label);
+  r.button.setAttribute('aria-label', say([name, ...tags.map((t) => t.textContent), meta].filter(Boolean).join(', ')));
   return r.button;
 }
 

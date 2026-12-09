@@ -1,0 +1,49 @@
+/* Record › Fields, phase 1 (docs/design/record-fields): only what the redesign adds to src/ui/panel.css or changes in it.
+   Tokens only; what moves into panel.css's "Record › Fields" block once agreed.
+   A field's row: its name and its value on the first line, the two things the eye looks for; under them its label, its
+   type and only the attributes that differ from Odoo's default for its kind, written as in Python (compute, related,
+   store=True / store=False, readonly / readonly=False, required, groups, recomputes N). Opened: the attributes too long
+   for that line (depends, related, the fields it recomputes, index, module), and the value whole only where the row cut
+   it. Values stay as fmtValue() writes them. */
+
+/* the value: as large as the name (12px, it was 11px): the row is for it. Narrow, at the line's end: the names down one
+   edge, the values down the other (it followed the name, the two read as one string); a long one starts under the name */
+.field-table .val { font-size: var(--fs-sm); }
+@container (max-width: 759.98px) {
+  .field-table .row > .value-cell > .val:not(.long) { text-align: end; }
+  [dir=rtl] .field-table .row > .value-cell > .val:not(.long) { text-align: left; } /* .val reads its own direction (plaintext): end would follow the value's */
+}
+
+/* the second line: always in sight, on the narrow panel too (it held the whole definition, so the narrow panel hid it
+   until the row opened); its pieces apart by a gap, no dot between them */
+@container (max-width: 759.98px) { .field-table > li:not(.open) > .meta { display: flex; } }
+.field-table > li > .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 2px; }
+.f-def { display: contents; }
+.f-type { display: inline-flex; align-items: baseline; gap: 4px; } /* the type's tag and, relational, its model: one piece */
+.f-rel, .f-mark { font-family: var(--mono); } /* a model, an attribute: identifiers */
+
+/* the open row: its attributes in the facts list, named as in Python (code font, no capital), at the second line's size:
+   the row's name and value stay what the eye finds first; the value's box first, when the row cut the value */
+.field-table > li > .detail { margin-top: 8px; }
+.field-table .detail > :is(.code, pre) { margin-bottom: 8px; }
+.field-facts { gap: 4px 16px; font-size: var(--fs-xs); }
+.field-facts dt { font-family: var(--mono); }
+.field-facts dt::first-letter { text-transform: none; }
+.field-facts dd { gap: 2px 12px; }
+.field-facts code { font-size: var(--fs-xs); }
+.field-facts dd.paths { flex-direction: column; } /* depends: a path a line */
+.field-facts .more { padding: 0 8px; font-size: var(--fs-xs); } /* "6 more": the rest of the names, on the same line */
+
+/* Wide (a table): Field (the name, its label under it) | Value | Definition (type, model, attributes). The same tracks in
+   every row and in the head that sticks in the filter bar; the value beside the name it belongs to. Opened, each part
+   under the column it details: the value's box under Value, the attributes under Definition. */
+@container (min-width: 760px) {
+  :is(.field-table > li:not([hidden]), .toolbar:has(~ .field-table) > .list-head) { grid-template-columns: min(25%, 280px) minmax(0, 1fr) minmax(0, 1fr); }
+  .field-table > li > .meta { display: contents; }
+  .field-table > li > .meta > .f-label { grid-area: 2 / 1; }
+  .field-table .value-cell { grid-area: 1 / 2 / 3; }
+  .field-table > li > .meta > .f-def { grid-area: 1 / 3 / 3; display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 4px 12px; }
+  .field-table > li.open > .detail { display: contents; }
+  .field-table .detail > :is(.code, pre) { grid-area: 3 / 2; justify-self: stretch; margin: 8px 0 0; }
+  .field-table .detail > .field-facts { grid-area: 3 / 3; margin-top: 8px; }
+}

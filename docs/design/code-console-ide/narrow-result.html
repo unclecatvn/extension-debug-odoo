@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code (IDE), narrow: a dry run and its result</title>
+<!-- Mockup (docs/design/code-console-ide): the Code tab as an IDE console, the built panel's shell as website/panel/index.html
+     has it, in English, sale.order #7 of Odoo 18. The panel's own stylesheet, then only what this proposal adds (redesign.css). -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><img src="../../../website/panel/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
+      <div id="status" class="context"><button type="button" class="copy model">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Reload Data"></button>
+      <span class="win-btns">
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Minimize"></button>
+      </span>
+    </div>
+    <nav class="tabs" role="tablist" aria-orientation="horizontal">
+      <button role="tab" data-tab="record" data-icon="record" aria-selected="false" tabindex="-1"><span>Record</span></button>
+      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
+      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
+      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
+      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Translations</span></button>
+      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
+      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menus</span></button>
+      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
+      <button role="tab" data-tab="code" data-icon="code" class="active" aria-selected="true" tabindex="0"><span>Code</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="code" class="tab active" role="tabpanel">
+      <div class="ide">
+        <div class="ide-editor">
+          <div class="ide-strip"><div class="ide-tabs" role="tablist" aria-label="Language"><button type="button" role="tab" class="ide-tab" aria-selected="true" title="Python: on the server, as a server action">console.py</button><button type="button" role="tab" class="ide-tab" aria-selected="false" tabindex="-1" title="JavaScript: in the page, over call_kw">console.js</button></div><div class="ide-acts"><button type="button" class="icon-btn" data-aside="snippets" data-icon="snippets" aria-pressed="false" title="Snippets: built-in and the ones you saved for this Odoo" aria-label="Snippets"></button><button type="button" class="icon-btn" data-aside="history" data-icon="history" aria-pressed="false" title="History: recent runs, restore code, save a run as a snippet" aria-label="History"></button><button type="button" class="icon-btn" data-aside="guide" data-icon="help" aria-pressed="false" title="Guide: available variables, recordset API, examples" aria-label="Guide"></button></div></div>
+        <div class="editor">
+          <div class="editor-body" data-lang="python" style="--digits: 2;"><pre class="hl" aria-hidden="true"><div><span class="tok-builtin">record</span>.<span class="tok-prop">order_line</span>.<span class="tok-fn">write</span>({<span class="tok-string">'discount'</span>: <span class="tok-number">10</span>})</div><div><span class="tok-kw">return</span> <span class="tok-builtin">record</span>.<span class="tok-fn">read</span>([<span class="tok-string">'amount_untaxed'</span>, <span class="tok-string">'amount_total'</span>])</div></pre><textarea class="code" rows="10" spellcheck="false" aria-label="Code">record.order_line.write({'discount': 10})
+return record.read(['amount_untaxed', 'amount_total'])</textarea></div>
+        </div>
+          <div class="ide-status"><span class="st pos" title="Line and column of the caret">Ln 2, Col 55</span><span class="st ctx" title="Runs on: record sale.order #7 (no records selected), as admin (uid 2)">sale.order #7</span><span class="st who" title="Runs as admin (uid 2): their access rights, record rules and companies apply.">admin (uid 2)</span><button type="button" class="icon-btn" data-icon="refresh" title="Read the selection again" aria-label="Read the selection again"></button><div class="run-split"><button type="button" class="btn primary" data-icon="play" title="Run (⌘/Ctrl+Enter)">Run · Dry run</button><button type="button" class="btn primary run-mode" aria-haspopup="menu" aria-expanded="false" aria-label="Mode: Dry run" title="Mode: Dry run" style="anchor-name: --run-mode"><span data-icon="chevron-down" aria-hidden="true"></span></button></div></div>
+        </div>
+        <div class="ide-panel" aria-live="polite">
+          <div class="ide-ptabs" role="tablist" aria-label="Result"><button type="button" role="tab" class="ide-ptab" aria-selected="true">Result</button></div>
+          <div class="ide-summary"><span class="sum ok" data-icon="check">1 row</span><span class="sum">65 ms</span><span class="sum" title="Dry run: the code really ran, then all its changes were rolled back.">rolled back</span><div class="value-tools"><div class="seg" role="radiogroup" aria-label="Show as"><button type="button" role="radio" aria-checked="true" class="on">Table</button><button type="button" role="radio" aria-checked="false">JSON</button></div><button type="button" class="chip" title="Copy as CSV, Markdown or JSON" aria-haspopup="menu" aria-expanded="false">Copy<span data-icon="chevron-down" aria-hidden="true"></span></button><button type="button" class="chip icon" data-icon="download" title="Download CSV" aria-label="Download CSV"></button></div></div>
+          <div class="value-box">
+            <div class="table-wrap">
+              <table class="result-table">
+                <thead><tr><th><span>id</span></th><th class="num" title="amount_total · float"><span>amount_total</span><span class="muted col-type"> float</span></th><th class="num" title="amount_untaxed · float"><span>amount_untaxed</span><span class="muted col-type"> float</span></th></tr></thead>
+                <tbody><tr><td><span class="num">7</span></td><td class="num"><span class="num">1,535.4</span></td><td class="num"><span class="num">1,535.4</span></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

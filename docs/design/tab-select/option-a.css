@@ -1,0 +1,35 @@
+/* Option A: the open tab is a tab of the page it opens. It takes the content's own colour (--surface), square, and runs
+   to the column's end, where the column's rule stops: the tab and the page are one piece, as an editor's file tab is one
+   with its file. Its three free sides are the shell's own rule (--line); no tint, no stripe. Its name in --fg 600, its
+   icon in --accent (the one mark that measures 3:1, see the gallery).
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the wide sidebar's .tabs border-inline-end, the
+   rail's main border-inline-start. The strip (under 480px) keeps its own rule, as today. */
+
+/* :root, beside --stripe: the column's rule is now an inset shadow (the open tab can cover it); its side flips right to left */
+:root { --rule-x: -1px; }
+:root[dir=rtl] { --rule-x: 1px; }
+
+@media (min-width: 480px) {
+  /* the rail and the sidebar: the column's rule drawn under the tabs, at the column's end */
+  .tabs { box-shadow: inset var(--rule-x) 0 var(--line); }
+  .tabs button { border-radius: 0; }
+  .tabs button.active { background: var(--surface);
+    box-shadow: inset 0 1px var(--line), inset 0 -1px var(--line), inset calc(-1 * var(--rule-x)) 0 var(--line); }
+}
+
+/* the rail (480px to 899px): every tab from 4px in to the column's end (the open one meets the content); the rule moves
+   from <main>'s side into the column, its toggle's cell drawing it too */
+@media (min-width: 480px) and (max-width: 899.98px) {
+  main { border-inline-start: 0; }
+  body::before { content: ''; grid-area: fold; box-shadow: inset var(--rule-x) 0 var(--line); }
+  .tabs { align-items: stretch; padding-inline: 4px 0; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 4px; } /* 64px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+
+/* the sidebar (900px and up): every tab from 8px in to the column's end; the rule no longer a border */
+@media (min-width: 900px) {
+  .tabs { padding-inline: 8px 0; border-inline-end: 0; }
+}

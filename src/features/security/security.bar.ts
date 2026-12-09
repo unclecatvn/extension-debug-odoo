@@ -13,6 +13,7 @@ import { popoverButton } from '../../ui/menu.ts';
 import { searchField } from '../../ui/search.ts';
 import { tip } from '../../ui/tooltip.ts';
 import { groupGraph, writeGroups, type Simulated } from './security.data.ts';
+import { shortError } from './security.logic.ts';
 import { afterWrite, stopTrying, type Person, type SecurityCtx } from './security.state.ts';
 import { errBoxTo, loginAs, modeLabel, personTags, tpl, userSearch } from './security.ui.ts';
 import { confirmAction } from '../../ui/dialog.ts';
@@ -26,11 +27,17 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
   const r = tpl('bar', { bar: HTMLDivElement, user: HTMLDivElement, wait: HTMLSpanElement, companies: HTMLDivElement, compare: HTMLDivElement }).refs;
   const out = box();
-  const focusOn = (slot: Slot, el: HTMLElement) => { if (refocus === slot && r.bar.isConnected) { refocus = null; el.focus(); } };
+  const want = refocus; // this draw's: none left over for a later one
+  refocus = null;
+  const focusOn = (el: HTMLElement, ...slots: Slot[]) => { if (want && slots.includes(want) && el.isConnected) el.focus(); };
+  const slots = { user: r.user, companies: r.companies, compare: r.compare };
+  /** The slot holding the focus (its popover is in it): the focus goes back to its button once the bar is drawn again. */
+  const held = () => (Object.keys(slots) as Slot[]).find((k) => slots[k].contains(document.activeElement)) ?? null;
   const remember = (p: Person) => { s.recent = [p, ...s.recent.filter((x) => x.id !== p.id)].slice(0, 5); };
   const fresh = () => { s.tried.clear(); s.baseline = null; s.companies = null; }; // another user: nothing tried, their own companies
 
-  // the user
+  // the user: their button opening the picker, then for someone else ↗ and ✕. Not read (deleted since Recent kept them,
+  // no rights to read them): their id and why, the picker and ✕ still there
   const pickUser = (p: Person) => {
     remember(p);
     s.uid = p.id;
@@ -39,65 +46,62 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     refocus = 'user';
     c.rerender();
   };
-  void c.sim.then(async (sim) => {
-    if (r.bar.isConnected) setActingAs(sim.isMe ? null : sim.user.name); // the header says it too, whatever the tab; not for a draw already replaced
-    const u = sim.user;
-    const meta = plural(sim.groupIds.size, N_('%s · #%s · %s group'), N_('%s · #%s · %s groups'), u.login, u.id, sim.groupIds.size);
-    const tags = [
-      sim.isMe && pill(_t('me'), 'accent'),
-      sim.superuser && pill(_t('superuser'), 'err'),
-      ...personTags({ kind: u.share ? (sim.has('base.group_public') ? 'public' : 'portal') : '', active: u.active }),
-    ].filter((x): x is HTMLSpanElement => !!x);
-    const who = identity(u.name, meta, tags, _t('User: %s', `${u.name}, ${meta}`));
-    if (!sim.isMe) who.classList.add('acting'); // someone else: the colour of the header's "as X"
-    const pop = userPop(c, _t('Simulate a user'), _t('Search a user'), () => s.recent.filter((p) => p.id !== u.id), pickUser);
+  const userSlot = async (who: HTMLButtonElement, sim: Simulated | null) => {
+    const pop = userPop(c, _t('Simulate a user'), _t('Search a user'), () => s.recent.filter((p) => p.id !== (sim?.user.id ?? s.uid)), pickUser);
     popoverButton(who, pop.pop, pop.focus);
     r.wait.replaceWith(who, pop.pop);
-    if (!sim.isMe && u.active) r.user.append(loginAs(u.name, u.login, (await sessionInfo()).db, c.page.url, out));
-    if (!sim.isMe) r.user.append(iconButton('close', _t('Back to my user'), () => {
+    if (sim && !sim.isMe && sim.user.active) r.user.append(loginAs(sim.user.name, sim.user.login, (await sessionInfo()).db, c.page.url, out));
+    if (sim ? !sim.isMe : s.uid != null) r.user.append(iconButton('close', _t('Back to my user'), () => {
+      if (s.compare === s.uid) s.compare = null;
       s.uid = null;
-      if (s.compare === sim.user.id) s.compare = null;
       fresh();
       refocus = 'user';
       c.rerender();
     }));
-    companies(r.companies, sim, c, focusOn);
-    focusOn('user', who);
-  }, () => { if (r.bar.isConnected) setActingAs(null); });
+  };
+  void c.sim.then(async (sim) => {
+    if (r.bar.isConnected) setActingAs(sim.isMe ? null : sim.user.name); // the header says it too, whatever the tab; not for a draw already replaced
+    const who = person(sim, (shown) => _t('User: %s', shown));
+    if (!sim.isMe) who.classList.add('acting'); // someone else: the colour of the header's "as X"
+    await userSlot(who, sim);
+    companies(r.companies, sim, focusOn, (ids) => { s.companies = ids; refocus = held(); c.rerender(); });
+    focusOn(who, 'user');
+  }, async (e: unknown) => {
+    if (r.bar.isConnected) setActingAs(null);
+    const who = unread(s.uid, e, (shown) => _t('User: %s', shown));
+    await userSlot(who, null);
+    focusOn(who, 'user', 'companies'); // the companies not drawn: on the user
+  });
 
-  // the user compared
-  const pickOther = (p: Person) => {
-    void c.sim.then((sim) => {
-      if (p.id === sim.user.id) return; // not compared with themselves
+  // the user compared, once the user simulated is known (never offered to compare with themselves). Not read: their id
+  // and why, the picker and ✕
+  void c.sim.catch(() => null).then(async (sim) => {
+    const simId = sim?.user.id ?? s.uid;
+    const pop = userPop(c, _t('Compare with a user'), _t('Search a user to compare'), () => s.recent.filter((p) => p.id !== s.compare && p.id !== simId), (p) => {
+      if (p.id === simId) return; // not compared with themselves
       remember(p);
       s.compare = p.id;
       refocus = 'compare';
       c.rerender();
     });
-  };
-  const comparePop = () => userPop(c, _t('Compare with a user'), _t('Search a user to compare'), () => s.recent.filter((p) => p.id !== s.compare && p.id !== (s.uid ?? -1)), pickOther);
-  if (c.other) {
-    void c.other.then(async (o) => {
-      const u = o.user;
-      const meta = plural(o.groupIds.size, N_('%s · #%s · %s group'), N_('%s · #%s · %s groups'), u.login, u.id, o.groupIds.size);
-      const tags = [o.isMe && pill(_t('me'), 'accent'), o.superuser && pill(_t('superuser'), 'err'),
-        ...personTags({ kind: u.share ? (o.has('base.group_public') ? 'public' : 'portal') : '', active: u.active })].filter((x): x is HTMLSpanElement => !!x);
-      const who = identity(u.name, meta, tags, _t('Compare with: %s', `${u.name}, ${meta}`));
-      const pop = comparePop();
-      popoverButton(who, pop.pop, pop.focus);
-      r.compare.append(who, pop.pop);
-      if (!o.isMe && u.active) r.compare.append(loginAs(u.name, u.login, (await sessionInfo()).db, c.page.url, out));
-      r.compare.append(iconButton('close', _t('Stop comparing'), () => { s.compare = null; refocus = 'compare'; c.rerender(); }));
-      focusOn('compare', who);
-    }, () => {});
-  } else {
-    const { button: choose } = tpl('ctx-choose', { button: HTMLButtonElement }).refs;
-    choose.setAttribute('aria-label', _t('Compare with: choose a user'));
-    const pop = comparePop();
-    popoverButton(choose, pop.pop, pop.focus);
-    r.compare.append(choose, pop.pop);
-    queueMicrotask(() => focusOn('compare', choose)); // once the bar is in the tab (drawn now, in it right after)
-  }
+    if (!c.other) {
+      const { button: choose } = tpl('ctx-choose', { button: HTMLButtonElement }).refs;
+      choose.setAttribute('aria-label', _t('Compare with: choose a user'));
+      popoverButton(choose, pop.pop, pop.focus);
+      r.compare.append(choose, pop.pop);
+      focusOn(choose, 'compare');
+      return;
+    }
+    let why: unknown;
+    const o = await c.other.catch((e: unknown) => { why = e; return null; });
+    const say = (shown: string) => _t('Compare with: %s', shown);
+    const who = o ? person(o, say) : unread(s.compare, why, say);
+    popoverButton(who, pop.pop, pop.focus);
+    r.compare.append(who, pop.pop);
+    if (o && !o.isMe && o.user.active) r.compare.append(loginAs(o.user.name, o.user.login, (await sessionInfo()).db, c.page.url, out));
+    r.compare.append(iconButton('close', _t('Stop comparing'), () => { s.compare = null; refocus = 'compare'; c.rerender(); }));
+    focusOn(who, 'compare');
+  });
 
   parent.append(r.bar);
   void c.sim.then(async (sim) => {
@@ -106,6 +110,22 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     if (applied) r.bar.append(applied);
     r.bar.append(out);
   }, () => {});
+}
+
+/** A user that couldn't be read, as a slot's value: #id (`null`: yourself), why muted after it (the view says it whole). */
+const unread = (id: number | null, e: unknown, say: (shown: string) => string) =>
+  identity(id == null ? _t('me') : `#${id}`, shortError((e as Error | null)?.message ?? String(e)), [], say);
+
+/** A user read, as a slot's value (identity()): the name, the pills (me, superuser, portal or public, archived), login ·
+ * #id · N groups; `say` names the button from what it shows. */
+function person(sim: Simulated, say: (shown: string) => string): HTMLButtonElement {
+  const u = sim.user;
+  const tags = [
+    sim.isMe && pill(_t('me'), 'accent'),
+    sim.superuser && pill(_t('superuser'), 'err'),
+    ...personTags({ kind: u.share ? (sim.has('base.group_public') ? 'public' : 'portal') : '', active: u.active }),
+  ].filter((x): x is HTMLSpanElement => !!x);
+  return identity(u.name, plural(sim.groupIds.size, N_('%s · #%s · %s group'), N_('%s · #%s · %s groups'), u.login, u.id, sim.groupIds.size), tags, say);
 }
 
 function iconButton(icon: string, label: string, onClick: () => void): HTMLButtonElement {
@@ -132,9 +152,9 @@ function userPop(c: SecurityCtx, label: string, placeholder: string, recent: () 
 }
 
 /** The companies on, as in the user's switcher: ★ the current one (the first on), +N the others. Their picker as
- * Odoo's: a box puts one on or off, a name switches to it at once (it becomes the current one); the ticks apply when the
- * picker closes, one redraw for all of them. The last one on stays. One company: its name, no button. */
-function companies(slot: HTMLElement, sim: Simulated, c: SecurityCtx, focusOn: (slot: Slot, el: HTMLElement) => void) {
+ * Odoo's: a box puts one on or off, a name switches to it at once (it becomes the current one); the ticks `apply` when
+ * the picker closes, one redraw for all of them. The last one on stays. One company: its name, no button. */
+function companies(slot: HTMLElement, sim: Simulated, focusOn: (el: HTMLElement, slot: Slot) => void, apply: (ids: number[]) => void) {
   const ids = sim.user.company_ids;
   if (!ids.length) return;
   slot.hidden = false;
@@ -207,15 +227,12 @@ function companies(slot: HTMLElement, sim: Simulated, c: SecurityCtx, focusOn: (
     staged = [...sim.companies];
     draw();
   });
-  p.pop.addEventListener('toggle', (e) => {
-    if ((e as ToggleEvent).newState !== 'closed' || staged.join() === sim.companies.join()) return;
-    c.s.companies = staged;
-    refocus = 'companies';
-    c.rerender();
+  p.pop.addEventListener('toggle', (e) => { // run after the click that closed it: if that click drew the bar again (✕, another user), the ticks went with it
+    if ((e as ToggleEvent).newState === 'closed' && p.pop.isConnected && staged.join() !== sim.companies.join()) apply(staged);
   });
   popoverButton(b.button, p.pop, () => (filter ?? rows.find((row) => row.id === staged[0])?.box)?.focus());
   slot.append(b.button, p.pop);
-  focusOn('companies', b.button);
+  focusOn(b.button, 'companies');
 }
 
 async function tryBar(sim: Simulated, c: SecurityCtx, out: HTMLElement) {

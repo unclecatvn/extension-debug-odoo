@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record, danh sách field: thiết kế lại, giai đoạn 1</title>
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<style>
+  /* the gallery is a page, not the panel: panel.css for its tokens and type, its layout undone */
+  html, body { height: auto; overflow: auto; }
+  body { display: block; padding: 24px 32px 48px; background: var(--bg); }
+  h1 { margin: 0 0 8px; font-size: var(--fs-md); }
+  h2 { margin: 0 0 6px; font-size: var(--fs-sm); }
+  h2 a { margin-inline-start: 8px; font-weight: 400; color: var(--accent); }
+  p { max-width: 720px; margin: 0 0 6px; color: var(--fg); }
+  .row-of { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; margin-top: 24px; }
+  .narrow { width: 422px; }
+  .wide { margin-top: 32px; }
+  iframe { display: block; margin-top: 8px; border: 1px solid var(--line); background: var(--surface); }
+  .today img { display: block; margin-top: 8px; border: 1px solid var(--line); }
+  table { width: auto; max-width: 1100px; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); }
+  td code, p code { font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+  <h1>Record, danh sách field: thiết kế lại, giai đoạn 1</h1>
+  <p>Mỗi dòng trả lời theo thứ tự: giá trị bây giờ là gì, vì sao (compute, related, store), ai xem được (groups), đổi nó thì field nào bị tính lại, định nghĩa ở module nào. Hai điều đầu luôn nhìn thấy, phần còn lại khi mở dòng.</p>
+  <p>Mockup dùng đúng panel.css của extension cộng thêm redesign.css (chỉ phần thêm hoặc sửa). Dữ liệu: sale.order 7, Odoo 18. Giá trị in đúng như fmtValue() hôm nay; thanh lọc giữ như hôm nay. Ngoài phạm vi: cách viết giá trị (giai đoạn 2), bộ lọc mới (giai đoạn 3).</p>
+  <div class="row-of">
+    <section class="narrow">
+    <h2>Panel hẹp, danh sách đóng <a href="narrow-list.html"><code>narrow-list.html</code></a> <a href="shots/narrow-list.png">png</a></h2>
+    <p>Dòng 1 chỉ còn tên field và giá trị. Giá trị nằm ở cuối dòng và to bằng tên (trước đây 11px, đứng ngay sau tag kiểu nên đọc như một chuỗi).</p>
+    <p>Dòng 2 luôn hiện, cả khi chưa mở: nhãn, kiểu, rồi chỉ các thuộc tính khác mặc định, viết như trong Python: <code>compute</code>, <code>related</code>, <code>store=False</code>, <code>readonly</code>, <code>required</code>, <code>recomputes 10</code>. Không còn in stored, module, danh sách depends hay tên các field bị tính lại.</p>
+    <p>groups hiện một lần, bằng xmlid trong tag khoá; tên nhóm hiện khi rê chuột.</p>
+    <p>Ví dụ: <code>activity_exception_icon</code> còn Icon, char, compute. <code>activity_ids</code> còn one2many, mail.activity, base.group_user, recomputes 10.</p>
+    <iframe src="narrow-list.html" width="420" height="939" title="Panel hẹp, danh sách đóng"></iframe>
+  </section>
+    <section class="narrow">
+    <h2>amount_total đang mở <a href="narrow-computed-open.html"><code>narrow-computed-open.html</code></a> <a href="shots/narrow-computed-open.png">png</a></h2>
+    <p>Mở dòng không in lại giá trị: 1706 chỉ ở dòng 1 (trước đây hộp JSON in lại 1706).</p>
+    <p>Phần mở là các thuộc tính dài: <code>depends</code> mỗi đường dẫn một dòng, <code>recomputes</code>, <code>module</code>. <code>index</code> chỉ hiện khi field có index.</p>
+    <p>Chữ ở phần mở cỡ 11px như dòng 2, để tên và giá trị vẫn là thứ nhìn thấy trước.</p>
+    <iframe src="narrow-computed-open.html" width="420" height="802" title="amount_total đang mở"></iframe>
+  </section>
+    <section class="narrow">
+    <h2>activity_ids đang mở <a href="narrow-relational-open.html"><code>narrow-relational-open.html</code></a> <a href="shots/narrow-relational-open.png">png</a></h2>
+    <p>Giá trị [22] in như hôm nay và đủ trên dòng, nên không có hộp giá trị.</p>
+    <p><code>recomputes</code> hiện 3 tên đầu và nút thêm 7 (trước đây cả 10 tên nằm trong dòng mô tả).</p>
+    <p>groups không lặp lại ở phần mở: tag khoá ở dòng 2 đã nói.</p>
+    <iframe src="narrow-relational-open.html" width="420" height="1091" title="activity_ids đang mở"></iframe>
+  </section>
+    <section class="narrow">
+    <h2>note đang mở <a href="narrow-long-value-open.html"><code>narrow-long-value-open.html</code></a> <a href="shots/narrow-long-value-open.png">png</a></h2>
+    <p>Loại dòng duy nhất có hộp giá trị: dòng đã cắt giá trị ở 3 dòng, nên khi mở mới hiện đủ, html dạng code.</p>
+    <p>Quy tắc: hộp giá trị chỉ hiện khi dòng đã cắt giá trị (text dài, html dài, hơn 20 id, json). Giá trị ngắn không bao giờ in hai lần.</p>
+    <iframe src="narrow-long-value-open.html" width="420" height="782" title="note đang mở"></iframe>
+  </section>
+    <section class="narrow">
+    <h2>Panel hẹp, giao diện tối <a href="narrow-list-dark.html"><code>narrow-list-dark.html</code></a> <a href="shots/narrow-list-dark.png">png</a></h2>
+    <p>Cùng màn hình đầu, data-theme dark. Chỉ dùng token của panel.css, không thêm màu nào.</p>
+    <iframe src="narrow-list-dark.html" width="420" height="939" title="Panel hẹp, giao diện tối"></iframe>
+  </section>
+  </div>
+  <section class="wide">
+    <h2>Panel rộng, bảng field <a href="wide-table.html"><code>wide-table.html</code></a> <a href="shots/wide-table.png">png</a></h2>
+    <p>Ba cột thay cho bốn: Field (tên, nhãn ở dưới), Giá trị, Định nghĩa (kiểu, model, thuộc tính khác mặc định).</p>
+    <p>Giá trị đứng ngay sau tên. Cột Kiểu riêng bỏ đi: tag kiểu mở đầu cột Định nghĩa, nên các kiểu vẫn thẳng một cột.</p>
+    <p>Đầu bảng vẫn dính trong thanh lọc, cùng độ rộng cột với các dòng.</p>
+    <iframe src="wide-table.html" width="1440" height="937" title="Panel rộng, bảng field"></iframe>
+  </section>
+  <section class="wide">
+    <h2>Panel rộng, amount_total đang mở <a href="wide-row-open.html"><code>wide-row-open.html</code></a> <a href="shots/wide-row-open.png">png</a></h2>
+    <p>Phần mở nằm dưới đúng cột nó giải thích: thuộc tính dưới cột Định nghĩa, hộp giá trị (khi giá trị bị cắt) dưới cột Giá trị.</p>
+    <p>Trước đây cả khối nằm dưới cột Giá trị và in lại 1706.</p>
+    <iframe src="wide-row-open.html" width="1440" height="745" title="Panel rộng, amount_total đang mở"></iframe>
+  </section>
+  <section class="wide">
+    <h2>Panel rộng, giao diện tối <a href="wide-table-dark.html"><code>wide-table-dark.html</code></a> <a href="shots/wide-table-dark.png">png</a></h2>
+    <p>Cùng bảng rộng, data-theme dark.</p>
+    <iframe src="wide-table-dark.html" width="1440" height="937" title="Panel rộng, giao diện tối"></iframe>
+  </section>
+  <section class="wide today">
+    <h2>Hôm nay, để so sánh (ảnh của website, tiếng Anh)</h2>
+    <div class="row-of">
+      <img src="../../../website/screenshots/card-record.png" width="420" alt="Panel hẹp hôm nay: amount_total đang mở">
+      <img src="../../../website/screenshots/full-record.png" width="960" alt="Panel rộng hôm nay: bảng field bốn cột">
+    </div>
+  </section>
+  <section class="wide">
+    <h2>Chữ mới</h2>
+    <table>
+      <thead><tr><th>msgid (tiếng Anh)</th><th>Tiếng Việt</th><th>Dùng ở đâu</th></tr></thead>
+      <tbody>
+        <tr><td><code>%s more</code></td><td>thêm %s</td><td>Nút cuối danh sách recomputes khi có hơn 3 tên. Chữ duy nhất cần dịch.</td></tr>
+        <tr><td><code>compute, related, store=True, store=False, readonly, readonly=False, required</code></td><td>giữ nguyên</td><td>Thuộc tính trên dòng 2: tên thuộc tính trong Python, là code, không qua _t() (như chip groups hôm nay).</td></tr>
+        <tr><td><code>recomputes %s</code></td><td>giữ nguyên</td><td>Số field được tính lại khi field này đổi. Chọn recomputes, không dùng triggers.</td></tr>
+        <tr><td><code>depends, related, recomputes, index, module</code></td><td>giữ nguyên</td><td>Nhãn ở phần mở, cũng là tên thuộc tính.</td></tr>
+        <tr><td><code>True</code></td><td>giữ nguyên</td><td>Giá trị của index ở phần mở.</td></tr>
+      </tbody>
+    </table>
+    <p>Các chữ khác đã có trong static/i18n/vi.po: Field, Giá trị, Định nghĩa, Lọc field, Stored, Computed, Quan hệ, Bắt buộc, Copy dạng JSON, %s/%s field.</p>
+  </section>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* Toolbar popup and options page (docs/design/popup): only what the redesign adds to src/ui/panel.css or changes in it.
+   Tokens only; it replaces panel.css's "toolbar popup + options page" block once agreed (.pop-section, .pop-label,
+   .pop-select as a native select, .pop-check, .popup .one-line, .popup .info, #shortcuts and .shortcut go with it).
+   The popup is a short settings sheet, not the panel: groups of rows, each group a block of the surface on the canvas,
+   8px corners, a hairline between its rows, its title over it as a muted caption. One edge for every text: 24px from the
+   popup's side (the block 12px in, its rows 12px in again); the header and the blocks' own sides on the 12px edge. */
+
+/* the canvas, the blocks on it; the header a bar of the surface, as the panel's header line */
+body.popup { padding: 0 0 12px; background: var(--bg); }
+.popup .pop-head { min-height: 40px; padding: 8px 12px; gap: 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.popup .pop-head > #version { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+
+/* a group: its caption (and at its end the group's one action: Shortcuts' Change), then its block */
+.pop-group { margin: 12px 12px 0; }
+.pop-group-head { display: flex; align-items: center; gap: 8px; min-height: 24px; padding-inline: 12px 8px; }
+.pop-group-head > h2 { flex: 1; margin: 0; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.pop-card { margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: clip; }
+.pop-card > * + * { border-top: 1px solid var(--line); }
+
+/* a row: what it is at the start, its control or value at the end; 40px, a 28px control in it */
+.pop-row { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 12px; margin: 0; font-size: var(--fs-sm); }
+.pop-row > :first-child { flex: 1; min-width: 0; }
+label.pop-row { cursor: pointer; transition: background-color 150ms; } /* the whole row is the switch's label: a target as wide as the popup */
+label.pop-row:hover { background: var(--hover); }
+
+/* This page: the host on its own line (the block's title), under it the Odoo version's tag and the database, cut with …
+   (the whole value in its tooltip); the debug mode the whole width under them */
+.pop-site { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; padding: 12px; }
+.pop-site::before { grid-area: 1 / 1; --ic: 14px; color: var(--muted); } /* globe, in a column of its own: the line under the host starts under its text */
+.pop-host { grid-area: 1 / 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md); font-weight: 600; }
+.pop-meta { grid-area: 2 / 2; display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); font-size: var(--fs-xs); }
+.pop-meta > .pill { flex: none; unicode-bidi: isolate; }
+.pop-db { display: flex; align-items: center; gap: 4px; min-width: 0; --ic: 12px; }
+.pop-db > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
+[dir=rtl] .pop-host { direction: ltr; text-align: end; } /* a host is read left to right, cut at its end, on the start side */
+.pop-row > .seg { flex: 1; }
+.popup .pop-row > .seg button { min-height: 28px; }
+
+/* a switch (Keep it on): a checkbox with role=switch drawn by CSS. Off: a sunken track, its edge --border (3:1), the knob
+   --muted; on: the track --accent, the knob --on-accent. The knob slides to the end (the left, right to left); the ring
+   sits 2px off the track, so it shows on the accent too */
+.popup input[role=switch] { --knob: 12px; appearance: none; position: relative; flex: none; width: 32px; height: 20px; margin: 0; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); cursor: pointer; vertical-align: middle; transition: background-color 150ms, border-color 150ms; }
+.popup input[role=switch]::before { content: ''; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 999px;
+  background: var(--muted); transition: translate 150ms, background-color 150ms; }
+.popup input[role=switch]:checked { background: var(--accent); border-color: var(--accent); }
+.popup input[role=switch]:checked::before { background: var(--on-accent); translate: var(--knob) 0; }
+[dir=rtl] .popup input[role=switch] { --knob: -12px; }
+.popup input[role=switch]:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .popup input[role=switch]::before { transition: none; } }
+
+/* a select: a menu button (ui/menu.ts → menuButton), the value chosen and a chevron; its list the panel's .menu (radio
+   items, the ✓ at the end). The two of Settings the same width, so their values start on one edge */
+.pop-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; flex: none; width: 50%; min-height: 28px; padding-block: 4px; padding-inline: 8px 6px;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); font-size: var(--fs-sm); font-weight: 400; text-align: start;
+  transition: background-color 150ms, border-color 150ms; }
+.pop-select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pop-select::before { order: 1; --ic: 14px; color: var(--muted); } /* chevron-down, after the value */
+.pop-select:is(:hover, [aria-expanded=true]) { background: var(--hover); border-color: var(--border); }
+/* The popup is a window as tall as its content: a menu cannot hang out of it (the top layer does not grow the window).
+   Under its button, else over it, else centred on its button over the rows, as a macOS pop-up button opens (the
+   theme's list, 12 items, lands there on an Odoo page), shifted to stay inside the popup; taller than the popup, it
+   scrolls, its separators kept (a flex item of 1px would shrink to nothing: .menu needs the same in panel.css). */
+body.popup .menu { max-height: calc(100vh - 16px); overflow-y: auto; position-try-fallbacks: flip-block, --pop-on-button; }
+body.popup .menu > * { flex: none; }
+@position-try --pop-on-button { position-area: span-all span-inline-start; align-self: anchor-center; margin: 0; }
+
+/* Shortcuts: a row per command, its keys as caps (the ⌥ ⇧ of macOS, Alt Shift elsewhere: the shortcut split on "+"),
+   left to right in every language; one not set says so in words. Change: a quiet link, the new tab's arrow after it */
+.pop-keys > .pop-row { min-height: 32px; padding-block: 4px; } /* read, not set here: denser than the rows of controls */
+.pop-keys dd { flex: none; margin: 0; color: var(--muted); }
+kbd.pop-combo { display: inline-flex; gap: 4px; font: inherit; }
+kbd.pop-combo > kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); box-shadow: inset 0 -1px 0 var(--line); color: var(--fg); font: var(--fs-sm)/var(--lh) var(--font); }
+.pop-link { display: inline-flex; align-items: center; min-height: 24px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--accent); font-size: var(--fs-sm); }
+.pop-link:hover { text-decoration: underline; }
+
+/* the tip: one muted line under the blocks, its text on the rows' edge, after the info mark */
+.pop-tip { display: flex; align-items: flex-start; gap: 6px; margin: 12px 24px 0; color: var(--muted); font-size: var(--fs-xs); }
+.pop-tip::before { --ic: 12px; margin-top: 2px; }
+
+/* variant (with-open-panel.html): Open Panel, the popup's one primary action, the whole width under the host */
+.pop-site > .btn.primary { grid-area: 3 / 1 / auto / -1; display: flex; align-items: center; justify-content: center; min-height: 32px; margin-top: 12px; }

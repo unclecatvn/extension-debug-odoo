@@ -102,7 +102,7 @@ Layering (scripts/check-imports.ts): features → ui → i18n; the popover helpe
 
 - Wide (≥ 900px), every Security view: the bar is one line, 40px, whatever is set; the three facts (user, companies with +N, compared user) are on it without opening anything; at 1440 nothing is cut for the demo's names, at 1100 the meta is cut first, the names never.
 - Changing one thing never moves the table: every edit happens in a popover over the content.
-- Keyboard: Tab reaches User, (↗, ✕), Companies, Compare (↗, ✕) in order; Enter, Space or ↓ opens a popover with the focus in its search or on its first row; ↑ ↓ move, Enter picks, Esc closes and returns the focus to its button; in the companies picker Space ticks, Enter on a name switches to it.
+- Keyboard: Tab reaches User, (↗, ✕), Companies, Compare (↗, ✕) in order; Enter or Space opens a popover with the focus in its search or on its first row; ↑ ↓ move, Enter picks, Esc closes and returns the focus to its button; in the companies picker Space ticks, Enter on a name switches to it.
 - ARIA: each slot button has `aria-haspopup="dialog"` and `aria-expanded`; each popover is a named dialog; the pick is the existing combobox; each company row is a checkbox named "On: X" and a button "Switch to X" with `aria-pressed` on the current one; ✕ and ↗ have names.
 - Companies: ticks apply once on close (one re-render, checked by counting `c.rerender()` calls); a name applies at once; the last company cannot be unticked; a one-company user shows the name as text; ★ and +N match `sim.companies`.
 - Someone else simulated: the identity is tinted `--warn-soft` like the header's "as X"; ✕ returns to yourself in one click and clears "as X" in the header; ↗ opens the incognito login (active users only).

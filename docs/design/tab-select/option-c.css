@@ -1,0 +1,25 @@
+/* Option C: a quiet neutral row. The open tab is a square row the column's whole width, one neutral step darker (or
+   lighter, in a dark theme) than the column: --fg mixed in, 12% where --hover takes 5%. Its name in --fg 600, its icon in the
+   text's colour: no accent in the column. The pointer over another tab: --hover, the same row, a lighter step.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before), the column's padding and the tabs' radius.
+   The strip (under 480px) keeps its own rule. */
+
+/* :root, beside --hover: the selected row's step (see-through, so the same on --bg in every theme) */
+:root { --select: color-mix(in srgb, var(--fg) 12%, transparent); }
+
+@media (min-width: 480px) {
+  .tabs button { border-radius: 0; }
+  .tabs button.active { background: var(--select); box-shadow: none; }
+  .tabs button.active::before { background: currentColor; }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  .tabs { align-items: stretch; }
+  .tabs button, body:has(#rail-toggle[aria-pressed=true]) .tabs button { width: auto; padding-inline: 6px; } /* 68px: the name's 56px, as today */
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { padding-inline: 0; }
+  .tabs button { padding-inline: 16px; } /* the icon where it was: 16px from the side, under the brand's mark */
+}

@@ -1,0 +1,19 @@
+/* Option B: type and a line, nothing filled. The open tab's name in --fg 600 and its icon in --accent, on the column's
+   own colour; a 2px line of --accent on the column's outer edge, the tab's whole height, square (an editor's activity
+   bar). The others --muted; the pointer over one: --hover, as today.
+   Replaces in src/ui/panel.css: .tabs button.active (and its ::before). The open tab never has a dot (index.ts → flag:
+   opening a tab clears it), so its ::after is free to draw the line. The strip (under 480px) keeps its own rule. */
+
+@media (min-width: 480px) {
+  .tabs { --edge: -4px; } /* from a tab to the column's outer edge: the rail's 60px tab in its 68px column (36px in 44px, names hidden) */
+  .tabs button.active { background: none; box-shadow: none; }
+  .tabs button.active::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--edge); width: 2px; background: var(--accent); }
+}
+@media (min-width: 480px) and (max-width: 899.98px) {
+  /* the rail breaks a name over two lines: in 600 some break elsewhere (es Seguridad, id Keamanan, pt Segurança, Traduções),
+     the tab grows and every tab under it moves (today too). Here the open name keeps 400: its other marks say it */
+  .tabs button.active { font-weight: 400; }
+}
+@media (min-width: 900px) {
+  .tabs { --edge: -8px; } /* the sidebar's padding */
+}

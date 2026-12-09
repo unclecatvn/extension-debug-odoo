@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup của thanh công cụ: thiết kế lại</title>
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<style>
+  /* the gallery is a page, not the popup: panel.css for its tokens and type, its layout undone */
+  html, body { height: auto; overflow: auto; }
+  body { display: block; padding: 24px 32px 48px; background: var(--bg); }
+  h1 { margin: 0 0 8px; font-size: var(--fs-md); }
+  h2 { margin: 0 0 6px; font-size: var(--fs-sm); }
+  h2 a { margin-inline-start: 8px; font-weight: 400; color: var(--accent); }
+  p, li { max-width: 760px; margin: 0 0 6px; color: var(--fg); }
+  ul { margin: 0 0 6px; padding-inline-start: 16px; }
+  .row-of { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; margin-top: 24px; }
+  .state { width: 340px; }
+  .state p { max-width: 340px; }
+  .wide { margin-top: 32px; }
+  iframe, .shot { display: block; margin-top: 8px; border: 1px solid var(--line); background: var(--bg); }
+  table { width: auto; max-width: 1200px; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-collapse: collapse; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+  th { font-size: var(--fs-xs); color: var(--muted); }
+  td code, p code, li code { font-size: var(--fs-sm); }
+  td[lang=ar] { direction: rtl; }
+  .state.variant { width: 374px; padding: 16px; border: 1px dashed var(--border); border-radius: var(--r); } /* 340px of text and frame inside its padding */
+</style>
+</head>
+<body>
+  <h1>Popup của thanh công cụ: thiết kế lại</h1>
+  <p>Popup (bấm biểu tượng trên trang Odoo) và trang tuỳ chọn (chrome://extensions → Tuỳ chọn) là cùng một trang. Thiết kế mới gom nó thành một tờ cài đặt ngắn: ba nhóm, mỗi nhóm một khối nền <code>--surface</code> bo 8px trên nền <code>--bg</code>, các dòng cách nhau một đường mảnh, tên nhóm là một dòng chú thích nhỏ màu muted ở trên khối.</p>
+  <p>Mockup dùng đúng <code>src/ui/panel.css</code> cộng <code>redesign.css</code> (chỉ phần thêm hoặc sửa, chỉ token). Markup là markup thật của <code>src/entrypoints/popup/index.html</code> sau khi <code>index.ts</code> điền dữ liệu, để chuyển thẳng vào code. Dữ liệu trang là bịa: <code>odoo.congty.com</code>, <code>saas~20.1+e</code>, database <code>congty-staging-20-1-18734512</code>. Ảnh chụp ở 320px, deviceScaleFactor 2, cao đúng bằng nội dung (popup của Chrome cao bằng nội dung, tối đa 600px).</p>
+  <p>Một mép cho mọi chữ: 24px từ cạnh popup (khối cách cạnh 12px, dòng trong khối thêm 12px): tên nhóm, chữ trong dòng, dòng gợi ý cuối đều thẳng một mép; đầu trang và cạnh các khối thẳng mép 12px. Cao 522px trên trang Odoo (hôm nay 448px): dài hơn vì host có dòng riêng và mỗi cài đặt là một dòng, vẫn cách giới hạn 600px gần 80px.</p>
+
+  <div class="row-of">
+    <section class="state">
+      <h2>Trên trang Odoo, giao diện sáng <a href="page-light.html"><code>page-light.html</code></a> <a href="shots/page-light.png">png</a></h2>
+      <p>Host đứng một dòng riêng, chữ 13px đậm: là tiêu đề của khối. Dưới nó, thẳng mép chữ host (cột icon riêng), tag phiên bản và database chữ mono màu muted; database dài bị cắt bằng …, rê chuột thấy đủ. Hôm nay ba thứ chung một dòng 320px nên host biến mất.</p>
+      <p>Chế độ debug là segmented rộng hết khối, không cần nhãn "Chế độ debug" phía trên (nhãn vẫn là tên đọc cho trình đọc màn hình). "Luôn bật cho Odoo này" thành công tắc ở cuối dòng; cả dòng là label, bấm đâu cũng bật/tắt.</p>
+      <p>Ngôn ngữ và Giao diện: nhãn ở đầu dòng, nút chọn ở cuối, hai nút rộng bằng nhau (nửa dòng) nên giá trị thẳng một cột. Phím tắt: mỗi lệnh một dòng, phím là keycap; lệnh chưa gán ghi "Chưa đặt" thay cho dấu "–". "Đổi ↗" là link nhẹ ở cuối dòng tên nhóm, mở chrome://extensions/shortcuts ở tab mới.</p>
+      <p>Ảnh này: công tắc tắt (vòng ngoài <code>--border</code>, núm <code>--muted</code>).</p>
+      <iframe src="page-light.html" width="320" height="522" title="Trên trang Odoo, giao diện sáng"></iframe>
+    </section>
+    <section class="state">
+      <h2>Trên trang Odoo, One Dark Pro <a href="page-dark.html"><code>page-dark.html</code></a> <a href="shots/page-dark.png">png</a></h2>
+      <p>Cùng màn hình, giao diện của chủ dự án, công tắc bật: rãnh <code>--accent</code>, núm <code>--on-accent</code>, núm chạy về cuối dòng.</p>
+      <p>Nút chọn Giao diện ghi đúng tên đang dùng, không còn tiền tố "Odoo ·". Chọn giao diện là áp ngay, nên chính popup là bản xem trước: không cần ô màu.</p>
+      <p>Không màu mới nào: chỉ token của panel.css. Đầu trang là một thanh <code>--surface</code> có đường kẻ dưới, như dòng đầu của panel.</p>
+      <iframe src="page-dark.html" width="320" height="522" title="Trên trang Odoo, One Dark Pro"></iframe>
+    </section>
+    <section class="state">
+      <h2>Danh sách Giao diện đang mở <a href="theme-menu-open.html"><code>theme-menu-open.html</code></a> <a href="shots/theme-menu-open.png">png</a></h2>
+      <p>Nút chọn là <code>menuButton()</code> của panel (ui/menu.ts), danh sách là <code>.menu</code> của panel: mục radio, ✓ ở cuối, ↑↓ Enter Esc. Ba nhóm, ngăn bằng đường kẻ: Odoo (Hệ thống, Sáng, Tối), giao diện editor sáng, giao diện editor tối.</p>
+      <p>Không dùng tiêu đề nhóm: "Sáng" làm tiêu đề sẽ trùng với mục Sáng, và mỗi tiêu đề thêm 24px vào danh sách vốn đã gần cao bằng popup. Thêm tiêu đề cần một loại mục mới trong menu.ts.</p>
+      <p>Popup là một cửa sổ cao bằng nội dung, menu không thể tràn ra ngoài. 12 mục (364px) không vừa dưới hay trên nút, nên danh sách mở căn giữa theo chính nút đó, đè lên các dòng như pop-up button của macOS, và tự dời vào trong popup nếu chạm mép.</p>
+      <iframe src="theme-menu-open.html" width="320" height="522" title="Danh sách Giao diện đang mở"></iframe>
+    </section>
+    <section class="state">
+      <h2>Danh sách Ngôn ngữ đang mở <a href="lang-menu-open.html"><code>lang-menu-open.html</code></a> <a href="shots/lang-menu-open.png">png</a></h2>
+      <p>Mười ngôn ngữ của <code>LANGS</code> (i18n.ts), mỗi cái ghi bằng chính tiếng của nó, theo thứ tự mã. Tiếng Việt có ✓. Danh sách cũng không vừa dưới nút nên mở căn giữa theo nút.</p>
+      <p>Chọn ngôn ngữ thì popup tải lại bằng tiếng mới, như hôm nay.</p>
+      <iframe src="lang-menu-open.html" width="320" height="522" title="Danh sách Ngôn ngữ đang mở"></iframe>
+    </section>
+    <section class="state">
+      <h2>Trang tuỳ chọn <a href="options.html"><code>options.html</code></a> <a href="shots/options.png">png</a></h2>
+      <p>Mở từ chrome://extensions → Tuỳ chọn: không có trang Odoo nên nhóm "Trang hiện tại" ẩn (section <code>#page</code> vẫn trong markup, có <code>hidden</code>, như hôm nay). Còn Cài đặt, Phím tắt và dòng gợi ý.</p>
+      <p>Trang này chỉ cao 336px: danh sách Giao diện (364px) không vừa, sẽ cuộn trong hộp của nó. Xem câu hỏi ở cuối.</p>
+      <iframe src="options.html" width="320" height="336" title="Trang tuỳ chọn"></iframe>
+    </section>
+    <section class="state">
+      <h2>Tiếng Ả Rập, phải sang trái <a href="rtl-ar.html"><code>rtl-ar.html</code></a> <a href="shots/rtl-ar.png">png</a></h2>
+      <p><code>dir="rtl"</code> trên <code>&lt;html&gt;</code>, giao diện tối. Mọi thứ lật nhờ thuộc tính logic: icon đầu dòng sang phải, nút chọn và chevron sang trái, núm công tắc bật nằm bên trái, mũi tên mở tab mới của "تغيير" quay sang trái (quy tắc có sẵn của panel.css).</p>
+      <p>Host, database, tag phiên bản và keycap giữ trái sang phải (⌥ ⇧ 0 đúng thứ tự). Segmented đổi thứ tự: Off ở đầu, tức bên phải.</p>
+      <p>Chữ có sẵn trong ar.po được dùng nguyên; chữ mới là bản nháp (bảng ở dưới). Off, Debug, Assets hôm nay không dịch, giữ nguyên.</p>
+      <iframe src="rtl-ar.html" width="320" height="522" title="Tiếng Ả Rập, phải sang trái"></iframe>
+    </section>
+    <section class="state">
+      <h2>Focus bằng bàn phím <a href="focused.html"><code>focused.html</code></a> <a href="shots/focused.png">png</a></h2>
+      <p>Vòng focus duy nhất của panel.css (2px <code>--focus</code>) trên nút Giao diện và trên công tắc. Công tắc đang bật có rãnh cùng màu accent với vòng focus, nên vòng cách rãnh 2px để vẫn thấy.</p>
+      <p>Hai vòng cùng lúc chỉ để chụp ảnh (một class của mockup vẽ đúng vòng của <code>:focus-visible</code>); thật thì chỉ một phần tử có focus.</p>
+      <iframe src="focused.html" width="320" height="522" title="Focus bằng bàn phím"></iframe>
+    </section>
+    <section class="state variant">
+      <h2>Phương án: nút "Mở panel" <a href="with-open-panel.html"><code>with-open-panel.html</code></a> <a href="shots/with-open-panel.png">png</a></h2>
+      <p>Để chủ dự án quyết. Hôm nay popup không mở được panel: chỉ có phím tắt hoặc nút nổi trên trang. Nếu thêm, nó là hành động chính duy nhất của popup (một nút primary, theo UI.md).</p>
+      <p>Đặt trong khối "Trang hiện tại", ngay dưới host, rộng hết khối: nó tác động lên đúng trang này nên ở cùng khối với trang; mở panel là việc hay làm nhất nên đứng trước chế độ debug; rộng hết khối là mục tiêu dễ bấm nhất. Bấm xong, panel mở và popup đóng, như khi đổi chế độ debug.</p>
+      <p>Không ghi phím tắt trên nút: dòng "Mở/đóng panel" ở dưới đã nói. Cái giá: popup cao 568px (thêm 46px). Cách khác không tốn chiều cao là một nút nhỏ ở cuối thanh đầu trang, nhưng khi đó nó xa trang mà nó mở và nhỏ hơn cho một hành động chính.</p>
+      <iframe src="with-open-panel.html" width="320" height="568" title="Phương án: nút Mở panel"></iframe>
+    </section>
+  </div>
+
+  <section class="wide">
+    <h2>Trong 11 bảng màu <a href="themes.html"><code>themes.html</code></a> <a href="shots/themes.png">png</a></h2>
+    <p>Hàng trên: popup như khi mở (công tắc tắt) trong Sáng, Tối và 9 giao diện editor ("Hệ thống" là Sáng hoặc Tối). Hàng dưới: vòng focus trên nút Giao diện và trên công tắc đang bật. Công tắc chỉ dùng cặp màu mà <code>npm run check:ui</code> đã đo: vòng ngoài <code>--border</code> 3:1, núm tắt <code>--muted</code> 4.5:1, núm bật <code>--on-accent</code> trên <code>--accent</code> 4.5:1, vòng focus <code>--focus</code> 3:1.</p>
+    <p>Segmented giữ nguyên kiểu của panel. Ở Solarized Dark và One Dark Pro, ô đang chọn phân biệt nhờ viền mảnh và chữ sáng hơn, không mạnh lắm; nếu muốn rõ hơn thì sửa <code>.seg</code> cho cả panel, không riêng popup.</p>
+    <a href="shots/themes.png"><img class="shot" src="shots/themes.png" width="712" alt="Popup trong 11 bảng màu"></a>
+  </section>
+
+  <section class="wide">
+    <h2>Hôm nay, để so sánh (One Dark Pro, tiếng Việt)</h2>
+    <p>Host biến mất (host, phiên bản, database chung một dòng 320px, ô đầu co về 0) và tên database bị cắt. Mỗi cài đặt là một khối riêng có nhãn ở trên, cách đều nhau, nên không thấy cái gì thuộc nhóm nào. Select và checkbox của hệ điều hành (danh sách do OS vẽ, không theo giao diện). Phím tắt dồn một dòng chữ: "⌥⇧0 panel · – cửa sổ · ⌥⇧D debug", dấu "–" nghĩa là chưa đặt nhưng không ai đọc ra.</p>
+    <img class="shot" src="shots/today.png" width="320" alt="Popup hôm nay">
+  </section>
+
+  <section class="wide">
+    <h2>Chữ mới</h2>
+    <table>
+      <thead><tr><th>msgid (tiếng Anh)</th><th>Tiếng Việt</th><th>Tiếng Ả Rập (nháp)</th><th>Dùng ở đâu</th></tr></thead>
+      <tbody>
+        <tr><td><code>Settings</code></td><td>Cài đặt</td><td lang="ar">الإعدادات</td><td>Tên nhóm Ngôn ngữ và Giao diện.</td></tr>
+        <tr><td><code>Show / hide the panel</code></td><td>Mở/đóng panel</td><td lang="ar">إظهار اللوحة / إخفاؤها</td><td>Dòng phím tắt <code>toggle-panel</code>. msgid là đúng mô tả trong manifest, chữ người dùng thấy ở chrome://extensions/shortcuts khi bấm Đổi.</td></tr>
+        <tr><td><code>Open the panel in its own window</code></td><td>Mở panel trong cửa sổ riêng</td><td lang="ar">فتح اللوحة في نافذة مستقلة</td><td>Dòng phím tắt <code>popout-panel</code> (mô tả trong manifest). Wireframe ghi "Panel cửa sổ riêng"; câu đủ ý vẫn vừa một dòng.</td></tr>
+        <tr><td><code>Debug mode on / off</code></td><td>Bật/tắt debug</td><td lang="ar">تشغيل وضع التصحيح / إيقافه</td><td>Dòng phím tắt <code>toggle-debug</code> (mô tả trong manifest).</td></tr>
+        <tr><td><code>Not set</code></td><td>Chưa đặt</td><td lang="ar">غير معيّن</td><td>Phím tắt chưa gán, thay cho "–".</td></tr>
+        <tr><td><code>⌥/Alt + click a field to copy its technical name.</code></td><td>⌥/Alt + click một field để copy tên kỹ thuật.</td><td lang="ar">⌥/Alt + النقر على حقل ينسخ اسمه التقني.</td><td>Dòng gợi ý cuối, thay câu "Tip: …": dấu ⓘ thay chữ "Mẹo:", bỏ "trên trang Odoo" (popup đã nói về trang này) để vừa một dòng.</td></tr>
+        <tr><td><code>Open Panel</code></td><td>Mở panel</td><td lang="ar">فتح اللوحة</td><td>Chỉ khi chọn phương án with-open-panel. Là nút nên Title Case.</td></tr>
+      </tbody>
+    </table>
+    <p>Dùng lại từ vi.po: <code>This page</code> → Trang hiện tại (wireframe ghi "Trang này", giữ bản dịch có sẵn), <code>Debug Mode</code> (tên đọc của segmented), <code>Keep it on for this Odoo</code>, <code>Language</code>, <code>Theme</code>, <code>Shortcuts</code>, <code>Change</code>, <code>System</code>, <code>Light</code>, <code>Dark</code> (bỏ tiền tố "Odoo ·"), <code>Host</code>, <code>Odoo version</code>, <code>Database</code>, <code>Turn Debug Off</code> (tooltip).</p>
+    <p>Không dùng nữa: <code>panel</code>, <code>window</code>, <code>debug</code> (nhãn ngắn của dòng phím tắt cũ), <code>Tip: ⌥/Alt + click a field on the Odoo page to copy its technical name.</code></p>
+  </section>
+
+  <section class="wide">
+    <h2>Ngoài popup</h2>
+    <ul>
+      <li><strong>docs/UI.md, Shape:</strong> thêm một dòng cho popup: popup là tờ cài đặt ngắn, không phải panel; nhóm của nó là khối <code>--surface</code> trên nền <code>--bg</code>, bo 8px, đường mảnh giữa các dòng. Đây là chỗ duy nhất một khối được bo (UI.md hôm nay cấm bo section ở panel).</li>
+      <li><strong>docs/UI.md, Components:</strong> thêm dòng <strong>Switch</strong>: <code>input[type=checkbox][role=switch]</code>, vẽ bằng CSS; một cài đặt bật/tắt áp ngay; thay checkbox "Luôn bật cho Odoo này". Dòng Menu button thêm công dụng: chọn một giá trị trong nhiều (Ngôn ngữ, Giao diện của popup), nút ghi giá trị đang chọn. Accessibility › Keyboard: thêm switch (Space bật/tắt). Status: dòng "Popup and launcher" cập nhật.</li>
+      <li><strong>ui/menu.ts:</strong> <code>fill()</code> lấy template từ <code>components.ts</code>, tức kéo cả <code>components.tpl.html</code> của panel vào popup. Gọn hơn: ba template của menu (item, separator, note) sang một file nhỏ mà cả hai cùng nạp, hoặc menu.ts nhận hàm template. Không cần loại mục mới (không có tiêu đề nhóm). Tuỳ chọn: một trường <code>lang</code> cho mục, để tên mỗi ngôn ngữ được đọc đúng tiếng.</li>
+      <li><strong>panel.css, .menu:</strong> <code>.menu &gt; * { flex: none; }</code>. Khi một menu cao hơn chỗ và cuộn, đường kẻ 1px bị co về 0 (tìm thấy khi thử trang tuỳ chọn); trong panel hôm nay chưa menu nào cuộn nên chưa lộ.</li>
+      <li><strong>panel.css, khối popup:</strong> redesign.css thay khối "toolbar popup + options page"; bỏ <code>.pop-section</code>, <code>.pop-label</code>, <code>.pop-check</code>, <code>.popup .one-line</code>, <code>.popup .info</code> (cả ở hai dòng icon 227 và 234–235), <code>#shortcuts</code>, <code>.shortcut</code>. Chevron và icon lấy từ bộ có sẵn qua <code>data-icon</code> (globe, database, info, chevron-down, dock) và <code>.opens-tab</code>: không vẽ icon mới.</li>
+      <li><strong>popup/index.ts:</strong> tách phím tắt thành keycap (macOS: mỗi ký tự một phím; nơi khác: tách theo "+"), <code>c.shortcut || _t('Not set')</code>; tên giao diện không còn "Odoo ·"; hai menu từ entries, nút ghi giá trị đã chọn; template <code>info</code>, <code>option</code>, <code>shortcut</code> trong popup.tpl.html thay bằng host/meta, keycap.</li>
+    </ul>
+  </section>
+
+  <section class="wide">
+    <h2>Cần chủ dự án quyết</h2>
+    <ul>
+      <li>Phương án "Mở panel": có thêm không, và đặt dưới host (như mockup) hay ở thanh đầu trang. Nếu panel đang mở sẵn trên tab, nút nên làm gì (đưa panel lên, hay đổi thành "Đóng panel").</li>
+      <li>Trang tuỳ chọn cao 336px nên danh sách Giao diện phải cuộn. Hoặc chấp nhận, hoặc cho trang tuỳ chọn cao tối thiểu 400px (một dòng CSS), hoặc mục menu trong popup cao 24px (vẫn đủ mục tiêu 24px, nhưng khác <code>.menu</code> của panel).</li>
+      <li>Danh sách mở căn giữa theo nút, đè lên nút. Kiểu macOS đầy đủ (mục đang chọn nằm đúng chỗ nút) cần tính vị trí bằng JS trong menu.ts.</li>
+      <li>Tên nhóm màu muted 11px (chú thích nhỏ trên khối), khác tiêu đề section của panel (màu accent). Lý do: ở popup nó đứng ngoài khối như chú thích, nội dung trong khối mới là thứ cần nhìn.</li>
+      <li>Cần thử trong popup thật: menu ở top layer không làm cửa sổ popup cao thêm (mockup giả định vậy, nên giữ menu trong chiều cao popup).</li>
+    </ul>
+  </section>
+</body>
+</html>

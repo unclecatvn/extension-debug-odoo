@@ -15,7 +15,7 @@ let anchors = 0;
 /** `btn` opens and closes the popover `pop`, which sits under it (panel.css → .menu): aria-expanded follows; `focus`
  * once it is open; Esc closes it (and nothing behind reacts: not the panel's Esc leaving full screen), Tab too (the
  * focus moving on from `btn`); closed from inside, the focus goes back to `btn`. `form`: a popover of several controls
- * (popoverButton): Tab moves among them, and the focus leaving it closes it. */
+ * (popoverButton): Tab moves among them, and the focus leaving it and `btn` closes it. */
 function anchor(btn: HTMLButtonElement, pop: HTMLElement, focus: () => void, form = false): void {
   const name = `--menu-${++anchors}`;
   btn.style.setProperty('anchor-name', name);
@@ -32,7 +32,11 @@ function anchor(btn: HTMLButtonElement, pop: HTMLElement, focus: () => void, for
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pop.hidePopover(); } // the popover only: nothing behind it reacts
     else if (e.key === 'Tab' && !form) pop.hidePopover(); // and the focus moves on from its button
   });
-  if (form) pop.addEventListener('focusout', (e) => { const to = e.relatedTarget as Node | null; if (to && !pop.contains(to) && to !== btn) pop.hidePopover(); });
+  if (form) {
+    const left = (e: FocusEvent) => { const to = e.relatedTarget as Node | null; if (to && !pop.contains(to) && to !== btn && pop.matches(':popover-open')) pop.hidePopover(); };
+    pop.addEventListener('focusout', left);
+    btn.addEventListener('focusout', left); // Shift+Tab from its first control is on `btn`: a second one leaves both
+  }
 }
 
 /** Makes `btn` open `menu` (a [popover] [role=menu]). `entries`: the menu is filled from them each time it opens. */

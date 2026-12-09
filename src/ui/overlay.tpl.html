@@ -19,7 +19,8 @@
   <span class="help" data-ref="root"><button type="button" class="icon-btn help-btn" data-icon="help" data-ref="button"></button><div class="menu help-pop" popover role="dialog" tabindex="-1" data-ref="pop"></div></span>
 </template>
 
-<!-- The panel's tooltip (tooltip.ts): one, shown at once over an element with data-tip. -->
+<!-- The panel's tooltip (tooltip.ts): one, shown at once over an element with data-tip; a manual popover (the top
+     layer: over a menu or a popover open). -->
 <template data-tpl="tooltip">
-  <div class="tooltip" role="tooltip" data-ref="tip" hidden></div>
+  <div class="tooltip" role="tooltip" popover="manual" data-ref="tip"></div>
 </template>

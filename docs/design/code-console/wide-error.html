@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code, wide: a Python error, its line and traceback</title>
+<!-- Mockup (docs/design/code-console): the built panel's DOM, as website/panel/index.html has it, the Code tab in English,
+     sale.order #7 of Odoo 18. The panel's own stylesheet, then only what the redesign adds (redesign.css). -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand"><img src="../../../website/panel/icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
+      <div id="status" class="context"><button type="button" class="copy model">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <span id="odoo-version"><span class="pill">18.0</span></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-btn" data-icon="refresh" aria-label="Reload Data"></button>
+      <span class="win-btns">
+        <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating"></button>
+        <button id="minimize" class="icon-btn" data-icon="minimize" aria-label="Minimize"></button>
+      </span>
+    </div>
+    <nav class="tabs" role="tablist" aria-orientation="horizontal">
+      <button role="tab" data-tab="record" data-icon="record" aria-selected="false" tabindex="-1"><span>Record</span></button>
+      <button role="tab" data-tab="view" data-icon="view" aria-selected="false" tabindex="-1"><span>View</span></button>
+      <button role="tab" data-tab="rpc" data-icon="rpc" aria-selected="false" tabindex="-1"><span>RPC</span></button>
+      <button role="tab" data-tab="security" data-icon="security" aria-selected="false" tabindex="-1"><span>Security</span></button>
+      <button role="tab" data-tab="translations" data-icon="translations" aria-selected="false" tabindex="-1"><span>Translations</span></button>
+      <button role="tab" data-tab="apps" data-icon="apps" aria-selected="false" tabindex="-1"><span>Apps</span></button>
+      <button role="tab" data-tab="menus" data-icon="menus" aria-selected="false" tabindex="-1"><span>Menus</span></button>
+      <button role="tab" data-tab="perf" data-icon="perf" aria-selected="false" tabindex="-1"><span>Perf</span></button>
+      <button role="tab" data-tab="code" data-icon="code" class="active" aria-selected="true" tabindex="0"><span>Code</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="code" class="tab active" role="tabpanel">
+      <div class="console">
+        <div class="row console-bar">
+          <span class="console-lang"><div class="seg" role="radiogroup" aria-label="Language"><button type="button" role="radio" aria-checked="false">JavaScript</button><button type="button" role="radio" aria-checked="true" class="on">Python</button></div></span>
+          <span class="console-mode"><div class="seg" role="radiogroup" aria-label="Mode"><button type="button" role="radio" aria-checked="true" class="on">Dry run</button><button type="button" role="radio" aria-checked="false">Commit</button></div></span>
+          <label class="check" hidden title="After a run that writes, reload the view's data (soft_reload), not the whole page"><input type="checkbox" checked> <span>Auto Refresh</span></label>
+          <button type="button" class="btn primary console-run" data-icon="play" title="Run (⌘/Ctrl+Enter)">Run · Dry run</button>
+          <div class="row console-acts"><button type="button" class="chip aside-btn" data-aside="snippets" data-icon="snippets" aria-pressed="false" title="Built-in snippets and the ones you saved for this Odoo" aria-label="Built-in snippets and the ones you saved for this Odoo"><span>Snippets</span></button><button type="button" class="chip aside-btn" data-aside="history" data-icon="history" aria-pressed="false" title="Inspect recent runs, restore code, or save a run as a snippet" aria-label="Inspect recent runs, restore code, or save a run as a snippet"><span>History</span></button><button type="button" class="chip aside-btn" data-aside="guide" data-icon="help" aria-pressed="false" title="Guide: available variables, recordset API, examples" aria-label="Guide: available variables, recordset API, examples"><span>?</span></button></div>
+        </div>
+        <div class="row console-screen muted"><span>Runs on:</span><span class="mono" title="sale.order">record #7</span><button type="button" class="chip reload" aria-label="Read the selection again" title="Read the selection again" data-icon="refresh"></button><span class="muted who" title="Runs as admin (uid 2): their access rights, record rules and companies apply.">admin · uid 2</span></div>
+      <div class="editor">
+        <div class="editor-body" style="--digits: 2;"><pre class="hl" aria-hidden="true"><div><span class="tok-kw">for</span> line <span class="tok-kw">in</span> <span class="tok-builtin">record</span>.<span class="tok-prop">order_line</span>:</div><div>    <span class="tok-builtin">print</span>(line.<span class="tok-prop">product_id</span>.<span class="tok-prop">display_name</span>, line.<span class="tok-prop">discount</span>)</div><div class="err-line"><span class="tok-kw">return</span> <span class="tok-builtin">record</span>.<span class="tok-prop">amount_totl</span></div></pre><textarea class="code" rows="10" spellcheck="false" aria-label="Code">for line in record.order_line:
+    print(line.product_id.display_name, line.discount)
+return record.amount_totl</textarea></div>
+      </div>
+        <div class="code-help" hidden></div>
+        <div class="output" aria-live="polite">
+        <div class="row result-head"><span class="pill err">error</span><span class="pill info" title="Dry run: the code really ran, then all its changes were rolled back.">dry run</span><span class="ms">41 ms</span></div>
+        <div class="alert err"><span>AttributeError: 'sale.order' object has no attribute 'amount_totl'</span><button type="button" class="chip" title="Go to Line">Line 3</button>
+          <details open><summary>Traceback</summary><pre>Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/odoo/tools/safe_eval.py", line 397, in safe_eval
+    return unsafe_eval(c, globals_dict, locals_dict)
+  File "", line 3, in &lt;module&gt;
+AttributeError: 'sale.order' object has no attribute 'amount_totl'</pre></details>
+        </div>
+        <div class="prints"><div class="print-line"><span>[FURN_6667] Acoustic Bloc Screens (White)</span> <span class="num">0</span></div><div class="print-line"><span>[FURN_8999] Three-Seat Sofa</span> <span class="num">0</span></div><div class="print-line"><span>[FURN_8888] Office Lamp</span> <span class="num">0</span></div><div class="print-line"><span>[FURN_7777] Office Chair</span> <span class="num">0</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

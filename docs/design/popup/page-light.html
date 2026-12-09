@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup trên trang Odoo, giao diện sáng</title>
+<!-- Mockup (docs/design/popup): the toolbar popup as src/entrypoints/popup/index.html would have it, filled as index.ts
+     fills it (page data made up). The panel's own stylesheet, then only what the redesign adds (redesign.css). -->
+<link rel="stylesheet" href="../../../src/ui/panel.css">
+<link rel="stylesheet" href="redesign.css">
+<script>/* mockup only: ?theme=<id> sets the theme (themes.html) */ const t = new URLSearchParams(location.search).get('theme'); if (t) document.documentElement.dataset.theme = t;</script>
+</head>
+<body class="popup">
+  <header class="pop-head">
+    <img src="../../../static/icons/icon-32.png" width="20" height="20" alt="">
+    <strong>Odoo Debug</strong>
+    <span class="spacer"></span>
+    <span id="version" class="muted">v3.0.0</span>
+  </header>
+  <section id="page" class="pop-group" aria-labelledby="page-title">
+    <div class="pop-group-head"><h2 id="page-title">Trang hiện tại</h2></div>
+    <div class="pop-card">
+      <div class="pop-site" data-icon="globe">
+        <span class="pop-host" title="Host: odoo.congty.com">odoo.congty.com</span>
+        <span class="pop-meta">
+          <span class="pill" title="Phiên bản Odoo: saas~20.1+e">saas~20.1+e</span>
+          <span class="pop-db" data-icon="database" title="Database: congty-staging-20-1-18734512"><span class="mono">congty-staging-20-1-18734512</span></span>
+        </span>
+      </div>
+      <div class="pop-row">
+        <div id="debug" class="seg" role="radiogroup" aria-label="Chế độ debug"><button type="button" role="radio" aria-checked="false" tabindex="-1" title="Tắt debug">Off</button><button type="button" role="radio" aria-checked="true" tabindex="0" class="on" title="?debug=1">Debug</button><button type="button" role="radio" aria-checked="false" tabindex="-1" title="?debug=assets">Assets</button></div>
+      </div>
+      <label class="pop-row">
+        <span>Luôn bật cho Odoo này</span>
+        <input type="checkbox" id="keep" role="switch">
+      </label>
+    </div>
+  </section>
+  <section class="pop-group" aria-labelledby="settings-title">
+    <div class="pop-group-head"><h2 id="settings-title">Cài đặt</h2></div>
+    <div class="pop-card">
+      <div class="pop-row">
+        <span id="lang-label">Ngôn ngữ</span>
+        <button type="button" id="lang" class="pop-select" data-icon="chevron-down" aria-labelledby="lang-label lang" aria-haspopup="menu" aria-expanded="false" popovertarget="lang-menu" style="anchor-name: --menu-lang"><span>Tiếng Việt</span></button>
+        <div id="lang-menu" class="menu" popover role="menu" aria-label="Ngôn ngữ" style="position-anchor: --menu-lang">
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>العربية</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Deutsch</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>English</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Español</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Français</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Bahasa Indonesia</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>日本語</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Português (Brasil)</span></button>
+          <button type="button" role="menuitemradio" aria-checked="true" tabindex="0"><span>Tiếng Việt</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>简体中文</span></button>
+        </div>
+      </div>
+      <div class="pop-row">
+        <span id="theme-label">Giao diện</span>
+        <button type="button" id="theme" class="pop-select" data-icon="chevron-down" aria-labelledby="theme-label theme" aria-haspopup="menu" aria-expanded="false" popovertarget="theme-menu" style="anchor-name: --menu-theme"><span>Sáng</span></button>
+        <div id="theme-menu" class="menu" popover role="menu" aria-label="Giao diện" style="position-anchor: --menu-theme">
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Hệ thống</span></button>
+          <button type="button" role="menuitemradio" aria-checked="true" tabindex="0"><span>Sáng</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Tối</span></button>
+          <div role="separator"></div>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>GitHub Light</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Solarized Light</span></button>
+          <div role="separator"></div>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>GitHub Dark</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Dracula</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Monokai</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>One Dark Pro</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Nord</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Solarized Dark</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1"><span>Catppuccin Mocha</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pop-group" aria-labelledby="keys-title">
+    <div class="pop-group-head">
+      <h2 id="keys-title">Phím tắt</h2>
+      <button type="button" id="edit-shortcuts" class="pop-link opens-tab" aria-describedby="keys-title">Đổi</button>
+    </div>
+    <dl class="pop-card pop-keys">
+      <div class="pop-row"><dt>Mở/đóng panel</dt><dd><kbd class="pop-combo"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>0</kbd></kbd></dd></div>
+      <div class="pop-row"><dt>Mở panel trong cửa sổ riêng</dt><dd>Chưa đặt</dd></div>
+      <div class="pop-row"><dt>Bật/tắt debug</dt><dd><kbd class="pop-combo"><kbd>⌥</kbd><kbd>⇧</kbd><kbd>D</kbd></kbd></dd></div>
+    </dl>
+  </section>
+  <p class="pop-tip" data-icon="info">⌥/Alt + click một field để copy tên kỹ thuật.</p>
+</body>
+</html>
