@@ -4,9 +4,10 @@
 //   group rules          the record must match one of the user's
 //   parent rules         an _inherits parent's rules, through its link, as one more global rule
 //   result               what the user gets; the user compared; the server's own answer (yourself)
-// A rule opens its domain, as written and as evaluated for the user: under its row when narrow; wide, in the aside, the
-// first rule of the user's that refuses open from the start. Beside the table (wide; under it when narrow), the groups
-// that would allow what is refused (fewest first, what each allows, what else it opens), then that rule.
+// A rule opens its domain, as written and as evaluated for the user: in the aside while it is beside the table (wide,
+// both fitting), a rule of the user's that refuses the record open from the start; else under its row. Beside the table
+// (under it when they don't fit, or narrow), the groups that would allow what is refused (fewest first, what each
+// allows, what else it opens), then that rule.
 import { MODES } from '../../odoo/models.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { fill, section } from '../../ui/sections.ts';
@@ -15,20 +16,21 @@ import { button, frag, note, plainList } from '../../ui/parts.ts';
 import { aclRows, groupGraph, type Assessment, type GroupGraph, type Simulated } from './security.data.ts';
 import { fixes, groupRulesVerdict, newGrants, rulesFor, rulesVerdict, type Rule, type Tri } from './security.logic.ts';
 import { tryGroup, type SecurityCtx, type Subject } from './security.state.ts';
-import { WIDE, asidePane, redrawOnWide, split } from '../../ui/lists.ts';
+import { WIDE, asidePane, besideMain, split, whenFlips } from '../../ui/lists.ts';
 import type { Cell, MxRow, MxSection } from '../../ui/matrix.ts';
 import { domainDetail, mark, marksTable, modeHeads, modeLabel, tpl } from './security.ui.ts';
 
 const SHOWN_FIXES = 4;
 const SHOWN_MODELS = 40;
 
-export function recordView(body: HTMLElement, c: SecurityCtx) {
+/** `beside`: drawn for the aside beside the table (a guess at first: wide; measured once the table is in, and drawn
+ * again whenever that changes): a rule opens there, else under its row. */
+export function recordView(body: HTMLElement, c: SecurityCtx, beside = WIDE.matches) {
   const subject = c.subject!;
   if (subject.problem || subject.ids.length > 1 || !subject.resId) body.append(subjectLine(c, subject)); // this page's one record: the header says it already
   const answer = section(''); // the answer, no title: the table says it
   const sides = split([answer.root], []); // beside it (wide): the groups that would allow what is refused, the rule opened
   body.append(sides.root);
-  redrawOnWide(sides.root, () => { body.replaceChildren(); recordView(body, c); }); // a rule opens in the aside or under its row
   fill(answer.body, async () => {
     const [sim, x, graph, other, ox] = await Promise.all([c.sim, c.assessment!, groupGraph(c.a), c.other, c.otherAssessment]);
     const focus = subject.mode ? MODES.indexOf(subject.mode) : -1;
@@ -42,8 +44,12 @@ export function recordView(body: HTMLElement, c: SecurityCtx) {
     const what = subject.problem ? (subject.resId ? `${subject.model} #${subject.resId}` : subject.model) : subject.resId ? _t('This record') : _t('This model');
     const fix = fixList(sim, x, graph, c);
     if (fix) sides.inner.prepend(fix);
-    const secs = sections(sim, x, graph, other, ox);
-    return frag(marksTable(what, modeHeads(), secs, { focus, pane: WIDE.matches ? rulePane(secs, sides) : undefined }), legend(sim, other));
+    // the rule that refuses the record for the user: in the operation an error named, else the first one refused (its
+    // failing rules: a global one first, the user's group rules when none of them passes)
+    const refused = subject.mode ? x.verdicts.find((v) => v.mode === subject.mode) : x.verdicts.find((v) => v.ok === false);
+    const secs = sections(sim, x, graph, other, ox, refused?.failing[0]?.id);
+    whenFlips(sides.root, beside, () => besideMain(sides), (now) => { body.replaceChildren(); recordView(body, c, now); });
+    return frag(marksTable(what, modeHeads(), secs, { focus, pane: beside ? rulePane(secs, sides) : undefined }), legend(sim, other));
   }, 'rows');
 }
 
@@ -71,16 +77,16 @@ function subjectLine(c: SecurityCtx, subject: Subject) {
 
 const has = (sim: Simulated, groups: number[]) => groups.some((g) => sim.groupIds.has(g));
 
-/** Wide: a section Rule in the aside, after To allow it, where a rule of the table opens (its name and whom it applies to,
- * over its domain); open from the start, the first of the user's rules that refuses the record, else the first of the
- * user's. None without a rule (ACLs only). */
+/** Beside the table: a section Rule in the aside, after To allow it, where a rule of the table opens (its name and whom
+ * it applies to, over its domain); open from the start, the rule that refuses the record (sections' `open`), else the
+ * first of the user's. None without a rule (ACLs only). */
 function rulePane(secs: readonly MxSection[], sides: { main: HTMLElement; inner: HTMLElement }) {
   const rules = secs.flatMap((s) => s.rows).filter((r) => r.detail);
   if (!rules.length) return undefined;
   const pane = asidePane(sides.main, _t('Pick a rule to see its domain.'));
   sides.inner.append(section(_t('Rule'), [pane]).root);
   const mine = rules.filter((r) => r.kind !== 'off');
-  const first = mine.find((r) => r.cells.some((x) => typeof x === 'object' && 'v' in x && x.v === false)) ?? mine[0];
+  const first = rules.find((r) => r.open) ?? mine[0];
   if (first) first.open = 'default';
   for (const r of rules) {
     const domain = r.detail!;
@@ -95,8 +101,8 @@ function rulePane(secs: readonly MxSection[], sides: { main: HTMLElement; inner:
   return pane;
 }
 
-/** The record's rows, section by section. */
-function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simulated | null, ox: Assessment | null): MxSection[] {
+/** The record's rows, section by section; the rule `refusing` open by default (only there to fill the aside's pane). */
+function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simulated | null, ox: Assessment | null, refusing?: number): MxSection[] {
   const input = x.input!;
   const passed = input.passed;
   const resId = input.resId;
@@ -139,6 +145,7 @@ function sections(sim: Simulated, x: Assessment, graph: GroupGraph, other: Simul
     cells: cellsOf(r),
     kind: applies ? undefined : 'off',
     detail: () => domainDetail(r.domain_force || '[]', x.evaluated.get(r.id), x.notes.get(r.id)),
+    open: r.id === refusing ? 'default' : undefined,
   });
 
   const globals = own.filter((r) => r.global);

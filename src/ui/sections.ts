@@ -1,7 +1,7 @@
 // A tab's sections and filtered lists. Markup in components.tpl.html, styles in panel.css (.section, .toolbar).
 import { errBox, loading, tpl, type Wait } from './components.ts';
 import { readJson, writeJson } from './form-state.ts';
-import { stickyAbove } from './lists.ts';
+import { barsOver } from './lists.ts';
 
 /** What a section shows: built when it opens (may be async); a failure shows its error in that section only. */
 export type Builder = () => Node | null | undefined | Promise<Node | null | undefined>;
@@ -73,12 +73,7 @@ function stickHead(root: HTMLElement, head: HTMLElement) {
   const watched = new Set<Element>();
   const measure = () => {
     if (!root.isConnected) return;
-    let top = 0; // the bars over it, each under the one above it (their own tops may not be measured yet this frame)
-    for (let bar = stickyAbove(root), above; bar; bar = above) {
-      above = stickyAbove(bar);
-      top += bar.getBoundingClientRect().height - (above ? parseFloat(getComputedStyle(bar).borderTopWidth) : 0); // its rule over the one above's: one line
-      if (!watched.has(bar)) { watched.add(bar); watch(bar, measure); }
-    }
+    const top = barsOver(root, (bar) => { if (!watched.has(bar)) { watched.add(bar); watch(bar, measure); } });
     root.style.setProperty('--head-top', `${top}px`);
     root.style.setProperty('--body-top', `${top + head.getBoundingClientRect().height}px`);
   };

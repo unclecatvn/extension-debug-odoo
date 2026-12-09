@@ -183,38 +183,45 @@ function showWho() {
 
 // ---------- wide: the open tab's views up in the header line (docs/UI.md → Shell) ----------
 // The sub-nav of the open tab (ui/parts.ts → viewShell) moves into #top-subnav, after the context, while the line has
-// room for it with the model whole; else it keeps its band in the tab. A comment keeps its place there. Not moved while
-// it holds the focus (it goes once the focus leaves), except down with its tab when another tab opens.
+// room for it with the model whole; else it keeps its band in the tab. A comment keeps its place there. Only the open
+// tab's views as drawn now are up there: its tab closed, they go back; drawn again, they are let go. Up, they are
+// measured where they are; in their band, a copy of them is tried in the line (nothing in the tab moves to measure).
+// Moved while it holds the focus, the focus stays on the same view (on the tab opened when they closed or went).
 const topViews = $('#top-subnav');
 const brandRow = $('.brand-row');
 let up: { head: HTMLElement; mark: Comment } | null = null;
-let held = false;
-const cut = (el: Element | null) => !!el && el.scrollWidth > el.clientWidth + 1;
+const cut = (el: Element) => el.scrollWidth > el.clientWidth + 1;
+/** Does the line hold the views up there (`head`: a copy of them tried there) with nothing cut? While views are up the
+ * model doesn't shrink (panel.css): what is cut once the action's name gave way is the model. */
+function fits(head?: HTMLElement) {
+  const copy = head?.cloneNode(true) as HTMLElement | undefined;
+  if (copy) topViews.append(copy);
+  const ok = !cut(brandRow) && !cut($('#status'));
+  copy?.remove();
+  return ok;
+}
 function hoist() {
-  const focused = !!up?.head.contains(document.activeElement);
-  if (focused && section(active).contains(up!.mark)) { // its own tab still open: it moves once the focus leaves
-    if (!held) up!.head.addEventListener('focusout', () => requestAnimationFrame(() => { held = false; hoist(); }), { once: true });
-    held = true;
-    return;
-  }
-  if (up) {
-    up.mark.replaceWith(up.head); // into its tab, or, the tab drawn again, nowhere
+  const focused = document.activeElement instanceof HTMLElement && document.activeElement.closest('.subview-head') ? document.activeElement : null;
+  if (up && !(WIDE.matches && section(active).contains(up.mark) && fits())) {
+    if (up.mark.isConnected) up.mark.replaceWith(up.head); // into its band (its tab maybe closed)
+    else up.head.remove(); // its tab drawn again: these views are gone
     up.head.querySelector('[role=tablist]')?.removeAttribute('aria-label');
     up = null;
   }
-  const head = WIDE.matches ? section(active).querySelector<HTMLElement>('.subview-head') : null;
-  if (head) {
+  const head = !up && WIDE.matches ? section(active).querySelector<HTMLElement>('.subview-head') : null;
+  if (head && fits(head)) { // else its band, as narrow
     const mark = document.createComment('views'); // where it goes back
     head.replaceWith(mark);
     topViews.append(head);
-    if (cut(brandRow) || cut($('#status').querySelector('.model'))) mark.replaceWith(head); // no room: its band, as narrow
-    else {
-      up = { head, mark };
-      const tab = $(`#tab-${active}`);
-      head.querySelector('[role=tablist]')?.setAttribute('aria-label', _t('Views of %s', tab.getAttribute('aria-label') ?? tab.textContent?.trim() ?? ''));
-    }
+    up = { head, mark };
+    const tab = $(`#tab-${active}`);
+    head.querySelector('[role=tablist]')?.setAttribute('aria-label', _t('Views of %s', tab.getAttribute('aria-label') ?? tab.textContent?.trim() ?? ''));
   }
-  if (focused) $(`#tab-${active}`).focus(); // its tab closed under it: the focus on the tab opened
+  // moved, it lost the focus: back on it, or on the tab opened when it closed or went; not taken from the Odoo page
+  if (focused && document.activeElement !== focused && document.hasFocus()) {
+    if (topViews.contains(focused) || section(active).contains(focused)) focused.focus({ preventScroll: true });
+    else $(`#tab-${active}`).focus();
+  }
 }
 onViewsShown(() => requestAnimationFrame(hoist)); // the tab's views are drawn before it puts them in its section
 WIDE.addEventListener('change', hoist);

@@ -152,7 +152,7 @@ export function expandable<E extends HTMLElement>(li: E, detail?: DetailBuilder)
 
 /** The nearest element sticking above `el`: a sticky earlier sibling of it or of one of its ancestors, within its tab
  * and its scrolling box (a bar outside a pane that scrolls by itself does not cover the pane's top). */
-export function stickyAbove(el: Element): HTMLElement | null {
+function stickyAbove(el: Element): HTMLElement | null {
   for (let n: Element | null = el; n && !n.classList.contains('tab'); n = n.parentElement) {
     for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
       if (s instanceof HTMLElement && getComputedStyle(s).position === 'sticky') return s;
@@ -162,18 +162,35 @@ export function stickyAbove(el: Element): HTMLElement | null {
   return null;
 }
 
-/** A pane that stays in sight under the sticky bar above it, whatever that bar's height (a filter bar wraps): sets
- * --stick-top on the pane (the bar's height plus its own top; panel.css turns it into the pane's top and max-height),
- * measured when the pane is laid out and again whenever the bar changes height. Also --after-h, how far the page still
+/** How far down `el` sticks: the sticky bars over it (stickyAbove), each under the one above it (its rule over the one
+ * above's: one line), their heights summed, from the first one's own top (-1px: its rule under the header's); not read
+ * from the others' tops, which their own measure may not have set yet this frame (the sub-nav moved up into the header
+ * line or back). `found` gets each bar, to watch its height. */
+export function barsOver(el: Element, found: (bar: HTMLElement) => void): number {
+  let top = 0;
+  for (let bar = stickyAbove(el), above; bar; bar = above) {
+    above = stickyAbove(bar);
+    const style = getComputedStyle(bar);
+    top += bar.getBoundingClientRect().height + (above ? -parseFloat(style.borderTopWidth) : parseFloat(style.top) || 0);
+    found(bar);
+  }
+  return top;
+}
+
+/** A pane that stays in sight under the sticky bars above it, whatever their height (a filter bar wraps): sets
+ * --stick-top on the pane (barsOver; panel.css turns it into the pane's top and max-height), measured when the pane is
+ * laid out and again whenever a bar or the tab changes height (a bar moved). Also --after-h, how far the page still
  * scrolls past the pane's block (a legend, a line of actions under it; 0 when nothing follows): at the end of the scroll
  * the pane rests on the block's end, so it is that much shorter, else its top would slide under the bar. */
 export function stickUnder(pane: HTMLElement) {
-  let bar: HTMLElement | null = null, tab: Element | null = null;
+  const bars = new Set<Element>();
+  let tab: Element | null = null;
   const ro = new ResizeObserver(() => {
     if (!pane.isConnected) return;
-    if (!bar && (bar = stickyAbove(pane))) ro.observe(bar); // looked for again until found: it may turn sticky after the pane
+    // looked for at each measure: a bar may turn sticky after the pane, or leave the tab (the sub-nav up in the header
+    // line); one found stays observed, so it is measured again when it comes back
+    const top = barsOver(pane, (bar) => { if (!bars.has(bar)) { bars.add(bar); ro.observe(bar); } });
     if (!tab && (tab = pane.closest('.tab'))) ro.observe(tab); // what follows the block loads, folds and unfolds: the tab's height says so
-    const top = bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 0) : 0;
     pane.style.setProperty('--stick-top', `${top}px`);
     const main = pane.closest('main'), block = pane.parentElement;
     const after = main && block ? main.scrollHeight - (block.getBoundingClientRect().bottom - main.getBoundingClientRect().top + main.scrollTop) : 0;
@@ -225,9 +242,12 @@ export function split(main: readonly Child[], aside: readonly Child[]) {
   return r;
 }
 
-/** Wide, a pane in a view's aside (split()) for the rows of the table in its main column `main` (matrix.ts's `pane`),
- * under what fixes the answer: ↑ ↓ on a row open the next there. It shows `hint` until a row is opened. Narrow, a
- * view opens its rows under them instead (redrawOnWide). */
+/** `split()`'s aside beside its main column, not under it (they wrap by their widths; narrow, one after the other). */
+export const besideMain = (r: { main: HTMLElement; inner: HTMLElement }) => WIDE.matches && r.inner.parentElement!.offsetTop === r.main.offsetTop;
+
+/** A pane in a view's aside (split()) beside its main column, for the rows of the table in it, `main` (matrix.ts's
+ * `pane`), under what fixes the answer: ↑ ↓ on a row open the next there. It shows `hint` until a row is opened. Where
+ * the aside is not beside the main (narrow, or under it), a view opens its rows under them instead (whenFlips). */
 export function asidePane(main: HTMLElement, hint: string): HTMLElement {
   const { pane } = tpl('aside-pane', { pane: HTMLElement }).refs;
   initPane(pane, empty(hint));
@@ -235,10 +255,25 @@ export function asidePane(main: HTMLElement, hint: string): HTMLElement {
   return pane;
 }
 
-/** `redraw` once, when the panel turns wide or narrow while `el` is in the page: a view drawn one way for each. */
-export function redrawOnWide(el: Element, redraw: () => void) {
-  const changed = () => { WIDE.removeEventListener('change', changed); if (el.isConnected) redraw(); };
-  WIDE.addEventListener('change', changed);
+// What a layout test of an element was when it was drawn, for whenFlips. One observer for them all, which doesn't keep
+// what it observes alive: an element drawn again goes with its entry. One not laid out (not in the page yet, or in a tab
+// not shown) is read once it is.
+const flips = new WeakMap<Element, { was: boolean; test: () => boolean; then: (now: boolean) => void }>();
+const layouts = new ResizeObserver((entries) => {
+  for (const { target } of entries) {
+    const f = flips.get(target);
+    if (!f || !target.getClientRects().length) continue;
+    const now = f.test();
+    if (now !== f.was) { f.was = now; f.then(now); }
+  }
+});
+
+/** `then(now)` each time `test()` turns while `el` is in the page, `was` its value when `el` was drawn: read once `el` is
+ * laid out and whenever it resizes, as it does when the panel crosses 900px or the block it is in wraps. A view drawn one
+ * way per layout (wide or narrow, an aside beside or under) draws itself again there. */
+export function whenFlips(el: Element, was: boolean, test: () => boolean, then: (now: boolean) => void) {
+  flips.set(el, { was, test, then });
+  layouts.observe(el);
 }
 
 /** The pane's hint of the masterDetail() list `list` (to show again after the list is cleared). */

@@ -4,7 +4,7 @@
 // Every symbol explains itself on hover (tooltip.ts). Markup: components.tpl.html (matrix, mx-*, sym).
 import { N_, _t } from '../i18n/i18n.ts';
 import { breakable, errBox, loading, marks, tpl } from './components.ts';
-import { WIDE, closePane, openIn, opensOn, reveal, setPane, stickyAbove } from './lists.ts';
+import { WIDE, barsOver, closePane, openIn, opensOn, reveal, setPane, whenFlips } from './lists.ts';
 import { tip } from './tooltip.ts';
 
 /** true / false / null: could not be told. */
@@ -97,16 +97,19 @@ export function matrix(first: string, heads: readonly string[], sections: readon
   return table;
 }
 
-/** The column names stay in sight while the table scrolls by: under the sticky bar above the table if there is one (a
- * filter bar, Apps' search bar), else at the top (panel.css: --mx-sticky-top; --mx-head-h for the section titles sticking
- * under them). Measured once the table is laid out, again whenever that bar changes height (it wraps). */
+/** The column names stay in sight while the table scrolls by: under the sticky bars above the table if there are (a
+ * filter bar, Apps' search bar, a section's title line), else at the top (panel.css: --mx-sticky-top; --mx-head-h for
+ * the section titles sticking under them). Measured once the table is laid out, again whenever a bar changes height (it
+ * wraps) or the tab's height changes (the sub-nav moved up into the header line or back). */
 function stickHead(table: HTMLTableElement) {
-  let bar: HTMLElement | null = null;
+  const bars = new Set<Element>();
+  let tab: Element | null = null;
   const ro = new ResizeObserver(() => {
     if (!table.isConnected) return;
-    if (!bar && (bar = stickyAbove(table))) ro.observe(bar); // looked for again until found: it may turn sticky after the table
-    // its real height (not offsetHeight, rounded), 1px under it: no sliver of the rows between the two at any zoom
-    const top = bar ? Math.max(0, bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 0) - 1) : 0;
+    // the bars looked for at each measure, as stickUnder's (lists.ts); their real heights (not offsetHeight, rounded),
+    // 1px under them: no sliver of the rows between the two at any zoom
+    const top = Math.max(0, barsOver(table, (bar) => { if (!bars.has(bar)) { bars.add(bar); ro.observe(bar); } }) - 1);
+    if (!tab && (tab = table.closest('.tab'))) ro.observe(tab);
     table.style.setProperty('--mx-sticky-top', `${top}px`);
     table.style.setProperty('--mx-head-h', `${table.tHead?.offsetHeight ?? 0}px`);
   });
@@ -167,11 +170,7 @@ function row(r: MxRow, span: number, focus: number, table: HTMLTableElement, pan
   if (r.open === true) queueMicrotask(() => toggle(true, false)); // once the row is in its table
   else if (r.open && pane) { // only there to fill the pane: wide, not narrow (where it would replace the list)
     queueMicrotask(() => { if (WIDE.matches) toggle(false); });
-    const onWide = () => {
-      if (!table.isConnected) WIDE.removeEventListener('change', onWide); // drawn again
-      else if (WIDE.matches && !table.querySelector('tr.selected')) toggle(false);
-    };
-    WIDE.addEventListener('change', onWide);
+    whenFlips(table, WIDE.matches, () => WIDE.matches, (wide) => { if (wide && !table.querySelector('tr.selected')) toggle(false); });
   }
   return [x.row];
 }

@@ -31,6 +31,9 @@ const fields: FieldsGet = {
   country_code: { string: 'Code', type: 'char', related: 'country_id.code' },
   secret: { string: 'Secret', type: 'char', store: true, groups: 'base.group_system' },
   tag_ids: { string: 'Tags', type: 'many2many', relation: 'res.partner.category', store: true },
+  // a compute without @api.depends (message_needaction: on the context only) and a plain field not stored (a form's helper)
+  needaction: { string: 'Action Needed', type: 'boolean', depends: [], readonly: true },
+  helper: { string: 'Helper', type: 'char' },
 };
 
 test('what a change recomputes: transitively, in the same model', () => {
@@ -45,6 +48,8 @@ test('a field in one line', () => {
     'Name · stored · required · indexed · [base] · change → recomputes display_name');
   assert.equal(describeField(fields.country_code!, undefined, undefined), 'Code · non-stored · related country_id.code');
   assert.equal(describeField(fields.secret!, undefined, undefined), 'Secret · stored · groups base.group_system');
+  assert.equal(describeField(fields.needaction!, undefined, undefined), 'Action Needed · non-stored · computed · readonly');
+  assert.equal(describeField(fields.helper!, undefined, undefined), 'Helper · non-stored');
 });
 
 test('a field in a few words: what differs from a plain stored one', () => {
@@ -54,12 +59,14 @@ test('a field in a few words: what differs from a plain stored one', () => {
   assert.deepEqual(fieldFlags(fields.country_id!, { index: false }), []);
   assert.deepEqual(fieldFlags({ string: 'State', type: 'selection', store: true, readonly: true }, undefined), ['readonly']);
   assert.deepEqual(fieldFlags({ string: 'Total', type: 'monetary', store: true, readonly: true, depends: ['line_ids'] }, undefined), ['computed']); // readonly already
+  assert.deepEqual(fieldFlags(fields.needaction!, undefined), ['computed', 'store=False']); // no depends: not stored and read-only
+  assert.deepEqual(fieldFlags(fields.helper!, undefined), ['store=False']); // not stored, editable: not a compute
 });
 
 test('quick filters, combined', () => {
   const pick = (...on: QuickFilter[]) => Object.keys(fields).filter((n) => matchesAll(fields[n]!, new Set(on)));
   assert.deepEqual(pick('stored'), ['name', 'country_id', 'secret', 'tag_ids']);
-  assert.deepEqual(pick('computed'), ['display_name', 'label', 'country_code']);
+  assert.deepEqual(pick('computed'), ['display_name', 'label', 'country_code', 'needaction']);
   assert.deepEqual(pick('relational'), ['country_id', 'tag_ids']);
   assert.deepEqual(pick('required'), ['name']);
   assert.deepEqual(pick('groups'), ['secret']);

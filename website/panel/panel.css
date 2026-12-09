@@ -798,6 +798,10 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .context > .status-text { flex-shrink: 10; }
   .context > .model wbr { display: none; }
   .brand-row > .spacer { min-width: 16px; }
+  /* while the views are up (or a copy of them tried there), the model doesn't shrink and who gives way slower than the
+     action's name: a cut model (no room once the action's name gave way) sends them back to their band */
+  .brand-row:has(> .top-subnav:not(:empty)) > .context > .model { flex-shrink: 0; }
+  .brand-row:has(> .top-subnav:not(:empty)) > #who { flex-shrink: .2; }
   /* the open tab's sub-nav, moved up from its band: a rule before it, as tall as the line, the open one's accent line on
      the header's rule; what stuck under it in the tab starts at the top (viewShell: --subnav-h 0) */
   .top-subnav { position: relative; display: flex; flex: none; align-self: stretch; margin-inline-start: 8px; padding-inline-start: 16px; }
@@ -1817,6 +1821,7 @@ table.compare-table { border: 0; }
     .field-table.no-values > li > .row > .fx-def { grid-column: 2; }
     .fx-type { color: var(--fg); }
     .fx-rel::before { content: '→ '; }
+    [dir=rtl] .fx-rel::before { content: '← '; } /* what points flips right to left: towards the model, before it */
     .fx-lock { --ic: 12px; align-self: center; color: var(--info); }
     .field-table > li:not(.open) > .meta { display: none; }
     .field-table > li > .meta { grid-area: 2 / 3; margin-top: 6px; }

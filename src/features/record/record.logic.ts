@@ -48,13 +48,18 @@ export function reverseDeps(fields: FieldsGet): Map<string, string[]> {
   return out;
 }
 
+/** Computed, not related: it has dependencies; or, without any (a compute with no @api.depends, or on the context only),
+ * it is not stored and read-only, as Odoo makes a compute without an inverse (a plain field not stored, a form's helper
+ * or one only searched, is editable). A stored compute without dependencies can't be told from fields_get. */
+const isComputed = (f: FieldInfo) => !f.related && (!!f.depends?.length || (!f.store && !!f.readonly));
+
 /** A field described in one line: label, relation, storage, how it is computed, constraints, modules, recomputes. */
 export function describeField(f: FieldInfo, ir: Pick<IrModelField, 'modules' | 'index'> | undefined, recomputes: string[] | undefined): string {
   return [
     f.string,
     f.relation && `→ ${f.relation}`,
     f.store ? 'stored' : 'non-stored',
-    f.related ? `related ${[f.related].flat().join('.')}` : f.depends?.length ? `ƒ ${f.depends.join(', ')}` : '',
+    f.related ? `related ${[f.related].flat().join('.')}` : f.depends?.length ? `ƒ ${f.depends.join(', ')}` : isComputed(f) && 'computed',
     f.required && 'required',
     f.readonly && 'readonly',
     ir?.index && 'indexed',
@@ -68,7 +73,7 @@ export function describeField(f: FieldInfo, ir: Pick<IrModelField, 'modules' | '
  * relation): computed or related, store=False, required, readonly (not said of a computed or related field: readonly
  * already, as Odoo makes it), indexed. */
 export function fieldFlags(f: FieldInfo, ir: Pick<IrModelField, 'index'> | undefined): string[] {
-  const computed = !f.related && !!f.depends?.length;
+  const computed = isComputed(f);
   return [
     f.related ? 'related' : computed && 'computed',
     !f.store && 'store=False',
@@ -81,7 +86,7 @@ export function fieldFlags(f: FieldInfo, ir: Pick<IrModelField, 'index'> | undef
 /** Quick filters of the field list, combined with AND. */
 export const QUICK_FILTERS = {
   stored: (f: FieldInfo) => !!f.store,
-  computed: (f: FieldInfo) => !!f.related || !!f.depends?.length,
+  computed: (f: FieldInfo) => !!f.related || isComputed(f),
   relational: (f: FieldInfo) => RELATIONAL.includes(f.type),
   required: (f: FieldInfo) => !!f.required,
   groups: (f: FieldInfo) => !!f.groups,

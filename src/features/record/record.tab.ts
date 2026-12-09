@@ -21,7 +21,7 @@ import type { PanelContext, TabModule } from '../registry.ts';
 import { copyValue, describeField, fieldFlags, fmtValue, linkedRecord, matchesAll, recordJson, reverseDeps, valueDisplay, QUICK_FILTERS, type QuickFilter } from './record.logic.ts';
 import html from './record.tpl.html';
 import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
-import { readValues } from './record.data.ts';
+import { readValues, type RecordValues } from './record.data.ts';
 import { FIELDS, facts, filterBar, frag, kv, text } from '../../ui/parts.ts';
 
 const tpl = templates(html, translateDom);
@@ -36,8 +36,10 @@ export const recordTab: TabModule = {
     const current = () => view === generation && (!panel || panel.state() === state);
     const { model, resId, origin } = state;
     if (!model) { section.append(empty(_t('No model on this screen.'))); return; }
-    block(section, 'identity', _t('About this record'), () => identity(model, resId ?? null), true);
-    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin), true, 'rows');
+    let values: Promise<RecordValues> | undefined; // read once for both blocks, by the first one open: its name, every value
+    const read = resId ? () => (values ??= fieldsOf(model).then((fields) => odoo().then((c) => readValues(model, resId, fields, c.adapter.orm.binaryRead)))) : null;
+    block(section, 'identity', _t('About this record'), () => identity(model, resId ?? null, read), true);
+    block(section, 'fields', _t('Fields'), () => fieldList(model, resId ?? null, origin, read), true, 'rows');
     block(section, 'compare', _t('Compare saved records'), () => comparisonPanel(state, context, current)); // an occasional task: last
   },
 };
@@ -50,15 +52,18 @@ interface Metadata {
   write_date?: string;
 }
 
+/** The record's values (the Fields block's read), for its name. */
+type ReadRecord = (() => Promise<RecordValues>) | null;
+
 /** get_metadata reads ir.model.data with sudo: the xmlids show even without access to ir.model.data. Narrow, the
- * facts as kv(); wide, one line of what the header does not say (it says the model and the id): the record's name, its
- * external ID (the first; the others in a tooltip), when and by whom it was created and last updated (panel.css:
- * .rec-sum, the kv() after it hidden). */
-async function identity(model: string, resId: number | null) {
-  const [[m], named] = resId ? await Promise.all([
+ * facts as kv(); wide, one line of what the header does not say (it says the model and the id): the record's name (from
+ * `read`, not read again), its external ID (the first; the others in a tooltip), when and by whom it was created and
+ * last updated (panel.css: .rec-sum, the kv() after it hidden). */
+async function identity(model: string, resId: number | null, read: ReadRecord) {
+  const [[m], named] = resId && read ? await Promise.all([
     call<Metadata[]>(model, 'get_metadata', [[resId]]),
-    cached(`display_name ${model} ${resId}`, () => call<{ display_name: string }[]>(model, 'read', [[resId], ['display_name']])).catch(() => []),
-  ]) : [[], []];
+    read().then((r) => r.values.display_name, () => null), // not read (access denied, a failed compute): no Name
+  ]) : [[], null];
   const who = (uid: [number, string] | false | undefined, date: string | undefined) => (uid ? `${uid[1]} (#${uid[0]}) · ${date ?? ''}` : '—');
   const narrow = kv({
     model, id: resId || _t('(none / several records)'),
@@ -68,7 +73,7 @@ async function identity(model: string, resId: number | null) {
   if (!m) return narrow;
   const wide = facts('rec-sum');
   const when = (uid: [number, string] | false | undefined, date: string | undefined) => (uid ? [text(date ?? ''), text(`· ${uid[1]} #${uid[0]}`, 'muted')] : ['—']);
-  if (named[0]?.display_name) wide.fact(_t('Name'), copyable(named[0].display_name, ''));
+  if (typeof named === 'string' && named) wide.fact(_t('Name'), copyable(named, ''));
   const [x, ...more] = m.xmlids ?? [];
   wide.fact(_t('External ID'), ...(x ? [copyable(x.xmlid, ''), x.noupdate && pill('noupdate'), more.length > 0 && text(`+${more.length}`, 'muted', m.xmlids!.map((y) => y.xmlid).join('\n'))] : ['—']));
   if ('create_uid' in m) {
@@ -97,10 +102,10 @@ function note(text: string) {
   return root;
 }
 
-async function fieldList(model: string, resId: number | null, origin: string) {
+async function fieldList(model: string, resId: number | null, origin: string, readRecord: ReadRecord) {
   const fields = await fieldsOf(model);
   const restricted = [...new Set(Object.values(fields).flatMap((f) => (f.groups ? parseGroups(f.groups).map((g) => g.xmlid) : [])))];
-  const [ir, read, names] = await Promise.all([irFields(model), resId ? odoo().then((context) => readValues(model, resId, fields, context.adapter.orm.binaryRead)) : null, groupNames(restricted)]);
+  const [ir, read, names] = await Promise.all([irFields(model), readRecord?.() ?? null, groupNames(restricted)]);
   const values = read?.values ?? {};
   const irByName = new Map(ir.rows.map((f) => [f.name, f]));
   const recompute = reverseDeps(fields);
