@@ -312,7 +312,7 @@ main { grid-area: main; min-height: 0; overflow: auto; container-type: inline-si
 .tab > * + .section { margin-top: 12px; } /* Record, View: their sections, one under the other */
 .section:has(.search > .suggest) { overflow: visible; } /* a pick's suggestions drop over what follows (Translations › Modules) */
 .section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 36px; padding: 2px var(--in); border-bottom: 1px solid var(--line);
-  position: sticky; top: var(--head-top, 0px); z-index: 3; background-color: var(--surface); } /* stays in sight while its body scrolls by, under the bars above it, over its body's own (sections.ts → stickHead) */
+  position: sticky; top: var(--head-top, 0px); z-index: 2; background-color: var(--surface); } /* stays in sight while its body scrolls by, under the bars above it (a filter bar, z-index 3: the title line leaving at its section's end slides under it), over its body's own (sections.ts → stickHead) */
 .section-head h3, .menu-group > h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); } /* Menus' groups: an index, the same title */
 .section-note { color: var(--muted); font-size: var(--fs-xs); }
 .section-tools { display: flex; align-items: center; gap: 6px; }
@@ -400,7 +400,7 @@ section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .gro
    40px, its field 28px; it stays on top while the list scrolls. Narrow, the field, its count and the actions make the
    first line, the filters flow like words on the next, each in sight (nothing to scroll); wide, one line in that order.
    A band of its block: the surface, its rule under it, its field on the content's edge */
-.filter-bar { position: sticky; top: var(--body-top, 0px); z-index: 1; min-height: 40px; column-gap: 4px; margin: 0; padding: 4px var(--in); background: var(--surface); border-bottom: 1px solid var(--line); }
+.filter-bar { position: sticky; top: var(--body-top, 0px); z-index: 3; min-height: 40px; column-gap: 4px; margin: 0; padding: 4px var(--in); background: var(--surface); border-bottom: 1px solid var(--line); }
 .filter-bar > :is(select, .btn) { min-height: 28px; padding-block: 2px; }
 .filter-bar > .search { flex: 1 1 0; min-width: 120px; margin-inline-end: 2px; } /* narrow: the first line's room, the count and the actions after it */
 .filter-bar > .muted { flex: none; white-space: nowrap; font-size: var(--fs-xs); }
@@ -990,7 +990,7 @@ label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--
    of its own 12px under them (Narrow panel, at the end). */
 .subview { margin-bottom: 16px; }
 .subview-head { position: sticky; top: 0; z-index: 5; padding-inline: var(--in); background: var(--surface); border-top: 1px solid var(--line); }
-.subview-bars { position: relative; z-index: 4; } /* over the sections' title lines (3), under the sub-nav */
+.subview-bars { position: relative; z-index: 4; } /* over the sections' title lines (2) and the filter bar (3), under the sub-nav */
 .subview .filter-bar { top: var(--body-top, var(--subnav-h, 0px)); } /* in a section: under its title line */
 /* Sub-nav (parts.ts → subnav): the views of a tab, a line of names in a navigation bar (the Code tab's result's tabs
    too, .ide-ptabs): the names centred in it, 16px apart, the first on the content's edge, the open one's line as wide as
