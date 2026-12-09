@@ -70,7 +70,7 @@ test('document hooks survive BFCache during slow detection, ignore stale refresh
     exec: () => pageReads.shift()!.promise, pageState: noOp, isExecError: () => false,
     $: () => el, clearCache: noOp, odoo: () => detection.promise,
     TAB_NAMES: ['rpc'], TABS: { rpc: { pageObserved: (old: { loadedAt: number }, next: { loadedAt: number }) => { changes.push([old.loadedAt, next.loadedAt]); notified.resolve(); } } },
-    ownWindowOf: null, document: {}, statusParts: () => [], showVersion: noOp,
+    ownWindowOf: null, document: {}, statusParts: () => [], showVersion: noOp, showWho: noOp, hoist: noOp,
     rendered: new Set(), restoreScroll: noOp, active: 'rpc', renderActive: noOp,
     refresh: undefined as undefined | (() => Promise<void>),
   };

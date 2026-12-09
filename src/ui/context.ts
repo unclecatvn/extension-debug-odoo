@@ -9,3 +9,12 @@ export const setActingAs = (name: string | null): void => { if (name !== acting)
 export const actingAs = (): string | null => acting;
 /** The shell's redraw of the header's context, once at startup. */
 export const onActingAs = (f: () => void): void => { changed = f; };
+
+// A tab's views go up into the header line on the wide panel (entrypoints/panel moves its sub-nav there while it fits):
+// the view shell (ui/parts.ts → viewShell) says it drew them, the shell decides where they go.
+let drawn = (): void => {};
+
+/** A tab drew its views' sub-nav (viewShell), for the shell to place. */
+export const viewsShown = (): void => drawn();
+/** The shell's placing of the open tab's sub-nav, once at startup. */
+export const onViewsShown = (f: () => void): void => { drawn = f; };

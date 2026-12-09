@@ -170,7 +170,7 @@ code, pre, .mono { font-family: var(--mono); font-size: var(--fs-sm); line-heigh
 @keyframes spin { to { transform: rotate(360deg); } }
 .context { order: 1; flex: 1 0 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--muted); min-height: 22px; }
 .context .model { font-family: var(--mono); font-weight: 600; color: var(--fg); }
-.status-who { display: none; } /* wide only (below, where they go in the version's tooltip) */
+.top-subnav:empty, #who { display: none; } /* wide only (below); narrow, the sub-nav keeps its band and the version's tooltip says who */
 /* tabs: a column of --bg at the start, under the header line, scrolling by itself when short; the open tab a square row the
    column's whole width, filled with --accent, its name and icon in --on-accent (Odoo's nav pills are solid too); the strip's own below */
 .tabs { grid-area: nav; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; background: var(--bg); }
@@ -789,16 +789,29 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   .brand-row { flex-wrap: nowrap; gap: 8px; height: var(--head-h); padding: 0; padding-inline-end: 12px; }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
   .context { order: 0; flex: 0 1 auto; min-width: 0; margin-inline-start: 16px; } /* 24px in, as the content under it */
-  /* the database and the user after the action's name, muted; they ellipsise before the model does (their full text in their tooltips), and "as X" is who Security simulates */
+  /* the line reads brand | context | the open tab's views ...... version, who | ⟳ | window. The action's name gives way
+     first, then who (to 96px); the model is never cut by the views: they keep their band then (index.ts → hoist) */
   .context { flex-wrap: nowrap; }
   .context > * { flex: none; }
   .context > :is(.model, .status-text) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .context > .status-text { flex-shrink: 10; }
   .context > .model wbr { display: none; }
-  .status-who { display: flex; flex: 0 1000 auto; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
-  .status-who > * { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .who-user::before { content: '·'; margin-inline-end: 6px; }
-  .who-acting { color: var(--warn); font-weight: 600; flex-shrink: 0; }
+  .brand-row > .spacer { min-width: 16px; }
+  /* the open tab's sub-nav, moved up from its band: a rule before it, as tall as the line, the open one's accent line on
+     the header's rule; what stuck under it in the tab starts at the top (viewShell: --subnav-h 0) */
+  .top-subnav { position: relative; display: flex; flex: none; align-self: stretch; margin-inline-start: 8px; padding-inline-start: 16px; }
+  .top-subnav::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; height: 20px; translate: 0 -50%; border-inline-start: 1px solid var(--line); }
+  .top-subnav > .subview-head { position: static; min-height: 0; padding: 0; background: none; box-shadow: none; }
+  .top-subnav .subnav { flex-wrap: nowrap; gap: 0 24px; }
+  .top-subnav .subnav button { min-height: 0; }
+  /* who and where, as Odoo's user menu in debug mode: the user over the database (in the code font, its icon), at the
+     line's end; "as X" on the user's line while Security simulates someone. Each ellipsises, whole in its tooltip */
+  #who:not([hidden]) { display: grid; justify-items: end; min-width: 96px; max-width: 280px; margin-inline-end: 4px; }
+  #who > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .who-top { display: flex; align-items: baseline; gap: 6px; }
+  #who-user { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #who-acting { flex: none; padding-inline: 6px; border-radius: 4px; color: var(--warn); background: var(--warn-soft); font-weight: 600; }
+  #who-db { --ic: 12px; display: flex; align-items: center; gap: 4px; font: var(--fs-xs) var(--mono); color: var(--muted); }
   .tabs { padding: 12px 0; border-inline-end: 1px solid var(--line); }
   .tabs button { gap: 8px; height: 34px; padding: 0 16px; font-size: var(--fs-md); white-space: nowrap; }
   .tabs button[data-new]::after { top: 50%; translate: 0 -50%; inset-inline: auto 16px; } /* at the name's end */

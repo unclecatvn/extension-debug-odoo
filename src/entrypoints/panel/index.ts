@@ -1,4 +1,4 @@
-// Panel shell: header (status, Odoo version), tab switching, binding to its tab. Two homes: an iframe inside the Odoo
+// Panel shell: header (status, the open tab's views, Odoo version, who), tab switching, binding to its tab. Two homes: an iframe inside the Odoo
 // page (entrypoints/launcher), bound to the tab it is in; or its own window (?tab=<id>, opened by
 // entrypoints/background/detached-panel.ts), bound to that tab from anywhere, e.g. on a second screen.
 // The debug mode switch and the settings live in the toolbar popup (entrypoints/popup); each tab's content in
@@ -12,7 +12,7 @@ import { _t, translateDom } from '../../i18n/i18n.ts';
 import { pageState, type PageState } from '../../injected/page-state.ts';
 import { odoo, type OdooContext } from '../../odoo/detect.ts';
 import { copyable, empty, pill } from '../../ui/components.ts';
-import { actingAs, onActingAs, setActingAs } from '../../ui/context.ts';
+import { actingAs, onActingAs, onViewsShown, setActingAs } from '../../ui/context.ts';
 import { $, roving } from '../../ui/dom.ts';
 import { clearForms, readJson, writeJson } from '../../ui/form-state.ts';
 import { forgetSearches, slashToSearch } from '../../ui/search.ts';
@@ -48,7 +48,7 @@ const orient = () => tablist.setAttribute('aria-orientation', STRIP.matches ? 'h
 orient();
 STRIP.addEventListener('change', orient);
 WIDE.addEventListener('change', showVersion);
-onActingAs(() => { if (ctx) $('#status').replaceChildren(...statusParts()); }); // refresh() draws it once the context is read
+onActingAs(() => { showWho(); hoist(); }); // refresh() draws it once the context is read
 roving(tablist, '[role=tab]', () => (STRIP.matches ? 'x' : 'y'));
 railBtn.addEventListener('click', () => {
   const on = railBtn.getAttribute('aria-pressed') !== 'true';
@@ -117,6 +117,7 @@ function showTab(name: TabName, render = true) {
   flag(name, '');
   restoreScroll(name);
   if (render) renderActive();
+  hoist();
 }
 
 /** A dot on the tab `name` while it is not the open one, `why` its description (RPC: "New errors"); opening it, or no `why`, clears it. */
@@ -162,22 +163,62 @@ function statusParts(): HTMLElement[] {
     refs.text.textContent = action.name;
     parts.push(root);
   }
-  if (ctx) {
-    const { root, refs } = tpl('status-who', { db: HTMLSpanElement, user: HTMLSpanElement, acting: HTMLSpanElement });
-    const as = actingAs();
-    refs.db.textContent = ctx.db;
-    refs.db.title = _t('Database: %s', ctx.db);
-    refs.user.textContent = ctx.user;
-    refs.user.title = _t('User: %s', ctx.user);
-    if (as) {
-      refs.acting.hidden = false;
-      refs.acting.textContent = _t('as %s', as);
-      refs.acting.title = _t('Security is simulating %s', as);
-    }
-    parts.push(root);
-  }
   return parts;
 }
+
+/** Who and where, at the wide header line's end (narrow: the version's tooltip): the user, "as X" while Security
+ * simulates someone, over the database. Their full text in their tooltips: they ellipsise. */
+function showWho() {
+  $('#who').hidden = !ctx;
+  if (!ctx) return;
+  const as = actingAs(), user = $('#who-user'), acting = $('#who-acting'), db = $('#who-db');
+  user.textContent = ctx.user;
+  user.title = _t('User: %s', ctx.user);
+  acting.hidden = !as;
+  acting.textContent = as ? _t('as %s', as) : '';
+  acting.title = as ? _t('Security is simulating %s', as) : '';
+  db.textContent = ctx.db;
+  db.title = _t('Database: %s', ctx.db);
+}
+
+// ---------- wide: the open tab's views up in the header line (docs/UI.md → Shell) ----------
+// The sub-nav of the open tab (ui/parts.ts → viewShell) moves into #top-subnav, after the context, while the line has
+// room for it with the model whole; else it keeps its band in the tab. A comment keeps its place there. Not moved while
+// it holds the focus (it goes once the focus leaves), except down with its tab when another tab opens.
+const topViews = $('#top-subnav');
+const brandRow = $('.brand-row');
+let up: { head: HTMLElement; mark: Comment } | null = null;
+let held = false;
+const cut = (el: Element | null) => !!el && el.scrollWidth > el.clientWidth + 1;
+function hoist() {
+  const focused = !!up?.head.contains(document.activeElement);
+  if (focused && section(active).contains(up!.mark)) { // its own tab still open: it moves once the focus leaves
+    if (!held) up!.head.addEventListener('focusout', () => requestAnimationFrame(() => { held = false; hoist(); }), { once: true });
+    held = true;
+    return;
+  }
+  if (up) {
+    up.mark.replaceWith(up.head); // into its tab, or, the tab drawn again, nowhere
+    up.head.querySelector('[role=tablist]')?.removeAttribute('aria-label');
+    up = null;
+  }
+  const head = WIDE.matches ? section(active).querySelector<HTMLElement>('.subview-head') : null;
+  if (head) {
+    const mark = document.createComment('views'); // where it goes back
+    head.replaceWith(mark);
+    topViews.append(head);
+    if (cut(brandRow) || cut($('#status').querySelector('.model'))) mark.replaceWith(head); // no room: its band, as narrow
+    else {
+      up = { head, mark };
+      const tab = $(`#tab-${active}`);
+      head.querySelector('[role=tablist]')?.setAttribute('aria-label', _t('Views of %s', tab.getAttribute('aria-label') ?? tab.textContent?.trim() ?? ''));
+    }
+  }
+  if (focused) $(`#tab-${active}`).focus(); // its tab closed under it: the focus on the tab opened
+}
+onViewsShown(() => requestAnimationFrame(hoist)); // the tab's views are drawn before it puts them in its section
+WIDE.addEventListener('change', hoist);
+new ResizeObserver(hoist).observe(brandRow);
 
 let seq = 0; // a slow refresh must not overwrite a newer one (fast navigation, ⟳)
 let observedPage = state; // observations advance before slow Odoo detection commits the rendered state (BFCache too)
@@ -202,9 +243,11 @@ async function refresh() {
   if (ownWindowOf != null) document.title = state.url ? `Odoo Debug · ${[new URL(state.url).host, database()].filter(Boolean).join(' · ')}` : 'Odoo Debug'; // its window's title
   $('#status').replaceChildren(...statusParts());
   showVersion();
+  showWho();
   rendered.clear();
   restoreScroll(active); // the re-render empties the tab first: keep where it was
   renderActive();
+  hoist(); // the views of the tab drawn again (those drawn later say so: onViewsShown)
 }
 
 // ---------- tabs ----------

@@ -21,9 +21,11 @@
   <header class="top">
     <div class="brand-row">
       <div class="brand"><img src="icon-32.png" width="20" height="20" alt=""><strong>Odoo Debug</strong></div>
-      <div id="status" class="context"><button type="button" class="copy model" tabindex="-1">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span><span class="status-who"><span class="who-db" title="Database: prod_acme">prod_acme</span><span class="who-user" title="User: Mitchell Admin">Mitchell Admin</span><span class="who-acting" title="Security is simulating Marc Demo" hidden>as Marc Demo</span></span></div>
-      <span id="odoo-version"><span class="pill" title="Odoo 18.0, supported&#10;prod_acme · Mitchell Admin">18.0</span></span>
+      <div id="status" class="context"><button type="button" class="copy model" tabindex="-1">sale.<wbr>order</button><span class="pill accent">#7</span><span class="pill">form</span></div>
+      <div id="top-subnav" class="top-subnav"></div>
       <span class="spacer"></span>
+      <span id="odoo-version"><span class="pill" title="Odoo 18.0, supported&#10;prod_acme · Mitchell Admin">18.0</span></span>
+      <span id="who"><span class="who-top"><span id="who-user" title="User: Mitchell Admin">Mitchell Admin</span><span id="who-acting" title="Security is simulating Marc Demo">as Marc Demo</span></span><span id="who-db" data-icon="database" title="Database: prod_acme">prod_acme</span></span>
       <button id="refresh" class="icon-btn" data-icon="refresh" title="Reload Data" aria-label="Reload Data" tabindex="-1"></button>
       <span class="win-btns">
         <button id="win-mode" class="icon-btn" data-icon="floating" data-mode="floating" aria-haspopup="menu" aria-expanded="false" aria-label="Window Mode: Floating" title="Window Mode: Floating" popovertarget="win-menu" tabindex="-1"></button>
@@ -880,6 +882,7 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
       // what the tab is shown for comes into sight, clear of the table's sticky head. Not scrollIntoView(): it would also scroll the page that embeds the panel
       main.scrollTop = focus ? focus.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 44 : 0;
       if (tell) parent.postMessage({ odooDebugTab: tab }, '*');
+      hoist();
     }
     for (const b of tabs) b.onclick = () => show(b.dataset.tab, true);
     // as the shell does (entrypoints/panel/index.ts): a strip under 480px (horizontal), a rail or a sidebar from there;
@@ -908,6 +911,23 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     };
     inspect();
     wide.addEventListener('change', inspect);
+    // the open tab's sub-nav up in the header line on the wide panel while it fits, the model whole; else its band
+    // (index.ts → hoist)
+    const topViews = document.getElementById('top-subnav'), row = document.querySelector('.brand-row');
+    let up = null;
+    const cut = (el) => !!el && el.scrollWidth > el.clientWidth + 1;
+    const hoist = () => {
+      if (up) { up.mark.replaceWith(up.head); up = null; }
+      const head = wide.matches && document.querySelector('main > .tab.active .subview-head');
+      if (!head) return;
+      const mark = document.createComment('views');
+      head.replaceWith(mark);
+      topViews.append(head);
+      if (cut(row) || cut(document.querySelector('#status .model'))) mark.replaceWith(head);
+      else up = { head, mark };
+    };
+    wide.addEventListener('change', hoist);
+    new ResizeObserver(hoist).observe(row);
     const rail = document.getElementById('rail-toggle');
     rail.onclick = () => rail.setAttribute('aria-pressed', rail.getAttribute('aria-pressed') !== 'true');
     document.getElementById('win-menu').addEventListener('toggle', (e) => document.getElementById('win-mode').setAttribute('aria-expanded', e.newState === 'open'));
@@ -919,7 +939,7 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     });
     const q = new URLSearchParams(location.search);
     if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
-    if (q.get('tab')) show(q.get('tab'));
+    if (q.get('tab')) show(q.get('tab')); else hoist();
   </script>
 </body>
 </html>
