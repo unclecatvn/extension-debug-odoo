@@ -12,6 +12,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - **Buttons in Code's and RPC's bars**: 28px tall on the narrow panel and 32px on the wide one, with readable labels; Send and Run are filled, the other actions are buttons at rest, not bare text.
 - **Security, who the tab is about**: one line, User · Companies · Compare with, on every width. Each opens a picker: the user with a search, the last five chosen and archived users on demand; the companies as Odoo's switcher (a box per company, a click on a name switches to it, the ticks apply on close, a filter above 9 companies); the user to compare with. Simulating someone else tints the user, with ↗ to log in as them and ✕ to come back to yourself. The form and its wall of company chips are gone.
 - **Security › Record, full screen**: the rule opened sits beside the table, its domain as written and as evaluated for the user, the first rule that refuses the record opened by default; where there is no room beside the table it opens under its row.
+- **Security's tables, full screen**: a table of marks fills its column: the names take the room and Read, Write, Create and Delete stay at the end, lined up from table to table, so no empty band is left on the right (This model, By model, Groups). This model's rule opens beside the tables, as Record's does, ↑ and ↓ moving between rules.
+- **Security › System**: `user_context` and the server check's raw data are shown as code, as Code shows JSON (numbered, coloured, folds, Copy). Check Again is a button at the end of the Server check's title, with the time it last checked.
 - **Record, full screen**: the record is one line of facts (Name, External ID, Created, Last updated; the header already says the model and the id), the fields a table of Field, Value and Definition with values on one line, the quick filters quiet after "Show only", Copy as JSON at the bar's end.
 - **View, full screen**: Inspect a field is the field list with the inspection beside it.
 - **↑ and ↓** open the next row of any list beside its detail (RPC, Perf, Apps, View, Security › Groups and By model).
@@ -24,6 +26,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - **Pick on Page in full screen** (View › Inspect a field): the panel steps aside while you pick, so the page can be clicked, and comes back with the field inspected; Esc in the panel cancels the pick instead of leaving full screen, and the focus returns to the panel.
 - **A section's title** no longer slides over the filter bar above it when its section scrolls away (Translations › View showed it most).
 - **Record**: a computed field without `@api.depends` is shown as computed.
+- **Security › Record and This model** are drawn again for the narrow panel when the panel was narrowed while another tab was open.
 
 ### Accessibility
 
