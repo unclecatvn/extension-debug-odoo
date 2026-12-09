@@ -8,7 +8,7 @@
 //   record     the translated fields of the page's record                → view "Record"
 //   view       the terms of the views building the screen (Settings)     → view "View"
 // Nothing found: said, with what it may be (a code text without translation shows in English).
-import { picked, picking } from '../pick.ts';
+import { endPick, focusBack, startPick } from '../pick.ts';
 import { exec } from '../../extension/run-in-tab.ts';
 import { _t } from '../../i18n/i18n.ts';
 import { call } from '../../odoo/rpc.ts';
@@ -38,11 +38,12 @@ export function findView(body: HTMLElement, c: TranslationsCtx) {
   r.pick.addEventListener('click', async () => {
     r.pick.disabled = true;
     r.pick.textContent = _t('Click a text on the page… (Esc to cancel)');
-    picking();
+    startPick('translations');
     const got = await exec(pagePickText);
-    picked();
+    endPick('translations');
     r.pick.disabled = false;
     r.pick.textContent = _t('Pick on Page');
+    focusBack(r.pick);
     if (typeof got === 'string' && got) { input.value = got; run(got); }
   });
   body.append(bar.bar, results);

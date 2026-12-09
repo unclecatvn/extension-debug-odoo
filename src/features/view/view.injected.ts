@@ -79,8 +79,8 @@ export function pageFormFields(): FormFields {
 /** One-shot element picker on the page: hover outlines a form field, a click reports its name (Esc cancels), as an
  * odoo-debug-pick event the rpc-relay content script forwards to the panel. The panel (in the page, maybe full screen)
  * steps aside meanwhile and the focus goes to the page, so its Esc is seen; back on click or Esc. */
-export function pagePick(): void {
-  if (window.__odooDebugPick) return;
+export function pagePick(): boolean {
+  if (window.__odooDebugPick) return false; // another pick is running
   const box = document.createElement('div'); // markup-ok: the outline, drawn on the page by an injected function (no template reaches it)
   box.style.cssText = 'position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #7c3aed;background:rgba(124,58,237,.12);border-radius:3px;display:none';
   document.body.append(box);
@@ -112,4 +112,5 @@ export function pagePick(): void {
   }
   for (const [t, h] of evs) addEventListener(t, h, true);
   window.__odooDebugPick = () => done('');
+  return true;
 }

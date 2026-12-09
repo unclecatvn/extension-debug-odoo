@@ -3,6 +3,7 @@
 
 let inspected = '';
 const listeners = new Set<(field: string) => void>();
+let end = new AbortController(); // the listeners of the render's parts on the window's width, with the followers
 let revealer: ((type: string, viewId: number, line: number) => void) | null = null;
 
 export const inspectedField = () => inspected;
@@ -19,8 +20,13 @@ export const onInspect = (listener: (field: string) => void) => { listeners.add(
 export const revealLine = (type: string, viewId: number, line: number) => revealer?.(type, viewId, line);
 export const setRevealer = (fn: typeof revealer) => { revealer = fn; };
 
+/** Ends with the render: for what a part listens to outside this module. */
+export const followersEnd = () => end.signal;
+
 /** A new render: the parts of the previous one stop following. */
 export function resetFollowers() {
+  end.abort();
+  end = new AbortController();
   listeners.clear();
   revealer = null;
 }

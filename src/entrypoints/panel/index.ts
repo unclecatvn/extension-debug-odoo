@@ -48,7 +48,7 @@ const orient = () => tablist.setAttribute('aria-orientation', STRIP.matches ? 'h
 orient();
 STRIP.addEventListener('change', orient);
 WIDE.addEventListener('change', showVersion);
-onActingAs(() => $('#status').replaceChildren(...statusParts()));
+onActingAs(() => { if (ctx) $('#status').replaceChildren(...statusParts()); }); // refresh() draws it once the context is read
 roving(tablist, '[role=tab]', () => (STRIP.matches ? 'x' : 'y'));
 railBtn.addEventListener('click', () => {
   const on = railBtn.getAttribute('aria-pressed') !== 'true';
@@ -139,14 +139,14 @@ function showVersion() {
       mismatches.map((m) => `${m.model}.${m.field} (${m.usedBy})`).join(', ')),
   ].filter((w): w is string => !!w);
   const short = `${version.saas ? 'saas~' : ''}${version.major}.${version.minor}`; // the build date in the tooltip: the header stays short
-  // narrow: the number alone, the header line is short of room (its tooltip says Odoo)
+  // narrow: the number alone, the header line is short of room (its tooltip says Odoo, the database and the user)
   const p = pill(`${WIDE.matches ? 'Odoo ' : ''}${short}`, warnings.length ? 'med' : '');
   if (warnings.length) p.dataset.icon = 'warning';
-  p.title = [warnings.join('\n') || _t('Odoo %s, supported', version.label), `${db} · ${user}`].join('\n'); // narrow: the header has no room for them
+  p.title = [warnings.join('\n') || _t('Odoo %s, supported', version.label), ...(WIDE.matches ? [] : [`${db} · ${user}`])].join('\n');
   box.replaceChildren(p);
 }
 
-/** The database of the page's Odoo, once detected. */
+/** The database of the page's Odoo, once detected (a function: refresh() assigns ctx across an await, which narrows a direct read to never). */
 const database = () => ctx?.db;
 
 /** The header status: model (click to copy), record id, view type, action name. */

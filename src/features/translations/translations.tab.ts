@@ -8,6 +8,7 @@
 // translations.data.ts reads and writes, translations.logic.ts is pure. 18.0 / 19.0: the code translations' route
 // (odoo/adapter.ts → i18n), the rest is the same.
 import { _t } from '../../i18n/i18n.ts';
+import { endPicks } from '../pick.ts';
 import { viewShell } from '../../ui/parts.ts';
 import type { TabModule } from '../registry.ts';
 import { readLangs } from './translations.data.ts';
@@ -42,6 +43,9 @@ export const translationsTab: TabModule = {
       shell.show();
     };
     draw();
+  },
+  pageObserved(previous, next) {
+    if (next.loadedAt !== previous.loadedAt) endPicks(); // a reload took the waiting pick with it
   },
   reset: forgetAll,
 };

@@ -43,7 +43,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   user.append(userSearch(c.a, archived, _t('Search a user'), pick));
   const comps = fact(_t('Companies')); // under the user: their switcher; removed when they have one company
   void c.sim.then(async (sim) => {
-    setActingAs(sim.isMe ? null : sim.user.name); // the header says it too, whatever the tab
+    if (r.bar.isConnected) setActingAs(sim.isMe ? null : sim.user.name); // the header says it too, whatever the tab; not for a draw already replaced
     const w = await who(sim, c, out);
     const other = c.other ? await c.other.catch(() => null) : null;
     r.summary.textContent = [sim.user.name, sim.isMe && `(${_t('me')})`, plural(sim.groupIds.size, N_('%s group'), N_('%s groups')), other && `↔ ${other.user.name}`].filter(Boolean).join(' · ');
@@ -51,7 +51,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     user.prepend(w);
     if (sim.user.company_ids.length > 1) companies(comps, sim, c);
     else comps.parentElement!.remove();
-  }, () => {});
+  }, () => { if (r.bar.isConnected) setActingAs(null); });
 
   // the user compared
   const cmp = fact(_t('Compare with'));
