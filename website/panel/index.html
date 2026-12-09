@@ -275,7 +275,7 @@
               <div class="editor">
                 <div class="editor-body" style="--digits: 3;"><pre class="hl" aria-hidden="true"><div><span class="tok-punct">{</span></div><div>  <span class="tok-fn">"id"</span><span class="tok-punct">:</span> <span class="tok-number">3</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"jsonrpc"</span><span class="tok-punct">:</span> <span class="tok-string">"2.0"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"call"</span><span class="tok-punct">,</span></div><div>  <span class="tok-fn">"params"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span></div><div>    <span class="tok-fn">"model"</span><span class="tok-punct">:</span> <span class="tok-string">"sale.order"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"method"</span><span class="tok-punct">:</span> <span class="tok-string">"web_read"</span><span class="tok-punct">,</span></div><div>    <span class="tok-fn">"args"</span><span class="tok-punct">:</span> <span class="tok-punct">[</span></div><div>      <span class="tok-punct">[</span></div><div>        <span class="tok-number">7</span></div><div>      <span class="tok-punct">]</span></div><div>    <span class="tok-punct">]</span><span class="tok-punct">,</span></div></pre><textarea class="code" rows="18" spellcheck="false" aria-label="Body (JSON)" tabindex="-1"></textarea></div>
               </div>
-              <div class="ide-status"><button type="button" class="btn" tabindex="-1">Copy as cURL</button><button type="button" class="btn" data-icon="timer" tabindex="-1">Profile → Perf</button><span class="hint">Ctrl/⌘ + Enter</span><button type="submit" class="btn primary" tabindex="-1">Send</button></div>
+              <div class="ide-status"><button type="button" class="btn" tabindex="-1">Copy as cURL</button><button type="button" class="btn" data-icon="timer" tabindex="-1">Profile → Perf</button><span class="send"><kbd class="hint">Ctrl/⌘ + Enter</kbd><button type="submit" class="btn primary" title="Send (Ctrl/⌘ + Enter)" tabindex="-1">Send</button></span></div>
               <div class="answer">
                 <div class="ide-summary"><span class="pill ok">ok</span><span class="muted">Recorded at 11:55:39 · 62 ms</span><button type="button" class="copy-btn" data-icon="copy" title="Copy JSON" aria-label="Copy JSON" tabindex="-1"></button></div>
                 <div class="json">
@@ -1001,6 +1001,10 @@ return record.read(['amount_untaxed', 'amount_total'])</textarea>
     };
     inspect();
     wide.addEventListener('change', inspect);
+    // Code's Run, as code.tab.ts places it: at the end of the editor's strip on the wide panel, of the status bar narrower
+    const run = document.querySelector('#code .run-split'), runIn = () => document.querySelector(wide.matches ? '#code .ide-strip' : '#code .ide-status').append(run);
+    runIn();
+    wide.addEventListener('change', runIn);
     // the open tab's sub-nav up in the header line on the wide panel while it fits, the model whole; else its band
     // (index.ts → hoist)
     const topViews = document.getElementById('top-subnav'), row = document.querySelector('.brand-row');

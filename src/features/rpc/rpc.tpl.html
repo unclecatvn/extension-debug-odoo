@@ -60,15 +60,14 @@
 </template>
 
 <!-- A request as sent, editable, laid out as the Code console (docs/UI.md → RPC): the route its strip, the JSON body its
-     editor, the actions its status bar (the code puts Copy as cURL and the call's own before the hint; Send, or
+     editor, the actions its status bar (the code puts Copy as cURL and the call's own before Send; Send, or
      Ctrl/⌘ + Enter, posts it with the page's session), then the answer, in place of the recorded one. -->
 <template data-tpl="composer">
   <form class="composer" data-ref="form">
     <div class="ide-strip"><input type="text" class="rpc-route" spellcheck="false" data-ref="route" aria-label="Route" data-i18n="aria-label"></div>
     <div data-ref="text"></div> <!-- the JSON body: a code editor (ui/editor.ts), put here by the code -->
     <div class="ide-status">
-      <span class="hint" data-ref="hint" data-i18n="text">Ctrl/⌘ + Enter</span>
-      <button type="submit" class="btn primary" data-ref="send" data-i18n="text">Send</button>
+      <span class="send" data-ref="end"><kbd class="hint" data-i18n="text">Ctrl/⌘ + Enter</kbd><button type="submit" class="btn primary" data-ref="send" title="Send (Ctrl/⌘ + Enter)" data-i18n="text,title">Send</button></span> <!-- the keys a key cap beside Send, kept with it; under 440px only in its tooltip -->
     </div>
     <div class="answer" data-ref="out"></div>
   </form>

@@ -250,15 +250,15 @@ function toggleDraft(slot: HTMLElement, button: HTMLButtonElement) {
  * shows in place of the recorded one (recorded(), if any). `extra`: more actions, after Copy as cURL. */
 function composer(route: string, body: string, extra: HTMLElement[] = []) {
   const json = prettyJson(body);
-  const { form, route: path, text: slot, hint, send, out } = tpl('composer', {
-    form: HTMLFormElement, route: HTMLInputElement, text: HTMLDivElement, hint: HTMLSpanElement, send: HTMLButtonElement, out: HTMLDivElement,
+  const { form, route: path, text: slot, end, send, out } = tpl('composer', {
+    form: HTMLFormElement, route: HTMLInputElement, text: HTMLDivElement, end: HTMLSpanElement, send: HTMLButtonElement, out: HTMLDivElement,
   }).refs;
   path.value = route;
   const field = editor(json, _t('Body (JSON)'), jsonTokens); // coloured like the answer below it
   slot.replaceWith(field.root);
   const text = field.ta;
   text.rows = Math.min(18, Math.max(6, json.split('\n').length));
-  hint.before(curlButton(() => ({ route: path.value.trim(), body: text.value })), ...extra);
+  end.before(curlButton(() => ({ route: path.value.trim(), body: text.value })), ...extra);
   let ownAnswer = false;
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();

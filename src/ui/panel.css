@@ -41,6 +41,7 @@
   --paper: #fff; /* a module's description (Apps) is written for a white page, whatever the theme */
   --stripe: 3px; /* the bar at the start of a selected row (an inset shadow: its side flips right to left) */
   --r: 8px; /* corner radius of controls */
+  --ctl: 28px; /* a button in the IDE bars (the Code console's, RPC's request): its height, 32px on the wide panel (docs/UI.md → Bars) */
   --head-h: 52px; /* the header line of the wide panel: what a box sized to the window's bottom leaves out (Wide panel, below) */
 }
 :root[data-theme=light] { color-scheme: light; }
@@ -392,25 +393,23 @@ section.section > .section-body > :is(table.matrix, .filter-bar, .findings, .gro
 .rpc-route { flex: 1; min-width: 0; padding: 0 var(--in); border: 0; background: none; color: var(--fg); font: var(--fs-sm)/var(--lh-code) var(--mono); }
 .rpc-route:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; } /* inside its strip */
 .composer textarea.code { resize: vertical; } /* taller by its corner, the painted copy follows */
-.composer > .ide-status { flex-wrap: wrap; gap: 4px 8px; padding-inline: calc(var(--in) - 8px) var(--in); } /* a quiet button's label on the content's edge */
-.composer > .ide-status > .btn { padding-block: 2px; }
-.composer > .ide-status > .btn:not(.primary) { border-color: transparent; background: none; } /* quiet until pointed at, as a row's actions */
-.composer > .ide-status > .btn:not(.primary):hover { background: var(--hover); }
-.composer > .ide-status > .hint { margin-inline-start: auto; } /* with Send, at the end */
-@container (max-width: 379.98px) { /* 340px: Copy as cURL, Profile → Perf and Send on one line, Send at its end */
-  .composer > .ide-status > .hint { display: none; }
-  .composer > .ide-status > .primary { margin-inline-start: auto; }
-}
+.composer > .ide-status { flex-wrap: wrap; gap: 4px 8px; padding-inline: var(--in); } /* a button's edge on the content's edge; its buttons: Bars, below */
+.composer > .ide-status > .send { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; } /* the keys and Send at the end, wrapping together */
+@container (max-width: 439.98px) { .composer > .ide-status .hint { display: none; } } /* 340 to 420px: Copy as cURL, Profile → Perf and Send on one line; the keys in Send's tooltip */
 .composer > .answer:not(:empty) { border-top: 1px solid var(--line); } /* under the status bar */
 .answer > .ide-summary { gap: 8px; }
+.answer > .ide-summary:last-child { box-shadow: none; } /* a call pending, its line alone: the rule of its block (narrow) or band (New Request) under it, one line */
 .answer > .ide-summary > .muted { font-size: var(--fs-xs); }
-.answer > .ide-summary > .copy-btn { position: static; margin-inline-start: auto; }
-.answer > .ide-summary > .copy-btn:not(:hover, :focus-visible) { background: none; } /* on the line's own colour */
+.answer > .ide-summary > .copy-btn { --ic: 16px; position: static; width: var(--ctl); height: var(--ctl); margin-inline-start: auto;
+  border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--fg); } /* as the Code result's Copy: a button at rest */
+.answer > .ide-summary > .copy-btn:hover { background: var(--hover); border-color: var(--border); }
+.answer > .ide-summary > .copy-btn.copied { color: var(--ok); }
 .answer > .json, .answer > pre { margin: 0; padding: 12px var(--in) 16px; border: 0; border-radius: 0; background: none; } /* its height: Heights (in a pane, none) */
 .answer > .json { padding-inline-start: calc(var(--in) + 16px); } /* a branch's chevron on the content's edge */
 .answer > :is(.alert, .note) { margin: 12px var(--in); }
 .rpc-draft { background: var(--surface); border-bottom: 1px solid var(--line); } /* a band of the tab, under its filter bar: its title bar, then the request */
 .rpc-draft h3 { margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+.rpc-draft > .aside-head { padding-inline-end: var(--in); } /* ✕ on the content's edge, over Send */
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
 /* Filter bar (parts.ts → filterBar; docs/UI.md → A tab's skeleton, step 2): the field, its count, the toggle chips, a
@@ -815,7 +814,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 @media (min-width: 900px) {
   /* type one step up at desktop distance (docs/UI.md → Type): 12/13/14, then 12/14/15 from 1600px (below); tokens only,
      every size in this file is one. On body, not :root, as --rail: scripts/check-ui.ts reads the palette from :root */
-  body { --rail: 208px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --kv-value: 288px; --ide-fixed: 850px; }
+  body { --rail: 208px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --kv-value: 288px; --ide-fixed: 890px; --ctl: 32px; }
+  :is(.ide-status, .ide-strip) .btn.primary:not(.run-mode) { padding-inline: 16px; } /* the primary of an IDE bar (Bars) */
   /* the brand heads the sidebar: a column of the sidebar's color, over the header's bottom line */
   .brand-row { flex-wrap: nowrap; gap: 8px; height: var(--head-h); padding: 0; padding-inline-end: 12px; }
   .brand { align-self: stretch; flex: none; width: 208px; margin-bottom: -1px; padding-inline-start: 16px; background: var(--bg); border-inline-end: 1px solid var(--line); }
@@ -909,7 +909,8 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
      request beside its response (below) */
   #rpc .master-detail > .pane { container: rpc-pane / inline-size; align-self: stretch; padding: 0; } /* the request edge to edge */
   #rpc .pane > .detail { --in: 16px; } /* as the Code console's pane */
-  .pane .answer > .ide-summary { position: sticky; top: 0; z-index: 2; background: var(--bg); } /* over the value scrolling under it in the pane */
+  .answer > .ide-summary { background: var(--bg); } /* the chrome's colour, as the status bar (New Request's too) */
+  .pane .answer > .ide-summary { position: sticky; top: 0; z-index: 2; } /* over the value scrolling under it in the pane */
 }
 /* RPC, a pane of 960px and more (the wide panel from about 1780px): the request beside its response, as tall as the pane,
    the body and the response each scrolling by itself: the response in sight without scrolling. Narrower, one under the
@@ -928,7 +929,7 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 }
 /* Wide XL: Odoo's own 14px. The one width that steps type only, never layout (docs/UI.md → Widths); what is sized for
    the type follows it: a matrix's name track, a key's value, the Code console's fixed widths */
-@media (min-width: 1600px) { body { --fs-sm: 14px; --fs-md: 15px; --mx-first: 400px; --kv-value: 312px; --ide-fixed: 890px; } }
+@media (min-width: 1600px) { body { --fs-sm: 14px; --fs-md: 15px; --mx-first: 400px; --kv-value: 312px; --ide-fixed: 930px; } }
 .btn.warn { color: var(--warn); } /* rpc.tab.ts: Copy as cURL wrote warnings (unnamed JSON-2 arguments); its title lists them */
 .pill.lock { white-space: normal; text-align: start; } /* record.tab.ts: a field's groups=, by name: long names wrap */
 /* a view under the one it extends: the corner of a tree, drawn (a └ from the font sat lower and thinner than the tag it points to) */
@@ -1031,8 +1032,11 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
 label.check { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; cursor: pointer; }
 /* Bars (docs/UI.md → Bars): two heights. A navigation or title bar is a band of 36px, its rule under it: a tab's sub-nav
    (.subview-head), the Code tab's strip, its result's tabs, its aside's title. A tool bar is 40px, its field 28px: a
-   filter bar (.filter-bar), Security's user bar (.sec-bar), the Code result's line (.ide-summary). */
+   filter bar (.filter-bar), Security's user bar (.sec-bar), the Code result's line (.ide-summary). The IDE bars (the
+   Code console's, RPC's request) hold buttons of --ctl, 32px on the wide panel: there the strip and a pane's title are
+   40px, so they line up with the result's line and hold the primary (Run) with 4px over and under it. */
 :is(.subview-head, .ide-strip, .ide-ptabs, .aside-head) { display: flex; align-items: stretch; min-height: 36px; box-shadow: inset 0 -1px var(--line); }
+@media (min-width: 900px) { :is(.ide-strip, .aside-head) { min-height: 40px; } }
 /* A tab's views (parts.ts → viewShell): the sub-nav first, as far under the tab bar as the Code tab's strip; it sticks,
    over the bars kept under it whatever the view (Security's user bar: its suggestions open over the view) and the view,
    whose filter bar sticks under it (--subnav-h). Narrow, the sub-nav is a block of the surface edge to edge, as the Code
@@ -1339,10 +1343,10 @@ button[data-tip] { cursor: pointer; }
 #code .ide-acts { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; padding-inline: 4px; }
 /* Run: one split button, red when it writes (docs/UI.md → Actions and safety); its ▾ opens the modes */
 #code .run-split { display: inline-flex; align-items: stretch; align-self: center; flex: none; }
-#code .run-split > .btn { padding-block: 2px; border-color: var(--accent); white-space: nowrap; }
+#code .run-split > .btn { border-color: var(--accent); white-space: nowrap; }
 #code .run-split > .btn.danger { border-color: var(--err); }
 #code .run-split > .btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
-#code .run-split > .run-mode { display: inline-grid; place-items: center; width: 24px; padding: 0; border-start-start-radius: 0; border-end-start-radius: 0;
+#code .run-split > .run-mode { display: inline-grid; place-items: center; width: 28px; padding: 0; border-start-start-radius: 0; border-end-start-radius: 0;
   border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--accent)); }
 #code .run-split > .run-mode.danger { border-inline-start-color: color-mix(in srgb, var(--on-accent) 40%, var(--err)); }
 #code .run-mode > [data-icon] { display: inline-flex; }
@@ -1363,12 +1367,21 @@ button[data-tip] { cursor: pointer; }
 #code .editor-body .tok-string { color: var(--code-str); }
 #code .editor-body .tok-number { color: var(--code-num); }
 #code .editor-body .tok-comment { color: var(--code-comment); font-style: normal; }
-/* the status bar: one line of the chrome's colour, small text (RPC's request too). Writing, it takes --warn's tint and says it first. */
-.ide-status { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 2px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
+/* the status bar: a tool bar of the chrome's colour, its facts in small text (RPC's request too: its actions). Writing, it
+   takes --warn's tint and says it first. */
+.ide-status { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px 8px; background: var(--bg); box-shadow: inset 0 1px var(--line);
   color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+/* the buttons of the IDE bars (docs/UI.md → Bars): --ctl tall (28px, 32px wide), a control's label (--fs-sm), a 16px icon.
+   The primary (Send, Run) filled, 12px in (16px wide); the others the panel's button at rest, the surface and a --line
+   edge: a button, not bare text. An icon button --ctl square. The keys of the primary a key cap before it (RPC). */
+:is(.ide-status, .ide-strip) .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--ctl); padding: 0 12px; font-size: var(--fs-sm); }
+:is(.ide-status, .ide-strip) .btn.primary { border-color: var(--accent); }
+.ide-status > .btn:not(.primary) { background: var(--surface); border-color: var(--line); }
+.ide-status > .btn:not(.primary, :disabled):hover { background: var(--hover); border-color: var(--border); }
+:is(.ide-status, .aside-head) > .icon-btn, #code .ide-acts > .icon-btn { flex: none; width: var(--ctl); height: var(--ctl); }
+.ide-status .hint { padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font: var(--fs-xs)/var(--lh) var(--font); color: var(--muted); }
 #code .ide-status > .st { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #code .ide-status > :is(.icon-btn, .run-split, .writes) { flex: none; }
-#code .ide-status > .icon-btn { width: 24px; height: 24px; }
 #code .ide-status > .run-split { margin-inline-start: auto; }
 #code .writes-on .ide-status { background: var(--warn-soft); box-shadow: inset 0 1px color-mix(in srgb, var(--warn) 40%, var(--line)); color: var(--fg); }
 #code .ide-status > .writes { --ic: 14px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
@@ -1397,8 +1410,8 @@ button[data-tip] { cursor: pointer; }
 .snippet-name:hover { text-decoration: underline; }
 /* the result: its summary line (✓ what came back · how long · what became of the writes), the value's tools at its end
    (RPC's answer too: its state, when, how long, Copy) */
-.ide-summary { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px var(--in); border-bottom: 1px solid var(--line); }
-#code .ide-summary > .ide-ptabs { flex: none; align-self: stretch; min-height: 0; margin-block: -6px; margin-inline-end: 4px; padding-inline: 0; background: none; box-shadow: none; } /* the tabs first on the line, their underline on its rule */
+.ide-summary { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px var(--in); box-shadow: inset 0 -1px var(--line); } /* a tool bar: its rule inside it, as the strip's, so the two line up */
+#code .ide-summary > .ide-ptabs { flex: none; align-self: stretch; min-height: 0; margin-block: -4px; margin-inline-end: 4px; padding-inline: 0; background: none; box-shadow: none; } /* the tabs first on the line, their underline on its rule */
 /* the facts take the room between the tabs and the tools, the tools (nowrap, at the end) after them; the layout is the
    row's data-fit (code.result.ts → fitSummary): `line` all on one row, `bar` the tabs and the tools on the first row and the
    facts a status line under a rule, `stack` the tabs alone on the first row, the facts and the tools under it */
@@ -1413,13 +1426,15 @@ button[data-tip] { cursor: pointer; }
 #code .ide-sums > .sum.ok::before { color: var(--ok); }
 #code .ide-sums > .sum.err { color: var(--err); }
 .value-tools { flex-wrap: nowrap; align-items: center; gap: 4px; }
-.value-tools .seg button { min-height: 24px; padding: 2px 8px; }
-.value-tools .chip { padding: 1px 8px; font-size: var(--fs-xs); }
-.value-tools .chip.icon { display: inline-grid; place-items: center; width: 24px; padding: 0; }
+.value-tools .seg button { min-height: calc(var(--ctl) - 4px); padding: 2px 8px; } /* the track --ctl tall, as the buttons beside it */
+.value-tools .chip { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-height: var(--ctl); padding: 0 8px; }
+.value-tools .chip > .ic { --ic: 16px; margin: 0; }
+.value-tools .chip > .ic + .ic { --ic: 12px; } /* Copy's ▾: it opens a menu */
+.value-tools .chip.icon { --ic: 16px; width: var(--ctl); padding: 0; }
 .value-tools .chip.icon::before { margin: 0; }
 #code .result-body { padding: 12px var(--in); }
 #code .ide-result { container-type: inline-size; }
-#code .ide-summary:not([data-fit=line]) { flex-wrap: wrap; gap: 0 12px; padding-top: 0; }
+#code .ide-summary:not([data-fit=line]) { flex-wrap: wrap; gap: 0 12px; padding-block: 0 6px; }
 #code .ide-summary:not([data-fit=line]) > .ide-ptabs { min-height: 36px; margin-block: 0; margin-inline-end: 0; }
 #code .ide-summary[data-fit=bar] > .ide-facts { display: contents; }
 #code .ide-summary[data-fit=bar] .value-tools { order: 1; margin-inline-start: auto; }
@@ -1475,8 +1490,8 @@ pre.value-text { margin: 0; font-size: var(--fs-sm); font-weight: 400; white-spa
   /* the editor first and roomier: 55% of the room it shares with the result (--ed-f, its splitter's), never narrower than
      its strip (one line, never wrapped), the result keeping 320px. The pane open, it takes the result's place, unless the
      tab has room for three (code.tab.ts → THREE_PANES: a run then closes it): then 320px (--aside-w, its splitter's), 280px
-     at least and at most what leaves the editor's strip and the result theirs (--ide-fixed: the strip, 531px in English at
-     13px and 572px at 14px, and the result's 320px). A window that changes keeps these bounds: the splitters set shares,
+     at least and at most what leaves the editor's strip and the result theirs (--ide-fixed: the strip, about 567px in English
+     at 13px and 608px at 14px with Run 32px tall, and the result's 320px). A window that changes keeps these bounds: the splitters set shares,
      the tracks below clamp them. */
   #code .ide { --aside: clamp(280px, var(--aside-w, 320px), 100% - var(--ide-fixed));
     flex: 1; min-height: 0; display: grid; grid-template: "strip panel" auto "editor panel" minmax(0, 1fr) "status status" auto / minmax(min-content, min(var(--ed-f, .55) * 100%, 100% - 320px)) minmax(0, 1fr); }
@@ -1846,11 +1861,12 @@ table.compare-table { border: 0; }
   /* prose stops at a reading measure: a note, a legend, an alert's text (its tint keeps the width), Perf's diagnosis (the
      alert itself: its advice keeps its own line), Security's sentences, Record's definitions */
   :is(.note, .legend, .alert > :is(span, strong):first-child, .perf-diag, .model-sentence, .field-table .meta) { max-inline-size: 72ch; }
+  #rpc .composer > .note { max-inline-size: none; } /* a band of the request: its rule across it */
   /* Heights (docs/UI.md → The wide panel): in a pane that scrolls, no box scrolls inside it; a box elsewhere stops at the
      window's bottom, the next title line still in sight (48px; approximate when a filter bar sticks too: the box scrolls
      by itself). Not an editor's textarea (textarea.code: it fills its editor) */
   :is(.code, .json):not(textarea), .compare-wrap { max-height: calc(100vh - var(--head-h) - var(--subnav-h, 0px) - 48px); }
-  :is(.pane, .groups-pane, .split-inner, #code .ide-panel, #code .ide-aside) :is(.code, .json):not(textarea), .perf-query pre { max-height: none; }
+  :is(.pane, .groups-pane, .split-inner, #code .ide-panel, #code .ide-aside) :is(.code, .json):not(textarea), .perf-query pre, .pane .answer > pre { max-height: none; } /* RPC's answer: the pane scrolls, or its column beside the request */
 }
 
 /* Narrow panel, after every tab's own rules: blocks (docs/UI.md → Layout, The narrow panel). Every tab is in blocks, as
