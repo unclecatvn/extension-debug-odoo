@@ -846,6 +846,24 @@ textarea.code::selection { background: color-mix(in srgb, var(--accent) 35%, tra
   #rpc .row > .grow + :not(:empty), #rpc .row > .grow + :empty + .ms { margin-inline-start: auto; } /* a call's state and duration at the line's end, under a long call too */
   .master-detail > .pane { display: block; position: sticky; top: var(--stick-top, 0px); max-height: calc(100vh - var(--head-h) - var(--stick-top, 0px) - min(var(--after-h, 0px), 64px)); overflow: auto; padding: 16px 24px; } /* under the bar above it and over what follows its block, both measured (lists.ts → stickUnder) */
   .pane > .empty { padding-top: 48px; }
+  /* RPC: its pane as tall as the band (to the window's bottom, at most what its max-height leaves), and wide enough, a
+     request beside its response (below) */
+  #rpc .master-detail > .pane { container: rpc-pane / inline-size; align-self: stretch; }
+}
+/* RPC, a pane of 960px and more (the wide panel from about 1780px): the request beside its response, as tall as the pane,
+   the body and the response each scrolling by itself: the response in sight without scrolling. Narrower, one under the
+   other */
+@container rpc-pane (min-width: 960px) {
+  .pane > .detail { display: flow-root; height: 100%; } /* flow-root: the composer's margin stays inside it */
+  .composer { height: calc(100% - 6px); column-gap: 24px; /* less that margin */
+    grid-template: "route route" auto "text out" minmax(0, 1fr) "actions out" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .composer:has(> .note) { grid-template: "note note" auto "route route" auto "text out" minmax(0, 1fr) "actions out" auto / minmax(0, 1fr) minmax(0, 1fr); } /* a body cut by the recorder says so first */
+  .composer > .note { grid-area: note; }
+  .composer > input { grid-area: route; }
+  .composer > .editor { grid-area: text; min-height: 0; }
+  .composer textarea.code { resize: none; } /* it fills its row */
+  .composer > .actions-bar { grid-area: actions; }
+  .composer > .answer { grid-area: out; min-height: 0; overflow: auto; }
 }
 /* Wide XL: Odoo's own 14px. The one width that steps type only, never layout (docs/UI.md → Widths); what is sized for
    the type follows it: a matrix's name track, a key's value, the Code console's fixed widths */

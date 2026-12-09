@@ -227,6 +227,7 @@ One implementation (`masterDetail()`), in every tab that has one.
 - View › Inspect a field is one on the wide panel: its filter bar a band over the fields of the view, the field inspected in the pane beside them (the one inspected when the section opens already there), the next one a click or ↑ ↓ away. Narrow, the inspection stays over the list: a field is read, not opened.
 - Beside its pane a list has two fifths of the width: a row keeps two lines, not columns (RPC: the call at the start of the first and its duration at the end, the time and the route under them), which would cut the call's name.
 - A table of marks beside its pane (Security › By model: `tablePane(hint, true)`) keeps its tracks and the pane takes the rest, half each at least in a small window.
+- RPC: in a pane of 960px and more (the wide panel from about 1780px), the call opened is its request beside its response, both as tall as the pane, the body and the response each scrolling by itself, so the response is in sight without scrolling; the route above them, the actions under the body. Narrower, one under the other.
 
 Sources: Primer navigation (narrow viewports) · NN/g data tables.
 
