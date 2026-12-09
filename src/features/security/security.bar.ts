@@ -20,19 +20,32 @@ import { confirmAction } from '../../ui/dialog.ts';
 import { box } from '../../ui/parts.ts';
 
 type Slot = 'user' | 'companies' | 'compare';
-/** The slot whose value a pick changed: the bar is drawn again, and the focus goes back on its new button. */
+/** The slot whose value a pick changed: the bar is drawn again, and the focus goes back on its new button; `reopen`:
+ * its popover opens again (a click opened it as the companies' ticks drew the bar again). */
 let refocus: Slot | null = null;
+let reopen = false;
 
 export function securityBar(parent: HTMLElement, c: SecurityCtx) {
   const { s } = c;
   const r = tpl('bar', { bar: HTMLDivElement, user: HTMLDivElement, wait: HTMLSpanElement, companies: HTMLDivElement, compare: HTMLDivElement }).refs;
   const out = box();
-  const want = refocus; // this draw's: none left over for a later one
+  const want = refocus, open = reopen; // this draw's: none left over for a later one
   refocus = null;
-  const focusOn = (el: HTMLElement, ...slots: Slot[]) => { if (want && slots.includes(want) && el.isConnected) el.focus(); };
+  reopen = false;
+  const focusOn = (el: HTMLButtonElement, ...slots: Slot[]) => {
+    if (!want || !slots.includes(want) || !el.isConnected) return;
+    el.focus();
+    if (open) el.click(); // its popover, as the click that opened the one drawn over
+  };
   const slots = { user: r.user, companies: r.companies, compare: r.compare };
-  /** The slot holding the focus (its popover is in it): the focus goes back to its button once the bar is drawn again. */
-  const held = () => (Object.keys(slots) as Slot[]).find((k) => slots[k].contains(document.activeElement)) ?? null;
+  /** Before the bar is drawn again: the slot whose popover a click has just opened (it opens again), else the one holding
+   * the focus (its popover is in it), gets the focus on its new button. */
+  const keep = () => {
+    const keys = Object.keys(slots) as Slot[];
+    const opened = keys.find((k) => slots[k].querySelector(':popover-open'));
+    refocus = opened ?? keys.find((k) => slots[k].contains(document.activeElement)) ?? null;
+    reopen = !!opened;
+  };
   const remember = (p: Person) => { s.recent = [p, ...s.recent.filter((x) => x.id !== p.id)].slice(0, 5); };
   const fresh = () => { s.tried.clear(); s.baseline = null; s.companies = null; }; // another user: nothing tried, their own companies
 
@@ -47,7 +60,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     c.rerender();
   };
   const userSlot = async (who: HTMLButtonElement, sim: Simulated | null) => {
-    const pop = userPop(c, _t('Simulate a user'), _t('Search a user'), () => s.recent.filter((p) => p.id !== (sim?.user.id ?? s.uid)), pickUser);
+    const pop = userPop(c, _t('Simulate a user'), _t('Search a user'), () => s.recent.filter((p) => p.id !== (sim?.user.id ?? s.uid)), pickUser, null);
     popoverButton(who, pop.pop, pop.focus);
     r.wait.replaceWith(who, pop.pop);
     if (sim && !sim.isMe && sim.user.active) r.user.append(loginAs(sim.user.name, sim.user.login, (await sessionInfo()).db, c.page.url, out));
@@ -64,7 +77,7 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     const who = person(sim, (shown) => _t('User: %s', shown));
     if (!sim.isMe) who.classList.add('acting'); // someone else: the colour of the header's "as X"
     await userSlot(who, sim);
-    companies(r.companies, sim, focusOn, (ids) => { s.companies = ids; refocus = held(); c.rerender(); });
+    companies(r.companies, sim, focusOn, (ids) => { s.companies = ids; keep(); c.rerender(); });
     focusOn(who, 'user');
   }, async (e: unknown) => {
     if (r.bar.isConnected) setActingAs(null);
@@ -73,17 +86,15 @@ export function securityBar(parent: HTMLElement, c: SecurityCtx) {
     focusOn(who, 'user', 'companies'); // the companies not drawn: on the user
   });
 
-  // the user compared, once the user simulated is known (never offered to compare with themselves). Not read: their id
+  // the user compared, once the user simulated is known (never listed: not compared with themselves). Not read: their id
   // and why, the picker and ✕
   void c.sim.catch(() => null).then(async (sim) => {
-    const simId = sim?.user.id ?? s.uid;
-    const pop = userPop(c, _t('Compare with a user'), _t('Search a user to compare'), () => s.recent.filter((p) => p.id !== s.compare && p.id !== simId), (p) => {
-      if (p.id === simId) return; // not compared with themselves
+    const pop = userPop(c, _t('Compare with a user'), _t('Search a user to compare'), () => s.recent.filter((p) => p.id !== s.compare), (p) => {
       remember(p);
       s.compare = p.id;
       refocus = 'compare';
       c.rerender();
-    });
+    }, sim?.user.id ?? s.uid);
     if (!c.other) {
       const { button: choose } = tpl('ctx-choose', { button: HTMLButtonElement }).refs;
       choose.setAttribute('aria-label', _t('Compare with: choose a user'));
@@ -136,12 +147,12 @@ function iconButton(icon: string, label: string, onClick: () => void): HTMLButto
   return b;
 }
 
-/** A user's picker, a popover: the search (Recent before typing), archived users too. → the popover, and what takes
- * the focus once it is open (the search). */
-function userPop(c: SecurityCtx, label: string, placeholder: string, recent: () => readonly Person[], onPick: (p: Person) => void) {
+/** A user's picker, a popover: the search (Recent before typing; user #`hide` in neither), archived users too. → the
+ * popover, and what takes the focus once it is open (the search). */
+function userPop(c: SecurityCtx, label: string, placeholder: string, recent: () => readonly Person[], onPick: (p: Person) => void, hide: number | null) {
   const r = tpl('user-pop', { pop: HTMLDivElement, search: HTMLSpanElement, archived: HTMLInputElement }).refs;
   r.pop.setAttribute('aria-label', label);
-  const field = userSearch(c.a, { get value() { return c.s.archived; } }, placeholder, recent, onPick);
+  const field = userSearch(c.a, { get value() { return c.s.archived; } }, placeholder, recent, onPick, hide);
   r.search.replaceWith(field.root, ...(field.list ? [field.list] : []));
   r.archived.addEventListener('change', () => {
     c.s.archived = r.archived.checked; // both pickers: one setting
@@ -154,7 +165,7 @@ function userPop(c: SecurityCtx, label: string, placeholder: string, recent: () 
 /** The companies on, as in the user's switcher: ★ the current one (the first on), +N the others. Their picker as
  * Odoo's: a box puts one on or off, a name switches to it at once (it becomes the current one); the ticks `apply` when
  * the picker closes, one redraw for all of them. The last one on stays. One company: its name, no button. */
-function companies(slot: HTMLElement, sim: Simulated, focusOn: (el: HTMLElement, slot: Slot) => void, apply: (ids: number[]) => void) {
+function companies(slot: HTMLElement, sim: Simulated, focusOn: (el: HTMLButtonElement, slot: Slot) => void, apply: (ids: number[]) => void) {
   const ids = sim.user.company_ids;
   if (!ids.length) return;
   slot.hidden = false;

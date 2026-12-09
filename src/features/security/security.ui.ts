@@ -107,17 +107,18 @@ export const personTags = (p: { kind: Person['kind']; active: boolean }) => [
 
 /**
  * A user search for a popover (ui/search.ts, an inline pick): typing searches res.users on the server (name or login,
- * 20 matches, archived too while `archived.value`); before typing, `recent()` under "Recent". A line: initials, the
- * name, portal / archived, login · #id, the groups. ↑ ↓ Enter or a click picks one; Esc on it empty closes the popover.
+ * 20 matches, archived too while `archived.value`); before typing, `recent()` under "Recent". User #`hide` is in
+ * neither (Compare with: the user simulated). A line: initials, the name, portal / archived, login · #id, the groups.
+ * ↑ ↓ Enter or a click picks one; Esc on it empty closes the popover.
  */
 export function userSearch(a: OdooAdapter, archived: { readonly value: boolean }, placeholder: string,
-  recent: () => readonly Person[], onPick: (p: Person) => void): SearchField {
+  recent: () => readonly Person[], onPick: (p: Person) => void, hide: number | null): SearchField {
   return searchField<Person>({
     kind: 'pick', placeholder, hint: _t('Name or login'), server: true, inline: true, escapes: true,
-    initial: { label: _t('Recent'), items: recent },
+    initial: { label: _t('Recent'), items: () => recent().filter((p) => p.id !== hide) },
     source: async (q) => {
       const [users, keys] = await Promise.all([searchUsers(q, archived.value, a), keyGroups()]);
-      return users.map((u) => person(u, a.users.allGroupsField, keys.get('base.group_public')));
+      return users.filter((u) => u.id !== hide).map((u) => person(u, a.users.allGroupsField, keys.get('base.group_public')));
     },
     show: (p) => ({ name: p.name, meta: `${p.login} · #${p.id}`, names: [p.name, p.login], lead: avatar(p.name), tags: personTags(p),
       end: plural(p.groups, N_('%s group'), N_('%s groups')) }),
