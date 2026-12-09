@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Semantic Versioning](https://semver.org/). Each release on GitHub uses its section below as release notes.
 
+## [3.0.1] - 2026-12-10
+
+### Changed
+
+- **Full screen reads at desktop distance**: from 900px wide the type is a step larger, 13px, and Odoo's own 14px from 1600px; the narrow panel is unchanged. Code, JSON, XML and SQL run to the window's bottom instead of stopping at 60% of it (Perf's SQL at 260px), a list and its detail fill the tab, the list stops at 560px and the detail takes the rest, and text to read stops at about 72 characters a line.
+- **Top bar**: on the wide panel the open tab's views (Security's Record · By model · This model · Groups · System, Translations' views) sit on the top line beside the model, the id and the view type; who you are sits on the right, the user over the database, with "as Marc Demo" in the warning colour while Security simulates someone. When the views don't fit they go back to their band. The Odoo version shows only when it warns (untested or unsupported); otherwise it is in the database's tooltip.
+- **RPC, as the Code console**: the call's route is a file tab in a strip, with Copy as cURL, Profile → Perf and Why was it blocked? as icons and ▷ Send where Code has ▷ Run (Ctrl/⌘ + Enter in its tooltip); the body is a flush editor with a status bar of facts under it (Ln and Col, the call, the body's size); the answer is a Response panel as Code's Result (the state, the time, Copy). On the wide panel the request and the response sit side by side, no boxes inside boxes. New Request uses the same layout.
+- **Buttons in Code's and RPC's bars**: 28px tall on the narrow panel and 32px on the wide one, with readable labels; Send and Run are filled, the other actions are buttons at rest, not bare text.
+- **Security, who the tab is about**: one line, User · Companies · Compare with, on every width. Each opens a picker: the user with a search, the last five chosen and archived users on demand; the companies as Odoo's switcher (a box per company, a click on a name switches to it, the ticks apply on close, a filter above 9 companies); the user to compare with. Simulating someone else tints the user, with ↗ to log in as them and ✕ to come back to yourself. The form and its wall of company chips are gone.
+- **Security › Record, full screen**: the rule opened sits beside the table, its domain as written and as evaluated for the user, the first rule that refuses the record opened by default; where there is no room beside the table it opens under its row.
+- **Record, full screen**: the record is one line of facts (Name, External ID, Created, Last updated; the header already says the model and the id), the fields a table of Field, Value and Definition with values on one line, the quick filters quiet after "Show only", Copy as JSON at the bar's end.
+- **View, full screen**: Inspect a field is the field list with the inspection beside it.
+- **↑ and ↓** open the next row of any list beside its detail (RPC, Perf, Apps, View, Security › Groups and By model).
+- **Perf's requests**: a request's name is whole (the method, its model beside or under it, a route broken at `/ . _ ? &`), its id and time of day on a second line; the numbers sit in narrow tracks, Time first, the heavy-SQL pill kept. The recorder is one grid: the state at the start, help and the button together at the end.
+- **Translations › Languages, full screen**: the active languages fill their column, the languages not active are listed beside them with Activate, and the legend under the table is gone.
+- **Own window**: it opens 1024×860, wide enough for a list beside its detail; the size you gave it before still wins.
+
+### Fixed
+
+- **Pick on Page in full screen** (View › Inspect a field): the panel steps aside while you pick, so the page can be clicked, and comes back with the field inspected; Esc in the panel cancels the pick instead of leaving full screen, and the focus returns to the panel.
+- **A section's title** no longer slides over the filter bar above it when its section scrolls away (Translations › View showed it most).
+- **Record**: a computed field without `@api.depends` is shown as computed.
+
+### Accessibility
+
+- Tooltips show above an open picker. Esc closes a picker without leaving full screen and gives the focus back to its button; a picker's search is a combobox. The identity buttons say their tags (me, superuser, archived) to screen readers.
+
+### For contributors
+
+- The design records are in the repository: [docs/design/fullscreen](docs/design/fullscreen/PLAN.md), [wide-shell](docs/design/wide-shell/PLAN.md), [perf](docs/design/perf/PLAN.md) and [security-user](docs/design/security-user/PLAN.md), each with its plan, mock and before/after shots. Shared pieces added: `popoverButton()` in `src/ui/menu.ts`, `identity()` and `avatar()` in `src/ui/components.ts`, an inline list and Recent for the search field, `src/ui/context.ts` for what a tab hands the header, and `src/features/pick.ts` for the page pickers.
+
 ## [3.0.0] - 2026-12-04
 
 ### Added
