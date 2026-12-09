@@ -6,7 +6,7 @@ import { isExtMessage, type ExtMessage } from '../../contracts/messages.ts';
 
 const WINDOWS_KEY = 'detachedPanels'; // storage.session: { [tabId]: windowId }
 const BOUNDS_KEY = 'detachedPanelBounds'; // storage.local: { left, top, width, height } of the last detached window
-const DEFAULT_BOUNDS = { width: 560, height: 860 };
+const DEFAULT_BOUNDS = { width: 976, height: 860 }; // 976 - the 208px sidebar = 768px: a list beside its pane (docs/UI.md → The wide panel)
 
 type Bounds = { left?: number; top?: number; width?: number; height?: number };
 
