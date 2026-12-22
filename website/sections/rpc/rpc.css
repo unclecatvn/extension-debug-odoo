@@ -1,0 +1,133 @@
+/* RPC. The time axis is the whole scene: --ms1 is one millisecond, so the longest call (62) runs almost to the far edge.
+   skewY keeps the axis vertical while the lanes climb, and leaves the heading its corner. */
+.s-rpc { --fit: 890; --ms1: calc(100% / 64); --lane: calc(66.24 * var(--u)); --gap: calc(6 * var(--z)); --start: var(--side); --slope: -7deg; --rise: max(0px, (var(--side) - 80 * var(--u)) * .1228); --focus: #fff;
+  padding: max(72px, 92.16 * var(--u)) 0 max(64px, 72 * var(--u)); background: var(--raspberry); color: #fff; }
+.s-rpc .txt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) calc(324 * var(--z)); gap: calc(40 * var(--z)); padding-inline: var(--side); }
+.s-rpc h2 { max-width: min(7.6em, 916 * var(--u)); font-size: calc(135.36 * var(--u)); line-height: .92; letter-spacing: -.045em; }
+@media (min-width: 1101px) {
+  .s-rpc h2:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(pt)) { font-size: calc(106.56 * var(--u)); }
+  .s-rpc h2:is(:lang(ja), :lang(zh)) { font-size: calc(100.8 * var(--u)); }
+}
+.s-rpc h2:lang(vi) { max-width: 5em; line-height: 1.04; }
+.s-rpc h2:is(:lang(ar), :lang(ja), :lang(zh)) { line-height: 1.14; letter-spacing: 0; }
+.s-rpc .tab { font-weight: 650; color: #ffe0ea; }
+.s-rpc .say { margin-top: 4px; }
+.s-rpc em { font-style: normal; opacity: .84; }
+.s-rpc .axis { position: absolute; inset: 0; overflow: clip; }
+.s-rpc .axis i { position: absolute; inset: 0 auto 0 calc(var(--t) * var(--ms1)); display: flex; align-items: end; padding: 0 0 calc(18 * var(--z)) 8px; border-left: 1px solid #ffffff2e; font: calc(13 * var(--z))/1 var(--mono); color: #ffe0ea; }
+.s-rpc .axis::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(62 * var(--ms1)); border-right: 2px solid #ffd1e0; opacity: 0; }
+.s-rpc .calls { position: relative; margin-top: calc(89.28 * var(--u) + var(--rise)); } /* the further in the heading starts, the higher the lanes are under it */
+.s-rpc .lanes { display: grid; gap: var(--gap); transform: skewY(var(--slope)); transform-origin: 0 0; }
+.s-rpc .lanes button { position: relative; height: var(--lane); white-space: nowrap; }
+.s-rpc .lanes i, .s-rpc .n { width: calc(var(--ms) * var(--ms1)); height: 100%; }
+.s-rpc .lanes i { position: absolute; inset: 0 auto auto 0; background: #8a1846; border-right: 5px solid #ffd1e0; }
+.s-rpc .n { position: absolute; inset: 0 auto auto 0; display: flex; align-items: center; padding-left: var(--start); --name: min(var(--lane), (100vw * 23 / 64 - var(--side) - 16px) / 6.2); } /* the longest name keeps to its bar, 23 of the 64 ms */
+.s-rpc .n b { min-width: 1.2em; font-size: calc(var(--name) * .68); font-weight: 650; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.s-rpc .n small { align-self: end; margin: 0 1em calc(1.05em + (var(--lane) - var(--name)) / 2) 2px; font-size: calc(var(--name) * .24); line-height: 1; }
+.s-rpc .n code { font: 500 calc(var(--name) * .4)/1 var(--mono); letter-spacing: -.045em; overflow-wrap: normal; }
+.s-rpc .lanes [aria-pressed="true"] { color: var(--ink); }
+.s-rpc .lanes [aria-pressed="true"] i { background: #fff; border-color: #fff; }
+.s-rpc .lanes [aria-pressed="true"]::after { content: ""; position: absolute; inset: calc(50% - 1px) 15% auto calc(var(--ms) * var(--ms1)); height: 2px; background: #fff; } /* from its end to the card */
+@media (hover: hover) {
+  .s-rpc .lanes [aria-pressed="false"]:hover i { background: #6b0f34; }
+}
+.s-rpc .pose { --row: 2; --down: calc(23 * var(--u) + var(--rise) + var(--row) * (var(--lane) + var(--gap))); --fold: 88%; position: absolute; right: calc(min(var(--side), 100vw - 1280 * var(--u) - var(--side)) - 5 * var(--u)); top: calc(-138.24 * var(--u) - var(--rise)); width: max(440px, 532.8 * var(--u)); transform: perspective(calc(1500 * var(--z))) translate(0, 0) rotateY(-19deg) rotateX(7deg) rotateZ(2.5deg) skewY(0deg); }
+.s-rpc .card { overflow: hidden; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 0 50px 70px -20px #3d0820b0, 0 8px 18px #3d082040; font: max(13px, 16.272 * var(--u))/1.46 var(--mono); }
+.s-rpc .top, .s-rpc .sums { display: flex; align-items: center; gap: 0 .9em; padding: .65em 1.3em; white-space: nowrap; }
+.s-rpc .top { padding: .6em .93em .2em; font-size: 1.4em; font-weight: 600; letter-spacing: -.04em; }
+.s-rpc .top .ms { margin-left: auto; }
+.s-rpc .ms { font-variant-numeric: tabular-nums; }
+.s-rpc .route { padding: 0 1.45em .9em; color: #6b5566; font-size: .9em; overflow-wrap: anywhere; }
+.s-rpc .card pre { margin: 0; font: inherit; overflow: hidden; }
+.s-rpc .sent { padding: .8em 1.3em; background: #faf5f8; }
+.s-rpc .card :is(u, s, q) { text-decoration: none; }
+.s-rpc .card q::before, .s-rpc .card q::after { content: none; }
+.s-rpc .card u { color: #1a5fb4; }
+.s-rpc .card q { color: #177a35; }
+.s-rpc .card s { color: #9a5200; }
+.s-rpc mark { display: block; margin-inline: -1.3em; padding-inline: 1.3em; background: #ffd1e0; color: inherit; }
+.s-rpc mark :is(u, q, s) { filter: brightness(.8); }
+.s-rpc .sums { font: 1em/1.4 var(--ui); color: #6b5566; }
+.s-rpc .sums strong { color: var(--ink); }
+.s-rpc .ok { color: #177a35; }
+.s-rpc .ok::before { content: "✓ "; }
+.s-rpc .got { padding: 0 1.3em; mask: linear-gradient(#000 40%, transparent); }
+.s-rpc .got small { color: #6b5566; font-size: .85em; }
+.s-rpc .big { padding: 0 1.3rem; background: #ffd1e0; font: 650 3em/1.5 var(--sans); }
+.s-rpc .big b { font-size: 3.4em; line-height: 1.05; letter-spacing: -.05em; font-weight: inherit; }
+@media (min-width: 1101px) {
+  .s-rpc .lanes :focus-visible { outline: 0; }
+  .s-rpc .lanes :focus-visible i { outline: 3px solid #fff; outline-offset: -8px; }
+  .s-rpc .lanes [aria-pressed="true"]:focus-visible i { outline-color: var(--ink); }
+}
+/* A call without its payload: a small card, by its own lane. */
+.s-rpc .brief { --down: calc(23 * var(--u) + var(--rise) + var(--row) * (var(--lane) + var(--gap)) * .2); --fold: 70%; translate: 0 calc(var(--row) * (var(--lane) + var(--gap)) * .8); }
+/* Arabic: the same corner, on the other side. */
+.s-rpc:dir(rtl) { --slope: 7deg; }
+.s-rpc:dir(rtl) .lanes { transform-origin: 100% 0; }
+.s-rpc:dir(rtl) .calls { margin-top: calc(14.4 * var(--u)); padding-bottom: calc(130 * var(--u)); }
+.s-rpc:dir(rtl) .pose { top: calc(-37.4 * var(--u)); }
+/* Narrow: each name above its bar, the card under the last call. */
+@media (max-width: 1100px) {
+  .s-rpc { --lane: 72px; --slope: -4deg; padding-block: 84px 64px; }
+  .s-rpc:dir(rtl) { --slope: 4deg; }
+  .s-rpc .txt { grid-template-columns: 1fr; gap: 20px; }
+  .s-rpc h2 { max-width: 7.6em; font-size: clamp(38px, 12vw, 116px); }
+  .s-rpc .calls { margin-top: 13vw; }
+  .s-rpc .lanes i { top: auto; bottom: 8px; height: 22px; border-width: 4px; }
+  .s-rpc .n { width: 100%; height: 42px; align-items: baseline; }
+  .s-rpc .n b { font-size: 30px; }
+  .s-rpc .n small { align-self: auto; margin-bottom: 0; font-size: 15px; }
+  .s-rpc .n code { font-size: 22px; }
+  .s-rpc .lanes [aria-pressed="true"] { color: inherit; }
+  .s-rpc .lanes [aria-pressed="true"] em { opacity: 1; }
+  .s-rpc .lanes [aria-pressed="true"]::after { inset-block: auto 18px; }
+  .s-rpc .lanes :focus-visible { outline-offset: -1px; }
+  .s-rpc .pose, .s-rpc:dir(rtl) .pose { position: relative; right: auto; top: auto; width: min(100% - 2 * var(--start), 600px); margin: 10px var(--start) 0 auto; }
+  .s-rpc .card { font-size: clamp(12px, 3.5vw, 16px); }
+  .s-rpc .pose, .s-rpc .brief { --aside: 0%; --down: -40px; translate: none; }
+  .s-rpc:dir(rtl) .calls { margin-top: 11vw; padding: 0; }
+}
+@media (max-width: 600px) {
+  .s-rpc { --lane: 60px; --gap: 2px; }
+  .s-rpc .axis i:last-child { color: transparent; }
+  .s-rpc .sums { flex-wrap: wrap; }
+  .s-rpc .lanes i { height: 14px; }
+  .s-rpc .n { height: 38px; }
+  .s-rpc .n b { font-size: 24px; }
+  .s-rpc .n small { margin-right: .7em; font-size: 13px; }
+  .s-rpc .n code { font-size: 16px; }
+  .s-rpc .lanes [aria-pressed="true"]::after { bottom: 14px; }
+  .s-rpc .pose { margin-top: 0; transform: perspective(900px) translate(0, 0) rotateY(-12deg) rotateX(5deg) rotateZ(1.5deg) skewY(0deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 1100px) {
+    .s-rpc.wait .lanes i { clip-path: inset(0 100% 0 0); }
+    .s-rpc.seen .lanes i { animation: rpc-run calc(var(--ms) * 30ms) linear .1s backwards; }
+  }
+  @media (min-width: 1101px) {
+    /* the name is on its bar and comes with it: one front for all, as far as the longest call */
+    .s-rpc.wait .lanes { opacity: 0; } /* not clipped: scenes.js would not see it come */
+    .s-rpc.seen .lanes { animation: rpc-race 1.86s linear .1s backwards; }
+  }
+  .s-rpc.seen .axis::after { animation: rpc-now 1.86s linear .1s, rpc-out .5s linear 1.96s; }
+  .s-rpc.wait .pose { opacity: 0; }
+  .s-rpc.seen .pose { animation: rpc-lift 1.3s var(--ease) var(--late, 1.8s) backwards; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1101px) {
+      .s-rpc:dir(ltr) .card { animation: rpc-near linear both; animation-timeline: view(); }
+    }
+  }
+}
+@keyframes rpc-run { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes rpc-race { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 calc(100% * 2 / 64) 0 0); } }
+@keyframes rpc-now { from { transform: translateX(-100%); opacity: 1; } to { opacity: 1; } }
+@keyframes rpc-out { from { opacity: 1; } }
+@keyframes rpc-near { from { translate: 0 70px; } to { translate: 0 -70px; } }
+/* The card starts as a strip lying in its call's lane. */
+@keyframes rpc-lift {
+  from { opacity: 0; clip-path: inset(0 0 var(--fold) 0); transform: perspective(calc(1500 * var(--z))) translate(var(--aside, -30%), var(--down)) rotateY(0deg) rotateX(0deg) rotateZ(0deg) skewY(var(--slope)); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  12% { opacity: 1; }
+  40% { clip-path: inset(0 -20% var(--fold) -20%); }
+  to { opacity: 1; clip-path: inset(-10% -20% -30% -20%); }
+}

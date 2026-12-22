@@ -1,0 +1,17 @@
+/* Every scene is drawn at 1440 × 900. --u is a pixel of that drawing: narrower than 1440 it follows the width; wider, whichever
+   side of the screen runs out first, so that what fits one screen there still does. --fit is the height that has to be in sight,
+   under the bar. --z is the same, never under 1px. Text starts on the shared edge, --side (tokens.css, --edge); the pictures
+   are centred and run out of the screen where they did. */
+.scene { --u: min(100vw / 1440, 2px, max(1px, (100svh - 72px) / var(--fit, 828))); --z: max(1px, var(--u)); --side: max(var(--margin), (100vw - var(--wide)) / 2);
+  position: relative; overflow: clip; }
+.scene .ui { font: 14px/1.5 var(--ui); }
+
+/* What every scene says, always in this order, at this size, from the shared edge: the question, one sentence, the tab that
+   answers it. Only the picture differs. */
+.ask { padding: calc(88 * var(--z)) var(--side) 0; }
+.scene .ask h2 { max-width: 13em; font-size: max(38px, 72 * var(--u)); line-height: 1.02; }
+.ask .say { max-width: 30em; margin-top: calc(18 * var(--z)); color: var(--soft); font-size: max(18px, 21 * var(--u)); line-height: 1.4; text-wrap: pretty; }
+.ask .tab { display: flex; align-items: center; gap: .5em; margin-top: calc(14 * var(--z)); color: var(--hi); font-size: max(16px, 17 * var(--u)); font-weight: 650; }
+.ask .tab svg { width: 1.3em; height: 1.3em; }
+:lang(vi) .ask h2 { line-height: 1.08; }
+:is(:lang(ar), :lang(ja), :lang(zh)) .ask h2 { line-height: 1.2; }

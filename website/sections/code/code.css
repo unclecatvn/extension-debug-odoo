@@ -1,0 +1,108 @@
+/* Code. Two figures, one above the other, on the same columns: the trial, then what the database still holds. */
+.s-code { --fit: 892; --start: max(var(--margin), min(var(--side), (100vw - 1280 * var(--u)) / 2)); --fig: calc(239 * var(--u)); --tilt: 25deg;
+  padding: max(72px, 80.64 * var(--u)) 0 max(56px, 66.2 * var(--u)); background: var(--amber); color: var(--ink); }
+.s-code:is(:lang(de), :lang(id), :lang(vi), :lang(zh)) { --fit: 1000; }
+.s-code .txt { padding-inline: var(--side) var(--margin); }
+.s-code h2 { max-width: calc(1280 * var(--u)); font-size: calc(109.44 * var(--u)); line-height: .94; letter-spacing: -.045em; }
+.s-code h2:lang(vi) { line-height: 1.04; }
+.s-code h2:is(:lang(ar), :lang(ja), :lang(zh)) { line-height: 1.14; letter-spacing: 0; }
+.s-code .say { display: flex; flex-wrap: wrap; gap: 0 .8em; max-width: none; margin-top: 1em; }
+.s-code .say span { text-wrap: balance; }
+.s-code .tab { font-weight: 650; color: #7a3b00; }
+.s-code .both { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(28.8 * var(--u)); padding-inline: var(--start); }
+.s-code .now, .s-code .db { position: relative; grid-column: 2; }
+.s-code .both p { position: absolute; left: .02em; display: flex; align-items: center; gap: .65em; font: 500 max(12px, 13.7 * var(--u))/1.6 var(--mono); white-space: nowrap; }
+.s-code .both p b { font-weight: 600; }
+.s-code .now p { top: calc(var(--fig) * .1); }
+.s-code .now p b { padding: 0 .6em; border-radius: 4px; background: var(--ink); color: var(--amber); }
+.s-code .db { color: var(--amber); }
+.s-code .db::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--ink); }
+.s-code .db p { top: 1em; }
+.s-code .num { position: relative; display: flex; font-size: var(--fig); font-weight: 650; line-height: .86; letter-spacing: -.02em; }
+.s-code .num span { width: .53em; height: .86em; text-align: center; }
+.s-code .num i { display: block; font-style: normal; white-space: pre; transform: translateY(-.86em); }
+/* A reel keeps the digits next to its own in sight, faint. */
+.s-code .now .num { padding-block: .28em .25em; }
+.s-code .reel { box-sizing: content-box; margin-block: -.28em -.25em; padding-block: .28em .25em; overflow: clip; mask: linear-gradient(#0000, #0002 .12em .28em, #000 .32em 1.13em, #0002 1.16em); }
+.s-code .db .num { padding-block: .24em .16em; }
+.s-code .pane { position: relative; z-index: 1; grid-area: 1 / 1 / 3 / 2; align-self: center; min-width: 0; top: calc(-20 * var(--u)); margin-left: calc(-48 * var(--u)); border-radius: 10px; background: #161618; color: #ececef; --focus: #fff; box-shadow: 0 0 0 1px #ffffff1f, 0 44px 60px -16px #1a0a10d0, 0 8px 20px #1a0a1060; font: max(14.4 * var(--u), min(18.7 * var(--u), (100vw - 2 * var(--start) - 846 * var(--u)) / 30.3))/1.7 var(--mono); transform: perspective(calc(1100 * var(--z))) rotateY(var(--tilt)) rotateX(7deg) rotateZ(var(--roll, -2.5deg)); }
+.s-code .files { display: flex; border-bottom: 1px solid #28282c; color: #9f9fa9; }
+.s-code .files > * { padding: .6em 1.2em; font-weight: 500; }
+.s-code .files b { color: #ececef; box-shadow: inset 0 -2px #d5a6c8; }
+.s-code .code { margin: 0; padding: 1.1em 1.1em 6em; font: inherit; counter-reset: l; white-space: pre; }
+.s-code .ln { position: relative; display: block; margin-top: -1.7em; padding-left: 2em; }
+.s-code .ln:first-child { margin-top: 0; }
+.s-code .ln::before { counter-increment: l; content: counter(l); position: absolute; left: 0; color: #9f9fa9; }
+.s-code :is(u, s, em, q, .ln i) { text-decoration: none; font-style: normal; }
+.s-code q::before, .s-code q::after { content: none; }
+.s-code u { color: #9cdcfe; }
+.s-code .code em { color: #dcdcaa; }
+.s-code q { color: #ce9178; }
+.s-code s { color: #b5cea8; }
+.s-code .ln i { color: #c586c0; }
+.s-code .bar { position: relative; display: flex; align-items: center; gap: 1.2em; padding: .5em .6em .5em 1.1em; border-block: 1px solid #28282c; color: #9f9fa9; font: max(12px, .93em)/1.4 var(--ui); white-space: nowrap; }
+.s-code button { display: flex; align-items: center; gap: .5em; min-height: 3em; margin-left: auto; padding: 0 1em; border-radius: 6px; background: #d5a6c8; color: #161618; font-weight: 600; }
+.s-code button:hover { background: #e6c1db; }
+.s-code button svg { width: 1.05em; fill: currentColor; }
+.s-code .res { padding: .5em 1.1em 1.1em; }
+.s-code .res div { display: flex; gap: 1em; margin-bottom: .5em; font: max(12px, .93em)/1.8 var(--ui); }
+.s-code .ok { color: #81c995; }
+.s-code .ok::before { content: "✓ "; }
+.s-code table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.s-code :is(th, td) { padding: .25em .8em; border: 1px solid #28282c; font-weight: 500; text-align: right; }
+.s-code :is(th, td):first-child { width: 3em; text-align: left; }
+.s-code th { color: #9f9fa9; }
+.s-code th small { font-size: .85em; }
+.s-code .caret { display: inline-block; width: 2px; height: 1.2em; margin-left: 1px; vertical-align: -.22em; background: #ececef; }
+.s-code .ptr { position: absolute; right: .9em; top: 58%; width: calc(26 * var(--z)); fill: #fff; stroke: #161618; stroke-width: 1.5; pointer-events: none; }
+.s-code:dir(rtl) { --tilt: -25deg; --roll: 2.5deg; }
+.s-code:dir(rtl) .pane { margin: 0 calc(-48 * var(--u)) 0 0; }
+/* Narrow: the editor above, the two figures across the whole width. */
+@media (max-width: 1160px) {
+  .s-code { --fig: calc((100vw - 2 * var(--start)) / 3.62); padding-block: 84px 56px; }
+  .s-code, .s-code:dir(rtl) { --tilt: 9deg; --roll: -2deg; }
+  .s-code h2 { font-size: clamp(38px, 11.4vw, 110px); }
+  .s-code .both { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .s-code .pane, .s-code:dir(rtl) .pane { grid-area: auto; top: 0; justify-self: center; width: min(100%, 560px); margin: 0; font-size: clamp(9.7px, 3.1vw, 17px); }
+  .s-code .code { padding-bottom: 2.6em; }
+  .s-code .both p { font-size: clamp(12px, 2vw, 16px); }
+  .s-code :is(.now, .db) { grid-column: 1; }
+  .s-code .now { margin-top: 36px; }
+  .s-code .now p { top: 0; }
+  .s-code .now .num { padding-top: calc(.12em + 28px); }
+  .s-code .reel { margin-top: 0; padding-top: 0; mask: linear-gradient(#0000, #000 .08em .85em, #0002 .88em); }
+  .s-code .db p { top: 16px; }
+  .s-code .db .num { padding-block: calc(.12em + 42px) .22em; }
+  .s-code button { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .s-code .bar > span:first-child { display: none; }
+  .s-code .ln { padding-left: 1.6em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-code.wait .ln { clip-path: inset(0 calc(100% - 2em) 0 0); }
+  .s-code.wait .reel i { transform: translateY(calc((var(--n) + 1) * -.86em)); }
+  .s-code.wait :is(.res > *, .now p b, .ptr) { opacity: 0; }
+  .s-code.seen .ln { animation: code-type .7s steps(var(--c)) .1s backwards; }
+  .s-code.seen .ln + .ln { animation-duration: .6s; animation-delay: .85s; }
+  .s-code.seen .ptr { animation: code-ptr .7s var(--ease) 1.15s backwards; }
+  .s-code.seen button { animation: code-press .22s ease-out 1.8s; }
+  .s-code.seen .reel i { animation: code-roll calc(.9s + var(--n) * .05s) var(--ease) 1.9s backwards; }
+  .s-code.seen :is(.res > *, .now p b) { animation: code-on .2s linear 1.9s backwards; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1161px) {
+      .s-code .pane { animation: code-turn linear both; animation-timeline: view(); }
+    }
+  }
+  .s-code.in .caret { animation: code-caret 1.1s steps(2, jump-none) 2s infinite; }
+}
+@keyframes code-turn {
+  from { transform: perspective(calc(1100 * var(--z))) rotateY(calc(var(--tilt) * 1.7)) rotateX(12deg) rotateZ(var(--roll, -2.5deg)); }
+  to { transform: perspective(calc(1100 * var(--z))) rotateY(calc(var(--tilt) * .5)) rotateX(2deg) rotateZ(var(--roll, -2.5deg)); }
+}
+@keyframes code-type { from { clip-path: inset(0 calc(100% - 2em) 0 0); } to { clip-path: inset(0 calc(100% - 2em - var(--c) * 1ch) 0 0); } }
+@keyframes code-ptr { from { opacity: 0; transform: translate(-110px, 90px); } }
+@keyframes code-press { 50% { transform: scale(.94); } }
+@keyframes code-roll { from { transform: translateY(calc((var(--n) + 1) * -.86em)); } }
+@keyframes code-on { from { opacity: 0; } }
+@keyframes code-caret { to { opacity: 0; } }

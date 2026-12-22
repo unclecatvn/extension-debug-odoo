@@ -1,0 +1,21 @@
+/* Three parts that touch: the word runs over both columns, Apps stands from under it to the scene's foot, Menus lies beside it. */
+.s-trio.scene { --over: max(0px, var(--side) - 80 * var(--u)); --apps: calc(max(400px, 446.4 * var(--u)) + var(--over)); display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) var(--apps); height: auto; }
+.s-trio article { position: relative; min-width: 0; }
+.s-trio h3 { font-size: max(34px, 49 * var(--u)); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; }
+.s-trio:is(:lang(ar), :lang(ja), :lang(zh)) h3 { letter-spacing: 0; line-height: 1.2; }
+.s-trio:lang(vi) h3 { line-height: 1.08; }
+.s-trio .say { margin-top: calc(14 * var(--z)); }
+.s-trio .tab { display: inline-block; margin-top: calc(14 * var(--z)); font-size: calc(16 * var(--z)); font-weight: 600; }
+.s-trio code, .s-trio text { font-family: var(--mono); overflow-wrap: normal; white-space: nowrap; }
+.s-trio .view { position: absolute; inset: calc(50% - var(--h) * 2) 0; perspective: calc(var(--r) * 4.5); perspective-origin: 34% 50%; }
+/* Narrower: a face of the drum has its name over its model */
+@media (max-width: 1200px) {
+  .s-trio.scene { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+/* one part under the other */
+@media (max-width: 1000px) {
+  .s-trio.scene { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-trio article.wait * { animation-play-state: paused !important; } /* the animation shorthands below would set it running */
+}

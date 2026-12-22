@@ -1,0 +1,70 @@
+/* The browser, your server, and the requests between them. Nothing else is on the map. */
+#privacy:has(.s-wire) { padding-inline: 0; }
+#privacy:has(.s-wire) > :not(.s-wire) { margin-inline: var(--edge); }
+.s-wire { display: grid; grid-template-columns: 44% minmax(0, 1fr) 31%; align-items: center; margin-top: 60px; --there: translateX(calc(var(--d) * (100cqi - 100%))); --out: translateX(calc(var(--d) * (100cqi - 100%) * .7)); --back: translateX(calc(var(--d) * (100cqi - 100%) * .25)); }
+.s-wire .page { overflow: hidden; border-radius: 0 12px 12px 0; background: var(--o-page); color: var(--o-tx); }
+[dir="rtl"] .s-wire .page { border-radius: 12px 0 0 12px; }
+.split { display: flex; height: 292px; font: 14px/1.5 var(--ui); }
+.split .order { flex: 1; min-width: 0; overflow: hidden; }
+.split h4 { margin: 14px 0 8px 24px; color: var(--o-hi); font-size: 26px; font-weight: 500; line-height: 1.3; }
+.split .o-f { padding: 4px 24px; }
+.split .o-f.line { display: flex; justify-content: space-between; gap: 16px; margin: 0 24px; padding: 7px 0; border-top: 1px solid var(--o-line); }
+.split .line > :first-child { overflow: hidden; text-overflow: ellipsis; }
+.split .o-f + .line { margin-top: 14px; }
+.split .line + .line { margin-top: 0; }
+.split .mini { flex: none; width: 250px; border-width: 0 0 0 1px; border-radius: 0; font-size: 13px; }
+.split .mini p { padding: 10px 12px; }
+.split .mini b { font-size: 13px; }
+.lane { display: grid; gap: 54px; container-type: inline-size; }
+.lane p { position: relative; height: 40px; }
+.lane p::before { content: ""; position: absolute; inset: 19px 0 auto; height: 2px; background: var(--ink); opacity: .3; }
+.lane code { position: absolute; top: 3px; inset-inline-start: 0; padding: 6px 12px; border-radius: 6px; background: var(--fill); color: var(--on-fill); font: 600 13px/22px var(--mono); white-space: nowrap; unicode-bidi: plaintext; }
+.lane p:last-child code { background: var(--ink); color: var(--ground); }
+/* At rest, one each way */
+.lane p:first-child code:last-child, .lane p:last-child code:first-child { opacity: 0; }
+.lane p:first-child code { transform: var(--out); }
+.lane p:last-child code { transform: var(--back); }
+.server { overflow: hidden; border-radius: 12px 0 0 12px; color: var(--soft); font: 13px/1.5 var(--mono); }
+[dir="rtl"] .server { border-radius: 0 12px 12px 0; }
+.server p { display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--rule); }
+.server p b { color: var(--ink); font-size: 15px; }
+.server svg { width: 22px; height: 22px; color: var(--fill); }
+.server > code { display: block; padding: 7px 24px; font-size: 13px; white-space: nowrap; }
+.server > code:last-child { padding-bottom: 20px; }
+.server code b { font-weight: 600; color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Two calls, out and back, over and over: a line of the server's log lights when its call arrives */
+  .in .lane code { animation: wire-out 5.6s linear infinite backwards; }
+  .in .lane p:last-child code { animation-name: wire-back; }
+  .in .lane code:last-child { animation-delay: -2.8s; }
+  .server code:has(b) { position: relative; isolation: isolate; }
+  .server code:has(b)::before { content: ""; position: absolute; z-index: -1; inset: 0; background: color-mix(in srgb, var(--fill) 30%, var(--ground)); opacity: 0; }
+  .in .server code:has(b)::before { animation: wire-log 5.6s linear infinite; }
+  .in .server code:has(b) + code:has(b)::before { animation-delay: -2.8s; }
+}
+@media (max-width: 1140px) {
+  .s-wire { grid-template-columns: 48vw minmax(0, 1fr) 32vw; }
+  .split .mini { width: 210px; }
+  .server > code { font-size: 12px; }
+}
+@media (max-width: 860px) {
+  /* The browser over the server, the requests down and up */
+  .s-wire { grid-template-columns: 1fr; margin-top: 40px; --there: translateY(94px); --out: translateY(66px); --back: translateY(24px); }
+  .s-wire .page { margin-inline-end: 9vw; }
+  .lane { grid-template-columns: 1fr 1fr; gap: 0; }
+  .lane p { height: 130px; }
+  .lane p::before { inset: 0 auto 0 50%; width: 2px; height: auto; }
+  .lane code { inset: 0 auto auto 50%; translate: -50%; }
+  .server { margin-inline-start: 9vw; }
+  .server > code { padding-inline: 16px; font-size: min(2.85vw, 13px); }
+  .server p { padding: 14px 16px; }
+}
+@media (max-width: 600px) {
+  .split .o-f:not(.line) { grid-template-columns: 1fr; padding-inline: 16px; }
+  .split .o-f.line { gap: 4px; margin: 14px 16px 0; }
+  .split .line:not(:last-child) { display: none; }
+  .split h4 { margin-left: 16px; }
+}
+@keyframes wire-out { 0% { transform: none; opacity: 0; } 3%, 37% { opacity: 1; } 40%, 100% { transform: var(--there); opacity: 0; } }
+@keyframes wire-back { 0%, 45% { transform: var(--there); opacity: 0; } 48%, 82% { opacity: 1; } 85%, 100% { transform: none; opacity: 0; } }
+@keyframes wire-log { 0%, 38% { opacity: 0; } 40%, 50% { opacity: 1; } 70%, 100% { opacity: 0; } }

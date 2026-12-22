@@ -1,0 +1,74 @@
+<section class="sec" data-ground="page" id="privacy">
+  <h2 data-i18n>Your data stays in your Odoo</h2>
+  <div class="scene s-wire" aria-hidden="true">
+    <div class="page" dir="ltr">
+      <div class="url-bar"><span>localhost:8069/odoo/sales/7</span><img src="/icon.svg" alt=""></div>
+      <div class="split">
+        <div class="order">
+          <div class="o-nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 6h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 11h4v4H1zm5 0h4v4H6zm5 0h4v4h-4z"/></svg><b>Sales</b><span>Orders</span><span>To Invoice</span></div>
+          <h4>S00007</h4>
+          <div class="o-f"><b>Customer</b><a>Gemini Furniture</a></div>
+          <div class="o-f"><b>Order Date</b><span>09/30/2026</span></div>
+          <div class="o-f line"><span>[FURN_6667] Acoustic Bloc Screens (White)</span><span>1,475.00</span></div>
+          <div class="o-f line"><span>[FURN_8999] Three-Seat Sofa</span><span>173.00</span></div>
+          <div class="o-f line"><b>Total</b><b>$ 1,706.00</b></div>
+        </div>
+        <div class="mini"><p><img src="/icon.svg" alt=""><b>sale.order</b><em>#7</em></p><p><svg><use href="#i-record"/></svg><svg><use href="#i-view"/></svg><svg><use href="#i-rpc"/></svg><svg><use href="#i-security"/></svg><svg><use href="#i-translations"/></svg><svg><use href="#i-apps"/></svg><svg><use href="#i-menus"/></svg><svg><use href="#i-perf"/></svg><svg><use href="#i-code"/></svg></p><p><b>web_read</b>62 ms</p><p><b>get_views</b>31 ms</p><p><b>/web/action/load</b>25 ms</p></div>
+      </div>
+    </div>
+    <div class="lane"><p><code>get_views</code><code>web_read</code></p><p><code>form, search</code><code>name: "S00007"</code></p></div>
+    <div class="server" data-ground="deep" dir="ltr">
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><b>localhost:8069</b>prod_acme</p>
+      <code>POST /web/action/load</code>
+      <code>POST /mail/data</code>
+      <code>POST /web/dataset/call_kw/<b>sale.order/get_views</b></code>
+      <code>POST /web/dataset/call_kw/<b>sale.order/web_read</b></code>
+      <code>POST /mail/thread/data</code>
+      <code>POST /mail/thread/messages</code>
+    </div>
+  </div>
+  <div class="pair">
+    <div>
+      <h3 data-i18n>Private by design</h3>
+      <ul class="plain">
+        <li data-i18n>No backend, no analytics, no tracking</li>
+        <li data-i18n>Talks only to the Odoo server of the current tab, with your session</li>
+        <li data-i18n>Active on Odoo pages only</li>
+        <li data-i18n>Reads the session cookie's flags, never its value</li>
+        <li data-i18n>Source available on GitHub</li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n>Writes only when you ask</h3>
+      <ul class="plain">
+        <li data-i18n>Every tab only reads</li>
+        <li data-i18n>Code: read-only or a dry run by default; writes only if you allow them</li>
+        <li data-i18n>Security: a group is simulated until you click Apply</li>
+        <li data-i18n>Apps, translations and Perf profiles: written only on your click</li>
+        <li data-i18n>Python runs as a temporary server action, deleted after the run</li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n>Permissions and why</h3>
+      <dl>
+        <div><dt>all sites</dt><dd data-i18n>Odoo runs on any domain</dd></div>
+        <div><dt>scripting</dt><dd data-i18n>Reads the webclient's state</dd></div>
+        <div><dt>cookies</dt><dd data-i18n>Session cookie flags, never its value</dd></div>
+        <div><dt>storage</dt><dd data-i18n>Settings, snippets, forms</dd></div>
+        <div><dt>clipboard</dt><dd data-i18n>Copy names, values, cURL</dd></div>
+        <div><dt>downloads</dt><dd data-i18n>Exported <code>.pot</code> / <code>.po</code></dd></div>
+        <div><dt>toolbar</dt><dd data-i18n>Icon lit on Odoo pages only</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3 data-i18n>Compatibility</h3>
+      <dl>
+        <div><dt>odoo</dt><dd>18.0, 19.0, 20.0</dd></div>
+        <div><dt>browser</dt><dd>Chrome, Edge, Brave <span data-i18n>and other Chromium browsers</span></dd></div>
+        <div><dt>manifest</dt><dd>V3</dd></div>
+        <div><dt>themes</dt><dd data-i18n>System, light, dark, and 9 editor themes</dd></div>
+        <div><dt>languages</dt><dd>ar, de, en, es, fr, id, ja, pt-BR, vi, zh-CN</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

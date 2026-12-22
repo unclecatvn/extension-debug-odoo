@@ -30,17 +30,16 @@ jobs:
       - run: npm ci
         env:
           PUPPETEER_SKIP_DOWNLOAD: 'true'
-      # The page in each language, website/<lang>/index.html, and the extension for the demo, website/demo/ext/
       - run: npm run website
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: website
+          path: website/dist
       - id: deploy
         uses: actions/deploy-pages@v5
       # IndexNow: tells Bing (and the engines that share its index) the pages of the sitemap, which they would otherwise
-      # find late or never. The key is public by design: website/<key>.txt proves the site sent the request.
+      # find late or never. The key is public by design: website/public/<key>.txt proves the site sent the request.
       - name: IndexNow
         continue-on-error: true
         run: |
-          grep -o '<loc>[^<]*' website/sitemap.xml | cut -c6- | jq -R . | jq -sc '{host: "odoo-debug.unclecatvn.com", key: "7cf7999a027f3dd06ae48731e99f4107", urlList: .}' |
+          grep -o '<loc>[^<]*' website/public/sitemap.xml | cut -c6- | jq -R . | jq -sc '{host: "odoo-debug.unclecatvn.com", key: "7cf7999a027f3dd06ae48731e99f4107", urlList: .}' |
             curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @-

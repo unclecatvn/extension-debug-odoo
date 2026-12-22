@@ -1,0 +1,13 @@
+import '../shared/header.js';
+import '../shared/languages.js';
+import '../shared/scene.js';
+import '../sections/film/film.js';
+import '../sections/hero/hero.js';
+import '../sections/record/record.js';
+import '../sections/rpc/rpc.js';
+import '../sections/code/code.js';
+import '../sections/security/security.js';
+import '../sections/perf/perf.js';
+import '../sections/translations/translations.js';
+import '../sections/apps/apps.js';
+import '../sections/menus/menus.js';

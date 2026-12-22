@@ -1,0 +1,26 @@
+.url-bar { display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 14px; background: var(--chrome); color: var(--chrome-tx); font: 13px var(--mono); }
+.url-bar > svg { width: 60px; height: 16px; flex: none; }
+.url-bar > span { flex: 1; min-width: 0; padding: 4px 14px; border-radius: 14px; background: var(--field); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.url-bar img { width: 20px; height: 20px; }
+/* Odoo 18, as the pictures of the calm sections draw it */
+.o-nav { display: flex; align-items: center; gap: 22px; height: 44px; padding: 0 18px; background: var(--o-nav); color: var(--o-nav-tx); white-space: nowrap; }
+.o-nav svg { flex: none; width: 16px; height: 16px; margin-right: -8px; }
+.o-nav b { font-size: 17px; font-weight: 600; }
+.o-crumb { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 18px; border-bottom: 1px solid var(--o-line); line-height: 1.3; white-space: nowrap; }
+.o-crumb b { display: block; color: var(--o-hi); font-weight: 500; }
+.o-btn { padding: 5px 11px; border-radius: 4px; background: var(--o-btn); color: var(--o-btn-on); font-weight: 500; }
+.o-f { display: grid; grid-template-columns: 116px 1fr; padding: 2px 0; white-space: nowrap; }
+.o-f b { justify-self: start; font-weight: 500; color: var(--o-hi); }
+.o-f a { color: var(--o-link); font-weight: 500; }
+.round { overflow: hidden; display: grid; place-items: center; border-radius: 50%; background: var(--brand); }
+.round img { width: 84%; }
+/* The panel, small: its header, its nine tabs, a list */
+.mini { overflow: hidden; border: 1px solid var(--o-line); border-radius: 8px; background: var(--o-page); color: var(--o-dim); font: 12px/1.4 system-ui, sans-serif; white-space: nowrap; }
+.mini p { display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-top: 1px solid var(--o-line); }
+.mini p:first-child { border: 0; }
+.mini p:nth-child(n+3) { justify-content: space-between; }
+.mini b { color: var(--o-hi); font: 600 12px var(--mono); }
+.mini em { padding: 0 7px; border-radius: 9px; background: color-mix(in srgb, var(--o-hi) 9%, transparent); color: var(--o-hi); font-style: normal; }
+.mini img { width: 18px; height: 18px; }
+.mini p:nth-child(2) { justify-content: space-between; background: color-mix(in srgb, var(--o-hi) 4%, transparent); }
+.mini svg { width: 14px; height: 14px; }

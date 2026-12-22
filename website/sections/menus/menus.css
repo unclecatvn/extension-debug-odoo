@@ -1,0 +1,33 @@
+/* Menus: a drum of 13 faces. The band is the pointer; a second drum turns inside it, in the band's colours. */
+.s-trio #tab-menus { grid-area: 3 / 1 / 4 / 2; --h: min(121.2 * var(--u), (100vw - var(--apps) - var(--side) - 96 * var(--z)) * .1512); --r: calc(var(--h) * 2.03); --l: var(--side); display: flex; flex-direction: column; padding-top: calc(60 * var(--z)); background: #ff6d3f; color: var(--ink); }
+.s-trio #tab-menus .text { padding-inline: var(--side) 32px; }
+.s-trio #tab-menus:dir(rtl) { --l: 40px; }
+.s-trio .drum { content-visibility: auto; position: relative; flex: 1; min-height: calc(var(--h) * 3.7); margin-top: calc(24 * var(--z)); overflow: clip; }
+.s-trio ol { position: absolute; inset: 0; transform-style: preserve-3d; translate: 0 0 calc(var(--r) * -1); rotate: x calc(8 * 27.692deg); }
+.s-trio .drum li { position: absolute; inset: calc(50% - var(--h) / 2) 0 auto; display: flex; align-items: center; justify-content: space-between; gap: calc(20 * var(--z)); height: var(--h); padding: 0 calc(96 * var(--z)) 0 var(--l); border-top: 1px solid #2a152540; backface-visibility: hidden; transform: rotateX(calc(var(--i) * -27.692deg)) translateZ(var(--r)); white-space: nowrap; }
+.s-trio .drum b { margin: -.14em 0 0 -.03em; font-size: calc(var(--h) * .8); font-weight: 650; line-height: 1; letter-spacing: -.04em; }
+.s-trio .drum code { font-size: max(16px, 23 * var(--u)); line-height: 1.25; text-align: right; white-space: normal; }
+.s-trio .bar { position: absolute; inset: calc(50% - var(--h) / 2) 0 auto; height: var(--h); overflow: clip; background: var(--ink); color: #fff; }
+.s-trio .bar .view { inset: calc(var(--h) * -1.5) 0; }
+.s-trio .bar li { border-color: #fff3; }
+.s-trio .bar svg { position: absolute; right: calc(36 * var(--z)); top: calc(50% - 18 * var(--z)); width: calc(36 * var(--z)); fill: none; stroke: #ff6d3f; stroke-width: 2.5; }
+/* Narrower: a face of the drum has its name over its model */
+@media (max-width: 1200px) {
+  .s-trio #tab-menus { --h: 11.6vw; }
+  .s-trio .drum li { flex-direction: column; align-items: start; justify-content: center; gap: 2px; padding-right: var(--side); }
+  .s-trio .drum b { margin-top: 0; font-size: calc(var(--h) * .55); }
+  .s-trio .drum code { font-size: 16px; white-space: nowrap; }
+  .s-trio .drum .bar svg { top: auto; bottom: 9px; width: 22px; right: 16px; }
+}
+/* one part under the other */
+@media (max-width: 1000px) {
+  .s-trio #tab-menus { --h: min(24vw, 146px); }
+  .s-trio .drum { flex: none; }
+  .s-trio #tab-menus:dir(rtl) { --l: var(--side); }
+  .s-trio #tab-menus .text { padding-inline: var(--side); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-trio :is(.wait, .seen) .bar { animation: trio-wipe .7s var(--ease) backwards; }
+  .s-trio ol { transition: rotate 1s cubic-bezier(.16, .95, .4, 1); }
+}
+@keyframes trio-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

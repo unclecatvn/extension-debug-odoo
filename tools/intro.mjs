@@ -113,7 +113,7 @@ if(!stills){
     ff('-i',join(out,'still-'+film.poster+'.png'),'-vf','scale=1920:1080:flags=lanczos','-frames:v','1','-q:v','2',poster);
     await mkdir(join(root,'store'),{recursive:true});
     await copyFile(master,join(root,'store','odoo-debug-intro.mp4'));
-    for(const f of ['intro.mp4','intro-poster.jpg'])await copyFile(join(out,f),join(root,'website',f));
+    for(const f of ['intro.mp4','intro-poster.jpg'])await copyFile(join(out,f),join(root,'website','public',f));
   }
   console.log(master);
 }

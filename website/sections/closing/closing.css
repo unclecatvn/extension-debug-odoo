@@ -1,0 +1,51 @@
+h1, .closing h2 { font-size: min(6.7vw, 96px); line-height: .98; letter-spacing: -.035em; }
+/* The landing page's closing: what the scenes found flies into the launcher, then the title comes out of it */
+.s-closing { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 13.5vw, 210px); column-gap: 48px; min-height: 640px; align-content: center; container-type: inline-size; }
+.s-closing > :not(.answers) { grid-column: 1; }
+.scene.s-closing h2 { max-width: 9.5em; font-size: clamp(44px, 9cqi, 150px); line-height: .96; letter-spacing: -.04em; }
+.answers { position: absolute; inset-block-end: 120px; inset-inline-end: var(--edge); }
+.answers .round { width: clamp(96px, 13.5cqi, 210px); aspect-ratio: 1; }
+.answers span { direction: ltr; background: var(--g); color: var(--t); position: absolute; top: 50%; left: 50%; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 8px; font: 600 clamp(13px, 1.25cqi, 18px)/1.4 var(--mono); white-space: nowrap; visibility: hidden; translate: -50% -50%; }
+.answers svg { width: 1.3em; height: 1.3em; color: var(--a); }
+.answers .w-record { --x: -72cqi; --y: -300px; }
+.answers .w-view { --x: -40cqi; --y: -345px; }
+.answers .w-rpc { --x: -11cqi; --y: -310px; }
+.answers .w-security { --x: -57cqi; --y: -195px; }
+.answers .w-perf { --x: -21cqi; --y: -180px; }
+.answers .w-code { --x: -80cqi; --y: -85px; }
+.answers .w-translations { --x: -45cqi; --y: -65px; }
+.answers .w-apps { --x: -68cqi; --y: 40px; }
+.answers .w-menus { --x: -25cqi; --y: 45px; }
+/* Closing block and footer */
+.closing { padding: 130px var(--edge) 120px; }
+.closing p { max-width: 34em; margin: 24px 0 34px; color: var(--soft); font-size: 19px; }
+#release { display: inline-block; padding-block: 9px; color: var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  /* The closing */
+  .wait.s-closing > :not(.answers) { opacity: 0; }
+  .seen .answers span { visibility: visible; animation: answer 1.2s calc(var(--i) * 40ms) both; }
+  .seen .answers .round { animation: answered .5s var(--ease) 1.45s; }
+  .seen.s-closing h2 { animation: out-of .7s var(--ease) 1.15s backwards; }
+  .seen.s-closing > :is(p, .acts) { animation: said .4s var(--ease) 1.45s backwards; }
+}
+@media (max-width: 860px) {
+  h1, .closing h2 { font-size: min(11.2vw, 66px); }
+  .answers .w-record { --x: -60cqi; --y: -345px; }
+  .answers .w-view { --x: -20cqi; --y: -300px; }
+  .answers .w-rpc { --x: -58cqi; --y: -255px; }
+  .answers .w-security { --x: -18cqi; --y: -210px; }
+  .answers .w-perf { --x: -52cqi; --y: -165px; }
+  .answers .w-code { --x: -12cqi; --y: -115px; }
+  .answers .w-translations { --x: -50cqi; --y: -70px; }
+  .answers .w-apps { --x: -62cqi; --y: -20px; }
+  .answers .w-menus { --x: -50cqi; --y: 30px; }
+}
+@media (max-width: 600px) {
+  .closing { padding-block: 90px 80px; }
+  .s-closing { column-gap: 12px; min-height: 560px; }
+  .answers { inset-block-end: 80px; }
+}
+@keyframes answer { 0% { transform: translate(calc(var(--d) * var(--x)), var(--y)); clip-path: inset(0 100% 0 0); animation-timing-function: var(--ease); } 25%, 48% { transform: translate(calc(var(--d) * var(--x)), var(--y)); clip-path: inset(0); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .85, .4); } 97% { opacity: 1; } 100% { transform: scale(.15); opacity: 0; } }
+@keyframes answered { 40% { transform: scale(1.05); } }
+@keyframes out-of { from { transform: translate(calc(var(--d) * 58cqi), 25%) scale(.05); opacity: 0; } 15% { opacity: 1; } }
+@keyframes said { from { opacity: 0; } }

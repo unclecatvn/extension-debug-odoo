@@ -1,0 +1,47 @@
+/* Apps */
+.s-trio #tab-apps { grid-area: 2 / 2 / 4 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: calc(40 * var(--z)); padding: calc(60 * var(--z)) calc(40 * var(--z)) calc(48 * var(--z)); padding-inline-end: calc(40 * var(--z) + var(--over)); background: #0c463c; color: #fff; }
+.s-trio .tree { display: block; width: 100%; overflow: visible; }
+.s-trio .tree path { fill: none; stroke: var(--fill); stroke-width: 6; }
+.s-trio .tree .trunk { stroke-width: 18; }
+.s-trio .tree .two { stroke-width: 9; }
+.s-trio .tree .twig path { stroke-width: 3; }
+.s-trio .tree circle { fill: #0c463c; stroke: var(--fill); stroke-width: 3; }
+.s-trio .tree .hub circle { stroke-width: 6; }
+.s-trio .tree .auto path { stroke: var(--amber); stroke-width: 4; stroke-dasharray: 5 4; }
+.s-trio .tree .auto circle { stroke: var(--amber); }
+.s-trio .tree text { fill: #fff; font-size: 13.5px; }
+.s-trio .tree .auto text { fill: var(--amber); }
+.s-trio .tree .hub text { font-size: 18px; font-weight: 700; }
+.s-trio .tree .root rect { fill: var(--fill); }
+.s-trio .tree .root text { fill: var(--on-fill); font-size: 43px; font-weight: 700; letter-spacing: -.02em; }
+.s-trio .tree .sum text { fill: var(--fill); font: 600 15px var(--sans); }
+.s-trio .tree .auto.sum text { fill: var(--amber); }
+.s-trio .tree .sum .n { font-size: 92px; letter-spacing: -.04em; }
+/* Narrower: a face of the drum has its name over its model */
+@media (max-width: 1200px) {
+  .s-trio #tab-apps { padding-inline: 28px; }
+}
+/* one part under the other */
+@media (max-width: 1000px) {
+  .s-trio #tab-apps { flex-direction: row; align-items: end; padding: 64px var(--side); }
+  .s-trio #tab-apps > * { flex: 1 1 0; min-width: 0; }
+  .s-trio #tab-apps .text { align-self: start; }
+  .s-trio #tab-apps .tree { flex-grow: 1.3; }
+}
+/* and the word on two lines. */
+@media (max-width: 600px) {
+  .s-trio #tab-apps { display: block; padding-block: 60px 48px; }
+  .s-trio .tree { margin-top: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-trio :is(.wait, .seen) .tree path { animation: trio-draw .5s var(--ease) var(--d) backwards; }
+  .s-trio :is(.wait, .seen) .tree .trunk { --d: .25s; animation-duration: 1s; animation-timing-function: ease-in-out; }
+  .s-trio :is(.wait, .seen) .tree .two { --d: 1.3s; animation-duration: .5s; }
+  .s-trio :is(.wait, .seen) .tree .auto path { animation-name: trio-dash; }
+  .s-trio :is(.wait, .seen) .tree circle { transform-box: fill-box; transform-origin: center; animation: trio-dot .3s var(--ease) calc(var(--d) + .3s) backwards; }
+  .s-trio :is(.wait, .seen) .tree g[style] text { animation: trio-show .3s calc(var(--d) + .35s) backwards; }
+}
+@keyframes trio-dot { from { transform: scale(0); } }
+@keyframes trio-show { from { opacity: 0; } }
+@keyframes trio-dash { from { clip-path: inset(-6px calc(100% + 6px) -6px -6px); } to { clip-path: inset(-6px); } }
+@keyframes trio-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }

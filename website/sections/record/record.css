@@ -1,0 +1,36 @@
+/* Record. The order lines are drawn to scale: their widths add up to the bar under the total. */
+.s-record { --hue: #4a1f7a; --per: .05275px; display: block; height: auto; padding-block: calc(64 * var(--z)); background: var(--violet); color: var(--ink); }
+.s-record .ask { position: relative; margin-inline: var(--margin); text-align: center; }
+.s-record .say { margin-inline: auto; text-wrap: balance; }
+.s-record .tab { display: inline-block; margin-top: calc(12 * var(--z)); color: #4a1f7a; font-weight: 650; }
+.s-record svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+/* Wider than the drawing, its lines still come from the edge of the screen: scenes.js makes them longer. */
+.s-record .wide { width: calc(1440 * var(--u)); margin: calc(-28 * var(--z)) 0 0 calc(50% - 720 * var(--u)); }
+.s-record .tall { display: none; }
+.s-record path { fill: none; stroke: var(--hue); stroke-width: 2.5px; stroke-dasharray: 1; }
+.s-record .v1 { stroke-width: calc(1475 * var(--per)); }
+.s-record .v2 { stroke-width: calc(173 * var(--per)); }
+.s-record .v3 { stroke-width: calc(40 * var(--per)); }
+.s-record .v4 { stroke-width: calc(18 * var(--per)); }
+.s-record text { font: 500 15px var(--sans); }
+.s-record .code text { font: 600 16px var(--mono); }
+.s-record .goes { font: 600 17.5px var(--mono); }
+.s-record .kind { font-size: 17px; }
+.s-record .m { font: 600 16px var(--mono); }
+.s-record .name { font: 700 36px var(--mono); letter-spacing: -.02em; }
+.s-record .n { font-size: 24px; font-weight: 650; letter-spacing: -.02em; text-anchor: end; }
+.s-record .on { fill: #fff; }
+.s-record .sum { font-size: 238px; font-weight: 650; letter-spacing: -.055em; text-anchor: end; }
+.s-record .rail { opacity: .15; }
+.s-record .tag rect { fill: #fff; }
+.s-record .tag text { font-size: 21px; font-weight: 650; text-anchor: middle; }
+@media (max-width: 1023px) {
+  .s-record { --per: .03518px; padding-block: 56px 0; }
+  .s-record .wide { display: none; }
+  .s-record .tall { display: block; width: min(100%, 620px); margin-top: 34px; }
+  .s-record path { stroke-width: 2px; }
+  .s-record .sum { font-size: 102px; }
+  .s-record .name { font-size: 26px; }
+  .s-record .n { font-size: 20px; }
+  .s-record :is(.kind, .goes, .m, .code text) { font-size: 15px; }
+}

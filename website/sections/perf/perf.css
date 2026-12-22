@@ -1,0 +1,93 @@
+/* Perf. The same night, one step down: the lines of Security's floor run over its edge and are the 70 queries, a 70th of
+   the width apart. --l is one query in the column: ten of them, 1:1, stand on the request's time. */
+.s-perf { --p: calc(100cqw / 70); --l: round(clamp(27px, 2.75cqw, 54px), 1px); --gap: calc(var(--l) * .1); --high: calc(15 * var(--l)); --at: calc(17.5 * var(--p)); --thick: calc(2.6 * var(--p));
+  --query: #cfc3da; --dim: #b3a5be; --focus: #fff;
+  display: block; height: auto; container-type: inline-size; background: var(--night); color: #fff; }
+.s-perf .air { position: relative; height: var(--high); font: clamp(12px, 1.1cqw, 18px)/1.5 var(--mono); }
+.s-perf .air > * { position: absolute; }
+.s-perf code { font-size: 1em; }
+.s-perf .field { top: 0; left: 0; width: 100%; height: calc(4.1 * var(--l)); overflow: visible; }
+.s-perf .field path { fill: none; }
+.s-perf .bars { stroke: var(--query); stroke-width: .46; }
+.s-perf .wires { stroke: var(--hot); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.s-perf :is(.wires, .sql, .caller > :not(i)) { clip-path: inset(0 0 0 0); }
+.s-perf .same { top: 0; left: 0; width: 100%; height: calc(4.1 * var(--l)); }
+.s-perf .narrow { display: none; }
+.s-perf .same i { position: absolute; top: 0; left: 0; width: var(--thick); height: var(--l); background: var(--hot); transform-origin: 0 0; translate: var(--at); transform: translateY(calc(var(--high) - (var(--j) + 1) * var(--l) - var(--j) * var(--gap))); }
+.s-perf .sql { right: calc(100% - var(--at) + 16px); bottom: 0; display: grid; gap: var(--gap); color: var(--dim); font-size: .92em; white-space: nowrap; }
+.s-perf .sql code { height: var(--l); line-height: var(--l); }
+.s-perf .times { left: calc(var(--at) + var(--thick) + 1.6cqw); bottom: calc(2.75 * var(--l)); color: var(--hot); font: 650 33cqw/.72 var(--sans); letter-spacing: -.05em; }
+.s-perf .caller { right: var(--margin); left: calc(var(--at) + var(--thick)); bottom: calc(.55 * var(--l)); display: grid; grid-template-columns: minmax(14px, 1fr) minmax(0, auto); gap: 0 14px; }
+.s-perf .caller > i { grid-row: 1 / 3; align-self: end; height: 2px; margin-bottom: .7em; background: var(--hot); }
+.s-perf .caller > :not(i) { grid-column: 2; }
+.s-perf .caller p { color: var(--allow); }
+.s-perf .caller p code:first-child { color: #fff; font-weight: 600; }
+.s-perf u { color: #ff9aa5; text-decoration: none; }
+.s-perf .meter { position: relative; display: grid; grid-template-columns: 37fr 48fr; gap: 9px 0; font: 600 clamp(13px, 1.1cqw, 18px)/1.3 var(--ui); }
+.s-perf .meter i { height: 6px; background: var(--query); }
+.s-perf .meter i + i { background: var(--allow); }
+.s-perf .meter span { padding-inline: var(--margin); color: var(--query); }
+.s-perf .meter span + span { text-align: end; color: var(--allow); }
+.s-perf .foot { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: clamp(24px, 2.6vw, 48px) var(--margin) clamp(56px, 4.6vw, 88px); }
+.s-perf .request { display: grid; flex: none; color: var(--dim); font: clamp(13px, 1.1cqw, 18px)/1.6 var(--ui); }
+.s-perf .request b { color: #fff; font-weight: 600; }
+.s-perf .txt { text-align: end; }
+.s-perf h2 { font-size: clamp(38px, 6vw, 112px); }
+.s-perf h2:lang(vi) { line-height: 1.06; }
+.s-perf h2:is(:lang(ar), :lang(ja), :lang(zh)) { line-height: 1.18; }
+.s-perf .sub { display: flex; flex-wrap: wrap; justify-content: end; gap: 2px 14px; margin-top: 16px; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; }
+.s-perf .say { margin: 0; font-size: 1em; text-wrap: balance; }
+.s-perf .tab { color: var(--hot); font-weight: 650; }
+/* Before: the 70 hang there, the ten among them */
+.s-perf.wait .bars { transform: scaleY(2.2); }
+.s-perf.wait .same i { background: var(--query); translate: calc((var(--k) + .27) * var(--p)); transform: scale(calc(.46 * var(--p) / var(--thick)), 3.3); }
+.s-perf.wait .wires { clip-path: inset(0 0 100%); }
+.s-perf.wait .sql { clip-path: inset(100% 0 0); }
+.s-perf.wait .times { opacity: 0; }
+.s-perf.wait .caller > i { transform: scaleX(0); }
+.s-perf.wait .caller > :not(i) { clip-path: inset(0 100% 0 0); }
+.s-perf.wait .meter i { transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .s-perf.wait * { transition: none !important; }
+  .s-perf .bars { transition: transform .8s var(--ease) .55s; }
+  /* sideways it slows down, downwards it speeds up: it falls */
+  .s-perf .same i { transition: background-color .25s calc(var(--j) * 25ms), translate .62s cubic-bezier(.3, 0, .2, 1) calc(.75s + var(--j) * .12s), transform .62s cubic-bezier(.6, 0, .9, .6) calc(.75s + var(--j) * .12s); }
+  .s-perf .sql { transition: clip-path 1.2s steps(10) 1.26s; }
+  .s-perf .wires { transition: clip-path .5s cubic-bezier(.4, 0, .6, 1) 2.45s; }
+  .s-perf .caller > i { transform-origin: 0 0; transition: transform .45s cubic-bezier(.6, 0, .2, 1) 2.75s; }
+  .s-perf .caller > :not(i) { transition: clip-path .6s cubic-bezier(.4, 0, .2, 1) 3.15s; }
+  .s-perf .meter i { transform-origin: 0 0; transition: transform .5s cubic-bezier(.5, 0, 1, 1) 3.4s; }
+  .s-perf .meter i + i { transition: transform .5s cubic-bezier(0, 0, .3, 1) 3.9s; }
+  @supports (animation-timeline: view()) {
+    .s-perf :is(.field, .same) { animation: perf-pour linear both; animation-timeline: view(); animation-range: entry 0% entry 260px; }
+  }
+}
+@media (min-width: 1441px) {
+  .s-perf:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt)) { --fit: 926; }
+  .s-perf { --l: calc(39.6 * var(--u)); }
+  .s-perf .air { font-size: calc(15.84 * var(--u)); }
+  .s-perf .wires { stroke-width: calc(1.5 * var(--u)); }
+  .s-perf .times { font-size: calc(475 * var(--u)); }
+  .s-perf .caller { right: var(--side); gap: 0 calc(14 * var(--u)); }
+  .s-perf .caller > i { height: calc(2 * var(--u)); }
+  .s-perf :is(.meter, .request) { font-size: calc(15.84 * var(--u)); }
+  .s-perf .meter { gap: calc(9 * var(--u)) 0; }
+  .s-perf .meter i { height: calc(6 * var(--u)); }
+  .s-perf .meter span { padding-inline: var(--side) 0; }
+  .s-perf .meter span + span { padding-inline: 0 var(--side); }
+  .s-perf .foot { padding: calc(37.4 * var(--u)) var(--side) calc(66 * var(--u)); }
+  .s-perf h2 { font-size: calc(86.4 * var(--u)); }
+  .s-perf .sub { gap: calc(2 * var(--u)) calc(14 * var(--u)); margin-top: calc(16 * var(--u)); font-size: calc(23 * var(--u)); }
+}
+@media (max-width: 900px) {
+  .s-perf { --at: calc(3.89 * var(--p)); --thick: calc(5 * var(--p)); --l: round(clamp(29px, 4.6cqw, 40px), 1px); }
+  .s-perf :is(.wide, .sql) { display: none; }
+  .s-perf .narrow { display: inline; }
+  .s-perf .times { left: calc(var(--at) + var(--thick) + 4cqw); bottom: auto; top: calc(4.7 * var(--l)); font-size: 46cqw; }
+}
+@media (max-width: 700px) {
+  .s-perf .times { font-size: 49cqw; }
+  .s-perf .foot { flex-direction: column; align-items: stretch; gap: 32px; }
+  .s-perf .request { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+}
+@keyframes perf-pour { from { clip-path: inset(0 -1px 100%); } to { clip-path: inset(0 -1px -400%); } }

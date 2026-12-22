@@ -1,9 +1,17 @@
 // Settings (language, theme) in chrome.storage.local: shared by every panel and the toolbar popup (entrypoints/popup).
-import { RTL, lang, loadLang, translateDom } from '../i18n/i18n.ts';
+import { N_, RTL, lang, loadLang, translateDom } from '../i18n/i18n.ts';
 
-// auto / light / dark: Odoo's colors; the others are editor color themes, like VS Code's (palettes in ui/panel.css, [data-theme=…])
-export const THEMES = ['auto', 'light', 'dark', 'github-light', 'solarized-light', 'github-dark', 'dracula', 'monokai', 'one-dark', 'nord', 'solarized-dark', 'catppuccin'] as const;
-export type Theme = (typeof THEMES)[number];
+// The themes, in the order and groups they are offered (the popup, the website). First Odoo's own colours, then the editor
+// themes, like VS Code's: the light ones, the dark ones (names kept as they are, in every language; palettes in
+// ui/panel.css, [data-theme=…]).
+export const THEME_GROUPS = [
+  [['auto', N_('System')], ['light', N_('Light')], ['dark', N_('Dark')]],
+  [['github-light', 'GitHub Light'], ['solarized-light', 'Solarized Light']],
+  [['github-dark', 'GitHub Dark'], ['dracula', 'Dracula'], ['monokai', 'Monokai'], ['one-dark', 'One Dark Pro'], ['nord', 'Nord'],
+    ['solarized-dark', 'Solarized Dark'], ['catppuccin', 'Catppuccin Mocha']],
+] as const;
+export type Theme = (typeof THEME_GROUPS)[number][number][0];
+export const THEMES: readonly Theme[] = THEME_GROUPS.flat().map(([id]) => id);
 export const isTheme = (t: unknown): t is Theme => (THEMES as readonly unknown[]).includes(t);
 
 export interface Settings { lang?: string; theme?: string }
