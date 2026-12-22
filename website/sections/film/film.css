@@ -1,3 +1,12 @@
+/* The button that opens a film */
+.watch { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .92em; font-weight: 600; }
+.watch:hover { text-decoration: underline 2px; text-underline-offset: 6px; }
+.watch svg { width: 15px; height: 15px; }
+@media (scripting: none) {
+  .watch { display: none; }
+}
+
+/* The one dialog they all play in */
 #film { width: min(1240px, 100% - 24px, (100dvh - 96px) * 16 / 9); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 12px; overflow: hidden; }
 #film::backdrop { background: var(--veil); }
 .film-head { display: flex; align-items: center; justify-content: space-between; padding-block: 6px; padding-inline: 20px 6px; }

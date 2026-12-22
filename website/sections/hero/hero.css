@@ -25,10 +25,6 @@
 .pitch p { max-width: 24em; line-height: 1.38; text-wrap: pretty; }
 .pitch .acts { flex: none; }
 .hero .btn { min-height: 3em; padding-inline: 1.45em; font-size: .92em; }
-.watch { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .92em; font-weight: 600; }
-.watch:hover { text-decoration: underline 2px; text-underline-offset: 6px; }
-.watch svg { width: 15px; height: 15px; }
-.watch span:last-child { font-variant-numeric: tabular-nums; }
 /* The window takes the height that is left, and never less than the panel needs to be used; --s draws it larger on large
    screens. The demo docks its panel from 1080px of its own width: --gut and --s leave it that. */
 .stage { --s: 1; flex: 1; min-height: 572px; margin-top: clamp(18px, 3svh, 36px); margin-inline-end: var(--gut); perspective: 1800px; perspective-origin: 50% 30%; }

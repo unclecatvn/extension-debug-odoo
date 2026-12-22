@@ -1,7 +1,7 @@
 import { $, $$, EASE, calm } from '../../shared/page.js';
 import { play, playWhenSeen } from '../../shared/scene.js';
 
-const s = $('.s-code'), run = $('button', s);
+const s = $('.s-code'), run = $('.pane button', s);
 playWhenSeen(s, run, .9);
 // Run: the trial starts again from what the database holds. Reduced motion: the same figures, without the roll.
 run.onclick = () => {

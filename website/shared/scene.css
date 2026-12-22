@@ -11,7 +11,11 @@
 .ask { padding: calc(88 * var(--z)) var(--side) 0; }
 .scene .ask h2 { max-width: 13em; font-size: max(38px, 72 * var(--u)); line-height: 1.02; }
 .ask .say { max-width: 30em; margin-top: calc(18 * var(--z)); color: var(--soft); font-size: max(18px, 21 * var(--u)); line-height: 1.4; text-wrap: pretty; }
-.ask .tab { display: flex; align-items: center; gap: .5em; margin-top: calc(14 * var(--z)); color: var(--hi); font-size: max(16px, 17 * var(--u)); font-weight: 650; }
+.ask :is(.tab, .by) { margin-top: calc(14 * var(--z)); }
+.ask .by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.ask .by .tab { margin: 0; }
+.ask .watch { font-size: max(16px, 17 * var(--u)); }
+.ask .tab { display: flex; align-items: center; gap: .5em; color: var(--hi); font-size: max(16px, 17 * var(--u)); font-weight: 650; }
 .ask .tab svg { width: 1.3em; height: 1.3em; }
 :lang(vi) .ask h2 { line-height: 1.08; }
 :is(:lang(ar), :lang(ja), :lang(zh)) .ask h2 { line-height: 1.2; }

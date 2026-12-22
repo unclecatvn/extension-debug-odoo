@@ -11,6 +11,7 @@
 .panels { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .panel { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: calc(740 * var(--u)); scroll-margin-top: calc(88 * var(--z)); }
 .panel .ask { padding-block-start: calc(44 * var(--z)); padding-inline-end: calc(32 * var(--u)); }
+.panel .ask .by { margin-top: calc(2 * var(--z)); }
 .panel code { overflow-wrap: normal; white-space: nowrap; }
 /* The hidden panels keep their size: the stage is as high as the highest, and their scripts can measure. */
 @media (scripting: enabled) {

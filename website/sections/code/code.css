@@ -30,9 +30,9 @@
 .s-code :is(.ln i, q, s) { color: var(--hi); }
 .s-code .code em { font-weight: 700; }
 .s-code .bar { position: relative; display: flex; align-items: center; gap: 1.2em; padding: .5em .6em .5em 1.1em; border-block: 1px solid var(--rule); color: var(--soft); font: max(12px, .9em)/1.4 var(--ui); white-space: nowrap; }
-.s-code button { display: flex; align-items: center; gap: .5em; min-height: 2.8em; margin-left: auto; padding: 0 1em; border-radius: 6px; background: var(--fill); color: var(--on-fill); font-weight: 600; }
-.s-code button:hover { background: var(--fill-up); }
-.s-code button svg { width: 1.05em; fill: currentColor; }
+.s-code .pane button { display: flex; align-items: center; gap: .5em; min-height: 2.8em; margin-left: auto; padding: 0 1em; border-radius: 6px; background: var(--fill); color: var(--on-fill); font-weight: 600; }
+.s-code .pane button:hover { background: var(--fill-up); }
+.s-code .pane button svg { width: 1.05em; fill: currentColor; }
 .s-code .res { padding: .4em 1.1em .9em; }
 .s-code .res div { display: flex; gap: 1em; margin-bottom: .4em; font: max(12px, .9em)/1.8 var(--ui); }
 .s-code .ok::before { content: "✓ "; color: var(--good); }
@@ -49,7 +49,7 @@
 @media (max-width: 1000px) {
   .s-code, .s-code:dir(rtl) { --fig: calc((100vw - 2 * var(--side)) / 3.62); --tilt: 9deg; display: block; }
   .s-code .pane, .s-code:dir(rtl) .pane { width: min(100%, 560px); margin: 36px auto 0; font-size: clamp(9.7px, 3.1vw, 17px); }
-  .s-code button { min-height: 44px; }
+  .s-code .pane button { min-height: 44px; }
 }
 @media (max-width: 380px) {
   .s-code .bar > span:first-child { display: none; }
@@ -62,7 +62,7 @@
   .s-code.seen .ln { animation: code-type .7s steps(var(--c)) .1s backwards; }
   .s-code.seen .ln + .ln { animation-duration: .6s; animation-delay: .85s; }
   .s-code.seen .ptr { animation: code-ptr .7s var(--ease) 1.15s backwards; }
-  .s-code.seen button { animation: code-press .22s ease-out 1.8s; }
+  .s-code.seen .pane button { animation: code-press .22s ease-out 1.8s; }
   .s-code.seen .reel i { animation: code-roll calc(.9s + var(--n) * .05s) var(--ease) 1.9s backwards; }
   .s-code.seen :is(.res > *, .now p b) { animation: code-on .2s linear 1.9s backwards; }
   @supports (animation-timeline: view()) {

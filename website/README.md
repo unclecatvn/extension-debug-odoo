@@ -67,6 +67,6 @@ Each key of `i18n/<lang>.json` is the English text of a `data-i18n` element, exa
 
 ## The rest
 
-- The film, `public/intro.mp4` (65 s, 1920×1080, 13 MB), is fetched only when its dialog is opened. `npm run intro` renders it.
+- The films, `public/films/` ([PLAN.md](../docs/design/film/PLAN.md)): `intro` presents the product and opens from the hero; the others show one tab each and open from its scene. One dialog plays them all (`sections/film/`), and fetches a film only when it is opened. `npm run film -- <name>` renders one.
 - `public/<key>.txt` is the IndexNow key: the Pages workflow sends the sitemap's URLs to IndexNow after each publish, which is how Bing learns of them.
 - `public/llms.txt` says what the page says, as plain text for AI assistants that read it (llmstxt.org). When the page's facts change (versions, browsers, tabs), change it too.
