@@ -5,22 +5,26 @@
 // record.logic.ts.
 import { _t, translateDom } from '../../i18n/i18n.ts';
 import { cached } from '../../extension/page-cache.ts';
-import type { IrModelField } from '../../odoo/models.ts';
+import type { FieldInfo, IrModelField } from '../../odoo/models.ts';
 import { groupsLabel, parseGroups } from '../../odoo/groups.ts';
 import { odoo } from '../../odoo/detect.ts';
 import { fieldsOf, groupNames } from '../../odoo/reads.ts';
 import { call, isAccessError } from '../../odoo/rpc.ts';
 import { block } from '../../ui/sections.ts';
 import { copyFlash } from '../../ui/clipboard.ts';
-import { breakable, copyable, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
+import { copyable, empty, errBox, listHead, odooLink, pill, pre, withCopy } from '../../ui/components.ts';
 import { xmlCode } from '../../ui/code-view.ts';
 import { jsonView } from '../../ui/json.ts';
 import { expandable } from '../../ui/lists.ts';
 import { templates } from '../../ui/template.ts';
 import type { PanelContext, TabModule } from '../registry.ts';
-import { copyValue, describeField, fieldFlags, fmtValue, linkedRecord, matchesAll, recordJson, reverseDeps, valueDisplay, QUICK_FILTERS, type QuickFilter } from './record.logic.ts';
+import {
+  copyValue, fieldAttributes, fieldKind, fieldPreview, fieldSearch, linkedRecord, matchesAll, recordJson, relatedPath, reverseDeps,
+  valueDisplay, QUICK_FILTERS, type FieldPreview, type QuickFilter,
+} from './record.logic.ts';
 import html from './record.tpl.html';
-import { clearRecordPin, comparisonPanel } from './record.comparison.ts';
+import { comparisonCell } from './record.compare.logic.ts';
+import { cellLabel, clearRecordPin, comparisonPanel } from './record.comparison.ts';
 import { readValues, type RecordValues } from './record.data.ts';
 import { FIELDS, facts, filterBar, frag, kv, text } from '../../ui/parts.ts';
 
@@ -102,6 +106,50 @@ function note(text: string) {
   return root;
 }
 
+/** No record, a saved value (including false), or an explanation of why the value is missing. */
+type FieldCell = null | { preview: FieldPreview; value: unknown } | { preview: null; reason: string; error?: unknown };
+function fieldCell(name: string, f: FieldInfo, read: RecordValues | null): FieldCell {
+  if (!read) return null;
+  const cell = comparisonCell(name, f, read);
+  if (cell.status === 'value') return { preview: fieldPreview(cell.value, f), value: cell.value };
+  const reason = read.partial && !f.store ? _t('Partial: stored values only') : cellLabel(cell.status);
+  return { preview: null, reason, error: read.fieldErrors?.[name] };
+}
+
+/** Keep a long list from pushing the other facts off-screen. Expanding shows the complete, contiguous list. */
+function fieldItems(items: readonly unknown[], limit: number, format: 'paths' | 'ids' | 'modules' = 'paths') {
+  const render = (xs: readonly unknown[]) => format === 'ids' ? '[' + xs.join(', ') + ']' : xs.join(format === 'paths' ? '\n' : ', ');
+  if (items.length <= limit) return render(items);
+  const { root, refs } = tpl('more-fields', { label: HTMLSpanElement, names: HTMLDivElement });
+  refs.label.textContent = _t('… and %s more', items.length - limit);
+  refs.names.textContent = render(items);
+  const head = items.slice(0, limit);
+  if (format === 'ids') head.push('…');
+  return frag(text(render(head), 'fx-preview'), root);
+}
+
+/** The detail is built on first open, entirely from the same reads as the summary. */
+function fieldDetail(f: FieldInfo, cell: FieldCell, ir: IrModelField | undefined, affected: string[] = []) {
+  const source = facts('fx-facts'), props = facts('fx-facts');
+  let full: Node | null = null;
+  if (cell?.preview) {
+    if (cell.preview.kind === 'block') full = valueView(f.type, cell.value);
+    if (cell.preview.kind === 'ids' && Array.isArray(cell.value)) source.fact('ID', fieldItems(cell.value, 8, 'ids'));
+  } else if (cell) {
+    source.fact(_t('Reason'), cell.error ? errBox(cell.error) : text(cell.reason));
+  }
+  const related = relatedPath(f);
+  if (related) source.fact('related', related);
+  const depends = f.depends?.filter((path) => path !== related);
+  if (depends?.length) source.fact('depends', fieldItems(depends, 4));
+  if (affected.length) source.fact(_t('Affects (same model)'), fieldItems(affected, 3));
+  if (ir?.modules) props.fact(_t('Module'), fieldItems(ir.modules.split(/,\s*/), 3, 'modules'));
+  const flags = fieldAttributes(f, ir);
+  if (flags.length) props.fact(_t('Attributes'), flags.join(' · '));
+  if (f.groups) props.fact('groups', f.groups);
+  return frag(full, source.list, props.list);
+}
+
 async function fieldList(model: string, resId: number | null, origin: string, readRecord: ReadRecord) {
   const fields = await fieldsOf(model);
   const restricted = [...new Set(Object.values(fields).flatMap((f) => (f.groups ? parseGroups(f.groups).map((g) => g.xmlid) : [])))];
@@ -112,46 +160,57 @@ async function fieldList(model: string, resId: number | null, origin: string, re
 
   const items = Object.keys(fields).sort().map((name) => {
     const f = fields[name]!;
-    const v = values[name];
-    const has = name in values;
-    const shown = has ? fmtValue(v, f) : '';
-    const { row: li, line, meta } = tpl('field', { row: HTMLLIElement, line: HTMLDivElement, meta: HTMLDivElement }).refs;
-    const value = has ? copyable(copyValue(v), `grow val${shown.length > 40 ? ' long' : ''}`, shown) : tpl('no-value').root;
-    if (has) value.title = _t('Click to copy the value');
-    const target = linkedRecord(f, v);
-    // groups=: on the main line (the description only shows once the row is open), by group name; the spec as written on hover
-    const lock = f.groups ? pill(groupsLabel(f.groups, names), 'info') : null;
-    if (lock && f.groups) { lock.classList.add('lock'); lock.title = `groups ${f.groups}`; }
-    const type = pill('');
-    type.replaceChildren(...breakable(f.type)); // many2one_reference: two lines in the wide panel's type column, not over the value
-    const { cell } = tpl('value', { cell: HTMLSpanElement }).refs;
-    cell.append(value, ...(target ? [odooLink(origin, target)] : []));
-    const { label } = tpl('field-label', { label: HTMLSpanElement }).refs;
-    label.textContent = f.string;
-    const short = tpl('field-def', { def: HTMLSpanElement, type: HTMLSpanElement, rel: HTMLSpanElement, lock: HTMLSpanElement }).refs;
-    short.type.textContent = f.type;
-    if (f.relation) short.rel.textContent = f.relation; else short.rel.remove();
-    short.lock.before(...fieldFlags(f, irByName.get(name)).map((flag) => text(flag)));
-    if (lock) {
-      short.lock.title = `${lock.textContent}\n${lock.title}`; // the groups' names, then the spec
-      short.lock.setAttribute('aria-label', short.lock.title);
-    } else short.lock.remove();
-    line.append(copyable(name), label, type, ...(lock ? [lock] : []), cell, short.def);
-    meta.textContent = describeField(f, irByName.get(name), recompute.get(name));
-    li.dataset.q = [name, f.string, f.type, irByName.get(name)?.modules || '', shown].join(' ').toLowerCase();
-    li.dataset.name = name;
-    return expandable(li, () => (has ? valueView(f.type, v) : null));
+    const ir = irByName.get(name);
+    const cell = fieldCell(name, f, read);
+    const r = tpl('field', {
+      row: HTMLLIElement, cell: HTMLSpanElement, label: HTMLSpanElement, type: HTMLSpanElement,
+      rel: HTMLSpanElement, kind: HTMLSpanElement, lock: HTMLSpanElement,
+    }).refs;
+    r.cell.before(copyable(name));
+    if (!cell) r.cell.remove(); // list / kanban, no single record
+    else if (!cell.preview) r.cell.append(text(_t('Not read'), 'val fx-unread'));
+    else {
+      const { preview } = cell;
+      const value = copyable(copyValue(cell.value), 'val', preview.label);
+      value.title = _t('Click to copy the value');
+      if (preview.kind === 'empty' || preview.kind === 'block') value.classList.add('fx-' + preview.kind);
+      r.cell.append(value);
+      const target = linkedRecord(f, cell.value);
+      if (target) r.cell.append(odooLink(origin, target));
+    }
+    r.label.textContent = f.string;
+    r.type.textContent = f.type;
+    if (f.relation) r.rel.textContent = f.relation; else r.rel.remove();
+    const kind = fieldKind(f);
+    if (kind) r.kind.textContent = kind; else r.kind.remove();
+    if (f.groups) {
+      r.lock.title = groupsLabel(f.groups, names) + '\ngroups ' + f.groups;
+      r.lock.setAttribute('aria-label', r.lock.title);
+    } else r.lock.remove();
+    r.row.dataset.q = fieldSearch(name, f, ir?.modules, cell?.preview ? cell.value : undefined, cell?.preview?.label ?? '');
+    r.row.dataset.name = name;
+    return expandable(r.row, () => fieldDetail(f, cell, ir, recompute.get(name)));
   });
 
   // search box + quick filters (AND), one count
-  const { root: filters, refs: { copyJson, showOnly } } = tpl('fields-filters', { copyJson: HTMLButtonElement, showOnly: HTMLSpanElement });
+  const { root: filters, refs: { copyJson } } = tpl('fields-filters', { copyJson: HTMLButtonElement });
   const on = new Set<QuickFilter>();
   const chips = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')].filter((chip) => chip.dataset.filter! in QUICK_FILTERS);
-  const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label, value, type or module'), key: 'record.fields' }, items,
-    keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, on, actions: [resId ? copyJson : null], // no record: no values
-    head: resId ? listHead(_t('Field'), _t('Type'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Type'), _t('Definition')) });
+  const search = filterBar({ field: { placeholder: _t('Filter fields'), hint: _t('Name, label, value, type, model or module'), key: 'record.fields' }, items,
+    keep: (li) => matchesAll(fields[li.dataset.name!]!, on), count: FIELDS, chips, on, clearChips: true, actions: [resId ? copyJson : null], // no record: no values
+    head: resId ? listHead(_t('Field'), _t('Value'), _t('Definition')) : listHead(_t('Field'), _t('Definition')) });
 
-  chips[0]!.before(showOnly);
+  search.bar.classList.add('fx-filters');
+  // A sticky search bar may be hundreds of rows down. Bring the first match under it without scrolling
+  // the inspected page or hiding the identity block when it is still in sight.
+  const firstResult = () => {
+    const main = search.bar.closest('main'), section = search.bar.closest('.section');
+    if (!main || !section) return;
+    const offset = section.getBoundingClientRect().top - main.getBoundingClientRect().top;
+    if (offset < 0) main.scrollTop += offset;
+  };
+  search.input.addEventListener('input', firstResult);
+  for (const chip of chips) chip.addEventListener('click', firstResult);
   copyJson.addEventListener('click', () => { void copyFlash(copyJson, recordJson(values, fields)); });
 
   const notes: HTMLElement[] = [];

@@ -1,6 +1,15 @@
 # Perf: the requests list and the recorder
 
-Status: plan, then code. Inputs: the owner's two screenshots of the narrow panel (Vietnamese, dark) and `shots/before-*.png` (the website demo, `?tab=perf`, at 420, 800, 1440 and 1920, light and dark, RTL at 1440). The narrow panel (under 900px) changes only where Perf itself changes; no other tab moves.
+## Compact revision (implemented)
+
+- The recorder shows the state, the active collectors and Start / Stop. Open the collector summary to change Python stacks or QWeb and check the database deadline. The permission wizard, error and initial steps remain in the flow.
+- The list keeps its search, grouping, static files, session and reload. Below 900px, the filters and bulk actions leave with the list; Back restores them. Delete profiles is a closed disclosure, not a row of red buttons.
+- The request shows total time, query count and CPU when supplied, followed by one SQL/Python bar and the diagnosis. Expand the session line for the full route. The four tables start closed, remember later choices and defer the Python samples until needed.
+- Browser coverage: `tests/browser/debug-workflows.mjs` uses the built extension with an isolated fixture. The screenshots in `shots/` compare the **earlier** layout pass below, not this revision.
+
+## Earlier layout pass
+
+Inputs: the owner's two screenshots of the narrow panel (Vietnamese, dark) and `shots/before-*.png` (the website demo, `?tab=perf`, at 420, 800, 1440 and 1920, light and dark, RTL at 1440). The narrow panel (under 900px) changes only where Perf itself changes; no other tab moves.
 
 ## What the owner reads
 

@@ -76,7 +76,13 @@ tests/
 static/                        manifest.json, icons, i18n/*.po: copied to dist/ as they are
 assets/                        sources of static files (icon.svg → static/icons/*.png)
 scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n, website (run by Node as .ts)
-tools/                         the intro film (intro.html drawn, intro.mjs renders it, score.mjs its score, intro.mp3), screenshots.mjs, and the Odoo they use (compose.yml, odoo.mjs); .mjs, not typechecked, not in CI
+website/                       the landing page, its guide and live demo (pages, sections, shared, i18n, demo), built into website/dist by scripts/website.ts; see website/README.md
+tools/                         offline media tooling, not bundled into the extension
+  film.mjs, film.html          renders the films ("Films" below)
+  film/                        the films and what draws them
+  film/show-me-why*.mp3       the films' song, made with Suno for them: whole, its music alone, its voice alone
+  record-intro.mjs             Chrome screencast and pointer track on the disposable Sales demo
+  screenshots.mjs              screenshots against the throwaway Odoo (compose.yml, odoo.mjs)
 ```
 
 Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`, and the libraries keep their own order: `injected` imports only contracts, `extension` also `i18n`, `odoo` also `extension`, `injected` and `i18n`, `ui` only `i18n`. A tab never imports another tab; what one hands another (a call to profile, an access problem) goes through `features/handoff.ts`, and only `features/registry.ts` imports the tabs (`npm run check:imports`).
@@ -102,7 +108,15 @@ An MV3 extension runs in several contexts, each with its own APIs. Each is a Typ
 extension against an isolated in-memory HTTP fixture, not a real database. Run `npm run build && npm run test:browser`.
 Puppeteer needs Chrome for Testing; `PUPPETEER_EXECUTABLE_PATH` can select an existing compatible binary. It uses a
 fresh temporary browser profile, checks RPC pending lifecycle, Code history, Record comparison and Perf drilldown,
-and never sends calls to a user Odoo instance. `tools/screenshots.mjs` uses a throwaway Odoo; `tools/intro.mjs` needs none (the film is drawn).
+and never sends calls to a user Odoo instance. Still images and film source footage are captured separately on the throwaway Sales demo.
+
+### Films
+
+Two kinds, planned in `docs/design/film/PLAN.md`: `intro` presents the product (the recorded page and panel in space, with the song), and `view`, `security`, `rpc`, `perf`, `code`, `record` each show one tab at work (the recorded session, looping, with quieter music). The site's ten languages share them.
+
+- `npm run film -- <name>` renders one, frame by frame, to `website/public/films/<name>.mp4` and its poster `.jpg`; `--preview` (720p30) and `--stills 1,2.5` write to the work folder only (`--out <folder>`). The intro's 1440p60 master also goes to `store/odoo-debug-intro.mp4`: the GitHub attachment in the README is uploaded from it by hand. It needs a Chrome with WebGL 2 and H.264 WebCodecs, FFmpeg on PATH, and Google Fonts for Familjen Grotesk.
+- `tools/film.mjs` serves the page `tools/film.html`, encodes what it draws and lays the song under it (130.1 BPM; `tempo.js` has the bars and the times of the sung words). The intro plays it whole and is cut to its words. A demo names the bars of the music it plays and, apart from them, the sung lines and where they fall; all six begin on the song's stop, so that they loop. The recorded panel's version badge is painted over in `take.js`; no film names an Odoo version. `tools/film/intro.js` has the intro's beat sheet; `demos.js` the six demos, on `take.js`, which samples the recording, moves the camera and draws the cursor from the recorded input. `stage.js` is the compositor, `brand.js` the only colours.
+- The demos need the recorded session in `store/intro-take` (`--take <folder>`), ignored by Git. To record another: a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`, `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo`, into a fresh folder. It simulates a group and discards it, enables profiling for five minutes and runs Python as a dry run. The values the films show in large type (18×, 1,535.40) are the recording's: change them with it.
 
 ### Debug workflow state
 

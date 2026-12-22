@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S00007 · Odoo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg">
+<script>
+// Opened in its own tab where Odoo Debug is installed: that one would mount here too, and its panel knows nothing of the
+// server below. It leaves frames alone, so the page goes on in one.
+if (top === window && window.__odooDebugHook) document.write(`<iframe src="${location.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" title="Odoo Debug demo" style="position:fixed;inset:0;width:100%;height:100%;border:0"></iframe><plaintext hidden>`);
+</script>
+<script>
+// The theme, before the first paint: the site's key, which is the extension's setting too (chrome.js).
+const applyTheme = (id) => { if (id && id !== 'auto') document.documentElement.dataset.theme = id; else delete document.documentElement.dataset.theme; };
+applyTheme(localStorage.theme);
+addEventListener('storage', (e) => { if (e.key === 'theme') applyTheme(e.newValue); });
+
+// ?fresh, from the landing page's tour: the order as the sample has it, not as the visitor left it.
+if (new URLSearchParams(location.search).has('fresh')) { sessionStorage.removeItem('demo-server'); history.replaceState(null, '', location.pathname); }
+
+// Odoo's routes are answered in the page (server.js, from data.json); the rest goes to the network. rpc-recorder.js wraps
+// this fetch, as it wraps the browser's in Odoo.
+{
+  const net = window.fetch.bind(window);
+  // How long the real Odoo took for the order's calls, ms: the landing page shows the same numbers.
+  const TOOK = { web_read: 62, get_views: 31, '/mail/data': 49, '/web/action/load': 25, '/mail/thread/data': 23, '/mail/thread/messages': 23 };
+  const server = Promise.all([import('./server.js'), net('data.json').then((r) => r.json())]).then(([{ createServer }, data]) => {
+    const it = createServer(data, JSON.parse(sessionStorage['demo-server'] ?? 'null'));
+    addEventListener('pagehide', () => { sessionStorage['demo-server'] = it.save(); }); // what the visitor changed, across a reload
+    window.demoChanged = () => Object.keys(JSON.parse(it.save()).rows).length > 0;
+    return it;
+  });
+  window.fetch = async (input, init = {}) => {
+    const url = new URL(input instanceof Request ? input.url : input, location.href);
+    if (url.origin !== location.origin || url.pathname.startsWith(new URL('.', location.href).pathname)) return net(input, init);
+    const { handle } = await server;
+    const start = performance.now();
+    const { status, type, body } = await handle(url.pathname + url.search, { method: init.method ?? 'GET', body: init.body });
+    const took = TOOK[url.pathname] ?? TOOK[url.pathname.split('/').pop()] ?? 25 + Math.random() * 15;
+    await new Promise((r) => setTimeout(r, start + took - performance.now()));
+    return new Response(init.method === 'HEAD' ? null : body, { status, headers: { 'Content-Type': type } });
+  };
+}
+
+// As Odoo's web.layout; debug: from the address, else kept in the session.
+sessionStorage['demo-debug'] = (new URLSearchParams(location.search).get('debug') ?? sessionStorage['demo-debug'] ?? '').replace(/^0$/, '');
+window.odoo = { csrf_token: 'demo', debug: sessionStorage['demo-debug'] };
+</script>
+<script src="chrome.js"></script>
+<script src="ext/background.js"></script>
+<script src="ext/rpc-recorder.js"></script>
+<script src="ext/rpc-relay.js"></script>
+<script>
+// The first visit finds the panel open: docked where the page keeps room beside it, else floating, on a phone over the
+// lower part of the order. Then it is where the visitor left it.
+if (!sessionStorage['demo-seen']) {
+  sessionStorage['demo-seen'] = sessionStorage['odoo-debug-open'] = 1;
+  if (!localStorage['demo-seen']) {
+    localStorage['demo-seen'] = 1;
+    if (innerWidth >= 1080) localStorage['odoo-debug-dock'] = 1;
+  }
+}
+if (innerWidth < 800) {
+  if (localStorage['odoo-debug-dock']) localStorage['demo-dock'] = 1; // no room here: docked again on a wide window
+  localStorage.removeItem('odoo-debug-dock');
+  localStorage['odoo-debug-size'] ??= JSON.stringify({ w: 420, h: Math.round(innerHeight * .62) });
+} else if (innerWidth >= 1080 && localStorage['demo-dock']) {
+  localStorage['odoo-debug-dock'] = 1;
+  localStorage.removeItem('demo-dock');
+}
+</script>
+<script src="ext/launcher.js"></script>
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="odoo.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body class="o_web_client">
+<noscript>This demo needs JavaScript.</noscript>
+</body>
+</html>

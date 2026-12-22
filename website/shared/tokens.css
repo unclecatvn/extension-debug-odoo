@@ -1,0 +1,75 @@
+/* Colour, in two layers. No other stylesheet of the site names a colour: it takes a role of the ground it stands on.
+   1. The theme: --t-*, the eleven tokens of the extension's own palettes. The site's Light and Dark are here; the editor
+      themes come in themes.css, which npm run website writes from the panel's. The OS decides until the visitor picks.
+      A swatch of the theme list has data-theme too, and so its theme's tokens. */
+:where(:root, [data-theme]) {
+  color-scheme: light dark;
+  --t-bg: light-dark(#f4eef2, #1b0c17); --t-surface: light-dark(#fff, #22101d); --t-fg: light-dark(#2a1525, #f6eef3);
+  --t-muted: light-dark(#6b5566, #bda6b6); --t-line: light-dark(#e3d8df, #4a3143);
+  --t-accent: #2fd3b2; --t-on-accent: #1f1020;
+  --t-ok: light-dark(#177a35, #5fd08a); --t-warn: light-dark(#a45900, #fdd663); --t-err: light-dark(#c5221f, #ff6464); --t-info: light-dark(#1a5fb4, #8ab4f8);
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* 2. The ground: data-ground on a section, or on whatever lies over it, sets what everything inside is drawn with.
+        --ground, --ink, --soft (second text), --rule (lines), --tint (a quiet surface on it)
+        --fill, --on-fill, --fill-up (a button, a lit part; hovered)
+        --hi       the accent as text or as a line: reads on this ground, whatever the theme
+        --good, --bad   a state, never decoration; for marks and large type (3:1), small text stays --ink
+      page and alt take turns, deep is the night of Security and Perf, flood is the accent itself: the hero, the closing.
+      tests/unit/website/contrast.test.ts measures them all in every theme. */
+:root, [data-ground] {
+  --ground: var(--t-surface); --ink: var(--t-fg); --tint: var(--t-bg); --rule: var(--t-line);
+  --soft: color-mix(in srgb, var(--t-muted) 80%, var(--t-fg));
+  --fill: var(--t-accent); --on-fill: var(--t-on-accent); --fill-up: color-mix(in srgb, var(--fill) 84%, var(--ink));
+  --hi: color-mix(in srgb, var(--t-accent) 45%, var(--ink));
+  --good: color-mix(in srgb, var(--t-ok) 60%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 70%, var(--ink));
+}
+[data-ground] { background: var(--ground); color: var(--ink); }
+[data-ground="alt"] { --ground: var(--t-bg); --tint: var(--t-surface); }
+[data-ground="deep"] {
+  --ground: light-dark(var(--t-fg), var(--t-bg)); --ink: light-dark(var(--t-surface), var(--t-fg));
+  --soft: color-mix(in srgb, var(--ink) 85%, var(--ground)); --rule: color-mix(in srgb, var(--ink) 24%, var(--ground)); --tint: color-mix(in srgb, var(--ink) 9%, var(--ground));
+  --hi: color-mix(in srgb, var(--t-accent) 60%, var(--ink)); --good: color-mix(in srgb, var(--t-ok) 75%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 72%, var(--ink));
+}
+[data-ground="flood"] {
+  --ground: var(--t-accent); --ink: var(--t-on-accent); --soft: var(--ink); --hi: var(--ink); --good: var(--ink); --bad: var(--ink);
+  --rule: color-mix(in srgb, var(--ink) 30%, var(--ground)); --tint: color-mix(in srgb, var(--ink) 6%, var(--ground)); --fill: var(--ink); --on-fill: var(--ground);
+}
+
+/* What the pictures draw: a browser (its tabs, its bar, its address), and in it Odoo and the panel, in their own colours in
+   Light and Dark (as in demo/odoo.css), in the theme's under an editor theme. */
+:root {
+  --brand: #714b67; --store: #0b57d0; --on-store: #fff; /* the logo's disc, the Chrome Web Store's button: the same in every theme */
+  --strip: color-mix(in srgb, var(--t-line) 45%, var(--t-bg)); --chrome: var(--t-surface); --chrome-tx: var(--t-fg); --field: var(--t-bg);
+  --o-page: light-dark(#fff, #1b1d26); --o-nav: light-dark(#714b67, #262a36); --o-nav-tx: light-dark(#fff, #e4e4e4);
+  --o-tx: light-dark(#374151, #c9ccd6); --o-hi: light-dark(#111827, #f3f4f6); --o-dim: light-dark(#6b7280, #a0a4b2); --o-line: light-dark(#e7e9ed, #383b49);
+  --o-link: light-dark(#017e84, #46b8bd); --o-btn: var(--brand); --o-btn-on: #fff;
+}
+:root[data-theme]:not([data-theme="light"], [data-theme="dark"]) {
+  --o-page: var(--t-surface); --o-nav: var(--t-bg); --o-nav-tx: var(--t-fg); --o-tx: var(--t-fg); --o-hi: var(--t-fg); --o-dim: var(--t-muted); --o-line: var(--t-line);
+  --o-link: var(--hi); --o-btn: var(--t-accent); --o-btn-on: var(--t-on-accent);
+}
+
+/* Type, space, movement */
+:root {
+  --sans: "Familjen Grotesk", "Familjen fallback", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* the interfaces the pictures draw */
+  --display: min(10.4vw, 60px); --title: clamp(32px, 8.7vw, 40px); --subtitle: 24px; --body: 17px;
+  --margin: clamp(20px, 5.56vw, 80px);
+  /* Every full-width part takes this as its inline padding: one shared edge. Content is at most 1280px, more on a very wide screen. */
+  --wide: clamp(1280px, 69vw, 1800px);
+  --edge: max(var(--margin), (100% - var(--wide)) / 2);
+  --bar: 60px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --veil: rgb(0 0 0 / .8);
+  --shadow: 0 40px 80px -20px rgb(0 0 0 / .5), 0 12px 24px -8px rgb(0 0 0 / .35);
+  --d: 1; /* the reading direction, for what moves sideways */
+}
+@media (min-width: 861px) { :root { --display: min(6.7vw, 96px); } }
+@media (min-width: 601px) { :root { --title: clamp(38px, 4.6vw, 66px); --body: 18px; --bar: 72px; } }
+[dir="rtl"] { --d: -1; }
+/* The same line breaks before the web font arrives as after. */
+@font-face { font-family: "Familjen fallback"; src: local("Arial"); size-adjust: 92%; }

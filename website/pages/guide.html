@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odoo debug mode: 4 ways to turn on developer mode (18, 19, 20)</title>
+<meta name="author" content="UncleCat">
+<meta name="description" content="Turn on Odoo debug mode (developer mode) with ?debug=1, Settings, the command palette or the Odoo Debug extension. What assets and tests modes do, and how to turn it off.">
+<link rel="canonical" href="https://odoo-debug.unclecatvn.com/debug-mode/">
+<meta name="theme-color" content="#43203c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Odoo Debug">
+<meta property="og:title" content="Odoo debug mode: 4 ways to turn on developer mode">
+<meta property="og:description" content="?debug=1, Settings, the command palette or one shortcut. What the assets and tests modes do, how to turn debug mode off, and what it does not show.">
+<meta property="og:url" content="https://odoo-debug.unclecatvn.com/debug-mode/">
+<meta property="og:image" content="https://odoo-debug.unclecatvn.com/screenshots/overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Odoo debug mode: 4 ways to turn on developer mode",
+  "description": "How to turn Odoo debug mode (developer mode) on and off in Odoo 18, 19 and 20, what the assets and tests modes do, and what debug mode does not show.",
+  "url": "https://odoo-debug.unclecatvn.com/debug-mode/",
+  "image": "https://odoo-debug.unclecatvn.com/screenshots/overview.png",
+  "datePublished": "2026-11-26",
+  "author": { "@type": "Person", "name": "UncleCat", "url": "https://unclecatvn.com/" },
+  "about": { "@type": "SoftwareApplication", "name": "Odoo Debug", "url": "https://odoo-debug.unclecatvn.com/" }
+}
+</script>
+<!-- include shared/head.html page="guide" -->
+</head>
+<body>
+<!-- include shared/icons.html -->
+
+<!-- include shared/header.html home="/" ground="page" -->
+
+<main id="top">
+  <section class="guide" data-ground="flood">
+    <h1>Odoo debug mode: 4 ways to turn it on</h1>
+    <p>Debug mode, which Odoo's own menus call developer mode, adds the technical tools to the page: the bug menu, the Technical menu in Settings, field names in every tooltip. The shortest way in: add <code>?debug=1</code> to the URL.</p>
+  </section>
+
+  <section class="sec" id="turn-on">
+    <h2>Turn on Odoo debug mode</h2>
+    <p class="intro">Pick one, once: Odoo keeps the mode for the rest of the session, page after page.</p>
+    <ol class="pair ways">
+      <li>
+        <h3>In the URL</h3>
+        <p>Add <code>?debug=1</code> to the end of the address and press Enter, from any backend page. If the address already has a <code>?</code>, add <code>&amp;debug=1</code> instead.</p>
+        <p><code>example.odoo.com/odoo/sales?debug=1</code></p>
+      </li>
+      <li>
+        <h3>In Settings</h3>
+        <p>Open <b>Settings</b>, scroll to <b>Developer Tools</b> at the bottom and click <b>Activate the developer mode</b>. The links under it turn on the assets and tests modes. The section shows once at least one app is installed.</p>
+      </li>
+      <li>
+        <h3>In the command palette</h3>
+        <p>Press <kbd>Ctrl+K</kbd> (<kbd>Cmd+K</kbd> on a Mac), type <code>debug</code> and pick <b>Activate debug mode</b>. The command shows only when the whole word is typed.</p>
+      </li>
+      <li>
+        <h3>With a browser extension</h3>
+        <p><a href="/">Odoo Debug</a> switches between Off, Debug and Assets from its toolbar icon, or with <kbd>Alt+Shift+D</kbd> on any Odoo page: Odoo.sh, on-premise or localhost. Free, for Chrome, Edge and Brave.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" data-ground="alt" id="modes">
+    <h2>Debug, assets, tests</h2>
+    <p class="intro">The value of <code>debug</code> in the URL picks the mode, and the same parameter turns it off.</p>
+    <div class="pair">
+      <div>
+        <h3>The modes</h3>
+        <dl>
+          <div><dt><code>?debug=1</code></dt><dd>Developer mode: the bug menu, the Technical menu, field names in tooltips.</dd></div>
+          <div><dt><code>?debug=assets</code></dt><dd>The same, with the JavaScript and CSS served unminified, file by file, to debug front-end code. Pages load slower.</dd></div>
+          <div><dt><code>?debug=tests</code></dt><dd>The test assets, to run test tours from the browser.</dd></div>
+          <div><dt><code>?debug=0</code></dt><dd>Off.</dd></div>
+        </dl>
+      </div>
+      <div id="turn-off">
+        <h3>Turn it off</h3>
+        <ul class="plain">
+          <li><code>?debug=0</code> in the URL</li>
+          <li><b>Leave Debug Mode</b> in the bug menu</li>
+          <li><b>Deactivate the developer mode</b> in Settings</li>
+          <li><b>Deactivate debug mode</b> in the command palette</li>
+          <li>Off from the Odoo Debug icon, or <kbd>Alt+Shift+D</kbd></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="what-it-shows">
+    <h2>What debug mode shows, and what it does not</h2>
+    <div class="pair">
+      <div>
+        <h3>What it shows</h3>
+        <ul class="plain">
+          <li>The bug menu in the top bar. On a record: Metadata, Data, Set Default Values. On a view: the view itself, and its Computed Arch after inheritance</li>
+          <li>Open View, Regenerate Assets and, for administrators, Become Superuser</li>
+          <li>Settings → Technical: models, fields, views, actions, record rules, scheduled actions, system parameters</li>
+          <li>Field names in tooltips: hover a label for its technical name, model, type and widget</li>
+        </ul>
+        <p>No extra rights: access rights and record rules apply as before.</p>
+      </div>
+      <div>
+        <h3>What it does not</h3>
+        <ul class="plain">
+          <li>Which module adds this field, and which inherited view made it read-only?</li>
+          <li>Which RPC call failed, with what payload and what Python traceback?</li>
+          <li>Which access right or record rule refuses this user?</li>
+          <li>Which request runs the same SQL query two hundred times?</li>
+        </ul>
+        <p>Developer mode shows what is on the screen; those are about why. Without a tool, they mean opening views one by one, reading the server log and testing rules by hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-ground="alt" id="faq">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Is Odoo debug mode the same as developer mode?</summary><p>Yes. The URL parameter is <code>debug</code>, Settings says "developer mode", the command palette says "debug mode": one feature, three names.</p></details>
+      <details><summary>Does debug mode slow Odoo down?</summary><p>Plain <code>?debug=1</code> barely does. <code>?debug=assets</code> does: the browser fetches every JavaScript and CSS file on its own, unminified. Use it while debugging front-end code, then go back to <code>?debug=1</code>.</p></details>
+      <details><summary>Can every user turn on debug mode?</summary><p>Any internal user can add <code>?debug=1</code> to the URL. What they see in the menus still depends on their groups: the Technical menu and Become Superuser are for administrators.</p></details>
+      <details><summary>Does it work the same on Odoo.sh and on-premise?</summary><p>Yes: the parameter, the Settings link and the command palette are part of Odoo itself, wherever it runs.</p></details>
+    </div>
+  </section>
+
+  <section class="closing" data-ground="flood">
+    <h2>The why, right on the Odoo page</h2>
+    <p>Odoo Debug adds a panel to every Odoo 18, 19 and 20 page: fields and their modules, view inheritance, RPC log, record rules, SQL profiler. Free, no tracking.</p>
+    <div class="acts">
+      <a class="btn" href="https://chromewebstore.google.com/detail/odoo-debug/mfmamdbagelffoedimmjpolhalmngcjk">Add to Chrome</a>
+      <a class="btn second" href="/#features">See the nine tabs</a>
+    </div>
+  </section>
+</main>
+
+<!-- include shared/footer.html ground="flood" guide=" aria-current=&quot;page&quot;" -->
+
+<script type="module" src="/guide.js"></script>
+</body>
+</html>

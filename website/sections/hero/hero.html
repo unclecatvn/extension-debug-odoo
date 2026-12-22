@@ -1,0 +1,143 @@
+  <section class="hero" data-ground="flood" id="demo">
+    <!-- One motif per question, full width behind the text and the window, drawn from the same facts as the panel's. The
+         next one opens as a circle from the click. The four last are for the tabs picked in the panel. -->
+    <div class="sky" dir="ltr" aria-hidden="true">
+      <div class="g g-view on" data-g="view">
+        <div class="stack">
+          <div class="xml" style="--i:0">
+<pre><u>&lt;group</u> name=<s>"sale_header"</s><u>&gt;</u>
+  <u>&lt;group</u> name=<s>"partner_details"</s><u>&gt;</u>
+    <u>&lt;field</u> name=<s>"partner_id"</s>
+           widget=<s>"res_partner_many2one"</s></pre>
+<pre>placeholder=<s>"Type to find a customer..."</s>
+<b>readonly="state in ['cancel', 'sale']"</b><u>/&gt;</u>
+<u>&lt;field</u> name=<s>"partner_invoice_id"</s>
+       context=<s>"{'default_type':'invoice', 'show_address': False}"</s></pre>
+            <p><b>sale</b>view_order_form</p>
+          </div>
+          <div class="xml" style="--i:1">
+<pre><u>&lt;xpath</u> expr=<s>"//field[@name='origin']"</s> position=<s>"after"</s><u>&gt;</u>
+  <u>&lt;field</u> name=<s>"opportunity_id"</s>
+         context=<s>"{ 'default_campaign_id': campaign_id,</s></pre>
+<pre><s>'default_company_id': company_id,</s>
+<s>'default_medium_id': medium_id,</s>
+<s>'default_partner_id': partner_id,</s>
+<s>'default_source_id': source_id,</s>
+<s>'default_tag_ids': tag_ids, 'default_type': 'opportunity', }"</s><u>/&gt;</u></pre>
+            <p><b>sale_crm</b>sale_view_inherit123</p>
+          </div>
+          <div class="xml" style="--i:2">
+<pre><u>&lt;page</u> string=<s>"Optional Products"</s> name=<s>"optional_products"</s>
+  <u>&lt;field</u> name=<s>"sale_order_option_ids"</s> mode=<s>"list,kanban"</s>
+    <u>&lt;form</u> string=<s>"Optional Products"</s><u>&gt;</u></pre>
+<pre><u>&lt;group&gt;</u>
+  <u>&lt;field</u> name=<s>"product_id"</s>
+         domain=<s>"[('sale_ok', '=', True), '|', ('company_id', '=', False)</s>
+  <u>&lt;field</u> name=<s>"name"</s><u>/&gt;</u>
+  <u>&lt;field</u> name=<s>"quantity"</s><u>/&gt;</u></pre>
+            <p><b>sale_management</b>sale_order_form_quote</p>
+          </div>
+          <div class="xml" style="--i:3">
+<pre><u>&lt;page</u> name=<s>"optional_products"</s> position=<s>"after"</s><u>&gt;</u>
+  <u>&lt;page</u> name=<s>"pdf_quote_builder"</s>
+        string=<s>"Quote Builder"</s></pre>
+<pre>invisible=<s>"not (partner_id and is_pdf_quote_builder_available)"</s><u>&gt;</u>
+<u>&lt;!-- Needed by customContentKanbanLikeWidget</u>
+<u>     to save selected documents. --&gt;</u>
+<u>&lt;field</u> name=<s>"quotation_document_ids"</s> invisible=<s>"1"</s><u>/&gt;</u></pre>
+            <p><b>sale_pdf_quote_builder</b>sale_order_form_inherit_sale_pdf_quote_builder</p>
+          </div>
+        </div>
+      </div>
+      <div class="g g-security" data-g="security">
+        <svg viewBox="-90 0 180 2.5" preserveAspectRatio="none"><path d="M-90 2.5h180M-90 2h180M-90 1.667h180M-90 1.429h180M-90 1.25h180M-90 1.111h180M-90 1h180M-90 0.909h180M-90 0.833h180M-90 0.769h180M-90 0.714h180M-90 0.667h180M-90 0.625h180M-90 0.588h180M-90 0.556h180M-90 0.526h180M-90 0.5h180M-90 0.476h180M-90 0.455h180M-90 0.435h180M-90 0.417h180M-90 0.4h180M-90 0.385h180M-90 0.37h180M-90 0.357h180M-90 0.345h180M-90 0.333h180M-90 0.323h180M-90 0.313h180M-90 0.303h180M-90 0.294h180M-90 0.286h180M-90 0.278h180M-90 0.27h180M-90 0.263h180M-90 0.256h180M-90 0.25h180M-90 0.244h180M-90 0.238h180M-90 0.233h180M-90 0.227h180M0 0L-2.6 2.5M0 0L2.6 2.5M0 0L-7.8 2.5M0 0L7.8 2.5M0 0L-13 2.5M0 0L13 2.5M0 0L-18.2 2.5M0 0L18.2 2.5M0 0L-23.4 2.5M0 0L23.4 2.5M0 0L-28.6 2.5M0 0L28.6 2.5M0 0L-33.8 2.5M0 0L33.8 2.5M0 0L-39 2.5M0 0L39 2.5M0 0L-44.2 2.5M0 0L44.2 2.5M0 0L-49.4 2.5M0 0L49.4 2.5M0 0L-54.6 2.5M0 0L54.6 2.5M0 0L-59.8 2.5M0 0L59.8 2.5M0 0L-65 2.5M0 0L65 2.5M0 0L-70.2 2.5M0 0L70.2 2.5M0 0L-75.4 2.5M0 0L75.4 2.5M0 0L-80.6 2.5M0 0L80.6 2.5M0 0L-85.8 2.5M0 0L85.8 2.5M0 0L-91 2.5M0 0L91 2.5M0 0L-96.2 2.5M0 0L96.2 2.5M0 0L-101.4 2.5M0 0L101.4 2.5M0 0L-106.6 2.5M0 0L106.6 2.5M0 0L-111.8 2.5M0 0L111.8 2.5M0 0L-117 2.5M0 0L117 2.5M0 0L-122.2 2.5M0 0L122.2 2.5M0 0L-127.4 2.5M0 0L127.4 2.5M0 0L-132.6 2.5M0 0L132.6 2.5M0 0L-137.8 2.5M0 0L137.8 2.5M0 0L-143 2.5M0 0L143 2.5M0 0L-148.2 2.5M0 0L148.2 2.5M0 0L-153.4 2.5M0 0L153.4 2.5M0 0L-158.6 2.5M0 0L158.6 2.5M0 0L-163.8 2.5M0 0L163.8 2.5M0 0L-169 2.5M0 0L169 2.5M0 0L-174.2 2.5M0 0L174.2 2.5"/></svg>
+        <div class="door first"><i>✗</i><p>Portal Personal Quotations/<wbr>Sales Orders<small>User types / Portal</small></p></div>
+        <div class="door shut"><i>✗</i><p>Personal Orders<small>Sales / User: Own Documents Only</small></p><code>any of<br> user_id = 6<br> user_id = False</code></div>
+      </div>
+      <div class="g g-record" data-g="record">
+        <i class="dep" style="--n:0"><span>currency_id</span></i><i class="dep" style="--n:1"><span>company_id</span></i><i class="dep" style="--n:2"><span>payment_term_id</span></i>
+        <i class="flow most" style="--v:1475;--w:0;--n:0"><span>Acoustic Bloc Screens (White)<b>1,475.00</b></span></i><i class="flow" style="--v:173;--w:1475;--n:1"><span>Three-Seat Sofa<b>173.00</b></span></i><i class="flow" style="--v:40;--w:1648;--n:2"><span>Office Lamp<b>40.00</b></span></i><i class="flow" style="--v:18;--w:1688;--n:3"><span>Office Chair<b>18.00</b></span></i>
+        <b class="total">1,706.00</b>
+      </div>
+      <div class="g g-perf" data-g="perf">
+        <svg viewBox="0 0 70 1" preserveAspectRatio="none"><path d="M.5 0v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1m2-1v1m1-1v1m1-1v1m1-1v1m1-1v1"/></svg>
+        <b class="ten">10×</b>
+        <p><code style="--j:0">SELECT r.id FROM ir_rule r</code><code style="--j:1">SELECT r.id FROM ir_rule r</code><code style="--j:2">SELECT r.id FROM ir_rule r</code><code style="--j:3">SELECT r.id FROM ir_rule r</code><code style="--j:4">SELECT r.id FROM ir_rule r</code><code style="--j:5">SELECT r.id FROM ir_rule r</code><code style="--j:6">SELECT r.id FROM ir_rule r</code><code style="--j:7">SELECT r.id FROM ir_rule r</code><code style="--j:8">SELECT r.id FROM ir_rule r</code><code style="--j:9">SELECT r.id FROM ir_rule r</code></p>
+      </div>
+      <div class="g g-rpc" data-g="rpc">
+        <div class="calls-of">
+          <p style="--ms:23"><span><b>23</b> ms</span><code>/mail/thread/messages</code></p>
+          <p style="--ms:23"><span><b>23</b> ms</span><code>/mail/thread/data</code></p>
+          <p style="--ms:62" class="it on-it"><span><b>62</b> ms</span><code>web_read sale.order</code></p>
+          <p style="--ms:31" class="on-it"><span><b>31</b> ms</span><code>get_views sale.order</code></p>
+          <p style="--ms:49" class="on-it"><span><b>49</b> ms</span><code>/mail/data</code></p>
+          <p style="--ms:25"><span><b>25</b> ms</span><code>/web/action/load</code></p>
+        </div>
+      </div>
+      <div class="g g-say" data-g="translations"><p>Ngày đặt hàng Order Date 注文日</p><p>Auftragsdatum تاريخ الطلب</p><p>Date de la commande 订单日期</p><p>Fecha del pedido Tanggal Order</p><p>Data do pedido Order Date</p></div>
+      <div class="g g-say" data-g="apps"><p>website_sale delivery</p><p>portal_rating website_payment</p><p>website_mail social_media</p><p>google_recaptcha website_crm</p><p>website_sms rating website</p></div>
+      <div class="g g-say" data-g="menus"><p>Models Fields Record Rules</p><p>Views Menus Crons Sequences</p><p>Actions Window Reports</p><p>Parameters Mail Templates</p><p>Actions Server Model Data</p></div>
+      <div class="g g-say" data-g="code"><p>record.order_line</p><p>.write({'discount': 10})</p><p>return record.read(</p><p>['amount_total'])</p><p>1,706.00 1,535.40</p></div>
+    </div>
+
+    <!-- One question per tab of the panel, so the title always says what the panel shows. The five offered below share one
+         grid cell: the title's height never changes between them. -->
+    <h1><span class="sr-only">Odoo Debug: </span>
+      <span data-q="view" class="on" data-i18n>Why is this field read-only?</span>
+      <span data-q="security" data-i18n>Why can't Marc open this order?</span>
+      <span data-q="record" data-i18n>What is this field?</span>
+      <span data-q="perf" data-i18n>Why is this screen slow?</span>
+      <span data-q="rpc" data-i18n>What did that call send?</span>
+      <span data-q="translations" data-i18n>Where does this text come from?</span>
+      <span data-q="apps" data-i18n>What will this install bring?</span>
+      <span data-q="menus" data-i18n>Where is that technical screen?</span>
+      <span data-q="code" data-i18n>What would this change do?</span>
+    </h1>
+    <div class="pitch">
+      <p data-i18n>A free Chrome extension to debug Odoo 18, 19 and 20, with its panel right on the Odoo page.</p>
+      <div class="acts">
+        <a class="btn" href="https://chromewebstore.google.com/detail/odoo-debug/mfmamdbagelffoedimmjpolhalmngcjk"><span data-i18n>Add to Chrome</span></a>
+        <button class="watch" type="button" data-film="intro" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg><span data-i18n>Watch the intro</span></button>
+      </div>
+    </div>
+
+    <div class="stage">
+    <!-- A browser whose tabs are the questions. The page in it is demo/: the extension's own build on a small Odoo that
+         answers in the browser, loaded once this page is drawn. The mark and the cursor lie over it. -->
+    <div class="win" data-ground="page"><div class="fit">
+      <div class="ask-row">
+        <div class="asks">
+          <button type="button" data-tab="view" aria-pressed="true"><span data-i18n>Why is this field read-only?</span></button>
+          <button type="button" data-tab="security" aria-pressed="false"><span data-i18n>Why can't Marc open this order?</span></button>
+          <button type="button" data-tab="record" aria-pressed="false"><span data-i18n>What is this field?</span></button>
+          <button type="button" data-tab="perf" aria-pressed="false"><span data-i18n>Why is this screen slow?</span></button>
+          <button type="button" data-tab="rpc" aria-pressed="false"><span data-i18n>What did that call send?</span></button>
+        </div>
+        <button type="button" id="auto" hidden><svg aria-hidden="true"><use href="#hand"/></svg><span data-i18n>Try it yourself</span><svg aria-hidden="true"><use href="#play"/></svg><span data-i18n>Play the tour</span></button>
+      </div>
+      <div class="url-bar" dir="ltr">
+        <button type="button" id="reload"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 5.5A6 6 0 1 0 14 9M14 2v3.6h-3.6"/></svg><span class="sr-only" data-i18n>Start over</span></button>
+        <span id="address">localhost:8069/odoo/sales/7</span>
+        <a href="/demo/" target="_blank"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg><span data-i18n>Full size</span></a>
+        <button type="button" id="ext" popovertarget="popup" aria-haspopup="dialog"><img src="/icon.svg" alt="Odoo Debug"></button>
+      </div>
+      <div class="desk">
+        <div class="still" aria-hidden="true"></div>
+        <iframe aria-labelledby="note"></iframe>
+        <noscript><img src="/screenshots/side-view.png" alt=""></noscript>
+        <div class="mark" hidden><svg><rect width="100%" height="100%" rx="3" pathLength="1"/></svg></div>
+        <div class="cursor" hidden><i></i><b><svg><use href="#arrow"/></svg></b></div>
+      </div>
+    </div></div>
+    <p class="note" id="note" data-i18n>This is the real extension, running on a sample order. Click anything.</p>
+    <div id="popup" data-ground="page" popover><iframe title="Odoo Debug"></iframe></div>
+    <!-- What the panel answers, in one line, lifted off it -->
+    <div class="finds" dir="ltr" aria-hidden="true">
+      <div class="find on" data-ground="page" data-g="view"><p><svg><use href="#i-view"/></svg>readonly</p><b>yes</b><code>state in ['cancel', 'sale']</code></div>
+      <div class="find" data-ground="page" data-g="security"><p><svg><use href="#i-security"/></svg>Group rules</p><b><i>✗</i>Personal Orders</b><code>refused</code></div>
+      <div class="find" data-ground="page" data-g="record"><p><svg><use href="#i-record"/></svg>amount_total</p><b>1,706.00</b><code>monetary · computed</code></div>
+      <div class="find" data-ground="page" data-g="perf"><p><svg><use href="#i-perf"/></svg>the same query</p><b>10×</b><code>_get_rules() <br><u>base/models/ir_rule.py:134</u></code></div>
+      <div class="find" data-ground="page" data-g="rpc"><p><svg><use href="#i-rpc"/></svg>web_read asks for</p><b>49<small> fields</small></b><code>of sale.order [[7]]</code></div>
+    </div>
+    </div>
+  </section>

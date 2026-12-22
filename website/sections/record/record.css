@@ -1,0 +1,28 @@
+/* Record. The order lines are drawn to scale: their widths add up to the bar under the total. */
+.s-record { --per: .05275px; }
+:where(.s-record .pic) svg { display: block; height: auto; overflow: visible; fill: currentColor; }
+.s-record .pic { align-self: end; }
+.s-record .wide { width: calc(1440 * var(--u)); margin: 0 0 calc(26 * var(--u)) calc(var(--side) - 40 * var(--u)); } /* its text on the shared edge */
+.s-record .tall { display: none; }
+.s-record path { fill: none; stroke: var(--hi); stroke-width: 2.5px; stroke-dasharray: 1; }
+.s-record [data-v] { stroke: var(--fill); stroke-width: calc(var(--v) * var(--per)); }
+.s-record text { font: 500 15px var(--sans); }
+.s-record :is(.code text, .goes, .m) { font: 600 16px var(--mono); }
+.s-record .kind { fill: var(--soft); font-size: 17px; }
+.s-record .m { fill: var(--ink); }
+.s-record .name { font: 700 36px var(--mono); letter-spacing: -.02em; }
+.s-record .n { font-size: 24px; font-weight: 650; letter-spacing: -.02em; text-anchor: end; }
+.s-record .on { fill: var(--on-fill); }
+.s-record .sum { font-size: 228px; font-weight: 650; letter-spacing: -.055em; text-anchor: end; }
+.s-record .rail { opacity: .2; }
+.s-record .tag rect { fill: var(--ink); }
+.s-record .tag text { fill: var(--ground); font-size: 21px; font-weight: 650; text-anchor: middle; }
+@media (max-width: 1100px) {
+  .s-record { --per: .03518px; }
+  .s-record .wide { display: none; }
+  .s-record .tall { display: block; width: min(100%, 620px); margin-top: 44px; }
+  .s-record .sum { font-size: 102px; }
+  .s-record .name { font-size: 26px; }
+  .s-record .n { font-size: 20px; }
+  .s-record :is(.kind, .goes, .m, .code text) { font-size: 15px; }
+}

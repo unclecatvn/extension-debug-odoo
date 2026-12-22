@@ -16,6 +16,7 @@ import { breakable, copyable, pill, tpl as part } from '../../ui/components.ts';
 import { matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, facts, frag, note, text, title } from '../../ui/parts.ts';
 import { helpButton } from '../../ui/menu.ts';
+import { tip } from '../../ui/tooltip.ts';
 import { deleteProfiles, speedscopeUrl } from './perf.data.ts';
 import {
   appFrame, callerOf, compare, delta, describeQuery, diagnose, FRAMEWORK_CALLER, frameText, hotspots, ms, normalizeQuery, requestMeta, requestName, shortFile, sqlSummary,
@@ -55,10 +56,14 @@ export function nameNodes(name: string): Node[] {
 export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node> {
   const entries = await sqlOf(e.s, r.id);
   const sum = sqlSummary(entries);
-  const h = tpl('req-head', { box: HTMLDivElement, name: HTMLHeadingElement, help: HTMLSpanElement, meta: HTMLDivElement, actions: HTMLDivElement, totals: HTMLDivElement }).refs;
+  const h = tpl('req-head', {
+    box: HTMLDivElement, name: HTMLHeadingElement, help: HTMLSpanElement, meta: HTMLElement,
+    route: HTMLElement, actions: HTMLDivElement, totals: HTMLDivElement,
+  }).refs;
   h.name.append(...nameNodes(r.name));
   h.help.replaceWith(requestHelp());
   h.meta.textContent = requestMeta(r);
+  h.route.textContent = r.name;
 
   const isBase = e.s.baseline === r.id;
   const flame = link(_t('Flame Graph'), speedscopeUrl(e.origin, [r.id]),
@@ -69,33 +74,32 @@ export async function requestDetail(r: ProfileRow, e: RequestEnv): Promise<Node>
   if (e.s.baseline != null && !isBase && e.a.profiler.speedscopeMany) {
     h.actions.append(link(_t('Side by Side'), speedscopeUrl(e.origin, [e.s.baseline, r.id]), _t('Both flame graphs in speedscope')));
   }
-  const del = button(_t('Delete'), async () => {
+  const del = button('', async () => {
     if (!await confirmAction(_t('Delete this profile (#%s)?', r.id), _t('Delete'), { danger: true })) return;
     void deleteProfiles([r.id]).then(() => { if (e.s.selected === r.id) e.s.selected = null; if (isBase) e.s.baseline = null; e.rerender(); });
   }, 'chip', _t('Delete this ir.profile record'));
+  del.dataset.icon = 'trash';
   del.classList.add('danger'); // apart from the safe actions beside it, and red (docs/UI.md → Actions and safety)
   h.actions.append(del);
 
-  const python = Math.max(0, r.duration - sum.time);
   h.totals.append(
-    total(String(r.sql_count || sum.count), _t('queries'), _t('SQL queries of the request')),
-    total(ms(sum.time), _t('in SQL'), _t('Time spent in the database')),
     total(ms(r.duration), _t('total'), _t('Real time of the request on the server')),
-    total(`≈ ${ms(python)}`, _t('Python'), _t('The rest: Python, waiting, and the profiler itself')),
+    total(String(r.sql_count || sum.count), _t('queries'), _t('SQL queries of the request')),
     ...(r.cpu_duration !== undefined ? [total(ms(r.cpu_duration), 'CPU', _t('CPU time of the server process (Odoo 19)'))] : []));
 
-  const parts: Node[] = [h.box, diagnosis(r, sum), split(r.duration, sum.time)];
+  h.box.append(split(r.duration, sum.time));
+  const parts: Node[] = [h.box, diagnosis(r, sum)];
   if (e.s.baseline != null && !isBase) parts.push(await comparison(r, sum, e));
-  parts.push(fold('bycode', _t('Time by function'), '', () => byCode(r, entries, e), true));
+  parts.push(fold('bycode', _t('Time by function'), '', () => byCode(r, entries, e)));
   if (!entries.length) parts.push(note(_t('No SQL recorded for this request (the SQL collector was off?).')));
   else {
-    parts.push(fold('callers', _t('Lines of code sending queries'), String(sum.callers.length), () => callersTable(entries, sum), true));
+    parts.push(fold('callers', _t('Lines of code sending queries'), String(sum.callers.length), () => callersTable(entries, sum)));
     parts.push(fold('repeated', _t('Repeated queries (N+1?)'), String(sum.repeated.length), () => (sum.repeated.length
       ? matrix(_t('Statement'), [_t('Runs'), _t('Time')], [{ rows: sum.repeated.map((g): MxRow => ({
         label: [querySays(g.query)], sub: g.callers.map((x) => (x === FRAMEWORK_CALLER ? _t('Odoo itself') : x)).join(' · '), q: g.query,
         cells: [pill(`${g.count}×`, g.count >= 5 ? 'err' : 'med'), ms(g.time)], detail: () => queryDetail(g.first),
       })) }], -1, false, undefined, [0, 1])
-      : note(_t('✓ No statement runs twice.'))), true));
+      : note(_t('✓ No statement runs twice.')))));
     const slowest = sum.slowest[0]?.time ?? 0;
     parts.push(fold('slowest', _t('Slowest queries'), String(sum.slowest.length), () => frag(matrix(_t('Statement'), [_t('Time')], [{
       rows: sum.slowest.map((x): MxRow => ({ label: [querySays(x.query)], sub: frameText(appFrame(x.stack)), q: normalizeQuery(x.query), cells: [ms(x.time)], detail: () => queryDetail(x) })),
@@ -168,6 +172,8 @@ function split(duration: number, sqlTime: number): HTMLElement {
   const s = tpl('split', { row: HTMLDivElement, sql: HTMLSpanElement, bar: HTMLSpanElement, sqlBar: HTMLElement, pyBar: HTMLElement, py: HTMLSpanElement }).refs;
   s.sql.textContent = _t('SQL %s', ms(sqlTime));
   s.py.textContent = _t('Python ≈ %s', ms(python));
+  tip(s.sql, _t('Time spent in the database'));
+  tip(s.py, _t('The rest: Python, waiting, and the profiler itself'));
   s.sqlBar.style.width = pct(Math.min(sqlTime, duration));
   s.pyBar.style.width = pct(python);
   s.bar.setAttribute('aria-label', _t('SQL %s, Python ≈ %s', ms(sqlTime), ms(python)));
@@ -183,7 +189,7 @@ function requestHelp(): HTMLElement {
   parts.fact(_t('Slowest queries'), _t('The queries that took longest: check that their filter and join columns are indexed.'));
   parts.fact(_t('Baseline'), _t('Set a request as the baseline, fix the code, profile the action again: the new request shows what changed.'));
   return helpButton(_t('How to read a request'), title(_t('How to read a request')),
-    text(_t('At the top, what to look at first; under it, where the time went: the database (SQL) or Python (the rest).')), parts.list);
+    text(_t('The bar splits server time into SQL and the rest (≈ Python). Expand the session line to see the full route.')), parts.list);
 }
 
 /** Where the time goes, per function of the modules (outside the ORM and the server): the Python samples, read now. */

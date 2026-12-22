@@ -59,14 +59,14 @@ async function shot(name) {
 
 // ---------- beside the form ----------
 await show('record', ['identity', 'fields']);
-// a field and what recomputes it: the website's Record card
+// A field, its dependencies and what it affects: the website's Record card.
 const filterFields = (q) => panel.$eval('#record details.section[data-key=fields] input[type=search]', (i, q) => { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); }, q);
+const totalField = '#record .field-table > li[data-name="amount_total"]:not([hidden])';
 await filterFields('amount_total');
-await sleep(400);
-await panel.$$eval('#record .list > li:not([hidden])', (lis) => lis.find((li) => li.querySelector('.name')?.textContent === 'amount_total')?.querySelector('.pill')?.click());
-await sleep(700);
-await card('record', await shot(), '#record details.section[data-key=fields] .section-body', { maxH: 300 });
-await panel.$$eval('#record .list > li.open .pill', (ps) => ps.forEach((p) => p.click()));
+await click(totalField);
+await panel.waitForSelector(`${totalField}.open .detail dd`, { visible: true });
+await card('record', await shot(), '#record details.section[data-key=fields] .section-body');
+await click(totalField);
 await filterFields('');
 await sleep(400);
 const light = await shot();

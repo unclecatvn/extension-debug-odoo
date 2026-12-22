@@ -1,7 +1,5 @@
-// Record tab, pure part: field values as text, what a field change recomputes, the description line of a field and
-// its few words (fieldFlags), the quick filters, the links a value opens. Tested by
-// tests/unit/features/record/record.logic.test.ts.
-import { _t } from '../../i18n/i18n.ts';
+// Record tab: pure presenters for the saved record's fields. Comparison also uses fmtValue and copyValue.
+import { N_, plural, _t } from '../../i18n/i18n.ts';
 import type { FieldInfo, FieldsGet, IrModelField } from '../../odoo/models.ts';
 
 const RELATIONAL = ['many2one', 'one2many', 'many2many'];
@@ -51,42 +49,57 @@ export function reverseDeps(fields: FieldsGet): Map<string, string[]> {
 /** Computed, not related: it has dependencies; or, without any (a compute with no @api.depends, or on the context only),
  * it is not stored and read-only, as Odoo makes a compute without an inverse (a plain field not stored, a form's helper
  * or one only searched, is editable). A stored compute without dependencies can't be told from fields_get. */
-const isComputed = (f: FieldInfo) => !f.related && (!!f.depends?.length || (!f.store && !!f.readonly));
+const isComputed = (f: FieldInfo) => !!f.depends?.length || (f.store === false && !!f.readonly);
 
-/** A field described in one line: label, relation, storage, how it is computed, constraints, modules, recomputes. */
-export function describeField(f: FieldInfo, ir: Pick<IrModelField, 'modules' | 'index'> | undefined, recomputes: string[] | undefined): string {
-  return [
-    f.string,
-    f.relation && `→ ${f.relation}`,
-    f.store ? 'stored' : 'non-stored',
-    f.related ? `related ${[f.related].flat().join('.')}` : f.depends?.length ? `ƒ ${f.depends.join(', ')}` : isComputed(f) && 'computed',
-    f.required && 'required',
-    f.readonly && 'readonly',
-    ir?.index && 'indexed',
-    f.groups && `groups ${f.groups}`,
-    ir?.modules && `[${ir.modules}]`,
-    recomputes?.length && _t('change → recomputes %s', recomputes.join(', ')),
-  ].filter(Boolean).join(' · ');
+/** Keep the definition short. Odoo can return the related path as a string or an array of names. */
+export const relatedPath = (f: FieldInfo) => Array.isArray(f.related) ? f.related.join('.') : f.related || '';
+export const fieldKind = (f: FieldInfo) => relatedPath(f) ? 'related' : isComputed(f) ? 'computed' : '';
+
+/** Only report flags supplied by Odoo; in particular a missing ir.model.fields row says nothing about the index. */
+export function fieldAttributes(f: FieldInfo, ir?: Pick<IrModelField, 'index'>): string[] {
+  const flags: string[] = [];
+  for (const key of ['store', 'readonly'] as const) {
+    if (typeof f[key] === 'boolean') flags.push(`${key}=${f[key] ? 'True' : 'False'}`);
+  }
+  if (f.required) flags.push('required=True');
+  if (ir?.index) flags.push('index=True');
+  return flags;
 }
 
-/** What sets a field apart from a plain stored one, in a few words (wide, the Definition column, after its type and
- * relation): computed or related, store=False, required, readonly (not said of a computed or related field: readonly
- * already, as Odoo makes it), indexed. */
-export function fieldFlags(f: FieldInfo, ir: Pick<IrModelField, 'index'> | undefined): string[] {
-  const computed = isComputed(f);
-  return [
-    f.related ? 'related' : computed && 'computed',
-    !f.store && 'store=False',
-    f.required && 'required',
-    f.readonly && !f.related && !computed && 'readonly',
-    ir?.index && 'indexed',
-  ].filter((x): x is string => !!x);
+export interface FieldPreview {
+  label: string;
+  /** Short values wrap in place when opened. Only a summary needs a separate full value. */
+  kind: 'inline' | 'empty' | 'ids' | 'block';
+}
+
+/** Saved values only. Missing values and screens with no current record are handled separately by the caller. */
+export function fieldPreview(v: unknown, f: FieldInfo): FieldPreview {
+  if (v === '' || (v === false && f.type !== 'boolean')) return { label: _t('Empty'), kind: 'empty' };
+  if (Array.isArray(v) && (f.type === 'one2many' || f.type === 'many2many')) {
+    return v.length ? { label: plural(v.length, N_('%s record'), N_('%s records')), kind: 'ids' } : { label: '[]', kind: 'inline' };
+  }
+  // Keep the label and key together even when long: opening wraps them rather than replacing them with raw IDs.
+  if (f.type === 'many2one' || f.type === 'selection') return { label: fmtValue(v, f), kind: 'inline' };
+  const html = f.type === 'html' && typeof v === 'string';
+  const structured = v !== null && typeof v === 'object';
+  // Plain text only, never insert the record's markup into the page. The source opens as code.
+  const full = html ? v.replace(/<[^<>]*>/g, ' ').replace(/&nbsp;/gi, ' ') : structured ? JSON.stringify(v) : fmtValue(v, f);
+  if (!html && !structured && full.length <= 80 && !/[\r\n]/.test(full)) return { label: full, kind: 'inline' };
+  const line = full.replace(/\s+/g, ' ').trim() || (html ? 'HTML' : '…');
+  return { label: line.length > 80 ? line.slice(0, 80) + '…' : line, kind: 'block' };
+}
+
+/** Match the full value even when the row shows a count, an excerpt or a selection label. */
+export function fieldSearch(name: string, f: FieldInfo, modules: string | false | undefined, v: unknown, label: string): string {
+  // Odoo's False sentinel for an empty char or relation is not a boolean result. Copy still uses the raw value.
+  const raw = v === false && f.type !== 'boolean' ? '' : typeof v === 'string' ? v : JSON.stringify(v);
+  return [name, f.string, f.type, f.relation, relatedPath(f), modules || '', label, raw !== label ? raw : ''].join(' ').toLowerCase();
 }
 
 /** Quick filters of the field list, combined with AND. */
 export const QUICK_FILTERS = {
   stored: (f: FieldInfo) => !!f.store,
-  computed: (f: FieldInfo) => !!f.related || isComputed(f),
+  computed: (f: FieldInfo) => !!fieldKind(f),
   relational: (f: FieldInfo) => RELATIONAL.includes(f.type),
   required: (f: FieldInfo) => !!f.required,
   groups: (f: FieldInfo) => !!f.groups,
@@ -120,7 +133,6 @@ export function binarySizes(row: Record<string, unknown>, names: readonly string
 export function recordJson(values: Record<string, unknown>, fields: FieldsGet): string {
   return JSON.stringify(Object.fromEntries(Object.keys(fields).sort().filter((n) => n in values).map((n) => [n, values[n]])), null, 2);
 }
-
 
 /** How a field's value shows once its row opens: `text` as it is (char, text, selection, dates, a binary's size), `code`
  * coloured as markup (html), `json` as a foldable JSON tree (relations, json / properties, numbers, booleans…). */

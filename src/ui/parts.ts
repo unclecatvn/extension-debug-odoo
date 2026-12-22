@@ -160,23 +160,29 @@ export function viewShell<V extends string, C>(views: readonly [V, string][],
  * again), `none`: what the list's place says when the filter hides every row (“Nothing matches “abc”.” and Clear
  * Filter; with no text typed, `noneText()`, else "Nothing matches these filters."), placed by the tab after its list.
  * Given `on`, the chips are quick filters: a click adds or takes the chip's data-filter from `on` (aria-pressed with it)
- * and filters again.
+ * and filters again. With clearChips, Clear Filter in the empty state also resets those quick filters.
  */
 export function filterBar(o: {
   field: TextSearch | SearchField; items?: readonly HTMLElement[]; keep?: (item: HTMLElement) => boolean;
-  count?: Count; noneText?: () => string; chips?: readonly HTMLElement[]; on?: Set<string>; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
+  count?: Count; noneText?: () => string; chips?: readonly HTMLElement[]; on?: Set<string>; clearChips?: boolean; oneOf?: HTMLElement | null; actions?: readonly Child[]; head?: HTMLElement;
 }) {
   const field = 'root' in o.field ? o.field : searchField(o.field);
   const counted = text('', 'muted');
   const n = tpl('filter-none', { root: HTMLDivElement, text: HTMLSpanElement, clear: HTMLButtonElement }).refs;
-  n.clear.addEventListener('click', () => field.clear());
+  n.clear.addEventListener('click', () => {
+    if (o.clearChips && o.on) {
+      o.on.clear();
+      for (const chip of o.chips ?? []) chip.setAttribute('aria-pressed', 'false');
+    }
+    field.clear();
+  });
   const count = (shown: number, total: number) => {
     if (o.count) counted.textContent = countOf(shown, total, o.count);
     const q = field.input.value.trim();
     const why = !total || shown ? '' : q ? _t('Nothing matches “%s”.', q) : o.noneText?.() || _t('Nothing matches these filters.');
     n.root.hidden = !why;
     n.text.textContent = why;
-    n.clear.hidden = !q;
+    n.clear.hidden = !q && !(o.clearChips && o.on?.size);
   };
   const items = o.items;
   const keep = o.keep ?? (() => true);

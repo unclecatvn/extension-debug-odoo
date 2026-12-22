@@ -6,15 +6,26 @@
 <template data-tpl="recorder">
   <div class="perf-recorder" data-ref="root">
     <span class="row perf-state"><span data-ref="pill"></span><span class="muted" data-ref="since"></span></span>
-    <span class="muted perf-until" data-ref="until"></span>
+    <button class="ctx-btn perf-config" type="button" data-ref="config"><span data-ref="summary"></span><span class="caret" data-icon="chevron-down" aria-hidden="true"></span></button>
+    <div class="menu perf-options" popover role="dialog" tabindex="-1" data-ref="options">
+      <div class="row perf-collectors" data-ref="collectors"></div>
+      <span class="muted perf-until" data-ref="until"></span>
+    </div>
     <span class="row perf-acts" data-ref="actions"></span>
-    <div class="row perf-collectors" data-ref="collectors"></div>
     <!-- Nothing profiled yet (the empty state): what the tab is for, and the three steps (perf.tab.ts → steps). -->
     <div class="perf-howto" data-ref="howto" hidden>
       <div data-i18n="text">Find out why a screen is slow, in three steps:</div>
     </div>
     <div data-ref="out"></div>
   </div>
+</template>
+
+<template data-tpl="cleanup">
+  <details class="perf-cleanup" data-ref="root">
+    <summary data-i18n="text">Delete profiles</summary>
+    <div class="row" data-ref="actions"></div>
+    <div data-ref="out"></div>
+  </details>
 </template>
 
 <!-- How to profile (the empty state, the tab's help): one step per item. -->
@@ -34,11 +45,13 @@
 
 <!-- A request opened: its name (how to read it at the line's end, outside the heading), when, its tools; its totals. -->
 <template data-tpl="req-head">
-  <div class="group-head" data-ref="box">
+  <div class="group-head perf-head" data-ref="box">
     <div class="row perf-name"><h3 class="row grow" data-ref="name"></h3><span data-ref="help"></span></div>
-    <div class="muted" data-ref="meta"></div>
-    <div class="row" data-ref="actions"></div>
-    <div class="row perf-totals" data-ref="totals"></div>
+    <details class="perf-meta"><summary data-ref="meta"></summary><code data-ref="route"></code></details>
+    <div class="row perf-overview">
+      <div class="row perf-totals" data-ref="totals"></div>
+      <div class="row perf-tools" data-ref="actions"></div>
+    </div>
   </div>
 </template>
 <template data-tpl="total">

@@ -16,7 +16,7 @@ A free Chrome extension to debug Odoo 18, 19 and 20, with its panel right on the
 
 </div>
 
-<!-- website/intro.mp4 (npm run intro), uploaded as a GitHub attachment: GitHub plays no video from the repository.
+<!-- store/odoo-debug-intro.mp4 (npm run film -- intro), uploaded as a GitHub attachment: GitHub plays no video from the repository.
      A new film: drag it into any comment box, put the user-attachments link it gives in place of this one. -->
 https://github.com/user-attachments/assets/e1ffae67-8c4d-484a-9f1b-02ba1942b6a7
 

@@ -1,0 +1,84 @@
+/* Code. The question and the editor on one side; on the other two figures on the same columns: the trial, whose reels run the
+   whole height, then what the database still holds, on a band of its own. */
+.s-code { --fig: calc(196 * var(--u)); --tilt: 22deg; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) auto; column-gap: calc(24 * var(--u)); min-height: calc(828 * var(--u)); padding-inline: var(--side); }
+.s-code .ask { grid-area: 1 / 1; padding-inline: 0; }
+.s-code :is(.now, .db) { position: relative; grid-column: 2; }
+.s-code .now { grid-row: 1 / 3; align-self: end; }
+.s-code :is(.now, .db) p { position: absolute; z-index: 1; left: .04em; display: flex; align-items: center; gap: .65em; font: 500 max(12px, 14 * var(--u))/1.6 var(--mono); white-space: nowrap; }
+.s-code .now p { bottom: calc(var(--fig) * 1.78); padding-right: .8em; background: var(--ground); }
+.s-code .now p b { padding: 0 .6em; border-radius: 4px; background: var(--fill); color: var(--on-fill); }
+.s-code .db { grid-row: 3; background: none; }
+.s-code .db::before { content: ""; position: absolute; inset: 0 -100vw; border-top: 1px solid var(--rule); background: var(--ground); }
+.s-code .db p { top: 1.1em; }
+.s-code .num { position: relative; display: flex; font-size: var(--fig); font-weight: 650; line-height: .86; letter-spacing: -.02em; }
+.s-code .now .num { color: var(--hi); }
+.s-code .db .num { padding-block: .3em .2em; }
+.s-code .num span { width: .53em; height: .86em; text-align: center; }
+.s-code .num i { display: block; font-style: normal; white-space: pre; transform: translateY(-.86em); }
+/* A reel keeps the digits next to its own in sight, faint. */
+.s-code .now .num { align-items: end; padding-bottom: .86em; }
+.s-code .now .num .reel { box-sizing: content-box; margin-bottom: -.86em; padding-block: .86em; overflow: clip; --dim: color-mix(in srgb, black 16%, transparent); mask: linear-gradient(transparent, var(--dim) .7em, black .88em 1.7em, var(--dim) 1.88em, transparent); }
+.s-code .pane { position: relative; z-index: 1; grid-area: 2 / 1 / 4 / 2; align-self: end; margin: calc(28 * var(--u)) 0 calc(44 * var(--u)) calc(-28 * var(--u)); border-radius: 10px; background: var(--tint); box-shadow: 0 0 0 1px var(--rule), var(--shadow); font: calc(17 * var(--u))/1.7 var(--mono); transform: perspective(calc(1100 * var(--z))) rotateY(var(--tilt)) rotateX(6deg) rotateZ(var(--roll, -2deg)); }
+.s-code .files { display: flex; border-bottom: 1px solid var(--rule); color: var(--soft); }
+.s-code .files > * { padding: .5em 1.2em; font-weight: 500; }
+.s-code .files b { color: var(--ink); box-shadow: inset 0 -2px var(--hi); }
+.s-code .code { margin: 0; padding: .9em 1.1em 1.6em; font: inherit; counter-reset: l; white-space: pre; }
+.s-code .ln { position: relative; display: block; margin-top: -1.7em; padding-left: 2em; }
+.s-code .ln:first-child { margin-top: 0; }
+.s-code .ln::before { counter-increment: l; content: counter(l); position: absolute; left: 0; color: var(--soft); }
+.s-code :is(u, s, em, q, .ln i) { text-decoration: none; font-style: normal; quotes: none; }
+.s-code :is(.ln i, q, s) { color: var(--hi); }
+.s-code .code em { font-weight: 700; }
+.s-code .bar { position: relative; display: flex; align-items: center; gap: 1.2em; padding: .5em .6em .5em 1.1em; border-block: 1px solid var(--rule); color: var(--soft); font: max(12px, .9em)/1.4 var(--ui); white-space: nowrap; }
+.s-code .pane button { display: flex; align-items: center; gap: .5em; min-height: 2.8em; margin-left: auto; padding: 0 1em; border-radius: 6px; background: var(--fill); color: var(--on-fill); font-weight: 600; }
+.s-code .pane button:hover { background: var(--fill-up); }
+.s-code .pane button svg { width: 1.05em; fill: currentColor; }
+.s-code .res { padding: .4em 1.1em .9em; }
+.s-code .res div { display: flex; gap: 1em; margin-bottom: .4em; font: max(12px, .9em)/1.8 var(--ui); }
+.s-code .ok::before { content: "✓ "; color: var(--good); }
+.s-code table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.s-code :is(th, td) { padding: .15em .8em; border: 1px solid var(--rule); font-weight: 500; text-align: right; }
+.s-code :is(th, td):first-child { width: 3em; text-align: left; }
+.s-code th { color: var(--soft); }
+.s-code th small { font-size: .85em; }
+.s-code .caret { display: inline-block; width: 2px; height: 1.2em; margin-left: 1px; vertical-align: -.22em; background: var(--ink); }
+.s-code .ptr { position: absolute; right: .9em; top: 58%; width: calc(26 * var(--z)); fill: var(--ink); stroke: var(--ground); stroke-width: 1.5; pointer-events: none; }
+.s-code:dir(rtl) { --tilt: -22deg; --roll: 2deg; }
+.s-code:dir(rtl) .pane { margin-inline: calc(-28 * var(--u)) 0; }
+/* Narrow: the editor, then the two figures across the whole width. */
+@media (max-width: 1000px) {
+  .s-code, .s-code:dir(rtl) { --fig: calc((100vw - 2 * var(--side)) / 3.62); --tilt: 9deg; display: block; }
+  .s-code .pane, .s-code:dir(rtl) .pane { width: min(100%, 560px); margin: 36px auto 0; font-size: clamp(9.7px, 3.1vw, 17px); }
+  .s-code .pane button { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .s-code .bar > span:first-child { display: none; }
+  .s-code .ln { padding-left: 1.6em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-code.wait .ln { clip-path: inset(0 calc(100% - 2em) 0 0); }
+  .s-code.wait .reel i { transform: translateY(calc((var(--n) + 1) * -.86em)); }
+  .s-code.wait :is(.res > *, .now p b, .ptr) { opacity: 0; }
+  .s-code.seen .ln { animation: code-type .7s steps(var(--c)) .1s backwards; }
+  .s-code.seen .ln + .ln { animation-duration: .6s; animation-delay: .85s; }
+  .s-code.seen .ptr { animation: code-ptr .7s var(--ease) 1.15s backwards; }
+  .s-code.seen .pane button { animation: code-press .22s ease-out 1.8s; }
+  .s-code.seen .reel i { animation: code-roll calc(.9s + var(--n) * .05s) var(--ease) 1.9s backwards; }
+  .s-code.seen :is(.res > *, .now p b) { animation: code-on .2s linear 1.9s backwards; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1001px) {
+      .s-code .pane { animation: code-turn linear both; animation-timeline: view(); }
+    }
+  }
+  .s-code.in .caret { animation: code-caret 1.1s steps(2, jump-none) 2s infinite; }
+}
+@keyframes code-turn {
+  from { transform: perspective(calc(1100 * var(--z))) rotateY(calc(var(--tilt) * 1.7)) rotateX(12deg) rotateZ(var(--roll, -2deg)); }
+  to { transform: perspective(calc(1100 * var(--z))) rotateY(calc(var(--tilt) * .5)) rotateX(2deg) rotateZ(var(--roll, -2deg)); }
+}
+@keyframes code-type { from { clip-path: inset(0 calc(100% - 2em) 0 0); } to { clip-path: inset(0 calc(100% - 2em - var(--c) * 1ch) 0 0); } }
+@keyframes code-ptr { from { opacity: 0; transform: translate(-110px, 90px); } }
+@keyframes code-press { 50% { transform: scale(.94); } }
+@keyframes code-roll { from { transform: translateY(calc((var(--n) + 1) * -.86em)); } }
+@keyframes code-on { from { opacity: 0; } }
+@keyframes code-caret { to { opacity: 0; } }

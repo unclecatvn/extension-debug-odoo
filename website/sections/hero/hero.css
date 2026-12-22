@@ -1,0 +1,280 @@
+/* Hero: one question, what it is about behind the window, and the order it is asked about. */
+/* --under: where the title ends, from the top; the grounds stay clear of it. --rows: how many lines it takes. */
+.hero { --k: .075; --rows: 1; --foot: clamp(48px, 4.6svh, 60px); --lh: .98; --col: min(100vw - 2 * var(--margin), var(--wide)); --gut: clamp(0px, var(--col) - 1100px, var(--col) * .125); --pad: clamp(8px, 2.6svh, 34px); --fs: min(var(--col) * var(--k), 11.6svh / (var(--rows) * .3 + .7)); --under: calc(var(--bar) + var(--pad) + var(--rows) * var(--lh) * var(--fs));
+  position: relative; display: flex; flex-direction: column; min-height: 100svh; margin-top: calc(-1 * var(--bar)); padding: calc(var(--bar) + var(--pad)) var(--edge) var(--foot); overflow: clip; }
+@media (scripting: none) {
+  .over ~ main .hero { margin-top: 0; }
+}
+/* The longer languages: two lines, no wider than the window */
+.hero:is(:lang(de), :lang(fr), :lang(ja)) .pitch p { max-width: 29em; }
+.hero:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt)) { --k: .062; --rows: 2; }
+.hero:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt)) h1 { max-width: calc(100% - var(--gut)); }
+.hero:lang(vi) { --k: .063; --lh: 1.06; }
+.hero:is(:lang(ar), :lang(ja), :lang(zh)) { --lh: 1.2; }
+.hero:lang(zh) { --k: .064; }
+.hero > :not(.sky) { position: relative; }
+.hero h1 { display: grid; align-items: end; font-size: var(--fs); line-height: var(--lh); }
+.hero h1 > [data-q] { grid-area: 1 / 1; visibility: hidden; }
+.hero h1 > :nth-of-type(n+7) { display: none; }
+.hero h1 > .on { display: block; visibility: visible; }
+/* A question gives way to the next word by word, each word in a clip of its own (tall enough for its accents and tails). */
+.hero h1 > .leaves { display: block; visibility: visible; }
+.hero h1 span span { display: inline-block; white-space: nowrap; }
+.hero h1 :is(.leaves, .comes) > span { clip-path: inset(-.12em -.1em -.2em); }
+.pitch { display: flex; align-items: center; gap: 20px clamp(32px, 4vw, 88px); margin-top: clamp(14px, 2.2svh, 28px); font-size: clamp(18px, .5vw + 11px, 25px); }
+.pitch p { max-width: 24em; line-height: 1.38; text-wrap: pretty; }
+.pitch .acts { flex: none; }
+.hero .btn { min-height: 3em; padding-inline: 1.45em; font-size: .92em; }
+/* The window takes the height that is left, and never less than the panel needs to be used; --s draws it larger on large
+   screens. The demo docks its panel from 1080px of its own width: --gut and --s leave it that. */
+.stage { --s: 1; flex: 1; min-height: 572px; margin-top: clamp(18px, 3svh, 36px); margin-inline-end: var(--gut); perspective: 1800px; perspective-origin: 50% 30%; }
+@media (min-width: 861px) and (max-width: 1260px) {
+  .stage { --s: min(1, tan(atan2(100vw - 24px, 1100px))); margin-inline: max(12px - var(--margin), min(0px, (var(--col) - 1100px) / 2)); }
+  .finds { display: none; }
+}
+@media (min-width: 1900px) and (min-height: 900px) {
+  .stage { --s: 1.06; }
+}
+@media (min-width: 2200px) and (min-height: 1050px) {
+  .stage { --s: 1.14; }
+}
+@media (min-width: 3000px) and (min-height: 1300px) {
+  .stage { --s: 1.4; }
+}
+.win { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; background: var(--chrome); box-shadow: 0 0 0 1px var(--rule), var(--shadow); }
+.fit { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); width: calc(100% / var(--s)); height: calc(100% / var(--s)); transform: scale(var(--s)); transform-origin: 0 0; }
+.fit:dir(rtl) { transform-origin: 100% 0; }
+.ask-row { display: flex; align-items: end; justify-content: space-between; gap: 6px; padding: 7px 8px 0 10px; background: var(--strip); }
+.asks { display: flex; min-width: 0; color: var(--soft); font-size: 14px; font-weight: 600; line-height: 1.25; }
+.asks button { position: relative; display: flex; align-items: center; min-height: 40px; padding: 5px 15px; border-radius: 9px 9px 0 0; }
+.asks span::after { content: ""; position: absolute; inset: auto 12px 0; height: 3px; }
+.asks [aria-pressed="true"] { background: var(--chrome); color: var(--ink); }
+.asks [aria-pressed="true"] span::after { background: var(--hi); }
+@media (hover: hover) {
+  .asks [aria-pressed="false"]:hover { background: color-mix(in srgb, var(--strip) 55%, var(--chrome)); color: var(--ink); }
+}
+/* Who plays: the hero, until this is pressed or the demo is used; then it offers the tour again. */
+#auto { display: flex; flex: none; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 6px; padding: 3px 14px; border-radius: 15px; background: var(--fill); color: var(--on-fill); font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+#auto:hover { background: var(--fill-up); }
+#auto svg { width: 12px; height: 12px; }
+.plays #auto > :nth-child(n+3), :not(.plays) > .stage #auto > :nth-child(-n+2) { display: none; }
+.win .url-bar { gap: 6px; padding-inline: 8px; }
+.win .url-bar :is(a, button) { display: flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 6px; font: 600 13px var(--sans); text-decoration: none; }
+.win .url-bar a { padding-inline: 10px; }
+.win .url-bar svg { width: 16px; height: 16px; }
+.win .url-bar :is(a, button):hover, .stage:has(> :popover-open) #ext { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.desk { position: relative; overflow: hidden; background: var(--field); }
+.desk iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; }
+.live .desk iframe { opacity: 1; pointer-events: auto; }
+.desk noscript img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+@media (scripting: none) {
+  .desk :is(iframe, .still), .win .url-bar :is(a, button), .note { display: none; }
+}
+/* What is there while the demo loads: the order and the panel in outline, where they will be */
+.still { --k: linear-gradient(color-mix(in srgb, var(--o-hi) 9%, transparent) 0 0) no-repeat; --l: linear-gradient(var(--o-line) 0 0) no-repeat; position: absolute; inset: 0;
+  background: linear-gradient(var(--o-nav) 0 0) 0 0 / 100% 44px no-repeat, var(--l) 0 97px / 100% 1px, var(--l) 0 147px / 100% 1px, var(--k) 16px 58px / 48px 28px, var(--k) 80px 62px / 96px 20px, var(--k) 16px 110px / 108px 28px, var(--k) 132px 110px / 106px 28px, var(--k) 246px 110px / 72px 28px,
+    var(--k) 32px 174px / 104px 26px, var(--k) 32px 236px / 74px 14px, var(--k) 182px 236px / 120px 14px, var(--k) 182px 258px / 88px 14px, var(--k) 182px 280px / 130px 14px, var(--k) 32px 372px / 104px 28px, var(--l) 32px 403px / calc(100% - 484px) 1px, var(--l) 32px 449px / calc(100% - 484px) 1px, var(--k) 68px 462px / 270px 14px, var(--k) 68px 506px / 200px 14px, var(--k) 68px 556px / 130px 14px, var(--o-page); }
+.still::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 420px; border-left: 1px solid var(--o-line);
+  background: var(--k) 12px 14px / 150px 16px, var(--k) 10px 48px / calc(100% - 20px) 38px, var(--l) 0 97px / 100% 1px, var(--k) 12px 112px / 90px 12px, var(--k) 12px 146px / 270px 12px, var(--k) 12px 200px / 84px 12px, var(--k) 12px 228px / 140px 12px, var(--k) 12px 254px / 90px 12px, var(--k) 12px 280px / 250px 12px, var(--k) 12px 344px / 110px 12px, var(--k) 38px 370px / 180px 12px, var(--k) 38px 396px / 220px 12px, var(--k) 38px 422px / 260px 12px, var(--o-page); }
+/* What the window is, on the ground: it stays legible over the motifs */
+.note { position: absolute; top: calc(100% + 9px); inset-inline-start: -8px; padding: 2px 8px; border-radius: 6px; background: var(--ground); font-size: clamp(16px, .3vw + 11.6px, 20px); font-weight: 550; line-height: 1.4; text-wrap: pretty; }
+/* The extension's popup, under its icon. It is as tall as what it holds (the script). */
+#popup { position: absolute; inset: auto; margin: 0; padding: 0; border: 0; overflow: hidden auto; scrollbar-width: none; width: 320px; border-radius: 10px; box-shadow: 0 0 0 1px var(--rule), var(--shadow); transform: scale(var(--s)); transform-origin: 0 0; }
+#popup:not(.up) { visibility: hidden; }
+#popup iframe { display: block; width: 100%; border: 0; }
+/* The answer, off the panel */
+.finds { position: absolute; inset: 0; pointer-events: none; font-size: clamp(12.5px, .62vw + 3.6px, 24px); }
+.find { position: absolute; left: calc(100% - 2.6em); bottom: var(--up, 6%); display: none; width: max-content; padding: 1.15em 1.5em 1.25em; border-radius: .7em; box-shadow: 0 0 0 1px var(--rule), var(--shadow); transform: rotateY(-20deg) rotateX(9deg) rotateZ(2.5deg); white-space: nowrap; }
+.find.on { display: block; }
+@media (max-width: 1799px) {
+  .find { left: auto; right: calc(.9em - var(--gut) - max(var(--margin), (100vw - var(--wide)) / 2)); min-width: calc(var(--gut) + max(var(--margin), (100vw - var(--wide)) / 2) + 1.2em); }
+}
+.find p { display: flex; align-items: center; gap: .5em; color: var(--soft); font: 600 1.05em/1.4 var(--mono); }
+.find svg { width: 1.35em; height: 1.35em; color: var(--hi); }
+.find b { display: block; color: var(--hi); font-size: 5.6em; font-weight: 650; line-height: 1; letter-spacing: -.045em; }
+.find b small { font-size: .42em; letter-spacing: -.02em; }
+.find code { display: block; margin-top: .4em; font: 600 1.1em/1.5 var(--mono); }
+.find u { color: var(--soft); text-decoration: none; }
+.find[data-g="view"] { --up: 34%; }
+.find:is([data-g="security"], [data-g="record"]) { --up: 1%; }
+.find[data-g="record"] { margin-inline-start: 1.6em; }
+.find[data-g="security"] b { margin: .12em 0; font-size: 2.6em; letter-spacing: -.03em; line-height: 1.15; }
+.find i { margin-right: .3em; font-style: normal; }
+/* The visitor uses the demo: what points at it, and the card over its corner, leave. */
+.using :is(.mark, .cursor), .hero:not(.live) :is(.mark, .cursor) { display: none; }
+.using .find.on { transform: translate(38%, 12%) rotateZ(7deg); opacity: 0; visibility: hidden; }
+/* Behind the window: one motif per question, in tints of the ink on the ground; what answers is in the ink itself. The next
+   one opens over the last as a circle from the click (the script). Every rule starts with the motif's own class (.g-…): the
+   scenes below have gates, sheets and bars too. */
+.sky { content-visibility: auto; position: absolute; inset: 0; isolation: isolate; overflow: clip; container-type: size; }
+/* --l and --r: the room on the left and on the right of the window */
+.sky > .g { --l: max(var(--margin), (100cqw - var(--wide)) / 2); --r: calc(var(--l) + var(--gut)); position: absolute; inset: 0; display: none; overflow: clip; contain: strict; background: var(--ground); }
+.sky > .on { display: block; }
+.sky > .g > * { position: absolute; }
+/* Arabic: the window is at the right, its panel on the left of the order. The motifs are mirrored whole, and each text turned
+   back in its place. */
+[dir="rtl"] :is(.sky, .g-view pre, .g-view p, .g-security p, .g-security i, .g-security code, .g-record span, .g-record .total, .g-perf .ten, .g-perf code, .g-rpc span, .g-rpc code, .g-say p) { scale: -1 1; }
+/* View: the views of the form, under the window, in space. They run off both sides. */
+.g-view { font-size: max(1.42cqw, (100cqh - var(--under)) / 28); perspective: 260cqw; perspective-origin: 100% 50%; }
+.g-view .stack { left: 100%; top: calc(var(--under) + 25.6em); transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-15deg); }
+.g-view .xml { position: absolute; right: -30em; bottom: 0; width: calc(108cqw + 34em); height: 14.5em; overflow: clip; border: 1px solid var(--rule); border-radius: .4em; background: var(--tint); box-shadow: var(--shadow); --near: calc(1.035 - var(--i) * .037); transform: translateZ(calc(var(--i) * 6.6em)); }
+.g-view pre { position: absolute; top: .8em; left: calc(100% - 30em - 100cqw * var(--near) + 2.6em); margin: 0; font: 1em/1.6 var(--mono); }
+.g-view pre + pre { top: auto; bottom: .5em; left: calc(100% - 30em - var(--r) * var(--near) + 2.4em); width: calc(var(--r) * var(--near) - 2.4em); }
+.g-view :is(u, s) { text-decoration: none; }
+.g-view u { opacity: .7; }
+.g-view b { padding: .1em .5em; border-radius: .2em; background: var(--ink); color: var(--ground); font-weight: 600; }
+.g-view pre b { display: inline-block; margin-block: .15em; }
+.g-view p { position: absolute; bottom: .7em; left: calc(100% - 30em - 100cqw * var(--near) + 1.6em); max-width: calc(var(--l) + 24cqw); overflow: clip; font: 600 1.15em/1.6 var(--mono); }
+.g-view p b { margin-right: .7em; }
+/* Security: the floor, and two record rules standing on it */
+.g-security { --down: 86cqh; --eye: 40cqh; --top: calc(var(--under) + 2.5cqh); perspective: 90cqw; perspective-origin: 50% calc(var(--down) - var(--eye)); font-size: clamp(13px, .85cqw, 26px); }
+.g-security::before { content: ""; position: absolute; inset: calc(var(--down) - var(--eye)) 0 0; border-top: 1px solid var(--rule); background: var(--tint); }
+.g-security svg { left: 0; top: calc(var(--down) - var(--eye)); width: 100%; height: calc(var(--eye) * 2.5); mask: linear-gradient(transparent 7%, black 34%); }
+.g-security path { fill: none; stroke: var(--rule); vector-effect: non-scaling-stroke; }
+.g-security .door { --rim: var(--rule); --in: 8cqw; top: var(--top); height: calc(var(--down) - var(--top)); width: 25cqw; background: color-mix(in srgb, var(--ink) 12%, var(--ground)); box-shadow: inset 0 0 0 2px var(--rim); transform-style: preserve-3d; }
+.g-security .door::before { content: ""; position: absolute; top: 0; left: 0; width: var(--in); height: 100%; background: color-mix(in srgb, var(--rim) 70%, var(--ground)); transform-origin: 0 0; transform: rotateY(90deg); }
+.g-security .door::after { content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 26cqw; background: linear-gradient(var(--rim), transparent); opacity: .4; transform-origin: 0 0; transform: rotateX(90deg); }
+.g-security i { position: absolute; top: calc(38% - .62em); left: .12em; font: 400 min(30cqh, var(--r) * .62)/1 var(--sans); }
+.g-security p { position: absolute; top: 1.1em; left: 1em; width: calc(var(--r) * .84 / 1.35 - 1.5em); font-size: 1.35em; font-weight: 600; line-height: 1.25; }
+.g-security small { display: block; margin-top: .2em; font-size: .78em; font-weight: 500; }
+.g-security code { position: absolute; left: 1.2em; bottom: 20cqh; font: 600 1.35em/4cqh var(--mono); white-space: pre; }
+.g-security .shut { --rim: var(--ink); left: calc(100% - var(--r) * .84); background: repeating-linear-gradient(to top, transparent 0 calc(4cqh - 1px), color-mix(in srgb, var(--ground) 25%, transparent) 0 4cqh) 0 100% / 100% 36cqh no-repeat var(--ink); color: var(--ground); }
+.g-security .first { right: calc(100% - var(--l) * .72); }
+.g-security .first::before { left: 100%; }
+.g-security .first i { top: calc(52% - .62em); left: auto; right: .12em; }
+.g-security .first p { left: calc(100% - var(--l) * .72 + 1em); width: auto; }
+/* Record: the lines the total is made of run in, to scale, and stand up as the total */
+.g-record { --v1: calc((100cqh - var(--under)) / 80); --whole: min(var(--r) * .6, 30cqh); font: 600 clamp(12px, .88cqw, 26px)/1.3 var(--sans); }
+.g-record i { left: 0; border: solid color-mix(in srgb, var(--ink) 45%, var(--ground)); font-style: normal; }
+.g-record .flow { --t: max(1.5px, var(--v) * var(--whole) / 1706); right: calc(var(--r) * .1 + var(--w) * var(--whole) / 1706 + var(--n) * .3cqh); top: 14.5cqh; bottom: calc(2.4cqh + min(var(--n), 1) * (var(--whole) * .865 + 2cqh) + var(--n) * 6.6 * var(--v1)); border-width: 0 var(--t) var(--t) 0; border-bottom-right-radius: 17cqh; }
+.g-record .most { border-color: var(--ink); }
+.g-record i span { position: absolute; left: 1.4em; bottom: .3em; white-space: nowrap; }
+.g-record i b { margin-left: .5em; font-size: 1.5em; font-weight: 650; letter-spacing: -.02em; }
+.g-record .most span { bottom: calc(var(--t) * -.5); translate: 0 50%; color: var(--ground); }
+.g-record .most b { display: block; margin: 0; font-size: 2.6em; line-height: 1.1; letter-spacing: -.045em; }
+.g-record .dep { right: calc(var(--r) * .1 + var(--whole) + 2.4cqh + var(--n) * .9cqh); top: 14.5cqh; bottom: calc(2.4cqh + var(--whole) * .865 + 1cqh + (28 + var(--n) * 5.4) * var(--v1)); border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 12cqh; }
+.g-record .dep span { font-family: var(--mono); }
+.g-record .total { right: calc(var(--r) * .1 + var(--whole) * .4325); top: 16.5cqh; color: var(--ground); font: 650 min(var(--whole) * .92, 15.4cqh)/1 var(--sans); letter-spacing: -.05em; writing-mode: vertical-rl; translate: 50% 0; rotate: 180deg; }
+@container (max-width: 1800px) {
+  .g-security .first p, .g-record i span { display: none; }
+}
+/* Perf: the request's queries hang from the top; ten were the same one, and are stacked at the end */
+.g-perf svg { inset: 0 0 auto; width: 100%; height: 40cqh; }
+.g-perf path { stroke: color-mix(in srgb, var(--ink) 14%, var(--ground)); stroke-width: .46; }
+.g-perf .ten { right: 0; top: calc(var(--bar) + 2.4cqh); font: 650 min(var(--r) * .72, 31cqh)/.76 var(--sans); letter-spacing: -.06em; }
+.g-perf p { left: calc(100% - var(--r) * .93); right: 0; bottom: 4.6cqh; }
+.g-perf code { display: block; overflow: clip; height: 5.1cqh; margin-top: .6cqh; padding-left: 1em; background: var(--ink); color: var(--ground); font: 600 clamp(14px, 1.35cqw, 40px)/5.1cqh var(--mono); white-space: nowrap; }
+/* RPC: the calls of the page, each as long as it took: the names of those still running past the window are on them, of
+   the others after their end */
+.g-rpc .calls-of { inset: calc(var(--under) + 15cqh) 0 auto -10px; transform: skewY(-7deg); transform-origin: 0 0; --high: calc((100cqh - var(--under)) * .13); }
+.g-rpc p { position: relative; height: var(--high); width: calc(var(--ms) * 100cqw / 28); margin-bottom: 1cqh; background: color-mix(in srgb, var(--ink) 14%, var(--ground)); font: 500 max(1.75cqw, 18px)/var(--high) var(--mono); letter-spacing: -.04em; white-space: nowrap; }
+.g-rpc p::after { content: ""; position: absolute; inset: 0 0 0 auto; width: max(.35cqw, 4px); background: var(--ink); }
+.g-rpc .it { background: var(--ink); color: var(--ground); }
+.g-rpc span { display: inline-block; }
+.g-rpc b { margin: 0 .12em 0 max(1.6cqw, 14px); font: 650 min(var(--high) * .72, var(--l) * .62)/1 var(--sans); letter-spacing: -.04em; }
+.g-rpc code { position: absolute; top: 0; left: calc(100% + 1cqw); width: calc(99cqw - var(--ms) * 100cqw / 28); font: inherit; }
+.g-rpc .on-it code { left: calc(100cqw - var(--r) * .92); width: calc(var(--r) * .92); }
+/* The four tabs that are picked in the panel: what they are about, in very large type */
+.g-say { font: 650 15cqh/1.12 var(--sans); letter-spacing: -.04em; white-space: nowrap; }
+.sky > .g-say > p { position: static; opacity: .13; }
+/* Arabic: the card too is on the other side; on a laptop, clear of the order's labels */
+@media (min-width: 861px) {
+  [dir="rtl"] .find { margin: 0; left: auto; right: calc(100% - .4em); transform: rotateY(20deg) rotateX(9deg) rotateZ(-2.5deg); --lift: 46%; }
+}
+@media (min-width: 861px) and (max-width: 1799px) {
+  [dir="rtl"] .finds { font-size: 11px; }
+  [dir="rtl"] .find { right: auto; left: calc(.9em - var(--gut) - max(var(--margin), (100vw - var(--wide)) / 2)); }
+}
+/* What the question is about, on the demo's page: placed by the script */
+.mark { position: absolute; top: 0; left: 0; pointer-events: none; }
+.mark svg { position: absolute; inset: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); overflow: visible; }
+.mark rect { fill: none; stroke: var(--hi); stroke-width: 3; }
+.mark::before { content: attr(data-n); position: absolute; left: 0; bottom: calc(100% - 1px); padding: 2px 8px; border-radius: 4px 4px 0 0; background: var(--hi); color: var(--ground); font: 600 12px/20px var(--mono); white-space: nowrap; }
+/* The hand of the self-playing hero: the arrow's tip and the ring's middle are the point */
+.cursor { position: absolute; z-index: 1; top: 0; left: 0; pointer-events: none; }
+.cursor b { position: absolute; transform-origin: 0 0; }
+.cursor svg { display: block; width: 22px; height: 30px; }
+.held .cursor { opacity: 0; } /* the visitor moves over the demo: one pointer is enough */
+.cursor i { position: absolute; width: 72px; height: 72px; margin: -36px; border: 3px solid var(--hi); border-radius: 50%; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .asks { scroll-behavior: smooth; }
+  /* It arrives as the window stands up, in front of a motif that comes in as each one does: once, then at rest. */
+  .win { transform-origin: 50% 100%; animation: win-stand 1.2s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .desk iframe { transition: opacity .3s; }
+  .cursor { transition: opacity .2s; }
+  .using .find.on { transition: transform .4s cubic-bezier(.5, 0, .8, .4), opacity .3s .1s, visibility 0s .4s; }
+  .find.on { animation: find-lift .85s var(--ease) .55s backwards; }
+  .g-view .xml { animation: view-open 1.4s cubic-bezier(.3, .6, .1, 1) 0s backwards; }
+  .g-security .door { animation: door-shut 1s cubic-bezier(.5, 0, .1, 1) .12s backwards; --from: 78%; }
+  .g-security .first { --from: -78%; }
+  .g-security i { animation: door-no .35s var(--ease) 1.02s backwards; }
+  .g-record i { animation: flow-in 1.35s linear .15s backwards; }
+  .g-record .total { animation: flow-sum .7s var(--ease) 1.05s backwards; }
+  .g-perf svg { transform-origin: 0 0; animation: query-hang .8s var(--ease) .1s backwards; }
+  .g-perf .ten { animation: query-ten .7s var(--ease) .55s backwards; }
+  .g-perf code { animation: query-pile .7s var(--ease) calc(.2s + var(--j) * 55ms) backwards; }
+  .g-rpc p { animation: call-run calc(.35s + var(--ms) * 14ms) cubic-bezier(.3, .5, .3, 1) .1s backwards; }
+  .g-say p { animation: say-in 1.1s var(--ease) 0s backwards; --from: 9cqw; }
+  .g-say p:nth-child(even) { --from: -9cqw; }
+}
+@media (min-width: 861px) and (max-width: 1140px) {
+  .hero .pitch p { max-width: 20em; }
+}
+@media (max-width: 860px) {
+  /* The hero on a narrow screen: the window takes the width, its order over its panel, and is --win high; the grounds
+     show over it, in a band of --band. The answer is read in the panel. */
+  .hero, .hero:lang(en) { --fs: min(11.2vw, 66px); --gut: 0px; --win: clamp(560px, 100svh - var(--bar) - 72px, 760px); --foot: 92px; --band: clamp(104px, 27vw, 190px); }
+  .hero:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt), :lang(vi)) { --fs: min(10.2vw, 58px); }
+  .hero:not(:lang(en)) h1 { max-width: none; }
+  .hero .pitch { flex-direction: column; align-items: start; }
+  .stage { margin-top: var(--band); }
+  .win { position: relative; height: var(--win); }
+  .asks { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .asks button { min-height: 44px; }
+  .ask-row { padding-top: 6px; }
+  #auto { justify-content: center; width: 44px; height: 36px; margin-bottom: 4px; padding: 0; }
+  #auto span { position: absolute; clip-path: inset(50%); }
+  .win .url-bar { height: 48px; }
+  .win .url-bar :is(a, button) { min-width: 40px; height: 40px; padding: 0; }
+  .win .url-bar a span { position: absolute; clip-path: inset(50%); }
+  .finds { display: none; }
+  .still::after { inset: 38% 8px 8px; width: auto; border: 1px solid var(--o-line); border-radius: 14px; }
+  .sky > .g { --y1: calc(100cqh - var(--win) - var(--foot)); --y0: calc(var(--y1) - var(--band)); } /* the band, from top to window */
+  .g-view { font-size: clamp(16px, 4.7vw, 27px); }
+  .g-view .stack { top: calc(var(--y0) + 24.8em); }
+  .g-security { --top: calc(var(--y0) + 6px); --down: calc(var(--y1) + 90px); --eye: calc(var(--band) * .5 + 90px); }
+  .g-security :is(p, code) { display: none; }
+  .g-security .door i { top: calc(var(--band) * .06); font-size: calc(var(--band) * .8); line-height: 1; }
+  .g-security .shut { left: 47cqw; width: 60cqw; }
+  .g-security .first { right: 62cqw; width: 60cqw; }
+  .g-record i { display: none; }
+  .g-record .most { display: block; top: calc(var(--y1) - 14px); right: 0; bottom: auto; border-width: 0 0 90px; border-radius: 0; }
+  .g-record .total { top: auto; bottom: calc(100cqh - var(--y1) + 14px); right: 3cqw; color: inherit; font-size: 26.2cqw; line-height: .78; writing-mode: horizontal-tb; translate: 0; rotate: none; }
+  .g-perf svg { height: calc(var(--y1) - var(--band) * .3); }
+  .g-perf .ten { top: calc(var(--y0) + 4px); right: 1cqw; font-size: calc(var(--band) * 1.12); }
+  .g-perf p { top: var(--y0); right: calc(var(--band) * 1.76); bottom: auto; left: 0; }
+  .g-perf code { height: calc(var(--band) * .27); font-size: clamp(11.5px, 2.9vw, 22px); line-height: calc(var(--band) * .27); }
+  .g-rpc .calls-of { top: calc(var(--y0) + 10cqw); --high: calc(var(--band) * .38); }
+  .g-rpc p:first-child { display: none; }
+  .g-rpc p { margin-bottom: 4px; font-size: clamp(15px, 4vw, 26px); }
+  .g-rpc b { font-size: calc(var(--high) * .74); }
+  .g-rpc p code, .g-rpc .on-it code { left: calc(var(--high) * 2.4); }
+}
+@media (max-width: 600px) {
+  .hero { --pad: 22px; }
+  .pitch .btn { padding-inline: 20px; }
+  .pitch .acts { gap: 14px 22px; }
+  .win { margin-inline: -10px; }
+}
+@keyframes win-stand { from { transform: rotateX(38deg) translateY(9%) scale(.93); } }
+@keyframes find-lift { from { transform: translate(var(--lift, -46%), 14%) rotateY(0) rotateX(0) rotateZ(0) scale(.5); opacity: 0; } 30% { opacity: 1; } }
+@keyframes view-open { from { transform: translateZ(calc(var(--i) * 2.6em)) translateY(3em); } }
+@keyframes door-shut { from { translate: var(--from) 0; } }
+@keyframes door-no { from { transform: scale(1.5); opacity: 0; } }
+@keyframes flow-in { from { clip-path: inset(calc(100% - 17cqh) 100% 0 0); animation-timing-function: cubic-bezier(.5, 0, .8, .6); } 55% { clip-path: inset(calc(100% - 17cqh) 0 0 0); animation-timing-function: cubic-bezier(.2, .5, .2, 1); } to { clip-path: inset(0); } }
+@keyframes flow-sum { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes query-hang { from { transform: scaleY(0); } }
+@keyframes query-ten { from { translate: 0 -30%; opacity: 0; } }
+@keyframes query-pile { from { transform: translateX(105%); } }
+@keyframes call-run { from { transform: translateX(-101%); } }
+@keyframes say-in { from { translate: var(--from) 0; } }

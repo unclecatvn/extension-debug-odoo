@@ -1,0 +1,88 @@
+/* RPC. The time axis is as wide as the screen: --ms1 is one millisecond, so the longest call (62) runs almost to the far edge.
+   skewY keeps the axis vertical while the lanes climb. Right to left it is all mirrored: --d, and the wipes' --from. */
+.s-rpc { --ms1: calc(100% / 64); --lane: calc(56 * var(--u)); --step: calc(var(--lane) + 6 * var(--z)); --slope: calc(-4.5deg * var(--d)); --from: inset(0 100% 0 0); }
+.s-rpc:dir(rtl) { --from: inset(0 0 0 100%); }
+.s-rpc .ask h2 { max-width: 10em; }
+.s-rpc .ask .say { max-width: 24em; }
+.s-rpc .axis { position: absolute; inset: 0; mask: linear-gradient(transparent 25%, black 60%); }
+.s-rpc .axis i { position: absolute; inset-block: 0; inset-inline-start: calc(var(--t) * var(--ms1)); display: flex; align-items: end; padding: 0 8px 10px; border-inline-start: 1px solid var(--rule); color: var(--soft); font: calc(13 * var(--z))/1 var(--mono); }
+.s-rpc .axis::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(62 * var(--ms1)); border-inline-end: 2px solid var(--fill); opacity: 0; }
+.s-rpc .calls { position: relative; align-self: end; padding: calc(46 * var(--z)) 0 calc(34 * var(--z)); }
+.s-rpc .lanes { display: grid; gap: calc(6 * var(--z)); transform: skewY(var(--slope)); transform-origin: 0 0; }
+.s-rpc:dir(rtl) .lanes { transform-origin: 100% 0; }
+.s-rpc .lanes button { position: relative; height: var(--lane); white-space: nowrap; }
+.s-rpc :is(.lanes i, .n) { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--ms) * var(--ms1)); }
+.s-rpc .lanes i { border-inline-end: 5px solid var(--hi); background: color-mix(in srgb, var(--hi) 18%, var(--ground)); }
+.s-rpc .n { --name: min(var(--lane), (100vw * 23 / 64 - var(--side) - 16px) / 6.2); display: flex; align-items: center; padding-inline-start: var(--side); } /* the longest name keeps to its bar, 23 of the 64 ms */
+.s-rpc .n b { min-width: 1.2em; font-size: calc(var(--name) * .68); font-weight: 650; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.s-rpc .n small { margin-inline: 2px 1em; font-size: calc(var(--name) * .26); }
+.s-rpc .n code { font: 500 calc(var(--name) * .4)/1 var(--mono); letter-spacing: -.045em; }
+.s-rpc em { font-style: normal; opacity: .84; }
+.s-rpc .lanes [aria-pressed="false"]:hover i { background: color-mix(in srgb, var(--hi) 32%, var(--ground)); }
+.s-rpc .lanes [aria-pressed="true"] { color: var(--on-fill); }
+.s-rpc .lanes [aria-pressed="true"] i { border-color: var(--fill); background: var(--fill); }
+.s-rpc .lanes [aria-pressed="true"]::after { content: ""; position: absolute; inset-block: calc(50% - 1px) auto; inset-inline: calc(var(--ms) * var(--ms1)) 15%; height: 2px; background: var(--fill); } /* from its end to the card */
+/* The call lifted out of its lane. --down: from where the card is to where that lane lies. */
+.s-rpc .pose { --row: 2; --top: 200; --fold: 88%; --down: calc(var(--row) * var(--step) + (var(--top) - 24) * var(--u)); --tilt: calc(-15deg * var(--d));
+  position: absolute; inset-inline-end: var(--side); top: calc(var(--top) * -1 * var(--u)); width: max(420px, 500 * var(--u)); transform: perspective(calc(1500 * var(--z))) translate(0, 0) rotateY(var(--tilt)) rotateX(5deg) rotateZ(calc(2deg * var(--d))) skewY(0deg); }
+.s-rpc .card { overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--shadow); font: max(12.5px, 15 * var(--u))/1.42 var(--mono); }
+.s-rpc :is(.top, .sums) { display: flex; align-items: center; gap: 0 .9em; padding: .6em 1.3em; white-space: nowrap; }
+.s-rpc .top { padding: .6em .93em .2em; font-size: 1.4em; font-weight: 600; letter-spacing: -.04em; }
+.s-rpc .top .ms { margin-left: auto; }
+.s-rpc .route { padding: 0 1.45em .9em; color: var(--soft); font-size: .9em; }
+.s-rpc .card pre { margin: 0; font: inherit; overflow: hidden; }
+.s-rpc .sent { padding: .7em 1.3em; background: var(--tint); }
+.s-rpc .card :is(u, s, q) { text-decoration: none; quotes: none; }
+.s-rpc .card :is(u, small) { color: var(--soft); }
+.s-rpc .card q { color: var(--hi); }
+.s-rpc .card s { font-weight: 700; }
+.s-rpc mark { display: block; margin-inline: -1.3em; padding-inline: 1.3em; box-shadow: inset 4px 0 var(--fill); background: color-mix(in srgb, var(--fill) 16%, var(--ground)); color: inherit; }
+.s-rpc .sums { color: var(--soft); font: 1em/1.4 var(--ui); }
+.s-rpc .sums strong { color: var(--ink); }
+.s-rpc .ok::before { content: "✓ "; color: var(--good); }
+.s-rpc .got { padding: 0 1.3em; mask: linear-gradient(black 40%, transparent); }
+.s-rpc .big { padding: 0 .45em; background: var(--fill); color: var(--on-fill); font: 650 3em/1.5 var(--sans); }
+.s-rpc .big b { font-size: 3em; line-height: 1.1; letter-spacing: -.05em; font-weight: inherit; }
+/* A call without its payload: a small card, by its own lane. */
+.s-rpc .brief { --fold: 70%; --down: calc(var(--row) * var(--step) * .2 + (var(--top) - 24) * var(--u)); translate: 0 calc(var(--row) * var(--step) * .8); }
+@media (min-width: 1101px) {
+  .s-rpc .lanes :focus-visible { outline: 0; }
+  .s-rpc .lanes :focus-visible i { outline: 3px solid var(--ink); outline-offset: -8px; }
+  .s-rpc .lanes [aria-pressed="true"]:focus-visible i { outline-color: var(--on-fill); }
+}
+/* Narrow: each name above its bar, the card under the last call. */
+@media (max-width: 1100px) {
+  .s-rpc { --lane: 72px; --slope: calc(-4deg * var(--d)); }
+  .s-rpc .calls { padding-top: calc(7vw + 28px); }
+  .s-rpc .lanes i { top: auto; bottom: 8px; height: 22px; }
+  .s-rpc .n { --name: 46px; width: 100%; height: 42px; align-items: baseline; }
+  .s-rpc .lanes [aria-pressed="true"] { color: inherit; }
+  .s-rpc .lanes [aria-pressed="true"]::after { inset-block: auto 18px; }
+  .s-rpc .lanes :focus-visible { outline-offset: -1px; }
+  .s-rpc .pose { --aside: 0%; --down: -40px; position: relative; inset: auto; width: min(100% - 2 * var(--side), 600px); margin: 10px var(--side) 0; margin-inline-start: auto; translate: none; }
+  .s-rpc .card { font-size: clamp(12px, 3.3vw, 16px); }
+}
+@media (max-width: 600px) {
+  .s-rpc { --lane: 60px; --tilt: calc(-10deg * var(--d)); }
+  .s-rpc .axis i:last-child { color: transparent; }
+  .s-rpc .sums { flex-wrap: wrap; }
+  .s-rpc .lanes i { height: 14px; }
+  .s-rpc .n { --name: 38px; height: 38px; }
+  .s-rpc .lanes [aria-pressed="true"]::after { bottom: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* one front for all the calls, as far as the longest */
+  .s-rpc .lanes { animation: rpc-race 1.92s linear .1s backwards; }
+  .s-rpc .axis::after { animation: rpc-now 1.86s linear .1s backwards, rpc-out .5s linear 1.96s; }
+  .s-rpc .pose { animation: rpc-lift 1.3s var(--ease) var(--late, 1.8s) backwards; }
+}
+@keyframes rpc-race { from { clip-path: var(--from); } to { clip-path: inset(0); } }
+@keyframes rpc-now { from { transform: translateX(calc(-100% * var(--d))); opacity: 1; } to { opacity: 1; } }
+@keyframes rpc-out { from { opacity: 1; } }
+/* The card starts as a strip lying in its call's lane. */
+@keyframes rpc-lift {
+  from { opacity: 0; clip-path: inset(0 0 var(--fold) 0); transform: perspective(calc(1500 * var(--z))) translate(var(--aside, calc(-30% * var(--d))), var(--down)) rotateY(0deg) rotateX(0deg) rotateZ(0deg) skewY(var(--slope)); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  12% { opacity: 1; }
+  40% { clip-path: inset(0 -20% var(--fold) -20%); }
+  to { opacity: 1; clip-path: inset(-10% -20% -30% -20%); }
+}

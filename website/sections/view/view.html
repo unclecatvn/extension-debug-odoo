@@ -1,0 +1,78 @@
+<section class="scene s-view" data-ground="page">
+  <p id="features" data-i18n>Developer mode shows what.<br>Odoo Debug shows why.</p>
+  <div class="stage" id="tab-view">
+  <div class="hold">
+    <div class="ask">
+      <h2 data-i18n>Why is this field read-only?</h2>
+      <p class="say" data-i18n>The condition, its value now, and the view that set it.</p>
+      <!-- include shared/tab.html id="view" name="View" -->
+    </div>
+    <div class="pic" dir="ltr" aria-hidden="true">
+      <div class="cam">
+        <div class="sheet base" data-ground="alt" style="--i:0">
+<pre><i>49</i><u>&lt;/h1&gt;</u>
+<i>50</i><u>&lt;/div&gt;</u>
+<i>51</i><u>&lt;group</u> name=<s>"sale_header"</s><u>&gt;</u>
+<i>52</i>  <u>&lt;group</u> name=<s>"partner_details"</s><u>&gt;</u>
+<i>53</i>    <u>&lt;field</u> name=<s>"partner_id"</s>
+<i></i>           widget=<s>"res_partner_many2one"</s>
+<i></i>           context=<s>"{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"</s>
+<i></i>           placeholder=<s>"Type to find a customer..."</s>
+<i></i>           <b class="hit">readonly=<s>"state in ['cancel', 'sale']"</s><em>readonly="state in ['cancel', 'sale']"</em></b><u>/&gt;</u>
+<i>54</i>    <u>&lt;field</u> name=<s>"partner_invoice_id"</s>
+<i></i>           groups=<s>"account.group_delivery_invoice_address"</s> options=<s>"{'no_quick_create': True}"</s>
+<i></i>           context=<s>"{'default_type':'invoice', 'show_address': False, 'show_vat': False, 'default_parent_id': <q>partner_id</q>}"</s>
+<i></i>           readonly=<s>"state == 'cancel' or locked"</s><u>/&gt;</u></pre>
+          <p><b>sale</b>view_order_form</p>
+        </div>
+        <div class="sheet dim" data-ground="alt" style="--i:1">
+<pre><i>1</i><u>&lt;xpath</u> expr=<s>"//field[@name='origin']"</s> position=<s>"after"</s><u>&gt;</u>
+<i>2</i>  <u>&lt;field</u> name=<s>"opportunity_id"</s> context=<s>"{ 'default_campaign_id': campaign_id,</s>
+<i></i>  <s>'default_company_id': company_id, 'default_medium_id': medium_id,</s>
+<i></i>  <s>'default_partner_id': <q>partner_id</q>, 'default_source_id': source_id,</s>
+<i></i>  <s>'default_tag_ids': tag_ids, 'default_type': 'opportunity', }"</s><u>/&gt;</u>
+<i>3</i><u>&lt;/xpath&gt;</u></pre>
+          <p><b>sale_crm</b>sale_view_inherit123</p><i class="pin"></i>
+        </div>
+        <div class="sheet dim" data-ground="alt" style="--i:2">
+<pre><i>2</i><u>&lt;page</u> string=<s>"Optional Products"</s> name=<s>"optional_products"</s> invisible=<s>"state not in ['draft', 'sent']"</s><u>&gt;</u>
+<i>3</i>  <u>&lt;field</u> name=<s>"sale_order_option_ids"</s> mode=<s>"list,kanban"</s> readonly=<s>"state in ['cancel', 'sale']"</s><u>&gt;</u>
+<i>4</i>    <u>&lt;form</u> string=<s>"Optional Products"</s><u>&gt;</u>
+<i>5</i>      <u>&lt;group&gt;</u>
+<i>6</i>        <u>&lt;field</u> name=<s>"product_id"</s>
+<i></i>               domain=<s>"[('sale_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"</s><u>/&gt;</u>
+<i>7</i>        <u>&lt;field</u> name=<s>"name"</s><u>/&gt;</u>
+<i>8</i>        <u>&lt;field</u> name=<s>"quantity"</s><u>/&gt;</u>
+<i>9</i>        <u>&lt;field</u> name=<s>"product_uom_category_id"</s> invisible=<s>"1"</s><u>/&gt;</u></pre>
+          <p><b>sale_management</b>sale_order_form_quote</p><i class="pin"></i>
+        </div>
+        <div class="sheet dim" data-ground="alt" style="--i:3">
+<pre><i>5</i><u>&lt;/xpath&gt;</u>
+<i>6</i><u>&lt;!-- Mobile view --&gt;</u>
+<i>7</i><u>&lt;xpath</u> expr=<s>"//field[@name='order_line']/kanban"</s> position=<s>"inside"</s><u>&gt;</u>
+<i>8</i>  <u>&lt;field</u> name=<s>"product_document_ids"</s> column_invisible=<s>"1"</s><u>/&gt;</u>
+<i>9</i><u>&lt;/xpath&gt;</u>
+<i>10</i><u>&lt;page</u> name=<s>"optional_products"</s> position=<s>"after"</s><u>&gt;</u>
+<i>11</i>  <u>&lt;page</u> name=<s>"pdf_quote_builder"</s>
+<i></i>        string=<s>"Quote Builder"</s>
+<i></i>        invisible=<s>"not (<q>partner_id</q> and is_pdf_quote_builder_available)"</s><u>&gt;</u>
+<i>12</i>    <u>&lt;!-- Needed by customContentKanbanLikeWidget to save selected documents. --&gt;</u>
+<i>13</i>    <u>&lt;field</u> name=<s>"quotation_document_ids"</s> invisible=<s>"1"</s><u>/&gt;</u></pre>
+          <p><b>sale_pdf_quote_builder</b>sale_order_form_inherit_sale_pdf_quote_builder</p><i class="pin"></i>
+        </div>
+        <div class="sheet form ui" style="--i:4">
+          <span class="no">S00007</span><span class="stat"><i>Quotation</i><i>Quotation Sent</i><b>Sales Order</b></span>
+          <span class="lab">Customer</span>
+          <span class="val"><b>Gemini Furniture</b><svg viewBox="0 0 16 16"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg><i>partner_id</i></span>
+          <span class="adr">317 Fairchild Dr<br>Fairfield CA 94535</span>
+          <span class="lab two">Order Date<br>Payment Terms</span>
+          <span class="adr two">09/30/2026<br>Immediate</span>
+          <span class="tabs"><b>Order Lines</b><span>Quote Builder</span><span>Other Info</span></span><i class="pin"></i>
+        </div>
+        <i class="drop"></i>
+      </div>
+    </div>
+    <div class="now" dir="ltr" aria-hidden="true"><span>readonly</span><b>yes</b><span>state = "sale"</span></div>
+  </div>
+  </div>
+</section>

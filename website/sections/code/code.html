@@ -1,0 +1,68 @@
+<section class="scene s-code" data-ground="alt" data-plays id="tab-code">
+  <div class="ask">
+    <h2 data-i18n>What would this change do?</h2>
+    <p class="say" data-i18n>Dry-run Python or JavaScript. Nothing is saved.</p>
+    <!-- include shared/tab.html id="code" name="Code" -->
+  </div>
+  <div class="pane" data-ground="deep" dir="ltr">
+    <div class="files" aria-hidden="true"><b>console.py</b><span>console.js</span></div>
+    <pre class="code" aria-hidden="true"><span class="ln" style="--c:41"><u>record</u>.<u>order_line</u>.<em>write</em>({<q>'discount'</q>: <s>10</s>})</span>
+<span class="ln" style="--c:36"><i>return</i> <u>record</u>.<em>read</em>([<q>'amount_total'</q>])<b class="caret"></b></span></pre>
+    <div class="bar"><span aria-hidden="true">Ln 2, Col 37</span><span aria-hidden="true">sale.order #7</span>
+      <button type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13 8z"/></svg>Run · Dry run</button>
+      <svg class="ptr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-7 1.2L8.4 21z"/></svg></div>
+    <div class="res" aria-hidden="true"><div><b>Result</b><span class="ok">1 row</span></div><table><tr><th>id<th>amount_total <small>float</small><tr><td>7<td>1,535.4</table></div>
+  </div>
+  <div class="now" dir="ltr" aria-hidden="true">
+    <p><b>dry run</b><span>amount_total</span></p>
+    <div class="num"><span>1</span>,<span class="reel"><i style="--n:2">4
+5
+6
+7
+8</i></span><span class="reel"><i style="--n:7">2
+3
+4
+5
+6
+7
+8
+9
+0
+1</i></span><span class="reel"><i style="--n:11">4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7</i></span>.<span class="reel"><i style="--n:16">3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1</i></span><span>0</span></div>
+  </div>
+  <div class="db" data-ground="page" dir="ltr" aria-hidden="true">
+    <p><b>prod_acme</b><span>sale.order #7</span><span>amount_total</span></p>
+    <div class="num"><span>1</span>,<span>7</span><span>0</span><span>6</span>.<span>0</span><span>0</span></div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<section class="sec" data-ground="alt" id="faq">
+  <h2 data-i18n>Debugging Odoo, answered</h2>
+  <div>
+    <details><summary data-i18n>How do I turn on debug mode (developer mode) in Odoo?</summary><p data-i18n>Add <code>?debug=1</code> to the URL (<code>?debug=assets</code> for unminified assets), or go to Settings → Activate the developer mode. With Odoo Debug, pick Off / Debug / Assets from the toolbar icon, or press <kbd>Alt+Shift+D</kbd>.</p></details>
+    <details><summary data-i18n>Is there a Chrome extension to debug Odoo?</summary><p data-i18n>Yes: Odoo Debug, free on the Chrome Web Store, for Chrome, Edge, Brave and other Chromium browsers. It adds a debug panel to every Odoo 18, 19 and 20 page, beyond what developer mode shows.</p></details>
+    <details><summary data-i18n>How is Odoo Debug different from Odoo's developer mode?</summary><p data-i18n>Developer mode shows what is on the screen. Odoo Debug shows why: which module adds a field, which inherited view made it read-only, which RPC call failed and with what traceback, which record rule blocks a user.</p></details>
+    <details><summary data-i18n>How do I find which module adds a field or changes a view in Odoo?</summary><p data-i18n>Open the Record tab: each field shows its type, value, the module that defines it and what recomputes it. The View tab shows the inherited views that changed the form, and which one made a field read-only or invisible.</p></details>
+    <details><summary data-i18n>How do I debug RPC calls and errors in Odoo?</summary><p data-i18n>The RPC tab logs every JSON-RPC call the page makes, with its parameters, result and Python traceback. Edit a call and send it again, or copy it as cURL.</p></details>
+    <details><summary data-i18n>Why can't a user access a record in Odoo?</summary><p data-i18n>The Security tab names the access right or record rule that refuses, and the group that would allow it. Try that group in a simulation before granting it.</p></details>
+    <details><summary data-i18n>How do I find slow SQL queries or N+1 problems in Odoo?</summary><p data-i18n>The Perf tab profiles a request with Odoo's profiler, flags N+1 queries and points to the line running them.</p></details>
+    <details><summary data-i18n>Does Odoo Debug work on Odoo.sh and on-premise?</summary><p data-i18n>Yes: on any domain that runs Odoo 18, 19 or 20, whether Odoo.sh, on-premise or localhost. Odoo 17 and earlier, Firefox and Safari are not supported.</p></details>
+  </div>
+</section>

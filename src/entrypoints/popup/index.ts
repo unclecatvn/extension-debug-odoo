@@ -1,6 +1,6 @@
 // Toolbar popup (only enabled on Odoo pages, see entrypoints/background) and options page: language, theme, shortcuts, and
 // (popup only) the page's host, Odoo version, database, debug mode, keep it on.
-import { applyTheme, bootPage, isTheme, type Theme } from '../../extension/settings.ts';
+import { THEME_GROUPS, applyTheme, bootPage, isTheme, type Theme } from '../../extension/settings.ts';
 import { LANGS, N_, _t, lang, translateDom } from '../../i18n/i18n.ts';
 import { pageDebug, pageDebugMode } from '../../injected/debug-mode.ts';
 import { setTab } from '../../extension/run-in-tab.ts';
@@ -13,11 +13,8 @@ import { menu, menuButton, type MenuEntry } from '../../ui/menu.ts';
 import { templates } from '../../ui/template.ts';
 import html from './popup.tpl.html';
 
-// Odoo's own three, then the editor themes: the light ones, the dark ones (names kept as they are, in every language).
-const ODOO_THEMES: [Theme, string][] = [['auto', N_('System')], ['light', N_('Light')], ['dark', N_('Dark')]];
-const EDITOR_THEMES: [Theme, string][][] = [[['github-light', 'GitHub Light'], ['solarized-light', 'Solarized Light']],
-  [['github-dark', 'GitHub Dark'], ['dracula', 'Dracula'], ['monokai', 'Monokai'], ['one-dark', 'One Dark Pro'], ['nord', 'Nord'], ['solarized-dark', 'Solarized Dark'],
-    ['catppuccin', 'Catppuccin Mocha']]];
+// Odoo's own three, and the groups of editor themes.
+const [ODOO_THEMES, ...EDITOR_THEMES] = THEME_GROUPS;
 
 const saved = await bootPage();
 const tpl = templates(html, translateDom);
@@ -53,7 +50,7 @@ select($<HTMLButtonElement>('#lang'), _t('Language'),
   () => Object.entries(LANGS).map(([code, name]) => ({ label: name, checked: code === lang, pick: () => { void chrome.storage.local.set({ lang: code }); } })), // loadSettings reloads the page
   () => LANGS[lang as keyof typeof LANGS] ?? lang);
 let theme: Theme = isTheme(saved.theme) ? saved.theme : 'auto';
-const themeEntry = ([value, name]: [Theme, string], odoo = false): MenuEntry => ({ label: odoo ? _t(name) : name, checked: value === theme,
+const themeEntry = ([value, name]: readonly [Theme, string], odoo = false): MenuEntry => ({ label: odoo ? _t(name) : name, checked: value === theme,
   pick: () => { theme = value; applyTheme(value); void chrome.storage.local.set({ theme: value }); showTheme(); } }); // every open panel follows
 const themeName = () => [...ODOO_THEMES, ...EDITOR_THEMES.flat()].find(([v]) => v === theme)?.[1] ?? theme;
 const showTheme = select($<HTMLButtonElement>('#theme'), _t('Theme'),

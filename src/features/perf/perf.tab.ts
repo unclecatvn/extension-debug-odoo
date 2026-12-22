@@ -19,7 +19,7 @@ import { fill } from '../../ui/sections.ts';
 import { errBox, marks, pill } from '../../ui/components.ts';
 import { filterMatrix, matrix, type MxRow } from '../../ui/matrix.ts';
 import { box, button, facts, filterBar, frag, note, row, text, title, viewShell } from '../../ui/parts.ts';
-import { helpButton } from '../../ui/menu.ts';
+import { helpButton, popoverButton } from '../../ui/menu.ts';
 import { takeCallToProfile, type CallToProfile } from '../handoff.ts';
 import type { TabModule } from '../registry.ts';
 import {
@@ -198,7 +198,11 @@ function tabHelp(): HTMLElement {
 
 /** On / off, what it collects, until when the database allows it; how the tab works behind "?". */
 function recorder(recording: string | null, until: string | null, redraw: () => void) {
-  const r = tpl('recorder', { root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, until: HTMLSpanElement, actions: HTMLSpanElement, collectors: HTMLDivElement, howto: HTMLDivElement, out: HTMLDivElement }).refs;
+  const r = tpl('recorder', {
+    root: HTMLDivElement, pill: HTMLSpanElement, since: HTMLSpanElement, actions: HTMLSpanElement,
+    config: HTMLButtonElement, summary: HTMLSpanElement, options: HTMLDivElement, collectors: HTMLDivElement,
+    until: HTMLSpanElement, howto: HTMLDivElement, out: HTMLDivElement,
+  }).refs;
   r.howto.append(steps());
   r.pill.replaceWith(pill(recording ? _t('Recording') : _t('Off'), recording ? 'ok' : ''));
   r.since.textContent = recording ? _t('since %s', recording.slice(11, 19)) : '';
@@ -218,11 +222,18 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
 
   // what it collects: SQL always; the rest saved, and applied at once while recording
   const chosen = new Set<Collector>(collectors());
+  const collect = _t('Collect:');
+  const summary = () => {
+    const names = ['SQL', chosen.has('traces_async') && _t('Python'), chosen.has('qweb') && 'QWeb'].filter(Boolean).join(' · ');
+    r.summary.textContent = names;
+    r.config.setAttribute('aria-label', `${collect} ${names}`);
+  };
   const chip = (c: Collector, label: string, hint: string) => {
     const b = button(label, () => {
       if (c === 'sql') return;
       if (chosen.has(c)) chosen.delete(c); else chosen.add(c);
       b.setAttribute('aria-pressed', String(chosen.has(c)));
+      summary();
       keepCollectors([...chosen]);
       if (recording) void setCollectors([...chosen]).catch(fail);
     }, 'chip', hint);
@@ -230,10 +241,13 @@ function recorder(recording: string | null, until: string | null, redraw: () => 
     if (c === 'sql') b.disabled = true;
     return b;
   };
-  r.collectors.append(text(_t('Collect:'), 'muted'),
+  r.collectors.append(text(collect, 'muted'),
     chip('sql', 'SQL', _t('Every query, its time and the code that sent it. Always on.')),
     chip('traces_async', _t('Python stacks'), _t('Where Python spends its time, sampled about every 10 ms: for Time by function and the flame graph.')),
     chip('qweb', 'QWeb', _t('Time spent rendering QWeb templates (reports, website pages).')));
+  summary();
+  r.options.setAttribute('aria-label', collect);
+  popoverButton(r.config, r.options, () => r.options.focus());
   return r;
 }
 
@@ -278,7 +292,7 @@ const profiledLine = (label: string, what: string) => row(pill(_t('Profiled'), '
 
 /** Deleting profiles: of the session shown, yours, all. Each counted and confirmed. */
 function cleanup(chosen: string | null, userName: string, rows: readonly ProfileRow[], s: PerfState, redraw: () => void): HTMLElement {
-  const out = box();
+  const { root, actions, out } = tpl('cleanup', { root: HTMLDetailsElement, actions: HTMLDivElement, out: HTMLDivElement }).refs;
   const del = (label: string, domain: Json[]) => async () => {
     const ids = await profileIdsOf(domain);
     if (!ids.length) { out.replaceChildren(note(_t('Nothing to delete.'))); return; }
@@ -289,11 +303,12 @@ function cleanup(chosen: string | null, userName: string, rows: readonly Profile
     redraw();
   };
   const wrap = (fn: () => Promise<void>) => () => { void fn().catch((e: unknown) => out.replaceChildren(errBox(e))); };
-  const r = row(text(_t('Delete profiles:'), 'muted'),
-    chosen && chosen !== 'all' && rows.length > 0 && button(_t('This session (%s)', rows.length), wrap(del(_t('This session'), [['session', '=', chosen]])), 'chip'),
+  if (chosen && chosen !== 'all' && rows.length > 0) {
+    actions.append(button(_t('This session (%s)', rows.length), wrap(del(_t('This session'), [['session', '=', chosen]])), 'chip'));
+  }
+  actions.append(
     button(_t('Mine'), wrap(del(_t('Your sessions'), [['session', '=like', `% ${userName}`]])), 'chip', _t('Every session of %s', userName)),
     button(_t('All'), wrap(del(_t('Every session'), [])), 'chip', _t('Every profile of the database (Odoo deletes them after 30 days anyway)')));
-  r.classList.add('perf-cleanup');
-  for (const b of r.querySelectorAll('button')) b.classList.add('danger'); // each deletes (docs/UI.md → Actions and safety)
-  return box(r, out);
+  for (const b of actions.querySelectorAll('button')) b.classList.add('danger');
+  return root;
 }

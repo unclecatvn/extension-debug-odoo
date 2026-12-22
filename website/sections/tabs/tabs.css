@@ -1,0 +1,40 @@
+/* One stage for five tabs of the panel: a row of tabs, one panel at a time. Without scripts, five links and all the panels. */
+/* .panel stays one class strong: each picture sets its own grid over it. */
+.s-tabs { padding-top: calc(28 * var(--z)); }
+.s-tabs .tabs { display: flex; gap: calc(6 * var(--z)); padding-inline: var(--side); border-bottom: 3px solid var(--fill); }
+.s-tabs .tabs a { display: flex; align-items: center; gap: .5em; height: calc(57 * var(--z)); padding-inline: 1.15em; border-radius: 10px 10px 0 0; color: var(--soft); font-size: calc(19 * var(--z)); font-weight: 600; text-decoration: none; }
+.s-tabs .tabs a:hover { background: var(--tint); color: var(--ink); text-decoration: none; }
+.s-tabs .tabs a[aria-selected="true"] { background: var(--fill); color: var(--on-fill); }
+.s-tabs .tabs a:focus-visible { outline-offset: -5px; }
+.s-tabs .tabs [aria-selected="true"]:focus-visible { outline-color: currentColor; }
+.s-tabs .tabs svg { flex: none; width: 1.25em; height: 1.25em; }
+.panels { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.panel { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: calc(740 * var(--u)); scroll-margin-top: calc(88 * var(--z)); }
+.panel .ask { padding-block-start: calc(44 * var(--z)); padding-inline-end: calc(32 * var(--u)); }
+.panel .ask .by { margin-top: calc(2 * var(--z)); }
+.panel code { overflow-wrap: normal; white-space: nowrap; }
+/* The hidden panels keep their size: the stage is as high as the highest, and their scripts can measure. */
+@media (scripting: enabled) {
+  .panel { grid-area: 1 / 1; }
+  .panel:not(.on) { visibility: hidden; }
+  .panel .ask .tab { display: none; } /* the row says it */
+}
+/* Narrow: each panel has its own height. */
+@media (max-width: 1100px) {
+  .panel { min-height: 0; }
+  .panel .ask { padding-inline-end: var(--side); }
+  @media (scripting: enabled) {
+    .panel:not(.on) { position: absolute; inset: 0 0 auto; }
+  }
+}
+@media (max-width: 600px) {
+  .s-tabs .tabs { justify-content: space-between; gap: 0; }
+  .s-tabs .tabs a { flex-direction: column; justify-content: center; gap: 4px; height: 60px; padding-inline: 7px; font-size: 13px; }
+  .s-tabs .tabs svg { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .panel:not(.seen) * { animation-play-state: paused !important; } /* a picture waits at its first frame until tabs.js plays it */
+  .panel.on { animation: tabs-in .3s; }
+}
+@keyframes tabs-in { from { opacity: 0; } }
+@keyframes tabs-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
