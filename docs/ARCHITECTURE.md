@@ -76,7 +76,11 @@ tests/
 static/                        manifest.json, icons, i18n/*.po: copied to dist/ as they are
 assets/                        sources of static files (icon.svg → static/icons/*.png)
 scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n, website (run by Node as .ts)
-tools/                         the intro film (intro.html drawn, intro.mjs renders it, score.mjs its score, intro.mp3), screenshots.mjs, and the Odoo they use (compose.yml, odoo.mjs); .mjs, not typechecked, not in CI
+tools/                         offline media tooling, not bundled into the extension
+  film/                        WebGL 2 stage, captured footage player and seekable 65-second timeline (intro.html)
+  record-intro.mjs             Chrome screencast and pointer track on the disposable Sales demo
+  intro.mjs, intro-sound.mjs   Chrome/WebCodecs + FFmpeg render and original 48 kHz stereo music and effects
+  screenshots.mjs              screenshots against the throwaway Odoo (compose.yml, odoo.mjs)
 ```
 
 Dependencies point one way: `entrypoints → features → ui · odoo · extension · injected · i18n → contracts`, and the libraries keep their own order: `injected` imports only contracts, `extension` also `i18n`, `odoo` also `extension`, `injected` and `i18n`, `ui` only `i18n`. A tab never imports another tab; what one hands another (a call to profile, an access problem) goes through `features/handoff.ts`, and only `features/registry.ts` imports the tabs (`npm run check:imports`).
@@ -102,7 +106,20 @@ An MV3 extension runs in several contexts, each with its own APIs. Each is a Typ
 extension against an isolated in-memory HTTP fixture, not a real database. Run `npm run build && npm run test:browser`.
 Puppeteer needs Chrome for Testing; `PUPPETEER_EXECUTABLE_PATH` can select an existing compatible binary. It uses a
 fresh temporary browser profile, checks RPC pending lifecycle, Code history, Record comparison and Perf drilldown,
-and never sends calls to a user Odoo instance. `tools/screenshots.mjs` uses a throwaway Odoo; `tools/intro.mjs` needs none (the film is drawn).
+and never sends calls to a user Odoo instance. Still images and film source footage are captured separately on the throwaway Sales demo.
+
+### Product film
+
+The website film follows a real browser session on the demo order S00007. `tools/record-intro.mjs` loads the built extension in fresh Chrome and records the compositor's changed frames, timestamps, mouse path and the locations of controls and results. `tools/film/live.js` remaps that timeline to 39 bars of **Inside Job** at 144 BPM. It draws the cursor from recorded input and sends the same click cues to the audio mixer. One beat = 25 master frames. No customer data or server is required for playback.
+
+The camera moves in twice: to read the field condition and to locate the repeated query in Python. The `shots` intervals lock the framing while results are visible; only the gaps interpolate. The `linger` markers extend settled frames without slowing the whole take. When replacing a recording, check the timing of the Security scroll and the first complete full-screen repaint against the highlight and cut.
+
+Use a Chrome build with WebGL 2 and H.264 WebCodecs, and FFmpeg on PATH. Run from the repository root:
+
+- Capture only on a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`. It may enable profiling for five minutes. It simulates a group, discards it, checks the dry-run mode before running Python, then verifies the saved total. Run `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo` (adjust the port for your demo). Use a fresh directory. Raw tracks are local and ignored by Git.
+- Re-render offline with `npm run intro -- --preview` (720p30), or add `--stills 2.5,9.12,16.2,25,33.7,38.4,43`. Override the input with `--take <directory>` and working folder with `--out <directory>`. Inspect the recording and captions before publishing: database timing, the profiler prompt and the actual repeated SQL may change from take to take. `--storyboard` selects the previous screenshot-based animation instead.
+- `npm run intro -- --uncut` writes a separate silent 1080p30 `odoo-screen-recording.mp4` at the original speed in the work directory. This retains the recorded cursor path without music, captions or camera moves. Use separate work directories for concurrent exports.
+- `npm run intro` renders 3,900 frames and updates the website video and poster plus the ignored 1440p60 master in `store/`. The site’s ten languages share the same video. The GitHub attachment in the README is uploaded separately.
 
 ### Debug workflow state
 

@@ -1,87 +1,119 @@
-// npm run intro: the intro film, a motion piece drawn in tools/intro.html (no Odoo, no screen recording): rendered frame
-// by frame in Chrome, set to its song (window.SONG; without one, scored on its cues by tools/score.mjs), then ffmpeg encodes website/intro.mp4 (1080p60), its poster
-// website/intro-poster.jpg and store/odoo-debug-intro.mp4 (1440p60 master, not committed).
-//   node tools/intro.mjs --stills 4,12.5   only those instants, as PNGs, and the score, in the temp folder (to check an edit)
-import { spawn, spawnSync, execFileSync } from 'node:child_process';
+// npm run intro: deterministic 60fps master, lighter web cut and poster. Only local, demo-data captures.
+// --stills 2,6.5,20  •  --width 1280 --preview  •  --out /path (work files and previews).
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { join, extname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { mkdir, writeFile, readFile, appendFile, copyFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer';
-import { score } from './score.mjs';
+import { soundtrack } from './intro-sound.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
-const OUT = join(tmpdir(), 'odoo-debug-intro'); // stills, picture.mp4, score.wav
-await mkdir(OUT, { recursive: true });
-
-// tools/intro.html loads the panel's icons (src/ui/panel.css) over http
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
-const server = createServer(async (req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  try {
-    const body = await readFile(join(ROOT, p));
-    res.writeHead(200, { 'Content-Type': TYPES[extname(p)] || 'application/octet-stream' }).end(body);
-  } catch { res.writeHead(404).end(); }
-}).listen(0);
-const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
-const W = 2560, FPS = 60;
-const browser = await puppeteer.launch({ args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
-const page = await browser.newPage();
-page.on('pageerror', (e) => console.error('stage:', e.message));
-await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: W / 1920 });
-await page.goto(`http://localhost:${server.address().port}/tools/intro.html`);
-await page.waitForFunction(() => window.ready, { timeout: 60_000 });
-const { duration, posterAt, cues, song } = await page.evaluate(() => ({ duration: window.DURATION, posterAt: window.POSTER_AT, cues: window.MUSIC, song: window.SONG }));
-const only = arg('--stills')?.split(',').map(Number);
-if (only) {
-  console.log(`duration ${duration.toFixed(2)} s, poster at ${posterAt.toFixed(2)} s, ${song ? song.file : `${cues.sfx.length} sound cues`}`);
-  if (!song) await writeFile(join(OUT, 'score.wav'), score(cues)); // to hear the edit too
-  for (const t of only) {
-    await page.evaluate((t) => window.renderAt(t), t);
-    await writeFile(join(OUT, `still-${t}.png`), await page.screenshot());
-    console.log(join(OUT, `still-${t}.png`));
+const root=fileURLToPath(new URL('..',import.meta.url));
+const arg=k=>process.argv.includes(k)?process.argv[process.argv.indexOf(k)+1]:null;
+const out=arg('--out')||join(tmpdir(),'odoo-debug-intro');
+const take=process.argv.includes('--storyboard')?null:arg('--take')||join(root,'store','intro-take');
+const track=take?JSON.parse(await readFile(join(take,'track.json'),'utf8')):null;
+if(track&&!track.marks.end)throw Error('Incomplete browser take: record through the final return to the order.');
+const rushes=process.argv.includes('--uncut');
+if(rushes&&!track)throw Error('--uncut requires a browser recording');
+const preview=rushes||process.argv.includes('--preview'),stills=arg('--stills');
+const fps=preview?30:60;
+const width=+(arg('--width')||(rushes?1920:preview?1280:2560));
+const h264=join(out,'reveal.h264'),audio=join(out,'reveal.wav');
+await mkdir(out,{recursive:true});
+if(!stills)await writeFile(h264,'');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png'};
+const server=createServer(async(req,res)=>{
+  const path=new URL(req.url,'http://localhost').pathname;
+  try{
+    if(track&&path==='/track.json')return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(track));
+    const match=path.match(/^\/live\/(\d+)\.jpg$/);
+    if(track&&match&&Number(match[1])<track.frames.length){
+      const frame=await readFile(join(take,match[1]+'.jpg'));
+      return res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'no-store'}).end(frame);
+    }
+    if(path==='/stream'&&req.method==='POST'&&!stills&&req.headers.origin===origin){
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);
+      await appendFile(h264,Buffer.concat(chunks));res.end();return;
+    }
+    if(!/^\/(tools\/(intro\.html|film\/(record\.png|[\w-]+\.js))|website\/screenshots\/[\w-]+\.png|src\/ui\/panel\.css)$/.test(path))return res.writeHead(404).end();
+    const data=await readFile(join(root,path));
+    res.writeHead(200,{'Content-Type':types[extname(path)]}).end(data);
+  }catch(e){console.error(e);res.writeHead(500).end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const origin='http://127.0.0.1:'+server.address().port;
+let browser,film;
+try{
+  browser=await puppeteer.launch({pipe:true,protocolTimeout:900000,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--disable-background-timer-throttling']});
+  const page=await browser.newPage();
+  let error;
+  page.on('pageerror',e=>{error=e;console.error(e.stack)});
+  page.on('console',m=>{if(m.type()==='log')console.log(m.text())});
+  await page.goto(origin+'/tools/intro.html?w='+width+(track?'&live':'')+(rushes?'&uncut':''));
+  if(error)throw error;
+  await page.waitForFunction(()=>window.ready,{timeout:15000});
+  film=await page.evaluate(()=>({duration:window.DURATION,poster:window.POSTER_AT,events:window.clicks}));
+  for(const t of stills?stills.split(',').map(Number):[film.poster]){
+    const data=await page.evaluate(async t=>{await window.renderAt(t);return document.querySelector('canvas').toDataURL('image/png').split(',')[1]},t);
+    await writeFile(join(out,'still-'+t+'.png'),Buffer.from(data,'base64'));
+    console.log('Still at '+t+'s in '+out);
   }
-} else {
-  await mkdir(join(ROOT, 'store'), { recursive: true });
-  const master = join(ROOT, 'store', 'odoo-debug-intro.mp4'), picture = join(OUT, 'picture.mp4'), music = join(OUT, 'score.wav');
-  const web = join(ROOT, 'website', 'intro.mp4'), poster = join(ROOT, 'website', 'intro-poster.jpg');
-  if (!song) await writeFile(music, score(cues));
-  else { // the song's parts joined (a 30 ms crossfade ending just before the bar's downbeat), faded out under the last
-    // two seconds, brought to -14 LUFS by a plain gain (a limiter at -1.5 dB only trims the highest peaks: AAC adds about 1 dB to them)
-    const D = .03, LEAD = .03, graph = [], cut = join(OUT, 'cut.wav');
-    let last;
-    song.parts.forEach(([a, b], i) => {
-      const from = a - (i ? LEAD + D / 2 : 0), to = b ? b - LEAD + D / 2 : from + duration;
-      graph.push(`[s${i}]atrim=${from}:${to},asetpts=PTS-STARTPTS[p${i}]`);
-      if (i) graph.push(`[${last}][p${i}]acrossfade=d=${D}:c1=tri:c2=tri[x${i}]`);
-      last = i ? `x${i}` : 'p0';
-    });
-    graph.unshift(`[0:a]asplit=${song.parts.length}${song.parts.map((_, i) => `[s${i}]`).join('')}`);
-    graph.push(`[${last}]atrim=0:${duration},afade=t=in:d=0.01,afade=t=out:st=${duration - 2}:d=2[cut]`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(ROOT, song.file), '-filter_complex', graph.join(';'), '-map', '[cut]', '-c:a', 'pcm_f32le', cut]);
-    const said = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', cut, '-af', 'ebur128', '-f', 'null', '-']).stderr.toString(); // ebur128 reports on stderr
-    const gain = -14 - Number(said.slice(said.lastIndexOf('Integrated loudness')).match(/I:\s+(-?[\d.]+) LUFS/)[1]);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', cut, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:level=disabled`, '-ar', '48000', music]);
+  if(!stills){
+    if(!rushes){
+      const wav=soundtrack(film.events);
+      const seconds=wav.readUInt32LE(40)/wav.readUInt32LE(28);
+      if(Math.abs(seconds-film.duration)>1/fps)throw Error('Audio and film duration differ: '+seconds+' vs '+film.duration);
+      await writeFile(audio,wav);
+    }
+    await page.evaluate(async fps=>{
+      const canvas=document.querySelector('canvas');
+      const config={codec:'avc1.640034',width:canvas.width,height:canvas.height,framerate:fps,bitrate:canvas.width>=1920?66000000:12000000,latencyMode:'realtime',avc:{format:'annexb'}};
+      if(!(await VideoEncoder.isConfigSupported(config)).supported)throw Error('This Chrome build needs H.264 WebCodecs');
+      let buffers=[],count=0,failure;
+      const encoder=new VideoEncoder({output:c=>{const b=new Uint8Array(c.byteLength);c.copyTo(b);buffers.push(b);count++},error:e=>{failure=e}});
+      encoder.configure(config);
+      const n=Math.round(window.DURATION*fps),start=performance.now();
+      for(let i=0;i<n;i++){
+        if(failure)throw failure;
+        await window.renderAt(i/fps);
+        const frame=new VideoFrame(canvas,{timestamp:Math.round(1e6*i/fps),duration:Math.round(1e6/fps)});
+        encoder.encode(frame,{keyFrame:i%(fps*2)===0});frame.close();
+        if(encoder.encodeQueueSize>3)await new Promise(r=>encoder.addEventListener('dequeue',r,{once:true}));
+        if((i+1)%fps===0||i===n-1){
+          await encoder.flush();
+          const result=await fetch('/stream',{method:'POST',body:new Blob(buffers)});
+          if(!result.ok)throw Error('Writing video stream failed');
+          buffers=[];
+          console.log((i+1)+' / '+n+' frames · '+((performance.now()-start)/1000).toFixed(1)+'s');
+        }
+      }
+      encoder.close();
+      if(count!==n)throw Error('Encoder dropped frames: '+count+'/'+n);
+    },fps);
   }
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', picture], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const n = Math.round(duration * FPS), t0 = Date.now();
-  for (let i = 0; i < n; i++) {
-    await page.evaluate((t) => window.renderAt(t), i / FPS);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 94, optimizeForSpeed: true });
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-    if (i % FPS === 0) process.stdout.write(`\r${i}/${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}finally{if(browser)await browser.close();server.close()}
+if(!stills){
+  const ff=(...args)=>execFileSync('ffmpeg',['-v','error','-y',...args],{stdio:'inherit'});
+  if(rushes){
+    const plain=join(out,'odoo-screen-recording.mp4');
+    ff('-r',String(fps),'-i',h264,'-an','-pix_fmt','yuv420p','-c:v','libx264','-preset','fast','-crf','17','-movflags','+faststart',plain);
+    console.log(plain);
+    process.exit(0);
   }
-  ff.stdin.end();
-  await new Promise((r) => ff.on('close', r));
-  const enc = (...a) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...a], { stdio: 'inherit' });
-  enc('-i', picture, '-i', music, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', ...(song ? [] : ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11']), '-ar', '48000',
-    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', master);
-  console.log(`\n${master} (${duration.toFixed(1)} s)`);
-  enc('-i', master, '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', web);
-  enc('-ss', String(posterAt), '-i', web, '-frames:v', '1', '-q:v', '3', poster);
-  console.log('website/intro.mp4, website/intro-poster.jpg');
+  const master=join(out,preview?'preview.mp4':'master.mp4');
+  ff('-r',String(fps),'-i',h264,'-i',audio,'-map','0:v','-map','1:a','-c:v','copy',
+    '-af','volume=-2.7dB','-ar','48000','-c:a','aac','-b:a','256k',
+    '-metadata','title=Odoo Debug — '+(track?'On the order':'Beyond the toggle'),'-movflags','+faststart',master);
+  if(!preview){
+    const web=join(out,'intro.mp4'),poster=join(out,'intro-poster.jpg');
+    console.log('Encoding 1080p website copy…');
+    ff('-i',master,'-vf','scale=1920:1080:flags=lanczos','-pix_fmt','yuv420p','-c:v','libx264','-preset','slow','-crf','23','-c:a','copy','-movflags','+faststart',web);
+    ff('-i',join(out,'still-'+film.poster+'.png'),'-vf','scale=1920:1080:flags=lanczos','-frames:v','1','-q:v','2',poster);
+    await mkdir(join(root,'store'),{recursive:true});
+    await copyFile(master,join(root,'store','odoo-debug-intro.mp4'));
+    for(const f of ['intro.mp4','intro-poster.jpg'])await copyFile(join(out,f),join(root,'website',f));
+  }
+  console.log(master);
 }
-await browser.close();
-server.close();
