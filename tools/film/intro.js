@@ -37,12 +37,12 @@ import { nine, end } from './intro-close.js';
 export const bars = [0, 1, 5, 6, 7, 2, 3, 4, 8, 11, 14, 15, 18, 20, 21, 26, 27, 28, 29];
 export const duration = bars.length * 5 / 3, poster = 30.6;
 
-const covered = (t) => { if (t < when(16)) dryRun(t); else begin(t, { flat: grounds.deep.ground }); nine(t); };
+const covered = (t) => { if (t < when(16)) dryRun(t); else begin(grounds.deep.ground); nine(t); };
 const scenes = [
   [when(0), refuses], [when(2), shutOut], [when(3), slow], [when(3, 12), sends], [when(5), turn], [when(6) + .16, panelOpens],
   [when(7), condition], [when(8), security], [when(10), perf], [when(12), dryRun], [when(15) - .05, covered], [when(17), end],
 ];
 export function render(t) {
   scenes.findLast(([from]) => t >= from - 1e-6)[1](t);
-  finish({ clean: true });
+  finish();
 }

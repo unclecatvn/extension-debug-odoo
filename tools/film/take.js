@@ -68,7 +68,7 @@ function onto(v, X, Y) {
 const EDGE = 4;
 export function screen(gate, v, line, shadow = 0) {
   const w = v.w / v.s / W, h = v.h / v.s / H, how = { ...tilt(v), z: v.z };
-  put({ ...gate, w: v.w, h: v.h, region: [v.cx / W - w / 2, v.cy / H - h / 2, w, h] }, v.x, v.y, { ...how, mat: 0, r: 22, shadow });
+  put({ ...gate, w: v.w, h: v.h, region: [v.cx / W - w / 2, v.cy / H - h / 2, w, h] }, v.x, v.y, { ...how, r: 22, shadow });
   // The plane's own edge is not antialiased: this line covers it.
   const W2 = 1920 + EDGE * 4, H2 = 1300, w2 = v.w + EDGE * 2, h2 = v.h + EDGE * 2;
   const edge = art('edge', W2, H2, (g) => box(g, EDGE, EDGE, v.w, v.h, 22, null, line, EDGE), 1.4, true);

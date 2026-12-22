@@ -78,9 +78,10 @@ assets/                        sources of static files (icon.svg → static/icon
 scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n, website (run by Node as .ts)
 website/                       the landing page, its guide and live demo (pages, sections, shared, i18n, demo), built into website/dist by scripts/website.ts; see website/README.md
 tools/                         offline media tooling, not bundled into the extension
-  film/                        WebGL 2 stage, captured footage player and seekable 65-second timeline (intro.html)
+  film.mjs, film.html          renders the films ("Films" below)
+  film/                        the films and what draws them
+  intro-sound.mjs              the intro's score, synthesised
   record-intro.mjs             Chrome screencast and pointer track on the disposable Sales demo
-  intro.mjs, intro-sound.mjs   Chrome/WebCodecs + FFmpeg render and original 48 kHz stereo music and effects
   screenshots.mjs              screenshots against the throwaway Odoo (compose.yml, odoo.mjs)
 ```
 

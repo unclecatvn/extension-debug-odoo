@@ -37,7 +37,7 @@ export function nine(t) {
 
 const press = when(17, 14);
 export function end(t) {
-  begin(t, { flat: flood.ground });
+  begin(flood.ground);
   const given = t >= press, land = 1 - out(t, when(17), when(17, 2));
   put(logo(), 195, 175, { s: 170 / 512 * (1 + .25 * land) });
   say(t, 'Odoo Debug', 310, 172, 100, flood.ink, { weight: 700 });

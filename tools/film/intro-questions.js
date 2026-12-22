@@ -9,7 +9,7 @@ const DOOR = { x: 1630, w: 640, h: 1240 };
 
 const clicks = [when(0, 4), when(0, 9), when(1, 4), when(1, 6), when(1, 8)];
 export function refuses(t) {
-  begin(t, { flat: flood.ground });
+  begin(flood.ground);
   const down = inOut(t, .46, .72), leave = inOut(t, when(1, 11), when(1, 14)), jolt = knocks(t, clicks);
   const morph = inOut(t, when(1, 12), when(2));
   const words = { y: -760 * leave };
@@ -30,7 +30,7 @@ export function refuses(t) {
 
 const rams = [when(2, 4), when(2, 9), when(2, 12)];
 export function shutOut(t) {
-  begin(t, { flat: deep.ground });
+  begin(deep.ground);
   const jolt = knocks(t, rams, 11), swallow = inOut(t, when(2, 13.4), when(3));
   say(t, "Why can't", 110, 230, 270, deep.ink, { punch: when(2) });
   say(t, 'Marc', 110, 520, 270, deep.ink, { punch: when(2, 2) });
@@ -49,7 +49,7 @@ export function shutOut(t) {
 }
 
 export function slow(t) {
-  begin(t, { flat: page.ground });
+  begin(page.ground);
   const from = when(3), drag = 1 - out(t, from, from + 1.9);
   say(t, 'Why is it', 110, 190, 190, page.ink);
   // The o is a spinner that sticks at every beat.
@@ -72,7 +72,7 @@ const STOP = when(4, 10);
 
 /** The requests rush by; the questions pile up on them; at the stop every row falls into one line. */
 export function sends(t) {
-  begin(t, { flat: night.ground });
+  begin(night.ground);
   const from = when(3, 12), shut = out(t, STOP, STOP + .2);
   layer('sends', (g) => {
     g.translate(960, 540); g.rotate(-.13 * (1 - shut));

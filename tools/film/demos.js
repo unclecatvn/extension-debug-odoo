@@ -39,7 +39,7 @@ const clips = {
     duration: 9.6, poster: 7, rest: still('start', 10),
     now: edit([0, .1, 'start', 0, 10], [1.8, 2.9, 'customer', -700, 120], [3.05, 3.6, 'readonly', -400, 0]),
     async draw(t, now) {
-      begin(t, { flat: page.ground });
+      begin(page.ground);
       const lying = { x: 1500, y: 1130, w: 1920, h: 1080, cx: 480, cy: 300, s: 2, rx: 56, rz: -22, z: -500 };
       const v = move(t, lying, [1.2, 2.05, { x: 960, y: 540, cx: 418, cy: 330, s: 2.3, rx: 0, rz: 0, z: 0 }],
         [3.2, 4.1, { x: 1400, w: 978, h: 1120, cx: 1166, cy: 500, s: 2.35 }], [8.3, 9.1, { y: -900, rx: -40, rz: 10 }]);
@@ -62,7 +62,7 @@ const clips = {
     now: edit([1.4, 2.7, 'marc', -500, 8], [2.8, 3.3, 'marc', 400, 500], [3.3, 3.9, 'marc', 500, 1700],
       [6.1, 6.5, 'denied', 780, 1240], [6.5, 7.45, 'try', -700, 10], [7.7, 7.8, 'rights', 1346, 1360]),
     async draw(t, now) {
-      begin(t, { flat: deep.ground });
+      begin(deep.ground);
       const v = move(t, { x: 560, y: 540, w: 978, h: 1010, cx: 1166, cy: 330, s: 2.35, ry: -9 }, [3.2, 4, { cy: 510 }]);
       if (t > 1.2 && t < 10.85) {
         screen(await live(now.id), v, deep.rule);
@@ -92,7 +92,7 @@ const clips = {
     duration: 10, poster: 7.9,
     now: edit([1.3, 2.7, 'webread', -640, 60], [2.75, 2.85, 'webread', 130, 140], [5.3, 6.3, 'send', -500, 20], [6.5, 6.6, 'answer', 0, 10]),
     async draw(t, now) {
-      begin(t, { flat: flood.ground });
+      begin(flood.ground);
       const slope = -4.5, rise = Math.tan(slope * Math.PI / 180), leave = inOut(t, 8.6, 9.6) * 3300;
       const along = (picture, x, y, k = 0) => put(picture, x + k, y + rise * (x + k - 960), { rz: slope }); // k px further up the slope
       const lane = (color) => board('lane' + color, 2300, 184, color);
@@ -121,7 +121,7 @@ const clips = {
     duration: 9.4, poster: 6.6,
     now: edit([1.4, 2.6, 'profile', -500, 30], [2.75, 2.85, 'diagnosis', 4, 10]),
     async draw(t, now) {
-      begin(t, { flat: night.ground });
+      begin(night.ground);
       const v = move(t, { x: 960, y: -640, w: 1206, h: 1010, cx: 1166, cy: 447, s: 2.9 }, [1.25, 2.05, { y: 540 }],
         [4, 4.75, { y: 810, h: 480, cy: 540 }], [8.2, 8.9, { y: 1500 }]);
       const away = inOut(t, 8.2, 8.9), down = away * 1100, same = 18 * at(t, 4.7, 5.8);
@@ -146,7 +146,7 @@ const clips = {
     duration: 10.6, poster: 7.6, rest: still('editor', 30),
     now: edit([1.4, 3.9, 'editor', 30, 3300], [3.9, 4.7, 'run', -430, 20], [4.85, 4.95, 'discount', 0, 10]),
     async draw(t, now) {
-      begin(t, { flat: flood.ground });
+      begin(flood.ground);
       put(ask('Code', ['What would', 'this change do?'], 110, 110, 258, onFill), 960, 540 - travel(t, 1.2, 1.9, 10.6) * 760);
       slab(0, 710, 1920, 370, deep.ground);
       const pane = { x: 720, y: 1150, w: 1080, h: 760, cx: 1166, cy: 310, s: 2.6, rx: 24, rz: -5 };
@@ -173,7 +173,7 @@ const clips = {
     duration: 10.6, poster: 8.4, wide: still('escape', 34),
     now: edit([1.6, 3.3, 'filter', -300, 2200], [3.3, 4, 'total', -420, 30], [4.1, 4.3, 'details', -260, 0]),
     async draw(t, now) {
-      begin(t, { flat: page.ground });
+      begin(page.ground);
       const leave = inOut(t, 9.2, 10.3) * 1920;
       const v = move(t, { x: 2700, y: 505, w: 1206, h: 900, cx: 1166, cy: 562, s: 2.9 }, [1.2, 2, { x: 960 }], [5.9, 6.7, { x: -960 }]);
       if (t > 1.2 && t < 6.7) {
@@ -208,5 +208,5 @@ const clip = clips[new URLSearchParams(location.search).get('film')];
 export const { duration, poster } = clip;
 export async function render(t) {
   await clip.draw(t, clip.now(t));
-  finish({ clean: true });
+  finish();
 }

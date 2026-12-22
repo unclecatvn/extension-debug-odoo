@@ -22,7 +22,7 @@ export function icon(g,name,x,y,size,col='#fff'){
   }
   g.drawImage(colored.get(k),x-size/2,y-size/2,size,size);
 }
-export const ink='#201b2d',pink='#efadf6',mint='#6efbdd';
+export const ink='#201b2d',mint='#6efbdd';
 export const sans='"Familjen Grotesk", -apple-system, system-ui, sans-serif',mono='ui-monospace, Menlo, monospace';
 export function gradient(g,x,y,X,Y,...cols){
   const a=g.createLinearGradient(x,y,X,Y);cols.forEach((c,i)=>a.addColorStop(i/(cols.length-1),c));return a;
@@ -30,9 +30,6 @@ export function gradient(g,x,y,X,Y,...cols){
 export function box(g,x,y,w,h,r,c,line=null,lw=1){
   g.beginPath();g.roundRect(x,y,w,h,r);if(c){g.fillStyle=c;g.fill()}
   if(line){g.lineWidth=lw;g.strokeStyle=line;g.stroke()}
-}
-export function dot(g,x,y,r,c){
-  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill();
 }
 export function path(g,points,color,width=2){
   g.beginPath();for(const [i,[x,y]] of points.entries())if(!i)g.moveTo(x,y);else g.lineTo(x,y);
@@ -66,14 +63,6 @@ export function pointer(x,y,p){
     g.strokeStyle='#fff';g.lineWidth=7;g.lineJoin='round';g.stroke(shape);
     g.shadowColor='transparent';g.fillStyle='#171320';g.fill(shape);
   },2),x+32*p.s,y+38*p.s,p);
-}
-export function orb(x,y,w,h,c,a=1){
-  const sprite=art('glow'+c,480,480,g=>{
-    const r=g.createRadialGradient(240,240,0,240,240,240);
-    r.addColorStop(0,c);r.addColorStop(.15,c+'92');r.addColorStop(.55,c+'2b');r.addColorStop(1,c+'00');
-    g.fillStyle=r;g.fillRect(0,0,480,480);
-  },1);
-  put({...sprite,w,h},x,y,{a,add:true});
 }
 export function ping(x,y,p,col=mint){
   if(p<=0||p>=1)return;

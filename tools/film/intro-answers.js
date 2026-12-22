@@ -9,7 +9,7 @@ const { flood, page, night } = grounds;
 /** The line of the silence opens to the name; the camera then moves on to the page it works on. */
 export function turn(t) {
   const pan = inOut(t, when(6) - .2, when(6) + .16);
-  begin(t, { flat: night.ground });
+  begin(night.ground);
   const open = out(t, when(5), when(5) + .2);
   layer('open', (g) => {
     const w = mix(260, 1920, out(t, when(5), when(5) + .09)), h = mix(12, 1080, open);
@@ -23,7 +23,7 @@ export function turn(t) {
 
 const pick = when(6, 4);
 export function panelOpens(t) {
-  begin(t, { flat: flood.ground });
+  begin(flood.ground);
   works(t, 0);
 }
 function works(t, shift) {
@@ -62,7 +62,7 @@ function works(t, shift) {
 const meet = when(7, 12);
 const STAGES = [['Quotation', 640], ['Quotation Sent', 860], ['Sales Order', 760]];
 export function condition(t) {
-  begin(t, { flat: page.ground });
+  begin(page.ground);
   const whip = 1 - out(t, when(7), when(7) + .3), run = out(t, when(7, 4), when(7, 8)), hit = out(t, meet, meet + .12);
   say(t, 'Read-only, because', 110, 190, 168, page.ink);
   layer('condition', (g) => {
@@ -98,7 +98,7 @@ const leaf = () => art('leaf', ...LEAF, (g, w, h) => { box(g, 0, 0, w, h, 0, nig
 const stamp = (key, w, h, paint) => art(key, w, h, paint, 2);
 export function security(t) {
   const into = inOut(t, when(9, 11), when(10)), swing = inOut(t, allowed + .02, allowed + .5), k = 1 + .06 * at(t, when(8), when(10)) + 1.1 * into;
-  begin(t, { flat: night.ground });
+  begin(night.ground);
   const cam = (x, y) => [960 + (x - 960) * k, 540 + (y - mix(540, 470, into)) * k];
   const top = SILL - LEAF[1];
   layer('wall', (g) => {
@@ -133,7 +133,7 @@ export function security(t) {
 
 const count = when(11), press = when(11, 9.5);
 export function perf(t) {
-  begin(t, { flat: night.ground });
+  begin(night.ground);
   const grow = out(t, when(10), when(10, 7)), up = inOut(t, when(10, 12), when(11)), squash = inOut(t, press, press + .22);
   const gone = -900 * inOut(t, when(10, 11), when(10, 15));
   if (up < 1) {
@@ -182,7 +182,7 @@ function total(g, from, to, y, col, turnOf) {
 }
 const NUMBER = 590;
 export function dryRun(t) {
-  begin(t, { flat: page.ground });
+  begin(page.ground);
   const lift = 1 - out(t, when(12, 4), when(12, 8)), pull = at(t, when(13, 12), when(14)) ** 2.2, slam = when(14);
   layer('saved', (g) => {
     text(g, 'S00007', 100, 130, 92, page.ink, 700); text(g, 'amount_total', 470, 134, 66, page.soft, 600, mono);
