@@ -12,9 +12,9 @@ The owner: separate the videos, the feature demos and the product intro are diff
 |---|---|---|
 | Question it answers | Why would I want this? | How does this one thing work? |
 | Files | `intro` | `view` `security` `rpc` `perf` `code` `record` |
-| Length | 28 to 32 s | 8 to 15 s each |
+| Length | about a minute | 20 to 22 s each |
 | Made of | motion graphics: type, numbers, shapes; the panel only as large fragments | the recorded session, the real cursor, close up |
-| Sound | the score, cut on its bars | none; loops |
+| Sound | the score, cut on its bars | the score, quieter; loops |
 | Where | the hero's button, the README | the button by the tab's name, in that tab's scene |
 
 ## Look: the website's
@@ -45,10 +45,13 @@ Every value shown is one the recording shows.
 
 `npm run film -- <name>`; `--preview` for 720p30, `--stills 1,2.5` for pictures only. A film is a module that exports `duration`, `poster`, `render(t)` and, for sound, `bars` (the bars of the score to play, in order).
 
-## As built (2026-12-22)
+## Second cut (2026-12-22)
 
-- `intro` 31.7 s, 19 bars, −14.4 LUFS; `view` 9.6 s, `security` 11 s, `rpc` 10 s, `perf` 9.4 s, `code` 10.6 s, `record` 10.6 s. 12 MB in all, against 13 MB for the one film before; each is fetched only when opened.
-- The intro uses the website's figures (10×, 62 ms), the demos those of their recording (18×, 67 ms).
-- Translations, Apps and Menus have no demo: the recorded session does not visit them.
-- Nobody has listened to the intro's re-ordered bars; they were chosen from the score and measured.
-- Shots: `shots/posters.jpg`, `shots/intro.jpg`.
+The owner on the first cut (32 s intro, 10 s demos): too fast, "chưa hình dung được gì"; the page seemed to have one video; then: every video needs music, and the intro must captivate as the product films of the large technology companies do, not look plain and monotonous. What this changes above:
+
+- **Intro, 65 s, 39 bars.** The recorded window and panel are on screen from the first second, as objects in space: a camera that never quite stops, macros, parts lifted off the interface, focus, light, three beats of silence before a hit. Dark lit grounds as well as flat ones. The beat sheet is the comment at the top of `tools/film/intro.js`.
+- **Demos, 20 to 22 s.** The whole Odoo window first, then numbered steps, one thing at a time; the answer still for 3.5 s or more. Each has its own bars of the score, quieter than the intro, and loops with it.
+- **Page.** `#videos`, under the hero, shows all seven at once.
+- From published breakdowns of launch films (Notion, Linear, Figma, Loom, Raycast, Cursor; Apple): about a minute; the product by second 8; one idea and one line a scene; cuts on the music; contrast of pace; a legible end card.
+
+Not known: nobody has listened to the re-ordered bars; they were measured only. Translations, Apps and Menus have no demo: the recorded session does not visit them. Shots: `shots/posters.jpg`, `shots/intro.jpg`.

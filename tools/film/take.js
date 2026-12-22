@@ -56,8 +56,11 @@ export const move = (t, view, ...moves) => moves.reduce((v, [from, to, change]) 
 
 const tilt = ({ rx = 0, ry = 0, rz = 0 }) => ({ rx, ry, rz });
 
+/** The place of a mark, for mark(). The launcher's was recorded without its size: it is 40 px. */
+export const spot = (name, pad = 4) => { const { x, y, w = 40, h = 40 } = marks[name]; return [x, y, w + pad, h + pad]; };
+
 /** Where a CSS pixel of the page is on the artboard: the turns of stage.js's plate. */
-function onto(v, X, Y) {
+export function onto(v, X, Y) {
   const turn = (a, b, deg) => { const r = deg * Math.PI / 180; return [a * Math.cos(r) - b * Math.sin(r), a * Math.sin(r) + b * Math.cos(r)]; };
   const { rx, ry, rz } = tilt(v);
   let x = (X - v.cx) * v.s, y = (Y - v.cy) * v.s, z = 0;

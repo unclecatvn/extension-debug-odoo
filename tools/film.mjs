@@ -22,17 +22,23 @@ const fps = preview ? 30 : 60, width = preview || stills ? 1280 : 2560;
 const h264 = join(out, 'picture.h264'), wav = join(out, 'sound.wav');
 await mkdir(out, { recursive: true });
 
-/** The score's bars in the order the film asks for: 144 BPM, 80,000 frames a bar, 10 ms from one into the next. */
-function sound(bars) {
-  const score = soundtrack(), rate = score.readUInt32LE(24), bar = rate * 5 / 3, fade = rate / 100;
+/** The score's bars in the order the film asks for: 144 BPM, 80,000 frames a bar, 10 ms from one into the next.
+    A demo loops: it has the live mix, without the storyboard's clicks, and its last bar runs into its first.
+    hush: [from, to] seconds without a sound, 20 ms down into each and up out of it. */
+function sound(bars, loop, hush = []) {
+  const score = soundtrack(loop ? [] : undefined), rate = score.readUInt32LE(24), bar = rate * 5 / 3, fade = rate / 100;
   if (score.readUInt16LE(22) !== 2 || score.readUInt16LE(34) !== 16) throw Error('The score is not 16-bit stereo');
   const all = new Int16Array(score.buffer.slice(score.byteOffset + 44, score.byteOffset + score.length)), cut = new Float32Array(bars.length * bar * 2);
   bars.forEach((b, i) => {
     for (let j = 0; j < (bar + fade) * 2; j++) {
-      const f = j >> 1, gain = Math.min(1, i ? f / fade : 1, (bar + fade - f) / fade);
-      if (i * bar * 2 + j < cut.length) cut[i * bar * 2 + j] += gain * (all[b * bar * 2 + j] ?? 0);
+      const f = j >> 1, gain = Math.min(1, i || loop ? f / fade : 1, (bar + fade - f) / fade), to = i * bar * 2 + j;
+      if (loop || to < cut.length) cut[to % cut.length] += gain * (all[b * bar * 2 + j] ?? 0);
     }
   });
+  for (const [from, to] of hush) for (let f = Math.round((from - .02) * rate); f < Math.round((to + .02) * rate); f++) {
+    const gain = Math.min(1, Math.max(0, (from * rate - f) / (rate / 50), (f - to * rate) / (rate / 50)));
+    cut[f * 2] *= gain; cut[f * 2 + 1] *= gain;
+  }
   const head = Buffer.from(score.subarray(0, 44)), data = Buffer.from(Int16Array.from(cut, (x) => Math.max(-32768, Math.min(32767, x))).buffer);
   head.writeUInt32LE(36 + data.length, 4); head.writeUInt32LE(data.length, 40);
   return Buffer.concat([head, data]);
@@ -66,7 +72,7 @@ try {
   page.on('console', (m) => console.log(m.text()));
   await page.goto(`${origin}/tools/film.html?film=${name}&w=${width}`);
   await Promise.race([failed, page.waitForFunction(() => window.ready, { timeout: 30000 })]);
-  film = await page.evaluate(() => ({ duration: window.film.duration, poster: window.film.poster, bars: window.film.bars }));
+  film = await page.evaluate(() => ({ duration: window.film.duration, poster: window.film.poster, bars: window.film.bars, hush: window.film.hush }));
   for (const t of stills ?? [film.poster]) {
     const data = await page.evaluate(async (t) => { await window.film.render(t); return document.querySelector('canvas').toDataURL('image/png').split(',')[1]; }, t);
     await writeFile(join(out, `still-${t}.png`), Buffer.from(data, 'base64'));
@@ -75,7 +81,7 @@ try {
     await writeFile(h264, '');
     if (film.bars) {
       if (Math.abs(film.bars.length * 5 / 3 - film.duration) > 1 / fps) throw Error(`${film.bars.length} bars are not ${film.duration} s`);
-      await writeFile(wav, sound(film.bars));
+      await writeFile(wav, sound(film.bars, name !== 'intro', film.hush));
     }
     await Promise.race([failed, page.evaluate(async (fps) => {
       const canvas = document.querySelector('canvas');
@@ -108,12 +114,13 @@ if (stills) console.log(`${stills.length} stills in ${out}`);
 else {
   const ff = (...args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
   const master = join(out, preview ? 'preview.mp4' : 'master.mp4');
-  ff('-r', String(fps), '-i', h264, ...(film.bars ? ['-i', wav, '-af', 'volume=-2.7dB', '-c:a', 'aac', '-b:a', '192k'] : []), '-c:v', 'copy', '-movflags', '+faststart', master);
+  ff('-r', String(fps), '-i', h264, ...(film.bars ? ['-i', wav, '-af', `volume=${name === 'intro' ? -2.7 : -5.7}dB`, '-c:a', 'aac', '-b:a', '192k'] : []), '-c:v', 'copy', '-movflags', '+faststart', master);
   if (!preview) {
     const web = join(root, 'website', 'public', 'films');
     await mkdir(web, { recursive: true });
     ff('-i', master, '-vf', 'scale=1920:1080:flags=lanczos', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-c:a', 'copy', '-movflags', '+faststart', join(web, name + '.mp4'));
     ff('-i', join(out, `still-${film.poster}.png`), '-vf', 'scale=1920:1080:flags=lanczos', '-frames:v', '1', '-q:v', '3', join(web, name + '.jpg'));
+    ff('-i', join(out, `still-${film.poster}.png`), '-vf', 'scale=640:360:flags=lanczos', '-frames:v', '1', '-q:v', '3', join(web, name + '-small.jpg'));
     if (name === 'intro') await copyFile(master, join(root, 'store', 'odoo-debug-intro.mp4')); // for the README's attachment
   }
   console.log(master);

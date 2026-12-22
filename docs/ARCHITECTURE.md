@@ -112,11 +112,11 @@ and never sends calls to a user Odoo instance. Still images and film source foot
 
 ### Films
 
-Two kinds, planned in `docs/design/film/PLAN.md`: `intro` presents the product (motion graphics, with the score), and `view`, `security`, `rpc`, `perf`, `code`, `record` each show one tab at work (the recorded session, silent, looping). The site's ten languages share them.
+Two kinds, planned in `docs/design/film/PLAN.md`: `intro` presents the product (the recorded page and panel in space, with the score), and `view`, `security`, `rpc`, `perf`, `code`, `record` each show one tab at work (the recorded session, looping, with quieter music). The site's ten languages share them.
 
 - `npm run film -- <name>` renders one, frame by frame, to `website/public/films/<name>.mp4` and its poster `.jpg`; `--preview` (720p30) and `--stills 1,2.5` write to the work folder only (`--out <folder>`). The intro's 1440p60 master also goes to `store/odoo-debug-intro.mp4`: the GitHub attachment in the README is uploaded from it by hand. It needs a Chrome with WebGL 2 and H.264 WebCodecs, FFmpeg on PATH, and Google Fonts for Familjen Grotesk.
 - `tools/film.mjs` serves the page `tools/film.html`, encodes what it draws and cuts the score (`tools/intro-sound.mjs`, 144 BPM, a bar is 5/3 s) in the order of bars the film asks for. `tools/film/intro.js` has the intro's beat sheet; `demos.js` the six demos, on `take.js`, which samples the recording, moves the camera and draws the cursor from the recorded input. `stage.js` is the compositor, `brand.js` the only colours.
-- The demos need the recorded session in `store/intro-take` (`--take <folder>`), ignored by Git. To record another: a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`, `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo`, into a fresh folder. It simulates a group and discards it, enables profiling for five minutes and runs Python as a dry run. The values the demos show in large type (18×, 67 ms, 1,535.40) are the recording's: change them with it.
+- The demos need the recorded session in `store/intro-take` (`--take <folder>`), ignored by Git. To record another: a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`, `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo`, into a fresh folder. It simulates a group and discards it, enables profiling for five minutes and runs Python as a dry run. The values the films show in large type (18×, 1,535.40) are the recording's: change them with it.
 
 ### Debug workflow state
 
