@@ -50,7 +50,7 @@ const url = (lang: string) => (lang === 'en' ? SITE : `${SITE}${lang}/`);
 const LISTS: Record<string, string> = {
   themes: THEME_GROUPS.map((group) => group.map(([id, name]) =>
     `<button type="button" role="menuitemradio" tabindex="-1" value="${id}"><i data-theme="${id}"></i><span${group === site ? ' data-i18n' : ''}>${name}</span></button>`).join('\n')).join('\n<hr>\n'),
-  languages: all.map((l) => `<li role="option" tabindex="-1" data-lang="${l}" lang="${l}">${NAMES[base(l)]}</li>`).join('\n'),
+  languages: all.map((l) => `<button type="button" role="menuitemradio" tabindex="-1" value="${l}" lang="${l}">${NAMES[base(l)]}</button>`).join('\n'),
   alternates: [...['en', ...langs].map((l) => [l, url(l)]), ['x-default', SITE]].map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}">`).join('\n'),
 };
 

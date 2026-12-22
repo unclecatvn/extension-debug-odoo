@@ -1,5 +1,6 @@
 // The top bar of both pages: the narrow page's menu, the theme, what comes from GitHub.
 import { $, $$, root } from './page.js';
+import { menu } from './menu.js';
 
 const bar = $('header');
 const over = bar.matches('.over'); // it lies on the hero, on its ground, until the page moves
@@ -11,51 +12,41 @@ const stick = () => {
 addEventListener('scroll', stick, { passive: true });
 stick();
 
-// The menu, on narrow pages: a link, Escape or a click elsewhere closes it.
-const menu = $('#menu'), nav = $('#navigation');
-const setMenu = (open) => {
-  menu.setAttribute('aria-expanded', open);
+// The links, on narrow pages: a link, Escape or a click elsewhere closes it.
+const burger = $('#menu'), nav = $('#navigation');
+const setLinks = (open) => {
+  burger.setAttribute('aria-expanded', open);
   nav.classList.toggle('open', open);
   if (open) $('a', nav).focus();
 };
-menu.onclick = () => setMenu(!nav.classList.contains('open'));
-nav.onclick = () => setMenu(false);
+burger.onclick = () => setLinks(!nav.classList.contains('open'));
+nav.onclick = () => setLinks(false);
 const closeOutside = (e) => {
-  if (nav.classList.contains('open') && !menu.contains(e.target) && !nav.contains(e.target)) setMenu(false);
+  if (nav.classList.contains('open') && !burger.contains(e.target) && !nav.contains(e.target)) setLinks(false);
 };
 addEventListener('pointerdown', closeOutside);
 addEventListener('focusin', closeOutside);
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setLinks(false); burger.focus(); }
 });
 
 // The theme: the extension's list, kept under one key with the live demo (localStorage.theme, absent: System) and applied
 // in <head>, before paint. A choice made in the extension's popup arrives here as a storage event, and one made here
 // reaches the extension's frames the same way.
-const themes = $('#themes'), choices = $$('button', themes);
+const themes = $('#themes');
+const markTheme = menu(themes, (id) => {
+  applyTheme(id);
+  try { if (id === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', id); } catch {}
+});
 const applyTheme = (id) => {
-  const now = choices.find((b) => b.value === id) ?? choices[0];
-  if (now === choices[0]) delete root.dataset.theme;
-  else root.dataset.theme = now.value;
+  const now = $$('button', themes).some((b) => b.value === id) ? id : 'auto';
+  if (now === 'auto') delete root.dataset.theme;
+  else root.dataset.theme = now;
   $('meta[name="theme-color"]').content = getComputedStyle(root).backgroundColor; // the browser's own bar
-  for (const b of choices) b.setAttribute('aria-checked', b === now);
+  markTheme(now);
 };
 applyTheme(root.dataset.theme);
 addEventListener('storage', (e) => { if (e.key === 'theme' || e.key === null) applyTheme(e.newValue); });
-themes.onclick = (e) => {
-  const id = e.target.closest('button')?.value;
-  if (!id) return;
-  applyTheme(id);
-  try { if (id === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', id); } catch {}
-  themes.hidePopover();
-};
-themes.addEventListener('toggle', (e) => { if (e.newState === 'open') choices.find((b) => b.ariaChecked === 'true').focus(); });
-themes.onkeydown = (e) => {
-  const i = choices.indexOf(document.activeElement), last = choices.length - 1;
-  const to = { ArrowDown: i === last ? 0 : i + 1, ArrowUp: i ? i - 1 : last, Home: 0, End: last }[e.key];
-  if (to !== undefined) { e.preventDefault(); choices[to].focus(); }
-  else if (e.key === 'Tab') themes.hidePopover(); // back on its button, from where Tab goes on
-};
 
 // The star count and the release's number come from GitHub. Their links work without them.
 const github = (path) => fetch('https://api.github.com/repos/unclecatvn/extension-debug-odoo' + path)
