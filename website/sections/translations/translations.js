@@ -1,9 +1,9 @@
 import { $, $$, calm } from '../../shared/page.js';
-import { playWhenSeen, whileSeen } from '../../shared/scene.js';
+import { whileSeen } from '../../shared/scene.js';
 
 // Translations: each letter leaves upwards, the next word's come from below, left to right by place, so that the two
 // never cross. Arabic letters join: that word moves whole.
-const part = $('#tab-translations'), box = $('.word', part), words = [...box.children], codes = $$('.langs button', part);
+const part = $('.s-translations'), box = $('.word', part), words = [...box.children], codes = $$('.langs button', part);
 let now = 0, pass, left = words.length;
 for (const w of words) if (w.lang !== 'ar') w.innerHTML = w.textContent.split(' ').map((s) => `<span>${[...s].map((c) => `<i>${c}</i>`).join('')}</span>`).join(' ');
 const roll = (word, from, to, fill) => {
@@ -28,12 +28,11 @@ codes.forEach((c, i) => {
   c.setAttribute('aria-label', `${c.textContent}: ${words[i].textContent.trim()}`);
   c.onclick = () => { left = 0; clearInterval(pass); show(i); };
 });
-// Once through the ten languages, while on screen, then rest on the first. A click ends it.
+// Once through the ten languages, while on screen, then rest on the first; it waits while another tab is open. A click ends it.
 part.addEventListener('seen', () => {
   roll(words[0], 1, 0, 'backwards').catch(() => {});
   whileSeen(box, (on) => {
     clearInterval(pass);
-    if (on && left) pass = setInterval(() => { show((now + 1) % words.length); if (!--left) clearInterval(pass); }, 1700);
+    if (on && left) pass = setInterval(() => { if (!part.matches('.on')) return; show((now + 1) % words.length); if (!--left) clearInterval(pass); }, 1700);
   });
 });
-playWhenSeen(part, box, .6);

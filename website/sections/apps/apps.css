@@ -1,47 +1,39 @@
-/* Apps */
-.s-trio #tab-apps { grid-area: 2 / 2 / 4 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: calc(40 * var(--z)); padding: calc(60 * var(--z)) calc(40 * var(--z)) calc(48 * var(--z)); padding-inline-end: calc(40 * var(--z) + var(--over)); background: #0c463c; color: #fff; }
-.s-trio .tree { display: block; width: 100%; overflow: visible; }
-.s-trio .tree path { fill: none; stroke: var(--fill); stroke-width: 6; }
-.s-trio .tree .trunk { stroke-width: 18; }
-.s-trio .tree .two { stroke-width: 9; }
-.s-trio .tree .twig path { stroke-width: 3; }
-.s-trio .tree circle { fill: #0c463c; stroke: var(--fill); stroke-width: 3; }
-.s-trio .tree .hub circle { stroke-width: 6; }
-.s-trio .tree .auto path { stroke: var(--amber); stroke-width: 4; stroke-dasharray: 5 4; }
-.s-trio .tree .auto circle { stroke: var(--amber); }
-.s-trio .tree text { fill: #fff; font-size: 13.5px; }
-.s-trio .tree .auto text { fill: var(--amber); }
-.s-trio .tree .hub text { font-size: 18px; font-weight: 700; }
-.s-trio .tree .root rect { fill: var(--fill); }
-.s-trio .tree .root text { fill: var(--on-fill); font-size: 43px; font-weight: 700; letter-spacing: -.02em; }
-.s-trio .tree .sum text { fill: var(--fill); font: 600 15px var(--sans); }
-.s-trio .tree .auto.sum text { fill: var(--amber); }
-.s-trio .tree .sum .n { font-size: 92px; letter-spacing: -.04em; }
-/* Narrower: a face of the drum has its name over its model */
-@media (max-width: 1200px) {
-  .s-trio #tab-apps { padding-inline: 28px; }
-}
-/* one part under the other */
-@media (max-width: 1000px) {
-  .s-trio #tab-apps { flex-direction: row; align-items: end; padding: 64px var(--side); }
-  .s-trio #tab-apps > * { flex: 1 1 0; min-width: 0; }
-  .s-trio #tab-apps .text { align-self: start; }
-  .s-trio #tab-apps .tree { flex-grow: 1.3; }
-}
-/* and the word on two lines. */
-@media (max-width: 600px) {
-  .s-trio #tab-apps { display: block; padding-block: 60px 48px; }
-  .s-trio .tree { margin-top: 36px; }
+/* Apps: the module is the ground, as wide as the screen, and what comes with it a tree that grows out of it. */
+.s-apps { grid-template: auto 1fr auto / minmax(0, 1fr) auto; }
+.s-apps .sums { display: flex; align-self: end; justify-self: start; gap: calc(56 * var(--u)); padding: calc(28 * var(--u)) 0 calc(36 * var(--u)); margin-inline: var(--side); }
+.s-apps .sums p { display: flex; align-items: end; gap: .7em; font-size: max(16px, 19 * var(--u)); font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.s-apps .sums b { min-width: .58em; font-size: 9em; font-weight: 650; line-height: .74; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.s-apps .sums .new b { color: var(--hi); }
+.s-apps .sums .auto b { color: var(--soft); }
+.s-apps .root { grid-column: 1 / -1; padding: calc(20 * var(--u)) var(--side); background: var(--fill); color: var(--on-fill); }
+.s-apps .root code { font-size: max(38px, 54 * var(--u)); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.s-apps .tree { grid-area: 1 / 2 / 3 / 3; align-self: end; display: block; height: calc(596 * var(--u)); margin-right: var(--side); overflow: visible; }
+.s-apps:dir(rtl) .tree { margin: 0 0 0 var(--side); }
+.s-apps .tree path { fill: none; stroke: var(--fill); stroke-width: 6; }
+.s-apps .tree .trunk { stroke-width: 18; }
+.s-apps .tree .two { stroke-width: 9; }
+.s-apps .tree .twig path { stroke-width: 3; }
+.s-apps .tree circle { fill: var(--ground); stroke: var(--hi); stroke-width: 3; }
+.s-apps .tree .hub circle { stroke-width: 6; }
+.s-apps .tree .auto path { stroke: var(--soft); stroke-width: 3; stroke-dasharray: 5 4; }
+.s-apps .tree .auto circle { stroke: var(--soft); }
+.s-apps .tree text { fill: currentColor; font: 13.5px var(--mono); }
+.s-apps .tree .hub text { font-size: 18px; font-weight: 700; }
+@media (max-width: 1100px) {
+  .s-apps { grid-template: none / minmax(0, 1fr); }
+  .s-apps .tree, .s-apps:dir(rtl) .tree { grid-area: auto; justify-self: center; width: min(100% - 2 * var(--side), 520px); height: auto; margin: 0; }
+  .s-apps .sums { gap: 28px; padding-block: 32px; }
+  .s-apps .sums b { font-size: 6em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .s-trio :is(.wait, .seen) .tree path { animation: trio-draw .5s var(--ease) var(--d) backwards; }
-  .s-trio :is(.wait, .seen) .tree .trunk { --d: .25s; animation-duration: 1s; animation-timing-function: ease-in-out; }
-  .s-trio :is(.wait, .seen) .tree .two { --d: 1.3s; animation-duration: .5s; }
-  .s-trio :is(.wait, .seen) .tree .auto path { animation-name: trio-dash; }
-  .s-trio :is(.wait, .seen) .tree circle { transform-box: fill-box; transform-origin: center; animation: trio-dot .3s var(--ease) calc(var(--d) + .3s) backwards; }
-  .s-trio :is(.wait, .seen) .tree g[style] text { animation: trio-show .3s calc(var(--d) + .35s) backwards; }
+  .s-apps .tree path { animation: apps-draw .5s var(--ease) var(--d) backwards; }
+  .s-apps .tree .trunk { --d: .25s; animation-duration: 1s; animation-timing-function: ease-in-out; }
+  .s-apps .tree .two { --d: 1.3s; animation-duration: .5s; }
+  .s-apps .tree .auto path { animation-name: apps-dash; }
+  .s-apps .tree circle { transform-box: fill-box; transform-origin: center; animation: apps-dot .3s var(--ease) calc(var(--d) + .3s) backwards; }
+  .s-apps .tree text { animation: apps-show .3s calc(var(--d) + .35s) backwards; }
 }
-@keyframes trio-dot { from { transform: scale(0); } }
-@keyframes trio-show { from { opacity: 0; } }
-@keyframes trio-dash { from { clip-path: inset(-6px calc(100% + 6px) -6px -6px); } to { clip-path: inset(-6px); } }
-@keyframes trio-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes apps-dot { from { transform: scale(0); } }
+@keyframes apps-show { from { opacity: 0; } }
+@keyframes apps-dash { from { clip-path: inset(-6px calc(100% + 6px) -6px -6px); } to { clip-path: inset(-6px); } }
+@keyframes apps-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }

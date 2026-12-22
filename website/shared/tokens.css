@@ -16,7 +16,7 @@
         --ground, --ink, --soft (second text), --rule (lines), --tint (a quiet surface on it)
         --fill, --on-fill, --fill-up (a button, a lit part; hovered)
         --hi       the accent as text or as a line: reads on this ground, whatever the theme
-        --good, --mid, --bad   a state, never decoration; for marks and large type (3:1), small text stays --ink
+        --good, --bad   a state, never decoration; for marks and large type (3:1), small text stays --ink
       page and alt take turns, deep is the night of Security and Perf, flood is the accent itself: the hero, the closing.
       tests/unit/website/contrast.test.ts measures them all in every theme. */
 :root, [data-ground] {
@@ -24,7 +24,7 @@
   --soft: color-mix(in srgb, var(--t-muted) 80%, var(--t-fg));
   --fill: var(--t-accent); --on-fill: var(--t-on-accent); --fill-up: color-mix(in srgb, var(--fill) 84%, var(--ink));
   --hi: color-mix(in srgb, var(--t-accent) 45%, var(--ink));
-  --good: color-mix(in srgb, var(--t-ok) 60%, var(--ink)); --mid: color-mix(in srgb, var(--t-warn) 60%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 70%, var(--ink));
+  --good: color-mix(in srgb, var(--t-ok) 60%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 70%, var(--ink));
 }
 [data-ground] { background: var(--ground); color: var(--ink); }
 [data-ground="alt"] { --ground: var(--t-bg); --tint: var(--t-surface); }
@@ -34,7 +34,7 @@
   --hi: color-mix(in srgb, var(--t-accent) 60%, var(--ink)); --good: color-mix(in srgb, var(--t-ok) 75%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 72%, var(--ink));
 }
 [data-ground="flood"] {
-  --ground: var(--t-accent); --ink: var(--t-on-accent); --soft: var(--ink); --hi: var(--ink); --good: var(--ink); --mid: var(--ink); --bad: var(--ink);
+  --ground: var(--t-accent); --ink: var(--t-on-accent); --soft: var(--ink); --hi: var(--ink); --good: var(--ink); --bad: var(--ink);
   --rule: color-mix(in srgb, var(--ink) 30%, var(--ground)); --tint: color-mix(in srgb, var(--ink) 6%, var(--ground)); --fill: var(--ink); --on-fill: var(--ground);
 }
 
@@ -57,7 +57,7 @@
   --sans: "Familjen Grotesk", "Familjen fallback", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* the interfaces the pictures draw */
-  --display: min(10.4vw, 60px); --title: clamp(32px, 8.7vw, 40px); --subtitle: 24px; --body: 17px; --small: 15px; --code: 14px;
+  --display: min(10.4vw, 60px); --title: clamp(32px, 8.7vw, 40px); --subtitle: 24px; --body: 17px;
   --margin: clamp(20px, 5.56vw, 80px);
   /* Every full-width part takes this as its inline padding: one shared edge. Content is at most 1280px, more on a very wide screen. */
   --wide: clamp(1280px, 69vw, 1800px);

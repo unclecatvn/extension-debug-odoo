@@ -1,21 +1,39 @@
-/* Three parts that touch: the word runs over both columns, Apps stands from under it to the scene's foot, Menus lies beside it. */
-.s-trio.scene { --over: max(0px, var(--side) - 80 * var(--u)); --apps: calc(max(400px, 446.4 * var(--u)) + var(--over)); display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) var(--apps); height: auto; }
-.s-trio article { position: relative; min-width: 0; }
-.s-trio h3 { font-size: max(34px, 49 * var(--u)); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; }
-.s-trio:is(:lang(ar), :lang(ja), :lang(zh)) h3 { letter-spacing: 0; line-height: 1.2; }
-.s-trio:lang(vi) h3 { line-height: 1.08; }
-.s-trio .say { margin-top: calc(14 * var(--z)); }
-.s-trio .tab { display: inline-block; margin-top: calc(14 * var(--z)); font-size: calc(16 * var(--z)); font-weight: 600; }
-.s-trio code, .s-trio text { font-family: var(--mono); overflow-wrap: normal; white-space: nowrap; }
-.s-trio .view { position: absolute; inset: calc(50% - var(--h) * 2) 0; perspective: calc(var(--r) * 4.5); perspective-origin: 34% 50%; }
-/* Narrower: a face of the drum has its name over its model */
-@media (max-width: 1200px) {
-  .s-trio.scene { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+/* One stage for five tabs of the panel: a row of tabs, one panel at a time. Without scripts, five links and all the panels. */
+/* .panel stays one class strong: each picture sets its own grid over it. */
+.s-tabs { padding-top: calc(28 * var(--z)); }
+.s-tabs .tabs { display: flex; gap: calc(6 * var(--z)); padding-inline: var(--side); border-bottom: 3px solid var(--fill); }
+.s-tabs .tabs a { display: flex; align-items: center; gap: .5em; height: calc(57 * var(--z)); padding-inline: 1.15em; border-radius: 10px 10px 0 0; color: var(--soft); font-size: calc(19 * var(--z)); font-weight: 600; text-decoration: none; }
+.s-tabs .tabs a:hover { background: var(--tint); color: var(--ink); text-decoration: none; }
+.s-tabs .tabs a[aria-selected="true"] { background: var(--fill); color: var(--on-fill); }
+.s-tabs .tabs a:focus-visible { outline-offset: -5px; }
+.s-tabs .tabs [aria-selected="true"]:focus-visible { outline-color: currentColor; }
+.s-tabs .tabs svg { flex: none; width: 1.25em; height: 1.25em; }
+.panels { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.panel { position: relative; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: calc(740 * var(--u)); scroll-margin-top: calc(88 * var(--z)); }
+.panel .ask { padding-block-start: calc(44 * var(--z)); padding-inline-end: calc(32 * var(--u)); }
+.panel code { overflow-wrap: normal; white-space: nowrap; }
+/* The hidden panels keep their size: the stage is as high as the highest, and their scripts can measure. */
+@media (scripting: enabled) {
+  .panel { grid-area: 1 / 1; }
+  .panel:not(.on) { visibility: hidden; }
+  .panel .ask .tab { display: none; } /* the row says it */
 }
-/* one part under the other */
-@media (max-width: 1000px) {
-  .s-trio.scene { display: block; }
+/* Narrow: each panel has its own height. */
+@media (max-width: 1100px) {
+  .panel { min-height: 0; }
+  .panel .ask { padding-inline-end: var(--side); }
+  @media (scripting: enabled) {
+    .panel:not(.on) { position: absolute; inset: 0 0 auto; }
+  }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .s-trio article.wait * { animation-play-state: paused !important; } /* the animation shorthands below would set it running */
+@media (max-width: 600px) {
+  .s-tabs .tabs { justify-content: space-between; gap: 0; }
+  .s-tabs .tabs a { flex-direction: column; justify-content: center; gap: 4px; height: 60px; padding-inline: 7px; font-size: 13px; }
+  .s-tabs .tabs svg { width: 20px; height: 20px; }
 }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .panel:not(.seen) * { animation-play-state: paused !important; } /* a picture waits at its first frame until tabs.js plays it */
+  .panel.on { animation: tabs-in .3s; }
+}
+@keyframes tabs-in { from { opacity: 0; } }
+@keyframes tabs-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

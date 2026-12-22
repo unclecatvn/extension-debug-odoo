@@ -1,20 +1,21 @@
-<section class="scene s-rpc" data-ground="page" data-plays id="tab-rpc">
-  <div class="axis" dir="ltr" aria-hidden="true"><i style="--t:0">0 ms</i><i style="--t:10">10</i><i style="--t:20">20</i><i style="--t:30">30</i><i style="--t:40">40</i><i style="--t:50">50</i><i style="--t:60">60</i></div>
-  <div class="txt">
+<article class="panel s-rpc" id="tab-rpc">
+  <div class="axis" aria-hidden="true"><i style="--t:0">&lrm;0 ms</i><i style="--t:10">10</i><i style="--t:20">20</i><i style="--t:30">30</i><i style="--t:40">40</i><i style="--t:50">50</i><i style="--t:60">60</i></div>
+  <div class="ask">
     <h2 data-i18n>What did that call send?</h2>
-    <div><span class="tab">RPC</span><p class="say" data-i18n>Payload, timing and error. Edit and resend, or copy as cURL.</p></div>
+    <p class="say" data-i18n>Payload, timing and error. Edit and resend, or copy as cURL.</p>
+    <span class="tab"><svg aria-hidden="true"><use href="#i-rpc"/></svg>RPC</span>
   </div>
-  <div class="calls" dir="ltr">
+  <div class="calls">
     <div class="lanes">
-      <button type="button" style="--ms:23" aria-pressed="false" data-route="/mail/thread/messages"><i></i><span class="n"><b>23</b><small>ms</small><code>/mail/thread/messages</code></span></button>
-      <button type="button" style="--ms:23" aria-pressed="false" data-route="/mail/thread/data"><i></i><span class="n"><b>23</b><small>ms</small><code>/mail/thread/data</code></span></button>
-      <button type="button" style="--ms:62" aria-pressed="true" data-route="/web/dataset/call_kw/sale.order/web_read"><i></i><span class="n"><b>62</b><small>ms</small><code>web_read <em>sale.order</em></code></span></button>
-      <button type="button" style="--ms:31" aria-pressed="false" data-route="/web/dataset/call_kw/sale.order/get_views"><i></i><span class="n"><b>31</b><small>ms</small><code>get_views <em>sale.order</em></code></span></button>
-      <button type="button" style="--ms:49" aria-pressed="false" data-route="/mail/data"><i></i><span class="n"><b>49</b><small>ms</small><code>/mail/data</code></span></button>
-      <button type="button" style="--ms:25" aria-pressed="false" data-route="/web/action/load"><i></i><span class="n"><b>25</b><small>ms</small><code>/web/action/load</code></span></button>
+      <button type="button" style="--ms:23" aria-pressed="false" data-route="/mail/thread/messages"><i></i><span class="n"><b>23</b><small>ms</small><code dir="ltr">/mail/thread/messages</code></span></button>
+      <button type="button" style="--ms:23" aria-pressed="false" data-route="/mail/thread/data"><i></i><span class="n"><b>23</b><small>ms</small><code dir="ltr">/mail/thread/data</code></span></button>
+      <button type="button" style="--ms:62" aria-pressed="true" data-route="/web/dataset/call_kw/sale.order/web_read"><i></i><span class="n"><b>62</b><small>ms</small><code dir="ltr">web_read <em>sale.order</em></code></span></button>
+      <button type="button" style="--ms:31" aria-pressed="false" data-route="/web/dataset/call_kw/sale.order/get_views"><i></i><span class="n"><b>31</b><small>ms</small><code dir="ltr">get_views <em>sale.order</em></code></span></button>
+      <button type="button" style="--ms:49" aria-pressed="false" data-route="/mail/data"><i></i><span class="n"><b>49</b><small>ms</small><code dir="ltr">/mail/data</code></span></button>
+      <button type="button" style="--ms:25" aria-pressed="false" data-route="/web/action/load"><i></i><span class="n"><b>25</b><small>ms</small><code dir="ltr">/web/action/load</code></span></button>
     </div>
     <div class="pose">
-      <div class="card" aria-live="polite">
+      <div class="card" data-ground="deep" dir="ltr" aria-live="polite">
         <div class="top"><span class="name">web_read <em>sale.order</em></span><span class="ms">62 ms</span></div>
         <div class="route"><code>/web/dataset/call_kw/sale.order/web_read</code></div>
         <div class="big" hidden><b>62</b> ms</div>
@@ -40,4 +41,4 @@
       </div>
     </div>
   </div>
-</section>
+</article>

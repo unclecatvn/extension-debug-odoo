@@ -1,6 +1,6 @@
 # Website, fourth round: one palette, fewer scenes (2026-12-22)
 
-Status: proposed, not approved.
+Status: approved and built (2026-12-22), with one more request: optimised, clean code, sensible folders, nothing repeated. See "As built" at the end.
 
 The owner on the page of PLAN-3.md: the website is very messy, its colours do not agree when the theme changes; change the whole website.
 
@@ -78,3 +78,13 @@ Expected length: about 10,000px at 1440, from 14,624.
 - In all 12 choices, every section's ground is one of that theme's three; switching while the page is open leaves nothing behind, the demo's frames included.
 - Looked at `/vi/` 2550×1210 @2x dark, 1440, 390, and `/ar/` right to left.
 - As smooth as PLAN-3 measured: no frame over 34 ms at 2550×1210 @2x.
+
+## As built
+
+- The folders, the colour layers and the build are described in `website/README.md`.
+- The home page is 9,496 px at 1440 (it was 14,624), in every theme.
+- The twelve theme choices were switched live on `/vi/`: every section, the demo and its panel follow, and no section has a ground outside the theme.
+- `tests/unit/website/contrast.test.ts` holds the contrast of the roles on every ground in every theme, and that only `shared/tokens.css` names a colour.
+- Scrolled from top to foot at 2550×1210 @2x in Chrome, dark: 60 fps, longest frame 16.8 ms.
+- Not tried: Safari, Firefox, a real phone, a screen reader.
+- Shots: `shots/v5-*.jpg`.

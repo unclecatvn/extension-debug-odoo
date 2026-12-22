@@ -1,5 +1,4 @@
 import { $, $$ } from '../../shared/page.js';
-import { playWhenSeen } from '../../shared/scene.js';
 
 // The panel has the payload of web_read only: for the others the card says what its list says.
 const s = $('.s-rpc'), calls = $$('.lanes button', s), pose = $('.pose', s), part = (q) => $(q, pose);
@@ -17,4 +16,3 @@ for (const call of calls) call.onclick = () => {
   pose.offsetWidth; // restarts the lift
   pose.style.animation = '';
 };
-playWhenSeen(s, $('.lanes', s), .5);

@@ -67,7 +67,7 @@ for (const id of THEMES.filter((t) => t !== 'auto')) {
       for (const text of ['ink', 'soft', 'hi']) at(text, 'ground', 4.5);
       at('ink', 'tint', 4.5);
       at('on-fill', 'fill', 4.5);
-      for (const mark of ['good', 'mid', 'bad']) at(mark, 'ground', 3);
+      for (const mark of ['good', 'bad']) at(mark, 'ground', 3);
     }
   });
 }
