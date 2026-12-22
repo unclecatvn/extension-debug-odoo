@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Odoo Debug: films</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; }
+body { display: grid; place-items: center; height: 100vh; background: #1b0c17; }
+canvas { width: min(100vw, 177.77778vh); aspect-ratio: 16/9; }
+</style>
+<canvas></canvas>
+<script type="module">
+  const fonts = await Promise.all([400, 550, 650, 700].map((w) => document.fonts.load(w + ' 100px "Familjen Grotesk"')));
+  if (!fonts.every((f) => f.length)) throw Error('Familjen Grotesk did not load');
+  const name = new URLSearchParams(location.search).get('film');
+  window.film = await import(name === 'intro' ? './film/intro.js' : './film/demos.js');
+  window.ready = true;
+</script>
+</html>

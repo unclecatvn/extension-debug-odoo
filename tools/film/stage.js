@@ -197,9 +197,13 @@ void main(){
  outColor=vec4(mix(vec3(.77,.9,1.),vec3(1.,.6,.44),v.x)*v.y*(1.-smoothstep(.05,1.,r))*mix(.56,.015,sqrt(v.z)),1.);
 }`);
 let color;
-export function begin(t,{tone=[.59,.28,.86],hot=[.19,.89,.89],light=0,tunnel=0,ridges=0,warp=0,dust=.55,field=[0,0,0,0]}={}) {
+export function begin(t,{tone=[.59,.28,.86],hot=[.19,.89,.89],light=0,tunnel=0,ridges=0,warp=0,dust=.55,field=[0,0,0,0],flat}={}) {
   now=t;color={tone,hot};
   gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.disable(gl.BLEND);
+  if(flat){ // one colour, '#rrggbb'
+    gl.clearColor(...[1,3,5].map(i=>parseInt(flat.slice(i,i+2),16)/255),1);
+    gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);return;
+  }
   backdrop({tone,hot,bg:[light,tunnel,ridges,warp],field});
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE);

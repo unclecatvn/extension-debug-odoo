@@ -23,7 +23,7 @@ export function icon(g,name,x,y,size,col='#fff'){
   g.drawImage(colored.get(k),x-size/2,y-size/2,size,size);
 }
 export const ink='#201b2d',pink='#efadf6',mint='#6efbdd';
-export const sans='-apple-system, system-ui, sans-serif',mono='ui-monospace, Menlo, monospace';
+export const sans='"Familjen Grotesk", -apple-system, system-ui, sans-serif',mono='ui-monospace, Menlo, monospace';
 export function gradient(g,x,y,X,Y,...cols){
   const a=g.createLinearGradient(x,y,X,Y);cols.forEach((c,i)=>a.addColorStop(i/(cols.length-1),c));return a;
 }

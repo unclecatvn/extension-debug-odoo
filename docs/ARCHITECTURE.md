@@ -109,18 +109,13 @@ Puppeteer needs Chrome for Testing; `PUPPETEER_EXECUTABLE_PATH` can select an ex
 fresh temporary browser profile, checks RPC pending lifecycle, Code history, Record comparison and Perf drilldown,
 and never sends calls to a user Odoo instance. Still images and film source footage are captured separately on the throwaway Sales demo.
 
-### Product film
+### Films
 
-The website film follows a real browser session on the demo order S00007. `tools/record-intro.mjs` loads the built extension in fresh Chrome and records the compositor's changed frames, timestamps, mouse path and the locations of controls and results. `tools/film/live.js` remaps that timeline to 39 bars of **Inside Job** at 144 BPM. It draws the cursor from recorded input and sends the same click cues to the audio mixer. One beat = 25 master frames. No customer data or server is required for playback.
+Two kinds, planned in `docs/design/film/PLAN.md`: `intro` presents the product (motion graphics, with the score), and `view`, `security`, `rpc`, `perf`, `code`, `record` each show one tab at work (the recorded session, silent, looping). The site's ten languages share them.
 
-The camera moves in twice: to read the field condition and to locate the repeated query in Python. The `shots` intervals lock the framing while results are visible; only the gaps interpolate. The `linger` markers extend settled frames without slowing the whole take. When replacing a recording, check the timing of the Security scroll and the first complete full-screen repaint against the highlight and cut.
-
-Use a Chrome build with WebGL 2 and H.264 WebCodecs, and FFmpeg on PATH. Run from the repository root:
-
-- Capture only on a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`. It may enable profiling for five minutes. It simulates a group, discards it, checks the dry-run mode before running Python, then verifies the saved total. Run `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo` (adjust the port for your demo). Use a fresh directory. Raw tracks are local and ignored by Git.
-- Re-render offline with `npm run intro -- --preview` (720p30), or add `--stills 2.5,9.12,16.2,25,33.7,38.4,43`. Override the input with `--take <directory>` and working folder with `--out <directory>`. Inspect the recording and captions before publishing: database timing, the profiler prompt and the actual repeated SQL may change from take to take. `--storyboard` selects the previous screenshot-based animation instead.
-- `npm run intro -- --uncut` writes a separate silent 1080p30 `odoo-screen-recording.mp4` at the original speed in the work directory. This retains the recorded cursor path without music, captions or camera moves. Use separate work directories for concurrent exports.
-- `npm run intro` renders 3,900 frames and updates the website video and poster plus the ignored 1440p60 master in `store/`. The site’s ten languages share the same video. The GitHub attachment in the README is uploaded separately.
+- `npm run film -- <name>` renders one, frame by frame, to `website/public/films/<name>.mp4` and its poster `.jpg`; `--preview` (720p30) and `--stills 1,2.5` write to the work folder only (`--out <folder>`). The intro's 1440p60 master also goes to `store/odoo-debug-intro.mp4`: the GitHub attachment in the README is uploaded from it by hand. It needs a Chrome with WebGL 2 and H.264 WebCodecs, FFmpeg on PATH, and Google Fonts for Familjen Grotesk.
+- `tools/film.mjs` serves the page `tools/film.html`, encodes what it draws and cuts the score (`tools/intro-sound.mjs`, 144 BPM, a bar is 5/3 s) in the order of bars the film asks for. `tools/film/intro.js` has the intro's beat sheet; `demos.js` the six demos, on `take.js`, which samples the recording, moves the camera and draws the cursor from the recorded input. `stage.js` is the compositor, `brand.js` the only colours.
+- The demos need the recorded session in `store/intro-take` (`--take <folder>`), ignored by Git. To record another: a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`, `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo`, into a fresh folder. It simulates a group and discards it, enables profiling for five minutes and runs Python as a dry run. The values the demos show in large type (18×, 67 ms, 1,535.40) are the recording's: change them with it.
 
 ### Debug workflow state
 
