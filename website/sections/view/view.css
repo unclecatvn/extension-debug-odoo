@@ -1,111 +1,96 @@
-/* View. --f is the unit of the whole stage. The stack's origin is the point of the lowest sheet the line comes down to:
-   it is also the vanishing point, so it stays where it is on screen whatever the angle. content-visibility: the browser
-   drops the layers of a picture that is away. Only for a box whose size does not come from what is in it, and with room
-   (overflow-clip-margin) for what runs out of it. */
-.s-view { --e: var(--side); --f: min((100vw - var(--e)) / 66, 100svh / 45); --hue: #097761; --rx: 58deg; --rz: -24deg; --gap: 7.5em; --ax: calc(var(--e) + 49em); --ay: calc(100% - 9em);
-  display: block; height: auto; background: var(--pale-mint); color: var(--ink); }
-.s-view .hold { position: relative; height: calc(100svh - var(--bar)); min-height: 560px; overflow: clip; }
-.s-view .ask { position: relative; z-index: 1; width: calc(var(--f) * 23.4); margin-inline-start: var(--e); padding-top: calc(var(--f) * 2.8); }
-.s-view h2 { font-size: calc(var(--f) * 4.4); line-height: .98; }
-.s-view:is(:lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt), :lang(vi)) h2 { font-size: calc(var(--f) * 3.3); }
-.s-view:is(:lang(de), :lang(ja)) h2 { font-size: calc(var(--f) * 2.9); }
-.s-view .say { max-width: 21em; text-wrap: balance; font-size: max(17px, var(--f)); }
-.s-view:lang(en) .say { max-width: 14.5em; text-wrap: pretty; }
-.s-view .tab { display: inline-block; margin-top: calc(12 * var(--z)); color: #0a6b57; font-weight: 650; }
+/* View. First the site's statement, which stands up as a sheet does; then the stage: five sheets that come apart, and the line
+   that goes through them. --f is the unit of the stage. The stack's origin is the point of the lowest sheet the line comes down
+   to: it is also the vanishing point, so it stays where it is on screen whatever the angle. content-visibility: the browser
+   drops the layers of a picture that is away; overflow-clip-margin is the room for what runs out of it. */
+.s-view { --f: min((100vw - var(--side)) / 66, 100svh / 45); --rx: 58deg; --rz: -24deg; --rise: -11em; --gap: 7.5em; --ax: calc(var(--side) + 52em); --ay: calc(100% - 9em); }
+#features { padding: calc(150 * var(--z)) var(--side) calc(70 * var(--z)); font-size: max(40px, 100 * var(--u)); font-weight: 650; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+#features:is(:lang(ar), :lang(ja), :lang(zh)) { line-height: 1.2; letter-spacing: 0; }
+.s-view .hold { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: calc(100svh - var(--bar)); min-height: 560px; overflow: clip; }
+.s-view :is(.ask, .now) { position: relative; z-index: 1; }
+.s-view .ask { width: calc(var(--side) + var(--f) * 28); padding-inline-end: 0; }
+.s-view .ask .say { max-width: 19em; }
 .s-view .pic { content-visibility: auto; overflow-clip-margin: 100vh; position: absolute; inset: 0; font-size: var(--f); perspective: 160em; perspective-origin: var(--ax) var(--ay); }
 .s-view .cam { position: absolute; left: var(--ax); top: var(--ay); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateZ(var(--rz)); }
 /* Every sheet has the line at 19.8em from its left and --front from its lower edge: the 29th character of the row that names partner_id. */
-.s-view .sheet { --front: 6.8em; position: absolute; left: -19.8em; bottom: calc(-1 * var(--front)); display: flex; flex-direction: column; justify-content: end; width: 92em; height: 21em; overflow: clip; border-radius: .3em; background: #fff; box-shadow: 0 0 0 .06em #2a15251f, -1.4em 2em 3em -1em #0a5a4a40; transform: translateZ(calc(var(--i) * var(--gap))); }
-.s-view .base { --front: 10.3em; height: 25em; }
-.s-view pre { margin: 0; font: 1em/1.5 var(--mono); color: var(--ink); }
-.s-view pre i { display: inline-block; width: 2.4em; padding-right: .7em; color: #54404f; font-style: normal; text-align: right; }
+.s-view .sheet { --front: 6.8em; position: absolute; left: -19.8em; bottom: calc(-1 * var(--front)); display: flex; flex-direction: column; justify-content: end; width: 92em; height: 21em; overflow: clip; border-radius: .3em; box-shadow: 0 0 0 .08em var(--rule), var(--shadow); transform: translateZ(calc(var(--i) * var(--gap))); }
+.s-view .base { --front: 10.3em; height: 25em; overflow: visible; }
+.s-view pre { margin: 0; font: 1em/1.5 var(--mono); }
+.s-view pre i { display: inline-block; width: 2.4em; padding-right: .7em; color: var(--soft); font-style: normal; text-align: right; }
 .s-view :is(u, s, q) { text-decoration: none; quotes: none; }
-.s-view u { color: #6a2f62; }
-.s-view s { color: #07485f; }
-.s-view q { color: var(--ink); font-weight: 700; box-shadow: 0 .14em 0 var(--hue); }
+.s-view u { color: var(--soft); }
+.s-view s { color: var(--hi); }
+.s-view q { color: var(--ink); font-weight: 700; box-shadow: 0 .14em 0 var(--hi); }
 .s-view .sheet p { flex: none; height: 2.8em; padding: 0 .8em; overflow: hidden; font: 600 1.15em/2.5 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
-.s-view .sheet p b { margin-right: .7em; padding: .2em .6em; border-radius: .3em; background: var(--ink); color: #fff; }
-/* Dimmed: the paper takes the colour of the ground, the text stays readable. */
-.s-view .dim::before { content: ""; position: absolute; inset: 0; background: #e2f8f0; }
-.s-view .dim :is(pre, p) { position: relative; }
-.s-view .dim pre { opacity: .76; }
-.s-view .pin { position: absolute; left: 19.4em; bottom: calc(var(--front) - .4em); width: .8em; height: .8em; border-radius: 50%; background: var(--hue); }
-.s-view .base { overflow: visible; }
+.s-view .sheet p b { margin-right: .7em; padding: .2em .6em; border-radius: .3em; background: var(--ink); color: var(--ground); }
+.s-view .dim pre { opacity: .7; }
+.s-view .pin { position: absolute; left: 19.4em; bottom: calc(var(--front) - .4em); width: .8em; height: .8em; border-radius: 50%; background: var(--hi); }
 .s-view .hit { position: relative; z-index: 1; display: inline-block; margin: .5em 0; font-weight: 400; }
-.s-view .hit em { position: absolute; left: -.5em; right: -.5em; top: 50%; padding: .25em .5em; border-radius: .2em; background: var(--hue); color: #fff; font-style: normal; font-weight: 600; transform: translateY(-50%) scale(1.3); }
-.s-view .drop { position: absolute; left: -.1em; top: 0; width: .2em; height: calc(var(--gap) * 4); background: var(--hue); transform: rotateZ(calc(-1 * var(--rz))) rotateX(90deg); transform-origin: 50% 0; }
-.s-view .form { color: #374151; font-size: 1em; }
+.s-view .hit em { position: absolute; inset: 50% -.5em auto; padding: .25em .5em; border-radius: .2em; background: var(--fill); color: var(--on-fill); font-style: normal; font-weight: 600; transform: translateY(-50%) scale(1.3); }
+.s-view .drop { position: absolute; left: -.1em; top: 0; width: .2em; height: calc(var(--gap) * 4); background: var(--hi); transform: rotateZ(calc(-1 * var(--rz))) rotateX(90deg); transform-origin: 50% 0; }
+/* The highest sheet is Odoo's form. --in: its left column, on a narrow screen further in. */
+.s-view .form { --in: 0em; background: var(--o-page); color: var(--o-tx); font-size: 1em; font-weight: 500; }
 .s-view .form > :not(.pin) { position: absolute; white-space: nowrap; }
-.s-view .no { left: .85em; top: 1.1em; color: #111827; font-size: 2.6em; font-weight: 500; line-height: 1.5; }
-.s-view .stat { left: 15em; top: 3.2em; display: flex; font-weight: 500; color: #6b7280; }
-.s-view .stat > * { padding: .4em 1.2em; border: .06em solid #d8dadd; font-style: normal; font-weight: 500; }
-.s-view .stat b { border-color: #714b67; background: #f1ecf0; color: #111827; }
-.s-view .lab { left: 2.2em; top: 9.7em; font-weight: 500; color: #111827; line-height: 1.5; }
-.s-view .val { left: 10em; bottom: var(--front); display: flex; align-items: center; gap: 1em; height: 3em; padding: 0 1em; border: .18em solid var(--hue); border-radius: .25em; color: #017e84; }
+.s-view .no { left: calc(.85em + var(--in) * .4); top: 1.1em; color: var(--o-hi); font-size: 2.6em; line-height: 1.5; }
+.s-view .stat { left: calc(15em + var(--in)); top: 3.2em; display: flex; color: var(--o-dim); }
+.s-view .stat > * { padding: .4em 1.2em; border: .06em solid var(--o-line); font-style: normal; font-weight: 500; }
+.s-view .stat b { border-color: var(--o-link); color: var(--o-hi); }
+.s-view .lab { left: calc(2.2em + var(--in)); top: 9.7em; color: var(--o-hi); line-height: 1.5; }
+.s-view .val { left: calc(10em + var(--in) * .55); bottom: var(--front); display: flex; align-items: center; gap: 1em; height: 3em; padding: 0 1em; border: .18em solid var(--hi); border-radius: .25em; color: var(--o-link); }
 .s-view .val b { font-size: 1.4em; font-weight: 600; }
-.s-view .val svg { width: 1.3em; color: var(--hue); }
-.s-view .val i { position: absolute; left: -.18em; bottom: 100%; padding: .1em .6em; border-radius: .25em .25em 0 0; background: var(--hue); color: #fff; font: 600 .95em/1.5 var(--mono); }
-.s-view .adr { left: 11.2em; top: 14.6em; line-height: 1.4; }
-.s-view .two { top: 9.7em; line-height: 1.8; }
-.s-view .lab.two { left: 36em; }
+.s-view .val svg { width: 1.3em; color: var(--hi); }
+.s-view .val i { position: absolute; left: -.18em; bottom: 100%; padding: .1em .6em; border-radius: .25em .25em 0 0; background: var(--hi); color: var(--ground); font: 600 .95em/1.5 var(--mono); }
+.s-view .adr { left: calc(11.2em + var(--in) * .55); top: 14.6em; font-weight: 400; line-height: 1.4; }
+.s-view .two { left: 36em; top: 9.7em; line-height: 1.8; }
 .s-view .adr.two { left: 45em; }
-.s-view .tabs { left: 0; right: 0; bottom: 0; display: flex; gap: .3em; height: 2.9em; padding: 0 2em; border-bottom: .06em solid #d8dadd; color: #714b67; }
+.s-view .tabs { inset: auto 0 0; display: flex; gap: .3em; height: 2.9em; padding: 0 2em; border-bottom: .06em solid var(--o-line); color: var(--o-dim); }
 .s-view .tabs > * { padding: .6em 1.1em; font-weight: 500; }
-.s-view .tabs b { border: .06em solid #d8dadd; border-bottom: 0; color: #111827; }
-.s-view .now { position: absolute; left: var(--e); bottom: 1.5em; font: 600 1.3em/1 var(--mono); white-space: nowrap; }
-.s-view .now b { display: block; width: max-content; margin: -.1em 0 -.03em -.01em; padding-right: .06em; color: var(--hue); font: 650 11em/1 var(--sans); letter-spacing: -.055em; }
-.s-view .now b + span { margin-left: 5.6em; }
+.s-view .tabs b { border: .06em solid var(--o-line); border-bottom: 0; color: var(--o-hi); }
+.s-view .now { align-self: flex-start; margin-inline: var(--side); padding-bottom: 1.5em; font: 600 calc(var(--f) * 1.2)/1 var(--mono); white-space: nowrap; }
+.s-view .now b { display: block; width: max-content; margin: -.1em 0 -.03em -.01em; padding-right: .06em; color: var(--hi); font: 650 9em/1 var(--sans); letter-spacing: -.055em; }
+.s-view .now b + span { margin-left: 4.6em; }
 /* The text is on the right: the sheets end before it and run out of the left edge instead. */
 .s-view:dir(rtl) { --ax: 20em; }
 .s-view:dir(rtl) .sheet { width: 37em; overflow: clip; }
-.s-view:dir(rtl) .now { left: auto; right: var(--e); }
 /* Upright screens: the text scrolls away, then the stack alone stays. */
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
-  .s-view { --f: min(100vw / 29, (100svh - var(--bar)) / 44); --high: min(100svh - var(--bar), 47em); --gap: calc((var(--high) - 19em) / 3.4); --ax: 51%; --ay: calc(100% - 14.6em); }
-  .s-view .hold { height: auto; min-height: 0; }
-  .s-view .ask { width: auto; margin-inline: var(--margin); padding-top: clamp(56px, 8vw, 80px); }
-  .s-view h2, .s-view:lang(en) h2 { font-size: clamp(34px, 9.4vw, 76px); }
-  .s-view:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt), :lang(vi)) h2 { font-size: clamp(30px, 8vw, 60px); }
-  .s-view .say { font-size: 18px; }
-  .s-view .pic { position: relative; inset: auto; height: var(--high); margin-top: 5.5em; }
+  .s-view, .s-view:dir(rtl) { --rise: 0em; --f: min(100vw / 29, (100svh - var(--bar)) / 44); --high: min(100svh - var(--bar), 47em); --gap: calc((var(--high) - 19em) / 3.4); --ax: 51%; --ay: calc(100% - 14.6em); }
+  .s-view .hold { display: block; height: auto; min-height: 0; }
+  .s-view .ask { width: auto; padding-inline-end: var(--side); }
+  .s-view .pic { position: relative; height: var(--high); margin-top: 5.5em; }
   .s-view .sheet p { padding-left: 3em; }
-  .s-view .no { left: 3.6em; }
-  .s-view .stat { left: 20.5em; }
-  .s-view .lab:not(.two) { left: 7.3em; }
-  .s-view .val { left: 12.8em; }
-  .s-view .adr:not(.two) { left: 14em; }
-  .s-view .now, .s-view:dir(rtl) .now { left: var(--margin); right: var(--margin); bottom: 1.2em; display: grid; grid-template-columns: auto auto; gap: 0 1.6em; justify-content: end; align-items: end; }
+  .s-view .form { --in: 5.1em; }
+  .s-view .now { position: absolute; inset: auto 0 1.2em; display: grid; grid-template-columns: auto auto; gap: 0 1.6em; justify-content: end; align-items: end; padding: 0; font-size: calc(var(--f) * 1.3); }
   .s-view .now b { font-size: 6.4em; }
   .s-view .now b + span { grid-column: 2; margin-left: 3.2em; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
   @supports (animation-timeline: view()) {
-    .s-view { height: 190svh; view-timeline: --view block; }
+    #features { transform-origin: 50% 100%; animation: view-stand linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .s-view .stage { height: 150svh; view-timeline: --view block; }
     .s-view .hold { position: sticky; top: var(--bar); }
-    .s-view .cam, .s-view .sheet, .s-view .dim::before, .s-view .dim pre, .s-view .pin, .s-view .drop, .s-view .hit em, .s-view .now > * { animation: linear both; animation-timeline: --view; }
-    .s-view .cam { animation-name: view-tilt, view-sink; animation-range: entry 40% contain 36%, contain 0% contain 50%; }
-    .s-view .sheet { animation-name: view-lift; animation-range: contain 0% contain 50%; }
-    .s-view .drop { animation-name: view-drop; animation-range: contain 48% contain 72%; }
-    .s-view .pin { animation-name: view-pin; animation-range: contain calc(72% - var(--i) * 6%) contain calc(75% - var(--i) * 6%); }
-    .s-view .dim::before { animation-name: view-fade; animation-range: contain 60% contain 76%; }
-    .s-view .dim pre { animation-name: view-quiet; animation-range: contain 60% contain 76%; }
-    .s-view .hit em { animation-name: view-wipe; animation-range: contain 71% contain 80%; }
-    .s-view .now b { animation-name: view-rise; animation-range: contain 76% contain 88%; }
-    .s-view .now span { animation-name: view-fade; animation-range: contain 80% contain 88%; }
+    .s-view :where(.cam, .sheet, .dim pre, .pin, .drop, .hit em, .now > *) { animation: linear both; animation-timeline: --view; }
+    .s-view .cam { animation-name: view-tilt; animation-range: entry 40% contain 30%; }
+    .s-view .sheet { animation-name: view-lift; animation-range: entry 50% contain 34%; }
+    .s-view .drop { animation-name: view-drop; animation-range: contain 28% contain 62%; }
+    .s-view .pin { animation-name: view-pin; animation-range: contain calc(62% - var(--i) * 8%) contain calc(66% - var(--i) * 8%); }
+    .s-view .dim pre { animation-name: view-quiet; animation-range: contain 46% contain 66%; }
+    .s-view .hit em { animation-name: view-wipe; animation-range: contain 60% contain 74%; }
+    .s-view .now b { animation-name: view-rise; animation-range: contain 70% contain 90%; }
+    .s-view .now span { animation-name: view-on; animation-range: contain 76% contain 90%; }
     @media (max-width: 860px), (max-aspect-ratio: 1/1) {
-      .s-view { height: auto; view-timeline-inset: -200px 0px; }
+      .s-view .stage { height: auto; view-timeline-inset: -200px 0px; }
       .s-view .hold { position: static; }
-      .s-view .hold::after { content: ""; display: block; height: 80svh; }
+      .s-view .hold::after { content: ""; display: block; height: 70svh; }
       .s-view .pic { position: sticky; margin-top: 0; top: calc(var(--bar) + (100svh - var(--bar) - var(--high)) / 2); }
     }
   }
 }
-@keyframes view-tilt { from { transform: rotateX(16deg) rotateZ(calc(var(--rz) / 6)); animation-timing-function: ease-in-out; } }
-@keyframes view-sink { from { translate: 0 -11em; animation-timing-function: ease-in-out; } }
+@keyframes view-stand { from { transform: perspective(900px) rotateX(48deg) scale(.94); opacity: .2; } }
+@keyframes view-tilt { from { transform: translateY(var(--rise)) rotateX(16deg) rotateZ(calc(var(--rz) / 6)); animation-timing-function: ease-in-out; } }
 @keyframes view-lift { from { transform: translateZ(calc(var(--i) * .3em)); animation-timing-function: ease-in-out; } }
 @keyframes view-drop { from { clip-path: inset(100% -1em 0); } to { clip-path: inset(0 -1em 0); } }
 @keyframes view-pin { from { transform: scale(0); } }
-@keyframes view-fade { from { opacity: 0; } }
+@keyframes view-on { from { opacity: 0; } }
 @keyframes view-quiet { from { opacity: 1; } }
 @keyframes view-wipe { from { clip-path: inset(-.4em 50%); } to { clip-path: inset(-.4em); } }
 @keyframes view-rise { from { clip-path: inset(121% 0 -20%); } to { clip-path: inset(0 0 -20%); } }

@@ -1,13 +1,15 @@
-<section class="scene s-view" data-ground="page" id="tab-view">
+<section class="scene s-view" data-ground="page">
+  <p id="features" data-i18n>Developer mode shows what.<br>Odoo Debug shows why.</p>
+  <div class="stage" id="tab-view">
   <div class="hold">
     <div class="ask">
       <h2 data-i18n>Why is this field read-only?</h2>
       <p class="say" data-i18n>The condition, its value now, and the view that set it.</p>
-      <span class="tab">View</span>
+      <span class="tab"><svg aria-hidden="true"><use href="#i-view"/></svg>View</span>
     </div>
     <div class="pic" dir="ltr" aria-hidden="true">
       <div class="cam">
-        <div class="sheet base" style="--i:0">
+        <div class="sheet base" data-ground="alt" style="--i:0">
 <pre><i>49</i><u>&lt;/h1&gt;</u>
 <i>50</i><u>&lt;/div&gt;</u>
 <i>51</i><u>&lt;group</u> name=<s>"sale_header"</s><u>&gt;</u>
@@ -23,7 +25,7 @@
 <i></i>           readonly=<s>"state == 'cancel' or locked"</s><u>/&gt;</u></pre>
           <p><b>sale</b>view_order_form</p>
         </div>
-        <div class="sheet dim" style="--i:1">
+        <div class="sheet dim" data-ground="alt" style="--i:1">
 <pre><i>1</i><u>&lt;xpath</u> expr=<s>"//field[@name='origin']"</s> position=<s>"after"</s><u>&gt;</u>
 <i>2</i>  <u>&lt;field</u> name=<s>"opportunity_id"</s> context=<s>"{ 'default_campaign_id': campaign_id,</s>
 <i></i>  <s>'default_company_id': company_id, 'default_medium_id': medium_id,</s>
@@ -32,7 +34,7 @@
 <i>3</i><u>&lt;/xpath&gt;</u></pre>
           <p><b>sale_crm</b>sale_view_inherit123</p><i class="pin"></i>
         </div>
-        <div class="sheet dim" style="--i:2">
+        <div class="sheet dim" data-ground="alt" style="--i:2">
 <pre><i>2</i><u>&lt;page</u> string=<s>"Optional Products"</s> name=<s>"optional_products"</s> invisible=<s>"state not in ['draft', 'sent']"</s><u>&gt;</u>
 <i>3</i>  <u>&lt;field</u> name=<s>"sale_order_option_ids"</s> mode=<s>"list,kanban"</s> readonly=<s>"state in ['cancel', 'sale']"</s><u>&gt;</u>
 <i>4</i>    <u>&lt;form</u> string=<s>"Optional Products"</s><u>&gt;</u>
@@ -44,7 +46,7 @@
 <i>9</i>        <u>&lt;field</u> name=<s>"product_uom_category_id"</s> invisible=<s>"1"</s><u>/&gt;</u></pre>
           <p><b>sale_management</b>sale_order_form_quote</p><i class="pin"></i>
         </div>
-        <div class="sheet dim" style="--i:3">
+        <div class="sheet dim" data-ground="alt" style="--i:3">
 <pre><i>5</i><u>&lt;/xpath&gt;</u>
 <i>6</i><u>&lt;!-- Mobile view --&gt;</u>
 <i>7</i><u>&lt;xpath</u> expr=<s>"//field[@name='order_line']/kanban"</s> position=<s>"inside"</s><u>&gt;</u>
@@ -69,7 +71,8 @@
         </div>
         <i class="drop"></i>
       </div>
-      <div class="now"><span>readonly</span><b>yes</b><span>state = "sale"</span></div>
     </div>
+    <div class="now" dir="ltr" aria-hidden="true"><span>readonly</span><b>yes</b><span>state = "sale"</span></div>
+  </div>
   </div>
 </section>

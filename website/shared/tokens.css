@@ -7,7 +7,7 @@
   --t-bg: light-dark(#f4eef2, #1b0c17); --t-surface: light-dark(#fff, #22101d); --t-fg: light-dark(#2a1525, #f6eef3);
   --t-muted: light-dark(#6b5566, #bda6b6); --t-line: light-dark(#e3d8df, #4a3143);
   --t-accent: #2fd3b2; --t-on-accent: #1f1020;
-  --t-ok: light-dark(#177a35, #81c995); --t-warn: light-dark(#a45900, #fdd663); --t-err: light-dark(#c5221f, #ff8b84); --t-info: light-dark(#1a5fb4, #8ab4f8);
+  --t-ok: light-dark(#177a35, #5fd08a); --t-warn: light-dark(#a45900, #fdd663); --t-err: light-dark(#c5221f, #ff6464); --t-info: light-dark(#1a5fb4, #8ab4f8);
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
@@ -31,7 +31,7 @@
 [data-ground="deep"] {
   --ground: light-dark(var(--t-fg), var(--t-bg)); --ink: light-dark(var(--t-surface), var(--t-fg));
   --soft: color-mix(in srgb, var(--ink) 85%, var(--ground)); --rule: color-mix(in srgb, var(--ink) 24%, var(--ground)); --tint: color-mix(in srgb, var(--ink) 9%, var(--ground));
-  --hi: color-mix(in srgb, var(--t-accent) 60%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 60%, var(--ink));
+  --hi: color-mix(in srgb, var(--t-accent) 60%, var(--ink)); --good: color-mix(in srgb, var(--t-ok) 75%, var(--ink)); --bad: color-mix(in srgb, var(--t-err) 72%, var(--ink));
 }
 [data-ground="flood"] {
   --ground: var(--t-accent); --ink: var(--t-on-accent); --soft: var(--ink); --hi: var(--ink); --good: var(--ink); --mid: var(--ink); --bad: var(--ink);
