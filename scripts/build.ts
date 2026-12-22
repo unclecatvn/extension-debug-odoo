@@ -1,4 +1,5 @@
 // npm run build (once) / npm run watch: src/ + static/ → dist/, the folder to load unpacked in chrome://extensions.
+// --out=<folder> and --minify: the copy the website's live demo runs (scripts/website.ts), small and not in dist/.
 // Every output is listed here by name, as the manifest refers to it (static/manifest.json):
 //   SCRIPTS  content scripts + service worker: one self-contained IIFE each (not modules; rpc-recorder runs on every site)
 //   PAGES    panel + popup: ES modules with shared chunks (top-level await), their index.html and the stylesheet
@@ -6,14 +7,15 @@
 // *.tpl.html and the launcher's shadow-root CSS are imported by code: inlined as text, never copied.
 // keepNames stays off: esbuild would call a __name() helper inside the injected functions, which only their own source
 // text reaches (scripts/check-page-fns.ts guards that).
-import { build, context, type BuildOptions } from 'esbuild';
-import { cp, mkdir, rm, stat } from 'node:fs/promises';
+import { build, context, transform, type BuildOptions } from 'esbuild';
+import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { watch as watchFs } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 process.chdir(join(import.meta.dirname, '..'));
 const watching = process.argv.includes('--watch');
-const OUT = 'dist';
+const minify = process.argv.includes('--minify');
+const OUT = process.argv.find((a) => a.startsWith('--out='))?.slice('--out='.length) || 'dist';
 const RECORDER_MAX = 4096; // bytes: rpc-recorder.js is injected into every page of every site, at document_start
 
 const SCRIPTS = [
@@ -39,7 +41,7 @@ const common: BuildOptions = {
   target: 'chrome120',
   platform: 'browser',
   keepNames: false,
-  minify: false, // readable for the store review and for whoever debugs the debugger
+  minify, // off for dist/: readable for the store review and for whoever debugs the debugger
   legalComments: 'none',
   charset: 'utf8',
   sourcemap: watching ? 'linked' : false,
@@ -54,7 +56,8 @@ async function copyFiles() {
   await cp('static', OUT, { recursive: true, filter: (src) => !/(\.pot|[\\/]en\.po)$/.test(src) });
   for (const [from, to] of COPIES) {
     await mkdir(join(OUT, dirname(to)), { recursive: true });
-    await cp(from, join(OUT, to));
+    if (minify && to === 'panel.css') await writeFile(join(OUT, to), (await transform(await readFile(from, 'utf8'), { loader: 'css', minify, charset: 'utf8' })).code);
+    else await cp(from, join(OUT, to));
   }
 }
 

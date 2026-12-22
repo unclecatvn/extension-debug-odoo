@@ -1,11 +1,38 @@
-// npm run website: copies src/ui/panel.css to website/panel/panel.css (the demo's stylesheet, kept in git), and writes
+// npm run website: builds the extension into website/demo/ext/ for the live demo (scripts/build.ts, minified, not
+// committed), writes the editor themes' palettes of src/ui/panel.css into website/themes.css (committed), and writes
 // website/<lang>/index.html for each website/i18n/<lang>.json, so each language of the landing page has its own URL for
-// search engines (the hreflang links of index.html list them). A page is index.html with its
-// data-i18n elements, title and description in that language; a missing key stays English, as the README says.
-// Not committed: the Pages workflow runs this before it publishes.
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+// search engines (the hreflang links of index.html list them). A page is index.html with its data-i18n elements, title and
+// description in that language; a missing key stays English, as the README says. Not committed: the Pages workflow runs
+// this before it publishes.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { THEMES } from '../src/extension/settings.ts';
 
-copyFileSync(new URL('../src/ui/panel.css', import.meta.url), new URL('../website/panel/panel.css', import.meta.url));
+execFileSync(process.execPath, [`${import.meta.dirname}/build.ts`, '--out=website/demo/ext', '--minify'], { stdio: ['ignore', 'ignore', 'inherit'] });
+for (const page of ['panel', 'popup']) { // chrome.* of the demo, before the page's own code
+  const file = new URL(`../website/demo/ext/${page}/index.html`, import.meta.url);
+  writeFileSync(file, readFileSync(file, 'utf8').replace('<link', '<link rel="icon" href="../icons/icon-32.png">\n  <script src="../../chrome.js"></script>\n  <link'));
+}
+
+// themes.css: each editor theme's palette under the site's own names. What a theme leaves out it has from the panel's
+// :root, a light-dark() pair: its own side of it, so that every value is a literal.
+const TOKENS = ['bg', 'surface', 'fg', 'muted', 'line', 'accent', 'on-accent', 'ok', 'warn', 'err', 'info'];
+const css = readFileSync(new URL('../src/ui/panel.css', import.meta.url), 'utf8');
+const palette = (selector: string) => css.slice(css.indexOf(`${selector} {`), css.indexOf('}', css.indexOf(`${selector} {`)));
+const token = (block: string, name: string) => block.match(new RegExp(`--${name}: ([^;]+);`))?.[1];
+const themes = THEMES.filter((id) => !['auto', 'light', 'dark'].includes(id)).map((id) => {
+  const own = palette(`:root[data-theme=${id}]`);
+  const scheme = own.match(/color-scheme: (light|dark);/)?.[1];
+  const values = TOKENS.map((name) => {
+    const [, light, dark] = token(palette(':root'), name)?.match(/^light-dark\((#\w+), (#\w+)\)$/) ?? [];
+    const value = token(own, name) ?? (scheme === 'dark' ? dark : light);
+    if (!scheme || !value?.startsWith('#')) throw new Error(`panel.css: no --${name} for the theme ${id}`);
+    return `--t-${name}: ${value};`;
+  });
+  return `:root[data-theme=${id}] { color-scheme: ${scheme}; ${values.join(' ')} }\n`;
+});
+writeFileSync(new URL('../website/themes.css', import.meta.url),
+  `/* The panel's editor themes, for the site. Written by npm run website from src/ui/panel.css: do not edit. */\n${themes.join('')}`);
 
 const SITE = 'https://odoo-debug.unclecatvn.com/';
 const dir = new URL('../website/', import.meta.url);

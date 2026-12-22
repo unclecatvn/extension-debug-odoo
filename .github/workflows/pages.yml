@@ -1,9 +1,9 @@
 name: Website
-# Publishes website/ to GitHub Pages when it changes on main.
+# Publishes website/ to GitHub Pages when it, or the extension its live demo runs, changes on main.
 on:
   push:
     branches: [main]
-    paths: ['website/**', 'scripts/website.ts', '.github/workflows/pages.yml']
+    paths: ['website/**', 'src/**', 'static/**', 'scripts/website.ts', 'scripts/build.ts', 'package-lock.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      # The page in each language, website/<lang>/index.html: no dependency to install
-      - run: node scripts/website.ts
+          cache: npm
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+      # The page in each language, website/<lang>/index.html, and the extension for the demo, website/demo/ext/
+      - run: npm run website
       - uses: actions/upload-pages-artifact@v5
         with:
           path: website
