@@ -1,8 +1,7 @@
   <section class="hero" data-ground="flood" id="demo">
-    <!-- One ground per question, full width behind the text and the window, drawn from the same facts as the panel's. The
+    <!-- One motif per question, full width behind the text and the window, drawn from the same facts as the panel's. The
          next one opens as a circle from the click. The four last are for the tabs picked in the panel. -->
     <div class="sky" dir="ltr" aria-hidden="true">
-      <div class="wave" hidden></div>
       <div class="g g-view on" data-g="view">
         <div class="stack">
           <div class="xml" style="--i:0">
@@ -67,12 +66,12 @@
       </div>
       <div class="g g-rpc" data-g="rpc">
         <div class="calls-of">
-          <p style="--ms:23"><b>23</b> ms<code>/mail/thread/messages</code></p>
-          <p style="--ms:23"><b>23</b> ms<code>/mail/thread/data</code></p>
-          <p style="--ms:62" class="it on-it"><b>62</b> ms<code>web_read sale.order</code></p>
-          <p style="--ms:31" class="on-it"><b>31</b> ms<code>get_views sale.order</code></p>
-          <p style="--ms:49" class="on-it"><b>49</b> ms<code>/mail/data</code></p>
-          <p style="--ms:25"><b>25</b> ms<code>/web/action/load</code></p>
+          <p style="--ms:23"><span><b>23</b> ms</span><code>/mail/thread/messages</code></p>
+          <p style="--ms:23"><span><b>23</b> ms</span><code>/mail/thread/data</code></p>
+          <p style="--ms:62" class="it on-it"><span><b>62</b> ms</span><code>web_read sale.order</code></p>
+          <p style="--ms:31" class="on-it"><span><b>31</b> ms</span><code>get_views sale.order</code></p>
+          <p style="--ms:49" class="on-it"><span><b>49</b> ms</span><code>/mail/data</code></p>
+          <p style="--ms:25"><span><b>25</b> ms</span><code>/web/action/load</code></p>
         </div>
       </div>
       <div class="g g-say" data-g="translations"><p>Ngày đặt hàng Order Date 注文日</p><p>Auftragsdatum تاريخ الطلب</p><p>Date de la commande 订单日期</p><p>Fecha del pedido Tanggal Order</p><p>Data do pedido Order Date</p></div>
@@ -105,7 +104,7 @@
     <div class="stage">
     <!-- A browser whose tabs are the questions. The page in it is demo/: the extension's own build on a small Odoo that
          answers in the browser, loaded once this page is drawn. The mark and the cursor lie over it. -->
-    <div class="win"><div class="fit">
+    <div class="win" data-ground="page"><div class="fit">
       <div class="ask-row">
         <div class="asks">
           <button type="button" data-tab="view" aria-pressed="true"><span data-i18n>Why is this field read-only?</span></button>
@@ -131,14 +130,14 @@
       </div>
     </div></div>
     <p class="note" id="note" data-i18n>This is the real extension, running on a sample order. Click anything.</p>
-    <div id="popup" popover><iframe title="Odoo Debug"></iframe></div>
+    <div id="popup" data-ground="page" popover><iframe title="Odoo Debug"></iframe></div>
     <!-- What the panel answers, in one line, lifted off it -->
     <div class="finds" dir="ltr" aria-hidden="true">
-      <div class="find on" data-g="view"><p><svg><use href="#i-view"/></svg>readonly</p><b>yes</b><code>state in ['cancel', 'sale']</code></div>
-      <div class="find" data-g="security"><p><svg><use href="#i-security"/></svg>Group rules</p><b><i>✗</i>Personal Orders</b><code>refused</code></div>
-      <div class="find" data-g="record"><p><svg><use href="#i-record"/></svg>amount_total</p><b>1,706.00</b><code>monetary · computed</code></div>
-      <div class="find" data-g="perf"><p><svg><use href="#i-perf"/></svg>the same query</p><b>10×</b><code>_get_rules() <br><u>base/models/ir_rule.py:134</u></code></div>
-      <div class="find" data-g="rpc"><p><svg><use href="#i-rpc"/></svg>web_read asks for</p><b>49<small> fields</small></b><code>of sale.order [[7]]</code></div>
+      <div class="find on" data-ground="page" data-g="view"><p><svg><use href="#i-view"/></svg>readonly</p><b>yes</b><code>state in ['cancel', 'sale']</code></div>
+      <div class="find" data-ground="page" data-g="security"><p><svg><use href="#i-security"/></svg>Group rules</p><b><i>✗</i>Personal Orders</b><code>refused</code></div>
+      <div class="find" data-ground="page" data-g="record"><p><svg><use href="#i-record"/></svg>amount_total</p><b>1,706.00</b><code>monetary · computed</code></div>
+      <div class="find" data-ground="page" data-g="perf"><p><svg><use href="#i-perf"/></svg>the same query</p><b>10×</b><code>_get_rules() <br><u>base/models/ir_rule.py:134</u></code></div>
+      <div class="find" data-ground="page" data-g="rpc"><p><svg><use href="#i-rpc"/></svg>web_read asks for</p><b>49<small> fields</small></b><code>of sale.order [[7]]</code></div>
     </div>
     </div>
   </section>

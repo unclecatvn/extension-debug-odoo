@@ -3,6 +3,7 @@ html { background: var(--ground); scroll-padding-top: var(--bar); -webkit-text-s
 body { margin: 0; background: var(--ground); color: var(--ink); font: var(--body)/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 h1, h2 { font-weight: 650; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: var(--display); line-height: .98; letter-spacing: -.035em; }
 h2 { font-size: var(--title); line-height: 1.02; letter-spacing: -.03em; }
 h3 { font-size: var(--subtitle); font-weight: 650; line-height: 1.2; letter-spacing: -.015em; }
 :lang(vi) :is(h1, h2) { line-height: 1.06; }
@@ -28,7 +29,4 @@ kbd { padding: 2px 6px; border-radius: 4px; background: var(--tint); font: .84em
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-}
-@media (max-width: 860px) {
-  :is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(ja), :lang(pt), :lang(vi)) h1 { font-size: min(10.4vw, 58px); }
 }

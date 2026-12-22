@@ -1,4 +1,4 @@
-// The first screen. A question becomes the title, floods the hero with its ground from where it was asked, and the
+// The first screen. A question becomes the title, what it is about opens behind the window from where it was asked, and the
 // extension answers it in the demo (demo/, whose window.demo is `odoo` here). It is asked by its tab, by a tab of the
 // panel, or by the tour: the hero playing itself.
 import { $, $$, EASE, calm, root } from '../../shared/page.js';
@@ -34,7 +34,7 @@ if (!calm) for (const title of titles) {
   }));
 }
 let sliding = [];
-const slide = (from, to, after) => { // `after`: when the new ground is behind the title
+const slide = (from, to) => {
   for (const a of sliding) a.cancel();
   const move = (title, state, keys, { delay, ...options }, step) => {
     const words = [...title.children].map(({ firstChild: word }, i) => word.animate(keys, { ...options, delay: delay + i * step, fill: 'both' }));
@@ -44,55 +44,38 @@ const slide = (from, to, after) => { // `after`: when the new ground is behind t
     return words;
   };
   sliding = [
-    ...move(from, 'leaves', { transform: ['none', 'translateY(-125%)'] }, { duration: 260, delay: Math.max(0, after - 340), easing: 'cubic-bezier(.6, 0, .9, .5)' }, 20),
-    ...move(to, 'comes', { transform: ['translateY(125%)', 'none'] }, { duration: 620, delay: after, easing: EASE }, 45),
+    ...move(from, 'leaves', { transform: ['none', 'translateY(-125%)'] }, { duration: 260, delay: 0, easing: 'cubic-bezier(.6, 0, .9, .5)' }, 20),
+    ...move(to, 'comes', { transform: ['translateY(125%)', 'none'] }, { duration: 620, delay: 240, easing: EASE }, 45),
   ];
 };
 
-// ---------- The flood: a disc of the next ground's colour grows from the point asked, and what the ground holds comes in on
-// it. Both are drawn once and moved by the compositor. The disc's easing is 3t²-2t³, which can be turned round: `reach` says
-// when it gets to a thing, and that is when the thing takes the new ground's colours.
-const FLOOD = 950;
-const grounds = $$('.g', sky), disc = $('.wave', sky);
-const dyed = $$('.over :is(.logo, nav > a, .tool, .gh, .btn), .pitch p, .pitch .btn, .watch, .watch span:last-child, .note');
-const groundOf = (tab) => grounds.find((g) => g.dataset.g === tab);
-const settleOn = (ground) => { for (const g of grounds) { g.classList.toggle('on', g === ground); g.classList.remove('comes'); } disc.hidden = true; };
-let wave = null, over = 0;
-const flood = (tab, [x, y]) => {
-  const ground = groundOf(tab), all = sky.getBoundingClientRect();
-  if (wave) { wave.cancel(); wave = null; settleOn(groundOf(asked)); } // the one before is not over
-  if (calm) { settleOn(ground); root.dataset.now = tab; return () => 0; }
-  // as far as the screen's farthest corner: what is outside it needs no wave
-  const top = Math.max(0, all.top), end = Math.min(innerHeight, all.bottom);
-  const far = Math.hypot(Math.max(x - all.left, all.right - x), Math.max(y - top, end - y));
-  const reach = (el) => {
-    const [cx, cy] = middle(el), p = Math.min(1, Math.hypot(cx - x, cy - y) / far);
-    return FLOOD * (.5 - Math.sin(Math.asin(1 - 2 * p) / 3));
-  };
-  const times = dyed.map(reach);
-  dyed.forEach((el, i) => el.style.setProperty('--when', `${times[i]}ms`));
-  root.dataset.now = tab;
-  disc.dataset.g = tab;
-  disc.hidden = false;
-  disc.style.cssText = `z-index: ${++over}; translate: ${x - all.left}px ${y - all.top}px`;
-  ground.style.cssText = `z-index: ${++over}; --late: ${FLOOD * .45}ms`;
-  ground.classList.add('on', 'comes');
-  ground.animate({ opacity: [0, 1] }, { duration: FLOOD * .3, delay: FLOOD * .5, fill: 'backwards' });
-  const mine = wave = disc.animate({ scale: [0, far / 500] }, { duration: FLOOD, easing: 'cubic-bezier(.3333, 0, .6667, 1)', fill: 'forwards' });
-  mine.onfinish = () => { wave = null; mine.cancel(); settleOn(ground); for (const el of dyed) el.style.removeProperty('--when'); };
-  return reach;
+// ---------- The motif behind the window: the next one opens over the last, as a circle from the point asked.
+const motifs = $$('.g', sky), motifOf = (tab) => motifs.find((m) => m.dataset.g === tab);
+let opening = null;
+const open = (tab, [x, y]) => {
+  const last = motifOf(asked), next = motifOf(tab), all = sky.getBoundingClientRect();
+  opening?.cancel(); // the one before is not over
+  sky.append(next); // on top
+  for (const m of motifs) m.classList.toggle('on', m === next || (m === last && !calm));
+  if (calm) return;
+  const left = root.dir === 'rtl' ? all.right - x : x - all.left; // mirrored there
+  // as far as the screen's farthest corner: nobody sees the rest
+  const far = Math.hypot(Math.max(x - all.left, all.right - x), Math.max(y - Math.max(0, all.top), Math.min(innerHeight, all.bottom) - y));
+  opening = next.animate({ clipPath: [0, far].map((r) => `circle(${r}px at ${left}px ${y - all.top}px)`) }, { duration: 900, easing: 'cubic-bezier(.4, 0, .4, 1)' });
+  opening.onfinish = () => last.classList.remove('on');
 };
 
-// The title, the ground and the lit tab
+// The title, the motif and the lit tab
 const turnTo = (tab, from) => {
   if (tab === asked) return;
   const [last, next] = [asked, tab].map((q) => titles.find((t) => t.dataset.q === q));
-  const reach = flood(tab, from), h1 = next.parentElement, high = h1.offsetHeight;
+  const h1 = next.parentElement, high = h1.offsetHeight;
+  open(tab, from);
   last.classList.remove('on');
   next.classList.add('on');
   // the title of a tab picked in the panel may be longer than the five: smaller, so the window stays where it is
   for (let size = 1; h1.offsetHeight > high && size > .5;) next.style.fontSize = `${size -= .04}em`;
-  if (!calm) slide(last, next, Math.max(200, reach(h1) - 60));
+  if (!calm) slide(last, next);
   asked = tab;
   for (const b of asks) {
     const lit = b.dataset.tab === tab, row = b.parentElement;
@@ -317,5 +300,5 @@ addEventListener('message', (e) => {
   if (what === 'touch') { popup.hidePopover(); use(); }
   else if (what === 'popup-close') popup.hidePopover();
   else if (what === 'url') $('#address').textContent = url;
-  else if (what === 'tab' && groundOf(tab)) turnTo(tab, panelTab(tab));
+  else if (what === 'tab' && motifOf(tab)) turnTo(tab, panelTab(tab));
 });
