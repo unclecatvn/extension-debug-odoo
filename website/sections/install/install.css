@@ -4,7 +4,7 @@
 .steps li > p::before { content: counter(step); font-weight: 650; }
 /* What the visitor will see at each step, cropped */
 .fig { position: relative; height: 360px; overflow: hidden; background: var(--tint); color: var(--o-tx); white-space: nowrap; font: 15px/1.4 var(--ui); --at: 0s; }
-.fig > div { position: absolute; overflow: hidden; background: var(--o-page); }
+.fig > div { position: absolute; overflow: hidden; background: var(--o-page); box-shadow: 0 0 0 1px var(--o-line); }
 .fig .url-bar b { color: var(--ink); font-weight: 600; }
 .fig .o-crumb b { font-size: 17px; }
 .fig .row { display: grid; grid-template-columns: 5em 1fr auto; padding: 9px 18px; border-bottom: 1px solid var(--o-line); font-size: 14px; }

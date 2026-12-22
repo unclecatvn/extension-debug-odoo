@@ -76,6 +76,7 @@ tests/
 static/                        manifest.json, icons, i18n/*.po: copied to dist/ as they are
 assets/                        sources of static files (icon.svg → static/icons/*.png)
 scripts/                       build, check-page-fns, check-markup, check-imports, check-ui, i18n, website (run by Node as .ts)
+website/                       the landing page, its guide and live demo (pages, sections, shared, i18n, demo), built into website/dist by scripts/website.ts; see website/README.md
 tools/                         offline media tooling, not bundled into the extension
   film/                        WebGL 2 stage, captured footage player and seekable 65-second timeline (intro.html)
   record-intro.mjs             Chrome screencast and pointer track on the disposable Sales demo

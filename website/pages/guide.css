@@ -7,7 +7,6 @@
 @import "../shared/footer.css";
 @import "../sections/closing/closing.css";
 
-/* The guide: the same parts, and a hero without a window */
 .guide { padding: 84px var(--edge) 96px; }
 .guide h1 { max-width: 11em; }
 .guide p { max-width: 38em; margin-top: 30px; color: var(--soft); font-size: 20px; text-wrap: pretty; }
@@ -17,9 +16,3 @@
 .ways h3::before { content: counter(step) ". "; }
 .pair p { max-width: 36em; margin-top: 12px; text-wrap: pretty; }
 .plain + p { color: var(--soft); }
-/* Very wide: the calm sections are the page at 1440, larger, by as much as the shared edge lets the content grow (--wide). */
-@supports (zoom: tan(atan2(1vw, 1px))) {
-  @media (min-width: 1856px) {
-    .guide, .sec, .closing, footer { --edge: calc((100% - 1280px) / 2); zoom: tan(atan2(var(--wide), 1280px)); }
-  }
-}

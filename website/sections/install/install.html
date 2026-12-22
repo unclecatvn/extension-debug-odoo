@@ -15,10 +15,7 @@
     <li>
       <div class="fig scene s-address" dir="ltr" aria-hidden="true"><div>
         <div class="url-bar"><span><u><b>example.odoo.com</b>/odoo/sales</u><i></i></span><img src="/icon.svg" alt=""></div>
-        <div class="load"><div class="o-nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 6h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 11h4v4H1zm5 0h4v4H6zm5 0h4v4h-4z"/></svg><b>Sales</b><span>Orders</span><span>To Invoice</span><span>Products</span></div>
-        <div class="o-crumb"><span class="o-btn">New</span><b>Quotations</b></div>
-        <div class="row"><b>Number</b><b>Customer</b><b>Total</b></div>
-        <div class="row"><b>S00007</b><span>Gemini Furniture</span><span>$ 1,706.00</span></div></div>
+        <div class="load"><!-- include shared/odoo-list.html --></div>
       </div></div>
       <p><span data-i18n>Open any Odoo 18, 19 or 20 page, logged in.</span></p>
     </li>
@@ -26,12 +23,9 @@
       <div class="fig scene s-launch" dir="ltr" aria-hidden="true">
         <div>
           <div class="url-bar"><span><b>example.odoo.com</b>/odoo/sales</span><img src="/icon.svg" alt=""></div>
-        <div class="o-nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 6h4v4H1zm5 0h4v4H6zm5 0h4v4h-4zM1 11h4v4H1zm5 0h4v4H6zm5 0h4v4h-4z"/></svg><b>Sales</b><span>Orders</span><span>To Invoice</span><span>Products</span></div>
-        <div class="o-crumb"><span class="o-btn">New</span><b>Quotations</b></div>
-        <div class="row"><b>Number</b><b>Customer</b><b>Total</b></div>
-        <div class="row"><b>S00007</b><span>Gemini Furniture</span><span>$ 1,706.00</span></div>
+        <!-- include shared/odoo-list.html -->
           <i class="round"><img src="/icon.svg" alt=""></i>
-          <div class="mini"><p><img src="/icon.svg" alt=""><b>sale.order</b><em>list</em></p><p><svg><use href="#i-record"/></svg><svg><use href="#i-view"/></svg><svg><use href="#i-rpc"/></svg><svg><use href="#i-security"/></svg><svg><use href="#i-translations"/></svg><svg><use href="#i-apps"/></svg><svg><use href="#i-menus"/></svg><svg><use href="#i-perf"/></svg><svg><use href="#i-code"/></svg></p><p><b>amount_total</b>monetary</p><p><b>date_order</b>datetime</p></div>
+          <div class="mini"><p><img src="/icon.svg" alt=""><b>sale.order</b><em>list</em></p><!-- include shared/panel-tabs.html --><p><b>amount_total</b>monetary</p><p><b>date_order</b>datetime</p></div>
         </div>
         <span><kbd><b>Alt</b></kbd><kbd><b>Shift</b></kbd><kbd><b>O</b></kbd></span>
       </div>

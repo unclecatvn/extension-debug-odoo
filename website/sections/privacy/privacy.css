@@ -1,8 +1,11 @@
+.folds { gap: 0 72px; align-items: start; margin-top: 48px; }
+.folds h3 { font-size: 20px; }
+.folds dl { margin: 0 0 24px; }
 /* The browser, your server, and the requests between them. Nothing else is on the map. */
 #privacy:has(.s-wire) { padding-inline: 0; }
 #privacy:has(.s-wire) > :not(.s-wire) { margin-inline: var(--edge); }
 .s-wire { display: grid; grid-template-columns: 44% minmax(0, 1fr) 31%; align-items: center; margin-top: 60px; --there: translateX(calc(var(--d) * (100cqi - 100%))); --out: translateX(calc(var(--d) * (100cqi - 100%) * .7)); --back: translateX(calc(var(--d) * (100cqi - 100%) * .25)); }
-.s-wire .page { overflow: hidden; border-radius: 0 12px 12px 0; background: var(--o-page); color: var(--o-tx); }
+.s-wire .page { overflow: hidden; border-radius: 0 12px 12px 0; background: var(--o-page); color: var(--o-tx); box-shadow: 0 0 0 1px var(--o-line); }
 [dir="rtl"] .s-wire .page { border-radius: 12px 0 0 12px; }
 .split { display: flex; height: 292px; font: 14px/1.5 var(--ui); }
 .split .order { flex: 1; min-width: 0; overflow: hidden; }

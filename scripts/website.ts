@@ -4,6 +4,7 @@
 //   pages/*.css, *.js → one minified file each, with what they import from shared/ and sections/
 //   themes.css        ← the editor themes' palettes of the panel (src/ui/panel.css), which the live demo reads too
 //   demo/ + ext/      ← the extension itself, built and minified (scripts/build.ts)
+//   sitemap.xml       ← the pages above
 //   public/, screenshots/ as they are
 // In the HTML: <!-- include file key="value" --> puts a file of website/ there, {{key}} is one of its values, and
 // <!-- themes -->, <!-- languages -->, <!-- alternates --> are lists written here from the extension's own.
@@ -104,6 +105,12 @@ const home = expand(read('pages/home.html'));
 write('index.html', finish(home));
 write('debug-mode/index.html', finish(expand(read('pages/guide.html'))));
 for (const lang of langs) write(`${lang}/index.html`, finish(translate(home, lang)));
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${
+  [...['en', ...langs].map(url), `${SITE}debug-mode/`].map((loc) => `  <url><loc>${loc}</loc></url>`).join('\n')}
+</urlset>
+`);
 
 await build({
   entryPoints: ['home.css', 'home.js', 'guide.css', 'guide.js'].map((f) => join(ROOT, 'pages', f)),
