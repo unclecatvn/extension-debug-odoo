@@ -190,7 +190,7 @@ function comparisonMatrix(fields: FieldsGet, records: ComparedRecord[], origin: 
   return root;
 }
 
-function cellLabel(status: Exclude<ComparisonCell['status'], 'value'>): string {
+export function cellLabel(status: Exclude<ComparisonCell['status'], 'value'>): string {
   switch (status) {
     case 'restricted': return _t('Restricted / not returned');
     case 'unreadable': return _t('Record unreadable');

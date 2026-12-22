@@ -6,6 +6,8 @@ import puppeteer from 'puppeteer';
 import { EXT, isPanel, openPanel, settingsOf } from '../../tools/odoo.mjs';
 
 const session = '2026-10-08 09:00:00 Fixture User';
+let profiling = null;
+let collected = '';
 const fields = {
   id: { type: 'integer', string: 'ID', store: true },
   name: { type: 'char', string: 'Name', store: true },
@@ -18,11 +20,34 @@ const records = {
   1: { id: 1, name: 'Record A', active: true, amount: 100, tag_ids: [1, 2], same: 'equal' },
   2: { id: 2, name: 'Record B', active: false, amount: 200, tag_ids: [2, 1], same: 'equal' },
 };
+// Separate from the records under comparison: one form with dependencies, relations and an omitted value.
+const orderFields = {
+  amount_total: { type: 'monetary', string: 'Total', store: true, readonly: true, depends: ['line_ids.price_subtotal'] },
+  line_ids: { type: 'one2many', string: 'Lines', store: true, relation: 'fixture.order.line' },
+  history_ids: { type: 'one2many', string: 'History', store: true, relation: 'fixture.order.history' },
+  partner_id: { type: 'many2one', string: 'Customer', store: true, relation: 'res.partner', required: true },
+  partner_city: { type: 'char', string: 'City', store: true, readonly: true, related: 'partner_id.city' },
+  margin: { type: 'float', string: 'Margin', store: false, readonly: true, depends: ['amount_total'] },
+  warning: { type: 'char', string: 'Warning', store: false, readonly: true, depends: ['margin'] },
+  balance: { type: 'float', string: 'Balance', store: false, depends: ['amount_total'] },
+  commission: { type: 'float', string: 'Commission', store: false, groups: 'base.group_system', depends: ['amount_total'] },
+  note: { type: 'html', string: 'Terms', store: true },
+  reference: { type: 'char', string: 'Reference', store: true },
+  locked: { type: 'boolean', string: 'Locked', store: true },
+  ...Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['extra_' + i, { type: 'integer', string: 'Extra ' + i, store: true }])),
+};
+const order = {
+  id: 7, amount_total: 1706, line_ids: [18, 19, 9843], partner_id: [14, 'Azure'], partner_city: 'Paris',
+  note: '<p>Delivery in <strong>7 days</strong></p>', balance: 0, reference: false, locked: false,
+  history_ids: Array.from({ length: 350 }, (_, i) => 70000 + i),
+  ...Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['extra_' + i, i])),
+};
 const profiles = [
   { id: 3, name: '/web/dataset/call_kw/fixture.record/read?x=1', duration: 0.9, sql_count: 8 },
   { id: 2, name: '/web/dataset/call_kw/fixture.record/read?x=2', duration: 0.3, sql_count: 4 },
   { id: 1, name: '/web/dataset/call_kw/fixture.record/search', duration: 0.2, sql_count: 2 },
 ].map((r) => ({ ...r, session, create_date: '2026-10-08 09:01:00' }));
+const fixtureSql = JSON.stringify(Array(8).fill({ query: 'SELECT 1', time: 0.00375, stack: [['/srv/addons/fixture/models/record.py', 12, 'read']] }));
 const requests = [];
 const pendingResponses = [];
 async function waitForPending(count = 1) {
@@ -39,11 +64,19 @@ const props = {resModel:'fixture.record', resId:1, context:{lang:'en_US'}};
 const controller = {props, currentState:{resId:1}, view:{type:'form'}, action:{res_model:'fixture.record',name:'Fixture',views:[[1,'form']]}};
 const model = {root:{resModel:'fixture.record',selection:[]}};
 window.odoo = {csrf_token:'fixture-only',debug:'1',__WOWL_DEBUG__:{root:{env:{services:{action:{currentController:controller},user:{context:{lang:'en_US'},userId:2}}},__owl__:{component:{props,model},children:{}}}}};
-window.fixtureForm = (id) => {controller.view.type='form';controller.currentState.resId=id;props.resId=id;history.pushState({},'', '/odoo/fixture.record/'+id);};
-window.fixtureSelect = (ids) => {controller.view.type='list';model.root.selection=ids.map(resId=>({resId}));history.pushState({},'', '/odoo/fixture.record');};
+window.fixtureForm = (id, name='fixture.record') => {
+  props.resModel=controller.action.res_model=model.root.resModel=name;
+  controller.view.type='form';controller.currentState.resId=id;props.resId=id;history.pushState({},'', '/odoo/'+name+'/'+id);
+};
+window.fixtureSelect = (ids) => {controller.view.type='list';props.resId=null;model.root.selection=ids.map(resId=>({resId}));history.pushState({},'', '/odoo/fixture.record');};
 </script></body></html>`;
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://fixture');
+  if (url.pathname === '/web/set_profiling') {
+    if (url.searchParams.has('profile')) profiling = url.searchParams.get('profile') === '1' ? session : null;
+    collected = url.searchParams.get('collectors');
+    res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ session: profiling })); return;
+  }
   if (req.method !== 'POST') {
     res.setHeader('Content-Type', 'text/html'); res.end(html); return;
   }
@@ -53,19 +86,23 @@ const server = http.createServer(async (req, res) => {
   let result;
   if (url.pathname === '/web/session/get_session_info') result = {
     db: 'fixture', uid: 2, name: 'Fixture User', username: 'fixture', is_system: true,
-    server_version: '19.0', server_version_info: [19, 0, 0, 'final', 0], user_context: { lang: 'en_US', tz: 'UTC' }, profile_session: null,
+    server_version: '19.0', server_version_info: [19, 0, 0, 'final', 0], user_context: { lang: 'en_US', tz: 'UTC' }, profile_session: profiling,
   };
   else if (url.pathname === '/fixture/slow') {
     await new Promise((resolve) => pendingResponses.push(resolve)); result = { done: true };
   } else if (url.pathname === '/fixture/error') {
     res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ jsonrpc: '2.0', error: { message: 'Fixture failure' } })); return;
+  } else if (p.model === 'fixture.order' && p.method === 'fields_get') result = orderFields;
+  else if (p.model === 'fixture.order' && p.method === 'read') result = [order];
+  else if (p.model === 'ir.model.fields' && p.method === 'search_read' && p.args[0][0][2] === 'fixture.order') {
+    result = [{ name: 'amount_total', modules: 'fixture_sale', index: false }];
   } else if (p.method === 'fields_get') result = p.model === 'fixture.record' ? fields
     : Object.fromEntries((p.kwargs?.allfields ?? []).map((f) => [f, { type: 'char' }]));
   else if (p.model === 'ir.config_parameter') result = '2099-01-01 00:00:00';
   else if (p.model === 'ir.profile') {
     if (p.method === 'read_group') result = [{ session, session_count: profiles.length }];
     else if (p.method === 'search_read') result = profiles;
-    else if (p.method === 'read') result = p.args[0].map((id) => ({ id, sql: '[]', traces_async: '[]' }));
+    else if (p.method === 'read') result = p.args[0].map((id) => ({ id, sql: id === 3 ? fixtureSql : '[]', traces_async: '[]' }));
     else result = [];
   } else if (p.model === 'fixture.record' && p.method === 'get_metadata') result = [{ xmlids: [] }];
   else if (p.model === 'fixture.record' && p.method === 'read') result = p.args[0].flatMap((id) => records[id] ? [records[id]] : []);
@@ -102,8 +139,27 @@ try {
   };
   await pickMode('full');
 
-  // Aggregates and drilldown use the existing request details, including the baseline action.
+  // The compact recorder sends the collector choice. Esc returns to the summary.
   await click('[data-tab="perf"]');
+  await includes('#perf .perf-config', 'SQL · Python');
+  await click('#perf .perf-config');
+  await panel.waitForSelector('#perf .perf-options:popover-open:focus');
+  assert.ok(await panel.$('#perf .perf-collectors button[disabled][aria-pressed=true]'));
+  await clickText('#perf .perf-collectors button', 'QWeb');
+  await includes('#perf .perf-config', 'SQL · Python · QWeb');
+  await page.keyboard.press('Escape');
+  await panel.waitForSelector('#perf .perf-config[aria-expanded=false]:focus');
+  await clickText('#perf button', 'Start Profiling');
+  await includes('#perf .perf-state', 'Recording');
+  assert.equal(collected, 'sql,traces_async,qweb');
+  await clickText('#perf button', 'Stop Profiling');
+  await includes('#perf .perf-state', 'Off');
+  assert.ok(await panel.$('#perf .perf-cleanup:not([open])'));
+  await click('#perf .perf-cleanup summary');
+  assert.equal(await panel.$$eval('#perf .perf-cleanup[open] .danger', (ns) => ns.length), 3);
+  console.log('PASS Perf: collector picker, Escape, start and stop');
+
+  // Aggregates and drilldown use the existing request details, including the baseline action.
   await clickText('#perf button', 'Group by method');
   // the filter bar counts the requests; the groups are the rows
   await includes('#perf', '3 requests');
@@ -113,6 +169,17 @@ try {
   await click('#perf tr[data-id="method:fixture.record/read"]');
   await panel.waitForSelector('#perf tr[data-id="3"]');
   await click('#perf tr[data-id="3"]');
+  await panel.waitForSelector('#perf .perf-diag');
+  assert.equal(await panel.$$eval('#perf .fold:not([open])', (ns) => ns.length), 4);
+  await click('#perf .perf-meta summary');
+  assert.equal(await panel.$eval('#perf .perf-meta[open] code', (n) => n.textContent), profiles[0].name);
+  assert.equal(await panel.$$eval('#perf .perf-totals .perf-total', (ns) => ns.length), 2);
+  await includes('#perf .perf-time', 'SQL 30 ms');
+  const samplesRead = () => requests.filter((r) => r.model === 'ir.profile' && r.method === 'read' && r.args[1].includes('traces_async')).length;
+  assert.equal(samplesRead(), 0, 'no Python samples read for a collapsed table');
+  await click('#perf .fold summary');
+  await panel.waitForSelector('#perf .fold[open] .matrix');
+  assert.equal(samplesRead(), 1);
   await clickText('#perf button', 'Set as Baseline');
   await includes('#perf', 'Baseline ✓');
   console.log('PASS Perf: grouped count/sum/median/SQL, drilldown, baseline');
@@ -147,8 +214,131 @@ try {
   assert.equal(await panel.$$eval('#rpc .list > li', (ns) => ns.length), 1, 'Clear does not resurrect completed requests');
   console.log('PASS RPC: live pending/elapsed, status filters, completion merge, preserved edits, clear');
 
-  // Saved record comparison, pin across navigation, and order-insensitive many2many values.
+  // Fields: a three-column table when wide and two lines per summary in the floating panel.
   await click('[data-tab="record"]');
+  await page.evaluate(() => window.fixtureForm(7, 'fixture.order'));
+  const field = (name) => `#record .field-table > li[data-name="${name}"]`;
+  const fieldBar = '#record [data-key="fields"] .filter-bar';
+  const headings = () => panel.$$eval(`${fieldBar} .list-head > *`, (ns) => ns.filter((n) => n.offsetWidth).map((n) => n.textContent));
+  const shownFields = () => panel.$$eval('#record .field-table > li:not([hidden])', (ns) => ns.map((n) => n.dataset.name));
+  const total = field('amount_total');
+  await panel.waitForSelector(total, { visible: true });
+  const beforeFields = requests.length;
+  const fieldLayout = () => panel.$eval(total, (li) => {
+    const rect = (selector) => li.querySelector(selector).getBoundingClientRect();
+    const name = rect('.row > .name'), value = rect('.value-cell .val'), label = rect('.fx-label'), def = rect('.fx-def');
+    return {
+      nameAndValue: value.left >= name.right && value.top < name.bottom,
+      labelBelow: label.width > 0 && label.top >= name.bottom,
+      definition: !def.width ? 'hidden' : def.left >= value.right ? 'column' : def.top >= name.bottom ? 'below' : 'overlap',
+      fits: li.scrollWidth <= li.clientWidth,
+    };
+  });
+  assert.deepEqual(await headings(), ['Field', 'Value', 'Definition']);
+  assert.deepEqual(await fieldLayout(), { nameAndValue: true, labelBelow: true, definition: 'column', fits: true });
+  await includes(`${total} .fx-def`, 'computed');
+  await includes(`${field('partner_id')} .fx-def`, 'res.partner');
+  assert.ok(await panel.$(`${field('partner_id')} a[href$="/odoo/res.partner/14"]`));
+  await includes(`${field('partner_city')} .fx-def`, 'related');
+  await includes(`${field('locked')} .value-cell`, 'false');
+  await includes(`${field('reference')} .value-cell`, 'Empty');
+  await includes(`${field('margin')} .value-cell`, 'Not read');
+  await click(field('margin'));
+  await includes(`${field('margin')} .detail`, 'Not returned');
+  await click(field('commission'));
+  await includes(`${field('commission')} .detail`, 'Restricted / not returned');
+  await includes(`${field('commission')} .detail`, 'base.group_system');
+  assert.ok(await panel.$(`${field('commission')} .fx-lock[aria-label*="base.group_system"]`));
+  await click(field('note'));
+  await includes(`${field('note')} .val`, 'Delivery in 7 days');
+  await includes(`${field('note')} .detail .code`, '<strong>7 days</strong>');
+  assert.equal(await panel.$(`${field('note')} strong`), null, 'markup remains text');
+
+  await panel.$eval(total, (li) => li.focus());
+  await page.keyboard.press('Enter');
+  await includes(`${total} .detail`, 'line_ids.price_subtotal');
+  await includes(`${total} .detail`, 'margin');
+  await includes(`${total} .detail`, 'fixture_sale');
+  assert.equal(await panel.$eval(total, (li) => li.innerText.match(/1706/g)?.length), 1, 'short value shown only once');
+  assert.ok(!await panel.$eval(total, (li) => li.innerText.includes('warning')), 'first three only');
+  await click(`${total} .fx-more summary`);
+  assert.ok(await panel.$eval(total, (li) => li.innerText.includes('warning')), 'remaining transitive dependency');
+  await panel.$eval(total, (li) => li.focus());
+  await page.keyboard.press('Space');
+  assert.ok(await panel.$(`${total}[aria-expanded=false]`));
+
+  await pickMode('floating');
+  await panel.waitForFunction(() => innerWidth < 760);
+  assert.deepEqual(await fieldLayout(), { nameAndValue: true, labelBelow: true, definition: 'below', fits: true });
+  const lines = field('line_ids');
+  await includes(`${lines} .val`, '3 records');
+  // Intercept clipboard writes inside the test frame, not the machine's real clipboard.
+  const copied = await panel.evaluate((lines) => {
+    const li = document.querySelector(lines);
+    const texts = [], write = navigator.clipboard.writeText, exec = document.execCommand;
+    navigator.clipboard.writeText = async (value) => { texts.push(value); };
+    // A frame can also use the selected textarea fallback (clipboard-write policy).
+    document.execCommand = (cmd) => {
+      if (cmd !== 'copy') return false;
+      texts.push(document.activeElement.value);
+      return true;
+    };
+    try {
+      li.querySelector('.name').click();
+      li.querySelector('.val').click();
+      document.querySelector('#record .fx-copy-json').click();
+    } finally {
+      navigator.clipboard.writeText = write;
+      document.execCommand = exec;
+    }
+    return texts;
+  }, lines);
+  assert.equal(copied[0], 'line_ids');
+  assert.deepEqual(JSON.parse(copied[1]), order.line_ids);
+  assert.deepEqual(JSON.parse(copied[2]).partner_id, order.partner_id);
+  assert.ok(await panel.$(`${lines}[aria-expanded=false]`), 'copying does not open the row');
+  await click(`${lines} .fx-toggle`);
+  await includes(`${lines} .detail`, '[18, 19, 9843]');
+  const history = field('history_ids');
+  await click(history);
+  await panel.waitForSelector(`${history} .fx-more summary`);
+  assert.ok(await panel.$eval(history, (li) => li.offsetHeight < 300 && !li.innerText.includes('70349')));
+  await click(`${history} .fx-more summary`);
+  assert.equal(await panel.$eval(`${history} .fx-more > div`, (n) => n.innerText), '[' + order.history_ids.join(', ') + ']');
+  await click(`${history} .fx-more summary`);
+  for (const [query, expected] of [['9843', 'line_ids'], ['res.partner', 'partner_id'], ['fixture_sale', 'amount_total'], ['false', 'locked'], ['70349', 'history_ids']]) {
+    await panel.type(`${fieldBar} input`, query);
+    assert.deepEqual(await shownFields(), [expected]);
+    await page.keyboard.press('Escape');
+  }
+  const scrollDown = () => panel.$eval('main', (m) => { m.scrollTop = m.scrollHeight / 2; });
+  const firstInView = () => panel.$eval(fieldBar, (bar) => {
+    const first = document.querySelector('#record .field-table > li:not([hidden])');
+    return Math.abs(first.getBoundingClientRect().top - bar.getBoundingClientRect().bottom) < 2;
+  });
+  await scrollDown();
+  assert.equal(await firstInView(), false);
+  await panel.type(`${fieldBar} input`, 'extra');
+  assert.ok(await firstInView(), 'a search made halfway down the list starts at the first result');
+  await page.keyboard.press('Escape');
+  await scrollDown();
+  await click(`${fieldBar} [data-filter="stored"]`);
+  assert.ok(await firstInView(), 'a quick filter also reveals the first result');
+  await click(`${fieldBar} [data-filter="computed"]`);
+  assert.deepEqual(await shownFields(), ['amount_total', 'partner_city']);
+  assert.ok(!requests.slice(beforeFields).some((r) => r.model), 'expansion and filtering perform no additional model reads');
+  await pickMode('full');
+  assert.deepEqual(await shownFields(), ['amount_total', 'partner_city']);
+  await click(`${fieldBar} [data-filter="required"]`);
+  assert.deepEqual(await shownFields(), []);
+  await click('#record .filter-none [data-ref="clear"]');
+  assert.deepEqual(await shownFields(), Object.keys(orderFields).sort());
+  assert.ok(await panel.$(`${lines}[aria-expanded=true]`), 'filtering and resizing preserve expanded fields');
+  await page.evaluate(() => window.fixtureForm(1));
+  await includes('#status', 'fixture.record');
+  console.log('PASS Record Fields: wide/narrow layout, values, dependency detail, raw copy, search and AND filters');
+
+  // Saved record comparison, pin across navigation, and order-insensitive many2many values.
   const openCompare = async () => {
     await panel.waitForSelector('#record [data-key="compare"]');
     await panel.$eval('#record [data-key="compare"]', (n) => { n.open = true; n.dispatchEvent(new Event('toggle')); });
@@ -167,6 +357,9 @@ try {
   assert.equal(await panel.$$eval('#record [data-key="compare"] tbody tr', (ns) => ns.length), 4);
   await page.evaluate(() => window.fixtureSelect([1, 2]));
   await includes('#status', 'list');
+  await panel.waitForSelector('#record .field-table.no-values');
+  assert.deepEqual(await headings(), ['Field', 'Definition']);
+  assert.equal(await panel.$(`${fieldBar} [data-ref="copyJson"]`), null);
   await openCompare();
   await clickText('#record button', 'Compare selected');
   await includes('#record [data-key="compare"] table', 'Record B');
@@ -316,7 +509,9 @@ try {
   await pickMode('floating');
   await panel.waitForFunction(() => !matchMedia('(min-width: 900px)').matches);
   assert.deepEqual(await panel.$eval('#perf .groups-md', (n) => [n.classList.contains('showing-detail'), n.querySelector('.groups-list').getBoundingClientRect().height, n.querySelector('.pane-back button').textContent]), [true, 0, 'Back']);
+  assert.equal(await panel.$eval('#perf .filter-bar', (n) => n.offsetHeight), 0, 'filters leave room for the detail');
   await click('#perf .pane-back button');
+  assert.ok(await panel.$eval('#perf .filter-bar', (n) => n.offsetHeight), 'Back restores the filters');
   assert.deepEqual(await panel.evaluate(() => [document.querySelector('#perf .groups-md').classList.contains('showing-detail'), document.querySelector('#perf .groups-list').getBoundingClientRect().height > 0, document.activeElement.dataset.id]), [false, true, 'method:fixture.record/search']);
   await pickMode('full'); // and full screen again for what follows
   if (process.env.SMOKE_SCREENSHOT) await page.screenshot({path: process.env.SMOKE_SCREENSHOT});

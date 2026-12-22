@@ -23,8 +23,8 @@ export function total(value: string, label: string, hint = ''): HTMLSpanElement 
 }
 
 /** A part of the request opened (sections.ts → fold), remembered per part. */
-export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>, open = false) =>
-  foldPart(`perf:${key}`, name, count, build, open);
+export const fold = (key: string, name: string, count: string, build: () => Node | Promise<Node>) =>
+  foldPart(`perf:${key}`, name, count, build);
 
 /** A query opened: as run (its values in), then its stack, innermost last. */
 export function queryDetail(e: SqlEntry): HTMLElement {
@@ -47,6 +47,7 @@ export function select(options: readonly [string, string][], current: string, on
     s.append(option);
   }
   s.value = current;
+  s.title = s.selectedOptions[0]?.textContent ?? ''; // a narrow session picker can only show the start of its label
   s.addEventListener('change', () => onPick(s.value));
   return s;
 }

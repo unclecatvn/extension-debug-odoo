@@ -128,8 +128,8 @@ test('hotspots: a sample lasts until the next one; the stdlib and the ORM are sk
   assert.deepEqual(parseSamples('not json'), []);
 });
 
-test('requestMeta: the time once, the session carrying its own', () => {
+test('requestMeta: the time once, the raw route stays out of the summary', () => {
   const r = { id: 7, create_date: '2026-12-04 08:36:25', name: '/web/dataset/call_kw/sale.order/web_read?' };
-  assert.equal(requestMeta({ ...r, session: '2026-12-04 08:36:21 Mitchell Admin' }), '#7 · 2026-12-04 08:36:21 Mitchell Admin · /web/dataset/call_kw/sale.order/web_read?');
-  assert.equal(requestMeta({ ...r, session: 'my session' }), '#7 · 08:36:25 · my session · /web/dataset/call_kw/sale.order/web_read?');
+  assert.equal(requestMeta({ ...r, session: '2026-12-04 08:36:21 Mitchell Admin' }), '#7 · 2026-12-04 08:36:21 Mitchell Admin');
+  assert.equal(requestMeta({ ...r, session: 'my session' }), '#7 · 08:36:25 · my session');
 });
