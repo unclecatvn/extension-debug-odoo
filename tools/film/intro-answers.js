@@ -1,173 +1,171 @@
-// Bars 11 to 33: four answers. Each is a question on the whole window, one thing done, and the part of the panel that answers
-// lifted off it and held. No two are framed alike.
-import { begin, art } from './stage.js';
-import { mono } from './art.js';
+// 30.4 to 59.5 s: four answers, as they are sung. The voice says it, the picture does it, the type gives what neither can: the
+// condition, the rule, the file and the line, the two totals. The panel fills the frame; every shot is there from its first picture.
+import { art, begin, put } from './stage.js';
+import { box, icon, mono, sans, text } from './art.js';
 import { at, brand, clamp, grounds, inOut, mix, out } from './brand.js';
 import { edit, reel, still } from './take.js';
-import { PANEL, band, blend, browser, cast, disc, drawl, hand, light, piece, place, ring, say, shot, slab, when } from './intro-kit.js';
+import { PANEL, blend, browser, cast, hand, light, piece, place, ring, say, shot, when } from './intro-kit.js';
+import { VIEW, lock } from './intro-open.js';
+import { SUNG } from './tempo.js';
 
 const { flood, deep, night, page } = grounds;
 const live = reel();
 const show = async (play, t) => { const now = play(t); return { gate: await live(now.id), now }; };
 /** How long ago the last click was, for the hand's ripple. */
 const since = (now, t) => now.hit ? t - now.hit.t : -1;
-
-export const VIEW = when(11), SECURITY = when(16), PERF = when(22), CODE = when(28), TABS = when(34);
-/** A click of the recording on a beat of the film, with the seconds before and after it as they were. */
+/** A click of the recording at a moment of the film, with the seconds before and after it as they were. */
 const press = (mark, t, before, after) => [t - before, t + after, mark, -before * 1000, after * 1000];
+/** Which tab answers, in the corner. */
+const tab = (name, on) => {
+  const w = 124 + name.length * 28;
+  put(art('answers ' + name, w, 88, (g) => {
+    box(g, 0, 0, w, 88, 44, on.ink);
+    icon(g, name.toLowerCase(), 54, 44, 50, on.ground);
+    text(g, name, 90, 47, 50, on.ground, 670, sans, 'left', -.02);
+  }, 2), 70 + w / 2, 84);
+};
 
-// --- View: the field is clicked; "state" lifts off the panel. ---
-const CLOSER = VIEW + when(2), view = edit(
-  [VIEW, VIEW + .1, 'picker', -900, -890], press('picker', when(11, 3), .6, .1), press('customer', when(12, 2), .7, .12), [when(12, 3), when(13), 'readonly', -460, 0]);
+/** The ground comes up behind a line of type at y, over the foot of what stands above it. */
+const foot = (ground, y) => put({ ...art('foot ' + ground, 8, 256, (g, w, h) => {
+  const f = g.createLinearGradient(0, 0, 0, h);
+  f.addColorStop(0, ground + '00'); f.addColorStop(.17, ground); f.addColorStop(1, ground);
+  g.fillStyle = f; g.fillRect(0, 0, w, h);
+}, 1), w: 1940, h: 700 }, 960, y + 120);
+
+export const SECURITY = SUNG.look - .04, PERF = SUNG.query - .04, CODE = SUNG.tryIt - .04, TABS = SUNG.tabs - .04;
+
+// --- "Click on the field, there's the reason": one move, from the field to the panel. "One little word had it locked up tight". ---
+const WORD = 32.95, PICKED = when(16, 1.5), view = edit(
+  [VIEW, VIEW + .1, 'customer', -720, -710], press('customer', PICKED, .55, .12), [PICKED + .15, PICKED + .8, 'readonly', -460, 0]);
 const READONLY = [960, 463, 412, 50];
 async function viewing(t) {
-  begin(page.ground);
-  if (t < CLOSER) {
-    const { gate, now } = await show(view, t), u = (t - VIEW) / (CLOSER - VIEW);
-    const pose = blend(shot(720, 405, 1460, 590, { s: .8, ry: -27, rx: 7, rz: 1 }), shot(720, 405, 1400, 560, { s: .86, ry: -17, rx: 3 }), u);
-    browser(gate, pose, { shadow: .26, sheen: mix(-.5, 1.9, u) });
-    if (t > VIEW + .4) hand(pose, now.x, now.y, since(now, t), page.hi);
-    say(t, 'Click', 90, 420, 250, page.ink, [when(11, 1), CLOSER], { enter: 'hit', weight: 700 });
-    say(t, 'the field.', 96, 660, 190, page.ink, [when(11, 2), CLOSER], { weight: 550 });
+  if (t < WORD) {
+    const { gate, now } = await show(view, t), over = inOut(t, PICKED + .12, PICKED + .85);
+    begin(page.ground);
+    const from = shot(260, 262, 960, 540, { s: 3 + .35 * at(t, VIEW, PICKED), rx: 14, ry: 16, rz: -4 }), to = shot(1166, 470, 960, 520, { s: 3.1 + .2 * at(t, PICKED, WORD), rx: 8, ry: -10, rz: 2 });
+    const pose = blend(from, to, over);
+    browser(gate, pose, { shadow: .2, blur: 9 * Math.sin(Math.PI * over) });
+    ring(pose, READONLY, page.hi, inOut(t, PICKED + .85, PICKED + 1.05));
+    if (over < .5) hand(pose, now.x, now.y, since(now, t), page.hi, 6, 1.9);
     return;
   }
-  const gate = await live(view(CLOSER).id), u = (t - CLOSER) / (SECURITY - CLOSER), rise = inOut(t, CLOSER + .35, CLOSER + 1.2);
-  const pose = blend(shot(1166, 488, 660, 560, { s: 1.8, ry: 24, rx: 6, rz: -2 }), shot(1166, 488, 670, 560, { s: 1.95, ry: 12, rx: 2 }), u);
-  piece(gate, pose, PANEL, { r: 16, blur: 6 * rise, a: 1 - .4 * rise, shadow: .22 });
-  cast(pose, READONLY, 190 * rise, .22);
-  const card = { ...pose, x: pose.x + 50 * rise };
-  piece(gate, card, READONLY, { lift: 190 * rise, flat: .6 * rise, r: 8, shadow: .16, sheen: mix(-.4, 1.8, at(t, CLOSER + 1, CLOSER + 2.4)) });
-  ring(card, READONLY, page.hi, inOut(t, CLOSER + 1.1, CLOSER + 1.4), { lift: 190 * rise + 1, flat: .6 * rise });
-  say(t, 'The order is', 1230, 250, 108, page.ink, [when(13, 2), SECURITY - .25], { weight: 550 });
-  say(t, 'confirmed.', 1224, 400, 148, page.ink, [when(13, 3), SECURITY - .25], { enter: 'hit', weight: 700 });
-  say(t, 'state = "sale"', 1230, 850, 76, page.hi, [when(14), SECURITY - .25], { family: mono, weight: 700 });
+  const gate = await live(view(WORD).id), u = (t - WORD) / (SECURITY - WORD), k = out(t, WORD - .1, WORD + .5);
+  begin(flood.ground);
+  light(960, 300, 1200, page.ground, .22);
+  const pose = blend(shot(1166, 488, 940, 350, { s: 3.2, rx: 22, ry: -12, rz: 4 }), shot(1166, 488, 930, 350, { s: 3.55, rx: 5, ry: 5, rz: -1 }), .7 * k + .3 * u);
+  piece(gate, pose, PANEL, { r: 16, blur: 10, a: .16 });
+  foot(flood.ground, 780);
+  cast(pose, READONLY, 120, .4);
+  piece(gate, pose, READONLY, { lift: 120, r: 8, shadow: .3, sheen: mix(-.4, 1.8, at(t, WORD + .3, WORD + 2)) });
+  const shut = out(t, SUNG.tight - .04, SUNG.tight + .2), p = place(pose, 1356, 466, 170);
+  if (shut > 0) put(lock(), p.x, p.y, { z: p.z, s: 1.05 * (1 + 1.4 * (1 - shut)), a: clamp(shut * 3), rz: 20 * (1 - shut), shadow: .3 });
+  say(t, 'state =', 125, 700, 215, flood.ink, [WORD, SECURITY], { family: mono, weight: 640, enter: 'still' });
+  say(t, '"sale"', 1079, 700, 215, flood.ink, [SUNG.word, SECURITY], { family: mono, weight: 700, enter: 'hit', shake: [SUNG.tight] });
+  say(t, 'A confirmed order: its view locks Customer.', 130, 910, 74, flood.ink, [when(18, 2), SECURITY], { weight: 600 });
+  tab('View', flood);
 }
 
-// --- Security: Marc is chosen; the rule that refuses him comes forward out of the table. ---
-const PICK = SECURITY + when(2), RULES = SECURITY + when(3), security = edit(
-  [SECURITY, SECURITY + .1, 'marc', -500, -490], press('marc', when(18, 2), .7, 0), [RULES, RULES + .1, 'marc', 1690, 1700]);
-const MARC = [1006, 297, 344, 34], RULE = [958, 491, 418, 69];
+// --- "Look through his eyes, check the rules now. One says no": Marc is chosen, the table runs by, the rule stands up. ---
+const RULES = SUNG.check - .04, NO = SUNG.says - .04, security = edit(
+  [SECURITY, SECURITY + .1, 'marc', -640, -630], press('marc', when(20, 1), .7, .15), [RULES, RULES + .1, 'marc', 1690, 1700]);
+const RULE = [958, 491, 418, 69];
 async function refusing(t) {
-  begin(night.ground);
-  if (t < PICK) {
-    const { gate } = await show(security, t), u = (t - SECURITY) / (PICK - SECURITY);
-    light(380, 560, 1000, brand, .75);
-    say(t, "Why can't", 794, 210, 150, night.soft, [SECURITY, PICK], { weight: 550 });
-    say(t, 'Marc', 750, 545, 440, night.ink, [when(16, 1), PICK], { enter: 'hit', weight: 700 });
-    say(t, 'open it?', 790, 890, 210, night.bad, [when(16, 2), PICK], { weight: 700 });
-    slab(gate, blend(shot(1166, 442, 370, 620, { s: 1.22, ry: 36, rx: 8, rz: -4 }), shot(1166, 442, 390, 560, { s: 1.32, ry: 22, rx: 3, rz: -2 }), u), { sheen: mix(-.5, 1.9, u) });
-    return;
-  }
   const { gate, now } = await show(security, t);
+  begin(night.ground);
   if (t < RULES) {
-    const u = (t - PICK) / (RULES - PICK), pose = blend(shot(1175, 290, 820, 440, { s: 3.7, rx: 36, ry: 14, rz: -12 }), shot(1178, 310, 960, 560, { s: 4.2, rx: 24, ry: 6, rz: -6 }), u);
-    light(960, 500, 1100, brand, .5);
-    piece(gate, pose, PANEL, { r: 16, dof: 2.4, focus: place(pose, 1178, 313).z, shadow: .5 });
-    hand(pose, now.x, now.y, since(now, t), brand, 10, 1.7);
-    return;
-  }
-  const u = (t - RULES) / (PERF - RULES), rise = inOut(t, when(19, 1), when(20));
-  light(960, 760, 1150, night.bad, .28 * rise);
-  const pose = blend(shot(1166, 520, 900, 700, { s: 3, rx: 46, rz: -15 }), shot(1166, 520, 960, 800, { s: 3.25, rx: 34, rz: -7 }), out(t, RULES, PERF));
-  piece(gate, pose, PANEL, { r: 16, dof: 1.2, focus: place(pose, 1166, 525).z, blur: 5 * rise, a: 1 - .66 * rise, shadow: .5 });
-  cast(pose, RULE, 260 * rise, .8);
-  piece(gate, pose, RULE, { lift: 260 * rise, flat: .88 * rise, r: 6, shadow: .5, sheen: mix(-.3, 1.8, at(t, RULES + 1.5, RULES + 3)) });
-  ring(pose, RULE, night.bad, inOut(t, RULES + 1.6, RULES + 1.9), { lift: 260 * rise + 1, flat: .88 * rise });
-  say(t, 'Personal Orders', 960, 150, 190, night.bad, [when(20), PERF - .25], { middle: true, enter: 'hit', weight: 700 });
-  say(t, 'refuses him.', 960, 345, 150, night.ink, [when(20, 1), PERF - .25], { middle: true, weight: 550 });
-}
-// --- Perf: the request is profiled; the same query comes at us eighteen times, then the panel's own words for it. ---
-const PROBE = when(24), STACK = when(25), FOUND = when(26), perf = edit(
-  [PERF, PERF + .1, 'profile', -500, -490], press('profile', when(24, 2), .7, .05), [STACK, STACK + .1, 'diagnosis', 4, 10]);
-const QUERY = [972, 468, 388, 20], FINDING = [968, 461, 396, 150];
-async function profiling(t) {
-  begin(deep.ground);
-  const { gate, now } = await show(perf, t);
-  if (t < PROBE) {
-    const u = (t - PERF) / (PROBE - PERF);
-    light(960, 1000, 1200, brand, .7);
-    say(t, 'Why is it', 130, 190, 150, deep.soft, [PERF, PROBE], { weight: 550 });
-    drawl(t, 'slow?', 720, 250, 420, deep.ink, [when(22, 1), PROBE], when(0, .5));
-    browser(gate, blend(shot(720, 405, 960, 880, { s: 1.02, rx: 38, rz: -5 }), shot(720, 405, 960, 860, { s: 1.1, rx: 30, rz: -2 }), u), { shadow: .6, sheen: mix(-.5, 1.9, u) });
-  } else if (t < STACK) {
-    const u = (t - PROBE) / (STACK - PROBE), pose = blend(shot(1262, 320, 1100, 620, { s: 5, rx: 32, ry: -22, rz: 8 }), shot(1264, 314, 960, 540, { s: 5.6, rx: 22, ry: -12, rz: 4 }), u);
-    piece(gate, pose, PANEL, { r: 16, dof: 2.6, focus: place(pose, 1264, 314).z });
-    hand(pose, now.x, now.y, since(now, t), night.hi, 8, 1.8);
-  } else if (t < FOUND) {
-    // Eighteen of the same line, out of the dark and past us.
-    const u = (t - STACK) / (FOUND - STACK), count = clamp(Math.ceil(u * 19.5), 1, 18);
-    light(960, 540, 1100, night.bad, .25);
-    for (let i = 0; i < 18; i++) {
-      const born = i / 19.5, k = (u - born) * 2.4;
-      if (k < 0 || k > 1.5) continue;
-      const pose = shot(1166, 478, 960 + ((i * 7) % 5 - 2) * 190 * k, 560 + ((i * 3) % 7 - 3) * 120 * k, { s: 2.6, rx: 8, rz: ((i * 5) % 7 - 3) * 1.6, z: mix(-2600, 900, k / 1.5) });
-      piece(gate, pose, QUERY, { r: 4, a: clamp(k * 4) * (1 - at(k, 1.1, 1.5)), blur: Math.abs(k - .9) * 6 });
-    }
-    say(t, count + '×', 960, 210, 330, night.bad, [STACK, FOUND], { middle: true, weight: 700 });
+    const u = (t - SECURITY) / (RULES - SECURITY);
+    light(300, 540, 1100, brand, .7);
+    const pose = blend(shot(1175, 290, 1500, 520, { s: 3, rx: 16, ry: 12, rz: -4 }), shot(1175, 305, 1480, 540, { s: 3.2, rx: 9, ry: 6, rz: -2 }), u);
+    piece(gate, pose, PANEL, { r: 16, dof: 1.6, focus: place(pose, 1178, 313).z, shadow: .5 });
+    hand(pose, now.x, now.y, since(now, t), brand, 10, 1.9);
+    say(t, 'As', 90, 400, 200, night.soft, [SECURITY, RULES], { weight: 550, enter: 'still' });
+    say(t, 'Marc', 84, 610, 270, night.ink, [SECURITY, RULES], { weight: 700, enter: 'hit' });
+  } else if (t < NO) {
+    const u = (t - RULES) / (NO - RULES), Y = mix(478, 535, inOut(t, RULES, NO));
+    light(960, 200, 1200, brand, .6);
+    const pose = shot(1166, Y, 960, 560, { s: 4.5, rx: 40 - 6 * u, rz: -9 + 5 * u });
+    piece(gate, pose, PANEL, { r: 16, dof: 2, focus: place(pose, 1166, Y).z, shadow: .5 });
   } else {
-    const u = (t - FOUND) / (CODE - FOUND), k = out(t, FOUND, FOUND + .5);
-    light(960, 700, 1200, night.bad, .3);
-    const pose = blend(shot(1166, 536, 960, 710, { s: 3.2, rx: 14, ry: -9, z: 500 * (1 - k) }), shot(1166, 536, 960, 705, { s: 3.4, rx: 7, ry: 6 }), u);
-    piece(gate, pose, PANEL, { r: 16, blur: 7, a: .3 });
-    cast(pose, FINDING, 130, .7);
-    piece(gate, pose, FINDING, { lift: 130, r: 8, shadow: .5, a: k, sheen: mix(-.3, 1.8, at(t, FOUND + .8, FOUND + 2.2)) });
-    say(t, 'One query runs 18×', 960, 140, 176, night.ink, [FOUND, CODE - .15], { middle: true, enter: 'hit', weight: 700 });
-    say(t, 'in one request.', 960, 300, 90, night.soft, [when(26, 1), CODE - .15], { middle: true, weight: 550 });
+    const u = (t - NO) / (PERF - NO), rise = out(t, NO, SUNG.no + .1);
+    light(960, 700, 1250, night.bad, .32 * at(t, SUNG.no - .05, SUNG.no));
+    const pose = blend(shot(1166, 525, 960, 720, { s: 3.2, rx: 36, rz: -4 }), shot(1166, 525, 960, 760, { s: 3.5, rx: 24, rz: -1 }), .6 * rise + .4 * u);
+    piece(gate, pose, PANEL, { r: 16, blur: 6 * rise, a: 1 - .72 * rise, shadow: .5 });
+    cast(pose, RULE, 200 * rise, .8);
+    piece(gate, pose, RULE, { lift: 200 * rise, flat: .9 * rise, r: 6, shadow: .5, sheen: mix(-.3, 1.8, at(t, SUNG.no, SUNG.no + 1.4)) });
+    ring(pose, RULE, night.bad, at(t, SUNG.no - .05, SUNG.no), { lift: 200 * rise + 1, flat: .9 * rise });
+    say(t, 'Personal Orders', 960, 235, 236, night.bad, [SUNG.no - .04, PERF], { middle: true, enter: 'hit', weight: 700 });
+    say(t, 'is the rule that refuses him.', 960, 415, 84, night.ink, [when(22), PERF], { middle: true, weight: 600 });
+    tab('Security', night);
   }
 }
 
-// --- Code: the quiet one. A line is typed and run dry; the total changes, and the page's own does not. ---
-const RUN = CODE + when(2), RESULT = when(30, 2), SAFE = CODE + when(4), code = edit(
-  [CODE, CODE + .2, 'editor', 30, 300], [CODE + .2, RUN - .3, 'editor', 300, 3300], press('run', when(30, 1), .43, .02), [RESULT, RESULT + .1, 'discount', 0, 10]);
-const EDITOR = [958, 212, 418, 160], ROW = [958, 435, 418, 70], TOTAL = [1150, 704, 262, 56];
-const original = still('question', 0);
-function number(t, y, size, color) {
-  // Every digit that changes turns to its new value, left to right.
-  const from = '1,706.00', to = '1,535.40', width = { ',': .25, '.': .25 };
-  let x = 960 - [...from].reduce((sum, c) => sum + (width[c] ?? .57), 0) * size / 2;
-  [...from].forEach((a, i) => {
-    const b = to[i], w = (width[a] ?? .57) * size, p = a === b ? 0 : inOut(t, RESULT + .05 + i * .03, RESULT + .5 + i * .05);
-    const steps = a === b ? 0 : (+b - +a + 10) % 10 + 10, turnAt = p * steps, k = Math.floor(turnAt);
-    for (const n of steps ? [k, k + 1] : [0]) {
-      const off = steps ? n - turnAt : 0;
-      say(t, steps ? String((+a + n) % 10) : a, x + w / 2, y + off * size * .9, size, p === 1 || (!steps && t > RESULT + 1) ? color : deep.soft, [RESULT, SAFE], { middle: true, weight: 700, enter: 'still', a: clamp(1 - Math.abs(off) * 1.5) });
-    }
-    x += w;
-  });
+// --- "Same old query, time after time": eighteen of the same line, one on the other. "Here's the file, and here's the line." ---
+const FOUND = SUNG.file - .04, NAMED = 48.6, perf = edit([PERF, PERF + .1, 'statement', 490, 500], [FOUND, FOUND + .1, 'diagnosis', 4, 10]);
+const QUERY = [1066, 560, 212, 22], FINDING = [968, 461, 396, 94], SOURCE = [977, 489, 264, 22];
+async function profiling(t) {
+  const { gate } = await show(perf, t);
+  begin(deep.ground);
+  if (t < FOUND) {
+    const TIMES = 46.81, step = (TIMES - PERF) / 17, count = clamp(1 + Math.floor((t - PERF) / step + .01), 1, 18);
+    light(560, 480, 1100, deep.bad, .16 + .02 * count);
+    const come = (i) => out(t, PERF + i * step - .06, PERF + i * step + .16), top = count - 2 + come(count - 1), newest = Math.min(540 + 62 * top, 960);
+    for (let i = 0; i < count; i++)
+      piece(gate, shot(1172, 571, 1480 + 420 * (1 - come(i)), newest - (top - i) * 100, { s: 4.5, ry: -8 }), QUERY, { r: 3, a: clamp(come(i) * 3), shadow: .3 });
+    say(t, count + '×', 520, 440, 500, deep.bad, [PERF, FOUND], { middle: true, weight: 700, enter: 'still' });
+    say(t, 'the same query,', 520, 800, 100, deep.ink, [when(24, 1), FOUND], { middle: true, weight: 600 });
+    say(t, 'in one request', 520, 915, 100, deep.ink, [when(24, 1), FOUND], { middle: true, weight: 600 });
+  } else {
+    const u = (t - FOUND) / (CODE - FOUND), k = out(t, FOUND - .1, FOUND + .5);
+    light(960, 300, 1300, deep.bad, .3);
+    const up = inOut(t, NAMED - .35, NAMED + .1), pose = blend(shot(1166, 508, 960, 560, { s: 4, rx: 24, ry: -12, rz: 3 }), shot(1166, 508, 960, 560, { s: 4.05, rx: 8, ry: 4 }), .5 * k + .5 * u);
+    pose.y -= 170 * up;
+    piece(gate, pose, PANEL, { r: 16, blur: 8, a: .25 });
+    cast(pose, FINDING, 110, .7);
+    piece(gate, pose, FINDING, { lift: 110, r: 8, shadow: .5 });
+    ring(pose, SOURCE, deep.bad, at(t, NAMED, NAMED + .15), { lift: 111 });
+    foot(deep.ground, 850 + 500 * (1 - up));
+    say(t, 'ir_rule.py', 90, 860, 220, deep.ink, [NAMED, CODE], { family: mono, weight: 700, enter: 'hit' });
+    say(t, ':134', 1318, 860, 220, deep.bad, [SUNG.lineAt - .04, CODE], { family: mono, weight: 700, enter: 'hit' });
+    tab('Perf', deep);
+  }
 }
+// --- "Try what you want, it's a dry run. Nothing is saved": typed, run on "dry run", the row it gives; the page keeps its own. ---
+const RUN = SUNG.dry - .04, RESULT = when(29, 2), SAFE = when(30, 2), code = edit(
+  [CODE, CODE + 2.1, 'editor', 300, 3300], press('run', when(29), .55, .34));
+const TOTAL = [1150, 704, 262, 56], ROW = [956, 437, 420, 59], original = still('question', 0);
 async function trying(t) {
   begin(night.ground);
   const { gate, now } = await show(code, t);
   if (t < RUN) {
     const u = (t - CODE) / (RUN - CODE);
-    light(500, 900, 900, night.hi, .1);
-    const pose = blend(shot(1090, 270, 760, 830, { s: 3.3, rx: 42, ry: 10, rz: -11 }), shot(1150, 280, 960, 820, { s: 3.7, rx: 30, ry: 4, rz: -5 }), u);
-    piece(gate, pose, PANEL, { r: 16, dof: 1.6, focus: place(pose, 1120, 240).z, shadow: .5, sheen: mix(-.6, 1.6, u) });
-    say(t, 'What would 10% off change?', 960, 150, 124, night.ink, [when(28, 1), RUN - .1], { middle: true, weight: 670 });
-  } else if (t < RESULT) {
-    const u = (t - RUN) / (RESULT - RUN), pose = blend(shot(1262, 348, 1000, 580, { s: 5.4, rx: 26, ry: -20, rz: 7 }), shot(1272, 348, 960, 540, { s: 5.9, rx: 18, ry: -11, rz: 3 }), u);
-    light(960, 540, 900, night.hi, .14);
-    piece(gate, pose, PANEL, { r: 16, dof: 2.6, focus: place(pose, 1273, 348).z });
-    hand(pose, now.x, now.y, since(now, t), night.hi, 8, 1.8);
+    light(500, 900, 1000, night.hi, .14);
+    const pose = blend(shot(1130, 262, 940, 440, { s: 3.8, rx: 30, ry: 12, rz: -7 }), shot(1150, 262, 960, 440, { s: 4.2, rx: 18, ry: 5, rz: -3 }), u);
+    piece(gate, pose, PANEL, { r: 16, dof: 1.2, focus: place(pose, 1120, 240).z, shadow: .5 });
+    foot(night.ground, 960);
+    say(t, 'What would 10% off change?', 960, 960, 128, night.ink, [CODE, RUN], { middle: true, weight: 670, enter: 'still' });
+    tab('Code', night);
   } else if (t < SAFE) {
-    light(960, 330, 1100, night.hi, .16 * out(t, RESULT + 1, RESULT + 1.4));
-    say(t, 'Dry run', 960, 110, 70, night.hi, [RESULT, SAFE], { middle: true, family: mono, weight: 700 });
-    number(t, 350, 400, night.hi);
-    const k = out(t, RESULT, RESULT + .6), pose = shot(1166, 470, 960, mix(1200, 790, k), { s: 3.1, rx: mix(34, 12, k), ry: mix(-6, 3, (t - RESULT) / 3) });
-    piece(gate, pose, ROW, { r: 8, shadow: .7, sheen: mix(-.3, 1.8, at(t, RESULT + 1.2, SAFE)) });
-    ring(pose, ROW, night.hi, inOut(t, RESULT + .9, RESULT + 1.2));
+    const down = inOut(t, when(29) + .12, RESULT), u = at(t, RESULT, SAFE), up = out(t, RESULT - .1, RESULT + .3);
+    const pose = blend(shot(1262, 348, 1000, 580, { s: 6.4, rx: 26, ry: -20, rz: 7 }), shot(1166, 466, 960, 370, { s: 4 + .15 * u, rx: 9, ry: -5 + 4 * u, rz: 1 }), down);
+    light(960, 540, 1100, night.hi, .24);
+    piece(gate, pose, PANEL, { r: 16, blur: 7 * up, a: 1 - .72 * up, dof: 2.6 * (1 - down), focus: place(pose, 1273, 348).z });
+    if (down < .5) hand(pose, now.x, now.y, since(now, t), night.hi, 8, 2.1);
+    if (up > 0) {
+      foot(night.ground, 780);
+      cast(pose, ROW, 110 * up, .7);
+      piece(gate, pose, ROW, { lift: 110 * up, r: 8, shadow: .4, sheen: mix(-.3, 1.8, u) });
+      say(t, '1,535.40', 960, 760, 400, night.hi, [RESULT, SAFE], { middle: true, weight: 700, enter: 'hit' });
+      tab('Code', night);
+    }
   } else {
-    // The page itself: the total it had.
-    const u = (t - SAFE) / (TABS - SAFE), k = out(t, SAFE, SAFE + .7);
-    light(960, 330, 1100, brand, .7);
-    const pose = blend(shot(1281, 732, 960, 370, { s: 4.6, rx: 30 * (1 - k) + 14, ry: -12, rz: -2 }), shot(1281, 732, 960, 370, { s: 4.9, rx: 6, ry: 7 }), u * .6 + .4 * k);
-    const page_ = await original();
+    const u = (t - SAFE) / (TABS - SAFE), k = out(t, SAFE - .1, SAFE + .5), page_ = await original();
+    light(960, 380, 1200, brand, .8);
+    const pose = blend(shot(1281, 732, 960, 380, { s: 4.7, rx: 26, ry: -14, rz: -3 }), shot(1281, 732, 960, 390, { s: 4.9, rx: 5, ry: 5 }), .6 * k + .4 * u);
     piece(page_, pose, [1050, 650, 390, 106], { blur: 3, a: .35, r: 12 });
     cast(pose, TOTAL, 70, .7);
-    piece(page_, pose, TOTAL, { lift: 70, r: 8, shadow: .5, sheen: mix(-.3, 1.8, at(t, SAFE + .6, SAFE + 2)) });
-    say(t, 'Dry run: 1,535.40', 960, 100, 84, night.hi, [SAFE, TABS - .15], { middle: true, family: mono, weight: 700 });
-    say(t, 'Nothing saved.', 960, 730, 220, night.ink, [when(32, 1), TABS - .15], { middle: true, enter: 'hit', weight: 700 });
-    say(t, 'The order keeps its total.', 960, 900, 76, night.soft, [when(32, 2), TABS - .15], { middle: true, weight: 550 });
+    piece(page_, pose, TOTAL, { lift: 70, r: 8, shadow: .5, sheen: mix(-.3, 1.8, at(t, SAFE + .4, SAFE + 1.8)) });
+    say(t, 'Dry run: 1,535.40', 960, 740, 96, night.hi, [SAFE, TABS], { middle: true, family: mono, weight: 700, enter: 'still' });
+    say(t, 'The order: still 1,706.00', 960, 900, 150, night.ink, [when(30, 3), TABS], { middle: true, enter: 'hit', weight: 700 });
   }
 }
 
@@ -176,8 +174,4 @@ export async function answer(t) {
   else if (t < PERF) await refusing(t);
   else if (t < CODE) await profiling(t);
   else await trying(t);
-  if (t < SECURITY) band(t, SECURITY, night.ground, 560);
-  else if (t < PERF) band(t, PERF, deep.ground, 760);
-  else if (t < CODE) disc(t, CODE, night.ground, 960, 700);
-  else disc(t, TABS, flood.ground, 960, 320);
 }

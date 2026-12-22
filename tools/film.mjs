@@ -9,7 +9,7 @@ import { join, extname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { mkdir, writeFile, readFile, appendFile, copyFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer';
-import { BAR } from './film/tempo.js';
+import { BAR, START } from './film/tempo.js';
 
 const NAMES = ['intro', 'view', 'security', 'rpc', 'perf', 'code', 'record'];
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -22,30 +22,30 @@ const fps = preview ? 30 : 60, width = preview || stills ? 1280 : 2560;
 const h264 = join(out, 'picture.h264'), wav = join(out, 'sound.f32');
 await mkdir(out, { recursive: true });
 
-/** The song ("Groovy Funky Disco", Shane Ivers, CC BY 4.0) in the order of bars the film asks for, as 48 kHz stereo floats.
-    130 BPM; its first beat is 14 ms into the file. Bars that follow each other there are not cut; where they do not, one
-    gives way to the other in the 15 ms before the beat. A demo loops: its last bar runs into its first.
-    quiet: [from, to] bars that are 5 dB down: a bar to get there, back up in the 20 ms before the beat. */
-function sound(bars, loop, quiet = []) {
-  const rate = 48000, bar = rate * BAR, start = .0144 * rate, fade = .015 * rate, early = .005 * rate;
-  const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', join(root, 'tools/film/groovy-funky-disco.mp3'), '-ac', '2', '-ar', String(rate), '-f', 'f32le', '-'], { maxBuffer: 2 ** 28 });
-  const song = new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.length)), frames = Math.round(bars.length * bar), cut = new Float32Array(frames * 2);
+const RATE = 48000, FADE = .015 * RATE, EARLY = .005 * RATE;
+const track = (file) => {
+  const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', join(root, 'tools/film', file + '.mp3'), '-ac', '2', '-ar', String(RATE), '-f', 'f32le', '-'], { maxBuffer: 2 ** 28 });
+  return new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.length));
+};
+/** What a demo plays of the song, as 48 kHz stereo floats: `bars` of its music in order, and over them the sung lines of `voice`,
+    [bar of the film, from, to] in bars of the song. Bars that follow each other in the song are not cut; where they do not, one
+    gives way to the other in the 15 ms before the beat. It loops: the last bar runs into the first. */
+function sound(bars, voice) {
+  const bar = RATE * BAR, frames = Math.round(bars.length * bar), cut = new Float32Array(frames * 2);
+  const lay = (song, at, from, length) => {
+    for (let f = Math.round(-EARLY - FADE); f < length - EARLY; f++) {
+      const gain = Math.sqrt(Math.min(1, (f + EARLY + FADE) / FADE, (length - EARLY - f) / FADE));
+      for (const side of [0, 1]) cut[(at + f + frames) % frames * 2 + side] += gain * (song[(from + f) * 2 + side] ?? 0);
+    }
+  };
+  const place = (b) => Math.round(START * RATE + b * bar), music = track('show-me-why-music'), sung = track('show-me-why-voice');
   for (let i = 0; i < bars.length;) {
     let n = 1;
     while (bars[i + n] === bars[i] + n) n++;
-    const from = Math.round(start + bars[i] * bar), to = Math.round(i * bar), length = Math.round((i + n) * bar) - to;
-    for (let f = -early - fade; f < length - early; f++) {
-      const at = to + f, gain = Math.sqrt(Math.min(1, (f + early + fade) / fade, (length - early - f) / fade));
-      if (!loop && at < 0) continue;
-      for (const side of [0, 1]) cut[(at + frames) % frames * 2 + side] += gain * (song[(from + f) * 2 + side] ?? 0);
-    }
+    lay(music, Math.round(i * bar), place(bars[i]), Math.round((i + n) * bar) - Math.round(i * bar));
     i += n;
   }
-  for (const [from, to] of quiet) for (let f = Math.round(from * bar); f < to * bar - early; f++) {
-    const gain = 10 ** (-5 / 20 * Math.min(1, from ? f / bar - from : 1, (to * bar - early - f) / (rate / 50)));
-    cut[f * 2] *= gain; cut[f * 2 + 1] *= gain;
-  }
-  if (!loop) for (let f = 0, last = bar * 1.2; f < last; f++) for (const side of [0, 1]) cut[(frames - 1 - f) * 2 + side] *= f / last; // the last chord rings out
+  for (const [at, from, to] of voice) lay(sung, Math.round(at * bar), place(from), Math.round((to - from) * bar));
   return Buffer.from(cut.buffer);
 }
 
@@ -77,17 +77,14 @@ try {
   page.on('console', (m) => console.log(m.text()));
   await page.goto(`${origin}/tools/film.html?film=${name}&w=${width}`);
   await Promise.race([failed, page.waitForFunction(() => window.ready, { timeout: 30000 })]);
-  film = await page.evaluate(() => ({ duration: window.film.duration, poster: window.film.poster, bars: window.film.bars, quiet: window.film.quiet }));
+  film = await page.evaluate(() => ({ duration: window.film.duration, poster: window.film.poster, bars: window.film.bars, voice: window.film.voice }));
   for (const t of stills ?? [film.poster]) {
     const data = await page.evaluate(async (t) => { await window.film.render(t); return document.querySelector('canvas').toDataURL('image/png').split(',')[1]; }, t);
     await writeFile(join(out, `still-${t}.png`), Buffer.from(data, 'base64'));
   }
   if (!stills) {
     await writeFile(h264, '');
-    if (film.bars) {
-      if (Math.abs(film.bars.length * BAR - film.duration) > 1 / fps) throw Error(`${film.bars.length} bars are not ${film.duration} s`);
-      await writeFile(wav, sound(film.bars, name !== 'intro', film.quiet));
-    }
+    if (film.bars) await writeFile(wav, sound(film.bars, film.voice));
     await Promise.race([failed, page.evaluate(async (fps) => {
       const canvas = document.querySelector('canvas');
       const config = { codec: 'avc1.640034', width: canvas.width, height: canvas.height, framerate: fps, bitrate: canvas.width > 1920 ? 66000000 : 12000000, latencyMode: 'realtime', avc: { format: 'annexb' } };
@@ -119,7 +116,9 @@ if (stills) console.log(`${stills.length} stills in ${out}`);
 else {
   const ff = (...args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
   const master = join(out, preview ? 'preview.mp4' : 'master.mp4');
-  ff('-r', String(fps), '-i', h264, ...(film.bars ? ['-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', wav, '-af', `volume=${name === 'intro' ? -2.6 : -6}dB`, '-c:a', 'aac', '-b:a', '192k'] : []), '-c:v', 'copy', '-movflags', '+faststart', master);
+  // The intro plays the song whole; a demo, its own cut of it, quieter.
+  const heard = film.bars ? ['-f', 'f32le', '-ar', String(RATE), '-ac', '2', '-i', wav, '-af', 'volume=-1.5dB'] : ['-i', join(root, 'tools/film/show-me-why.mp3'), '-af', 'volume=1.8dB,apad=whole_dur=' + film.duration];
+  ff('-r', String(fps), '-i', h264, ...heard, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', master);
   if (!preview) {
     const web = join(root, 'website', 'public', 'films');
     await mkdir(web, { recursive: true });

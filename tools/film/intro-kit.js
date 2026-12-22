@@ -1,12 +1,13 @@
-// The product film's studio: the recorded window as an object in space (and any part of it lifted off), the lights, the
-// covers that carry one scene into the next, and type.
+// The product film's studio: the recorded window as an object in space (and any part of it lifted off), the lights and type.
 import { art, put } from './stage.js';
 import { box, mono, pointer, ping, sans, text, title } from './art.js';
 import { at, brand, clamp, grounds, inOut, mix, out } from './brand.js';
-import { BAR } from './tempo.js';
+import { BAR, START } from './tempo.js';
 
-/** Seconds at a bar of the film and a beat within it. */
-export const when = (bar, beat = 0) => (bar + beat / 4) * BAR;
+/** Seconds at a bar of the song and a beat within it. */
+export const when = (bar, beat = 0) => START + (bar + beat / 4) * BAR;
+/** So many beats, in seconds. */
+export const beats = (n) => n * BAR / 4;
 
 const icon = new Image();
 icon.src = '/website/public/icon.svg';
@@ -80,7 +81,7 @@ export function ring(pose, [X, Y, W, H], color, k, { lift = 0, flat = 0 } = {}) 
 /** The hand on the page, at X, Y; since: seconds after its click. */
 export function hand(pose, X, Y, since = -1, color = brand, lift = 4, size = 1) {
   const p = place(pose, X, Y, lift);
-  if (since >= 0 && since < .6) ping(p.x, p.y, since / .6, color);
+  if (since >= 0 && since < .6) ping(p.x, p.y, since / .6, color, p.z);
   pointer(p.x, p.y, { z: p.z, s: size * (since >= 0 ? .95 - .2 * Math.exp(-(((since - .04) / .09) ** 2)) : .95) });
 }
 
@@ -94,36 +95,22 @@ export function light(x, y, radius, color, a = 1) {
   put(m, x, y, { s: radius / 256, a, dither: true });
 }
 
-/** A flat bar, from its middle. */
-export function bar(x, y, w, h, color, how) {
-  put({ ...art('bar' + color, 8, 8, (g) => box(g, 0, 0, 8, 8, 0, color), 1), w, h }, x, y, how);
-}
-/** The next scene's ground grows over this one, in the .25 s before it: a disc from x, y, or a band from the line y. */
-export function disc(t, T, color, x, y) {
-  const k = at(t, T - .25, T) ** 2;
-  if (k > 0 && t < T) put(art('disc' + color, 1024, 1024, (g) => box(g, 0, 0, 1024, 1024, 512, color), 1), x, y, { s: 4.6 * k });
-}
-export function band(t, T, color, y) {
-  const k = at(t, T - .25, T) ** 2;
-  if (k > 0 && t < T) bar(960, mix(y, 540, k), 1940, 2180 * k, color);
-}
-
 const plate = (str, size, color, weight, family) => title(str, size, color, weight, family === mono ? -.045 : -.035, family);
-/** One line of type from..to. x: its left edge, or its middle with `middle`. `enter`: it rises, or drops onto the beat from
-    large ('hit'). `shake`: moments at which it rattles. */
-export function say(t, str, x, y, size, color, [from, to], { middle, family = sans, weight = 670, enter = 'rise', shake = [], ...how } = {}) {
+/** One line of type from..to; it goes with the cut. x: its left edge, or its middle with `middle`. `enter`: it rises, drops onto
+    the beat from large ('hit') or is there ('still'). `shake`: moments at which it rattles. */
+export function say(t, str, x, y, size, color, [from, to], { middle, family = sans, weight = 670, enter = 'rise', shake = [], s: size_ = 1, ...how } = {}) {
   if (t < from || t >= to) return;
   const p = plate(str, size, color, weight, family), come = out(t, from, from + (enter === 'hit' ? .22 : .35));
   const jolt = shake.reduce((sum, a) => sum + (t < a ? 0 : Math.exp(-8 * (t - a)) * Math.sin(52 * (t - a))), 0);
-  const s = enter === 'hit' ? 1 + .35 * (1 - come) : 1, a = (enter === 'hit' ? clamp(come * 3) : come) * (1 - inOut(t, to - .15, to));
-  put(p, (middle ? x : x + p.w / 2 - size * .16) + 26 * jolt, y + (enter === 'rise' ? size * .3 * (1 - come) : 0), { s, a, ...how });
+  const s = enter === 'hit' ? 1 + .35 * (1 - come) : 1, a = enter === 'still' ? 1 : clamp(come * 3);
+  put(p, (middle ? x : x + p.w / 2 - size * .16) + 26 * jolt, y + (enter === 'rise' ? size * .3 * (1 - come) : 0), { s: s * size_, a, ...how });
 }
 /** A word whose letters take their time, one after another. */
 export function drawl(t, str, x, y, size, color, [from, to], every) {
   let left = x;
   [...str].forEach((c, i) => {
     const p = plate(c, size, color, 700, sans), w = p.w - size * .32, come = inOut(t, from + i * every, from + i * every + .6);
-    if (t < to && come > 0) put(p, left + w / 2, y - size * .2 * (1 - come), { a: come * (1 - inOut(t, to - .15, to)) });
+    if (t < to && come > 0) put(p, left + w / 2, y - size * .2 * (1 - come), { a: come });
     left += w;
   });
 }

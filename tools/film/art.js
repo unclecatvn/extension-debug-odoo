@@ -64,7 +64,7 @@ export function pointer(x,y,p){
     g.shadowColor='transparent';g.fillStyle='#171320';g.fill(shape);
   },2),x+32*p.s,y+38*p.s,p);
 }
-export function ping(x,y,p,col=mint){
+export function ping(x,y,p,col=mint,z=0){
   if(p<=0||p>=1)return;
-  put(art('ping'+col,210,210,g=>{g.strokeStyle=col;g.lineWidth=6;g.beginPath();g.arc(105,105,100,0,Math.PI*2);g.stroke()}),x,y,{a:1-p,s:.1+.97*Math.sqrt(p)});
+  put(art('ping'+col,210,210,g=>{g.strokeStyle=col;g.lineWidth=6;g.beginPath();g.arc(105,105,100,0,Math.PI*2);g.stroke()}),x,y,{z,a:1-p,s:.1+.97*Math.sqrt(p)});
 }

@@ -80,7 +80,7 @@ website/                       the landing page, its guide and live demo (pages,
 tools/                         offline media tooling, not bundled into the extension
   film.mjs, film.html          renders the films ("Films" below)
   film/                        the films and what draws them
-  film/groovy-funky-disco.mp3  the films' song, by Shane Ivers, CC BY 4.0: wherever a film is shown, credit it
+  film/show-me-why*.mp3       the films' song, made with Suno for them: whole, its music alone, its voice alone
   record-intro.mjs             Chrome screencast and pointer track on the disposable Sales demo
   screenshots.mjs              screenshots against the throwaway Odoo (compose.yml, odoo.mjs)
 ```
@@ -115,7 +115,7 @@ and never sends calls to a user Odoo instance. Still images and film source foot
 Two kinds, planned in `docs/design/film/PLAN.md`: `intro` presents the product (the recorded page and panel in space, with the song), and `view`, `security`, `rpc`, `perf`, `code`, `record` each show one tab at work (the recorded session, looping, with quieter music). The site's ten languages share them.
 
 - `npm run film -- <name>` renders one, frame by frame, to `website/public/films/<name>.mp4` and its poster `.jpg`; `--preview` (720p30) and `--stills 1,2.5` write to the work folder only (`--out <folder>`). The intro's 1440p60 master also goes to `store/odoo-debug-intro.mp4`: the GitHub attachment in the README is uploaded from it by hand. It needs a Chrome with WebGL 2 and H.264 WebCodecs, FFmpeg on PATH, and Google Fonts for Familjen Grotesk.
-- `tools/film.mjs` serves the page `tools/film.html`, encodes what it draws and cuts the song (`tools/film/groovy-funky-disco.mp3`, 130 BPM, `tempo.js`) in the order of bars the film asks for: join only where a phrase ends and another starts. The recorded panel's version badge is painted over in `take.js`; no film names an Odoo version. `tools/film/intro.js` has the intro's beat sheet; `demos.js` the six demos, on `take.js`, which samples the recording, moves the camera and draws the cursor from the recorded input. `stage.js` is the compositor, `brand.js` the only colours.
+- `tools/film.mjs` serves the page `tools/film.html`, encodes what it draws and lays the song under it (130.1 BPM; `tempo.js` has the bars and the times of the sung words). The intro plays it whole and is cut to its words. A demo names the bars of the music it plays and, apart from them, the sung lines and where they fall; all six begin on the song's stop, so that they loop. The recorded panel's version badge is painted over in `take.js`; no film names an Odoo version. `tools/film/intro.js` has the intro's beat sheet; `demos.js` the six demos, on `take.js`, which samples the recording, moves the camera and draws the cursor from the recorded input. `stage.js` is the compositor, `brand.js` the only colours.
 - The demos need the recorded session in `store/intro-take` (`--take <folder>`), ignored by Git. To record another: a disposable local Odoo 18 with Sales and CRM demo data, as in `tools/compose.yml`, `npm run build`, then `ODOO_URL=http://127.0.0.1:18169 ODOO_DB=e2e node tools/record-intro.mjs store/intro-take --demo`, into a fresh folder. It simulates a group and discards it, enables profiling for five minutes and runs Python as a dry run. The values the films show in large type (18×, 1,535.40) are the recording's: change them with it.
 
 ### Debug workflow state

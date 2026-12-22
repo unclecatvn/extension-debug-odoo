@@ -10,12 +10,14 @@ import { BAR } from './tempo.js';
 
 const BEAT = BAR / 4; // seconds
 const live = reel();
-const run = (bar, n) => Array.from({ length: n }, (_, i) => bar + i);
 /** take.js's edit in beats. */
 const cut = (...rows) => edit(...rows.map(([from, to, ...what]) => [from * BEAT, to * BEAT, ...what]));
 /** A click on a mark on beat t, as rows of cut: the hand comes, waits a beat on the target, clicks, and the recording runs on for
     `after` ms. lead: how long before the click the hand had set out in the recording, in ms. */
 const press = (mark, t, after, lead = 620) => [[t - 2.5, t - 1, mark, -lead, -95], [t - .2, t + after / 1000 / BEAT, mark, -200 * BEAT, after]];
+// Lines of the song, as film.mjs lays them: "Don't tell me what... show me why!", under the question and its leaving; then "Open it up and
+// look inside" and "Odoo Debug, show me why", under the page and its panel. The line about the tab is each clip's own.
+const HOOK = [.1, 7.1, 9.02], OPEN = [2.46, 11.46, 13.1], NAME = [4.38, 13.38, 15.02];
 const { flood, deep, night, page } = grounds;
 
 /** A flat rectangle. */
@@ -68,7 +70,8 @@ const travel = (t, D) => t < D / 2 ? inOut(t, 4, 6.4) : inOut(t, D - 3.4, D - .7
 const clips = {
   // Sheets rise from below; the answer stands on the left, the sheet on the right.
   view: {
-    bars: run(20, 14), poster: 45, rest: still('start', 10),
+    bars: [7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], voice: [HOOK, OPEN, NAME, [7, 16, 19.15]],
+    poster: 45, rest: still('start', 10),
     now: cut([0, .1, 'start', 0, 10], ...press('launch', 16, 900), ...press('view', 21, 390), [22.3, 23.5, 'view', 1780, 2270],
       ...press('picker', 27, 300), ...press('customer', 31, 110, 1000), [32, 33.6, 'customer', 340, 1020]),
     async draw(t, now, D) {
@@ -100,7 +103,8 @@ const clips = {
 
   // A revolving door: the question is on one leaf, it opens on the recording, and the next leaf shuts.
   security: {
-    bars: run(12, 14), poster: 45,
+    bars: [7, 8, 9, 12, 13, 14, 15, 23, 20, 21, 22, 23, 22, 23], voice: [HOOK, OPEN, NAME, [7.8, 19.8, 23.15]],
+    poster: 45,
     now: cut([0, .1, 'security', -640, -630], ...press('security', 19, 900), ...press('people', 25, 1000), ...press('marc', 30, 8),
       [30.4, 30.5, 'marc', 364, 370], [34, 36.4, 'marc', 370, 1100]),
     async draw(t, now, D) {
@@ -132,7 +136,8 @@ const clips = {
 
   // Everything climbs to the right; what the call sent comes out as lanes behind the recording.
   rpc: {
-    bars: run(4, 12), poster: 41,
+    bars: [7, 8, 9, 10, 11, 38, 39, 40, 41, 14, 15, 23], voice: [HOOK, [2.52, 9.52, 11.05], [6.3, 39.3, 43.05]],
+    poster: 41,
     now: cut([0, .1, 'rpc', -640, -630], ...press('rpc', 19, 500), ...press('webread', 26, 8), [26.4, 26.5, 'webread', 130, 140]),
     async draw(t, now, D) {
       begin(flood.ground);
@@ -168,7 +173,8 @@ const clips = {
 
   // Down: the request's queries hang from the top edge, the same one 18 times.
   perf: {
-    bars: run(50, 14), poster: 46,
+    bars: [7, 8, 9, 12, 13, 14, 15, 24, 25, 26, 27, 28, 30, 31], voice: [HOOK, OPEN, NAME, [6.42, 23.42, 27.1]],
+    poster: 46,
     now: cut([0, .1, 'profile', -640, -630], ...press('profile', 19, 600), ...press('grant', 23, 300), [23.8, 23.9, 'diagnosis', 4, 10],
       ...press('repeat', 35, 900), [37.2, 37.5, 'repeat', 1700, 2015], ...press('sql', 40, 100)),
     async draw(t, now, D) {
@@ -205,7 +211,8 @@ const clips = {
 
   // The trial above, what the database still holds below; the trial's number is on reels.
   code: {
-    bars: run(60, 14), poster: 46, rest: still('code', -630),
+    bars: [7, 8, 13, 14, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33], voice: [HOOK, [2.38, 13.38, 15.02], [7.28, 27.28, 31.72]],
+    poster: 46, rest: still('code', -630),
     now: cut([0, .1, 'code', -640, -630], ...press('code', 18, 200), ...press('python', 21, 200), ...press('editor', 24.5, 3310), ...press('run', 36, 8), [36.7, 36.8, 'discount', 0, 10]),
     async draw(t, now, D) {
       begin(flood.ground);
@@ -238,7 +245,8 @@ const clips = {
 
   // To the left, along a bar: the question is in it, then the steps, then the field.
   record: {
-    bars: run(2, 14), poster: 45,
+    bars: [7, 8, 9, 12, 13, 14, 15, 23, 16, 17, 18, 19, 22, 23], voice: [HOOK, OPEN, NAME, [8, 16, 17.3]],
+    poster: 45,
     now: cut([0, .1, 'start', 0, 10], ...press('launch', 16, 970), ...press('filter', 25, 2200), ...press('total', 34, 300)),
     async draw(t, now, D) {
       begin(page.ground);
@@ -281,8 +289,8 @@ function reels(s, x, y, size, color, since) {
 }
 
 const clip = clips[new URLSearchParams(location.search).get('film')];
-/** The song's bars under the clip: they follow each other there, and the last leads to the first. */
-export const { bars } = clip;
+/** The song's bars under the clip, and what is sung over them. All start on its stop, so the last bar can lead to the first. */
+export const { bars, voice } = clip;
 export const duration = bars.length * 4 * BEAT, poster = clip.poster * BEAT;
 export async function render(t) {
   await clip.draw(t / BEAT, clip.now(t), bars.length * 4);

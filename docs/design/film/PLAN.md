@@ -65,3 +65,26 @@ The owner chose "Groovy Funky Disco" by Shane Ivers (CC BY 4.0, credited on the 
 - **Demos, 12 or 14 bars, 22 to 26 s**, each on an unbroken stretch of the song that leads back to its own start.
 
 Measured, not listened to: joins against the same bar lines of the untouched song, drop-outs, peaks, the attack against the beat, the cuts against the beat.
+
+## Fourth cut (2026-12-22): a song with words, made for the film
+
+The owner asked for music with sung words, made with Suno, and for the films to be edited again after the product films of the large technology companies. This replaces the third cut's song, its timings and the intro's beat sheet (now at the top of `tools/film/intro.js`).
+
+**The song.** "Show Me Why", Suno v6.1 (clip `427276df-8631-42fc-b4d3-ed02c64e1aa1`, on the owner's Pro plan), chosen by the owner out of two. 130.1 BPM, B flat major, male voice, 80.8 s, whole. A first set of words named the features one after another: the voice swallowed "Perf" and "Odoo Debug", and it came out in a minor key; short lines, few terms and "bright major key" in the style mended that. No credit line on the page or in the films: the owner asked for it out. The words:
+
+> Locked! Why is it locked? / I click, I click, but it won't unlock / Slow! Why is it slow? / Everybody asks me, and I don't know / Don't tell me what... / **Show me why!** (Why, why, why!) ×2 / Open it up and look inside / Odoo Debug, show me why! / Click on the field, there's the reason / One little word had it locked up tight / Look through his eyes, check the rules now / One says no, and it's in plain sight / Same old query, time after time / Here's the file, and here's the line / Try what you want, it's a dry run / Nothing is saved, no harm done / Nine tabs! One click! Nine tabs! Let's go! / **Show me why!** (Why, why, why!) ×2 / They tell you what, we show you why / Odoo Debug, show me why!
+
+**What was watched** (stepped through on YouTube, about a picture a second; heard by nobody, words from captions): Apple's MacBook Air with M5 (0:50), iPad mini (1:21) and MacBook Neo (0:35), Canva's Wow at Work (0:30). What the intro takes from them:
+
+- What the voice names is on screen within that line (MacBook Neo, Canva).
+- The song is not subtitled. The type gives what the voice does not: the condition, the rule, the file and the line, the two totals. Sung words are set only for the first questions and the hook (all four).
+- The product from the first picture, and a part of the interface filling the frame with the hand on it (Apple, Canva).
+- The stop is one event (iPad mini): type on nothing, then the hook.
+- It ends where it began (Apple): the locked field again, with its three reasons.
+- The name and the claim stand 5 s before the last hit, and 2.7 s after it.
+
+**What was wrong in the third cut**, by those rules: flat empty pictures and half-faded words between scenes; the interface too small to read under a sentence; the nine tabs as tiles with icons. Now every cut is hard and every scene is there from its first picture, the panel fills the frame, and each tab shows its own screen for a beat.
+
+**Reviewed before the last render** by a second pair of eyes on a preview, frame by frame; changed after it: the end card had nine seconds of type and no product (now the panel turns beside it, at another answer each time); the eighteen queries covered each other and gave the count away (now one line on the other, as it counts); the first answers were cut off and gone in 0.3 s (now one phrase each); the dry run's result was never seen in the panel (now its row is what stands up); the locked field stayed the same for seven seconds (now three framings, one per click); parts of the interface were cut through a row.
+
+**Demos.** Pictures and timings as they were. Each starts on "Don't tell me what... show me why!" under its question, and has its own line at the answer: View "One little word had it locked up tight", Security "One says no", Perf "Here's the file, and here's the line", Code "It's a dry run. Nothing is saved", RPC "They tell you what, we show you why", Record "Click on the field, there's the reason". They use the song's separated music and voice, so a line never starts or stops in the middle at a join.
