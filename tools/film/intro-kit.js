@@ -3,9 +3,10 @@
 import { art, put } from './stage.js';
 import { box, mono, pointer, ping, sans, text, title } from './art.js';
 import { at, brand, clamp, grounds, inOut, mix, out } from './brand.js';
+import { BAR } from './tempo.js';
 
-/** Seconds at a bar of the film (144 BPM) and a beat within it. */
-export const when = (bar, beat = 0) => (bar + beat / 4) * 5 / 3;
+/** Seconds at a bar of the film and a beat within it. */
+export const when = (bar, beat = 0) => (bar + beat / 4) * BAR;
 
 const icon = new Image();
 icon.src = '/website/public/icon.svg';

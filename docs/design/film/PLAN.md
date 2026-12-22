@@ -33,7 +33,7 @@ A cut lands on the beat (144 BPM, a bar is 1.667 s). Every scene has its own gro
 3. **Turn.** All of it stops. "Odoo Debug." and the panel slides in.
 4. **Answers, one image each**, not a tutorial: the condition `state in ['cancel', 'sale']`; the rule that refuses Marc; one query, 10×, down to `ir_rule.py:134`; 1,706.00 → 1,535.40 and back, nothing saved.
 5. **Breadth.** Nine tabs in one quick rhythm.
-6. **End.** Logo, "Developer mode shows what. Odoo Debug shows why.", "Free on the Chrome Web Store", Odoo 18 · 19 · 20.
+6. **End.** Logo, "Developer mode shows what. Odoo Debug shows why.", "Free on the Chrome Web Store".
 
 ## Demo: the pattern
 
@@ -55,3 +55,13 @@ The owner on the first cut (32 s intro, 10 s demos): too fast, "chưa hình dung
 - From published breakdowns of launch films (Notion, Linear, Figma, Loom, Raycast, Cursor; Apple): about a minute; the product by second 8; one idea and one line a scene; cuts on the music; contrast of pace; a legible end card.
 
 Not known: nobody has listened to the re-ordered bars; they were measured only. Translations, Apps and Menus have no demo: the recorded session does not visit them. Shots: `shots/posters.jpg`, `shots/intro.jpg`.
+
+## Third cut (2026-12-22): to a song
+
+The owner chose "Groovy Funky Disco" by Shane Ivers (CC BY 4.0, credited on the end card and under the films on the page) out of four, and asked that the picture follow the music, that the music have no faults, and that no film name Odoo versions. This replaces the score and the timings above.
+
+- **The song, bar by bar** (130 BPM, first beat 14 ms in): intro 0, riff 2 to 11, second tune 12 to 19, riff 20 to 29, second tune 30 to 37, thin part 38 to 45, break 46 to 49, riff 50 to 59, second tune 60 to 75, last turnaround 76, last chord 78. A stray hit in the file at bar 80 is not used.
+- **Intro, 42 bars, 77.5 s.** The break is under the question, the riff comes in with the name; the thin part and the break are under the profiler and the code, and the riff comes back with the finale; the last chord carries "Odoo Debug shows why.". Three joins, all from the end of a phrase to the start of one. The two breaks are 5 dB down. Every cut is on a beat.
+- **Demos, 12 or 14 bars, 22 to 26 s**, each on an unbroken stretch of the song that leads back to its own start.
+
+Measured, not listened to: joins against the same bar lines of the untouched song, drop-outs, peaks, the attack against the beat, the cuts against the beat.

@@ -30,6 +30,16 @@ export function edit(...rows) {
   };
 }
 
+/** The recorded frame without the badge in the panel's head that names the version of its Odoo: the product is for several. */
+const sheet = new OffscreenCanvas(1, 1), ink = sheet.getContext('2d');
+function unversioned(image) {
+  const k = image.width / W, dark = (x, y) => ink.getImageData(x * k, y * k, 1, 1).data[1] < 120;
+  sheet.width = image.width; sheet.height = image.height;
+  ink.drawImage(image, 0, 0);
+  if (dark(971, 104) && !dark(1256, 104)) { ink.fillStyle = '#fff'; ink.fillRect(1218 * k, 92 * k, 44 * k, 24 * k); } // the panel's icon is there, and no tooltip is over the badge
+  return sheet;
+}
+
 /** A picture of the take on the GPU; it changes when another frame is asked for. */
 export function reel() {
   const gate = filmGate();
@@ -37,7 +47,7 @@ export function reel() {
   return async (id) => {
     if (id !== on) {
       const image = await createImageBitmap(await (await fetch(`/take/${id}.jpg`)).blob());
-      gate.update(image);
+      gate.update(unversioned(image));
       image.close();
       on = id;
     }
